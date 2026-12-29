@@ -2698,7 +2698,7 @@
     <string name="help_tip_pdf_annotations_title">حاشیه نویسی PDF</string>
     <string name="help_tip_pdf_annotations_subtitle">وقتی بینندگان نظرات و علامت‌ها را متفاوت نشان می‌دهند، حاشیه‌نویسی‌ها را حذف کنید یا آنها را صاف کنید</string>
     <string name="help_tip_pdf_annotations_page_title">آنچه را که قابل مشاهده است کنترل کنید</string>
-    <string name="help_tip_pdf_annotations_description">حاشیه‌نویسی‌ها می‌توانند نظرات، نکات برجسته، نقاشی‌ها، علامت‌های فرم یا سایر اشیاء PDF اضافی باشند. برخی از بینندگان آنها را متفاوت نشان می دهند، بنابراین حذف یا صاف کردن آنها می تواند اسناد مشترک را قابل پیش بینی تر کند.</string>
+    <string name="help_tip_pdf_annotations_description">می‌توانید نظرها، بخش‌های برجسته و نقاشی‌ها را بر اساس نوع حذف کنید یا آن‌ها را به بخشی از صفحه تبدیل کنید.</string>
     <string name="help_tip_pdf_annotations_step_1">وقتی نظرات، نکات برجسته یا علامت های مرور نباید در کپی مشترک گنجانده شود، حاشیه نویسی را حذف کنید.</string>
     <string name="help_tip_pdf_annotations_step_2">حاشیه‌نویسی‌ها را با محتوای صفحه ادغام کنید تا علامت‌ها بدون تبدیل صفحه به تصویر، قابل مشاهده بمانند.</string>
     <string name="help_tip_pdf_annotations_step_3">یک کپی اصلی را نگه دارید زیرا حذف یا صاف کردن حاشیه نویسی ممکن است به سختی قابل برگشت باشد.</string>
@@ -3122,7 +3122,7 @@
     <string name="help_tip_scan_cleanup_step_2">کنتراست را با دقت افزایش دهید تا متن بدون از بین بردن تمبر، امضا یا علامت مداد واضح‌تر شود.</string>
     <string name="help_tip_scan_cleanup_step_3">OCR را فقط بعد از اینکه صفحه صاف و قابل خواندن است اجرا کنید، سپس اعداد مهم را به صورت دستی تأیید کنید.</string>
     <string name="help_tip_pdf_optimize_repair_title">فشرده سازی، مقیاس خاکستری، یا تعمیر فایل های PDF</string>
-    <string name="help_tip_pdf_optimize_repair_subtitle">از عملیات PDF یک فایل برای کپی های سبک تر، قابل چاپ یا بازسازی شده سند استفاده کنید</string>
+    <string name="help_tip_pdf_optimize_repair_subtitle">حجم فایل را کاهش دهید، فایل‌های PDF را برای چاپ آماده کنید یا فایل‌های آسیب‌دیده را تعمیر کنید</string>
     <string name="help_tip_pdf_optimize_repair_page_title">عملیات پاکسازی PDF را انتخاب کنید</string>
     <string name="help_tip_pdf_optimize_repair_description">PDF Tools شامل عملیات جداگانه برای فشرده سازی، تبدیل مقیاس خاکستری و تعمیر است. فشرده سازی و مقیاس خاکستری عمدتاً از طریق تصاویر جاسازی شده کار می کنند، در حالی که تعمیر ساختار PDF را بازسازی می کند. هیچ یک از اینها نباید به عنوان یک تعمیر تضمین شده برای هر سند تلقی شود.</string>
     <string name="help_tip_pdf_optimize_repair_step_1">هنگامی که سند حاوی تصاویر است و اندازه فایل برای اشتراک گذاری اهمیت دارد، از فشرده سازی PDF استفاده کنید.</string>
@@ -3190,9 +3190,9 @@
     <string name="help_tip_color_library_search_title">کتابخانه رنگ را مرور کنید</string>
     <string name="help_tip_color_library_search_subtitle">رنگ‌های نام‌گذاری شده را با نام یا HEX جستجو کنید و موارد دلخواه را در بالای صفحه نگه دارید</string>
     <string name="help_tip_color_library_search_page_title">رنگ های نامگذاری شده قابل استفاده مجدد را پیدا کنید</string>
-    <string name="help_tip_color_library_search_description">کتابخانه رنگ یک مجموعه رنگ نام‌گذاری شده را بارگیری می‌کند، آن را بر اساس نام مرتب می‌کند، بر اساس نام رنگ یا مقدار HEX فیلتر می‌کند و رنگ‌های دلخواه را ذخیره می‌کند تا ورودی‌های مهم راحت‌تر به آن دسترسی پیدا کنند. زمانی مفید است که به جای نمونه برداری از یک تصویر، به یک رنگ با نام واقعی نیاز دارید.</string>
+    <string name="help_tip_color_library_search_description">در «ابزار رنگ»، برای رنگ جدید نامی انتخاب کنید تا به کتابخانه اضافه شود. برای تغییر نام، رنگ را باز کنید و روی مداد ضربه بزنید.</string>
     <string name="help_tip_color_library_search_step_1">هنگامی که خانواده را می شناسید، نام رنگی را جستجو کنید، مانند قرمز، آبی، تخته سنگ یا نعناع.</string>
-    <string name="help_tip_color_library_search_step_2">زمانی که از قبل یک رنگ عددی دارید و می‌خواهید ورودی‌های با نام منطبق یا نزدیک را پیدا کنید، بر اساس HEX جستجو کنید.</string>
+    <string name="help_tip_color_library_search_step_2">تمام یا بخشی از یک کد HEX را برای یافتن رنگ های منطبق وارد کنید.</string>
     <string name="help_tip_color_library_search_step_3">برای مشاهده تمام صفحه روی یک رنگ ضربه بزنید و روی نتایج بکشید. رنگ‌ها را به‌عنوان موارد دلخواه علامت‌گذاری کنید تا نزدیک بالای کتابخانه قرار گیرند.</string>
     <string name="help_tip_mesh_gradients_collection_title">از مجموعه های گرادیان مش استفاده کنید</string>
     <string name="help_tip_mesh_gradients_collection_subtitle">منابع شیب مش موجود را دانلود کنید و تصاویر انتخابی را به اشتراک بگذارید</string>
@@ -6154,10 +6154,10 @@
     <string name="help_tip_depth_effects_step_1">تصاویر و یک مدل عمق را در ابزار هوش مصنوعی انتخاب کنید. در صورت نیاز مدل را دانلود کنید. به صورت اختیاری یک نقشه عمق سفارشی را انتخاب کنید.</string>
     <string name="help_tip_depth_effects_step_2">نتیجه عمق را انتخاب کنید. تاری عمق قدرت تاری، عمق فوکوس و محدوده فوکوس را ارائه می دهد. ماسک یا بریدگی عمق فوکوس و محدوده فوکوس را ارائه می دهد.</string>
     <string name="help_tip_depth_effects_step_3">یک پیش نمایش ایجاد کنید، آن را با نسخه اصلی مقایسه کنید، و قبل از ذخیره کردن، جلوه را تنظیم کنید. زمانی که به خود نقشه نیاز دارید از نتیجه نقشه عمق استفاده کنید.</string>
-    <string name="help_tip_pdf_compression_subtitle">سایز تصاویر داخل پی دی اف را کاهش دهید</string>
-    <string name="help_tip_pdf_compression_description">فشرده سازی PDF تصاویر جاسازی شده را با کیفیت انتخاب شده مجددا فشرده می کند. از کنترل کیفیت به جای اندازه هدف در KB استفاده می کند. اسناد با تصاویر کم ممکن است کمتر کوچک شوند.</string>
+    <string name="help_tip_pdf_compression_subtitle">کاهش حجم فایل PDF با یا بدون فشرده سازی تصویر</string>
+    <string name="help_tip_pdf_compression_description">برای حفظ تصاویر اصلی، فشرده‌سازی بدون اتلاف را انتخاب کنید. برای یک فایل کوچکتر، آن را خاموش کنید و کیفیت تصویر و حداکثر وضوح را تنظیم کنید.</string>
     <string name="help_tip_pdf_compression_step_1">فشرده سازی PDF را باز کنید و PDF را انتخاب کنید. اگر محافظت شده است، در صورت درخواست رمز عبور آن را وارد کنید.</string>
-    <string name="help_tip_pdf_compression_step_2">تنظیم کیفیت کیفیت پایین‌تر می‌تواند اندازه تصویر را کاهش دهد، اما ممکن است خواندن متن درون صفحات اسکن‌شده را سخت‌تر کند.</string>
+    <string name="help_tip_pdf_compression_step_2">قبل از کاهش کیفیت یا وضوح، متن کوچک را در صفحات اسکن شده بررسی کنید.</string>
     <string name="help_tip_pdf_compression_step_3">PDF پردازش شده را ذخیره یا به اشتراک بگذارید و یک صفحه با متن کوچک یا تصاویر دقیق را بررسی کنید.</string>
     <string name="help_tip_pdf_annotation_cleanup_subtitle">انواع حاشیه نویسی انتخابی را از صفحات انتخابی حذف کنید</string>
     <string name="help_tip_pdf_annotation_cleanup_description">حذف حاشیه نویسی می تواند پیوندها، نظرات، هایلایت ها، اشکال و فیلدهای فرم را حذف کند. انتخاب صفحه و انواع حاشیه نویسی تعیین می کند که چه چیزی حذف می شود. متن چاپ شده دلخواه را پاک نمی کند.</string>
@@ -11219,4 +11219,20 @@
     <string name="pdf_underline_sub">زیر کلمات خط بکشید یا زیر متن یک خط بکشید</string>
     <string name="pdf_strikethrough_sub">یک خط از وسط متن بکشید</string>
     <string name="pdf_markup_text_sub">برای افزودن یا ویرایش متن ضربه بزنید و برای جابه‌جایی آن را بکشید</string>
+    <string name="video_preview">پیش‌نمایش ویدیو</string>
+    <string name="video_preview_sub">بدون ویرایش ویدیوها را مرور و پخش کنید</string>
+    <string name="video_preview_closing">اگر اکنون پیش‌نمایش را ترک کنید، باید ویدیوها را دوباره اضافه کنید</string>
+    <string name="help_tip_video_preview_step_1">یک یا چند ویدیو را انتخاب کنید. روی یک تصویر کوچک در شبکه ضربه بزنید تا پخش کننده باز شود.</string>
+    <string name="help_tip_video_preview_step_2">برای جابه‌جایی ویدیوها انگشت خود را بکشید. با دو انگشت زوم کنید یا نوار لغزنده را حرکت دهید تا جلو بروید. می توانید ویدیو را به اشتراک بگذارید یا آن را برای ویرایش باز کنید.</string>
+    <string name="help_tip_setting_app_icon_description">نماد برنامه را در صفحه اصلی خود تغییر دهید</string>
+    <string name="help_tip_setting_app_icon_step_1">بر اساس نام جستجو کنید و روی نمادی ضربه بزنید تا از آن استفاده کنید.</string>
+    <string name="help_tip_setting_app_icon_step_2">یک نماد را فشار داده و نگه دارید تا آن را به موارد دلخواه اضافه کنید یا از موارد دلخواه حذف کنید.</string>
+    <string name="help_tip_setting_storage_usage_description">فضای ذخیره‌سازی موجود را بررسی کنید و ببینید برنامه چقدر فضا اشغال می‌کند</string>
+    <string name="help_tip_setting_storage_usage_step_1">برای دیدن اندازه هر مورد، یک دسته را باز کنید.</string>
+    <string name="help_tip_setting_storage_usage_step_2">روی نماد سطل زباله ضربه بزنید و نام و اندازه مورد را قبل از تأیید حذف بررسی کنید.</string>
+    <string name="help_tip_pdf_markup_step_1">کلمات موجود در صفحه را انتخاب کنید تا آنها را برجسته کنید، زیر آنها خط بکشید یا خط بزنید.</string>
+    <string name="help_tip_pdf_markup_step_2">برای افزودن متن، ابزار متن را انتخاب کنید و روی صفحه ضربه بزنید. متن را در جای خود بکشید و PDF را ذخیره کنید.</string>
+    <string name="help_tip_setting_floating_navigation_bar_step">این را خاموش کنید تا نوار پیمایش به لبه صفحه برگردد.</string>
+    <string name="help_tip_setting_compact_settings_step">برای گروه بندی تنظیمات مرتبط با هم، این را روشن کنید. همچنان می توانید تنظیمات فردی را با نام جستجو کنید.</string>
+    <string name="help_tip_setting_use_gpu_step">اگر مدلی کند اجرا می شود، شتاب GPU را خاموش کنید و دوباره همان تصویر را امتحان کنید.</string>
 </resources>

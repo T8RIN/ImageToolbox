@@ -2698,7 +2698,7 @@
     <string name="help_tip_pdf_annotations_title">PDF ఉల్లేఖనాలు</string>
     <string name="help_tip_pdf_annotations_subtitle">వీక్షకులు వ్యాఖ్యలు మరియు గుర్తులను భిన్నంగా చూపినప్పుడు ఉల్లేఖనాలను తీసివేయండి లేదా వాటిని చదును చేయండి</string>
     <string name="help_tip_pdf_annotations_page_title">కనిపించే వాటిని నియంత్రించండి</string>
-    <string name="help_tip_pdf_annotations_description">ఉల్లేఖనాలు వ్యాఖ్యలు, ముఖ్యాంశాలు, డ్రాయింగ్‌లు, ఫారమ్ గుర్తులు లేదా ఇతర అదనపు PDF వస్తువులు కావచ్చు. కొంతమంది వీక్షకులు వాటిని విభిన్నంగా ప్రదర్శిస్తారు, కాబట్టి వాటిని తీసివేయడం లేదా చదును చేయడం ద్వారా భాగస్వామ్య పత్రాలను మరింత ఊహాజనితంగా చేయవచ్చు.</string>
+    <string name="help_tip_pdf_annotations_description">కామెంట్‌లు, హైలైట్‌లు, డ్రాయింగ్‌లను రకం ఆధారంగా తీసివేయవచ్చు లేదా పేజీలో భాగంగా కలిపేయవచ్చు.</string>
     <string name="help_tip_pdf_annotations_step_1">భాగస్వామ్య కాపీలో వ్యాఖ్యలు, ముఖ్యాంశాలు లేదా సమీక్ష గుర్తులను చేర్చనప్పుడు ఉల్లేఖనాలను తీసివేయండి.</string>
     <string name="help_tip_pdf_annotations_step_2">పేజీని చిత్రంగా మార్చకుండానే గుర్తులు కనిపించేలా ఉల్లేఖనాలను పేజీ కంటెంట్‌లో విలీనం చేయండి.</string>
     <string name="help_tip_pdf_annotations_step_3">ఒరిజినల్ కాపీని ఉంచండి ఎందుకంటే ఉల్లేఖనాలను తీసివేయడం లేదా చదును చేయడం రివర్స్ చేయడం కష్టం.</string>
@@ -3122,7 +3122,7 @@
     <string name="help_tip_scan_cleanup_step_2">కాంట్రాస్ట్‌ను జాగ్రత్తగా పెంచండి, తద్వారా స్టాంపులు, సంతకాలు లేదా పెన్సిల్ గుర్తులను నాశనం చేయకుండా టెక్స్ట్ స్పష్టంగా మారుతుంది.</string>
     <string name="help_tip_scan_cleanup_step_3">పేజీ నిటారుగా మరియు చదవగలిగిన తర్వాత మాత్రమే OCRని అమలు చేయండి, ఆపై ముఖ్యమైన సంఖ్యలను మాన్యువల్‌గా ధృవీకరించండి.</string>
     <string name="help_tip_pdf_optimize_repair_title">PDFలను కుదించండి, గ్రేస్కేల్ లేదా రిపేర్ చేయండి</string>
-    <string name="help_tip_pdf_optimize_repair_subtitle">తేలికైన, ముద్రించదగిన లేదా పునర్నిర్మించిన డాక్యుమెంట్ కాపీల కోసం ఒక-ఫైల్ PDF ఆపరేషన్‌లను ఉపయోగించండి</string>
+    <string name="help_tip_pdf_optimize_repair_subtitle">ఫైల్ పరిమాణాన్ని తగ్గించండి, ముద్రించడానికి PDFలను సిద్ధం చేయండి లేదా పాడైన ఫైల్‌లను రిపేర్ చేయండి</string>
     <string name="help_tip_pdf_optimize_repair_page_title">PDF క్లీనప్ ఆపరేషన్‌ని ఎంచుకోండి</string>
     <string name="help_tip_pdf_optimize_repair_description">PDF సాధనాలు కుదింపు, గ్రేస్కేల్ మార్పిడి మరియు మరమ్మత్తు కోసం ప్రత్యేక కార్యకలాపాలను కలిగి ఉంటాయి. కంప్రెషన్ మరియు గ్రేస్కేల్ ప్రధానంగా ఎంబెడెడ్ ఇమేజ్‌ల ద్వారా పని చేస్తాయి, అయితే మరమ్మత్తు PDF నిర్మాణాన్ని పునర్నిర్మిస్తుంది; వీటిలో ఏదీ ప్రతి డాక్యుమెంట్‌కు హామీనిచ్చే పరిష్కారంగా పరిగణించరాదు.</string>
     <string name="help_tip_pdf_optimize_repair_step_1">డాక్యుమెంట్‌లో ఇమేజ్‌లు మరియు ఫైల్ సైజు విషయాలను షేర్ చేయడం కోసం కంప్రెస్ PDFని ఉపయోగించండి.</string>
@@ -3190,9 +3190,9 @@
     <string name="help_tip_color_library_search_title">రంగు లైబ్రరీని బ్రౌజ్ చేయండి</string>
     <string name="help_tip_color_library_search_subtitle">పేరు లేదా HEX ద్వారా పేరున్న రంగులను శోధించండి మరియు ఇష్టమైన వాటిని ఎగువన ఉంచండి</string>
     <string name="help_tip_color_library_search_page_title">పునర్వినియోగపరచదగిన రంగులను కనుగొనండి</string>
-    <string name="help_tip_color_library_search_description">రంగు లైబ్రరీ పేరు పెట్టబడిన రంగు సేకరణను లోడ్ చేస్తుంది, పేరు ద్వారా క్రమబద్ధీకరిస్తుంది, రంగు పేరు లేదా HEX విలువ ద్వారా ఫిల్టర్ చేస్తుంది మరియు ఇష్టమైన రంగులను నిల్వ చేస్తుంది కాబట్టి ముఖ్యమైన ఎంట్రీలు చేరుకోవడం సులభం. చిత్రం నుండి నమూనా చేయడానికి బదులుగా మీకు నిజమైన పేరున్న రంగు అవసరమైనప్పుడు ఇది ఉపయోగకరంగా ఉంటుంది.</string>
+    <string name="help_tip_color_library_search_description">రంగు సాధనాల్లో, మీ లైబ్రరీకి జోడించడానికి కొత్త రంగుకు పేరు పెట్టండి. తర్వాత పేరు మార్చడానికి, రంగును తెరిచి, పెన్సిల్‌ను నొక్కండి.</string>
     <string name="help_tip_color_library_search_step_1">ఎరుపు, నీలం, స్లేట్ లేదా పుదీనా వంటి కుటుంబం మీకు తెలిసినప్పుడు రంగు పేరుతో శోధించండి.</string>
-    <string name="help_tip_color_library_search_step_2">మీరు ఇప్పటికే సంఖ్యా రంగును కలిగి ఉన్నప్పుడు మరియు సరిపోలే లేదా సమీపంలోని పేరు నమోదులను కనుగొనాలనుకున్నప్పుడు HEX ద్వారా శోధించండి.</string>
+    <string name="help_tip_color_library_search_step_2">సరిపోలే రంగులను కనుగొనడానికి HEX కోడ్ మొత్తం లేదా కొంత భాగాన్ని నమోదు చేయండి.</string>
     <string name="help_tip_color_library_search_step_3">పూర్తి స్క్రీన్‌ని వీక్షించడానికి రంగును నొక్కండి మరియు ఫలితాల ద్వారా స్వైప్ చేయండి. రంగులను లైబ్రరీ పైభాగంలో ఉంచడానికి వాటిని ఇష్టమైనవిగా గుర్తించండి.</string>
     <string name="help_tip_mesh_gradients_collection_title">మెష్ గ్రేడియంట్ సేకరణలను ఉపయోగించండి</string>
     <string name="help_tip_mesh_gradients_collection_subtitle">అందుబాటులో ఉన్న మెష్ గ్రేడియంట్ వనరులను డౌన్‌లోడ్ చేయండి మరియు ఎంచుకున్న చిత్రాలను భాగస్వామ్యం చేయండి</string>
@@ -6154,10 +6154,10 @@
     <string name="help_tip_depth_effects_step_1">AI సాధనాల్లో మీ చిత్రాలను మరియు డెప్త్ మోడల్‌ను ఎంచుకోండి. అవసరమైతే మోడల్‌ను డౌన్‌లోడ్ చేయండి; ఐచ్ఛికంగా అనుకూల డెప్త్ మ్యాప్‌ని ఎంచుకోండి.</string>
     <string name="help_tip_depth_effects_step_2">లోతు ఫలితాన్ని ఎంచుకోండి. డెప్త్ బ్లర్ బ్లర్ స్ట్రెంగ్త్, ఫోకస్ డెప్త్ మరియు ఫోకస్ రేంజ్ అందిస్తుంది; డెప్త్ మాస్క్ లేదా కటౌట్ ఫోకస్ మరియు ఫోకస్ పరిధిని అందిస్తుంది.</string>
     <string name="help_tip_depth_effects_step_3">పరిదృశ్యాన్ని రూపొందించండి, దానిని అసలు దానితో సరిపోల్చండి మరియు సేవ్ చేయడానికి ముందు ప్రభావాన్ని సర్దుబాటు చేయండి. మీకు మ్యాప్ అవసరమైనప్పుడు డెప్త్ మ్యాప్ ఫలితాన్ని ఉపయోగించండి.</string>
-    <string name="help_tip_pdf_compression_subtitle">PDF లోపల చిత్రాల పరిమాణాన్ని తగ్గించండి</string>
-    <string name="help_tip_pdf_compression_description">కుదించు PDF ఎంచుకున్న నాణ్యతలో పొందుపరిచిన చిత్రాలను తిరిగి కంప్రెస్ చేస్తుంది. ఇది KBలో లక్ష్య పరిమాణం కంటే నాణ్యత నియంత్రణను ఉపయోగిస్తుంది; కొన్ని చిత్రాలతో పత్రాలు తక్కువగా కుదించబడవచ్చు.</string>
+    <string name="help_tip_pdf_compression_subtitle">ఇమేజ్ కంప్రెషన్‌తో లేదా లేకుండా PDF ఫైల్ పరిమాణాన్ని తగ్గించండి</string>
+    <string name="help_tip_pdf_compression_description">అసలైన చిత్రాలను ఉంచడానికి లాస్‌లెస్ కంప్రెషన్‌ను ఎంచుకోండి. చిన్న ఫైల్ కోసం, దాన్ని ఆఫ్ చేసి, చిత్ర నాణ్యత మరియు గరిష్ట రిజల్యూషన్‌ని సర్దుబాటు చేయండి.</string>
     <string name="help_tip_pdf_compression_step_1">కంప్రెస్ PDFని తెరిచి, PDFని ఎంచుకోండి. ఇది రక్షించబడితే, అభ్యర్థించినప్పుడు దాని పాస్‌వర్డ్‌ను నమోదు చేయండి.</string>
-    <string name="help_tip_pdf_compression_step_2">నాణ్యతను సర్దుబాటు చేయండి. తక్కువ నాణ్యత చిత్రం పరిమాణాన్ని తగ్గిస్తుంది కానీ స్కాన్ చేసిన పేజీలలోని వచనాన్ని చదవడం కష్టతరం చేస్తుంది.</string>
+    <string name="help_tip_pdf_compression_step_2">నాణ్యత లేదా రిజల్యూషన్‌ను తగ్గించే ముందు స్కాన్ చేసిన పేజీలలోని చిన్న వచనాన్ని తనిఖీ చేయండి.</string>
     <string name="help_tip_pdf_compression_step_3">ప్రాసెస్ చేయబడిన PDFని సేవ్ చేయండి లేదా షేర్ చేయండి మరియు చిన్న వచనం లేదా వివరణాత్మక చిత్రాలతో పేజీని తనిఖీ చేయండి.</string>
     <string name="help_tip_pdf_annotation_cleanup_subtitle">ఎంచుకున్న పేజీల నుండి ఎంచుకున్న ఉల్లేఖన రకాలను తీసివేయండి</string>
     <string name="help_tip_pdf_annotation_cleanup_description">ఉల్లేఖనాలను తీసివేయండి లింక్‌లు, వ్యాఖ్యలు, హైలైట్‌లు, ఆకారాలు మరియు ఫారమ్ ఫీల్డ్‌లను తీసివేయవచ్చు. పేజీ ఎంపిక మరియు ఉల్లేఖన రకాలు తీసివేయబడిన వాటిని నిర్ణయిస్తాయి; ఇది ఏకపక్ష ముద్రిత వచనాన్ని తొలగించదు.</string>
@@ -11219,4 +11219,20 @@
     <string name="pdf_underline_sub">పదాలకు అండర్‌లైన్ చేయండి లేదా వచనం కింద గీత గీయండి</string>
     <string name="pdf_strikethrough_sub">వచనం మధ్యలో గీత గీయండి</string>
     <string name="pdf_markup_text_sub">వచనాన్ని జోడించడానికి లేదా సవరించడానికి నొక్కండి. దాన్ని తరలించడానికి లాగండి</string>
+    <string name="video_preview">వీడియో ప్రివ్యూ</string>
+    <string name="video_preview_sub">వీడియోలను సవరించకుండా బ్రౌజ్ చేయండి మరియు ప్లే చేయండి</string>
+    <string name="video_preview_closing">మీరు ఇప్పుడు ప్రివ్యూను వదిలివేస్తే, మీరు మళ్లీ వీడియోలను జోడించాలి</string>
+    <string name="help_tip_video_preview_step_1">ఒకటి లేదా అంతకంటే ఎక్కువ వీడియోలను ఎంచుకోండి. ప్లేయర్‌ని తెరవడానికి గ్రిడ్‌లోని సూక్ష్మచిత్రాన్ని నొక్కండి.</string>
+    <string name="help_tip_video_preview_step_2">వీడియోలను మార్చడానికి స్వైప్ చేయండి. రెండు వేళ్లతో జూమ్ చేయండి లేదా ముందుకు దాటవేయడానికి స్లయిడర్‌ను తరలించండి. మీరు వీడియోను భాగస్వామ్యం చేయవచ్చు లేదా ఎడిటింగ్ కోసం తెరవవచ్చు.</string>
+    <string name="help_tip_setting_app_icon_description">మీ హోమ్ స్క్రీన్‌పై యాప్ చిహ్నాన్ని మార్చండి</string>
+    <string name="help_tip_setting_app_icon_step_1">పేరు ద్వారా శోధించండి మరియు దానిని ఉపయోగించడానికి చిహ్నాన్ని నొక్కండి.</string>
+    <string name="help_tip_setting_app_icon_step_2">ఇష్టమైన వాటికి జోడించడానికి లేదా ఇష్టమైన వాటి నుండి తీసివేయడానికి చిహ్నాన్ని నొక్కి పట్టుకోండి.</string>
+    <string name="help_tip_setting_storage_usage_description">అందుబాటులో ఉన్న నిల్వ స్థలాన్ని తనిఖీ చేయండి మరియు యాప్ ఎంత స్థలాన్ని ఉపయోగిస్తుందో చూడండి</string>
+    <string name="help_tip_setting_storage_usage_step_1">ప్రతి అంశం పరిమాణాన్ని చూడటానికి వర్గాన్ని విస్తరించండి.</string>
+    <string name="help_tip_setting_storage_usage_step_2">తొలగింపును నిర్ధారించే ముందు ట్రాష్ చిహ్నాన్ని నొక్కండి మరియు అంశం పేరు మరియు పరిమాణాన్ని తనిఖీ చేయండి.</string>
+    <string name="help_tip_pdf_markup_step_1">పేజీలో హైలైట్ చేయాలనుకున్న, కింద గీత గీయాలనుకున్న లేదా మధ్యలో గీత గీయాలనుకున్న పదాలను ఎంచుకోండి.</string>
+    <string name="help_tip_pdf_markup_step_2">వచనాన్ని జోడించడానికి, టెక్స్ట్ సాధనాన్ని ఎంచుకుని, పేజీని నొక్కండి. వచనాన్ని స్థానంలోకి లాగి, PDFని సేవ్ చేయండి.</string>
+    <string name="help_tip_setting_floating_navigation_bar_step">నావిగేషన్ బార్‌ను తిరిగి స్క్రీన్ అంచుకు తరలించడానికి దీన్ని ఆఫ్ చేయండి.</string>
+    <string name="help_tip_setting_compact_settings_step">సంబంధిత సెట్టింగ్‌లను ఒకే గుంపులో ఉంచడానికి దీన్ని ఆన్ చేయండి. మీరు ఇప్పటికీ ఒక్కో సెట్టింగ్‌ను దాని పేరు ద్వారా వెతకవచ్చు.</string>
+    <string name="help_tip_setting_use_gpu_step">మోడల్ నెమ్మదిగా నడుస్తుంటే, GPU త్వరణాన్ని ఆపివేసి, అదే చిత్రాన్ని మళ్లీ ప్రయత్నించండి.</string>
 </resources>

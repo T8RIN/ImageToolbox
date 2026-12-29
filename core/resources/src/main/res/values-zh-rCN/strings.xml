@@ -2696,7 +2696,7 @@
     <string name="help_tip_pdf_annotations_title">PDF注释</string>
     <string name="help_tip_pdf_annotations_subtitle">当查看者以不同方式显示评论和标记时，删除注释或将其拼合</string>
     <string name="help_tip_pdf_annotations_page_title">控制仍然可见的内容</string>
-    <string name="help_tip_pdf_annotations_description">注释可以是注释、突出显示、绘图、表单标记或其他额外的 PDF 对象。有些查看者以不同的方式显示它们，因此删除或拼合它们可以使共享文档更容易预测。</string>
+    <string name="help_tip_pdf_annotations_description">您可以按类型删除批注、高亮标记和绘图，也可以将它们合并到页面内容中。</string>
     <string name="help_tip_pdf_annotations_step_1">当共享副本中不应包含评论、突出显示或审阅标记时，请删除注释。</string>
     <string name="help_tip_pdf_annotations_step_2">拼合注释可保留可见标记，无需将页面转换为图像。</string>
     <string name="help_tip_pdf_annotations_step_3">保留原始副本，因为删除或展平注释可能很难逆转。</string>
@@ -3120,7 +3120,7 @@
     <string name="help_tip_scan_cleanup_step_2">仔细增加对比度，使文本变得更清晰，而不会损坏印章、签名或铅笔标记。</string>
     <string name="help_tip_scan_cleanup_step_3">仅在页面竖直且可读后才运行 OCR，然后手动验证重要数字。</string>
     <string name="help_tip_pdf_optimize_repair_title">压缩、灰度化或修复 PDF</string>
-    <string name="help_tip_pdf_optimize_repair_subtitle">使用单文件 PDF 操作来获得更轻量、可打印或重建的文档副本</string>
+    <string name="help_tip_pdf_optimize_repair_subtitle">减小文件大小、准备 PDF 进行打印或修复损坏的文件</string>
     <string name="help_tip_pdf_optimize_repair_page_title">选择PDF清理操作</string>
     <string name="help_tip_pdf_optimize_repair_description">PDF Tools 包括压缩、灰度转换和修复的单独操作。压缩和灰度主要通过嵌入图像进行工作，而修复则是重建PDF结构；这些都不应被视为对每个文档都有保证的修复。</string>
     <string name="help_tip_pdf_optimize_repair_step_1">当文档包含图像并且文件大小对共享很重要时，请使用压缩 PDF。</string>
@@ -3188,9 +3188,9 @@
     <string name="help_tip_color_library_search_title">浏览颜色库</string>
     <string name="help_tip_color_library_search_subtitle">按名称或十六进制搜索命名颜色并将收藏夹保留在顶部附近</string>
     <string name="help_tip_color_library_search_page_title">查找可重复使用的命名颜色</string>
-    <string name="help_tip_color_library_search_description">颜色库会加载一个按名字命名的颜色集，按名称排序，可以按颜色名或十六进制值来筛选，还能把喜欢的颜色收藏起来，方便重要的颜色随时找到。当你需要一个真正有名字的颜色、而不是从图片里取色时，这功能就很有用。</string>
+    <string name="help_tip_color_library_search_description">在「色彩工具」中为新颜色命名，即可将其添加到色库。要重命名，请打开该颜色并点按铅笔图标。</string>
     <string name="help_tip_color_library_search_step_1">当您知道颜色系列时，可以按颜色名称进行搜索，例如红色、蓝色、石板色或薄荷色。</string>
-    <string name="help_tip_color_library_search_step_2">当您已经有了数字颜色并想要查找匹配或附近的命名条目时，可以通过十六进制进行搜索。</string>
+    <string name="help_tip_color_library_search_step_2">输入全部或部分十六进制代码以查找匹配的颜色。</string>
     <string name="help_tip_color_library_search_step_3">点击一种颜色即可全屏查看并滑动查看结果。将颜色标记为最喜欢的颜色，使它们位于库的顶部。</string>
     <string name="help_tip_mesh_gradients_collection_title">使用网格渐变集</string>
     <string name="help_tip_mesh_gradients_collection_subtitle">下载可用的网格渐变资源并共享选定的图像</string>
@@ -6154,10 +6154,10 @@
     <string name="help_tip_depth_effects_step_1">在 AI 工具中选择图像和深度模型。如果需要，下载模型； （可选）选择自定义深度图。</string>
     <string name="help_tip_depth_effects_step_2">选择深度结果。深度模糊提供模糊强度、焦点深度和焦点范围；深度掩模或切口提供焦点和焦点范围。</string>
     <string name="help_tip_depth_effects_step_3">生成预览，与原始图像进行比较，并在保存前调整效果。当您需要地图本身时，请使用深度图结果。</string>
-    <string name="help_tip_pdf_compression_subtitle">减小 PDF 中图像的大小</string>
-    <string name="help_tip_pdf_compression_description">压缩 PDF 以选定的质量重新压缩嵌入图像。它使用质量控制而不是以 KB 为单位的目标大小；图像较少的文档可能缩小得较小。</string>
+    <string name="help_tip_pdf_compression_subtitle">使用或不使用图像压缩来减小 PDF 文件大小</string>
+    <string name="help_tip_pdf_compression_description">选择无损压缩可保留原始图像。要进一步缩小文件，请关闭该选项，并调整图像质量和最大分辨率。</string>
     <string name="help_tip_pdf_compression_step_1">打开压缩 PDF 并选择 PDF。如果它受到保护，请在要求时输入其密码。</string>
-    <string name="help_tip_pdf_compression_step_2">调整质量。较低的质量可以减小图像尺寸，但可能会使扫描页面内的文本难以阅读。</string>
+    <string name="help_tip_pdf_compression_step_2">在降低质量或分辨率之前检查扫描页面上的小文本。</string>
     <string name="help_tip_pdf_compression_step_3">保存或共享处理后的 PDF 并检查包含小文本或详细图像的页面。</string>
     <string name="help_tip_pdf_annotation_cleanup_subtitle">从选定页面中删除选定的注释类型</string>
     <string name="help_tip_pdf_annotation_cleanup_description">删除注释可以删除链接、注释、突出显示、形状和表单字段。页面选择和注释类型决定删除的内容；它不会删除任意打印的文本。</string>
@@ -11217,4 +11217,20 @@
     <string name="pdf_underline_sub">为词语添加下划线，或在文本下方画线</string>
     <string name="pdf_strikethrough_sub">在文本中间画一条删除线</string>
     <string name="pdf_markup_text_sub">点按以添加或编辑文本，拖动以移动文本</string>
+    <string name="video_preview">视频预览</string>
+    <string name="video_preview_sub">浏览并播放视频，无需编辑</string>
+    <string name="video_preview_closing">现在退出预览，之后需要重新添加视频</string>
+    <string name="help_tip_video_preview_step_1">选择一个或多个视频。点击网格中的缩略图以打开播放器。</string>
+    <string name="help_tip_video_preview_step_2">滑动可切换视频。双指缩放画面，或拖动进度条快进。您可以分享视频或打开视频进行编辑。</string>
+    <string name="help_tip_setting_app_icon_description">更改主屏幕上的应用图标</string>
+    <string name="help_tip_setting_app_icon_step_1">按名称搜索并点击图标即可使用它。</string>
+    <string name="help_tip_setting_app_icon_step_2">按住图标可将其添加到收藏夹或将其从收藏夹中删除。</string>
+    <string name="help_tip_setting_storage_usage_description">查看可用存储空间和应用占用的空间</string>
+    <string name="help_tip_setting_storage_usage_step_1">展开类别以查看每个项目的大小。</string>
+    <string name="help_tip_setting_storage_usage_step_2">点击垃圾桶图标并检查项目名称和大小，然后确认删除。</string>
+    <string name="help_tip_pdf_markup_step_1">选中页面上的文字，即可高亮显示或添加下划线、删除线。</string>
+    <string name="help_tip_pdf_markup_step_2">要添加文本，请选择文本工具并点击页面。将文本拖动到位并保存 PDF。</string>
+    <string name="help_tip_setting_floating_navigation_bar_step">关闭此功能可将导航栏移回屏幕边缘。</string>
+    <string name="help_tip_setting_compact_settings_step">打开此选项可将相关设置分组在一起。您仍然可以按名称搜索各个设置。</string>
+    <string name="help_tip_setting_use_gpu_step">如果模型运行缓慢，请关闭 GPU 加速并再次尝试相同的图像。</string>
 </resources>

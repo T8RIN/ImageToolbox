@@ -2698,7 +2698,7 @@
     <string name="help_tip_pdf_annotations_title">PDF anotace</string>
     <string name="help_tip_pdf_annotations_subtitle">Odstraňte poznámky nebo je srovnejte, když diváci zobrazují komentáře a značky jinak</string>
     <string name="help_tip_pdf_annotations_page_title">Ovládejte, co zůstává viditelné</string>
-    <string name="help_tip_pdf_annotations_description">Anotace mohou být komentáře, zvýraznění, kresby, značky formulářů nebo jiné další objekty PDF. Některé prohlížeče je zobrazují odlišně, takže jejich odstraněním nebo sloučením může být sdílené dokumenty předvídatelnější.</string>
+    <string name="help_tip_pdf_annotations_description">Komentáře, zvýraznění a kresby můžete odstranit podle typu nebo je sloučit, aby se staly součástí stránky.</string>
     <string name="help_tip_pdf_annotations_step_1">Odstraňte anotace, pokud by do sdílené kopie neměly být zahrnuty komentáře, zvýraznění nebo značky recenzí.</string>
     <string name="help_tip_pdf_annotations_step_2">Sloučením anotací s obsahem stránky zachováte viditelné značky bez převodu stránky na obrázek.</string>
     <string name="help_tip_pdf_annotations_step_3">Ponechte si původní kopii, protože odstranění nebo sloučení anotací může být obtížné vrátit zpět.</string>
@@ -3122,7 +3122,7 @@
     <string name="help_tip_scan_cleanup_step_2">Opatrně zvyšujte kontrast, aby byl text jasnější, aniž byste zničili razítka, podpisy nebo značky tužkou.</string>
     <string name="help_tip_scan_cleanup_step_3">OCR spusťte až poté, co je stránka svislá a čitelná, poté ověřte důležitá čísla ručně.</string>
     <string name="help_tip_pdf_optimize_repair_title">Komprimujte, ve stupních šedi nebo opravujte soubory PDF</string>
-    <string name="help_tip_pdf_optimize_repair_subtitle">Použijte operace PDF s jedním souborem pro světlejší, tisknutelné nebo předělané kopie dokumentů</string>
+    <string name="help_tip_pdf_optimize_repair_subtitle">Zmenšete velikost souboru, připravte soubory PDF k tisku nebo opravte poškozené soubory</string>
     <string name="help_tip_pdf_optimize_repair_page_title">Vyberte operaci vyčištění PDF</string>
     <string name="help_tip_pdf_optimize_repair_description">Nástroje PDF obsahují samostatné operace pro kompresi, převod ve stupních šedi a opravu. Komprese a stupně šedi fungují hlavně prostřednictvím vložených obrázků, zatímco oprava přestavuje strukturu PDF; žádný z nich by neměl být považován za zaručenou opravu pro každý dokument.</string>
     <string name="help_tip_pdf_optimize_repair_step_1">Komprimovat PDF použijte, pokud dokument obsahuje obrázky a velikost souboru je důležitá pro sdílení.</string>
@@ -3190,9 +3190,9 @@
     <string name="help_tip_color_library_search_title">Procházet knihovnu barev</string>
     <string name="help_tip_color_library_search_subtitle">Hledejte pojmenované barvy podle názvu nebo HEX a udržujte oblíbené v horní části</string>
     <string name="help_tip_color_library_search_page_title">Najděte opakovaně použitelné pojmenované barvy</string>
-    <string name="help_tip_color_library_search_description">Knihovna barev načte pojmenovanou sbírku barev, seřadí ji podle názvu, filtruje podle názvu barvy nebo HEX hodnoty a ukládá oblíbené barvy, takže důležité položky zůstanou snáze dostupné. Je to užitečné, když potřebujete skutečnou pojmenovanou barvu namísto vzorkování z obrázku.</string>
+    <string name="help_tip_color_library_search_description">V Nástrojích barev pojmenujte novou barvu a přidejte ji do knihovny. Chcete-li ji později přejmenovat, otevřete barvu a klepněte na tužku.</string>
     <string name="help_tip_color_library_search_step_1">Hledejte podle názvu barvy, když znáte rodinu, jako je červená, modrá, břidlicová nebo mátová.</string>
-    <string name="help_tip_color_library_search_step_2">Hledejte podle HEX, pokud již máte číselnou barvu a chcete najít odpovídající nebo blízké pojmenované položky.</string>
+    <string name="help_tip_color_library_search_step_2">Zadejte celý HEX kód nebo jeho část, abyste našli odpovídající barvy.</string>
     <string name="help_tip_color_library_search_step_3">Klepnutím na barvu ji zobrazíte na celé obrazovce a přejeďte prstem po výsledcích. Označte barvy jako oblíbené, aby byly v horní části knihovny.</string>
     <string name="help_tip_mesh_gradients_collection_title">Použijte mřížkové kolekce přechodů</string>
     <string name="help_tip_mesh_gradients_collection_subtitle">Stáhněte si dostupné zdroje síťových přechodů a sdílejte vybrané obrázky</string>
@@ -6154,10 +6154,10 @@
     <string name="help_tip_depth_effects_step_1">Vyberte obrázky a hloubkový model v nástrojích AI. V případě potřeby stáhněte model; volitelně vyberte vlastní hloubkovou mapu.</string>
     <string name="help_tip_depth_effects_step_2">Vyberte výsledek hloubky. Hloubkové rozostření nabízí sílu rozostření, hloubku zaostření a rozsah zaostření; hloubková maska nebo výřez nabízí zaostření a rozsah zaostření.</string>
     <string name="help_tip_depth_effects_step_3">Před uložením vygenerujte náhled, porovnejte jej s originálem a upravte efekt. Použijte výsledek mapy hloubky, když potřebujete samotnou mapu.</string>
-    <string name="help_tip_pdf_compression_subtitle">Zmenšete velikost obrázků uvnitř PDF</string>
-    <string name="help_tip_pdf_compression_description">Komprimovat PDF znovu zkomprimuje vložené obrázky ve vybrané kvalitě. Používá spíše kontrolu kvality než cílovou velikost v KB; dokumenty s malým počtem obrázků se mohou méně zmenšit.</string>
+    <string name="help_tip_pdf_compression_subtitle">Zmenšete velikost souboru PDF s kompresí obrazu nebo bez ní</string>
+    <string name="help_tip_pdf_compression_description">Chcete-li zachovat původní obrázky, zvolte bezeztrátovou kompresi. Pro menší soubor ji vypněte a upravte kvalitu obrázků a maximální rozlišení.</string>
     <string name="help_tip_pdf_compression_step_1">Otevřete Komprimovat PDF a vyberte PDF. Pokud je chráněn, zadejte na požádání jeho heslo.</string>
-    <string name="help_tip_pdf_compression_step_2">Upravte kvalitu. Nižší kvalita může snížit velikost obrázku, ale může být text uvnitř naskenovaných stránek hůře čitelný.</string>
+    <string name="help_tip_pdf_compression_step_2">Před snížením kvality nebo rozlišení zkontrolujte malý text na naskenovaných stránkách.</string>
     <string name="help_tip_pdf_compression_step_3">Uložte nebo sdílejte zpracované PDF a prohlédněte si stránku s malým textem nebo detailními obrázky.</string>
     <string name="help_tip_pdf_annotation_cleanup_subtitle">Odebrat vybrané typy poznámek z vybraných stránek</string>
     <string name="help_tip_pdf_annotation_cleanup_description">Odebrat anotace může odstranit odkazy, komentáře, zvýraznění, tvary a pole formulářů. Výběr stránky a typy poznámek určují, co se odstraní; nesmaže libovolný tištěný text.</string>
@@ -11219,4 +11219,20 @@
     <string name="pdf_underline_sub">Podtrhněte slova nebo nakreslete čáru pod textem</string>
     <string name="pdf_strikethrough_sub">Veďte čáru středem textu</string>
     <string name="pdf_markup_text_sub">Klepnutím přidáte nebo upravíte text, přetažením ho přesunete</string>
+    <string name="video_preview">Náhled videa</string>
+    <string name="video_preview_sub">Procházejte a přehrávejte videa, aniž byste je upravovali</string>
+    <string name="video_preview_closing">Pokud nyní náhled opustíte, budete muset videa přidat znovu</string>
+    <string name="help_tip_video_preview_step_1">Vyberte jedno nebo více videí. Klepnutím na miniaturu v mřížce otevřete přehrávač.</string>
+    <string name="help_tip_video_preview_step_2">Videa přepnete přejetím prstem. Dvěma prsty můžete obraz přiblížit a posuvníkem se přesunout dopředu. Video můžete sdílet nebo otevřít pro úpravy.</string>
+    <string name="help_tip_setting_app_icon_description">Změňte ikonu aplikace na domovské obrazovce</string>
+    <string name="help_tip_setting_app_icon_step_1">Vyhledejte ikonu podle názvu a klepnutím ji použijte.</string>
+    <string name="help_tip_setting_app_icon_step_2">Stisknutím a podržením ikony ji přidáte do oblíbených nebo ji z oblíbených odeberete.</string>
+    <string name="help_tip_setting_storage_usage_description">Zkontrolujte dostupné místo v úložišti a zjistěte, kolik místa aplikace využívá</string>
+    <string name="help_tip_setting_storage_usage_step_1">Rozbalením kategorie zobrazíte velikost každé položky.</string>
+    <string name="help_tip_setting_storage_usage_step_2">Klepněte na ikonu koše a před potvrzením smazání zkontrolujte název a velikost položky.</string>
+    <string name="help_tip_pdf_markup_step_1">Vyberte slova na stránce, která chcete zvýraznit, podtrhnout nebo přeškrtnout.</string>
+    <string name="help_tip_pdf_markup_step_2">Chcete-li přidat text, vyberte textový nástroj a klepněte na stránku. Přetáhněte text na místo a uložte soubor PDF.</string>
+    <string name="help_tip_setting_floating_navigation_bar_step">Vypnutím této možnosti přesunete navigační panel zpět k okraji obrazovky.</string>
+    <string name="help_tip_setting_compact_settings_step">Zapnutím této možnosti seskupíte související nastavení. Jednotlivá nastavení můžete stále vyhledávat podle názvu.</string>
+    <string name="help_tip_setting_use_gpu_step">Pokud model běží pomalu, vypněte akceleraci GPU a zkuste stejný obrázek znovu.</string>
 </resources>

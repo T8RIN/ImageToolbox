@@ -2702,7 +2702,7 @@
     <string name="help_tip_pdf_annotations_title">PDF аннотациялары</string>
     <string name="help_tip_pdf_annotations_subtitle">Көрермендер пікірлер мен белгілерді басқаша көрсеткенде, аннотацияларды алып тастаңыз немесе оларды тегістеңіз</string>
     <string name="help_tip_pdf_annotations_page_title">Көрінетін нәрсені басқарыңыз</string>
-    <string name="help_tip_pdf_annotations_description">Аннотациялар түсініктемелер, ерекшеліктер, сызбалар, пішін белгілері немесе басқа қосымша PDF нысандары болуы мүмкін. Кейбір көрушілер оларды басқаша көрсетеді, сондықтан оларды жою немесе тегістеу ортақ құжаттарды болжауға болады.</string>
+    <string name="help_tip_pdf_annotations_description">Түсініктемелерді, бөлектеулерді және сызбаларды түрі бойынша жоюға немесе оларды беттің бір бөлігі ету үшін тегістеуге болады.</string>
     <string name="help_tip_pdf_annotations_step_1">Түсініктемелер, ерекшеліктер немесе шолу белгілері ортақ көшірмеге қосылмауы керек кезде аннотацияларды алып тастаңыз.</string>
     <string name="help_tip_pdf_annotations_step_2">Бетті кескінге айналдырмай, белгілерді көрінетін күйде сақтау үшін аннотацияларды бетке біріктіріңіз.</string>
     <string name="help_tip_pdf_annotations_step_3">Түпнұсқа көшірмені сақтаңыз, себебі аннотацияларды жою немесе тегістеу кері қайтару қиын болуы мүмкін.</string>
@@ -3132,7 +3132,7 @@
     <string name="help_tip_scan_cleanup_step_2">Мөрлерді, қолтаңбаларды немесе қарындаш белгілерін жоймай мәтін анық болуы үшін контрастты мұқият арттырыңыз.</string>
     <string name="help_tip_scan_cleanup_step_3">Бет тік және оқылатын болғаннан кейін ғана OCR іске қосыңыз, содан кейін маңызды сандарды қолмен тексеріңіз.</string>
     <string name="help_tip_pdf_optimize_repair_title">PDF файлдарын сығу, сұр реңкті өзгерту немесе жөндеу</string>
-    <string name="help_tip_pdf_optimize_repair_subtitle">Жеңілірек, басып шығаруға болатын немесе қайта жасалған құжат көшірмелері үшін бір файлдық PDF операцияларын пайдаланыңыз</string>
+    <string name="help_tip_pdf_optimize_repair_subtitle">Файл өлшемін азайтыңыз, PDF файлдарын басып шығаруға дайындаңыз немесе зақымдалған файлдарды жөндеңіз</string>
     <string name="help_tip_pdf_optimize_repair_page_title">PDF тазалау әрекетін таңдаңыз</string>
     <string name="help_tip_pdf_optimize_repair_description">PDF құралдары қысу, сұр реңкті түрлендіру және жөндеуге арналған бөлек операцияларды қамтиды. Қысу және сұр реңк негізінен ендірілген кескіндер арқылы жұмыс істейді, ал жөндеу PDF құрылымын қайта құрады; бұлардың ешқайсысы әрбір құжат үшін кепілдік берілген түзету ретінде қарастырылмауы керек.</string>
     <string name="help_tip_pdf_optimize_repair_step_1">Құжатта ортақ пайдалану үшін маңызды суреттер мен файл өлшемі болған кезде Compress PDF қолданбасын пайдаланыңыз.</string>
@@ -3200,9 +3200,9 @@
     <string name="help_tip_color_library_search_title">Түстер кітапханасын шолыңыз</string>
     <string name="help_tip_color_library_search_subtitle">Атаулы түстерді аты немесе HEX бойынша іздеңіз және таңдаулыларды жоғарғы жағында ұстаңыз</string>
     <string name="help_tip_color_library_search_page_title">Қайта пайдалануға болатын атаулы түстерді табыңыз</string>
-    <string name="help_tip_color_library_search_description">Түстер кітапханасы атаулы түстер жинағын жүктейді, оны аты бойынша сұрыптайды, түс атауы немесе HEX мәні бойынша сүзеді және маңызды жазбаларға қол жеткізу оңай болуы үшін таңдаулы түстерді сақтайды. Бұл кескіннен үлгі алудың орнына нақты аталған түс қажет болғанда пайдалы.</string>
+    <string name="help_tip_color_library_search_description">Түс құралдары ішінде кітапханаңызға қосу үшін жаңа түске атау беріңіз. Оның атын кейінірек өзгерту үшін түсті ашып, қарындашты түртіңіз.</string>
     <string name="help_tip_color_library_search_step_1">Қызыл, көк, шифер немесе жалбыз сияқты отбасын білетін кезде түс атауы бойынша іздеңіз.</string>
-    <string name="help_tip_color_library_search_step_2">Сандық түс бұрыннан бар болса және сәйкес немесе жақын маңдағы аталған жазбаларды тапқыңыз келсе, HEX бойынша іздеңіз.</string>
+    <string name="help_tip_color_library_search_step_2">Сәйкес түстерді табу үшін HEX кодының барлығын немесе бір бөлігін енгізіңіз.</string>
     <string name="help_tip_color_library_search_step_3">Түсті толық экранда көру үшін түртіңіз және нәтижелер арқылы сырғытыңыз. Кітапхананың жоғарғы жағында сақтау үшін түстерді таңдаулылар ретінде белгілеңіз.</string>
     <string name="help_tip_mesh_gradients_collection_title">Тор градиент жинақтарын пайдаланыңыз</string>
     <string name="help_tip_mesh_gradients_collection_subtitle">Қол жетімді торлы градиент ресурстарын жүктеп алыңыз және таңдалған кескіндерді бөлісіңіз</string>
@@ -6174,10 +6174,10 @@
     <string name="help_tip_depth_effects_step_1">AI құралдарында кескіндер мен тереңдік үлгісін таңдаңыз. Қажет болса, үлгіні жүктеп алыңыз; қосымша тереңдік картасын таңдауға болады.</string>
     <string name="help_tip_depth_effects_step_2">Тереңдік нәтижесін таңдаңыз. Тереңдік бұлыңғырлау бұлыңғырлықты, фокус тереңдігін және фокус ауқымын ұсынады; тереңдік маскасы немесе кесу фокус пен фокус ауқымын ұсынады.</string>
     <string name="help_tip_depth_effects_step_3">Алдын ала қарауды жасаңыз, оны түпнұсқамен салыстырыңыз және сақтау алдында әсерді реттеңіз. Картаның өзі қажет болғанда тереңдік картасының нәтижесін пайдаланыңыз.</string>
-    <string name="help_tip_pdf_compression_subtitle">PDF ішіндегі кескіндердің өлшемін азайтыңыз</string>
-    <string name="help_tip_pdf_compression_description">Compres PDF таңдалған сапа бойынша енгізілген кескіндерді қайта сығымдайды. Ол КБ-дегі мақсатты өлшемнен гөрі сапаны бақылауды пайдаланады; суреттері аз құжаттар азырақ кішірейуі мүмкін.</string>
+    <string name="help_tip_pdf_compression_subtitle">Кескінді қысу арқылы немесе қыспай PDF файлының өлшемін азайтыңыз</string>
+    <string name="help_tip_pdf_compression_description">Түпнұсқа кескіндерді сақтау үшін шығынсыз қысуды таңдаңыз. Кішірек файл үшін оны өшіріп, сурет сапасы мен максималды ажыратымдылықты реттеңіз.</string>
     <string name="help_tip_pdf_compression_step_1">Compress PDF файлын ашып, PDF файлын таңдаңыз. Егер ол қорғалған болса, сұралған кезде оның құпия сөзін енгізіңіз.</string>
-    <string name="help_tip_pdf_compression_step_2">Сапаны реттеу. Төмен сапа кескін өлшемін азайтуы мүмкін, бірақ сканерленген беттердің ішіндегі мәтінді оқуды қиындатады.</string>
+    <string name="help_tip_pdf_compression_step_2">Сапаны немесе ажыратымдылықты төмендетпес бұрын сканерленген беттердегі шағын мәтінді тексеріңіз.</string>
     <string name="help_tip_pdf_compression_step_3">Өңделген PDF файлын сақтаңыз немесе бөлісіңіз және шағын мәтіні немесе егжей-тегжейлі кескіндері бар бетті тексеріңіз.</string>
     <string name="help_tip_pdf_annotation_cleanup_subtitle">Таңдалған беттерден таңдалған аннотация түрлерін алып тастаңыз</string>
     <string name="help_tip_pdf_annotation_cleanup_description">Аннотацияларды жою сілтемелерді, түсініктемелерді, бөлектеулерді, пішіндерді және пішін өрістерін жоя алады. Бет таңдау және аннотация түрлері ненің жойылғанын анықтайды; ол ерікті басылған мәтінді өшірмейді.</string>
@@ -11219,4 +11219,20 @@
     <string name="pdf_underline_sub">Сөздердің астын сызыңыз немесе мәтіннің астына сызық жүргізіңіз</string>
     <string name="pdf_strikethrough_sub">Мәтіннің ортасынан сызық жүргізіңіз</string>
     <string name="pdf_markup_text_sub">Мәтін қосу немесе өңдеу үшін түртіңіз, ал орнын ауыстыру үшін сүйреңіз</string>
+    <string name="video_preview">Бейнені алдын ала қарау</string>
+    <string name="video_preview_sub">Бейнелерді өңдеместен шолыңыз және ойнатыңыз</string>
+    <string name="video_preview_closing">Қазір алдын ала қараудан шықсаңыз, бейнелерді қайта қосу керек болады</string>
+    <string name="help_tip_video_preview_step_1">Бір немесе бірнеше бейнені таңдаңыз. Ойнатқышты ашу үшін тордағы нобайды түртіңіз.</string>
+    <string name="help_tip_video_preview_step_2">Бейнелерді ауыстыру үшін сырғытыңыз. Екі саусақпен үлкейтіңіз немесе алға өту үшін жүгірткіні жылжытыңыз. Бейнені бөлісуге немесе өңдеу үшін ашуға болады.</string>
+    <string name="help_tip_setting_app_icon_description">Негізгі экрандағы қолданба белгішесін өзгертіңіз</string>
+    <string name="help_tip_setting_app_icon_step_1">Аты бойынша іздеп, оны пайдалану үшін белгішені түртіңіз.</string>
+    <string name="help_tip_setting_app_icon_step_2">Таңдаулыларға қосу немесе таңдаулылардан жою үшін белгішені басып тұрыңыз.</string>
+    <string name="help_tip_setting_storage_usage_description">Қолжетімді сақтау орнын тексеріңіз және қолданба қанша орынды пайдаланатынын көріңіз</string>
+    <string name="help_tip_setting_storage_usage_step_1">Әрбір элементтің өлшемін көру үшін санатты кеңейтіңіз.</string>
+    <string name="help_tip_setting_storage_usage_step_2">Себет белгішесін түртіп, жоюды растамас бұрын элементтің атауы мен өлшемін тексеріңіз.</string>
+    <string name="help_tip_pdf_markup_step_1">Беттегі сөздерді бөлектеу, астын сызу немесе үстінен сызу үшін оларды таңдаңыз.</string>
+    <string name="help_tip_pdf_markup_step_2">Мәтін қосу үшін мәтін құралын таңдап, бетті түртіңіз. Мәтінді орнына сүйреңіз және PDF файлын сақтаңыз.</string>
+    <string name="help_tip_setting_floating_navigation_bar_step">Шарлау жолағын экранның шетіне жылжыту үшін оны өшіріңіз.</string>
+    <string name="help_tip_setting_compact_settings_step">Қатысты параметрлерді бірге топтау үшін оны қосыңыз. Жеке параметрлерді аты бойынша іздеуге болады.</string>
+    <string name="help_tip_setting_use_gpu_step">Модель баяу жұмыс істесе, GPU жеделдету функциясын өшіріп, сол кескінді қайталап көріңіз.</string>
 </resources>

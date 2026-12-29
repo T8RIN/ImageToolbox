@@ -2698,7 +2698,7 @@
     <string name="help_tip_pdf_annotations_title">पीडीएफ एनोटेशन</string>
     <string name="help_tip_pdf_annotations_subtitle">जब दर्शक अलग-अलग टिप्पणियाँ और चिह्न दिखाते हैं तो एनोटेशन हटा दें या उन्हें समतल कर दें</string>
     <string name="help_tip_pdf_annotations_page_title">जो दृश्यमान रहता है उसे नियंत्रित करें</string>
-    <string name="help_tip_pdf_annotations_description">एनोटेशन टिप्पणियाँ, हाइलाइट्स, चित्र, फॉर्म चिह्न या अन्य अतिरिक्त पीडीएफ ऑब्जेक्ट हो सकते हैं। कुछ दर्शक उन्हें अलग तरह से प्रदर्शित करते हैं, इसलिए उन्हें हटाने या समतल करने से साझा किए गए दस्तावेज़ अधिक पूर्वानुमानित हो सकते हैं।</string>
+    <string name="help_tip_pdf_annotations_description">आप टिप्पणियों, हाइलाइट्स और रेखाचित्रों को प्रकार के अनुसार हटा सकते हैं या उन्हें पृष्ठ का हिस्सा बनाने के लिए समतल कर सकते हैं।</string>
     <string name="help_tip_pdf_annotations_step_1">जब साझा कॉपी में टिप्पणियाँ, हाइलाइट्स या समीक्षा चिह्न शामिल नहीं किए जाने चाहिए तो एनोटेशन हटा दें।</string>
     <string name="help_tip_pdf_annotations_step_2">एनोटेशन को पेज की सामग्री में मिलाएँ, ताकि पेज को इमेज में बदले बिना भी निशान दिखाई दें।</string>
     <string name="help_tip_pdf_annotations_step_3">एक मूल प्रति रखें क्योंकि एनोटेशन को हटाने या समतल करने से इसे उलटना मुश्किल हो सकता है।</string>
@@ -3122,7 +3122,7 @@
     <string name="help_tip_scan_cleanup_step_2">कंट्रास्ट को सावधानी से बढ़ाएं ताकि स्टांप, हस्ताक्षर या पेंसिल के निशान को नष्ट किए बिना पाठ स्पष्ट हो जाए।</string>
     <string name="help_tip_scan_cleanup_step_3">पृष्ठ सीधा और पढ़ने योग्य होने के बाद ही ओसीआर चलाएं, फिर महत्वपूर्ण संख्याओं को मैन्युअल रूप से सत्यापित करें।</string>
     <string name="help_tip_pdf_optimize_repair_title">पीडीएफ़ को संपीड़ित करें, ग्रेस्केल करें या मरम्मत करें</string>
-    <string name="help_tip_pdf_optimize_repair_subtitle">हल्के, प्रिंट करने योग्य, या पुनर्निर्मित दस्तावेज़ प्रतियों के लिए एक-फ़ाइल पीडीएफ संचालन का उपयोग करें</string>
+    <string name="help_tip_pdf_optimize_repair_subtitle">फ़ाइल का आकार कम करें, मुद्रण के लिए पीडीएफ़ तैयार करें या क्षतिग्रस्त फ़ाइलों की मरम्मत करें</string>
     <string name="help_tip_pdf_optimize_repair_page_title">पीडीएफ क्लीनअप ऑपरेशन चुनें</string>
     <string name="help_tip_pdf_optimize_repair_description">पीडीएफ टूल्स में संपीड़न, ग्रेस्केल रूपांतरण और मरम्मत के लिए अलग-अलग ऑपरेशन शामिल हैं। संपीड़न और ग्रेस्केल मुख्य रूप से एम्बेडेड छवियों के माध्यम से काम करते हैं, जबकि मरम्मत पीडीएफ संरचना का पुनर्निर्माण करती है; इनमें से किसी को भी प्रत्येक दस्तावेज़ के लिए गारंटीशुदा समाधान के रूप में नहीं माना जाना चाहिए।</string>
     <string name="help_tip_pdf_optimize_repair_step_1">जब दस्तावेज़ में छवियाँ हों और फ़ाइल का आकार साझा करने के लिए मायने रखता हो तो कंप्रेस पीडीएफ का उपयोग करें।</string>
@@ -3190,9 +3190,9 @@
     <string name="help_tip_color_library_search_title">रंग लाइब्रेरी ब्राउज़ करें</string>
     <string name="help_tip_color_library_search_subtitle">नामित रंगों को नाम या HEX के आधार पर खोजें और पसंदीदा को शीर्ष के पास रखें</string>
     <string name="help_tip_color_library_search_page_title">पुन: प्रयोज्य नामित रंग खोजें</string>
-    <string name="help_tip_color_library_search_description">कलर लाइब्रेरी एक नामित रंग संग्रह को लोड करती है, इसे नाम के आधार पर क्रमबद्ध करती है, रंग नाम या HEX मान के आधार पर फ़िल्टर करती है, और पसंदीदा रंगों को संग्रहीत करती है ताकि महत्वपूर्ण प्रविष्टियों तक पहुंचना आसान रहे। यह तब उपयोगी होता है जब आपको किसी छवि से नमूना लेने के बजाय वास्तविक नामित रंग की आवश्यकता होती है।</string>
+    <string name="help_tip_color_library_search_description">«रंग उपकरण» में नए रंग को नाम देकर अपनी लाइब्रेरी में जोड़ें। बाद में नाम बदलने के लिए रंग खोलें और पेंसिल पर टैप करें।</string>
     <string name="help_tip_color_library_search_step_1">जब आप परिवार को जानते हों तो रंग के नाम से खोजें, जैसे लाल, नीला, स्लेट, या मिंट।</string>
-    <string name="help_tip_color_library_search_step_2">जब आपके पास पहले से ही एक संख्यात्मक रंग हो और आप मिलान या निकटवर्ती नामित प्रविष्टियाँ ढूंढना चाहते हों तो HEX द्वारा खोजें।</string>
+    <string name="help_tip_color_library_search_step_2">मेल खाते रंग ढूंढने के लिए HEX कोड का संपूर्ण या आंशिक भाग दर्ज करें।</string>
     <string name="help_tip_color_library_search_step_3">किसी रंग को पूर्ण स्क्रीन पर देखने के लिए उस पर टैप करें और परिणामों पर स्वाइप करें। रंगों को लाइब्रेरी में सबसे ऊपर रखने के लिए पसंदीदा के रूप में चिह्नित करें।</string>
     <string name="help_tip_mesh_gradients_collection_title">जाल ढाल संग्रह का प्रयोग करें</string>
     <string name="help_tip_mesh_gradients_collection_subtitle">उपलब्ध मेश ग्रेडिएंट संसाधन डाउनलोड करें और चयनित छवियां साझा करें</string>
@@ -6158,10 +6158,10 @@
     <string name="help_tip_depth_effects_step_1">एआई टूल्स में अपनी छवियां और एक गहराई मॉडल चुनें। यदि आवश्यक हो तो मॉडल डाउनलोड करें; वैकल्पिक रूप से एक कस्टम गहराई मानचित्र चुनें।</string>
     <string name="help_tip_depth_effects_step_2">गहराई परिणाम चुनें. डेप्थ ब्लर ब्लर स्ट्रेंथ, फोकस डेप्थ और फोकस रेंज प्रदान करता है; डेप्थ मास्क या कटआउट फोकस और फोकस रेंज प्रदान करता है।</string>
     <string name="help_tip_depth_effects_step_3">एक पूर्वावलोकन बनाएं, इसकी तुलना मूल से करें और सहेजने से पहले प्रभाव को समायोजित करें। जब आपको मानचित्र की आवश्यकता हो तो गहराई मानचित्र परिणाम का उपयोग करें।</string>
-    <string name="help_tip_pdf_compression_subtitle">पीडीएफ के अंदर छवियों का आकार कम करें</string>
-    <string name="help_tip_pdf_compression_description">संपीड़ित पीडीएफ चयनित गुणवत्ता पर एम्बेडेड छवियों को पुनः संपीड़ित करता है। यह KB में लक्ष्य आकार के बजाय गुणवत्ता नियंत्रण का उपयोग करता है; कम छवियों वाले दस्तावेज़ कम सिकुड़ सकते हैं।</string>
+    <string name="help_tip_pdf_compression_subtitle">छवि संपीड़न के साथ या उसके बिना पीडीएफ फ़ाइल का आकार कम करें</string>
+    <string name="help_tip_pdf_compression_description">मूल छवियाँ बनाए रखने के लिए दोषरहित संपीड़न चुनें। छोटी फ़ाइल के लिए, इसे बंद करें और छवि गुणवत्ता और अधिकतम रिज़ॉल्यूशन समायोजित करें।</string>
     <string name="help_tip_pdf_compression_step_1">कंप्रेस पीडीएफ खोलें और पीडीएफ का चयन करें। यदि यह सुरक्षित है, तो अनुरोध किए जाने पर इसका पासवर्ड दर्ज करें।</string>
-    <string name="help_tip_pdf_compression_step_2">गुणवत्ता समायोजित करें. कम गुणवत्ता से छवि का आकार कम हो सकता है लेकिन स्कैन किए गए पृष्ठों के अंदर के पाठ को पढ़ना कठिन हो सकता है।</string>
+    <string name="help_tip_pdf_compression_step_2">गुणवत्ता या रिज़ॉल्यूशन कम करने से पहले स्कैन किए गए पृष्ठों पर छोटे पाठ की जाँच करें।</string>
     <string name="help_tip_pdf_compression_step_3">संसाधित पीडीएफ को सहेजें या साझा करें और छोटे पाठ या विस्तृत छवियों वाले पृष्ठ का निरीक्षण करें।</string>
     <string name="help_tip_pdf_annotation_cleanup_subtitle">चयनित पृष्ठों से चयनित एनोटेशन प्रकार हटाएँ</string>
     <string name="help_tip_pdf_annotation_cleanup_description">एनोटेशन हटाएं लिंक, टिप्पणियां, हाइलाइट्स, आकार और फॉर्म फ़ील्ड हटा सकते हैं। पृष्ठ चयन और एनोटेशन प्रकार यह निर्धारित करते हैं कि क्या हटाया गया है; यह मनमाने ढंग से मुद्रित पाठ को मिटाता नहीं है।</string>
@@ -11219,4 +11219,20 @@
     <string name="pdf_underline_sub">शब्दों को अंडरलाइन करें या टेक्स्ट के नीचे रेखा खींचें</string>
     <string name="pdf_strikethrough_sub">टेक्स्ट के बीच से एक रेखा खींचें</string>
     <string name="pdf_markup_text_sub">टेक्स्ट जोड़ने या बदलने के लिए टैप करें और उसे खिसकाने के लिए खींचें</string>
+    <string name="video_preview">वीडियो पूर्वावलोकन</string>
+    <string name="video_preview_sub">वीडियो को संपादित किए बिना ब्राउज़ करें और चलाएं</string>
+    <string name="video_preview_closing">यदि आप अभी पूर्वावलोकन छोड़ देते हैं, तो आपको फिर से वीडियो जोड़ने की आवश्यकता होगी</string>
+    <string name="help_tip_video_preview_step_1">एक या अधिक वीडियो चुनें। प्लेयर खोलने के लिए ग्रिड में किसी थंबनेल पर टैप करें।</string>
+    <string name="help_tip_video_preview_step_2">वीडियो बदलने के लिए स्वाइप करें। दो उँगलियों से ज़ूम करें या आगे बढ़ने के लिए स्लाइडर खिसकाएँ। आप वीडियो साझा कर सकते हैं या संपादन के लिए इसे खोल सकते हैं।</string>
+    <string name="help_tip_setting_app_icon_description">अपनी होम स्क्रीन पर ऐप आइकन बदलें</string>
+    <string name="help_tip_setting_app_icon_step_1">नाम से खोजें और किसी आइकन का उपयोग करने के लिए उस पर टैप करें।</string>
+    <string name="help_tip_setting_app_icon_step_2">किसी आइकन को पसंदीदा में जोड़ने या पसंदीदा से हटाने के लिए उसे दबाकर रखें।</string>
+    <string name="help_tip_setting_storage_usage_description">उपलब्ध संग्रहण स्थान की जाँच करें और देखें कि ऐप कितनी जगह का उपयोग करता है</string>
+    <string name="help_tip_setting_storage_usage_step_1">प्रत्येक आइटम का आकार देखने के लिए एक श्रेणी का विस्तार करें।</string>
+    <string name="help_tip_setting_storage_usage_step_2">ट्रैश आइकन टैप करें और हटाने की पुष्टि करने से पहले आइटम का नाम और आकार जांचें।</string>
+    <string name="help_tip_pdf_markup_step_1">पेज पर वे शब्द चुनें जिन्हें आप हाइलाइट करना चाहते हैं या जिनके नीचे या बीच में रेखा खींचना चाहते हैं।</string>
+    <string name="help_tip_pdf_markup_step_2">टेक्स्ट जोड़ने के लिए, टेक्स्ट टूल चुनें और पेज पर टैप करें। टेक्स्ट को उसके स्थान पर खींचें और पीडीएफ को सेव करें।</string>
+    <string name="help_tip_setting_floating_navigation_bar_step">नेविगेशन बार को वापस स्क्रीन के किनारे पर ले जाने के लिए इसे बंद करें।</string>
+    <string name="help_tip_setting_compact_settings_step">मिलती-जुलती सेटिंग्स को एक साथ रखने के लिए यह विकल्प चालू करें। आप अब भी हर सेटिंग को उसके नाम से खोज सकते हैं।</string>
+    <string name="help_tip_setting_use_gpu_step">यदि कोई मॉडल धीमी गति से चलता है, तो GPU त्वरण बंद करें और उसी छवि को फिर से आज़माएँ।</string>
 </resources>

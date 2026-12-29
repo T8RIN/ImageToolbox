@@ -2697,7 +2697,7 @@
     <string name="help_tip_pdf_annotations_title">คำอธิบายประกอบ PDF</string>
     <string name="help_tip_pdf_annotations_subtitle">ลบคำอธิบายประกอบหรือทำให้เรียบลงเมื่อผู้ดูแสดงความคิดเห็นและทำเครื่องหมายแตกต่างออกไป</string>
     <string name="help_tip_pdf_annotations_page_title">ควบคุมสิ่งที่ยังคงมองเห็นได้</string>
-    <string name="help_tip_pdf_annotations_description">คำอธิบายประกอบอาจเป็นความคิดเห็น ไฮไลท์ ภาพวาด เครื่องหมายแบบฟอร์ม หรือวัตถุ PDF พิเศษอื่นๆ ผู้ดูบางคนแสดงเอกสารเหล่านี้แตกต่างออกไป ดังนั้นการลบออกหรือทำให้เอกสารเรียบลงสามารถทำให้เอกสารที่แชร์คาดเดาได้ง่ายขึ้น</string>
+    <string name="help_tip_pdf_annotations_description">คุณลบความคิดเห็น ไฮไลต์ และภาพวาดแยกตามประเภทได้ หรือจะรวมไว้เป็นส่วนหนึ่งของหน้าก็ได้</string>
     <string name="help_tip_pdf_annotations_step_1">ลบคำอธิบายประกอบเมื่อไม่ควรรวมความคิดเห็น ไฮไลต์ หรือเครื่องหมายวิจารณ์ไว้ในสำเนาที่แชร์</string>
     <string name="help_tip_pdf_annotations_step_2">รวมคำอธิบายประกอบเข้ากับเนื้อหาหน้าเพื่อให้เครื่องหมายยังคงปรากฏอยู่โดยไม่ต้องแปลงหน้าเป็นรูปภาพ</string>
     <string name="help_tip_pdf_annotations_step_3">เก็บสำเนาต้นฉบับไว้ เนื่องจากการนำคำอธิบายประกอบออกหรือทำให้ราบเรียบอาจย้อนกลับได้ยาก</string>
@@ -3121,7 +3121,7 @@
     <string name="help_tip_scan_cleanup_step_2">เพิ่มคอนทราสต์อย่างระมัดระวังเพื่อให้ข้อความชัดเจนขึ้นโดยไม่ทำลายตราประทับ ลายเซ็น หรือเครื่องหมายดินสอ</string>
     <string name="help_tip_scan_cleanup_step_3">เรียกใช้ OCR หลังจากที่หน้าตั้งตรงและสามารถอ่านได้เท่านั้น จากนั้นตรวจสอบตัวเลขที่สำคัญด้วยตนเอง</string>
     <string name="help_tip_pdf_optimize_repair_title">บีบอัด ระดับสีเทา หรือซ่อมแซม PDF</string>
-    <string name="help_tip_pdf_optimize_repair_subtitle">ใช้การดำเนินการ PDF ไฟล์เดียวเพื่อให้สำเนาเอกสารมีน้ำหนักเบา พิมพ์ได้ หรือสร้างใหม่</string>
+    <string name="help_tip_pdf_optimize_repair_subtitle">ลดขนาดไฟล์ เตรียม PDF สำหรับการพิมพ์หรือซ่อมแซมไฟล์ที่เสียหาย</string>
     <string name="help_tip_pdf_optimize_repair_page_title">เลือกการดำเนินการล้างข้อมูล PDF</string>
     <string name="help_tip_pdf_optimize_repair_description">เครื่องมือ PDF ประกอบด้วยการดำเนินการแยกต่างหากสำหรับการบีบอัด การแปลงระดับสีเทา และการซ่อมแซม การบีบอัดและระดับสีเทาทำงานผ่านรูปภาพที่ฝังไว้เป็นหลัก ในขณะที่การซ่อมแซมจะสร้างโครงสร้าง PDF ใหม่ สิ่งเหล่านี้ไม่ควรถือเป็นการแก้ไขที่รับประกันสำหรับเอกสารทุกฉบับ</string>
     <string name="help_tip_pdf_optimize_repair_step_1">ใช้บีบอัด PDF เมื่อเอกสารมีรูปภาพและขนาดไฟล์สำคัญสำหรับการแชร์</string>
@@ -3189,9 +3189,9 @@
     <string name="help_tip_color_library_search_title">เรียกดูไลบรารีสี</string>
     <string name="help_tip_color_library_search_subtitle">ค้นหาสีที่มีชื่อตามชื่อหรือ HEX และเก็บรายการโปรดไว้ใกล้ด้านบน</string>
     <string name="help_tip_color_library_search_page_title">ค้นหาสีที่มีชื่อที่นำมาใช้ซ้ำได้</string>
-    <string name="help_tip_color_library_search_description">ไลบรารีสีจะโหลดคอลเลกชันสีที่มีชื่อ จัดเรียงตามชื่อ กรองตามชื่อสีหรือค่า HEX และจัดเก็บสีโปรดเพื่อให้เข้าถึงรายการสำคัญได้ง่ายขึ้น มีประโยชน์เมื่อคุณต้องการสีที่มีชื่อจริง แทนที่จะสุ่มตัวอย่างจากรูปภาพ</string>
+    <string name="help_tip_color_library_search_description">ในเครื่องมือสี ให้ตั้งชื่อสีใหม่เพื่อเพิ่มลงในคลังของคุณ หากต้องการเปลี่ยนชื่อในภายหลัง ให้เปิดสีแล้วแตะดินสอ</string>
     <string name="help_tip_color_library_search_step_1">ค้นหาด้วยชื่อสีเมื่อคุณรู้จักตระกูล เช่น แดง น้ำเงิน ชนวน หรือมิ้นต์</string>
-    <string name="help_tip_color_library_search_step_2">ค้นหาด้วยเลขฐานสิบหกเมื่อคุณมีสีที่เป็นตัวเลขอยู่แล้ว และต้องการค้นหารายการที่ตรงกันหรือใกล้เคียง</string>
+    <string name="help_tip_color_library_search_step_2">ป้อนรหัส HEX ทั้งหมดหรือบางส่วนเพื่อค้นหาสีที่ตรงกัน</string>
     <string name="help_tip_color_library_search_step_3">แตะสีเพื่อดูแบบเต็มหน้าจอและปัดผ่านผลลัพธ์ ทำเครื่องหมายสีเป็นรายการโปรดเพื่อเก็บไว้ใกล้กับด้านบนสุดของไลบรารี</string>
     <string name="help_tip_mesh_gradients_collection_title">ใช้คอลเลกชันการไล่ระดับสีแบบตาข่าย</string>
     <string name="help_tip_mesh_gradients_collection_subtitle">ดาวน์โหลดทรัพยากรการไล่ระดับสีแบบตาข่ายที่มีอยู่และแบ่งปันรูปภาพที่เลือก</string>
@@ -6153,10 +6153,10 @@
     <string name="help_tip_depth_effects_step_1">เลือกรูปภาพและโมเดลเชิงลึกของคุณในเครื่องมือ AI ดาวน์โหลดโมเดลหากจำเป็น เลือกแผนที่ความลึกที่กำหนดเองหรือไม่ก็ได้</string>
     <string name="help_tip_depth_effects_step_2">เลือกผลลัพธ์ความลึก การเบลอเชิงลึกให้ความชัดของความเบลอ ความลึกของโฟกัส และช่วงโฟกัส มาสก์เชิงลึกหรือคัตเอาต์ให้โฟกัสและช่วงโฟกัส</string>
     <string name="help_tip_depth_effects_step_3">สร้างภาพตัวอย่าง เปรียบเทียบกับต้นฉบับ และปรับเอฟเฟ็กต์ก่อนบันทึก ใช้ผลลัพธ์แผนที่เชิงลึกเมื่อคุณต้องการตัวแผนที่เอง</string>
-    <string name="help_tip_pdf_compression_subtitle">ลดขนาดรูปภาพภายใน PDF</string>
-    <string name="help_tip_pdf_compression_description">บีบอัด PDF บีบอัดรูปภาพที่ฝังไว้ใหม่ตามคุณภาพที่เลือก ใช้การควบคุมคุณภาพแทนขนาดเป้าหมายในหน่วย KB; เอกสารที่มีรูปภาพน้อยอาจย่อขนาดน้อยลง</string>
+    <string name="help_tip_pdf_compression_subtitle">ลดขนาดไฟล์ PDF โดยมีหรือไม่มีการบีบอัดรูปภาพ</string>
+    <string name="help_tip_pdf_compression_description">เลือกการบีบอัดแบบไม่สูญเสียข้อมูลเพื่อเก็บภาพต้นฉบับไว้ หากต้องการให้ไฟล์เล็กลง ให้ปิดตัวเลือกนี้แล้วปรับคุณภาพของภาพและความละเอียดสูงสุด</string>
     <string name="help_tip_pdf_compression_step_1">เปิด บีบอัด PDF แล้วเลือก PDF หากมีการป้องกัน ให้ป้อนรหัสผ่านเมื่อมีการร้องขอ</string>
-    <string name="help_tip_pdf_compression_step_2">ปรับคุณภาพ คุณภาพที่ต่ำกว่าสามารถลดขนาดภาพได้ แต่อาจทำให้ข้อความภายในหน้าที่สแกนอ่านยากขึ้น</string>
+    <string name="help_tip_pdf_compression_step_2">ตรวจสอบข้อความขนาดเล็กบนหน้าที่สแกนก่อนที่จะลดคุณภาพหรือความละเอียดลง</string>
     <string name="help_tip_pdf_compression_step_3">บันทึกหรือแชร์ PDF ที่ประมวลผลแล้ว และตรวจสอบหน้าที่มีข้อความขนาดเล็กหรือรูปภาพที่มีรายละเอียด</string>
     <string name="help_tip_pdf_annotation_cleanup_subtitle">ลบประเภทคำอธิบายประกอบที่เลือกออกจากหน้าที่เลือก</string>
     <string name="help_tip_pdf_annotation_cleanup_description">การลบคำอธิบายประกอบสามารถลบลิงก์ ความคิดเห็น ไฮไลท์ รูปร่าง และช่องแบบฟอร์มได้ การเลือกหน้าและประเภทคำอธิบายประกอบจะกำหนดสิ่งที่จะถูกลบ มันไม่ได้ลบข้อความที่พิมพ์โดยพลการ</string>
@@ -11218,4 +11218,20 @@
     <string name="pdf_underline_sub">ขีดเส้นใต้คำหรือลากเส้นใต้ข้อความ</string>
     <string name="pdf_strikethrough_sub">ลากเส้นผ่านกึ่งกลางข้อความ</string>
     <string name="pdf_markup_text_sub">แตะเพื่อเพิ่มหรือแก้ไขข้อความแล้วลากเพื่อย้าย</string>
+    <string name="video_preview">ตัวอย่างวิดีโอ</string>
+    <string name="video_preview_sub">เรียกดูและเล่นวิดีโอโดยไม่ต้องตัดต่อ</string>
+    <string name="video_preview_closing">หากคุณออกจากการแสดงตัวอย่างตอนนี้ คุณจะต้องเพิ่มวิดีโออีกครั้ง</string>
+    <string name="help_tip_video_preview_step_1">เลือกวิดีโออย่างน้อยหนึ่งรายการ แตะภาพขนาดย่อในตารางเพื่อเปิดเครื่องเล่น</string>
+    <string name="help_tip_video_preview_step_2">ปัดเพื่อสลับวิดีโอ ซูมด้วยสองนิ้วหรือเลื่อนแถบเลื่อนเพื่อข้ามไปข้างหน้า คุณสามารถแชร์วิดีโอหรือเปิดเพื่อแก้ไขได้</string>
+    <string name="help_tip_setting_app_icon_description">เปลี่ยนไอคอนแอปบนหน้าจอหลัก</string>
+    <string name="help_tip_setting_app_icon_step_1">ค้นหาตามชื่อแล้วแตะไอคอนเพื่อใช้</string>
+    <string name="help_tip_setting_app_icon_step_2">กดไอคอนค้างไว้เพื่อเพิ่มลงในรายการโปรดหรือลบออกจากรายการโปรด</string>
+    <string name="help_tip_setting_storage_usage_description">ตรวจสอบพื้นที่เก็บข้อมูลที่มีอยู่และดูว่าแอปใช้พื้นที่เท่าใด</string>
+    <string name="help_tip_setting_storage_usage_step_1">ขยายหมวดหมู่เพื่อดูขนาดของแต่ละรายการ</string>
+    <string name="help_tip_setting_storage_usage_step_2">แตะไอคอนถังขยะและตรวจสอบชื่อรายการและขนาดก่อนยืนยันการลบ</string>
+    <string name="help_tip_pdf_markup_step_1">เลือกคำบนหน้าเพื่อเน้น ขีดเส้นใต้ หรือขีดทับ</string>
+    <string name="help_tip_pdf_markup_step_2">หากต้องการเพิ่มข้อความ ให้เลือกเครื่องมือข้อความแล้วแตะหน้า ลากข้อความเข้าที่แล้วบันทึก PDF</string>
+    <string name="help_tip_setting_floating_navigation_bar_step">ปิดตัวเลือกนี้เพื่อย้ายแถบนำทางกลับไปที่ขอบหน้าจอ</string>
+    <string name="help_tip_setting_compact_settings_step">เปิดสิ่งนี้เพื่อจัดกลุ่มการตั้งค่าที่เกี่ยวข้องเข้าด้วยกัน คุณยังคงค้นหาการตั้งค่าแต่ละรายการตามชื่อได้</string>
+    <string name="help_tip_setting_use_gpu_step">หากโมเดลทำงานช้า ให้ปิดการเร่ง GPU แล้วลองใช้รูปภาพเดิมอีกครั้ง</string>
 </resources>

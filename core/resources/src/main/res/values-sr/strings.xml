@@ -2697,7 +2697,7 @@
     <string name="help_tip_pdf_annotations_title">ПДФ напомене</string>
     <string name="help_tip_pdf_annotations_subtitle">Уклоните напомене или их поравнајте када гледаоци другачије приказују коментаре и ознаке</string>
     <string name="help_tip_pdf_annotations_page_title">Контролишите оно што остаје видљиво</string>
-    <string name="help_tip_pdf_annotations_description">Напомене могу бити коментари, истакнути делови, цртежи, ознаке обрасца или други додатни ПДФ објекти. Неки гледаоци их приказују другачије, тако да њихово уклањање или изравнавање може учинити дељене документе предвидљивијим.</string>
+    <string name="help_tip_pdf_annotations_description">Коментаре, истакнуте делове текста и цртеже можете уклонити по типу или их спојити са садржајем странице.</string>
     <string name="help_tip_pdf_annotations_step_1">Уклоните напомене када коментари, истакнути делови или ознаке рецензије не треба да буду укључени у дељену копију.</string>
     <string name="help_tip_pdf_annotations_step_2">Спојите напомене са садржајем странице да би ознаке остале видљиве без претварања странице у слику.</string>
     <string name="help_tip_pdf_annotations_step_3">Задржите оригиналну копију јер уклањање или изравнавање напомена може бити тешко поништити.</string>
@@ -3121,7 +3121,7 @@
     <string name="help_tip_scan_cleanup_step_2">Пажљиво повећавајте контраст како би текст постао јаснији без уништавања печата, потписа или трагова оловком.</string>
     <string name="help_tip_scan_cleanup_step_3">Покрените ОЦР само након што је страница усправна и читљива, а затим ручно проверите важне бројеве.</string>
     <string name="help_tip_pdf_optimize_repair_title">Компримујте, сиве боје или поправите ПДФ-ове</string>
-    <string name="help_tip_pdf_optimize_repair_subtitle">Користите ПДФ операције са једном датотеком за лакше копије докумената, за штампање или преправљене копије докумената</string>
+    <string name="help_tip_pdf_optimize_repair_subtitle">Смањите величину датотеке, припремите ПДФ-ове за штампање или поправите оштећене датотеке</string>
     <string name="help_tip_pdf_optimize_repair_page_title">Изаберите операцију чишћења ПДФ-а</string>
     <string name="help_tip_pdf_optimize_repair_description">ПДФ Алати укључују одвојене операције за компресију, конверзију сивих тонова и поправку. Компресија и сиве нијансе раде углавном преко уграђених слика, док поправка обнавља структуру ПДФ-а; ништа од овога не треба третирати као гарантовано решење за сваки документ.</string>
     <string name="help_tip_pdf_optimize_repair_step_1">Користите Цомпресс ПДФ када документ садржи слике и величина датотеке је битна за дељење.</string>
@@ -3189,9 +3189,9 @@
     <string name="help_tip_color_library_search_title">Прегледајте библиотеку боја</string>
     <string name="help_tip_color_library_search_subtitle">Претражујте именоване боје по имену или ХЕКС и држите омиљене при врху</string>
     <string name="help_tip_color_library_search_page_title">Пронађите именоване боје за вишекратну употребу</string>
-    <string name="help_tip_color_library_search_description">Библиотека боја учитава именовану колекцију боја, сортира је по имену, филтрира према називу боје или ХЕКС вредности и складишти омиљене боје како би важни уноси били лакше доступни. Корисно је када вам је потребна права именована боја уместо узорковања са слике.</string>
+    <string name="help_tip_color_library_search_description">У алаткама за боје дајте новој боји име да бисте је додали у своју библиотеку. Да бисте је касније преименовали, отворите боју и додирните оловку.</string>
     <string name="help_tip_color_library_search_step_1">Претражујте по имену боје када знате породицу, као што је црвена, плава, шкриљаста или мента.</string>
-    <string name="help_tip_color_library_search_step_2">Претражујте по ХЕКС-у када већ имате нумеричку боју и желите да пронађете одговарајуће или оближње именоване уносе.</string>
+    <string name="help_tip_color_library_search_step_2">Унесите цео HEX код или његов део да бисте пронашли одговарајуће боје.</string>
     <string name="help_tip_color_library_search_step_3">Додирните боју да бисте је видели преко целог екрана и превуците кроз резултате. Означите боје као омиљене да бисте их држали при врху библиотеке.</string>
     <string name="help_tip_mesh_gradients_collection_title">Користите колекције градијената мреже</string>
     <string name="help_tip_mesh_gradients_collection_subtitle">Преузмите доступне ресурсе мрежног градијента и делите изабране слике</string>
@@ -6153,10 +6153,10 @@
     <string name="help_tip_depth_effects_step_1">Изаберите своје слике и модел дубине у АИ алатима. Преузмите модел ако је потребно; опционо изаберите прилагођену мапу дубине.</string>
     <string name="help_tip_depth_effects_step_2">Изаберите резултат дубине. Дубинско замућење нуди снагу замућења, дубину фокуса и опсег фокуса; дубинска маска или изрез нуди фокус и опсег фокуса.</string>
     <string name="help_tip_depth_effects_step_3">Генеришите преглед, упоредите га са оригиналом и прилагодите ефекат пре чувања. Користите резултат мапе дубине када вам је потребна сама мапа.</string>
-    <string name="help_tip_pdf_compression_subtitle">Смањите величину слика унутар ПДФ-а</string>
-    <string name="help_tip_pdf_compression_description">Цомпресс ПДФ поново компресује уграђене слике у изабраном квалитету. Користи контролу квалитета, а не циљну величину у КБ; документи са мало слика могу се мање скупити.</string>
+    <string name="help_tip_pdf_compression_subtitle">Смањите величину ПДФ датотеке са или без компресије слике</string>
+    <string name="help_tip_pdf_compression_description">Изаберите компресију без губитака да бисте задржали оригиналне слике. За мању датотеку искључите је и подесите квалитет слике и максималну резолуцију.</string>
     <string name="help_tip_pdf_compression_step_1">Отворите Цомпресс ПДФ и изаберите ПДФ. Ако је заштићен, унесите његову лозинку када се то затражи.</string>
-    <string name="help_tip_pdf_compression_step_2">Подесите квалитет. Нижи квалитет може смањити величину слике, али може отежати читање текста унутар скенираних страница.</string>
+    <string name="help_tip_pdf_compression_step_2">Проверите мали текст на скенираним страницама пре него што смањите квалитет или резолуцију.</string>
     <string name="help_tip_pdf_compression_step_3">Сачувајте или делите обрађени ПДФ и прегледајте страницу са малим текстом или детаљним сликама.</string>
     <string name="help_tip_pdf_annotation_cleanup_subtitle">Уклоните изабране типове напомена са изабраних страница</string>
     <string name="help_tip_pdf_annotation_cleanup_description">Уклањање напомена може уклонити везе, коментаре, истакнуте ставке, облике и поља обрасца. Избор страница и типови напомена одређују шта се уклања; не брише произвољан штампани текст.</string>
@@ -11218,4 +11218,20 @@
     <string name="pdf_underline_sub">Подвуците речи или нацртајте линију испод текста</string>
     <string name="pdf_strikethrough_sub">Повуците линију кроз средину текста</string>
     <string name="pdf_markup_text_sub">Додирните да бисте додали или изменили текст, а затим га превуците да бисте га преместили</string>
+    <string name="video_preview">Преглед видео записа</string>
+    <string name="video_preview_sub">Прегледајте и репродукујте видео записе без уређивања</string>
+    <string name="video_preview_closing">Ако сада напустите преглед, мораћете поново да додате видео записе</string>
+    <string name="help_tip_video_preview_step_1">Изаберите један или више видео снимака. Додирните сличицу у мрежи да бисте отворили плејер.</string>
+    <string name="help_tip_video_preview_step_2">Превуците да бисте променили видео записе. Зумирајте са два прста или померите клизач да бисте прескочили унапред. Можете да делите видео или га отворите за уређивање.</string>
+    <string name="help_tip_setting_app_icon_description">Промените икону апликације на почетном екрану</string>
+    <string name="help_tip_setting_app_icon_step_1">Претражите по имену и додирните икону да бисте је користили.</string>
+    <string name="help_tip_setting_app_icon_step_2">Притисните и држите икону да бисте је додали у омиљене или је уклонили из омиљених.</string>
+    <string name="help_tip_setting_storage_usage_description">Проверите расположиви простор за складиштење и видите колико простора користи апликација</string>
+    <string name="help_tip_setting_storage_usage_step_1">Проширите категорију да бисте видели величину сваке ставке.</string>
+    <string name="help_tip_setting_storage_usage_step_2">Додирните икону корпе и проверите назив и величину ставке пре него што потврдите брисање.</string>
+    <string name="help_tip_pdf_markup_step_1">Изаберите речи на страници да бисте их истакли, подвукли или прецртали.</string>
+    <string name="help_tip_pdf_markup_step_2">Да бисте додали текст, изаберите алатку за текст и додирните страницу. Превуците текст на место и сачувајте ПДФ.</string>
+    <string name="help_tip_setting_floating_navigation_bar_step">Искључите ово да бисте померили траку за навигацију назад на ивицу екрана.</string>
+    <string name="help_tip_setting_compact_settings_step">Укључите ово да бисте заједно груписали повезана подешавања. И даље можете тражити појединачна подешавања по имену.</string>
+    <string name="help_tip_setting_use_gpu_step">Ако модел ради споро, искључите ГПУ убрзање и покушајте поново са истом сликом.</string>
 </resources>

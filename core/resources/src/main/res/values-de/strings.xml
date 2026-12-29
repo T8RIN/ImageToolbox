@@ -2697,7 +2697,7 @@
     <string name="help_tip_pdf_annotations_title">PDF-Anmerkungen</string>
     <string name="help_tip_pdf_annotations_subtitle">Entfernen Sie Anmerkungen oder reduzieren Sie sie, wenn Betrachter Kommentare und Markierungen unterschiedlich anzeigen</string>
     <string name="help_tip_pdf_annotations_page_title">Kontrollieren Sie, was sichtbar bleibt</string>
-    <string name="help_tip_pdf_annotations_description">Anmerkungen können Kommentare, Hervorhebungen, Zeichnungen, Formularmarkierungen oder andere zusätzliche PDF-Objekte sein. Bei manchen Betrachtern werden sie anders angezeigt, sodass das Entfernen oder Reduzieren geteilter Dokumente die Vorhersehbarkeit gemeinsamer Dokumente erhöhen kann.</string>
+    <string name="help_tip_pdf_annotations_description">Sie können Kommentare, Hervorhebungen und Zeichnungen nach Typ entfernen oder fest in die Seite einbetten.</string>
     <string name="help_tip_pdf_annotations_step_1">Entfernen Sie Anmerkungen, wenn Kommentare, Hervorhebungen oder Bewertungsmarkierungen nicht in der freigegebenen Kopie enthalten sein sollen.</string>
     <string name="help_tip_pdf_annotations_step_2">Betten Sie Anmerkungen in den Seiteninhalt ein, damit Markierungen sichtbar bleiben, ohne die Seite in ein Bild umzuwandeln.</string>
     <string name="help_tip_pdf_annotations_step_3">Behalten Sie eine Originalkopie, da sich das Entfernen oder Reduzieren von Anmerkungen nur schwer rückgängig machen lässt.</string>
@@ -3121,7 +3121,7 @@
     <string name="help_tip_scan_cleanup_step_2">Erhöhen Sie den Kontrast vorsichtig, damit der Text klarer wird, ohne Stempel, Unterschriften oder Bleistiftmarkierungen zu zerstören.</string>
     <string name="help_tip_scan_cleanup_step_3">Führen Sie OCR erst aus, wenn die Seite aufrecht und lesbar ist, und überprüfen Sie dann wichtige Zahlen manuell.</string>
     <string name="help_tip_pdf_optimize_repair_title">Komprimieren, Graustufen oder Reparieren von PDFs</string>
-    <string name="help_tip_pdf_optimize_repair_subtitle">Verwenden Sie PDF-Vorgänge mit nur einer Datei für leichtere, druckbare oder neu erstellte Dokumentkopien</string>
+    <string name="help_tip_pdf_optimize_repair_subtitle">Reduzieren Sie die Dateigröße, bereiten Sie PDFs für den Druck vor oder reparieren Sie beschädigte Dateien</string>
     <string name="help_tip_pdf_optimize_repair_page_title">Wählen Sie den PDF-Bereinigungsvorgang aus</string>
     <string name="help_tip_pdf_optimize_repair_description">PDF Tools umfasst separate Vorgänge für Komprimierung, Graustufenkonvertierung und Reparatur. Komprimierung und Graustufen funktionieren hauptsächlich über eingebettete Bilder, während die Reparatur die PDF-Struktur neu aufbaut; Nichts davon sollte als garantierte Lösung für jedes Dokument angesehen werden.</string>
     <string name="help_tip_pdf_optimize_repair_step_1">Verwenden Sie „PDF komprimieren“, wenn das Dokument Bilder enthält und die Dateigröße für die Weitergabe wichtig ist.</string>
@@ -3188,9 +3188,9 @@
     <string name="help_tip_color_library_search_title">Durchsuchen Sie die Farbbibliothek</string>
     <string name="help_tip_color_library_search_subtitle">Suchen Sie benannte Farben nach Namen oder HEX und behalten Sie die Favoriten ganz oben bei</string>
     <string name="help_tip_color_library_search_page_title">Finden Sie wiederverwendbare benannte Farben</string>
-    <string name="help_tip_color_library_search_description">Die Farbbibliothek lädt eine benannte Farbsammlung, sortiert sie nach Namen, filtert nach Farbnamen oder HEX-Wert und speichert Lieblingsfarben, damit wichtige Einträge leichter zu erreichen sind. Dies ist nützlich, wenn Sie eine tatsächlich benannte Farbe benötigen, anstatt sie aus einem Bild abzutasten.</string>
+    <string name="help_tip_color_library_search_description">Geben Sie einer neuen Farbe unter „Farb Tools“ einen Namen, um sie zur Bibliothek hinzuzufügen. Um sie später umzubenennen, öffnen Sie die Farbe und tippen Sie auf den Stift.</string>
     <string name="help_tip_color_library_search_step_1">Suchen Sie nach einem Farbnamen, wenn Sie die Familie kennen, z. B. Rot, Blau, Schiefer oder Minze.</string>
-    <string name="help_tip_color_library_search_step_2">Suchen Sie nach HEX, wenn Sie bereits über eine numerische Farbe verfügen und übereinstimmende oder in der Nähe befindliche benannte Einträge finden möchten.</string>
+    <string name="help_tip_color_library_search_step_2">Geben Sie einen HEX-Code ganz oder teilweise ein, um passende Farben zu finden.</string>
     <string name="help_tip_color_library_search_step_3">Tippen Sie auf eine Farbe, um sie im Vollbildmodus anzuzeigen, und wischen Sie durch die Ergebnisse. Markieren Sie Farben als Favoriten, um sie oben in der Bibliothek zu behalten.</string>
     <string name="help_tip_mesh_gradients_collection_title">Verwenden Sie Mesh-Verlaufssammlungen</string>
     <string name="help_tip_mesh_gradients_collection_subtitle">Laden Sie verfügbare Mesh-Verlaufsressourcen herunter und teilen Sie ausgewählte Bilder</string>
@@ -6151,10 +6151,10 @@
     <string name="help_tip_depth_effects_step_1">Wählen Sie Ihre Bilder und ein Tiefenmodell in AI Tools aus. Laden Sie das Modell bei Bedarf herunter. Wählen Sie optional eine benutzerdefinierte Tiefenkarte aus.</string>
     <string name="help_tip_depth_effects_step_2">Wählen Sie das Tiefenergebnis. Tiefenunschärfe bietet Unschärfestärke, Fokustiefe und Fokusbereich; Eine Tiefenmaske oder ein Ausschnitt bietet Fokus und Fokusbereich.</string>
     <string name="help_tip_depth_effects_step_3">Erstellen Sie eine Vorschau, vergleichen Sie sie mit dem Original und passen Sie den Effekt vor dem Speichern an. Verwenden Sie das Ergebnis der Tiefenkarte, wenn Sie die Karte selbst benötigen.</string>
-    <string name="help_tip_pdf_compression_subtitle">Reduzieren Sie die Größe von Bildern in einem PDF</string>
-    <string name="help_tip_pdf_compression_description">„PDF komprimieren“ komprimiert eingebettete Bilder erneut in der ausgewählten Qualität. Es verwendet eine Qualitätskontrolle statt einer Zielgröße in KB; Dokumente mit wenigen Bildern werden möglicherweise weniger stark verkleinert.</string>
+    <string name="help_tip_pdf_compression_subtitle">Reduzieren Sie die PDF-Dateigröße mit oder ohne Bildkomprimierung</string>
+    <string name="help_tip_pdf_compression_description">Wählen Sie die verlustfreie Komprimierung, um die Originalbilder beizubehalten. Für eine kleinere Datei deaktivieren Sie diese Option und passen die Bildqualität und die maximale Auflösung an.</string>
     <string name="help_tip_pdf_compression_step_1">Öffnen Sie „PDF komprimieren“ und wählen Sie das PDF aus. Wenn es geschützt ist, geben Sie bei Aufforderung das Passwort ein.</string>
-    <string name="help_tip_pdf_compression_step_2">Passen Sie die Qualität an. Eine geringere Qualität kann die Bildgröße verringern, aber möglicherweise auch dazu führen, dass Text auf gescannten Seiten schwerer zu lesen ist.</string>
+    <string name="help_tip_pdf_compression_step_2">Überprüfen Sie kleinen Text auf gescannten Seiten, bevor Sie die Qualität oder Auflösung verringern.</string>
     <string name="help_tip_pdf_compression_step_3">Speichern oder teilen Sie das verarbeitete PDF und prüfen Sie eine Seite mit kleinem Text oder detaillierten Bildern.</string>
     <string name="help_tip_pdf_annotation_cleanup_subtitle">Entfernen Sie ausgewählte Anmerkungstypen von ausgewählten Seiten</string>
     <string name="help_tip_pdf_annotation_cleanup_description">Mit „Anmerkungen entfernen“ können Links, Kommentare, Hervorhebungen, Formen und Formularfelder entfernt werden. Seitenauswahl und Anmerkungstypen bestimmen, was entfernt wird; Es löscht keinen beliebigen gedruckten Text.</string>
@@ -11216,4 +11216,20 @@
     <string name="pdf_underline_sub">Unterstreichen Sie Wörter oder zeichnen Sie eine Linie unter dem Text</string>
     <string name="pdf_strikethrough_sub">Zeichnen Sie eine Linie durch die Mitte des Textes</string>
     <string name="pdf_markup_text_sub">Tippen Sie, um Text hinzuzufügen oder zu bearbeiten. Ziehen Sie den Text, um ihn zu verschieben</string>
+    <string name="video_preview">Videovorschau</string>
+    <string name="video_preview_sub">Videos durchsehen und abspielen, ohne sie zu bearbeiten</string>
+    <string name="video_preview_closing">Wenn Sie die Vorschau jetzt verlassen, müssen Sie die Videos erneut hinzufügen</string>
+    <string name="help_tip_video_preview_step_1">Wählen Sie ein oder mehrere Videos aus. Tippen Sie auf eine Miniaturansicht im Raster, um den Player zu öffnen.</string>
+    <string name="help_tip_video_preview_step_2">Wischen Sie, um zwischen Videos zu wechseln. Zoomen Sie mit zwei Fingern oder bewegen Sie den Schieberegler, um vorwärts zu springen. Sie können das Video teilen oder zur Bearbeitung öffnen.</string>
+    <string name="help_tip_setting_app_icon_description">Ändern Sie das App-Symbol auf Ihrem Startbildschirm</string>
+    <string name="help_tip_setting_app_icon_step_1">Suchen Sie nach Namen und tippen Sie auf ein Symbol, um es zu verwenden.</string>
+    <string name="help_tip_setting_app_icon_step_2">Halten Sie ein Symbol gedrückt, um es zu den Favoriten hinzuzufügen oder aus den Favoriten zu entfernen.</string>
+    <string name="help_tip_setting_storage_usage_description">Überprüfen Sie den verfügbaren Speicherplatz und sehen Sie, wie viel Speicherplatz die App verbraucht</string>
+    <string name="help_tip_setting_storage_usage_step_1">Erweitern Sie eine Kategorie, um die Größe jedes Elements anzuzeigen.</string>
+    <string name="help_tip_setting_storage_usage_step_2">Tippen Sie auf das Papierkorbsymbol und überprüfen Sie den Namen und die Größe des Elements, bevor Sie den Löschvorgang bestätigen.</string>
+    <string name="help_tip_pdf_markup_step_1">Wählen Sie Wörter auf der Seite aus, um sie hervorzuheben, zu unterstreichen oder durchzustreichen.</string>
+    <string name="help_tip_pdf_markup_step_2">Um Text hinzuzufügen, wählen Sie das Textwerkzeug aus und tippen Sie auf die Seite. Ziehen Sie den Text an die richtige Stelle und speichern Sie das PDF.</string>
+    <string name="help_tip_setting_floating_navigation_bar_step">Deaktivieren Sie diese Option, um die Navigationsleiste wieder an den Bildschirmrand zu verschieben.</string>
+    <string name="help_tip_setting_compact_settings_step">Aktivieren Sie diese Option, um verwandte Einstellungen zu gruppieren. Die Suche nach dem Namen einer Einstellung ist weiterhin möglich.</string>
+    <string name="help_tip_setting_use_gpu_step">Wenn ein Modell langsam läuft, schalten Sie die GPU-Beschleunigung aus und versuchen Sie es erneut mit demselben Bild.</string>
 </resources>

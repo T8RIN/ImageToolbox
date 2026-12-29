@@ -2698,7 +2698,7 @@
     <string name="help_tip_pdf_annotations_title">Mga anotasyong PDF</string>
     <string name="help_tip_pdf_annotations_subtitle">Alisin ang mga anotasyon o i-flat ang mga ito kapag ang mga manonood ay nagpapakita ng mga komento at mga marka nang iba</string>
     <string name="help_tip_pdf_annotations_page_title">Kontrolin kung ano ang nananatiling nakikita</string>
-    <string name="help_tip_pdf_annotations_description">Ang mga anotasyon ay maaaring mga komento, mga highlight, mga guhit, mga marka ng form, o iba pang mga karagdagang PDF na bagay. Ang ilang mga manonood ay nagpapakita ng mga ito nang iba, kaya ang pag-alis o pag-flatte sa mga ito ay maaaring gawing mas predictable ang mga nakabahaging dokumento.</string>
+    <string name="help_tip_pdf_annotations_description">Maaari mong alisin ang mga komento, mga highlight at mga guhit ayon sa uri o i-flat ang mga ito upang gawin silang bahagi ng pahina.</string>
     <string name="help_tip_pdf_annotations_step_1">Alisin ang mga anotasyon kapag ang mga komento, highlight, o marka ng pagsusuri ay hindi dapat isama sa nakabahaging kopya.</string>
     <string name="help_tip_pdf_annotations_step_2">I-flatten ang mga anotasyon upang panatilihing nakikita ang mga marka nang hindi ginagawang larawan ang pahina.</string>
     <string name="help_tip_pdf_annotations_step_3">Panatilihin ang isang orihinal na kopya dahil ang pag-alis o pag-flatte ng mga anotasyon ay maaaring mahirap ibalik.</string>
@@ -3122,7 +3122,7 @@
     <string name="help_tip_scan_cleanup_step_2">Maingat na dagdagan ang contrast upang maging mas malinaw ang text nang hindi sinisira ang mga selyo, lagda, o mga marka ng lapis.</string>
     <string name="help_tip_scan_cleanup_step_3">Patakbuhin lamang ang OCR pagkatapos na patayo at nababasa ang page, pagkatapos ay manu-manong i-verify ang mahahalagang numero.</string>
     <string name="help_tip_pdf_optimize_repair_title">I-compress, grayscale, o ayusin ang mga PDF</string>
-    <string name="help_tip_pdf_optimize_repair_subtitle">Gumamit ng mga one-file na PDF operation para sa mas magaan, napi-print, o muling itinayong mga kopya ng dokumento</string>
+    <string name="help_tip_pdf_optimize_repair_subtitle">Bawasan ang laki ng file, ihanda ang mga PDF para sa pag-print o ayusin ang mga nasirang file</string>
     <string name="help_tip_pdf_optimize_repair_page_title">Piliin ang PDF cleanup operation</string>
     <string name="help_tip_pdf_optimize_repair_description">Kasama sa PDF Tools ang magkakahiwalay na operasyon para sa compression, grayscale na conversion, at repair. Ang compression at grayscale ay pangunahing gumagana sa pamamagitan ng mga naka-embed na larawan, habang ang pag-aayos ay muling itinatayo ang PDF structure; wala sa mga ito ang dapat ituring bilang isang garantisadong pag-aayos para sa bawat dokumento.</string>
     <string name="help_tip_pdf_optimize_repair_step_1">Gamitin ang Compress PDF kapag ang dokumento ay naglalaman ng mga larawan at ang laki ng file ay mahalaga para sa pagbabahagi.</string>
@@ -3190,9 +3190,9 @@
     <string name="help_tip_color_library_search_title">I-browse ang library ng kulay</string>
     <string name="help_tip_color_library_search_subtitle">Maghanap ng mga pinangalanang kulay ayon sa pangalan o HEX at panatilihing malapit sa itaas ang mga paborito</string>
     <string name="help_tip_color_library_search_page_title">Maghanap ng mga reusable na pinangalanang mga kulay</string>
-    <string name="help_tip_color_library_search_description">Naglo-load ang Color Library ng pinangalanang koleksyon ng kulay, pinag-uuri-uriin ito ayon sa pangalan, sinasala ayon sa pangalan ng kulay o halaga ng HEX, at nag-iimbak ng mga paboritong kulay upang manatiling mas madaling maabot ang mahahalagang entry. Ito ay kapaki-pakinabang kapag kailangan mo ng isang tunay na pinangalanang kulay sa halip na sampling mula sa isang imahe.</string>
+    <string name="help_tip_color_library_search_description">Sa Mga Tool sa Kulay, pangalanan ang bagong kulay para idagdag ito sa iyong library. Para palitan ang pangalan nito sa ibang pagkakataon, buksan ang kulay at i-tap ang lapis.</string>
     <string name="help_tip_color_library_search_step_1">Maghanap ayon sa pangalan ng kulay kapag kilala mo ang pamilya, gaya ng pula, asul, slate, o mint.</string>
-    <string name="help_tip_color_library_search_step_2">Maghanap sa pamamagitan ng HEX kapag mayroon ka nang numeric na kulay at gusto mong makahanap ng katugma o malapit na pinangalanang mga entry.</string>
+    <string name="help_tip_color_library_search_step_2">Ilagay ang lahat o bahagi ng isang HEX code upang makahanap ng mga tugmang kulay.</string>
     <string name="help_tip_color_library_search_step_3">Mag-tap ng isang kulay upang tingnan ito sa buong screen at mag-swipe sa mga resulta. Markahan ang mga kulay bilang mga paborito upang panatilihing malapit sa tuktok ng library.</string>
     <string name="help_tip_mesh_gradients_collection_title">Gumamit ng mga koleksyon ng mesh gradient</string>
     <string name="help_tip_mesh_gradients_collection_subtitle">Mag-download ng mga magagamit na mapagkukunan ng mesh gradient at ibahagi ang mga napiling larawan</string>
@@ -6162,10 +6162,10 @@
     <string name="help_tip_depth_effects_step_1">Piliin ang iyong mga larawan at isang depth na modelo sa AI Tools. I-download ang modelo kung kinakailangan; opsyonal na pumili ng custom na depth map.</string>
     <string name="help_tip_depth_effects_step_2">Piliin ang lalim na resulta. Ang depth blur ay nag-aalok ng blur strength, focus depth at focus range; nag-aalok ang depth mask o cutout ng focus at focus range.</string>
     <string name="help_tip_depth_effects_step_3">Bumuo ng isang preview, ihambing ito sa orihinal, at ayusin ang epekto bago i-save. Gamitin ang resulta ng depth na mapa kapag kailangan mo ang mismong mapa.</string>
-    <string name="help_tip_pdf_compression_subtitle">Bawasan ang laki ng mga larawan sa loob ng isang PDF</string>
-    <string name="help_tip_pdf_compression_description">Ang Compress PDF ay muling nag-compress ng mga naka-embed na larawan sa napiling kalidad. Gumagamit ito ng kontrol sa kalidad sa halip na isang target na laki sa KB; ang mga dokumento na may kaunting mga imahe ay maaaring lumiit nang mas kaunti.</string>
+    <string name="help_tip_pdf_compression_subtitle">Bawasan ang laki ng PDF file na mayroon o walang image compression</string>
+    <string name="help_tip_pdf_compression_description">Pumili ng lossless compression upang mapanatili ang mga orihinal na larawan. Para sa isang mas maliit na file, i-off ito at ayusin ang kalidad ng imahe at maximum na resolution.</string>
     <string name="help_tip_pdf_compression_step_1">Buksan ang Compress PDF at piliin ang PDF. Kung protektado ito, ilagay ang password nito kapag hiniling.</string>
-    <string name="help_tip_pdf_compression_step_2">Ayusin ang Kalidad. Maaaring bawasan ng mababang kalidad ang laki ng larawan ngunit maaaring gawing mas mahirap basahin ang teksto sa loob ng mga na-scan na pahina.</string>
+    <string name="help_tip_pdf_compression_step_2">Suriin ang maliit na teksto sa mga na-scan na pahina bago babaan ang kalidad o resolution.</string>
     <string name="help_tip_pdf_compression_step_3">I-save o ibahagi ang naprosesong PDF at suriin ang isang page na may maliit na text o mga detalyadong larawan.</string>
     <string name="help_tip_pdf_annotation_cleanup_subtitle">Alisin ang mga napiling uri ng anotasyon mula sa mga napiling page</string>
     <string name="help_tip_pdf_annotation_cleanup_description">Maaaring mag-alis ng mga link, komento, highlight, hugis at field ng form ang alisin ang mga anotasyon. Tinutukoy ng mga uri ng pagpili at anotasyon ng page kung ano ang aalisin; hindi nito binubura ang di-makatwirang naka-print na teksto.</string>
@@ -11219,4 +11219,20 @@
     <string name="pdf_underline_sub">Salungguhitan ang mga salita o gumuhit ng linya sa ibaba ng teksto</string>
     <string name="pdf_strikethrough_sub">Gumuhit ng linya sa gitna ng teksto</string>
     <string name="pdf_markup_text_sub">I-tap para magdagdag o mag-edit ng teksto at i-drag ito para ilipat</string>
+    <string name="video_preview">Preview ng Video</string>
+    <string name="video_preview_sub">Mag-browse at mag-play ng mga video nang hindi ine-edit ang mga ito</string>
+    <string name="video_preview_closing">Kung aalis ka sa preview ngayon, kakailanganin mong idagdag muli ang mga video</string>
+    <string name="help_tip_video_preview_step_1">Pumili ng isa o higit pang mga video. Mag-tap ng thumbnail sa grid para buksan ang player.</string>
+    <string name="help_tip_video_preview_step_2">Mag-swipe para lumipat ng video. Mag-zoom gamit ang dalawang daliri o ilipat ang slider upang lumaktaw sa unahan. Maaari mong ibahagi ang video o buksan ito para sa pag-edit.</string>
+    <string name="help_tip_setting_app_icon_description">Baguhin ang icon ng app sa iyong home screen</string>
+    <string name="help_tip_setting_app_icon_step_1">Maghanap ayon sa pangalan at mag-tap ng icon para gamitin ito.</string>
+    <string name="help_tip_setting_app_icon_step_2">Pindutin nang matagal ang isang icon upang idagdag ito sa mga paborito o alisin ito sa mga paborito.</string>
+    <string name="help_tip_setting_storage_usage_description">Tingnan kung gaano kalaki ang bakanteng espasyo at kung gaano kalaki ang nagagamit ng app</string>
+    <string name="help_tip_setting_storage_usage_step_1">Palawakin ang isang kategorya upang makita ang laki ng bawat item.</string>
+    <string name="help_tip_setting_storage_usage_step_2">I-tap ang icon ng basura at tingnan ang pangalan at laki ng item bago kumpirmahin ang pagtanggal.</string>
+    <string name="help_tip_pdf_markup_step_1">Piliin ang mga salita sa pahina na gusto mong i-highlight, salungguhitan o guhitan sa gitna.</string>
+    <string name="help_tip_pdf_markup_step_2">Para magdagdag ng text, piliin ang text tool at i-tap ang page. I-drag ang teksto sa lugar at i-save ang PDF.</string>
+    <string name="help_tip_setting_floating_navigation_bar_step">I-off ito upang ilipat ang navigation bar pabalik sa gilid ng screen.</string>
+    <string name="help_tip_setting_compact_settings_step">I-on ito para pagsama-samahin ang mga magkakaugnay na setting. Maaari mo pa ring hanapin ang bawat setting ayon sa pangalan.</string>
+    <string name="help_tip_setting_use_gpu_step">Kung mabagal na tumatakbo ang isang modelo, i-off ang GPU acceleration at subukang muli ang parehong larawan.</string>
 </resources>

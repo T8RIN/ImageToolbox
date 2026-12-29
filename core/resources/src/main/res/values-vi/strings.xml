@@ -2697,7 +2697,7 @@
     <string name="help_tip_pdf_annotations_title">Chú thích PDF</string>
     <string name="help_tip_pdf_annotations_subtitle">Xóa hoặc làm phẳng chú thích khi người xem hiển thị nhận xét và đánh dấu khác nhau</string>
     <string name="help_tip_pdf_annotations_page_title">Kiểm soát những gì vẫn hiển thị</string>
-    <string name="help_tip_pdf_annotations_description">Chú thích có thể là nhận xét, đánh dấu, hình vẽ, dấu biểu mẫu hoặc các đối tượng PDF bổ sung khác. Một số trình xem hiển thị chúng theo cách khác nhau nên việc loại bỏ hoặc làm phẳng chúng có thể giúp tài liệu được chia sẻ dễ dự đoán hơn.</string>
+    <string name="help_tip_pdf_annotations_description">Bạn có thể xóa nhận xét, đánh dấu và bản vẽ theo loại hoặc làm phẳng chúng để biến chúng thành một phần của trang.</string>
     <string name="help_tip_pdf_annotations_step_1">Xóa chú thích khi không nên đưa nhận xét, đánh dấu hoặc dấu đánh giá vào bản sao được chia sẻ.</string>
     <string name="help_tip_pdf_annotations_step_2">Làm phẳng chú thích để các phần đánh dấu vẫn hiển thị mà không cần chuyển trang thành ảnh.</string>
     <string name="help_tip_pdf_annotations_step_3">Giữ một bản gốc vì việc xóa hoặc làm phẳng các chú thích có thể khó đảo ngược.</string>
@@ -3121,7 +3121,7 @@
     <string name="help_tip_scan_cleanup_step_2">Tăng độ tương phản một cách cẩn thận để văn bản trở nên rõ ràng hơn mà không làm hỏng tem, chữ ký hoặc dấu bút chì.</string>
     <string name="help_tip_scan_cleanup_step_3">Chỉ chạy OCR sau khi trang thẳng đứng và có thể đọc được, sau đó xác minh các số quan trọng theo cách thủ công.</string>
     <string name="help_tip_pdf_optimize_repair_title">Nén, thang độ xám hoặc sửa chữa tệp PDF</string>
-    <string name="help_tip_pdf_optimize_repair_subtitle">Sử dụng các thao tác PDF một tệp để có bản sao tài liệu nhẹ hơn, có thể in hoặc xây dựng lại</string>
+    <string name="help_tip_pdf_optimize_repair_subtitle">Giảm kích thước tệp, chuẩn bị tệp PDF để in hoặc sửa chữa tệp bị hỏng</string>
     <string name="help_tip_pdf_optimize_repair_page_title">Chọn thao tác dọn dẹp PDF</string>
     <string name="help_tip_pdf_optimize_repair_description">Công cụ PDF bao gồm các hoạt động riêng biệt để nén, chuyển đổi thang độ xám và sửa chữa. Tính năng nén và thang độ xám hoạt động chủ yếu thông qua các hình ảnh được nhúng, trong khi việc sửa chữa sẽ xây dựng lại cấu trúc PDF; không điều nào trong số này được coi là bản sửa lỗi được đảm bảo cho mọi tài liệu.</string>
     <string name="help_tip_pdf_optimize_repair_step_1">Sử dụng Nén PDF khi tài liệu chứa hình ảnh và kích thước tệp quan trọng để chia sẻ.</string>
@@ -3189,9 +3189,9 @@
     <string name="help_tip_color_library_search_title">Duyệt thư viện màu</string>
     <string name="help_tip_color_library_search_subtitle">Tìm kiếm các màu được đặt tên theo tên hoặc HEX và giữ các màu yêu thích ở gần đầu</string>
     <string name="help_tip_color_library_search_page_title">Tìm các màu được đặt tên có thể tái sử dụng</string>
-    <string name="help_tip_color_library_search_description">Thư viện màu tải một bộ sưu tập màu được đặt tên, sắp xếp theo tên, lọc theo tên màu hoặc giá trị HEX và lưu trữ các màu yêu thích để các mục quan trọng luôn dễ tiếp cận hơn. Nó rất hữu ích khi bạn cần một màu có tên thật thay vì lấy mẫu từ hình ảnh.</string>
+    <string name="help_tip_color_library_search_description">Trong Công cụ màu sắc, đặt tên cho màu mới để thêm vào thư viện. Để đổi tên sau này, hãy mở màu đó và nhấn vào biểu tượng bút chì.</string>
     <string name="help_tip_color_library_search_step_1">Tìm kiếm theo tên màu khi bạn biết họ, chẳng hạn như đỏ, xanh lam, đá phiến hoặc bạc hà.</string>
-    <string name="help_tip_color_library_search_step_2">Tìm kiếm theo HEX khi bạn đã có màu số và muốn tìm các mục nhập có tên phù hợp hoặc gần đó.</string>
+    <string name="help_tip_color_library_search_step_2">Nhập tất cả hoặc một phần mã HEX để tìm màu phù hợp.</string>
     <string name="help_tip_color_library_search_step_3">Nhấn vào một màu để xem toàn màn hình và vuốt qua các kết quả. Đánh dấu màu sắc làm mục yêu thích để giữ chúng ở gần đầu thư viện.</string>
     <string name="help_tip_mesh_gradients_collection_title">Sử dụng bộ sưu tập gradient lưới</string>
     <string name="help_tip_mesh_gradients_collection_subtitle">Tải xuống các tài nguyên gradient lưới có sẵn và chia sẻ hình ảnh đã chọn</string>
@@ -6153,10 +6153,10 @@
     <string name="help_tip_depth_effects_step_1">Chọn hình ảnh của bạn và mô hình độ sâu trong Công cụ AI. Tải xuống mô hình nếu cần; tùy chọn chọn bản đồ độ sâu tùy chỉnh.</string>
     <string name="help_tip_depth_effects_step_2">Chọn kết quả độ sâu. Làm mờ độ sâu cung cấp độ mờ, độ sâu tiêu điểm và phạm vi lấy nét; mặt nạ sâu hoặc phần cắt bỏ cung cấp phạm vi lấy nét và lấy nét.</string>
     <string name="help_tip_depth_effects_step_3">Tạo bản xem trước, so sánh với bản gốc và điều chỉnh hiệu ứng trước khi lưu. Sử dụng kết quả bản đồ độ sâu khi bạn cần bản đồ đó.</string>
-    <string name="help_tip_pdf_compression_subtitle">Giảm kích thước hình ảnh bên trong PDF</string>
-    <string name="help_tip_pdf_compression_description">Nén PDF sẽ nén lại hình ảnh nhúng ở chất lượng đã chọn. Nó sử dụng kiểm soát chất lượng thay vì kích thước mục tiêu tính bằng KB; tài liệu có ít hình ảnh có thể co lại ít hơn.</string>
+    <string name="help_tip_pdf_compression_subtitle">Giảm kích thước tệp PDF có hoặc không nén hình ảnh</string>
+    <string name="help_tip_pdf_compression_description">Chọn nén không mất dữ liệu để giữ ảnh gốc. Để giảm thêm dung lượng tệp, hãy tắt tùy chọn này và điều chỉnh chất lượng cũng như độ phân giải tối đa của ảnh.</string>
     <string name="help_tip_pdf_compression_step_1">Mở Nén PDF và chọn tệp PDF. Nếu nó được bảo vệ, hãy nhập mật khẩu của nó khi được yêu cầu.</string>
-    <string name="help_tip_pdf_compression_step_2">Điều chỉnh chất lượng. Chất lượng thấp hơn có thể làm giảm kích thước hình ảnh nhưng có thể làm cho văn bản bên trong các trang được quét khó đọc hơn.</string>
+    <string name="help_tip_pdf_compression_step_2">Kiểm tra văn bản nhỏ trên các trang được quét trước khi giảm chất lượng hoặc độ phân giải.</string>
     <string name="help_tip_pdf_compression_step_3">Lưu hoặc chia sẻ tệp PDF đã xử lý và kiểm tra trang có văn bản nhỏ hoặc hình ảnh chi tiết.</string>
     <string name="help_tip_pdf_annotation_cleanup_subtitle">Xóa các loại chú thích đã chọn khỏi các trang đã chọn</string>
     <string name="help_tip_pdf_annotation_cleanup_description">Xóa chú thích có thể xóa liên kết, nhận xét, đánh dấu, hình dạng và trường biểu mẫu. Các loại chú thích và lựa chọn trang xác định những gì bị xóa; nó không xóa văn bản in tùy ý.</string>
@@ -11218,4 +11218,20 @@
     <string name="pdf_underline_sub">Gạch chân các từ hoặc vẽ một đường bên dưới văn bản</string>
     <string name="pdf_strikethrough_sub">Vẽ một đường ngang giữa văn bản</string>
     <string name="pdf_markup_text_sub">Nhấn để thêm hoặc chỉnh sửa văn bản, kéo để di chuyển</string>
+    <string name="video_preview">Xem trước video</string>
+    <string name="video_preview_sub">Duyệt và phát video mà không cần chỉnh sửa chúng</string>
+    <string name="video_preview_closing">Nếu thoát khỏi chế độ xem trước bây giờ, bạn sẽ phải thêm lại các video</string>
+    <string name="help_tip_video_preview_step_1">Chọn một hoặc nhiều video. Nhấn vào hình thu nhỏ trong lưới để mở trình phát.</string>
+    <string name="help_tip_video_preview_step_2">Vuốt để chuyển video. Thu phóng bằng hai ngón tay hoặc kéo thanh trượt để tua tới. Bạn có thể chia sẻ video hoặc mở video để chỉnh sửa.</string>
+    <string name="help_tip_setting_app_icon_description">Thay đổi biểu tượng ứng dụng trên màn hình chính của bạn</string>
+    <string name="help_tip_setting_app_icon_step_1">Tìm kiếm theo tên và nhấn vào biểu tượng để sử dụng nó.</string>
+    <string name="help_tip_setting_app_icon_step_2">Nhấn và giữ một biểu tượng để thêm nó vào mục yêu thích hoặc xóa nó khỏi mục yêu thích.</string>
+    <string name="help_tip_setting_storage_usage_description">Kiểm tra dung lượng lưu trữ còn trống và xem ứng dụng sử dụng bao nhiêu dung lượng</string>
+    <string name="help_tip_setting_storage_usage_step_1">Mở rộng danh mục để xem kích thước của từng mục.</string>
+    <string name="help_tip_setting_storage_usage_step_2">Nhấn vào biểu tượng thùng rác rồi kiểm tra tên và kích thước của mục trước khi xác nhận xóa.</string>
+    <string name="help_tip_pdf_markup_step_1">Chọn các từ trên trang để đánh dấu, gạch chân hoặc gạch ngang chúng.</string>
+    <string name="help_tip_pdf_markup_step_2">Để thêm văn bản, hãy chọn công cụ văn bản và nhấn vào trang. Kéo văn bản vào vị trí và lưu tệp PDF.</string>
+    <string name="help_tip_setting_floating_navigation_bar_step">Tắt tính năng này để di chuyển thanh điều hướng trở lại cạnh màn hình.</string>
+    <string name="help_tip_setting_compact_settings_step">Bật tính năng này để nhóm các cài đặt liên quan lại với nhau. Bạn vẫn có thể tìm kiếm từng cài đặt riêng lẻ theo tên.</string>
+    <string name="help_tip_setting_use_gpu_step">Nếu một mô hình chạy chậm, hãy tắt tính năng tăng tốc GPU và thử lại cùng một hình ảnh.</string>
 </resources>

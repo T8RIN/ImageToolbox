@@ -2699,7 +2699,7 @@
     <string name="help_tip_pdf_annotations_title">PDF anotacijos</string>
     <string name="help_tip_pdf_annotations_subtitle">Pašalinkite komentarus arba išlyginkite juos, kai žiūrintieji skirtingai rodo komentarus ir žymes</string>
     <string name="help_tip_pdf_annotations_page_title">Valdykite, kas lieka matoma</string>
-    <string name="help_tip_pdf_annotations_description">Komentarai gali būti komentarai, paryškinimai, brėžiniai, formų ženklai ar kiti papildomi PDF objektai. Kai kurie žiūrovai juos rodo skirtingai, todėl juos pašalinus arba išlyginus bendrinamus dokumentus gali būti lengviau nuspėjami.</string>
+    <string name="help_tip_pdf_annotations_description">Galite pašalinti komentarus, paryškinimus ir piešinius pagal tipą arba juos išlyginti, kad jie taptų puslapio dalimi.</string>
     <string name="help_tip_pdf_annotations_step_1">Pašalinkite komentarus, kai komentarai, paryškinimai ar peržiūros ženklai neturėtų būti įtraukti į bendrinamą kopiją.</string>
     <string name="help_tip_pdf_annotations_step_2">Išlyginkite anotacijas, kad žymės liktų matomos nepaverčiant puslapio vaizdu.</string>
     <string name="help_tip_pdf_annotations_step_3">Išsaugokite originalų kopiją, nes panaikinus arba išlyginus komentarus gali būti sunku atšaukti.</string>
@@ -3123,7 +3123,7 @@
     <string name="help_tip_scan_cleanup_step_2">Atsargiai didinkite kontrastą, kad tekstas taptų aiškesnis nesunaikinant antspaudų, parašų ar pieštuko žymių.</string>
     <string name="help_tip_scan_cleanup_step_3">Paleiskite OCR tik tada, kai puslapis yra vertikaliai ir įskaitomas, tada rankiniu būdu patikrinkite svarbius skaičius.</string>
     <string name="help_tip_pdf_optimize_repair_title">Suspausti, pilkos spalvos arba taisyti PDF failus</string>
-    <string name="help_tip_pdf_optimize_repair_subtitle">Naudokite vieno failo PDF operacijas, kad padarytumėte lengvesnes, tinkamas spausdinti arba atkurtas dokumentų kopijas</string>
+    <string name="help_tip_pdf_optimize_repair_subtitle">Sumažinkite failo dydį, paruoškite PDF failus spausdinti arba pataisykite pažeistus failus</string>
     <string name="help_tip_pdf_optimize_repair_page_title">Pasirinkite PDF valymo operaciją</string>
     <string name="help_tip_pdf_optimize_repair_description">PDF įrankiai apima atskiras glaudinimo, pilkos spalvos konvertavimo ir taisymo operacijas. Suspaudimas ir pilkos spalvos tonai veikia daugiausia naudojant įterptus vaizdus, o taisymas atkuria PDF struktūrą; nė vienas iš jų neturėtų būti traktuojamas kaip garantuotas kiekvieno dokumento pataisymas.</string>
     <string name="help_tip_pdf_optimize_repair_step_1">Naudokite Suspausti PDF, kai dokumente yra vaizdų, o failo dydis yra svarbus bendrinimui.</string>
@@ -3191,9 +3191,9 @@
     <string name="help_tip_color_library_search_title">Naršykite spalvų biblioteką</string>
     <string name="help_tip_color_library_search_subtitle">Ieškokite pavadintų spalvų pagal pavadinimą arba HEX ir laikykite mėgstamiausias šalia viršaus</string>
     <string name="help_tip_color_library_search_page_title">Raskite daugkartinio naudojimo pavadintas spalvas</string>
-    <string name="help_tip_color_library_search_description">Spalvų biblioteka įkelia pavadintą spalvų kolekciją, surūšiuoja ją pagal pavadinimą, filtruoja pagal spalvos pavadinimą arba HEX reikšmę ir išsaugo mėgstamiausias spalvas, kad svarbūs įrašai būtų lengviau pasiekiami. Tai naudinga, kai reikia tikros spalvos, o ne paimti iš paveikslėlio.</string>
+    <string name="help_tip_color_library_search_description">Spalvų įrankiuose suteikite naujai spalvai pavadinimą, kad pridėtumėte ją prie bibliotekos. Norėdami vėliau pervardyti, atidarykite spalvą ir bakstelėkite pieštuką.</string>
     <string name="help_tip_color_library_search_step_1">Ieškokite pagal spalvos pavadinimą, kai žinote šeimą, pvz., raudona, mėlyna, skalūnų ar mėtinė.</string>
-    <string name="help_tip_color_library_search_step_2">Ieškokite pagal HEX, kai jau turite skaitinę spalvą ir norite rasti atitinkamus arba šalia esančius pavadinimus.</string>
+    <string name="help_tip_color_library_search_step_2">Įveskite visą HEX kodą arba jo dalį, kad rastumėte tinkančias spalvas.</string>
     <string name="help_tip_color_library_search_step_3">Bakstelėkite spalvą, kad peržiūrėtumėte ją visame ekrane, ir braukite per rezultatus. Pažymėkite spalvas kaip mėgstamiausias, kad jos liktų bibliotekos viršuje.</string>
     <string name="help_tip_mesh_gradients_collection_title">Naudokite tinklinio gradiento kolekcijas</string>
     <string name="help_tip_mesh_gradients_collection_subtitle">Atsisiųskite galimus tinklelio gradiento išteklius ir bendrinkite pasirinktus vaizdus</string>
@@ -6156,10 +6156,10 @@
     <string name="help_tip_depth_effects_step_1">AI įrankiuose pasirinkite vaizdus ir gylio modelį. Jei reikia, atsisiųskite modelį; pasirinktinai pasirinkite tinkintą gylio žemėlapį.</string>
     <string name="help_tip_depth_effects_step_2">Pasirinkite gylio rezultatą. Gylio suliejimas suteikia suliejimo stiprumą, fokusavimo gylį ir fokusavimo diapazoną; gylio kaukė arba išpjova suteikia fokusavimą ir fokusavimo diapazoną.</string>
     <string name="help_tip_depth_effects_step_3">Prieš išsaugodami sugeneruokite peržiūrą, palyginkite ją su originalu ir pakoreguokite efektą. Naudokite gylio žemėlapio rezultatą, kai jums reikia paties žemėlapio.</string>
-    <string name="help_tip_pdf_compression_subtitle">Sumažinkite vaizdų dydį PDF faile</string>
-    <string name="help_tip_pdf_compression_description">Suspausti PDF iš naujo suglaudina įterptus vaizdus pasirinkta kokybe. Jis naudoja kokybės kontrolę, o ne tikslinį dydį KB; mažai vaizdų turintys dokumentai gali mažiau susitraukti.</string>
+    <string name="help_tip_pdf_compression_subtitle">Sumažinkite PDF failo dydį su vaizdo glaudinimu arba be jo</string>
+    <string name="help_tip_pdf_compression_description">Norėdami išsaugoti originalius vaizdus, pasirinkite glaudinimą be nuostolių. Jei norite mažesnio failo, išjunkite šią parinktį ir nustatykite vaizdų kokybę bei didžiausią skyrą.</string>
     <string name="help_tip_pdf_compression_step_1">Atidarykite Suspausti PDF ir pasirinkite PDF. Jei jis apsaugotas, paprašius įveskite slaptažodį.</string>
-    <string name="help_tip_pdf_compression_step_2">Sureguliuokite kokybę. Dėl žemesnės kokybės vaizdo dydis gali sumažėti, bet tekstas nuskaitytuose puslapiuose gali būti sunkiau įskaitomas.</string>
+    <string name="help_tip_pdf_compression_step_2">Patikrinkite mažą tekstą nuskaitytuose puslapiuose prieš sumažindami kokybę ar skyrą.</string>
     <string name="help_tip_pdf_compression_step_3">Išsaugokite arba bendrinkite apdorotą PDF failą ir patikrinkite puslapį su nedideliu tekstu arba išsamiais vaizdais.</string>
     <string name="help_tip_pdf_annotation_cleanup_subtitle">Pašalinkite pasirinktus komentarų tipus iš pasirinktų puslapių</string>
     <string name="help_tip_pdf_annotation_cleanup_description">Pašalinti komentarus galite pašalinti nuorodas, komentarus, paryškinimus, formas ir formos laukus. Puslapių pasirinkimas ir anotacijų tipai nustato, kas pašalinama; ji neištrina savavališko spausdinto teksto.</string>
@@ -11219,4 +11219,20 @@
     <string name="pdf_underline_sub">Pabraukite žodžius arba nubrėžkite liniją po tekstu</string>
     <string name="pdf_strikethrough_sub">Nubrėžkite liniją per teksto vidurį</string>
     <string name="pdf_markup_text_sub">Bakstelėkite, kad pridėtumėte ar redaguotumėte tekstą, ir vilkite, kad jį perkeltumėte</string>
+    <string name="video_preview">Vaizdo įrašo peržiūra</string>
+    <string name="video_preview_sub">Naršykite ir leiskite vaizdo įrašus jų neredaguodami</string>
+    <string name="video_preview_closing">Jei dabar paliksite peržiūrą, vaizdo įrašus turėsite pridėti dar kartą</string>
+    <string name="help_tip_video_preview_step_1">Pasirinkite vieną ar daugiau vaizdo įrašų. Norėdami atidaryti grotuvą, tinklelyje bakstelėkite miniatiūrą.</string>
+    <string name="help_tip_video_preview_step_2">Perbraukite, kad perjungtumėte vaizdo įrašus. Priartinkite dviem pirštais arba perkelkite slankiklį, kad pereitumėte į priekį. Galite bendrinti vaizdo įrašą arba atidaryti jį redaguoti.</string>
+    <string name="help_tip_setting_app_icon_description">Pakeiskite programos piktogramą pagrindiniame ekrane</string>
+    <string name="help_tip_setting_app_icon_step_1">Ieškokite pagal pavadinimą ir bakstelėkite piktogramą, kad ją naudotumėte.</string>
+    <string name="help_tip_setting_app_icon_step_2">Paspauskite ir palaikykite piktogramą, kad įtrauktumėte ją į parankinius arba pašalintumėte iš parankinių.</string>
+    <string name="help_tip_setting_storage_usage_description">Patikrinkite laisvą saugyklos vietą ir sužinokite, kiek vietos programa naudoja</string>
+    <string name="help_tip_setting_storage_usage_step_1">Išplėskite kategoriją, kad pamatytumėte kiekvieno elemento dydį.</string>
+    <string name="help_tip_setting_storage_usage_step_2">Bakstelėkite šiukšliadėžės piktogramą ir prieš patvirtindami ištrynimą patikrinkite elemento pavadinimą ir dydį.</string>
+    <string name="help_tip_pdf_markup_step_1">Puslapyje pasirinkite žodžius, kuriuos norite paryškinti, pabraukti arba perbraukti.</string>
+    <string name="help_tip_pdf_markup_step_2">Norėdami pridėti teksto, pasirinkite teksto įrankį ir bakstelėkite puslapį. Vilkite tekstą į vietą ir išsaugokite PDF.</string>
+    <string name="help_tip_setting_floating_navigation_bar_step">Išjunkite, jei norite perkelti naršymo juostą atgal į ekrano kraštą.</string>
+    <string name="help_tip_setting_compact_settings_step">Įjunkite tai, jei norite sugrupuoti susijusius nustatymus. Vis tiek galite ieškoti atskirų nustatymų pagal pavadinimą.</string>
+    <string name="help_tip_setting_use_gpu_step">Jei modelis veikia lėtai, išjunkite GPU spartinimą ir bandykite dar kartą su tuo pačiu vaizdu.</string>
 </resources>

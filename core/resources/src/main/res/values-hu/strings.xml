@@ -2697,7 +2697,7 @@
     <string name="help_tip_pdf_annotations_title">PDF megjegyzések</string>
     <string name="help_tip_pdf_annotations_subtitle">Távolítsa el a kommentárokat vagy simítsa ki őket, ha a nézők eltérően jelenítik meg a megjegyzéseket és a jelöléseket</string>
     <string name="help_tip_pdf_annotations_page_title">Irányítsd, mi marad látható</string>
-    <string name="help_tip_pdf_annotations_description">A megjegyzések lehetnek megjegyzések, kiemelések, rajzok, űrlapjelek vagy egyéb extra PDF-objektumok. Egyes nézők eltérően jelenítik meg őket, így eltávolításuk vagy lapításuk kiszámíthatóbbá teheti a megosztott dokumentumokat.</string>
+    <string name="help_tip_pdf_annotations_description">A megjegyzéseket, kiemeléseket és rajzokat típus szerint eltávolíthatja vagy beolvaszthatja az oldal tartalmába.</string>
     <string name="help_tip_pdf_annotations_step_1">Távolítsa el a megjegyzéseket, kiemeléseket vagy felülvizsgálati jeleket, ha a megosztott példányban nem szerepelhet.</string>
     <string name="help_tip_pdf_annotations_step_2">Olvassza be az annotációkat az oldal tartalmába, hogy a jelölések az oldal képpé alakítása nélkül is láthatók maradjanak.</string>
     <string name="help_tip_pdf_annotations_step_3">Őrizze meg az eredeti másolatot, mert a megjegyzések eltávolítása vagy kisimítása nehézkes lehet.</string>
@@ -3121,7 +3121,7 @@
     <string name="help_tip_scan_cleanup_step_2">Óvatosan növelje a kontrasztot, hogy a szöveg világosabbá váljon anélkül, hogy tönkretenné a bélyegeket, aláírásokat vagy ceruzanyomokat.</string>
     <string name="help_tip_scan_cleanup_step_3">Csak akkor futtassa az OCR-t, ha az oldal függőlegesen áll és olvasható, majd ellenőrizze manuálisan a fontos számokat.</string>
     <string name="help_tip_pdf_optimize_repair_title">PDF-fájlok tömörítése, szürkeárnyalatos vagy javítása</string>
-    <string name="help_tip_pdf_optimize_repair_subtitle">Használjon egyfájlos PDF-műveleteket könnyebb, nyomtatható vagy átépített dokumentummásolatok készítéséhez</string>
+    <string name="help_tip_pdf_optimize_repair_subtitle">Csökkentse a fájlméretet, készítsen PDF-eket nyomtatásra vagy javítsa ki a sérült fájlokat</string>
     <string name="help_tip_pdf_optimize_repair_page_title">Válassza ki a PDF-tisztítási műveletet</string>
     <string name="help_tip_pdf_optimize_repair_description">A PDF Tools különálló műveleteket tartalmaz a tömörítéshez, a szürkeárnyalatos konvertáláshoz és a javításhoz. A tömörítés és a szürkeárnyalatos főként beágyazott képeken keresztül működik, míg a javítás újraépíti a PDF szerkezetét; ezek egyike sem tekinthető minden dokumentum garantált javításának.</string>
     <string name="help_tip_pdf_optimize_repair_step_1">Használja a PDF tömörítést, ha a dokumentum képeket tartalmaz, és a fájlméret számít a megosztáshoz.</string>
@@ -3189,9 +3189,9 @@
     <string name="help_tip_color_library_search_title">Böngésszen a színtárban</string>
     <string name="help_tip_color_library_search_subtitle">Keressen a megnevezett színekben név vagy HEX alapján, és tartsa kedvenceit a tetején</string>
     <string name="help_tip_color_library_search_page_title">Keressen újrafelhasználható elnevezett színeket</string>
-    <string name="help_tip_color_library_search_description">A Color Library betölt egy elnevezett színgyűjteményt, név szerint rendezi, színnév vagy HEX-érték alapján szűr, és eltárolja a kedvenc színeket, így a fontos bejegyzések könnyebben elérhetők maradnak. Ez akkor hasznos, ha valódi elnevezésű színre van szüksége, ahelyett, hogy képből vett volna mintát.</string>
+    <string name="help_tip_color_library_search_description">A Színes eszközök menüben adjon nevet az új színnek, hogy az bekerüljön a könyvtárába. Ha később át szeretné nevezni, nyissa meg a színt, és koppintson a ceruzára.</string>
     <string name="help_tip_color_library_search_step_1">Keressen színnév alapján, ha ismeri a családot, például piros, kék, pala vagy menta.</string>
-    <string name="help_tip_color_library_search_step_2">Keresés HEX szerint, ha már rendelkezik numerikus színnel, és szeretne egyező vagy közeli elnevezett bejegyzéseket találni.</string>
+    <string name="help_tip_color_library_search_step_2">Adja meg a HEX kód egészét vagy egy részét, hogy megtalálja a megfelelő színeket.</string>
     <string name="help_tip_color_library_search_step_3">Koppintson egy színre a teljes képernyős megjelenítéshez, és lapozzon az eredmények között. Jelölje meg a színeket kedvencként, hogy a könyvtár tetején maradjon.</string>
     <string name="help_tip_mesh_gradients_collection_title">Hálós színátmenet-gyűjtemények használata</string>
     <string name="help_tip_mesh_gradients_collection_subtitle">Töltse le az elérhető mesh gradiens erőforrásokat, és ossza meg a kiválasztott képeket</string>
@@ -6155,10 +6155,10 @@
     <string name="help_tip_depth_effects_step_1">Válassza ki a képeket és a mélységi modellt az AI-eszközökben. Töltse le a modellt, ha szükséges; opcionálisan válasszon egyéni mélységtérképet.</string>
     <string name="help_tip_depth_effects_step_2">Válassza ki a mélységi eredményt. A mélységi elmosódás az elmosódás erősségét, a fókuszmélységet és a fókusztartományt kínálja; a mélységi maszk vagy kivágás fókuszt és fókusztartományt kínál.</string>
     <string name="help_tip_depth_effects_step_3">Készítsen előnézetet, hasonlítsa össze az eredetivel, és mentés előtt állítsa be a hatást. Használja a mélységtérkép eredményét, amikor magára a térképre van szüksége.</string>
-    <string name="help_tip_pdf_compression_subtitle">Csökkentse a PDF-ben található képek méretét</string>
-    <string name="help_tip_pdf_compression_description">A PDF tömörítése újratömöríti a beágyazott képeket a kiválasztott minőségben. Minőségellenőrzést használ, nem pedig KB-ban megadott célméretet; a kevés képet tartalmazó dokumentumok kevésbé zsugorodhatnak.</string>
+    <string name="help_tip_pdf_compression_subtitle">Csökkentse a PDF fájl méretét képtömörítéssel vagy anélkül</string>
+    <string name="help_tip_pdf_compression_description">Az eredeti képek megtartásához válassza a veszteségmentes tömörítést. Kisebb fájl esetén kapcsolja ki, és állítsa be a képminőséget és a maximális felbontást.</string>
     <string name="help_tip_pdf_compression_step_1">Nyissa meg a PDF tömörítését, és válassza ki a PDF-t. Ha védett, akkor kérésre írja be a jelszavát.</string>
-    <string name="help_tip_pdf_compression_step_2">Állítsa be a minőséget. A gyengébb minőség csökkentheti a képméretet, de a beolvasott oldalakon belüli szöveget nehezebben olvashatóvá teheti.</string>
+    <string name="help_tip_pdf_compression_step_2">A minőség vagy a felbontás csökkentése előtt ellenőrizze a kis szöveget a beolvasott oldalakon.</string>
     <string name="help_tip_pdf_compression_step_3">Mentse vagy ossza meg a feldolgozott PDF-fájlt, és ellenőrizze a kis szöveget vagy részletes képeket tartalmazó oldalt.</string>
     <string name="help_tip_pdf_annotation_cleanup_subtitle">Távolítsa el a kiválasztott kommentártípusokat a kiválasztott oldalakról</string>
     <string name="help_tip_pdf_annotation_cleanup_description">A megjegyzések eltávolítása eltávolíthatja a hivatkozásokat, megjegyzéseket, kiemeléseket, alakzatokat és űrlapmezőket. Az oldalkiválasztás és a megjegyzéstípusok határozzák meg, hogy mit távolítanak el; nem törli az önkényes nyomtatott szöveget.</string>
@@ -11218,4 +11218,20 @@
     <string name="pdf_underline_sub">Húzza alá a szavakat, vagy húzzon vonalat a szöveg alá</string>
     <string name="pdf_strikethrough_sub">Húzzon vonalat a szöveg közepén keresztül</string>
     <string name="pdf_markup_text_sub">Koppintással adhat hozzá vagy szerkeszthet szöveget, húzással pedig áthelyezheti</string>
+    <string name="video_preview">Videó előnézete</string>
+    <string name="video_preview_sub">Böngésszen és játsszon le videókat szerkesztés nélkül</string>
+    <string name="video_preview_closing">Ha most elhagyja az előnézetet, újra hozzá kell adnia a videókat</string>
+    <string name="help_tip_video_preview_step_1">Válasszon ki egy vagy több videót. A lejátszó megnyitásához koppintson egy bélyegképre a rácson.</string>
+    <string name="help_tip_video_preview_step_2">Csúsztatással válthat a videók között. Nagyítson két ujjal, vagy mozgassa a csúszkát az előreugráshoz. Megoszthatja a videót, vagy megnyithatja szerkesztésre.</string>
+    <string name="help_tip_setting_app_icon_description">Módosítsa az alkalmazás ikonját a kezdőképernyőn</string>
+    <string name="help_tip_setting_app_icon_step_1">Keressen név szerint, és koppintson egy ikonra a használatához.</string>
+    <string name="help_tip_setting_app_icon_step_2">Nyomja meg és tartsa lenyomva az ikont, hogy hozzáadja a kedvencekhez, vagy törölje a kedvencek közül.</string>
+    <string name="help_tip_setting_storage_usage_description">Ellenőrizze a rendelkezésre álló tárhelyet, és nézze meg, mennyi tárhelyet használ az alkalmazás</string>
+    <string name="help_tip_setting_storage_usage_step_1">Bontsa ki a kategóriát az egyes elemek méretének megtekintéséhez.</string>
+    <string name="help_tip_setting_storage_usage_step_2">Koppintson a kuka ikonra, és ellenőrizze az elem nevét és méretét a törlés megerősítése előtt.</string>
+    <string name="help_tip_pdf_markup_step_1">Válassza ki a szavakat az oldalon a kiemeléshez, aláhúzáshoz vagy áthúzáshoz.</string>
+    <string name="help_tip_pdf_markup_step_2">Szöveg hozzáadásához válassza ki a szöveg eszközt, és érintse meg az oldalt. Húzza a szöveget a helyére, és mentse a PDF-fájlt.</string>
+    <string name="help_tip_setting_floating_navigation_bar_step">Kapcsolja ki ezt a funkciót, ha a navigációs sávot vissza szeretné helyezni a képernyő szélére.</string>
+    <string name="help_tip_setting_compact_settings_step">Kapcsolja be a kapcsolódó beállítások csoportosításához. Név szerint továbbra is kereshet egyéni beállításokat.</string>
+    <string name="help_tip_setting_use_gpu_step">Ha egy modell lassan fut, kapcsolja ki a GPU-gyorsítást, és próbálja meg újra ugyanazt a képet.</string>
 </resources>

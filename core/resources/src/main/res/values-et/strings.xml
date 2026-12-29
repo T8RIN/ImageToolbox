@@ -2696,7 +2696,7 @@
     <string name="help_tip_pdf_annotations_title">PDF-i annotatsioonid</string>
     <string name="help_tip_pdf_annotations_subtitle">Eemaldage märkused või tasandage need, kui vaatajad näitavad kommentaare ja märke erinevalt</string>
     <string name="help_tip_pdf_annotations_page_title">Kontrollige, mis jääb nähtavaks</string>
-    <string name="help_tip_pdf_annotations_description">Märkused võivad olla kommentaarid, esiletõstmised, joonised, vormimärgid või muud täiendavad PDF-objektid. Mõned vaatajad kuvavad neid erinevalt, nii et nende eemaldamine või tasandamine võib muuta jagatud dokumendid prognoositavamaks.</string>
+    <string name="help_tip_pdf_annotations_description">Saate kommentaare, esiletõste ja jooniseid tüübi järgi eemaldada või need lehe osaks muuta.</string>
     <string name="help_tip_pdf_annotations_step_1">Eemaldage märkused, kui jagatud koopiasse ei tohiks lisada kommentaare, esiletõstetud või arvustusmärke.</string>
     <string name="help_tip_pdf_annotations_step_2">Liitke märkused lehekülje sisuga, et märgistused jääksid nähtavaks ilma lehekülge pildiks muutmata.</string>
     <string name="help_tip_pdf_annotations_step_3">Hoidke originaalkoopia alles, sest märkuste eemaldamist või tasandamist võib olla raske tagasi pöörata.</string>
@@ -3120,7 +3120,7 @@
     <string name="help_tip_scan_cleanup_step_2">Suurendage kontrasti ettevaatlikult, et tekst muutuks selgemaks ilma templeid, allkirju või pliiatsijälgi hävitamata.</string>
     <string name="help_tip_scan_cleanup_step_3">Käivitage OCR alles siis, kui leht on püsti ja loetav, seejärel kontrollige olulisi numbreid käsitsi.</string>
     <string name="help_tip_pdf_optimize_repair_title">Tihendage, halltoonides või parandage PDF-faile</string>
-    <string name="help_tip_pdf_optimize_repair_subtitle">Kasutage ühe faili PDF-toiminguid kergemate, prinditavate või ümberehitatud dokumentide koopiate tegemiseks</string>
+    <string name="help_tip_pdf_optimize_repair_subtitle">Vähendage faili suurust, valmistage PDF-faile ette printimiseks või parandage kahjustatud faile</string>
     <string name="help_tip_pdf_optimize_repair_page_title">Valige PDF-i puhastamise toiming</string>
     <string name="help_tip_pdf_optimize_repair_description">PDF-tööriistad sisaldavad eraldi toiminguid tihendamiseks, halltoonide teisendamiseks ja parandamiseks. Tihendus ja halltoonid töötavad peamiselt manustatud piltide kaudu, samal ajal kui remont taastab PDF-i struktuuri; ühtegi neist ei tohiks käsitleda iga dokumendi garanteeritud parandina.</string>
     <string name="help_tip_pdf_optimize_repair_step_1">Kasutage PDF-i tihendamist, kui dokument sisaldab pilte ja faili suurus on jagamiseks oluline.</string>
@@ -3188,9 +3188,9 @@
     <string name="help_tip_color_library_search_title">Sirvige värviteeki</string>
     <string name="help_tip_color_library_search_subtitle">Otsige nimega värve nime või HEX järgi ja hoidke lemmikud ülaosas</string>
     <string name="help_tip_color_library_search_page_title">Leidke korduvkasutatavad nimega värvid</string>
-    <string name="help_tip_color_library_search_description">Värviteek laadib nimega värvikogu, sorteerib selle nime järgi, filtreerib värvinime või HEX-väärtuse järgi ja salvestab lemmikvärvid, et olulised kirjed oleksid hõlpsamini juurdepääsetavad. See on kasulik, kui pildilt proovide võtmise asemel vajate pärisnimelist värvi.</string>
+    <string name="help_tip_color_library_search_description">Andke jaotises Värvitööriistad uuele värvile nimi, et see oma teeki lisada. Selle hiljem ümbernimetamiseks avage värv ja puudutage pliiatsit.</string>
     <string name="help_tip_color_library_search_step_1">Kui teate perekonda, otsige värvinime järgi (nt punane, sinine, kiltkivi või piparmünt).</string>
-    <string name="help_tip_color_library_search_step_2">Otsige HEX-i järgi, kui teil on juba numbriline värv ja soovite leida sobivaid või läheduses olevaid nimelisi kirjeid.</string>
+    <string name="help_tip_color_library_search_step_2">Sobivate värvide leidmiseks sisestage HEX-kood täielikult või osaliselt.</string>
     <string name="help_tip_color_library_search_step_3">Täisekraanil kuvamiseks puudutage värvi ja libistage läbi tulemuste. Märkige värvid lemmikutena, et hoida neid raamatukogu ülaosas.</string>
     <string name="help_tip_mesh_gradients_collection_title">Kasutage võrgugradientide kogusid</string>
     <string name="help_tip_mesh_gradients_collection_subtitle">Laadige alla saadaolevad võrgugradiendi ressursid ja jagage valitud pilte</string>
@@ -6152,10 +6152,10 @@
     <string name="help_tip_depth_effects_step_1">Valige AI-tööriistades oma pildid ja sügavusmudel. Vajadusel laadige mudel alla; valikuliselt valige kohandatud sügavuskaart.</string>
     <string name="help_tip_depth_effects_step_2">Valige sügavuse tulemus. Sügavuse hägusus pakub hägususe tugevust, fookuse sügavust ja fookuse ulatust; sügavusmask või väljalõige pakub fookust ja fookuse ulatust.</string>
     <string name="help_tip_depth_effects_step_3">Enne salvestamist looge eelvaade, võrrelge seda originaaliga ja reguleerige efekti. Kasutage sügavuskaardi tulemust, kui vajate kaarti ennast.</string>
-    <string name="help_tip_pdf_compression_subtitle">Vähendage PDF-is olevate piltide suurust</string>
-    <string name="help_tip_pdf_compression_description">Tihenda PDF tihendab manustatud pildid uuesti valitud kvaliteediga. See kasutab kvaliteedikontrolli, mitte sihtsuurust KB-des; väheste kujutistega dokumendid võivad vähem kahaneda.</string>
+    <string name="help_tip_pdf_compression_subtitle">PDF-faili suuruse vähendamine pildi tihendamisega või ilma</string>
+    <string name="help_tip_pdf_compression_description">Algsete piltide säilitamiseks valige kadudeta tihendus. Väiksema faili puhul lülitage see välja ning reguleerige pildikvaliteeti ja maksimaalset eraldusvõimet.</string>
     <string name="help_tip_pdf_compression_step_1">Avage PDF-i tihendamine ja valige PDF. Kui see on kaitstud, sisestage nõudmisel selle parool.</string>
-    <string name="help_tip_pdf_compression_step_2">Reguleerige kvaliteeti. Madalam kvaliteet võib vähendada pildi suurust, kuid võib muuta skannitud lehtede teksti raskemini loetavaks.</string>
+    <string name="help_tip_pdf_compression_step_2">Enne kvaliteedi või eraldusvõime langetamist kontrollige skannitud lehtedel olevat väikest teksti.</string>
     <string name="help_tip_pdf_compression_step_3">Salvestage või jagage töödeldud PDF-faili ja kontrollige väikese teksti või üksikasjalike piltidega lehte.</string>
     <string name="help_tip_pdf_annotation_cleanup_subtitle">Eemaldage valitud lehtedelt valitud märkuste tüübid</string>
     <string name="help_tip_pdf_annotation_cleanup_description">Märkuste eemaldamine võib eemaldada linke, kommentaare, esiletõsteid, kujundeid ja vormivälju. Lehekülje valik ja märkuste tüübid määravad, mis eemaldatakse; see ei kustuta meelevaldset trükitud teksti.</string>
@@ -11217,4 +11217,20 @@
     <string name="pdf_underline_sub">Kriipsutage sõnad alla või tõmmake teksti alla joon</string>
     <string name="pdf_strikethrough_sub">Tõmmake joon läbi teksti keskosa</string>
     <string name="pdf_markup_text_sub">Teksti lisamiseks või muutmiseks puudutage ekraani, teisaldamiseks lohistage teksti</string>
+    <string name="video_preview">Video eelvaade</string>
+    <string name="video_preview_sub">Sirvige ja esitage videoid ilma neid redigeerimata</string>
+    <string name="video_preview_closing">Kui lahkute praegu eelvaatest, peate videod uuesti lisama</string>
+    <string name="help_tip_video_preview_step_1">Valige üks või mitu videot. Pleieri avamiseks puudutage ruudustikus pisipilti.</string>
+    <string name="help_tip_video_preview_step_2">Videote vahetamiseks pühkige. Suumige kahe sõrmega või liigutage edasikerimiseks liugurit. Saate videot jagada või redigeerimiseks avada.</string>
+    <string name="help_tip_setting_app_icon_description">Muutke avakuval rakenduse ikooni</string>
+    <string name="help_tip_setting_app_icon_step_1">Otsige nime järgi ja puudutage selle kasutamiseks ikooni.</string>
+    <string name="help_tip_setting_app_icon_step_2">Vajutage ja hoidke all ikooni, et lisada see lemmikute hulka või eemaldada see lemmikute hulgast.</string>
+    <string name="help_tip_setting_storage_usage_description">Kontrollige saadaolevat salvestusruumi ja vaadake, kui palju ruumi rakendus kasutab</string>
+    <string name="help_tip_setting_storage_usage_step_1">Laiendage kategooriat, et näha iga üksuse suurust.</string>
+    <string name="help_tip_setting_storage_usage_step_2">Puudutage prügikasti ikooni ja kontrollige enne kustutamise kinnitamist üksuse nime ja suurust.</string>
+    <string name="help_tip_pdf_markup_step_1">Valige lehel sõnad, et need esile tõsta, alla kriipsutada või läbi kriipsutada.</string>
+    <string name="help_tip_pdf_markup_step_2">Teksti lisamiseks valige tekstitööriist ja puudutage lehte. Lohistage tekst oma kohale ja salvestage PDF-fail.</string>
+    <string name="help_tip_setting_floating_navigation_bar_step">Lülitage see välja, et liigutada navigeerimisriba tagasi ekraani serva.</string>
+    <string name="help_tip_setting_compact_settings_step">Seotud seadete rühmitamiseks lülitage see sisse. Saate siiski otsida üksikuid seadeid nime järgi.</string>
+    <string name="help_tip_setting_use_gpu_step">Kui mudel töötab aeglaselt, lülitage GPU kiirendus välja ja proovige sama pilti uuesti.</string>
 </resources>

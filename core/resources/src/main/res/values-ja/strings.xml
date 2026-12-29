@@ -2695,7 +2695,7 @@
     <string name="help_tip_pdf_annotations_title">PDFの注釈</string>
     <string name="help_tip_pdf_annotations_subtitle">視聴者が異なるコメントやマークを表示する場合は、注釈を削除するかフラット化する</string>
     <string name="help_tip_pdf_annotations_page_title">表示されたままにするものを制御する</string>
-    <string name="help_tip_pdf_annotations_description">注釈には、コメント、ハイライト、描画、フォームマーク、その他の追加の PDF オブジェクトを使用できます。一部のビューアでは表示方法が異なるため、それらを削除またはフラット化すると、共有ドキュメントがより予測しやすくなります。</string>
+    <string name="help_tip_pdf_annotations_description">コメント、ハイライト、描画をタイプごとに削除したり、フラット化してページの一部にすることができます。</string>
     <string name="help_tip_pdf_annotations_step_1">コメント、ハイライト、またはレビュー マークを共有コピーに含めるべきでない場合は、注釈を削除します。</string>
     <string name="help_tip_pdf_annotations_step_2">注釈を平坦化すると、ページを画像に変換せずに書き込みを残せます。</string>
     <string name="help_tip_pdf_annotations_step_3">注釈を削除または平坦化すると元に戻すのが難しい場合があるため、元のコピーを保管しておいてください。</string>
@@ -3119,7 +3119,7 @@
     <string name="help_tip_scan_cleanup_step_2">スタンプ、署名、または鉛筆の跡を壊すことなくテキストがより鮮明になるように、コントラストを慎重に上げます。</string>
     <string name="help_tip_scan_cleanup_step_3">ページが直立して読み取り可能になった後にのみ OCR を実行し、重要な数値を手動で確認します。</string>
     <string name="help_tip_pdf_optimize_repair_title">PDF の圧縮、グレースケール、または修復</string>
-    <string name="help_tip_pdf_optimize_repair_subtitle">単一ファイルの PDF 操作を使用して、軽量で印刷可能な、または再構築されたドキュメントのコピーを作成します。</string>
+    <string name="help_tip_pdf_optimize_repair_subtitle">ファイルサイズを削減し、印刷用に PDF を準備したり、破損したファイルを修復したりする</string>
     <string name="help_tip_pdf_optimize_repair_page_title">PDF クリーンアップ操作を選択します</string>
     <string name="help_tip_pdf_optimize_repair_description">PDF ツールには、圧縮、グレースケール変換、修復の個別の操作が含まれています。圧縮とグレースケールは主に埋め込み画像を通じて機能しますが、修復は PDF 構造を再構築します。これらはいずれも、すべてのドキュメントに対する保証された修正として扱われるべきではありません。</string>
     <string name="help_tip_pdf_optimize_repair_step_1">ドキュメントに画像が含まれており、ファイル サイズが共有に重要な場合は、「PDF の圧縮」を使用します。</string>
@@ -3187,9 +3187,9 @@
     <string name="help_tip_color_library_search_title">カラーライブラリを参照する</string>
     <string name="help_tip_color_library_search_subtitle">名前付きカラーを名前または 16 進数で検索し、お気に入りを上部近くに保持します</string>
     <string name="help_tip_color_library_search_page_title">再利用可能な名前付きカラーを見つける</string>
-    <string name="help_tip_color_library_search_description">カラー ライブラリは、名前付きのカラー コレクションをロードし、名前で並べ替え、カラー名または 16 進値でフィルターし、お気に入りのカラーを保存して、重要なエントリにアクセスしやすくします。画像からサンプリングするのではなく、実際の名前付き色が必要な場合に便利です。</string>
+    <string name="help_tip_color_library_search_description">カラーツールで新しい色に名前を付けると、ライブラリに追加されます。後で名前を変更するには、色を開いて鉛筆アイコンをタップします。</string>
     <string name="help_tip_color_library_search_step_1">レッド、ブルー、スレート、ミントなど、系統がわかっている場合は、色の名前で検索します。</string>
-    <string name="help_tip_color_library_search_step_2">すでに数値色があり、一致する、または近くの名前付きエントリを見つけたい場合は、HEX で検索します。</string>
+    <string name="help_tip_color_library_search_step_2">一致する色を見つけるには、16 進コードのすべてまたは一部を入力します。</string>
     <string name="help_tip_color_library_search_step_3">色をタップして全画面表示し、結果をスワイプします。カラーをお気に入りとしてマークすると、ライブラリの一番上に近い位置に表示されます。</string>
     <string name="help_tip_mesh_gradients_collection_title">メッシュ グラデーション コレクションを使用する</string>
     <string name="help_tip_mesh_gradients_collection_subtitle">利用可能なメッシュ グラデーション リソースをダウンロードし、選択した画像を共有します</string>
@@ -6143,10 +6143,10 @@
     <string name="help_tip_depth_effects_step_1">AI Tools で画像と深度モデルを選択します。 Download the model if needed;必要に応じて、カスタム深度マップを選択します。</string>
     <string name="help_tip_depth_effects_step_2">深さの結果を選択します。深度ブラーは、ブラー強度、焦点深度、焦点範囲を提供します。深度マスクまたはカットアウトは、焦点と焦点範囲を提供します。</string>
     <string name="help_tip_depth_effects_step_3">プレビューを生成し、元のプレビューと比較し、保存する前に効果を調整します。マップ自体が必要な場合は、深度マップの結果を使用します。</string>
-    <string name="help_tip_pdf_compression_subtitle">PDF内の画像のサイズを縮小する</string>
-    <string name="help_tip_pdf_compression_description">「PDF を圧縮」は、埋め込まれた画像を選択した品質で再圧縮します。 KB 単位の目標サイズではなく、品質管理を使用します。 documents with few images may shrink less.</string>
+    <string name="help_tip_pdf_compression_subtitle">画像圧縮の有無にかかわらず、PDF ファイルのサイズを縮小します。</string>
+    <string name="help_tip_pdf_compression_description">元の画像を保持するには、可逆圧縮を選択します。ファイルをさらに小さくするには、可逆圧縮をオフにして画質と最大解像度を調整します。</string>
     <string name="help_tip_pdf_compression_step_1">「PDF の圧縮」を開き、PDF を選択します。保護されている場合は、要求されたらパスワードを入力します。</string>
-    <string name="help_tip_pdf_compression_step_2">品質を調整します。品質を低くすると画像サイズは小さくなりますが、スキャンしたページ内のテキストが読みにくくなる可能性があります。</string>
+    <string name="help_tip_pdf_compression_step_2">品質や解像度を下げる前に、スキャンしたページ上の小さなテキストを確認してください。</string>
     <string name="help_tip_pdf_compression_step_3">処理された PDF を保存または共有し、小さなテキストや詳細な画像が含まれるページを検査します。</string>
     <string name="help_tip_pdf_annotation_cleanup_subtitle">選択したページから選択した注釈タイプを削除します</string>
     <string name="help_tip_pdf_annotation_cleanup_description">注釈の削除では、リンク、コメント、ハイライト、図形、フォーム フィールドを削除できます。ページの選択と注釈の種類によって、削除される内容が決まります。任意の印刷テキストは消去されません。</string>
@@ -11216,4 +11216,20 @@
     <string name="pdf_underline_sub">単語に下線を付けるか、テキストの下に線を引きます</string>
     <string name="pdf_strikethrough_sub">テキストの中央に取り消し線を引きます</string>
     <string name="pdf_markup_text_sub">タップしてテキストを追加または編集し、ドラッグして移動します</string>
+    <string name="video_preview">ビデオプレビュー</string>
+    <string name="video_preview_sub">ビデオを編集せずに閲覧および再生する</string>
+    <string name="video_preview_closing">ここでプレビューを終了する場合は、ビデオを再度追加する必要があります</string>
+    <string name="help_tip_video_preview_step_1">1 つ以上のビデオを選択します。グリッド内のサムネイルをタップしてプレーヤーを開きます。</string>
+    <string name="help_tip_video_preview_step_2">スワイプしてビデオを切り替えます。2 本の指でズームしたり、スライダーを動かして早送りしたりできます。ビデオを共有したり、編集用に開いたりすることもできます。</string>
+    <string name="help_tip_setting_app_icon_description">ホーム画面のアプリアイコンを変更する</string>
+    <string name="help_tip_setting_app_icon_step_1">名前で検索し、アイコンをタップして使用します。</string>
+    <string name="help_tip_setting_app_icon_step_2">アイコンを長押しすると、お気に入りに追加したり、お気に入りから削除したりできます。</string>
+    <string name="help_tip_setting_storage_usage_description">ストレージの空き容量とアプリの使用容量を確認する</string>
+    <string name="help_tip_setting_storage_usage_step_1">カテゴリを展開すると、各アイテムのサイズが表示されます。</string>
+    <string name="help_tip_setting_storage_usage_step_2">削除を確定する前に、ゴミ箱アイコンをタップし、項目名とサイズを確認してください。</string>
+    <string name="help_tip_pdf_markup_step_1">ページ上の単語を選択して、強調表示、下線、取り消し線を付けます。</string>
+    <string name="help_tip_pdf_markup_step_2">テキストを追加するには、テキスト ツールを選択し、ページをタップします。テキストを所定の位置にドラッグし、PDF を保存します。</string>
+    <string name="help_tip_setting_floating_navigation_bar_step">これをオフにすると、ナビゲーション バーが画面の端に戻ります。</string>
+    <string name="help_tip_setting_compact_settings_step">関連する設定をグループ化するには、これをオンにします。個々の設定を名前で検索することもできます。</string>
+    <string name="help_tip_setting_use_gpu_step">モデルの動作が遅い場合は、GPU アクセラレーションをオフにして同じ画像でもう一度お試しください。</string>
 </resources>

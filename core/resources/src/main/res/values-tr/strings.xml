@@ -2696,7 +2696,7 @@
     <string name="help_tip_pdf_annotations_title">PDF ek açıklamaları</string>
     <string name="help_tip_pdf_annotations_subtitle">Görüntüleyenler yorumları ve işaretleri farklı gösterdiğinde ek açıklamaları kaldırın veya düzleştirin</string>
     <string name="help_tip_pdf_annotations_page_title">Nelerin görünür kalacağını kontrol edin</string>
-    <string name="help_tip_pdf_annotations_description">Ek açıklamalar; yorumlar, vurgular, çizimler, form işaretleri veya diğer ekstra PDF nesneleri olabilir. Bazı görüntüleyenler bunları farklı şekilde görüntüler; bu nedenle bunların kaldırılması veya düzleştirilmesi, paylaşılan belgeleri daha öngörülebilir hale getirebilir.</string>
+    <string name="help_tip_pdf_annotations_description">Yorumları, vurguları ve çizimleri türe göre kaldırabilir veya sayfanın bir parçası haline getirmek için düzleştirebilirsiniz.</string>
     <string name="help_tip_pdf_annotations_step_1">Paylaşılan kopyaya yorumların, vurgulamaların veya inceleme işaretlerinin dahil edilmemesi gerektiğinde ek açıklamaları kaldırın.</string>
     <string name="help_tip_pdf_annotations_step_2">Sayfayı bir görüntüye dönüştürmeden işaretleri görünür tutmak için ek açıklamaları düzleştirin.</string>
     <string name="help_tip_pdf_annotations_step_3">Ek açıklamaların kaldırılması veya düzleştirilmesinin geri alınması zor olabileceğinden orijinal bir kopyayı saklayın.</string>
@@ -3120,7 +3120,7 @@
     <string name="help_tip_scan_cleanup_step_2">Damgalara, imzalara veya kurşun kalem izlerine zarar vermeden metnin daha net hale gelmesi için kontrastı dikkatli bir şekilde artırın.</string>
     <string name="help_tip_scan_cleanup_step_3">OCR\'yi yalnızca sayfa düzgün ve okunabilir hale geldikten sonra çalıştırın, ardından önemli sayıları manuel olarak doğrulayın.</string>
     <string name="help_tip_pdf_optimize_repair_title">PDF\'leri sıkıştırın, gri tonlamalı veya onarın</string>
-    <string name="help_tip_pdf_optimize_repair_subtitle">Daha hafif, yazdırılabilir veya yeniden oluşturulmuş belge kopyaları için tek dosyalı PDF işlemlerini kullanın</string>
+    <string name="help_tip_pdf_optimize_repair_subtitle">Dosya boyutunu küçültün, PDF\'leri yazdırmak için hazırlayın veya hasarlı dosyaları onarın</string>
     <string name="help_tip_pdf_optimize_repair_page_title">PDF temizleme işlemini seçin</string>
     <string name="help_tip_pdf_optimize_repair_description">PDF Araçları sıkıştırma, gri tonlamalı dönüştürme ve onarım için ayrı işlemler içerir. Sıkıştırma ve gri tonlama esas olarak gömülü görüntüler aracılığıyla çalışır; onarım ise PDF yapısını yeniden oluşturur; bunların hiçbiri her belge için garantili bir düzeltme olarak değerlendirilmemelidir.</string>
     <string name="help_tip_pdf_optimize_repair_step_1">Belge görüntüler içerdiğinde ve dosya boyutu paylaşım için önemli olduğunda PDF\'yi Sıkıştır\'ı kullanın.</string>
@@ -3188,9 +3188,9 @@
     <string name="help_tip_color_library_search_title">Renk kitaplığına göz atın</string>
     <string name="help_tip_color_library_search_subtitle">Adlandırılmış renkleri ada veya HEX\'e göre arayın ve favorilerinizi en üstte tutun</string>
     <string name="help_tip_color_library_search_page_title">Yeniden kullanılabilir adlandırılmış renkleri bulun</string>
-    <string name="help_tip_color_library_search_description">Renk Kitaplığı, adlandırılmış bir renk koleksiyonunu yükler, ada göre sıralar, renk adına veya HEX değerine göre filtreler ve favori renkleri saklar, böylece önemli girdilere daha kolay ulaşılabilir. Bir görüntüden örnekleme yapmak yerine gerçek adlandırılmış bir renge ihtiyacınız olduğunda kullanışlıdır.</string>
+    <string name="help_tip_color_library_search_description">Renk Araçları\'nda, kitaplığınıza eklemek için yeni renge bir ad verin. Daha sonra yeniden adlandırmak için rengi açın ve kaleme dokunun.</string>
     <string name="help_tip_color_library_search_step_1">Aileyi bildiğinizde kırmızı, mavi, barut rengi veya nane gibi bir renk adına göre arama yapın.</string>
-    <string name="help_tip_color_library_search_step_2">Zaten sayısal bir renginiz varsa ve eşleşen veya yakındaki adlandırılmış girişleri bulmak istiyorsanız HEX\'e göre arama yapın.</string>
+    <string name="help_tip_color_library_search_step_2">Eşleşen renkleri bulmak için HEX kodunun tamamını veya bir kısmını girin.</string>
     <string name="help_tip_color_library_search_step_3">Tam ekran görüntülemek için bir renge dokunun ve sonuçlar arasında hızlıca kaydırın. Renkleri kitaplığın üst kısmında tutmak için favori olarak işaretleyin.</string>
     <string name="help_tip_mesh_gradients_collection_title">Kafes degrade koleksiyonlarını kullanma</string>
     <string name="help_tip_mesh_gradients_collection_subtitle">Mevcut örgü degrade kaynaklarını indirin ve seçilen görselleri paylaşın</string>
@@ -6152,10 +6152,10 @@
     <string name="help_tip_depth_effects_step_1">AI Tools\'da görsellerinizi ve bir derinlik modeli seçin. Gerekirse modeli indirin; isteğe bağlı olarak özel bir derinlik haritası seçin.</string>
     <string name="help_tip_depth_effects_step_2">Derinlik sonucunu seçin. Derinlik bulanıklığı, bulanıklık gücü, odak derinliği ve odak aralığı sunar; derinlik maskesi veya kesme, odak ve odak aralığı sunar.</string>
     <string name="help_tip_depth_effects_step_3">Bir önizleme oluşturun, orijinaliyle karşılaştırın ve kaydetmeden önce efekti ayarlayın. Haritanın kendisine ihtiyacınız olduğunda derinlik haritası sonucunu kullanın.</string>
-    <string name="help_tip_pdf_compression_subtitle">PDF içindeki görsellerin boyutunu azaltın</string>
-    <string name="help_tip_pdf_compression_description">PDF\'yi Sıkıştır, gömülü görüntüleri seçilen kalitede yeniden sıkıştırır. KB\'de hedef boyut yerine kalite kontrolü kullanır; az resim içeren belgeler daha az küçülebilir.</string>
+    <string name="help_tip_pdf_compression_subtitle">Görüntüleri sıkıştırarak veya sıkıştırmadan PDF dosyasının boyutunu küçültün</string>
+    <string name="help_tip_pdf_compression_description">Orijinal görüntüleri korumak için kayıpsız sıkıştırmayı seçin. Daha küçük bir dosya için kapatın ve görüntü kalitesini ve maksimum çözünürlüğü ayarlayın.</string>
     <string name="help_tip_pdf_compression_step_1">Sıkıştırılmış PDF\'yi açın ve PDF\'yi seçin. Korumalıysa istendiğinde şifresini girin.</string>
-    <string name="help_tip_pdf_compression_step_2">Kaliteyi Ayarlayın. Düşük kalite, görüntü boyutunu küçültebilir ancak taranan sayfaların içindeki metnin okunmasını zorlaştırabilir.</string>
+    <string name="help_tip_pdf_compression_step_2">Kaliteyi veya çözünürlüğü düşürmeden önce taranan sayfalardaki küçük metni kontrol edin.</string>
     <string name="help_tip_pdf_compression_step_3">İşlenen PDF\'yi kaydedin veya paylaşın ve küçük metinlerin veya ayrıntılı görsellerin bulunduğu sayfayı inceleyin.</string>
     <string name="help_tip_pdf_annotation_cleanup_subtitle">Seçilen sayfalardan seçilen ek açıklama türlerini kaldır</string>
     <string name="help_tip_pdf_annotation_cleanup_description">Ek açıklamaları kaldır, bağlantıları, yorumları, vurguları, şekilleri ve form alanlarını kaldırabilir. Sayfa seçimi ve ek açıklama türleri nelerin kaldırılacağını belirler; rastgele yazdırılan metni silmez.</string>
@@ -11217,4 +11217,20 @@
     <string name="pdf_underline_sub">Kelimelerin altını çizin veya metnin altına bir çizgi çizin</string>
     <string name="pdf_strikethrough_sub">Metnin ortasından geçen bir çizgi çizin</string>
     <string name="pdf_markup_text_sub">Metin eklemek veya düzenlemek için dokunun ve taşımak için sürükleyin</string>
+    <string name="video_preview">Video Önizlemesi</string>
+    <string name="video_preview_sub">Videolara göz atın ve düzenlemeden oynatın</string>
+    <string name="video_preview_closing">Şimdi önizlemeden ayrılırsanız videoları tekrar eklemeniz gerekecek</string>
+    <string name="help_tip_video_preview_step_1">Bir veya daha fazla video seçin. Oynatıcıyı açmak için ızgaradaki bir küçük resme dokunun.</string>
+    <string name="help_tip_video_preview_step_2">Videolar arasında geçiş yapmak için kaydırın. İki parmağınızla yakınlaştırın veya ileri atlamak için kaydırıcıyı hareket ettirin. Videoyu paylaşabilir veya düzenlemek için açabilirsiniz.</string>
+    <string name="help_tip_setting_app_icon_description">Ana ekranınızdaki uygulama simgesini değiştirin</string>
+    <string name="help_tip_setting_app_icon_step_1">Ada göre arayın ve kullanmak için bir simgeye dokunun.</string>
+    <string name="help_tip_setting_app_icon_step_2">Favorilere eklemek veya favorilerden kaldırmak için bir simgeyi basılı tutun.</string>
+    <string name="help_tip_setting_storage_usage_description">Kullanılabilir depolama alanını kontrol edin ve uygulamanın ne kadar alan kullandığını görün</string>
+    <string name="help_tip_setting_storage_usage_step_1">Her bir öğenin boyutunu görmek için bir kategoriyi genişletin.</string>
+    <string name="help_tip_setting_storage_usage_step_2">Silmeyi onaylamadan önce çöp kutusu simgesine dokunun ve öğe adını ve boyutunu kontrol edin.</string>
+    <string name="help_tip_pdf_markup_step_1">Vurgulamak, altını çizmek veya üstünü çizmek için sayfadaki kelimeleri seçin.</string>
+    <string name="help_tip_pdf_markup_step_2">Metin eklemek için metin aracını seçin ve sayfaya dokunun. Metni yerine sürükleyin ve PDF\'yi kaydedin.</string>
+    <string name="help_tip_setting_floating_navigation_bar_step">Gezinme çubuğunu tekrar ekranın kenarına taşımak için bunu kapatın.</string>
+    <string name="help_tip_setting_compact_settings_step">İlgili ayarları bir arada gruplandırmak için bunu açın. Yine de bireysel ayarları ada göre arayabilirsiniz.</string>
+    <string name="help_tip_setting_use_gpu_step">Bir model yavaş çalışıyorsa GPU hızlandırmayı kapatın ve aynı görüntüyü tekrar deneyin.</string>
 </resources>

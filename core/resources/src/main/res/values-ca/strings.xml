@@ -2697,7 +2697,7 @@
     <string name="help_tip_pdf_annotations_title">Anotacions en PDF</string>
     <string name="help_tip_pdf_annotations_subtitle">Elimina les anotacions o aplana-les quan els espectadors mostrin comentaris i marques de manera diferent</string>
     <string name="help_tip_pdf_annotations_page_title">Controla allò que queda visible</string>
-    <string name="help_tip_pdf_annotations_description">Les anotacions poden ser comentaris, ressaltats, dibuixos, marques de formulari o altres objectes PDF addicionals. Alguns visors els mostren de manera diferent, de manera que si els elimineu o aplaneu, es pot fer que els documents compartits siguin més previsibles.</string>
+    <string name="help_tip_pdf_annotations_description">Podeu eliminar comentaris, ressaltats i dibuixos per tipus o aplanar-los per fer-los part de la pàgina.</string>
     <string name="help_tip_pdf_annotations_step_1">Elimineu les anotacions quan no s\'hagin d\'incloure comentaris, ressaltats o marques de ressenya a la còpia compartida.</string>
     <string name="help_tip_pdf_annotations_step_2">Aplaneu les anotacions per mantenir les marques visibles sense convertir la pàgina en una imatge.</string>
     <string name="help_tip_pdf_annotations_step_3">Conserveu una còpia original perquè eliminar o aplanar les anotacions pot ser difícil de revertir.</string>
@@ -3121,7 +3121,7 @@
     <string name="help_tip_scan_cleanup_step_2">Augmenta el contrast amb cura perquè el text sigui més clar sense destruir segells, signatures o marques de llapis.</string>
     <string name="help_tip_scan_cleanup_step_3">Executeu OCR només després que la pàgina estigui en posició vertical i llegible i, a continuació, verifiqueu els números importants manualment.</string>
     <string name="help_tip_pdf_optimize_repair_title">Comprimeix, escala de grisos o repara PDF</string>
-    <string name="help_tip_pdf_optimize_repair_subtitle">Utilitzeu operacions PDF d\'un sol fitxer per a còpies de documents més lleugeres, imprimibles o reconstruïdes</string>
+    <string name="help_tip_pdf_optimize_repair_subtitle">Reduïu la mida dels fitxers, prepareu els PDF per imprimir-los o repareu els fitxers malmesos</string>
     <string name="help_tip_pdf_optimize_repair_page_title">Trieu l\'operació de neteja de PDF</string>
     <string name="help_tip_pdf_optimize_repair_description">PDF Tools inclou operacions separades per a la compressió, la conversió en escala de grisos i la reparació. La compressió i l\'escala de grisos funcionen principalment mitjançant imatges incrustades, mentre que la reparació reconstrueix l\'estructura del PDF; cap d\'aquests s\'ha de tractar com una solució garantida per a cada document.</string>
     <string name="help_tip_pdf_optimize_repair_step_1">Utilitzeu Comprimir PDF quan el document conté imatges i la mida del fitxer és important per compartir.</string>
@@ -3189,9 +3189,9 @@
     <string name="help_tip_color_library_search_title">Exploreu la biblioteca de colors</string>
     <string name="help_tip_color_library_search_subtitle">Cerqueu colors amb nom per nom o hexadecimal i manteniu els favorits a la part superior</string>
     <string name="help_tip_color_library_search_page_title">Trobeu colors amb nom reutilitzables</string>
-    <string name="help_tip_color_library_search_description">Color Library carrega una col·lecció de colors amb nom, l\'ordena per nom, filtra per nom de color o valor HEX i emmagatzema els colors preferits perquè les entrades importants siguin més fàcils d\'arribar. És útil quan necessiteu un color amb nom real en lloc de fer un mostreig d\'una imatge.</string>
+    <string name="help_tip_color_library_search_description">A Eines de color, doneu un nom a un color nou per afegir-lo a la vostra biblioteca. Per canviar-lo més tard, obriu el color i toqueu el llapis.</string>
     <string name="help_tip_color_library_search_step_1">Cerqueu per un nom de color quan coneixeu la família, com ara vermell, blau, pissarra o menta.</string>
-    <string name="help_tip_color_library_search_step_2">Cerqueu per HEX quan ja teniu un color numèric i voleu trobar entrades amb nom que coincideixin o properes.</string>
+    <string name="help_tip_color_library_search_step_2">Introduïu tot o part d\'un codi hexadecimal per trobar colors coincidents.</string>
     <string name="help_tip_color_library_search_step_3">Toca un color per veure\'l a pantalla completa i llisca pels resultats. Marqueu els colors com a preferits per mantenir-los a prop de la part superior de la biblioteca.</string>
     <string name="help_tip_mesh_gradients_collection_title">Utilitzeu col·leccions de degradats de malla</string>
     <string name="help_tip_mesh_gradients_collection_subtitle">Baixeu els recursos de degradat de malla disponibles i compartiu les imatges seleccionades</string>
@@ -6153,10 +6153,10 @@
     <string name="help_tip_depth_effects_step_1">Seleccioneu les vostres imatges i un model de profunditat a AI Tools. Descarrega el model si cal; opcionalment seleccioneu un mapa de profunditat personalitzat.</string>
     <string name="help_tip_depth_effects_step_2">Trieu el resultat de profunditat. El desenfocament de profunditat ofereix força de desenfocament, profunditat d\'enfocament i rang d\'enfocament; una màscara de profunditat o un retall ofereix enfocament i rang d\'enfocament.</string>
     <string name="help_tip_depth_effects_step_3">Genereu una vista prèvia, compareu-la amb l\'original i ajusteu l\'efecte abans de desar. Utilitzeu el resultat del mapa de profunditat quan necessiteu el mapa en si.</string>
-    <string name="help_tip_pdf_compression_subtitle">Redueix la mida de les imatges dins d\'un PDF</string>
-    <string name="help_tip_pdf_compression_description">Comprimir PDF recomprimeix les imatges incrustades amb la qualitat seleccionada. Utilitza un control de qualitat en lloc d\'una mida objectiu en KB; els documents amb poques imatges poden reduir-se menys.</string>
+    <string name="help_tip_pdf_compression_subtitle">Reduïu la mida del fitxer PDF amb compressió d’imatges o sense</string>
+    <string name="help_tip_pdf_compression_description">Trieu la compressió sense pèrdues per mantenir les imatges originals. Si voleu un fitxer més petit, desactiveu-la i ajusteu la qualitat de les imatges i la resolució màxima.</string>
     <string name="help_tip_pdf_compression_step_1">Obriu Comprimir PDF i seleccioneu el PDF. Si està protegit, introduïu la seva contrasenya quan se us demani.</string>
-    <string name="help_tip_pdf_compression_step_2">Ajustar la qualitat. Una qualitat inferior pot reduir la mida de la imatge, però pot fer que el text dins de les pàgines escanejades sigui més difícil de llegir.</string>
+    <string name="help_tip_pdf_compression_step_2">Comproveu el text petit a les pàgines escanejades abans de reduir la qualitat o la resolució.</string>
     <string name="help_tip_pdf_compression_step_3">Deseu o compartiu el PDF processat i inspeccioneu una pàgina amb text petit o imatges detallades.</string>
     <string name="help_tip_pdf_annotation_cleanup_subtitle">Elimina els tipus d\'anotació escollits de les pàgines seleccionades</string>
     <string name="help_tip_pdf_annotation_cleanup_description">Eliminar anotacions pot eliminar enllaços, comentaris, ressaltats, formes i camps de formulari. La selecció de pàgines i els tipus d\'anotació determinen què s\'elimina; no esborra el text imprès arbitrari.</string>
@@ -11218,4 +11218,20 @@
     <string name="pdf_underline_sub">Subratlla paraules o dibuixa una línia a sota del text</string>
     <string name="pdf_strikethrough_sub">Dibuixa una línia pel mig del text</string>
     <string name="pdf_markup_text_sub">Toca per afegir o editar text i arrossega’l per moure’l</string>
+    <string name="video_preview">Previsualització de vídeo</string>
+    <string name="video_preview_sub">Navegueu pels vídeos i reproduïu-los sense editar-los</string>
+    <string name="video_preview_closing">Si sortiu ara de la previsualització, haureu de tornar a afegir els vídeos</string>
+    <string name="help_tip_video_preview_step_1">Seleccioneu un o més vídeos. Toqueu una miniatura a la graella per obrir el reproductor.</string>
+    <string name="help_tip_video_preview_step_2">Feu lliscar el dit per canviar de vídeo. Amplieu la imatge amb dos dits o moveu el control lliscant per avançar. Podeu compartir el vídeo o obrir-lo per editar-lo.</string>
+    <string name="help_tip_setting_app_icon_description">Canvieu la icona de l’aplicació a la pantalla d’inici</string>
+    <string name="help_tip_setting_app_icon_step_1">Cerqueu per nom i toqueu una icona per utilitzar-la.</string>
+    <string name="help_tip_setting_app_icon_step_2">Manteniu premuda una icona per afegir-la als preferits o treure-la dels preferits.</string>
+    <string name="help_tip_setting_storage_usage_description">Comproveu l\'espai d\'emmagatzematge disponible i vegeu quant espai utilitza l\'aplicació</string>
+    <string name="help_tip_setting_storage_usage_step_1">Amplieu una categoria per veure la mida de cada element.</string>
+    <string name="help_tip_setting_storage_usage_step_2">Toqueu la icona de la paperera i comproveu el nom i la mida de l\'element abans de confirmar la supressió.</string>
+    <string name="help_tip_pdf_markup_step_1">Seleccioneu paraules a la pàgina per ressaltar-les, subratllar-les o ratllar-les.</string>
+    <string name="help_tip_pdf_markup_step_2">Per afegir text, seleccioneu l\'eina de text i toqueu la pàgina. Arrossegueu el text al seu lloc i deseu el PDF.</string>
+    <string name="help_tip_setting_floating_navigation_bar_step">Desactiveu aquesta opció per tornar a moure la barra de navegació a la vora de la pantalla.</string>
+    <string name="help_tip_setting_compact_settings_step">Activeu aquesta opció per agrupar els paràmetres relacionats. Encara podeu cercar cada paràmetre pel nom.</string>
+    <string name="help_tip_setting_use_gpu_step">Si un model funciona lentament, desactiveu l\'acceleració de la GPU i torneu a provar la mateixa imatge.</string>
 </resources>

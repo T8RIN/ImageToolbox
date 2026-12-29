@@ -2698,7 +2698,7 @@
     <string name="help_tip_pdf_annotations_title">PDF-anmærkninger</string>
     <string name="help_tip_pdf_annotations_subtitle">Fjern annoteringer eller udglat dem, når seere viser kommentarer og markeringer anderledes</string>
     <string name="help_tip_pdf_annotations_page_title">Styr, hvad der forbliver synligt</string>
-    <string name="help_tip_pdf_annotations_description">Annoteringer kan være kommentarer, fremhævelser, tegninger, formularmærker eller andre ekstra PDF-objekter. Nogle fremvisere viser dem anderledes, så fjernelse eller udjævning af dem kan gøre delte dokumenter mere forudsigelige.</string>
+    <string name="help_tip_pdf_annotations_description">Du kan fjerne kommentarer, fremhævelser og tegninger efter type eller flette dem ind i siden.</string>
     <string name="help_tip_pdf_annotations_step_1">Fjern anmærkninger, når kommentarer, fremhævninger eller anmeldelsesmærker ikke skal medtages i den delte kopi.</string>
     <string name="help_tip_pdf_annotations_step_2">Flet anmærkninger ind i siden, så markeringerne forbliver synlige, uden at siden bliver til et billede.</string>
     <string name="help_tip_pdf_annotations_step_3">Behold en originalkopi, fordi det kan være vanskeligt at fjerne eller udjævne anmærkninger.</string>
@@ -3122,7 +3122,7 @@
     <string name="help_tip_scan_cleanup_step_2">Øg kontrasten omhyggeligt, så teksten bliver klarere uden at ødelægge stempler, signaturer eller blyantmærker.</string>
     <string name="help_tip_scan_cleanup_step_3">Kør kun OCR, når siden er lodret og læsbar, og bekræft derefter vigtige tal manuelt.</string>
     <string name="help_tip_pdf_optimize_repair_title">Komprimer, gråtoner eller reparer PDF-filer</string>
-    <string name="help_tip_pdf_optimize_repair_subtitle">Brug én-fil PDF-handlinger til lettere, printbare eller genopbyggede dokumentkopier</string>
+    <string name="help_tip_pdf_optimize_repair_subtitle">Reducer filstørrelsen, klargør PDF\'er til udskrivning eller reparer beskadigede filer</string>
     <string name="help_tip_pdf_optimize_repair_page_title">Vælg PDF-oprydningsoperationen</string>
     <string name="help_tip_pdf_optimize_repair_description">PDF-værktøjer inkluderer separate operationer til komprimering, gråtonekonvertering og reparation. Kompression og gråtoner fungerer hovedsageligt gennem indlejrede billeder, mens reparation genopbygger PDF-strukturen; ingen af disse bør behandles som en garanteret rettelse for hvert dokument.</string>
     <string name="help_tip_pdf_optimize_repair_step_1">Brug Komprimer PDF, når dokumentet indeholder billeder og filstørrelsen har betydning for deling.</string>
@@ -3190,9 +3190,9 @@
     <string name="help_tip_color_library_search_title">Gennemse farvebiblioteket</string>
     <string name="help_tip_color_library_search_subtitle">Søg navngivne farver efter navn eller HEX, og hold favoritter nær toppen</string>
     <string name="help_tip_color_library_search_page_title">Find genbrugelige navngivne farver</string>
-    <string name="help_tip_color_library_search_description">Color Library indlæser en navngivet farvesamling, sorterer den efter navn, filtrerer efter farvenavn eller HEX-værdi og gemmer yndlingsfarver, så vigtige poster forbliver nemmere at nå. Det er nyttigt, når du har brug for en rigtig navngivet farve i stedet for at tage prøver fra et billede.</string>
+    <string name="help_tip_color_library_search_description">Giv en ny farve et navn i Farveværktøjer for at tilføje den til dit bibliotek. For at omdøbe den senere skal du åbne farven og trykke på blyanten.</string>
     <string name="help_tip_color_library_search_step_1">Søg efter et farvenavn, når du kender familien, såsom rød, blå, skifer eller mint.</string>
-    <string name="help_tip_color_library_search_step_2">Søg med HEX, når du allerede har en numerisk farve og ønsker at finde matchende eller nærliggende navngivne poster.</string>
+    <string name="help_tip_color_library_search_step_2">Indtast hele eller dele af en HEX-kode for at finde matchende farver.</string>
     <string name="help_tip_color_library_search_step_3">Tryk på en farve for at se den i fuld skærm og stryg gennem resultaterne. Marker farver som favoritter for at holde dem tæt på toppen af ​​biblioteket.</string>
     <string name="help_tip_mesh_gradients_collection_title">Brug mesh gradient samlinger</string>
     <string name="help_tip_mesh_gradients_collection_subtitle">Download tilgængelige mesh-gradientressourcer og del valgte billeder</string>
@@ -6154,10 +6154,10 @@
     <string name="help_tip_depth_effects_step_1">Vælg dine billeder og en dybdemodel i AI Tools. Download modellen om nødvendigt; vælg eventuelt et brugerdefineret dybdekort.</string>
     <string name="help_tip_depth_effects_step_2">Vælg dybderesultatet. Dybdesløring giver sløringsstyrke, fokusdybde og fokusområde; en dybdemaske eller udskæring giver fokus og fokusområde.</string>
     <string name="help_tip_depth_effects_step_3">Generer en forhåndsvisning, sammenlign den med originalen, og juster effekten, før du gemmer. Brug dybdekortets resultat, når du skal bruge selve kortet.</string>
-    <string name="help_tip_pdf_compression_subtitle">Reducer størrelsen af billeder inde i en PDF</string>
-    <string name="help_tip_pdf_compression_description">Komprimer PDF genkomprimerer indlejrede billeder i den valgte kvalitet. Den bruger en kvalitetskontrol i stedet for en målstørrelse i KB; dokumenter med få billeder kan krympe mindre.</string>
+    <string name="help_tip_pdf_compression_subtitle">Reducer PDF-filstørrelsen med eller uden billedkomprimering</string>
+    <string name="help_tip_pdf_compression_description">Vælg tabsfri komprimering for at beholde de originale billeder. Hvis du vil gøre filen mindre, kan du slå funktionen fra og justere billedkvaliteten og den maksimale opløsning.</string>
     <string name="help_tip_pdf_compression_step_1">Åbn Komprimer PDF og vælg PDF\'en. Hvis det er beskyttet, skal du indtaste dets adgangskode, når du bliver bedt om det.</string>
-    <string name="help_tip_pdf_compression_step_2">Juster kvalitet. Lavere kvalitet kan reducere billedstørrelsen, men kan gøre tekst på scannede sider sværere at læse.</string>
+    <string name="help_tip_pdf_compression_step_2">Tjek lille tekst på scannede sider, før du sænker kvaliteten eller opløsningen.</string>
     <string name="help_tip_pdf_compression_step_3">Gem eller del den behandlede PDF, og inspicér en side med lille tekst eller detaljerede billeder.</string>
     <string name="help_tip_pdf_annotation_cleanup_subtitle">Fjern valgte annoteringstyper fra valgte sider</string>
     <string name="help_tip_pdf_annotation_cleanup_description">Fjern annoteringer kan fjerne links, kommentarer, fremhævelser, former og formularfelter. Sidevalg og anmærkningstyper bestemmer, hvad der fjernes; den sletter ikke vilkårlig trykt tekst.</string>
@@ -11219,4 +11219,20 @@
     <string name="pdf_underline_sub">Understreg ord, eller tegn en streg under teksten</string>
     <string name="pdf_strikethrough_sub">Tegn en streg gennem midten af teksten</string>
     <string name="pdf_markup_text_sub">Tryk for at tilføje eller redigere tekst, og træk i teksten for at flytte den</string>
+    <string name="video_preview">Forhåndsvisning af video</string>
+    <string name="video_preview_sub">Gennemse og afspil videoer uden at redigere dem</string>
+    <string name="video_preview_closing">Hvis du forlader forhåndsvisningen nu, skal du tilføje videoerne igen</string>
+    <string name="help_tip_video_preview_step_1">Vælg en eller flere videoer. Tryk på et miniaturebillede i gitteret for at åbne afspilleren.</string>
+    <string name="help_tip_video_preview_step_2">Stryg for at skifte video. Zoom med to fingre, eller flyt skyderen for at springe fremad. Du kan dele videoen eller åbne den til redigering.</string>
+    <string name="help_tip_setting_app_icon_description">Skift app-ikonet på din startskærm</string>
+    <string name="help_tip_setting_app_icon_step_1">Søg efter navn, og tryk på et ikon for at bruge det.</string>
+    <string name="help_tip_setting_app_icon_step_2">Tryk og hold på et ikon for at tilføje det til favoritter eller fjerne det fra favoritter.</string>
+    <string name="help_tip_setting_storage_usage_description">Tjek tilgængelig lagerplads og se, hvor meget plads appen bruger</string>
+    <string name="help_tip_setting_storage_usage_step_1">Udvid en kategori for at se størrelsen på hvert element.</string>
+    <string name="help_tip_setting_storage_usage_step_2">Tryk på papirkurvsikonet, og kontroller elementets navn og størrelse, før du bekræfter sletningen.</string>
+    <string name="help_tip_pdf_markup_step_1">Vælg ord på siden for at fremhæve, understrege eller gennemstrege dem.</string>
+    <string name="help_tip_pdf_markup_step_2">For at tilføje tekst skal du vælge tekstværktøjet og trykke på siden. Træk teksten på plads, og gem PDF\'en.</string>
+    <string name="help_tip_setting_floating_navigation_bar_step">Slå dette fra for at flytte navigationslinjen tilbage til skærmens kant.</string>
+    <string name="help_tip_setting_compact_settings_step">Slå dette til for at gruppere relaterede indstillinger. Du kan stadig finde de enkelte indstillinger ved at søge på deres navn.</string>
+    <string name="help_tip_setting_use_gpu_step">Hvis en model kører langsomt, skal du slå GPU-acceleration fra og prøve det samme billede igen.</string>
 </resources>

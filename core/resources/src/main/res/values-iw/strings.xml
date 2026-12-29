@@ -2703,7 +2703,7 @@
     <string name="help_tip_pdf_annotations_title">הערות PDF</string>
     <string name="help_tip_pdf_annotations_subtitle">הסר הערות או השטח אותן כאשר הצופים מציגים הערות וסימנים בצורה שונה</string>
     <string name="help_tip_pdf_annotations_page_title">שליטה במה שנשאר גלוי</string>
-    <string name="help_tip_pdf_annotations_description">הערות יכולות להיות הערות, הדגשות, שרטוטים, סימני טופס או אובייקטי PDF נוספים אחרים. חלק מהצופים מציגים אותם בצורה שונה, כך שהסרה או רידוד שלהם יכולה להפוך את המסמכים המשותפים לצפויים יותר.</string>
+    <string name="help_tip_pdf_annotations_description">אתה יכול להסיר הערות, הדגשות וציורים לפי סוג או לשטח אותם כדי להפוך אותם לחלק מהעמוד.</string>
     <string name="help_tip_pdf_annotations_step_1">הסר הערות כאשר אין לכלול הערות, הדגשות או סימני ביקורת בעותק המשותף.</string>
     <string name="help_tip_pdf_annotations_step_2">שטח את ההערות כדי שהסימונים יישארו גלויים בלי להפוך את הדף לתמונה.</string>
     <string name="help_tip_pdf_annotations_step_3">שמור עותק מקורי מכיוון שהסרה או שיטוח של הערות עשויות להיות קשות לביטול.</string>
@@ -3133,7 +3133,7 @@
     <string name="help_tip_scan_cleanup_step_2">הגדל את הניגודיות בזהירות כדי שהטקסט יהיה ברור יותר מבלי להרוס חותמות, חתימות או סימני עיפרון.</string>
     <string name="help_tip_scan_cleanup_step_3">הפעל OCR רק לאחר שהדף זקוף וקריא, ולאחר מכן אמת מספרים חשובים באופן ידני.</string>
     <string name="help_tip_pdf_optimize_repair_title">דחוס, גווני אפור או תיקון קובצי PDF</string>
-    <string name="help_tip_pdf_optimize_repair_subtitle">השתמש בפעולות PDF של קובץ אחד עבור עותקים קלים יותר, ניתנים להדפסה או שנבנו מחדש</string>
+    <string name="help_tip_pdf_optimize_repair_subtitle">צמצם את גודל הקובץ, הכן קובצי PDF להדפסה או תקן קבצים פגומים</string>
     <string name="help_tip_pdf_optimize_repair_page_title">בחר את פעולת ניקוי ה-PDF</string>
     <string name="help_tip_pdf_optimize_repair_description">PDF Tools כולל פעולות נפרדות לדחיסה, המרת גווני אפור ותיקון. דחיסה וגוני אפור פועלים בעיקר באמצעות תמונות משובצות, בעוד תיקון בונה מחדש את מבנה ה-PDF; אין להתייחס לאף אחד מאלה כתיקון מובטח לכל מסמך.</string>
     <string name="help_tip_pdf_optimize_repair_step_1">השתמש ב-Compress PDF כאשר המסמך מכיל תמונות וגודל הקובץ חשוב לשיתוף.</string>
@@ -3201,9 +3201,9 @@
     <string name="help_tip_color_library_search_title">עיין בספריית הצבעים</string>
     <string name="help_tip_color_library_search_subtitle">חפש צבעים בעלי שם לפי שם או HEX ושמור את המועדפים ליד החלק העליון</string>
     <string name="help_tip_color_library_search_page_title">מצא צבעים בעלי שם לשימוש חוזר</string>
-    <string name="help_tip_color_library_search_description">ספריית צבע טוענת אוסף צבעים בעל שם, ממיינת אותו לפי שם, מסננת לפי שם צבע או ערך HEX, ומאחסנת צבעים מועדפים כך שיהיה קל יותר להגיע לערכים חשובים. זה שימושי כאשר אתה צריך צבע אמיתי בשם במקום דגימה מתמונה.</string>
+    <string name="help_tip_color_library_search_description">בכלי צבע, תן לצבע חדש שם כדי להוסיף אותו לספרייה שלך. כדי לשנות את שמו מאוחר יותר, פתח את הצבע והקש על העיפרון.</string>
     <string name="help_tip_color_library_search_step_1">חפש לפי שם צבע כאשר אתה מכיר את המשפחה, כגון אדום, כחול, צפחה או מנטה.</string>
-    <string name="help_tip_color_library_search_step_2">חפש לפי HEX כאשר כבר יש לך צבע מספרי וברצונך למצוא ערכים תואמים או קרובים בשם.</string>
+    <string name="help_tip_color_library_search_step_2">הזן את כל קוד HEX או חלק ממנו כדי למצוא צבעים תואמים.</string>
     <string name="help_tip_color_library_search_step_3">הקש על צבע כדי להציג אותו במסך מלא והחלק בין התוצאות. סמן צבעים כמועדפים כדי לשמור אותם ליד החלק העליון של הספרייה.</string>
     <string name="help_tip_mesh_gradients_collection_title">השתמש באוספים של מעברי רשת</string>
     <string name="help_tip_mesh_gradients_collection_subtitle">הורד משאבי מעברי רשת זמינים ושתף תמונות נבחרות</string>
@@ -6171,10 +6171,10 @@
     <string name="help_tip_depth_effects_step_1">בחר את התמונות שלך ודגם עומק בכלי AI. הורד את הדגם במידת הצורך; אפשר לבחור מפת עומק מותאמת אישית.</string>
     <string name="help_tip_depth_effects_step_2">בחר את תוצאת העומק. טשטוש עומק מציע חוזק טשטוש, עומק מיקוד וטווח מיקוד; מסיכת עומק או חיתוך מציעים מיקוד וטווח מיקוד.</string>
     <string name="help_tip_depth_effects_step_3">צור תצוגה מקדימה, השווה אותה למקור והתאם את האפקט לפני השמירה. השתמש בתוצאת מפת העומק כאשר אתה צריך את המפה עצמה.</string>
-    <string name="help_tip_pdf_compression_subtitle">הקטנת גודל התמונות בתוך PDF</string>
-    <string name="help_tip_pdf_compression_description">דחוס PDF דוחס מחדש תמונות מוטבעות באיכות שנבחרה. הוא משתמש בבקרת איכות ולא בגודל יעד ב-KB; מסמכים עם מעט תמונות עשויים להתכווץ פחות.</string>
+    <string name="help_tip_pdf_compression_subtitle">הקטנת גודל קובץ PDF עם או בלי דחיסת תמונה</string>
+    <string name="help_tip_pdf_compression_description">בחר בדחיסה ללא אובדן כדי לשמור על התמונות המקוריות. כדי להקטין עוד את הקובץ, כבה אפשרות זו והתאם את איכות התמונות ואת הרזולוציה המרבית.</string>
     <string name="help_tip_pdf_compression_step_1">פתח את דחיסת PDF ובחר את ה-PDF. אם הוא מוגן, הזן את הסיסמה שלו כאשר תתבקש.</string>
-    <string name="help_tip_pdf_compression_step_2">התאם איכות. איכות נמוכה יותר עלולה להקטין את גודל התמונה אך עשויה להפוך את הטקסט בתוך הדפים הסרוקים לקשה יותר לקריאה.</string>
+    <string name="help_tip_pdf_compression_step_2">בדוק טקסט קטן בדפים סרוקים לפני הורדת האיכות או הרזולוציה.</string>
     <string name="help_tip_pdf_compression_step_3">שמור או שתף את ה-PDF המעובד ובדוק עמוד עם טקסט קטן או תמונות מפורטות.</string>
     <string name="help_tip_pdf_annotation_cleanup_subtitle">הסר סוגי הערות שנבחרו מהדפים שנבחרו</string>
     <string name="help_tip_pdf_annotation_cleanup_description">הסרת הערות יכולה להסיר קישורים, הערות, הדגשות, צורות ושדות טופס. בחירת עמודים וסוגי הערות קובעים מה יוסר; זה לא מוחק טקסט מודפס שרירותי.</string>
@@ -11220,4 +11220,20 @@
     <string name="pdf_underline_sub">מתח קו מתחת למילים או צייר קו מתחת לטקסט</string>
     <string name="pdf_strikethrough_sub">צייר קו באמצע הטקסט</string>
     <string name="pdf_markup_text_sub">הקש כדי להוסיף או לערוך טקסט וגרור כדי להזיז אותו</string>
+    <string name="video_preview">תצוגה מקדימה של וידאו</string>
+    <string name="video_preview_sub">דפדף והפעל סרטונים מבלי לערוך אותם</string>
+    <string name="video_preview_closing">אם תעזוב את התצוגה המקדימה עכשיו, תצטרך להוסיף שוב את הסרטונים</string>
+    <string name="help_tip_video_preview_step_1">בחר סרטון אחד או יותר. הקש על תמונה ממוזערת ברשת כדי לפתוח את הנגן.</string>
+    <string name="help_tip_video_preview_step_2">החלק כדי להחליף סרטונים. התקרב עם שתי אצבעות או הזז את המחוון כדי לדלג קדימה. אתה יכול לשתף את הסרטון או לפתוח אותו לעריכה.</string>
+    <string name="help_tip_setting_app_icon_description">שנה את סמל האפליקציה במסך הבית שלך</string>
+    <string name="help_tip_setting_app_icon_step_1">חפש לפי שם והקש על סמל כדי להשתמש בו.</string>
+    <string name="help_tip_setting_app_icon_step_2">לחץ והחזק סמל כדי להוסיף אותו למועדפים או להסיר אותו מהמועדפים.</string>
+    <string name="help_tip_setting_storage_usage_description">בדוק כמה מקום פנוי באחסון וכמה מקום האפליקציה תופסת</string>
+    <string name="help_tip_setting_storage_usage_step_1">הרחב קטגוריה כדי לראות את הגודל של כל פריט.</string>
+    <string name="help_tip_setting_storage_usage_step_2">הקש על סמל האשפה ובדוק את שם הפריט והגודל לפני אישור המחיקה.</string>
+    <string name="help_tip_pdf_markup_step_1">בחר מילים בעמוד כדי להדגיש אותן, להוסיף קו תחתון או לסמן אותן בקו חוצה.</string>
+    <string name="help_tip_pdf_markup_step_2">כדי להוסיף טקסט, בחר בכלי הטקסט והקש על העמוד. גרור את הטקסט למקומו ושמור את ה-PDF.</string>
+    <string name="help_tip_setting_floating_navigation_bar_step">כבה זאת כדי להזיז את סרגל הניווט בחזרה לקצה המסך.</string>
+    <string name="help_tip_setting_compact_settings_step">הפעל את זה כדי לקבץ הגדרות קשורות יחד. אתה עדיין יכול לחפש הגדרות בודדות לפי שם.</string>
+    <string name="help_tip_setting_use_gpu_step">אם המודל פועל לאט, כבה את האצת ה-GPU ונסה שוב עם אותה תמונה.</string>
 </resources>

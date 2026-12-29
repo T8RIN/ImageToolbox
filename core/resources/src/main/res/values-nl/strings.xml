@@ -2700,7 +2700,7 @@
     <string name="help_tip_pdf_annotations_title">PDF-annotaties</string>
     <string name="help_tip_pdf_annotations_subtitle">Verwijder annotaties of maak ze vlak als kijkers opmerkingen en markeringen anders weergeven</string>
     <string name="help_tip_pdf_annotations_page_title">Beheers wat zichtbaar blijft</string>
-    <string name="help_tip_pdf_annotations_description">Annotaties kunnen opmerkingen, markeringen, tekeningen, formuliermarkeringen of andere extra PDF-objecten zijn. Sommige kijkers geven ze anders weer, dus als je ze verwijdert of plat maakt, kunnen gedeelde documenten voorspelbaarder worden.</string>
+    <string name="help_tip_pdf_annotations_description">U kunt opmerkingen, markeringen en tekeningen per type verwijderen of ze samenvoegen met de pagina.</string>
     <string name="help_tip_pdf_annotations_step_1">Verwijder annotaties wanneer opmerkingen, markeringen of recensiemarkeringen niet in de gedeelde kopie mogen worden opgenomen.</string>
     <string name="help_tip_pdf_annotations_step_2">Maak annotaties plat om markeringen zichtbaar te houden zonder de pagina in een afbeelding te veranderen.</string>
     <string name="help_tip_pdf_annotations_step_3">Bewaar een originele kopie, omdat het moeilijk kan zijn om annotaties ongedaan te maken of af te vlakken.</string>
@@ -3130,7 +3130,7 @@
     <string name="help_tip_scan_cleanup_step_2">Verhoog het contrast zorgvuldig, zodat de tekst duidelijker wordt zonder stempels, handtekeningen of potloodstrepen te vernietigen.</string>
     <string name="help_tip_scan_cleanup_step_3">Voer OCR pas uit nadat de pagina rechtop en leesbaar is, en verifieer vervolgens belangrijke cijfers handmatig.</string>
     <string name="help_tip_pdf_optimize_repair_title">PDF\'s comprimeren, grijswaarden weergeven of repareren</string>
-    <string name="help_tip_pdf_optimize_repair_subtitle">Gebruik PDF-bewerkingen uit één bestand voor lichtere, afdrukbare of opnieuw opgebouwde documentkopieën</string>
+    <string name="help_tip_pdf_optimize_repair_subtitle">Verklein de bestandsgrootte, maak PDF\'s klaar voor afdrukken of repareer beschadigde bestanden</string>
     <string name="help_tip_pdf_optimize_repair_page_title">Kies de bewerking voor het opschonen van PDF\'s</string>
     <string name="help_tip_pdf_optimize_repair_description">PDF Tools omvat afzonderlijke bewerkingen voor compressie, grijswaardenconversie en reparatie. Compressie en grijswaarden werken voornamelijk via ingebedde afbeeldingen, terwijl reparatie de PDF-structuur opnieuw opbouwt; geen van deze mag worden beschouwd als een gegarandeerde oplossing voor elk document.</string>
     <string name="help_tip_pdf_optimize_repair_step_1">Gebruik PDF comprimeren als het document afbeeldingen bevat en de bestandsgrootte belangrijk is om te delen.</string>
@@ -3198,9 +3198,9 @@
     <string name="help_tip_color_library_search_title">Blader door de kleurenbibliotheek</string>
     <string name="help_tip_color_library_search_subtitle">Zoek benoemde kleuren op naam of HEX en houd favorieten bovenaan</string>
     <string name="help_tip_color_library_search_page_title">Vind herbruikbare benoemde kleuren</string>
-    <string name="help_tip_color_library_search_description">Kleurenbibliotheek laadt een benoemde kleurencollectie, sorteert deze op naam, filtert op kleurnaam of HEX-waarde en slaat favoriete kleuren op, zodat belangrijke vermeldingen gemakkelijker te bereiken blijven. Dit is handig als u een kleur met een echte naam nodig heeft in plaats van een monster uit een afbeelding te nemen.</string>
+    <string name="help_tip_color_library_search_description">Geef in Kleurentools een nieuwe kleur een naam om deze aan uw bibliotheek toe te voegen. Als u de naam later wilt wijzigen, opent u de kleur en tikt u op het potlood.</string>
     <string name="help_tip_color_library_search_step_1">Zoek op kleurnaam als u de familie kent, zoals rood, blauw, leisteen of mint.</string>
-    <string name="help_tip_color_library_search_step_2">Zoek op HEX als u al een numerieke kleur heeft en overeenkomende of nabijgelegen namen wilt vinden.</string>
+    <string name="help_tip_color_library_search_step_2">Voer een hele of gedeeltelijke HEX-code in om overeenkomende kleuren te vinden.</string>
     <string name="help_tip_color_library_search_step_3">Tik op een kleur om deze op volledig scherm weer te geven en veeg door de resultaten. Markeer kleuren als favoriet om ze bovenaan de bibliotheek te houden.</string>
     <string name="help_tip_mesh_gradients_collection_title">Gebruik mesh-gradiëntcollecties</string>
     <string name="help_tip_mesh_gradients_collection_subtitle">Download beschikbare mesh-gradiëntbronnen en deel geselecteerde afbeeldingen</string>
@@ -6172,10 +6172,10 @@
     <string name="help_tip_depth_effects_step_1">Selecteer uw afbeeldingen en een dieptemodel in AI Tools. Download het model indien nodig; selecteer optioneel een aangepaste dieptekaart.</string>
     <string name="help_tip_depth_effects_step_2">Kies het diepteresultaat. Diepteonscherpte biedt onscherpte, focusdiepte en focusbereik; een dieptemasker of uitsparing biedt focus en focusbereik.</string>
     <string name="help_tip_depth_effects_step_3">Genereer een voorbeeld, vergelijk het met het origineel en pas het effect aan voordat u het opslaat. Gebruik het dieptekaartresultaat wanneer u de kaart zelf nodig heeft.</string>
-    <string name="help_tip_pdf_compression_subtitle">Verklein de grootte van afbeeldingen in een PDF</string>
-    <string name="help_tip_pdf_compression_description">PDF comprimeren comprimeert ingesloten afbeeldingen opnieuw met de geselecteerde kwaliteit. Het maakt gebruik van een kwaliteitscontrole in plaats van een doelgrootte in KB; documenten met weinig afbeeldingen krimpen mogelijk minder.</string>
+    <string name="help_tip_pdf_compression_subtitle">Verklein de PDF-bestandsgrootte met of zonder beeldcompressie</string>
+    <string name="help_tip_pdf_compression_description">Kies verliesvrije compressie om de originele afbeeldingen te behouden. Voor een kleiner bestand schakelt u dit uit en past u de beeldkwaliteit en maximale resolutie aan.</string>
     <string name="help_tip_pdf_compression_step_1">Open PDF comprimeren en selecteer de PDF. Als het beveiligd is, voer dan het wachtwoord in wanneer daarom wordt gevraagd.</string>
-    <string name="help_tip_pdf_compression_step_2">Pas de kwaliteit aan. Een lagere kwaliteit kan de afbeeldingsgrootte verkleinen, maar kan de tekst op gescande pagina\'s moeilijker leesbaar maken.</string>
+    <string name="help_tip_pdf_compression_step_2">Controleer kleine tekst op gescande pagina\'s voordat u de kwaliteit of resolutie verlaagt.</string>
     <string name="help_tip_pdf_compression_step_3">Bewaar of deel de verwerkte PDF en inspecteer een pagina met kleine tekst of gedetailleerde afbeeldingen.</string>
     <string name="help_tip_pdf_annotation_cleanup_subtitle">Verwijder gekozen annotatietypen van geselecteerde pagina\'s</string>
     <string name="help_tip_pdf_annotation_cleanup_description">Annotaties verwijderen kan koppelingen, opmerkingen, markeringen, vormen en formuliervelden verwijderen. Paginaselectie en annotatietypen bepalen wat wordt verwijderd; het wist geen willekeurige afgedrukte tekst.</string>
@@ -11217,4 +11217,20 @@
     <string name="pdf_underline_sub">Onderstreep woorden of teken een lijn onder de tekst</string>
     <string name="pdf_strikethrough_sub">Trek een lijn door het midden van de tekst</string>
     <string name="pdf_markup_text_sub">Tik om tekst toe te voegen of te bewerken en sleep om deze te verplaatsen</string>
+    <string name="video_preview">Videovoorbeeld</string>
+    <string name="video_preview_sub">Blader door video\'s en speel ze af zonder ze te bewerken</string>
+    <string name="video_preview_closing">Als u het voorbeeld nu verlaat, moet u de video\'s opnieuw toevoegen</string>
+    <string name="help_tip_video_preview_step_1">Selecteer een of meer video\'s. Tik op een miniatuur in het raster om de speler te openen.</string>
+    <string name="help_tip_video_preview_step_2">Veeg om van video te wisselen. Zoom met twee vingers of verplaats de schuifregelaar om vooruit te springen. U kunt de video delen of openen om te bewerken.</string>
+    <string name="help_tip_setting_app_icon_description">Wijzig het app-pictogram op uw startscherm</string>
+    <string name="help_tip_setting_app_icon_step_1">Zoek op naam en tik op een pictogram om het te gebruiken.</string>
+    <string name="help_tip_setting_app_icon_step_2">Houd een pictogram ingedrukt om het aan favorieten toe te voegen of uit favorieten te verwijderen.</string>
+    <string name="help_tip_setting_storage_usage_description">Controleer de beschikbare opslagruimte en zie hoeveel ruimte de app gebruikt</string>
+    <string name="help_tip_setting_storage_usage_step_1">Vouw een categorie uit om de grootte van elk item te zien.</string>
+    <string name="help_tip_setting_storage_usage_step_2">Tik op het prullenbakpictogram en controleer de naam en grootte van het item voordat u de verwijdering bevestigt.</string>
+    <string name="help_tip_pdf_markup_step_1">Selecteer woorden op de pagina om ze te markeren, te onderstrepen of door te halen.</string>
+    <string name="help_tip_pdf_markup_step_2">Om tekst toe te voegen, selecteert u het tekstgereedschap en tikt u op de pagina. Sleep de tekst op zijn plaats en sla de PDF op.</string>
+    <string name="help_tip_setting_floating_navigation_bar_step">Schakel dit uit om de navigatiebalk terug naar de rand van het scherm te verplaatsen.</string>
+    <string name="help_tip_setting_compact_settings_step">Schakel dit in om gerelateerde instellingen te groeperen. U kunt nog steeds op naam naar individuele instellingen zoeken.</string>
+    <string name="help_tip_setting_use_gpu_step">Als een model langzaam draait, schakel dan de GPU-versnelling uit en probeer dezelfde afbeelding opnieuw.</string>
 </resources>

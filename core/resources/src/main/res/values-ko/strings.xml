@@ -2696,7 +2696,7 @@
     <string name="help_tip_pdf_annotations_title">PDF 주석</string>
     <string name="help_tip_pdf_annotations_subtitle">시청자가 댓글과 표시를 다르게 표시하는 경우 주석을 제거하거나 병합합니다.</string>
     <string name="help_tip_pdf_annotations_page_title">계속 표시되는 항목 제어</string>
-    <string name="help_tip_pdf_annotations_description">주석은 주석, 강조 표시, 그림, 양식 표시 또는 기타 추가 PDF 개체일 수 있습니다. 일부 뷰어는 이를 다르게 표시하므로 이를 제거하거나 병합하면 공유 문서를 더 예측하기 쉽게 만들 수 있습니다.</string>
+    <string name="help_tip_pdf_annotations_description">주석, 하이라이트, 그림을 유형별로 제거하거나 병합하여 페이지의 일부로 만들 수 있습니다.</string>
     <string name="help_tip_pdf_annotations_step_1">공유 사본에 주석, 강조 표시 또는 검토 표시를 포함하지 않아야 하는 경우 주석을 제거하십시오.</string>
     <string name="help_tip_pdf_annotations_step_2">주석을 페이지에 병합하면 페이지를 이미지로 변환하지 않고도 표시를 남길 수 있습니다.</string>
     <string name="help_tip_pdf_annotations_step_3">주석을 제거하거나 병합하면 되돌리기 어려울 수 있으므로 원본을 보관하세요.</string>
@@ -3120,7 +3120,7 @@
     <string name="help_tip_scan_cleanup_step_2">스탬프, 서명 또는 연필 표시를 손상시키지 않고 텍스트가 더 명확해 지도록 대비를 주의 깊게 높이십시오.</string>
     <string name="help_tip_scan_cleanup_step_3">페이지가 똑바로 펴져 읽을 수 있게 된 후에만 OCR을 실행하고 중요한 숫자를 수동으로 확인하십시오.</string>
     <string name="help_tip_pdf_optimize_repair_title">PDF 압축, 회색조 또는 복구</string>
-    <string name="help_tip_pdf_optimize_repair_subtitle">더 가볍고 인쇄 가능하거나 재구성된 문서 사본을 위해 단일 파일 PDF 작업을 사용합니다.</string>
+    <string name="help_tip_pdf_optimize_repair_subtitle">파일 크기 줄이기, 인쇄용 PDF 준비 또는 손상된 파일 복구</string>
     <string name="help_tip_pdf_optimize_repair_page_title">PDF 정리 작업을 선택하세요</string>
     <string name="help_tip_pdf_optimize_repair_description">PDF 도구에는 압축, 회색조 변환 및 복구를 위한 별도의 작업이 포함되어 있습니다. 압축 및 회색조는 주로 포함된 이미지를 통해 작동하는 반면, 복구는 PDF 구조를 재구성합니다. 이들 중 어느 것도 모든 문서에 대해 보장된 수정으로 취급되어서는 안 됩니다.</string>
     <string name="help_tip_pdf_optimize_repair_step_1">문서에 이미지가 포함되어 있고 공유할 파일 크기가 중요한 경우 PDF 압축을 사용하세요.</string>
@@ -3188,9 +3188,9 @@
     <string name="help_tip_color_library_search_title">색상 라이브러리 탐색</string>
     <string name="help_tip_color_library_search_subtitle">이름이나 HEX로 이름이 지정된 색상을 검색하고 즐겨찾기를 상단에 유지하세요.</string>
     <string name="help_tip_color_library_search_page_title">재사용 가능한 이름이 붙은 색상 찾기</string>
-    <string name="help_tip_color_library_search_description">색상 라이브러리는 명명된 색상 컬렉션을 로드하고, 이름별로 정렬하고, 색상 이름 또는 HEX 값으로 필터링하고, 즐겨찾는 색상을 저장하므로 중요한 항목에 더 쉽게 접근할 수 있습니다. 이미지에서 샘플링하는 대신 실제 명명된 색상이 필요할 때 유용합니다.</string>
+    <string name="help_tip_color_library_search_description">컬러 도구에서 새 색상에 이름을 지정하여 라이브러리에 추가하세요. 나중에 이름을 바꾸려면 색상을 열고 연필 아이콘을 탭하세요.</string>
     <string name="help_tip_color_library_search_step_1">빨간색, 파란색, 슬레이트, 민트 등 계열을 알고 있는 경우 색상 이름으로 검색하세요.</string>
-    <string name="help_tip_color_library_search_step_2">이미 숫자 색상이 있고 일치하거나 근처에 이름이 지정된 항목을 찾으려는 경우 HEX로 검색하세요.</string>
+    <string name="help_tip_color_library_search_step_2">일치하는 색상을 찾으려면 HEX 코드 전체 또는 일부를 입력하세요.</string>
     <string name="help_tip_color_library_search_step_3">색상을 탭하여 전체 화면으로 보고 결과를 스와이프하세요. 색상을 즐겨찾기로 표시하여 라이브러리 상단에 보관하세요.</string>
     <string name="help_tip_mesh_gradients_collection_title">메시 그래디언트 컬렉션 사용</string>
     <string name="help_tip_mesh_gradients_collection_subtitle">사용 가능한 메시 그라디언트 리소스를 다운로드하고 선택한 이미지를 공유하세요.</string>
@@ -6152,10 +6152,10 @@
     <string name="help_tip_depth_effects_step_1">AI 도구에서 이미지와 깊이 모델을 선택하세요. 필요한 경우 모델을 다운로드하세요. 선택적으로 사용자 정의 깊이 맵을 선택합니다.</string>
     <string name="help_tip_depth_effects_step_2">깊이 결과를 선택합니다. 심도 흐림은 흐림 강도, 초점 심도 및 초점 범위를 제공합니다. 깊이 마스크 또는 컷아웃은 초점과 초점 범위를 제공합니다.</string>
     <string name="help_tip_depth_effects_step_3">미리보기를 생성하여 원본과 비교하고 효과를 조정한 후 저장하세요. 지도 자체가 필요한 경우 깊이 지도 결과를 사용하세요.</string>
-    <string name="help_tip_pdf_compression_subtitle">PDF 내부의 이미지 크기 줄이기</string>
-    <string name="help_tip_pdf_compression_description">PDF 압축은 포함된 이미지를 선택한 품질로 다시 압축합니다. KB 단위의 목표 크기 대신 품질 관리를 사용합니다. 이미지가 적은 문서는 덜 축소될 수 있습니다.</string>
+    <string name="help_tip_pdf_compression_subtitle">이미지 압축 여부에 관계없이 PDF 파일 크기 줄이기</string>
+    <string name="help_tip_pdf_compression_description">원본 이미지를 유지하려면 무손실 압축을 선택하세요. 파일 크기를 더 줄이려면 이 기능을 끄고 이미지 품질과 최대 해상도를 조정하세요.</string>
     <string name="help_tip_pdf_compression_step_1">PDF 압축을 열고 PDF를 선택합니다. 보호되어 있는 경우 요청 시 비밀번호를 입력하세요.</string>
-    <string name="help_tip_pdf_compression_step_2">품질을 조정합니다. 품질이 낮으면 이미지 크기가 줄어들 수 있지만 스캔한 페이지 안의 텍스트를 읽기가 더 어려워질 수 있습니다.</string>
+    <string name="help_tip_pdf_compression_step_2">품질이나 해상도를 낮추기 전에 스캔한 페이지의 작은 텍스트를 확인하십시오.</string>
     <string name="help_tip_pdf_compression_step_3">처리된 PDF를 저장하거나 공유하고 작은 텍스트나 상세한 이미지가 포함된 페이지를 검사하세요.</string>
     <string name="help_tip_pdf_annotation_cleanup_subtitle">선택한 페이지에서 선택한 주석 유형 제거</string>
     <string name="help_tip_pdf_annotation_cleanup_description">주석 제거는 링크, 주석, 강조 표시, 모양 및 양식 필드를 제거할 수 있습니다. 페이지 선택 및 주석 유형에 따라 제거되는 항목이 결정됩니다. 임의의 인쇄된 텍스트는 삭제되지 않습니다.</string>
@@ -11217,4 +11217,20 @@
     <string name="pdf_underline_sub">단어에 밑줄을 긋거나 텍스트 아래에 선을 그으세요</string>
     <string name="pdf_strikethrough_sub">텍스트 가운데에 취소선을 그으세요</string>
     <string name="pdf_markup_text_sub">탭하여 텍스트를 추가하거나 편집하고 드래그하여 이동하세요</string>
+    <string name="video_preview">비디오 미리보기</string>
+    <string name="video_preview_sub">편집하지 않고 비디오 탐색 및 재생</string>
+    <string name="video_preview_closing">지금 미리보기를 종료하면 비디오를 다시 추가해야 합니다</string>
+    <string name="help_tip_video_preview_step_1">비디오를 하나 이상 선택하세요. 그리드에서 썸네일을 탭하면 플레이어가 열립니다.</string>
+    <string name="help_tip_video_preview_step_2">스와이프하여 비디오를 전환하세요. 두 손가락으로 확대하거나 슬라이더를 움직여 앞으로 건너뛸 수 있습니다. 비디오를 공유하거나 편집할 수도 있습니다.</string>
+    <string name="help_tip_setting_app_icon_description">홈 화면의 앱 아이콘 변경</string>
+    <string name="help_tip_setting_app_icon_step_1">이름으로 검색한 후 아이콘을 눌러 사용하세요.</string>
+    <string name="help_tip_setting_app_icon_step_2">아이콘을 길게 눌러 즐겨찾기에 추가하거나 즐겨찾기에서 제거하세요.</string>
+    <string name="help_tip_setting_storage_usage_description">남은 저장 공간과 앱이 사용하는 공간 확인</string>
+    <string name="help_tip_setting_storage_usage_step_1">카테고리를 확장하면 각 항목의 크기를 볼 수 있습니다.</string>
+    <string name="help_tip_setting_storage_usage_step_2">삭제를 확인하기 전에 휴지통 아이콘을 탭하고 항목 이름과 크기를 확인하세요.</string>
+    <string name="help_tip_pdf_markup_step_1">페이지에서 단어를 선택하여 강조 표시하거나 밑줄을 긋거나 취소선을 그으세요.</string>
+    <string name="help_tip_pdf_markup_step_2">텍스트를 추가하려면 텍스트 도구를 선택하고 페이지를 탭하세요. 텍스트를 제자리로 드래그하고 PDF를 저장합니다.</string>
+    <string name="help_tip_setting_floating_navigation_bar_step">내비게이션 바를 화면 가장자리로 다시 이동하려면 이 기능을 끄세요.</string>
+    <string name="help_tip_setting_compact_settings_step">관련 설정을 그룹화하려면 이 옵션을 켜세요. 각 설정은 계속 이름으로 검색할 수 있습니다.</string>
+    <string name="help_tip_setting_use_gpu_step">모델이 느리게 실행되는 경우 GPU 가속을 끄고 동일한 이미지를 다시 시도하십시오.</string>
 </resources>

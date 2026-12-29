@@ -2696,7 +2696,7 @@
     <string name="help_tip_pdf_annotations_title">পিডিএফ টীকা</string>
     <string name="help_tip_pdf_annotations_subtitle">দর্শকরা ভিন্নভাবে মন্তব্য এবং চিহ্ন দেখালে টীকাগুলি সরান বা সেগুলিকে সমতল করুন৷</string>
     <string name="help_tip_pdf_annotations_page_title">যা দৃশ্যমান থাকে তা নিয়ন্ত্রণ করুন</string>
-    <string name="help_tip_pdf_annotations_description">টীকাগুলি মন্তব্য, হাইলাইট, অঙ্কন, ফর্ম চিহ্ন বা অন্যান্য অতিরিক্ত PDF বস্তু হতে পারে। কিছু দর্শক সেগুলিকে ভিন্নভাবে প্রদর্শন করে, তাই সেগুলি সরানো বা সমতল করা শেয়ার করা নথিগুলিকে আরও অনুমানযোগ্য করে তুলতে পারে৷</string>
+    <string name="help_tip_pdf_annotations_description">আপনি টাইপ দ্বারা মন্তব্য, হাইলাইট এবং অঙ্কন মুছে ফেলতে পারেন বা পৃষ্ঠার অংশ করতে সেগুলিকে সমতল করতে পারেন৷</string>
     <string name="help_tip_pdf_annotations_step_1">মন্তব্য, হাইলাইট, বা পর্যালোচনা চিহ্ন শেয়ার করা অনুলিপিতে অন্তর্ভুক্ত করা উচিত নয় তখন টীকাগুলি সরান৷</string>
     <string name="help_tip_pdf_annotations_step_2">পৃষ্ঠাটিকে ছবিতে না বদলে চিহ্নগুলো দৃশ্যমান রাখতে টীকাগুলো পৃষ্ঠার সঙ্গে একীভূত করুন।</string>
     <string name="help_tip_pdf_annotations_step_3">একটি আসল কপি রাখুন কারণ টীকাগুলি সরানো বা সমতল করা বিপরীত করা কঠিন হতে পারে।</string>
@@ -3120,7 +3120,7 @@
     <string name="help_tip_scan_cleanup_step_2">কন্ট্রাস্ট সাবধানে বাড়ান যাতে স্ট্যাম্প, স্বাক্ষর, বা পেন্সিল চিহ্ন ধ্বংস না করে পাঠ্য আরও পরিষ্কার হয়।</string>
     <string name="help_tip_scan_cleanup_step_3">পৃষ্ঠাটি সোজা এবং পঠনযোগ্য হওয়ার পরেই OCR চালান, তারপর ম্যানুয়ালি গুরুত্বপূর্ণ নম্বরগুলি যাচাই করুন৷</string>
     <string name="help_tip_pdf_optimize_repair_title">পিডিএফ কম্প্রেস, গ্রেস্কেল বা মেরামত করুন</string>
-    <string name="help_tip_pdf_optimize_repair_subtitle">হালকা, মুদ্রণযোগ্য, বা পুনঃনির্মিত নথি কপিগুলির জন্য এক-ফাইল পিডিএফ অপারেশন ব্যবহার করুন</string>
+    <string name="help_tip_pdf_optimize_repair_subtitle">ফাইলের আকার হ্রাস করুন, মুদ্রণের জন্য পিডিএফ প্রস্তুত করুন বা ক্ষতিগ্রস্ত ফাইলগুলি মেরামত করুন</string>
     <string name="help_tip_pdf_optimize_repair_page_title">পিডিএফ ক্লিনআপ অপারেশন বাছাই করুন</string>
     <string name="help_tip_pdf_optimize_repair_description">পিডিএফ টুল কম্প্রেশন, গ্রেস্কেল রূপান্তর এবং মেরামতের জন্য পৃথক অপারেশন অন্তর্ভুক্ত করে। কম্প্রেশন এবং গ্রেস্কেল মূলত এমবেডেড ইমেজের মাধ্যমে কাজ করে, যখন মেরামত পিডিএফ কাঠামো পুনর্নির্মাণ করে; প্রতিটি নথির জন্য এইগুলির কোনোটিকেই একটি গ্যারান্টিযুক্ত ফিক্স হিসাবে বিবেচনা করা উচিত নয়।</string>
     <string name="help_tip_pdf_optimize_repair_step_1">শেয়ার করার জন্য নথিতে ছবি এবং ফাইলের আকারের বিষয় থাকলে কম্প্রেস পিডিএফ ব্যবহার করুন।</string>
@@ -3188,9 +3188,9 @@
     <string name="help_tip_color_library_search_title">রঙ লাইব্রেরি ব্রাউজ করুন</string>
     <string name="help_tip_color_library_search_subtitle">নাম বা HEX দ্বারা নামযুক্ত রঙগুলি অনুসন্ধান করুন এবং পছন্দগুলি শীর্ষের কাছে রাখুন৷</string>
     <string name="help_tip_color_library_search_page_title">পুনঃব্যবহারযোগ্য নামযুক্ত রং খুঁজুন</string>
-    <string name="help_tip_color_library_search_description">কালার লাইব্রেরি একটি নামযুক্ত রঙের সংগ্রহ লোড করে, এটিকে নাম অনুসারে সাজায়, রঙের নাম বা HEX মান অনুসারে ফিল্টার করে এবং প্রিয় রঙগুলি সঞ্চয় করে যাতে গুরুত্বপূর্ণ এন্ট্রিগুলি পৌঁছানো সহজ থাকে৷ এটি উপযোগী হয় যখন আপনার একটি ছবি থেকে নমুনা নেওয়ার পরিবর্তে একটি প্রকৃত নামের রঙের প্রয়োজন হয়।</string>
+    <string name="help_tip_color_library_search_description">কালার টুলসে নতুন রঙের নাম দিয়ে সেটি লাইব্রেরিতে যোগ করুন। পরে নাম বদলাতে রঙটি খুলে পেন্সিল আইকনে আলতো চাপুন।</string>
     <string name="help_tip_color_library_search_step_1">আপনি যখন পরিবারকে জানেন তখন একটি রঙের নাম দ্বারা অনুসন্ধান করুন, যেমন লাল, নীল, স্লেট বা পুদিনা।</string>
-    <string name="help_tip_color_library_search_step_2">আপনার কাছে ইতিমধ্যেই একটি সাংখ্যিক রঙ থাকলে HEX দ্বারা অনুসন্ধান করুন এবং ম্যাচিং বা কাছাকাছি নামযুক্ত এন্ট্রিগুলি খুঁজে পেতে চান৷</string>
+    <string name="help_tip_color_library_search_step_2">মিলিত রং খুঁজতে HEX কোডের সমস্ত বা অংশ লিখুন।</string>
     <string name="help_tip_color_library_search_step_3">এটিকে পূর্ণ স্ক্রীনে দেখতে একটি রঙে আলতো চাপুন এবং ফলাফলগুলির মাধ্যমে সোয়াইপ করুন৷ রঙগুলিকে লাইব্রেরির শীর্ষের কাছে রাখতে পছন্দসই হিসাবে চিহ্নিত করুন৷</string>
     <string name="help_tip_mesh_gradients_collection_title">জাল গ্রেডিয়েন্ট সংগ্রহ ব্যবহার করুন</string>
     <string name="help_tip_mesh_gradients_collection_subtitle">উপলব্ধ জাল গ্রেডিয়েন্ট সম্পদ ডাউনলোড করুন এবং নির্বাচিত ছবি শেয়ার করুন</string>
@@ -6152,10 +6152,10 @@
     <string name="help_tip_depth_effects_step_1">এআই টুলে আপনার ছবি এবং গভীরতার মডেল নির্বাচন করুন। প্রয়োজন হলে মডেল ডাউনলোড করুন; ঐচ্ছিকভাবে একটি কাস্টম গভীরতার মানচিত্র নির্বাচন করুন।</string>
     <string name="help_tip_depth_effects_step_2">গভীরতার ফলাফল নির্বাচন করুন। ডেপথ ব্লার ব্লার শক্তি, ফোকাস ডেপথ এবং ফোকাস রেঞ্জ প্রদান করে; একটি গভীরতা মাস্ক বা কাটআউট ফোকাস এবং ফোকাস পরিসীমা প্রদান করে।</string>
     <string name="help_tip_depth_effects_step_3">একটি পূর্বরূপ তৈরি করুন, এটিকে মূলের সাথে তুলনা করুন এবং সংরক্ষণ করার আগে প্রভাব সামঞ্জস্য করুন৷ আপনার যখন মানচিত্রের প্রয়োজন তখন গভীরতার মানচিত্র ফলাফল ব্যবহার করুন।</string>
-    <string name="help_tip_pdf_compression_subtitle">পিডিএফ-এর ভিতরে ছবির সাইজ কমিয়ে দিন</string>
-    <string name="help_tip_pdf_compression_description">পিডিএফ কম্প্রেস করুন নির্বাচিত গুণমানে এমবেড করা ছবি পুনরায় সংকুচিত করে। এটি KB-তে লক্ষ্য আকারের পরিবর্তে একটি মান নিয়ন্ত্রণ ব্যবহার করে; কিছু ছবি সহ নথি কম সঙ্কুচিত হতে পারে।</string>
+    <string name="help_tip_pdf_compression_subtitle">ছবি সংকোচন সহ বা ছাড়াই পিডিএফ ফাইলের আকার হ্রাস করুন</string>
+    <string name="help_tip_pdf_compression_description">আসল ছবি রাখতে ক্ষতিহীন কম্প্রেশন বেছে নিন। একটি ছোট ফাইলের জন্য, এটি বন্ধ করুন এবং ছবির গুণমান এবং সর্বাধিক রেজোলিউশন সামঞ্জস্য করুন।</string>
     <string name="help_tip_pdf_compression_step_1">কম্প্রেস পিডিএফ খুলুন এবং পিডিএফ নির্বাচন করুন। এটি সুরক্ষিত থাকলে, অনুরোধ করার সময় এটির পাসওয়ার্ড লিখুন।</string>
-    <string name="help_tip_pdf_compression_step_2">গুণমান সামঞ্জস্য করুন। নিম্ন মানের চিত্রের আকার কমাতে পারে কিন্তু স্ক্যান করা পৃষ্ঠাগুলির মধ্যে পাঠ্য পড়া কঠিন হতে পারে।</string>
+    <string name="help_tip_pdf_compression_step_2">গুণমান বা রেজোলিউশন কমানোর আগে স্ক্যান করা পৃষ্ঠাগুলিতে ছোট পাঠ্য পরীক্ষা করুন।</string>
     <string name="help_tip_pdf_compression_step_3">প্রক্রিয়াকৃত PDF সংরক্ষণ বা ভাগ করুন এবং ছোট পাঠ্য বা বিশদ চিত্র সহ একটি পৃষ্ঠা পরিদর্শন করুন।</string>
     <string name="help_tip_pdf_annotation_cleanup_subtitle">নির্বাচিত পৃষ্ঠাগুলি থেকে নির্বাচিত টীকা প্রকারগুলি সরান৷</string>
     <string name="help_tip_pdf_annotation_cleanup_description">টীকাগুলি সরান লিঙ্ক, মন্তব্য, হাইলাইট, আকার এবং ফর্ম ক্ষেত্রগুলি মুছে ফেলতে পারে৷ পৃষ্ঠা নির্বাচন এবং টীকা প্রকারগুলি কি মুছে ফেলা হবে তা নির্ধারণ করে; এটি নির্বিচারে মুদ্রিত পাঠ্য মুছে দেয় না।</string>
@@ -11217,4 +11217,20 @@
     <string name="pdf_underline_sub">শব্দের নিচে দাগ দিন বা লেখার নিচে একটি রেখা আঁকুন</string>
     <string name="pdf_strikethrough_sub">লেখার মাঝ বরাবর একটি রেখা আঁকুন</string>
     <string name="pdf_markup_text_sub">লেখা যোগ বা সম্পাদনা করতে ট্যাপ করুন এবং সরাতে টেনে নিন</string>
+    <string name="video_preview">ভিডিও প্রিভিউ</string>
+    <string name="video_preview_sub">ভিডিওগুলি সম্পাদনা না করে ব্রাউজ করুন এবং চালান৷</string>
+    <string name="video_preview_closing">এখন প্রিভিউ থেকে বেরিয়ে গেলে ভিডিওগুলি আবার যোগ করতে হবে</string>
+    <string name="help_tip_video_preview_step_1">এক বা একাধিক ভিডিও নির্বাচন করুন। প্লেয়ার খুলতে গ্রিডে একটি থাম্বনেইল আলতো চাপুন।</string>
+    <string name="help_tip_video_preview_step_2">ভিডিও স্যুইচ করতে সোয়াইপ করুন। দুটি আঙ্গুল দিয়ে জুম করুন বা এগিয়ে যেতে স্লাইডারটি সরান৷ আপনি ভিডিওটি শেয়ার করতে পারেন বা সম্পাদনার জন্য এটি খুলতে পারেন।</string>
+    <string name="help_tip_setting_app_icon_description">আপনার হোম স্ক্রিনে অ্যাপ আইকন পরিবর্তন করুন</string>
+    <string name="help_tip_setting_app_icon_step_1">নাম দ্বারা অনুসন্ধান করুন এবং এটি ব্যবহার করতে একটি আইকনে আলতো চাপুন৷</string>
+    <string name="help_tip_setting_app_icon_step_2">পছন্দের তালিকায় যোগ করতে বা তালিকা থেকে সরাতে আইকনটি চেপে ধরে রাখুন।</string>
+    <string name="help_tip_setting_storage_usage_description">উপলব্ধ স্টোরেজ স্পেস পরীক্ষা করুন এবং অ্যাপটি কতটা জায়গা ব্যবহার করে তা দেখুন</string>
+    <string name="help_tip_setting_storage_usage_step_1">প্রতিটি আইটেমের আকার দেখতে একটি বিভাগ প্রসারিত করুন।</string>
+    <string name="help_tip_setting_storage_usage_step_2">ট্র্যাশ আইকনে আলতো চাপুন এবং মুছে ফেলা নিশ্চিত করার আগে আইটেমের নাম এবং আকার পরীক্ষা করুন।</string>
+    <string name="help_tip_pdf_markup_step_1">পৃষ্ঠায় যে শব্দগুলি হাইলাইট করতে, আন্ডারলাইন করতে বা কেটে দিতে চান সেগুলি নির্বাচন করুন।</string>
+    <string name="help_tip_pdf_markup_step_2">টেক্সট যোগ করতে টেক্সট টুল নির্বাচন করে পৃষ্ঠায় আলতো চাপুন। টেক্সটটি সঠিক জায়গায় টেনে এনে PDF সংরক্ষণ করুন।</string>
+    <string name="help_tip_setting_floating_navigation_bar_step">নেভিগেশন বারটিকে স্ক্রিনের প্রান্তে ফিরিয়ে আনতে এটি বন্ধ করুন।</string>
+    <string name="help_tip_setting_compact_settings_step">সম্পর্কিত সেটিংস একসঙ্গে রাখতে এই বিকল্পটি চালু করুন। এরপরও আপনি নাম দিয়ে আলাদা সেটিংস খুঁজতে পারবেন।</string>
+    <string name="help_tip_setting_use_gpu_step">যদি একটি মডেল ধীরে চলে, GPU ত্বরণ বন্ধ করুন এবং একই চিত্র আবার চেষ্টা করুন।</string>
 </resources>

@@ -2702,7 +2702,7 @@
     <string name="help_tip_pdf_annotations_title">الشروح PDF</string>
     <string name="help_tip_pdf_annotations_subtitle">قم بإزالة التعليقات التوضيحية أو تسويتها عندما يعرض المشاهدون التعليقات والعلامات بشكل مختلف</string>
     <string name="help_tip_pdf_annotations_page_title">السيطرة على ما يبقى مرئيا</string>
-    <string name="help_tip_pdf_annotations_description">يمكن أن تكون التعليقات التوضيحية عبارة عن تعليقات أو تمييزات أو رسومات أو علامات نموذج أو كائنات PDF إضافية أخرى. يعرضها بعض المشاهدين بشكل مختلف، لذا فإن إزالتها أو تسويتها يمكن أن تجعل المستندات المشتركة أكثر قابلية للتنبؤ بها.</string>
+    <string name="help_tip_pdf_annotations_description">يمكنك إزالة التعليقات والإبرازات والرسومات حسب النوع أو تسويتها لجعلها جزءًا من الصفحة.</string>
     <string name="help_tip_pdf_annotations_step_1">قم بإزالة التعليقات التوضيحية عندما لا ينبغي تضمين التعليقات أو التمييزات أو علامات المراجعة في النسخة المشتركة.</string>
     <string name="help_tip_pdf_annotations_step_2">ادمج الشروح في محتوى الصفحة لتبقى العلامات ظاهرة دون تحويل الصفحة إلى صورة.</string>
     <string name="help_tip_pdf_annotations_step_3">احتفظ بنسخة أصلية لأن إزالة التعليقات التوضيحية أو تسويتها قد يكون من الصعب التراجع عنها.</string>
@@ -3126,7 +3126,7 @@
     <string name="help_tip_scan_cleanup_step_2">قم بزيادة التباين بعناية حتى يصبح النص أكثر وضوحًا دون إتلاف الطوابع أو التوقيعات أو علامات القلم الرصاص.</string>
     <string name="help_tip_scan_cleanup_step_3">قم بتشغيل تقنية التعرف الضوئي على الحروف (OCR) فقط بعد أن تصبح الصفحة في وضع مستقيم وقابلة للقراءة، ثم تحقق من الأرقام المهمة يدويًا.</string>
     <string name="help_tip_pdf_optimize_repair_title">ضغط ملفات PDF أو تدرجها الرمادي أو إصلاحها</string>
-    <string name="help_tip_pdf_optimize_repair_subtitle">استخدم عمليات PDF ذات الملف الواحد لنسخ المستندات الأخف أو القابلة للطباعة أو المعاد بناؤها</string>
+    <string name="help_tip_pdf_optimize_repair_subtitle">تقليل حجم الملف، وإعداد ملفات PDF للطباعة أو إصلاح الملفات التالفة</string>
     <string name="help_tip_pdf_optimize_repair_page_title">اختر عملية تنظيف PDF</string>
     <string name="help_tip_pdf_optimize_repair_description">تشتمل أدوات PDF على عمليات منفصلة للضغط وتحويل التدرج الرمادي والإصلاح. يعمل الضغط والتدرج الرمادي بشكل أساسي من خلال الصور المضمنة، بينما يؤدي الإصلاح إلى إعادة بناء بنية PDF؛ ولا ينبغي التعامل مع أي من هذه الأمور على أنها إصلاح مضمون لكل مستند.</string>
     <string name="help_tip_pdf_optimize_repair_step_1">استخدم ضغط PDF عندما يحتوي المستند على صور ويكون حجم الملف مهمًا للمشاركة.</string>
@@ -3194,9 +3194,9 @@
     <string name="help_tip_color_library_search_title">تصفح مكتبة الألوان</string>
     <string name="help_tip_color_library_search_subtitle">ابحث عن الألوان المسماة بالاسم أو HEX واحتفظ بالمفضلة بالقرب من الأعلى</string>
     <string name="help_tip_color_library_search_page_title">ابحث عن الألوان المسماة القابلة لإعادة الاستخدام</string>
-    <string name="help_tip_color_library_search_description">تقوم مكتبة الألوان بتحميل مجموعة ألوان مسماة، وفرزها حسب الاسم، وتصفيتها حسب اسم اللون أو قيمة HEX، وتخزين الألوان المفضلة حتى يظل الوصول إلى الإدخالات المهمة أسهل. يكون ذلك مفيدًا عندما تحتاج إلى لون مسمى حقيقي بدلاً من أخذ عينات من الصورة.</string>
+    <string name="help_tip_color_library_search_description">في «أدوات اللون»، سمِّ اللون الجديد لإضافته إلى مكتبتك. لتغيير اسمه لاحقًا، افتح اللون واضغط على رمز القلم.</string>
     <string name="help_tip_color_library_search_step_1">ابحث حسب اسم اللون عندما تعرف العائلة، مثل الأحمر أو الأزرق أو الأردواز أو النعناع.</string>
-    <string name="help_tip_color_library_search_step_2">ابحث باستخدام HEX عندما يكون لديك بالفعل لون رقمي وتريد العثور على إدخالات مسماة مطابقة أو قريبة.</string>
+    <string name="help_tip_color_library_search_step_2">أدخل رمز HEX بالكامل أو جزءًا منه للعثور على الألوان المطابقة.</string>
     <string name="help_tip_color_library_search_step_3">اضغط على اللون لمشاهدته بملء الشاشة واسحب النتائج. قم بتمييز الألوان كمفضلة لإبقائها بالقرب من أعلى المكتبة.</string>
     <string name="help_tip_mesh_gradients_collection_title">استخدم مجموعات التدرج الشبكي</string>
     <string name="help_tip_mesh_gradients_collection_subtitle">قم بتنزيل موارد التدرج الشبكي المتاحة وشارك الصور المحددة</string>
@@ -6158,10 +6158,10 @@
     <string name="help_tip_depth_effects_step_1">حدد صورك ونموذج العمق في أدوات الذكاء الاصطناعي. قم بتنزيل النموذج إذا لزم الأمر؛ اختياريًا، حدد خريطة عمق مخصصة.</string>
     <string name="help_tip_depth_effects_step_2">اختر نتيجة العمق. يوفر عمق التمويه قوة التمويه وعمق التركيز ونطاق التركيز؛ يوفر قناع العمق أو القطع التركيز ونطاق التركيز.</string>
     <string name="help_tip_depth_effects_step_3">أنشئ معاينة، وقارنها بالأصل، واضبط التأثير قبل الحفظ. استخدم نتيجة خريطة العمق عندما تحتاج إلى الخريطة نفسها.</string>
-    <string name="help_tip_pdf_compression_subtitle">تقليل حجم الصور داخل ملف PDF</string>
-    <string name="help_tip_pdf_compression_description">يقوم ضغط PDF بإعادة ضغط الصور المضمنة بالجودة المحددة. ويستخدم مراقبة الجودة بدلاً من الحجم المستهدف بالكيلوبايت؛ قد تتقلص المستندات التي تحتوي على عدد قليل من الصور بشكل أقل.</string>
+    <string name="help_tip_pdf_compression_subtitle">تقليل حجم ملف PDF مع أو بدون ضغط الصور</string>
+    <string name="help_tip_pdf_compression_description">اختر الضغط بدون فقدان للاحتفاظ بالصور الأصلية. بالنسبة لملف أصغر، قم بإيقاف تشغيله وضبط جودة الصورة والحد الأقصى للدقة.</string>
     <string name="help_tip_pdf_compression_step_1">افتح ضغط PDF وحدد ملف PDF. إذا كان محميًا، أدخل كلمة المرور الخاصة به عند الطلب.</string>
-    <string name="help_tip_pdf_compression_step_2">ضبط الجودة. يمكن أن تؤدي الجودة المنخفضة إلى تقليل حجم الصورة ولكنها قد تجعل قراءة النص الموجود داخل الصفحات الممسوحة ضوئيًا أكثر صعوبة.</string>
+    <string name="help_tip_pdf_compression_step_2">تحقق من النص الصغير الموجود على الصفحات الممسوحة ضوئيًا قبل خفض الجودة أو الدقة.</string>
     <string name="help_tip_pdf_compression_step_3">احفظ أو شارك ملف PDF المعالج وافحص الصفحة التي تحتوي على نص صغير أو صور مفصلة.</string>
     <string name="help_tip_pdf_annotation_cleanup_subtitle">قم بإزالة أنواع التعليقات التوضيحية المختارة من الصفحات المحددة</string>
     <string name="help_tip_pdf_annotation_cleanup_description">يمكن أن تؤدي إزالة التعليقات التوضيحية إلى إزالة الروابط والتعليقات والإبرازات والأشكال وحقول النماذج. تحدد أنواع الصفحات والتعليقات التوضيحية ما تتم إزالته؛ لا يمحو النص المطبوع التعسفي.</string>
@@ -11223,4 +11223,20 @@
     <string name="pdf_underline_sub">ضع خطًا تحت الكلمات أو ارسم خطًا أسفل النص</string>
     <string name="pdf_strikethrough_sub">ارسم خطًا في منتصف النص</string>
     <string name="pdf_markup_text_sub">انقر لإضافة نص أو تحريره واسحبه لنقله</string>
+    <string name="video_preview">معاينة الفيديو</string>
+    <string name="video_preview_sub">تصفح مقاطع الفيديو وتشغيلها دون تحريرها</string>
+    <string name="video_preview_closing">إذا تركت المعاينة الآن، فستحتاج إلى إضافة مقاطع الفيديو مرة أخرى</string>
+    <string name="help_tip_video_preview_step_1">حدد مقطع فيديو واحدًا أو أكثر. اضغط على الصورة المصغرة في الشبكة لفتح المشغل.</string>
+    <string name="help_tip_video_preview_step_2">اسحب لتبديل مقاطع الفيديو. قم بالتكبير بإصبعين أو حرك شريط التمرير للتخطي للأمام. يمكنك مشاركة الفيديو أو فتحه للتحرير.</string>
+    <string name="help_tip_setting_app_icon_description">قم بتغيير أيقونة التطبيق على شاشتك الرئيسية</string>
+    <string name="help_tip_setting_app_icon_step_1">ابحث عن الأيقونة بالاسم واضغط عليها لاستخدامها.</string>
+    <string name="help_tip_setting_app_icon_step_2">اضغط مع الاستمرار على أيقونة لإضافتها إلى المفضلة أو إزالتها من المفضلة.</string>
+    <string name="help_tip_setting_storage_usage_description">تحقق من مساحة التخزين المتوفرة وشاهد مقدار المساحة التي يستخدمها التطبيق</string>
+    <string name="help_tip_setting_storage_usage_step_1">قم بتوسيع فئة لمعرفة حجم كل عنصر.</string>
+    <string name="help_tip_setting_storage_usage_step_2">اضغط على أيقونة سلة المهملات وتحقق من اسم العنصر وحجمه قبل تأكيد الحذف.</string>
+    <string name="help_tip_pdf_markup_step_1">حدد الكلمات الموجودة على الصفحة لتمييزها أو تسطيرها أو شطبها.</string>
+    <string name="help_tip_pdf_markup_step_2">لإضافة نص، حدد أداة النص، ثم انقر فوق الصفحة. اسحب النص إلى مكانه واحفظ ملف PDF.</string>
+    <string name="help_tip_setting_floating_navigation_bar_step">عطّل هذا الخيار لإعادة شريط التنقل إلى حافة الشاشة.</string>
+    <string name="help_tip_setting_compact_settings_step">فعّل هذا الخيار لجمع الإعدادات ذات الصلة في مجموعات. لا يزال بإمكانك البحث عن كل إعداد بالاسم.</string>
+    <string name="help_tip_setting_use_gpu_step">إذا كان النموذج يعمل ببطء، فأوقف تشغيل تسريع وحدة معالجة الرسومات وحاول استخدام الصورة نفسها مرة أخرى.</string>
 </resources>

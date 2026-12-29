@@ -2698,7 +2698,7 @@
     <string name="help_tip_pdf_annotations_title">PDF-merkinnät</string>
     <string name="help_tip_pdf_annotations_subtitle">Poista merkinnät tai tasoita ne, kun katsojat näyttävät kommentteja ja merkkejä eri tavalla</string>
     <string name="help_tip_pdf_annotations_page_title">Hallitse, mikä jää näkyviin</string>
-    <string name="help_tip_pdf_annotations_description">Huomautukset voivat olla kommentteja, korostuksia, piirroksia, lomakemerkkejä tai muita ylimääräisiä PDF-objekteja. Jotkut katsojat näyttävät ne eri tavalla, joten niiden poistaminen tai litistäminen voi tehdä jaetuista asiakirjoista ennakoitavampia.</string>
+    <string name="help_tip_pdf_annotations_description">Voit poistaa kommentteja, korostuksia ja piirroksia tyypin mukaan tai yhdistää ne osaksi sivua.</string>
     <string name="help_tip_pdf_annotations_step_1">Poista merkinnät, kun kommentteja, korostuksia tai arvostelumerkkejä ei pitäisi sisällyttää jaettuun kopioon.</string>
     <string name="help_tip_pdf_annotations_step_2">Yhdistä huomautukset sivun sisältöön, jotta merkinnät pysyvät näkyvissä muuttamatta sivua kuvaksi.</string>
     <string name="help_tip_pdf_annotations_step_3">Säilytä alkuperäinen kopio, koska huomautusten poistaminen tai litistäminen voi olla vaikea kääntää.</string>
@@ -3122,7 +3122,7 @@
     <string name="help_tip_scan_cleanup_step_2">Lisää kontrastia varovasti, jotta tekstistä tulee selkeämpää tuhoamatta leimoja, allekirjoituksia tai kynän jälkiä.</string>
     <string name="help_tip_scan_cleanup_step_3">Suorita OCR vasta, kun sivu on pystyssä ja luettavissa, ja tarkista sitten tärkeät numerot manuaalisesti.</string>
     <string name="help_tip_pdf_optimize_repair_title">Pakkaa, harmaasävyt tai korjaa PDF-tiedostoja</string>
-    <string name="help_tip_pdf_optimize_repair_subtitle">Käytä yhden tiedoston PDF-toimintoja kevyempiin, tulostettaviin tai uudelleen rakennettuihin asiakirjakopioihin</string>
+    <string name="help_tip_pdf_optimize_repair_subtitle">Pienennä tiedostokokoa, valmistele PDF-tiedostoja tulostusta varten tai korjaa vahingoittuneita tiedostoja</string>
     <string name="help_tip_pdf_optimize_repair_page_title">Valitse PDF-puhdistustoiminto</string>
     <string name="help_tip_pdf_optimize_repair_description">PDF-työkalut sisältävät erilliset toiminnot pakkausta, harmaasävymuunnoksia ja korjauksia varten. Pakkaus ja harmaasävy toimivat pääasiassa upotettujen kuvien kautta, kun taas korjaus rakentaa PDF-rakenteen uudelleen; mitään näistä ei pitäisi käsitellä takuukorjauksena jokaiselle asiakirjalle.</string>
     <string name="help_tip_pdf_optimize_repair_step_1">Käytä Pakkaa PDF -toimintoa, kun asiakirja sisältää kuvia ja tiedostokoolla on merkitystä jaettavaksi.</string>
@@ -3190,9 +3190,9 @@
     <string name="help_tip_color_library_search_title">Selaa värikirjastoa</string>
     <string name="help_tip_color_library_search_subtitle">Hae nimettyjä värejä nimellä tai HEX ja pidä suosikit lähellä yläosaa</string>
     <string name="help_tip_color_library_search_page_title">Etsi uudelleenkäytettäviä nimettyjä värejä</string>
-    <string name="help_tip_color_library_search_description">Värikirjasto lataa nimetyn värikokoelman, lajittelee sen nimen mukaan, suodattaa värin nimen tai HEX-arvon mukaan ja tallentaa suosikkivärit, jotta tärkeät merkinnät ovat helpommin tavoitettavissa. Se on hyödyllinen, kun tarvitset oikean nimen värin sen sijaan, että otat näytteitä kuvasta.</string>
+    <string name="help_tip_color_library_search_description">Anna uudelle värille nimi Värityökaluissa lisätäksesi sen kirjastoosi. Jos haluat nimetä sen uudelleen myöhemmin, avaa väri ja napauta kynää.</string>
     <string name="help_tip_color_library_search_step_1">Hae värin nimellä, kun tiedät perheen, kuten punainen, sininen, liuskekivi tai minttu.</string>
-    <string name="help_tip_color_library_search_step_2">Tee HEX-haku, kun sinulla on jo numeroväri ja haluat löytää vastaavia tai lähellä olevia nimettyjä merkintöjä.</string>
+    <string name="help_tip_color_library_search_step_2">Syötä koko HEX-koodi tai osa siitä löytääksesi vastaavat värit.</string>
     <string name="help_tip_color_library_search_step_3">Napauta väriä nähdäksesi sen koko näytössä ja pyyhkäise tulosten läpi. Merkitse värit suosikeiksi, jotta ne pysyvät lähellä kirjaston yläosaa.</string>
     <string name="help_tip_mesh_gradients_collection_title">Käytä mesh-gradienttikokoelmia</string>
     <string name="help_tip_mesh_gradients_collection_subtitle">Lataa käytettävissä olevat mesh-gradienttiresurssit ja jaa valitut kuvat</string>
@@ -6154,10 +6154,10 @@
     <string name="help_tip_depth_effects_step_1">Valitse kuvasi ja syvyysmalli AI-työkaluissa. Lataa malli tarvittaessa; valinnaisesti valitse mukautettu syvyyskartta.</string>
     <string name="help_tip_depth_effects_step_2">Valitse syvyystulos. Syvyyssumennus tarjoaa epäterävyyden, tarkennussyvyyden ja tarkennusalueen; syvyysmaski tai aukko tarjoaa tarkennuksen ja tarkennusalueen.</string>
     <string name="help_tip_depth_effects_step_3">Luo esikatselu, vertaa sitä alkuperäiseen ja säädä tehostetta ennen tallentamista. Käytä syvyyskartan tulosta, kun tarvitset itse karttaa.</string>
-    <string name="help_tip_pdf_compression_subtitle">Pienennä PDF-tiedoston sisällä olevien kuvien kokoa</string>
-    <string name="help_tip_pdf_compression_description">Pakkaa PDF pakkaa upotetut kuvat uudelleen valitulla laadulla. Se käyttää laadunvalvontaa eikä tavoitekokoa kilotavuina; vähän kuvia sisältävät asiakirjat voivat kutistua vähemmän.</string>
+    <string name="help_tip_pdf_compression_subtitle">Pienennä PDF-tiedoston kokoa kuvanpakkauksella tai ilman</string>
+    <string name="help_tip_pdf_compression_description">Valitse häviötön pakkaus, jos haluat säilyttää alkuperäiset kuvat. Jos haluat pienemmän tiedoston, poista asetus käytöstä ja säädä kuvanlaatua ja enimmäistarkkuutta.</string>
     <string name="help_tip_pdf_compression_step_1">Avaa Pakkaa PDF ja valitse PDF. Jos se on suojattu, anna sen salasana pyydettäessä.</string>
-    <string name="help_tip_pdf_compression_step_2">Säädä laatua. Huonompi laatu voi pienentää kuvan kokoa, mutta saattaa vaikeuttaa skannatun sivun tekstin lukemista.</string>
+    <string name="help_tip_pdf_compression_step_2">Tarkista skannatuilla sivuilla oleva pieni teksti ennen kuin alennat laatua tai tarkkuutta.</string>
     <string name="help_tip_pdf_compression_step_3">Tallenna tai jaa käsitelty PDF ja tarkasta sivu, jossa on pientä tekstiä tai yksityiskohtaisia kuvia.</string>
     <string name="help_tip_pdf_annotation_cleanup_subtitle">Poista valitut huomautustyypit valituilta sivuilta</string>
     <string name="help_tip_pdf_annotation_cleanup_description">Poista merkinnät voi poistaa linkkejä, kommentteja, korostuksia, muotoja ja lomakekenttiä. Sivun valinta ja huomautustyypit määräävät, mitä poistetaan; se ei poista mielivaltaista tulostettua tekstiä.</string>
@@ -11219,4 +11219,20 @@
     <string name="pdf_underline_sub">Alleviivaa sanat tai piirrä viiva tekstin alle</string>
     <string name="pdf_strikethrough_sub">Piirrä viiva tekstin keskikohdan läpi</string>
     <string name="pdf_markup_text_sub">Lisää tai muokkaa tekstiä napauttamalla ja siirrä sitä vetämällä</string>
+    <string name="video_preview">Videon esikatselu</string>
+    <string name="video_preview_sub">Selaa ja toista videoita muokkaamatta niitä</string>
+    <string name="video_preview_closing">Jos poistut esikatselusta nyt, sinun on lisättävä videot uudelleen</string>
+    <string name="help_tip_video_preview_step_1">Valitse yksi tai useampi video. Avaa soitin napauttamalla ruudukon pikkukuvaa.</string>
+    <string name="help_tip_video_preview_step_2">Vaihda videoita pyyhkäisemällä. Zoomaa kahdella sormella tai siirrä liukusäädintä siirtyäksesi eteenpäin. Voit jakaa videon tai avata sen muokkausta varten.</string>
+    <string name="help_tip_setting_app_icon_description">Vaihda aloitusnäytön sovelluskuvake</string>
+    <string name="help_tip_setting_app_icon_step_1">Hae kuvaketta nimellä ja ota se käyttöön napauttamalla sitä.</string>
+    <string name="help_tip_setting_app_icon_step_2">Pidä kuvaketta painettuna lisätäksesi sen suosikkeihin tai poistaaksesi sen suosikeista.</string>
+    <string name="help_tip_setting_storage_usage_description">Tarkista käytettävissä oleva tallennustila ja katso kuinka paljon tilaa sovellus käyttää</string>
+    <string name="help_tip_setting_storage_usage_step_1">Laajenna luokka nähdäksesi kunkin kohteen koon.</string>
+    <string name="help_tip_setting_storage_usage_step_2">Napauta roskakorikuvaketta ja tarkista kohteen nimi ja koko ennen poistamisen vahvistamista.</string>
+    <string name="help_tip_pdf_markup_step_1">Valitse sanat sivulla korostaaksesi, alleviivataksesi tai yliviivataksesi ne.</string>
+    <string name="help_tip_pdf_markup_step_2">Lisää tekstiä valitsemalla tekstityökalu ja napauttamalla sivua. Vedä teksti paikoilleen ja tallenna PDF.</string>
+    <string name="help_tip_setting_floating_navigation_bar_step">Poista tämä käytöstä siirtääksesi navigointipalkin takaisin näytön reunaan.</string>
+    <string name="help_tip_setting_compact_settings_step">Ota tämä asetus käyttöön, jos haluat ryhmitellä toisiinsa liittyvät asetukset. Voit edelleen hakea yksittäisiä asetuksia nimellä.</string>
+    <string name="help_tip_setting_use_gpu_step">Jos malli toimii hitaasti, kytke GPU-kiihdytys pois päältä ja yritä samaa kuvaa uudelleen.</string>
 </resources>

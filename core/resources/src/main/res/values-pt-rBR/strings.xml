@@ -2702,7 +2702,7 @@
     <string name="help_tip_pdf_annotations_title">Anotações em PDF</string>
     <string name="help_tip_pdf_annotations_subtitle">Remova anotações ou nivele-as quando os espectadores mostrarem comentários e marcações de forma diferente</string>
     <string name="help_tip_pdf_annotations_page_title">Controle o que permanece visível</string>
-    <string name="help_tip_pdf_annotations_description">As anotações podem ser comentários, destaques, desenhos, marcas de formulário ou outros objetos PDF extras. Alguns visualizadores os exibem de maneira diferente, portanto, removê-los ou nivelá-los pode tornar os documentos compartilhados mais previsíveis.</string>
+    <string name="help_tip_pdf_annotations_description">Você pode remover comentários, destaques e desenhos por tipo ou achatá-los para torná-los parte da página.</string>
     <string name="help_tip_pdf_annotations_step_1">Remova anotações quando comentários, destaques ou marcas de revisão não devem ser incluídos na cópia compartilhada.</string>
     <string name="help_tip_pdf_annotations_step_2">Achate as anotações para manter as marcas visíveis sem transformar a página em uma imagem.</string>
     <string name="help_tip_pdf_annotations_step_3">Mantenha uma cópia original porque pode ser difícil reverter a remoção ou nivelamento de anotações.</string>
@@ -3132,7 +3132,7 @@
     <string name="help_tip_scan_cleanup_step_2">Aumente o contraste com cuidado para que o texto fique mais claro sem destruir carimbos, assinaturas ou marcas de lápis.</string>
     <string name="help_tip_scan_cleanup_step_3">Execute o OCR somente depois que a página estiver na posição vertical e legível e, em seguida, verifique os números importantes manualmente.</string>
     <string name="help_tip_pdf_optimize_repair_title">Compactar, escalar cinza ou reparar PDFs</string>
-    <string name="help_tip_pdf_optimize_repair_subtitle">Use operações de PDF de um arquivo para cópias de documentos mais leves, imprimíveis ou reconstruídas</string>
+    <string name="help_tip_pdf_optimize_repair_subtitle">Reduza o tamanho do arquivo, prepare PDFs para impressão ou repare arquivos danificados</string>
     <string name="help_tip_pdf_optimize_repair_page_title">Escolha a operação de limpeza de PDF</string>
     <string name="help_tip_pdf_optimize_repair_description">PDF Tools inclui operações separadas para compactação, conversão em escala de cinza e reparo. A compactação e a escala de cinza funcionam principalmente por meio de imagens incorporadas, enquanto o reparo reconstrói a estrutura do PDF; nada disso deve ser tratado como uma solução garantida para todos os documentos.</string>
     <string name="help_tip_pdf_optimize_repair_step_1">Use Compactar PDF quando o documento contiver imagens e o tamanho do arquivo for importante para compartilhamento.</string>
@@ -3200,9 +3200,9 @@
     <string name="help_tip_color_library_search_title">Navegue pela biblioteca de cores</string>
     <string name="help_tip_color_library_search_subtitle">Pesquise cores nomeadas por nome ou HEX e mantenha as favoritas perto do topo</string>
     <string name="help_tip_color_library_search_page_title">Encontre cores nomeadas reutilizáveis</string>
-    <string name="help_tip_color_library_search_description">A Biblioteca de Cores carrega uma coleção de cores nomeada, classifica-a por nome, filtra por nome de cor ou valor HEX e armazena cores favoritas para que entradas importantes fiquem mais fáceis de alcançar. É útil quando você precisa de uma cor com nome real em vez de amostrar uma imagem.</string>
+    <string name="help_tip_color_library_search_description">Em Ferramentas de Cor, dê um nome a uma nova cor para adicioná-la à sua biblioteca. Para renomeá-la mais tarde, abra a cor e toque no lápis.</string>
     <string name="help_tip_color_library_search_step_1">Pesquise pelo nome de uma cor quando conhecer a família, como vermelho, azul, ardósia ou menta.</string>
-    <string name="help_tip_color_library_search_step_2">Pesquise por HEX quando você já tiver uma cor numérica e quiser encontrar entradas nomeadas correspondentes ou próximas.</string>
+    <string name="help_tip_color_library_search_step_2">Insira todo ou parte de um código HEX para encontrar cores correspondentes.</string>
     <string name="help_tip_color_library_search_step_3">Toque em uma cor para visualizá-la em tela inteira e deslize pelos resultados. Marque as cores como favoritas para mantê-las no topo da biblioteca.</string>
     <string name="help_tip_mesh_gradients_collection_title">Use coleções de gradiente de malha</string>
     <string name="help_tip_mesh_gradients_collection_subtitle">Baixe recursos de gradiente de malha disponíveis e compartilhe imagens selecionadas</string>
@@ -6174,10 +6174,10 @@
     <string name="help_tip_depth_effects_step_1">Selecione suas imagens e um modelo de profundidade no AI Tools. Baixe o modelo se necessário; opcionalmente, selecione um mapa de profundidade personalizado.</string>
     <string name="help_tip_depth_effects_step_2">Escolha o resultado de profundidade. O desfoque de profundidade oferece força de desfoque, profundidade de foco e alcance de foco; uma máscara de profundidade ou recorte oferece foco e faixa de foco.</string>
     <string name="help_tip_depth_effects_step_3">Gere uma visualização, compare-a com o original e ajuste o efeito antes de salvar. Use o resultado do mapa de profundidade quando precisar do mapa em si.</string>
-    <string name="help_tip_pdf_compression_subtitle">Reduza o tamanho das imagens dentro de um PDF</string>
-    <string name="help_tip_pdf_compression_description">Compactar PDF recompacta imagens incorporadas na qualidade selecionada. Ele usa um controle de qualidade em vez de um tamanho alvo em KB; documentos com poucas imagens podem encolher menos.</string>
+    <string name="help_tip_pdf_compression_subtitle">Reduza o tamanho do arquivo PDF com ou sem compactação de imagem</string>
+    <string name="help_tip_pdf_compression_description">Escolha a compactação sem perdas para manter as imagens originais. Para obter um arquivo menor, desative essa opção e ajuste a qualidade e a resolução máxima das imagens.</string>
     <string name="help_tip_pdf_compression_step_1">Abra Compactar PDF e selecione o PDF. Se estiver protegido, digite sua senha quando solicitado.</string>
-    <string name="help_tip_pdf_compression_step_2">Ajuste a qualidade. A qualidade inferior pode reduzir o tamanho da imagem, mas pode dificultar a leitura do texto nas páginas digitalizadas.</string>
+    <string name="help_tip_pdf_compression_step_2">Verifique o texto pequeno nas páginas digitalizadas antes de diminuir a qualidade ou a resolução.</string>
     <string name="help_tip_pdf_compression_step_3">Salve ou compartilhe o PDF processado e inspecione uma página com texto pequeno ou imagens detalhadas.</string>
     <string name="help_tip_pdf_annotation_cleanup_subtitle">Remover tipos de anotação escolhidos das páginas selecionadas</string>
     <string name="help_tip_pdf_annotation_cleanup_description">Remover anotações pode remover links, comentários, destaques, formas e campos de formulário. A seleção de páginas e os tipos de anotação determinam o que é removido; não apaga texto impresso arbitrário.</string>
@@ -11219,4 +11219,20 @@
     <string name="pdf_underline_sub">Sublinhe as palavras ou desenhe uma linha abaixo do texto</string>
     <string name="pdf_strikethrough_sub">Desenhe uma linha no meio do texto</string>
     <string name="pdf_markup_text_sub">Toque para adicionar ou editar texto e arraste para movê-lo</string>
+    <string name="video_preview">Pré-visualização do vídeo</string>
+    <string name="video_preview_sub">Navegue e reproduza vídeos sem editá-los</string>
+    <string name="video_preview_closing">Se você sair da visualização agora, precisará adicionar os vídeos novamente</string>
+    <string name="help_tip_video_preview_step_1">Selecione um ou mais vídeos. Toque em uma miniatura na grade para abrir o player.</string>
+    <string name="help_tip_video_preview_step_2">Deslize para alternar vídeos. Aplique zoom com dois dedos ou mova o controle deslizante para avançar. Você pode compartilhar o vídeo ou abri-lo para edição.</string>
+    <string name="help_tip_setting_app_icon_description">Altere o ícone do aplicativo na tela inicial</string>
+    <string name="help_tip_setting_app_icon_step_1">Pesquise por nome e toque em um ícone para usá-lo.</string>
+    <string name="help_tip_setting_app_icon_step_2">Pressione e segure um ícone para adicioná-lo aos favoritos ou removê-lo dos favoritos.</string>
+    <string name="help_tip_setting_storage_usage_description">Verifique o espaço de armazenamento disponível e quanto espaço o aplicativo usa</string>
+    <string name="help_tip_setting_storage_usage_step_1">Expanda uma categoria para ver o tamanho de cada item.</string>
+    <string name="help_tip_setting_storage_usage_step_2">Toque no ícone da lixeira e verifique o nome e o tamanho do item antes de confirmar a exclusão.</string>
+    <string name="help_tip_pdf_markup_step_1">Selecione palavras na página para destacá-las, sublinhá-las ou riscá-las.</string>
+    <string name="help_tip_pdf_markup_step_2">Para adicionar texto, selecione a ferramenta de texto e toque na página. Arraste o texto para o lugar e salve o PDF.</string>
+    <string name="help_tip_setting_floating_navigation_bar_step">Desligue esta opção para mover a barra de navegação de volta para a borda da tela.</string>
+    <string name="help_tip_setting_compact_settings_step">Ative esta opção para agrupar as configurações relacionadas. Você ainda pode pesquisar configurações individuais por nome.</string>
+    <string name="help_tip_setting_use_gpu_step">Se um modelo funcionar lentamente, desative a aceleração da GPU e tente a mesma imagem novamente.</string>
 </resources>

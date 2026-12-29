@@ -2700,7 +2700,7 @@
     <string name="help_tip_pdf_annotations_title">PDF анатацыі</string>
     <string name="help_tip_pdf_annotations_subtitle">Выдаляйце анатацыі або згладжвайце іх, калі гледачы па-рознаму паказваюць каментарыі і адзнакі</string>
     <string name="help_tip_pdf_annotations_page_title">Кантралюйце тое, што застаецца бачным</string>
-    <string name="help_tip_pdf_annotations_description">Анатацыі могуць быць каментарыямі, вылучэннямі, малюнкамі, знакамі формы або іншымі дадатковымі аб\'ектамі PDF. Некаторыя праграмы прагляду адлюстроўваюць іх па-рознаму, таму іх выдаленне або звядзенне можа зрабіць агульныя дакументы больш прадказальнымі.</string>
+    <string name="help_tip_pdf_annotations_description">Каментарыі, вылучэнні і малюнкі можна выдаліць паводле тыпу або зрабіць часткай старонкі.</string>
     <string name="help_tip_pdf_annotations_step_1">Выдаліце анатацыі, калі каментарыі, вылучэнні або адзнакі рэцэнзіі не павінны быць уключаны ў агульную копію.</string>
     <string name="help_tip_pdf_annotations_step_2">Звядзіце анатацыі, каб пазнакі засталіся бачнымі без пераўтварэння старонкі ў выяву.</string>
     <string name="help_tip_pdf_annotations_step_3">Захоўвайце арыгінальную копію, таму што выдаленне або згладжванне анатацый можа быць цяжка адмяніць.</string>
@@ -3124,7 +3124,7 @@
     <string name="help_tip_scan_cleanup_step_2">Асцярожна павялічвайце кантраснасць, каб тэкст стаў больш выразным, не знішчаючы пячаткі, подпісы або сляды алоўкам.</string>
     <string name="help_tip_scan_cleanup_step_3">Запускайце распазнаванне толькі пасля таго, як старонка стане вертыкальнай і даступнай для чытання, а затым праверце важныя лічбы ўручную.</string>
     <string name="help_tip_pdf_optimize_repair_title">Сціскайце, адценні шэрага або аднаўляйце PDF-файлы</string>
-    <string name="help_tip_pdf_optimize_repair_subtitle">Выкарыстоўвайце аперацыі PDF з адным файлам для палегчаных копій дакументаў, якія можна раздрукаваць або перабудаваць</string>
+    <string name="help_tip_pdf_optimize_repair_subtitle">Паменшыце памер файла, падрыхтуйце PDF да друку або аднавіце пашкоджаныя файлы</string>
     <string name="help_tip_pdf_optimize_repair_page_title">Выберыце аперацыю ачысткі PDF</string>
     <string name="help_tip_pdf_optimize_repair_description">PDF Tools уключае асобныя аперацыі для сціску, пераўтварэння адценняў шэрага і аднаўлення. Сцісканне і адценні шэрага працуюць у асноўным праз убудаваныя выявы, у той час як рамонт перабудоўвае структуру PDF; ні адзін з іх не павінен разглядацца як гарантаванае выпраўленне для кожнага дакумента.</string>
     <string name="help_tip_pdf_optimize_repair_step_1">Выкарыстоўвайце Compress PDF, калі дакумент змяшчае выявы і памер файла мае значэнне для абмену.</string>
@@ -3192,9 +3192,9 @@
     <string name="help_tip_color_library_search_title">Праглядзіце бібліятэку колераў</string>
     <string name="help_tip_color_library_search_subtitle">Шукайце названыя колеры па назве або HEX і захоўвайце любімыя ўверсе</string>
     <string name="help_tip_color_library_search_page_title">Знайдзіце шматразовыя названыя колеры</string>
-    <string name="help_tip_color_library_search_description">Бібліятэка колераў загружае названую калекцыю колераў, сартуе яе па назве, фільтруе па назве колеру або шаснаццатковым значэнні і захоўвае любімыя колеры, каб важныя запісы заставаліся лягчэй даступнымі. Гэта карысна, калі вам патрэбен сапраўдны названы колер замест выбаркі з выявы.</string>
+    <string name="help_tip_color_library_search_description">У інструментах колеру дайце назву новаму колеру, каб дадаць яго ў сваю бібліятэку. Каб перайменаваць яго пазней, адкрыйце колер і націсніце на аловак.</string>
     <string name="help_tip_color_library_search_step_1">Шукайце па назве колеру, калі вы ведаеце сямейства, напрыклад, чырвоны, сіні, шыферны або мяты.</string>
-    <string name="help_tip_color_library_search_step_2">Шукайце па HEX, калі ў вас ужо ёсць лікавы колер і вы хочаце знайсці адпаведныя або бліжэйшыя запісы з назвай.</string>
+    <string name="help_tip_color_library_search_step_2">Каб знайсці адпаведныя колеры, увядзіце код HEX цалкам або часткова.</string>
     <string name="help_tip_color_library_search_step_3">Дакраніцеся да колеру, каб праглядзець яго на ўвесь экран, і прагартайце вынікі. Адзначайце колеры як абраныя, каб трымаць іх у верхняй частцы бібліятэкі.</string>
     <string name="help_tip_mesh_gradients_collection_title">Выкарыстоўвайце сеткаватыя градыентныя калекцыі</string>
     <string name="help_tip_mesh_gradients_collection_subtitle">Спампуйце даступныя рэсурсы градыенту сеткі і падзяліцеся выбранымі выявамі</string>
@@ -6156,10 +6156,10 @@
     <string name="help_tip_depth_effects_step_1">Выберыце выявы і мадэль глыбіні ў Інструментах штучнага інтэлекту. Пры неабходнасці спампаваць мадэль; пры жаданні выбраць карыстальніцкую карту глыбіні.</string>
     <string name="help_tip_depth_effects_step_2">Выберыце вынік глыбіні. Глыбіня размыцця забяспечвае сілу размыцця, глыбіню факусіроўкі і дыяпазон факусіроўкі; маска глыбіні або выраз прапануе фокус і дыяпазон фокусу.</string>
     <string name="help_tip_depth_effects_step_3">Стварыце папярэдні прагляд, параўнайце яго з арыгіналам і наладзьце эфект перад захаваннем. Выкарыстоўвайце вынік карты глыбіні, калі вам патрэбна сама карта.</string>
-    <string name="help_tip_pdf_compression_subtitle">Паменшыце памер малюнкаў у PDF</string>
-    <string name="help_tip_pdf_compression_description">Compress PDF паўторна сціскае ўбудаваныя выявы ў абранай якасці. Ён выкарыстоўвае кантроль якасці, а не мэтавы памер у КБ; дакументы з невялікай колькасцю малюнкаў могуць зменшыцца менш.</string>
+    <string name="help_tip_pdf_compression_subtitle">Паменшыце памер PDF-файла са сціскам выявы або без яго</string>
+    <string name="help_tip_pdf_compression_description">Выберыце сціск без страт, каб захаваць зыходныя выявы. Каб яшчэ больш паменшыць файл, адключыце гэты рэжым і наладзьце якасць і максімальнае разрозненне выяў.</string>
     <string name="help_tip_pdf_compression_step_1">Адкрыйце праграму Compress PDF і абярыце PDF. Калі ён абаронены, увядзіце пароль пры запыце.</string>
-    <string name="help_tip_pdf_compression_step_2">Адрэгулюйце якасць. Больш нізкая якасць можа паменшыць памер выявы, але можа зрабіць тэкст на адсканаваных старонках цяжэйшым для чытання.</string>
+    <string name="help_tip_pdf_compression_step_2">Праверце дробны тэкст на адсканаваных старонках, перш чым зніжаць якасць або разрозненне.</string>
     <string name="help_tip_pdf_compression_step_3">Захавайце або падзяліцеся апрацаваным PDF і праглядзіце старонку з дробным тэкстам або падрабязнымі выявамі.</string>
     <string name="help_tip_pdf_annotation_cleanup_subtitle">Выдаліць выбраныя тыпы анатацый з выбраных старонак</string>
     <string name="help_tip_pdf_annotation_cleanup_description">Пры выдаленні анатацый можна выдаліць спасылкі, каментарыі, вылучэнні, фігуры і палі формы. Выбар старонкі і тыпы анатацый вызначаюць, што будзе выдалена; ён не сцірае адвольны надрукаваны тэкст.</string>
@@ -11221,4 +11221,20 @@
     <string name="pdf_underline_sub">Падкрэсліце словы або правядзіце лінію пад тэкстам</string>
     <string name="pdf_strikethrough_sub">Правядзіце лінію праз сярэдзіну тэксту</string>
     <string name="pdf_markup_text_sub">Націсніце, каб дадаць або змяніць тэкст. Перацягніце яго, каб перамясціць</string>
+    <string name="video_preview">Папярэдні прагляд відэа</string>
+    <string name="video_preview_sub">Праглядайце і прайгравайце відэа без іх рэдагавання</string>
+    <string name="video_preview_closing">Калі вы выйдзеце з папярэдняга прагляду зараз, вам трэба будзе зноў дадаць відэа</string>
+    <string name="help_tip_video_preview_step_1">Выберыце адно ці некалькі відэа. Націсніце мініяцюру ў сетцы, каб адкрыць прайгравальнік.</string>
+    <string name="help_tip_video_preview_step_2">Правядзіце пальцам, каб пераключыць відэа. Павялічце двума пальцамі або перамесціце паўзунок, каб перайсці наперад. Вы можаце падзяліцца відэа ці адкрыць яго для рэдагавання.</string>
+    <string name="help_tip_setting_app_icon_description">Зменіце значок праграмы на галоўным экране</string>
+    <string name="help_tip_setting_app_icon_step_1">Знайдзіце значок па назве і націсніце на яго, каб ужыць.</string>
+    <string name="help_tip_setting_app_icon_step_2">Націсніце і ўтрымлівайце значок, каб дадаць яго ў абранае або выдаліць з абранага.</string>
+    <string name="help_tip_setting_storage_usage_description">Праверце даступнае месца для захоўвання і паглядзіце, колькі месца выкарыстоўвае праграма</string>
+    <string name="help_tip_setting_storage_usage_step_1">Разгарніце катэгорыю, каб убачыць памер кожнага элемента.</string>
+    <string name="help_tip_setting_storage_usage_step_2">Націсніце на значок сметніцы і праверце назву і памер элемента перад пацвярджэннем выдалення.</string>
+    <string name="help_tip_pdf_markup_step_1">Выберыце словы на старонцы, каб вылучыць, падкрэсліць або закрэсліць іх.</string>
+    <string name="help_tip_pdf_markup_step_2">Каб дадаць тэкст, абярыце тэкставы інструмент і націсніце старонку. Перацягніце тэкст на месца і захавайце PDF.</string>
+    <string name="help_tip_setting_floating_navigation_bar_step">Адключыце гэту наладу, каб вярнуць панэль навігацыі да краю экрана.</string>
+    <string name="help_tip_setting_compact_settings_step">Уключыце гэту наладу, каб згрупаваць звязаныя параметры. Іх па-ранейшаму можна шукаць па назве.</string>
+    <string name="help_tip_setting_use_gpu_step">Калі мадэль працуе павольна, адключыце паскарэнне на GPU і паспрабуйце апрацаваць тую ж выяву яшчэ раз.</string>
 </resources>

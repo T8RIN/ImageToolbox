@@ -2699,7 +2699,7 @@
     <string name="help_tip_pdf_annotations_title">Adnotări PDF</string>
     <string name="help_tip_pdf_annotations_subtitle">Eliminați adnotările sau aplatizați-le atunci când spectatorii arată comentariile și marcajele diferit</string>
     <string name="help_tip_pdf_annotations_page_title">Controlează ceea ce rămâne vizibil</string>
-    <string name="help_tip_pdf_annotations_description">Adnotările pot fi comentarii, evidențieri, desene, semne de formular sau alte obiecte PDF suplimentare. Unii vizualizatori le afișează diferit, astfel încât eliminarea sau aplatizarea lor poate face documentele partajate mai previzibile.</string>
+    <string name="help_tip_pdf_annotations_description">Puteți elimina comentariile, evidențierile și desenele în funcție de tip sau le puteți integra în pagină.</string>
     <string name="help_tip_pdf_annotations_step_1">Eliminați adnotările atunci când comentariile, evidențierile sau semnele de recenzie nu ar trebui incluse în copia partajată.</string>
     <string name="help_tip_pdf_annotations_step_2">Aplatizați adnotările pentru ca marcajele să rămână vizibile fără a transforma pagina într-o imagine.</string>
     <string name="help_tip_pdf_annotations_step_3">Păstrați o copie originală, deoarece eliminarea sau aplatizarea adnotărilor poate fi dificil de inversat.</string>
@@ -3123,7 +3123,7 @@
     <string name="help_tip_scan_cleanup_step_2">Măriți cu atenție contrastul, astfel încât textul să devină mai clar fără a distruge ștampile, semnăturile sau urmele de creion.</string>
     <string name="help_tip_scan_cleanup_step_3">Rulați OCR numai după ce pagina este dreaptă și lizibilă, apoi verificați manual numerele importante.</string>
     <string name="help_tip_pdf_optimize_repair_title">Comprimați, în tonuri de gri sau reparați PDF-uri</string>
-    <string name="help_tip_pdf_optimize_repair_subtitle">Utilizați operațiuni PDF cu un singur fișier pentru copii de documente mai ușoare, imprimabile sau reconstruite</string>
+    <string name="help_tip_pdf_optimize_repair_subtitle">Reduceți dimensiunea fișierului, pregătiți PDF-urile pentru imprimare sau reparați fișierele deteriorate</string>
     <string name="help_tip_pdf_optimize_repair_page_title">Alegeți operația de curățare PDF</string>
     <string name="help_tip_pdf_optimize_repair_description">PDF Tools include operații separate pentru compresie, conversie în tonuri de gri și reparare. Compresia și tonurile de gri funcționează în principal prin imagini încorporate, în timp ce repararea reconstruiește structura PDF; niciunul dintre acestea nu ar trebui tratat ca o remediere garantată pentru fiecare document.</string>
     <string name="help_tip_pdf_optimize_repair_step_1">Utilizați Comprimare PDF atunci când documentul conține imagini și dimensiunea fișierului contează pentru partajare.</string>
@@ -3191,9 +3191,9 @@
     <string name="help_tip_color_library_search_title">Răsfoiți biblioteca de culori</string>
     <string name="help_tip_color_library_search_subtitle">Căutați culorile numite după nume sau HEX și păstrați favoritele în partea de sus</string>
     <string name="help_tip_color_library_search_page_title">Găsiți culori denumite reutilizabile</string>
-    <string name="help_tip_color_library_search_description">Biblioteca de culori încarcă o colecție de culori cu nume, o sortează după nume, filtrează după numele culorii sau valoarea HEX și stochează culorile preferate, astfel încât intrările importante să rămână mai ușor de accesat. Este util atunci când aveți nevoie de o culoare cu nume reală în loc de eșantionare dintr-o imagine.</string>
+    <string name="help_tip_color_library_search_description">În Instrumente de culoare, dați un nume unei noi culori pentru a o adăuga în biblioteca dvs. Pentru a o redenumi mai târziu, deschideți culoarea și atingeți creionul.</string>
     <string name="help_tip_color_library_search_step_1">Căutați după un nume de culoare când cunoașteți familia, cum ar fi roșu, albastru, ardezie sau mentă.</string>
-    <string name="help_tip_color_library_search_step_2">Căutați după HEX când aveți deja o culoare numerică și doriți să găsiți intrări denumite care se potrivesc sau din apropiere.</string>
+    <string name="help_tip_color_library_search_step_2">Introduceți tot sau parțial codul HEX pentru a găsi culorile potrivite.</string>
     <string name="help_tip_color_library_search_step_3">Atingeți o culoare pentru a o vizualiza pe tot ecranul și glisați prin rezultate. Marcați culorile ca preferate pentru a le păstra în partea de sus a bibliotecii.</string>
     <string name="help_tip_mesh_gradients_collection_title">Utilizați colecții de gradient de plasă</string>
     <string name="help_tip_mesh_gradients_collection_subtitle">Descărcați resursele de gradient de plasă disponibile și partajați imaginile selectate</string>
@@ -6155,10 +6155,10 @@
     <string name="help_tip_depth_effects_step_1">Selectați imaginile și un model de adâncime în Instrumentele AI. Descărcați modelul dacă este necesar; selectați opțional o hartă personalizată de adâncime.</string>
     <string name="help_tip_depth_effects_step_2">Alegeți rezultatul de adâncime. Încețoșarea în adâncime oferă puterea estomparii, adâncimea focalizării și intervalul de focalizare; o mască de adâncime sau decupaj oferă focalizare și interval de focalizare.</string>
     <string name="help_tip_depth_effects_step_3">Generați o previzualizare, comparați-o cu originalul și ajustați efectul înainte de a salva. Utilizați rezultatul hărții de adâncime atunci când aveți nevoie de harta în sine.</string>
-    <string name="help_tip_pdf_compression_subtitle">Reduceți dimensiunea imaginilor din interiorul unui PDF</string>
-    <string name="help_tip_pdf_compression_description">Comprimare PDF recomprimă imaginile încorporate la calitatea selectată. Utilizează un control de calitate mai degrabă decât o dimensiune țintă în KB; documentele cu puține imagini se pot micșora mai puțin.</string>
+    <string name="help_tip_pdf_compression_subtitle">Reduceți dimensiunea fișierului PDF cu sau fără compresie de imagine</string>
+    <string name="help_tip_pdf_compression_description">Alegeți compresia fără pierderi pentru a păstra imaginile originale. Pentru un fișier mai mic, dezactivați această opțiune și reglați calitatea imaginilor și rezoluția maximă.</string>
     <string name="help_tip_pdf_compression_step_1">Deschideți Compres PDF și selectați PDF-ul. Dacă este protejat, introduceți parola atunci când vi se solicită.</string>
-    <string name="help_tip_pdf_compression_step_2">Reglați calitatea. Calitatea mai scăzută poate reduce dimensiunea imaginii, dar poate face textul din paginile scanate mai greu de citit.</string>
+    <string name="help_tip_pdf_compression_step_2">Verificați textul mic de pe paginile scanate înainte de a reduce calitatea sau rezoluția.</string>
     <string name="help_tip_pdf_compression_step_3">Salvați sau partajați PDF-ul procesat și inspectați o pagină cu text mic sau imagini detaliate.</string>
     <string name="help_tip_pdf_annotation_cleanup_subtitle">Eliminați tipurile de adnotări alese din paginile selectate</string>
     <string name="help_tip_pdf_annotation_cleanup_description">Eliminarea adnotărilor poate elimina link-uri, comentarii, evidențieri, forme și câmpuri de formular. Selectarea paginii și tipurile de adnotări determină ce este eliminat; nu șterge textul tipărit arbitrar.</string>
@@ -11220,4 +11220,20 @@
     <string name="pdf_underline_sub">Subliniați cuvintele sau trageți o linie sub text</string>
     <string name="pdf_strikethrough_sub">Desenați o linie prin mijlocul textului</string>
     <string name="pdf_markup_text_sub">Atingeți pentru a adăuga sau edita text și trageți pentru a-l muta</string>
+    <string name="video_preview">Previzualizare video</string>
+    <string name="video_preview_sub">Răsfoiți și redați videoclipuri fără a le edita</string>
+    <string name="video_preview_closing">Dacă părăsiți previzualizarea acum, va trebui să adăugați din nou videoclipurile</string>
+    <string name="help_tip_video_preview_step_1">Selectați unul sau mai multe videoclipuri. Atingeți o miniatură din grilă pentru a deschide playerul.</string>
+    <string name="help_tip_video_preview_step_2">Glisați pentru a comuta între videoclipuri. Măriți cu două degete sau mutați glisorul pentru a trece înainte. Puteți partaja videoclipul sau îl puteți deschide pentru editare.</string>
+    <string name="help_tip_setting_app_icon_description">Schimbați pictograma aplicației de pe ecranul de pornire</string>
+    <string name="help_tip_setting_app_icon_step_1">Căutați după nume și atingeți o pictogramă pentru a o folosi.</string>
+    <string name="help_tip_setting_app_icon_step_2">Apăsați lung pe o pictogramă pentru a o adăuga la favorite sau pentru a o elimina din favorite.</string>
+    <string name="help_tip_setting_storage_usage_description">Verificați spațiul de stocare disponibil și vedeți cât spațiu folosește aplicația</string>
+    <string name="help_tip_setting_storage_usage_step_1">Extindeți o categorie pentru a vedea dimensiunea fiecărui element.</string>
+    <string name="help_tip_setting_storage_usage_step_2">Atingeți pictograma coșului de gunoi și verificați numele și dimensiunea elementului înainte de a confirma ștergerea.</string>
+    <string name="help_tip_pdf_markup_step_1">Selectați cuvintele de pe pagină pentru a le evidenția, a le sublinia sau a le tăia cu o linie.</string>
+    <string name="help_tip_pdf_markup_step_2">Pentru a adăuga text, selectați instrumentul de text și atingeți pagina. Trageți textul în loc și salvați PDF-ul.</string>
+    <string name="help_tip_setting_floating_navigation_bar_step">Dezactivați această opțiune pentru a muta bara de navigare înapoi la marginea ecranului.</string>
+    <string name="help_tip_setting_compact_settings_step">Activați această opțiune pentru a grupa setările asociate împreună. Puteți căuta în continuare setări individuale după nume.</string>
+    <string name="help_tip_setting_use_gpu_step">Dacă un model rulează lent, dezactivați accelerarea GPU și încercați din nou aceeași imagine.</string>
 </resources>

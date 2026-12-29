@@ -3300,7 +3300,7 @@
     <string name="help_tip_pdf_annotations_title">PDF-аннотации</string>
     <string name="help_tip_pdf_annotations_subtitle">Удаляйте или сводите аннотации, если разные просмотрщики показывают комментарии и пометки по-разному.</string>
     <string name="help_tip_pdf_annotations_page_title">Контролируйте то, что остается видимым</string>
-    <string name="help_tip_pdf_annotations_description">Аннотации — это комментарии, выделения, рисунки и другие объекты PDF. Удаление аннотаций убирает выбранные типы объектов. Сведение PDF работает иначе: оно отрисовывает всю страницу в изображение вместе с видимыми пометками.</string>
+    <string name="help_tip_pdf_annotations_description">Комментарии, выделения и рисунки можно удалить по типу или сделать частью страницы.</string>
     <string name="help_tip_pdf_annotations_step_1">Удалите аннотации, если комментарии, выделения или отметки обзора не должны быть включены в общую копию.</string>
     <string name="help_tip_pdf_annotations_step_2">Сведите аннотации, чтобы пометки остались видны без преобразования страницы в изображение.</string>
     <string name="help_tip_pdf_annotations_step_3">Сохраните оригинал, потому что удаление или сведение аннотаций сложно откатить.</string>
@@ -3742,7 +3742,7 @@
     <string name="help_tip_scan_cleanup_step_2">Аккуратно увеличивайте контраст, чтобы текст стал более четким, не разрушая штампы, подписи или карандашные пометки.</string>
     <string name="help_tip_scan_cleanup_step_3">Запускайте OCR только после того, как страница станет вертикальной и читаемой, а затем проверьте важные цифры вручную.</string>
     <string name="help_tip_pdf_optimize_repair_title">Сжать, обесцветить или восстановить PDF</string>
-    <string name="help_tip_pdf_optimize_repair_subtitle">Используйте отдельные операции для более легких, печатных или заново собранных копий документа.</string>
+    <string name="help_tip_pdf_optimize_repair_subtitle">Уменьшите размер PDF, подготовьте документы к печати или восстановите повреждённые файлы</string>
     <string name="help_tip_pdf_optimize_repair_page_title">Выберите нужную PDF-операцию</string>
     <string name="help_tip_pdf_optimize_repair_description">В PDF Tools сжатие, перевод в оттенки серого и восстановление — разные операции. Сжатие и grayscale в основном работают со встроенными изображениями, а восстановление пересобирает структуру PDF. Это полезно, но не гарантирует исправление любого документа.</string>
     <string name="help_tip_pdf_optimize_repair_step_1">Используйте «Сжатие PDF», если документ содержит изображения и размер файла имеет значение для совместного использования.</string>
@@ -3810,9 +3810,9 @@
     <string name="help_tip_color_library_search_title">Открыть библиотеку цветов</string>
     <string name="help_tip_color_library_search_subtitle">Ищите именованные цвета по названию или HEX и держите избранные ближе.</string>
     <string name="help_tip_color_library_search_page_title">Найдите повторно используемые цвета</string>
-    <string name="help_tip_color_library_search_description">Color Library загружает коллекцию именованных цветов, сортирует ее по названию, ищет по названию или HEX и хранит избранные цвета, чтобы важные варианты было проще найти. Это полезно, когда нужен готовый именованный цвет, а не цвет, взятый пипеткой с изображения.</string>
+    <string name="help_tip_color_library_search_description">В разделе «Инструменты цвета» задайте название новому цвету, чтобы добавить его в библиотеку. Чтобы переименовать цвет, откройте его и нажмите на карандаш.</string>
     <string name="help_tip_color_library_search_step_1">Ищите по названию, если знаете цветовую семью: red, blue, slate, mint и т.п.</string>
-    <string name="help_tip_color_library_search_step_2">Ищите по HEX, если у вас уже есть числовой цвет и нужно найти совпадающие или близкие именованные варианты.</string>
+    <string name="help_tip_color_library_search_step_2">Введите HEX-код целиком или частично, чтобы найти подходящие цвета.</string>
     <string name="help_tip_color_library_search_step_3">Нажмите на цвет, чтобы открыть его на весь экран. Листайте цвета свайпом и добавляйте нужные в избранное, чтобы видеть их в начале списка.</string>
     <string name="help_tip_mesh_gradients_collection_title">Использовать коллекцию Mesh Gradients</string>
     <string name="help_tip_mesh_gradients_collection_subtitle">Загружайте доступные mesh gradient ресурсы и отправляйте выбранные изображения.</string>
@@ -6722,10 +6722,10 @@
     <string name="help_tip_depth_effects_step_1">Выберите изображения и модель глубины в «ИИ инструменты». При необходимости загрузите модель; можно выбрать свою карту глубины.</string>
     <string name="help_tip_depth_effects_step_2">Выберите результат глубины. Для результата «Размытие» доступны сила размытия, глубина фокуса и диапазон фокуса; для маски глубины или вырезания — фокус и диапазон фокуса.</string>
     <string name="help_tip_depth_effects_step_3">Создайте предпросмотр, сравните его с оригиналом и настройте эффект перед сохранением. Чтобы получить саму карту, выберите результат «Карта глубины».</string>
-    <string name="help_tip_pdf_compression_subtitle">Уменьшите размер изображений внутри PDF</string>
-    <string name="help_tip_pdf_compression_description">Сжатие PDF повторно сжимает встроенные изображения с выбранным качеством. Здесь задаётся качество, а не размер в КБ; документы с небольшим количеством изображений могут уменьшиться незначительно.</string>
+    <string name="help_tip_pdf_compression_subtitle">Уменьшите размер PDF со сжатием изображений или без него</string>
+    <string name="help_tip_pdf_compression_description">Включите режим «Без потерь», чтобы сохранить исходные изображения. Чтобы сильнее уменьшить размер файла, отключите этот режим и настройте качество и максимальное разрешение изображений.</string>
     <string name="help_tip_pdf_compression_step_1">Откройте «Сжать PDF» и выберите документ. Если он защищён, введите пароль по запросу.</string>
-    <string name="help_tip_pdf_compression_step_2">Настройте качество. Низкое качество может уменьшить изображения, но текст на сканированных страницах станет труднее читать.</string>
+    <string name="help_tip_pdf_compression_step_2">Прежде чем снижать качество или разрешение, проверьте, хорошо ли виден мелкий текст на сканах.</string>
     <string name="help_tip_pdf_compression_step_3">Сохраните или отправьте обработанный PDF и проверьте страницу с мелким текстом или подробными изображениями.</string>
     <string name="help_tip_pdf_annotation_cleanup_subtitle">Удалите выбранные типы аннотаций на нужных страницах</string>
     <string name="help_tip_pdf_annotation_cleanup_description">Удаление аннотаций позволяет убрать ссылки, комментарии, выделения, фигуры и поля формы. Результат зависит от выбранных страниц и типов аннотаций; произвольный напечатанный текст этот инструмент не стирает.</string>
@@ -11219,4 +11219,20 @@
     <string name="pdf_underline_sub">Подчёркивайте слова или проведите линию под текстом</string>
     <string name="pdf_strikethrough_sub">Проведите линию через середину текста</string>
     <string name="pdf_markup_text_sub">Нажмите, чтобы добавить или изменить текст. Перетащите его, чтобы переместить</string>
+    <string name="video_preview">Предпросмотр видео</string>
+    <string name="video_preview_sub">Просматривайте видео без редактирования</string>
+    <string name="video_preview_closing">Если выйти из просмотра сейчас, видео придётся добавить заново</string>
+    <string name="help_tip_video_preview_step_1">Выберите одно или несколько видео. Нажмите на миниатюру в сетке, чтобы открыть плеер.</string>
+    <string name="help_tip_video_preview_step_2">Смахивайте в сторону, чтобы переключаться между видео. Меняйте масштаб двумя пальцами и перематывайте видео ползунком. Видео можно отправить или открыть для редактирования.</string>
+    <string name="help_tip_setting_app_icon_description">Смените иконку приложения на главном экране</string>
+    <string name="help_tip_setting_app_icon_step_1">Найдите иконку по названию и нажмите на неё, чтобы применить.</string>
+    <string name="help_tip_setting_app_icon_step_2">Удерживайте иконку, чтобы добавить её в избранное или убрать оттуда.</string>
+    <string name="help_tip_setting_storage_usage_description">Узнайте, сколько места занимает приложение и сколько осталось свободного места</string>
+    <string name="help_tip_setting_storage_usage_step_1">Разверните категорию, чтобы увидеть размер каждого элемента.</string>
+    <string name="help_tip_setting_storage_usage_step_2">Нажмите на корзину и проверьте название и размер элемента перед удалением.</string>
+    <string name="help_tip_pdf_markup_step_1">Проведите по словам на странице, чтобы выделить их цветом, подчеркнуть или зачеркнуть.</string>
+    <string name="help_tip_pdf_markup_step_2">Выберите инструмент «Текст» и нажмите на страницу. Перетащите текст в нужное место и сохраните PDF.</string>
+    <string name="help_tip_setting_floating_navigation_bar_step">Отключите эту настройку, чтобы вернуть панель навигации к краю экрана.</string>
+    <string name="help_tip_setting_compact_settings_step">Включите эту настройку, чтобы объединить похожие параметры в группы. Поиск по названию останется доступен.</string>
+    <string name="help_tip_setting_use_gpu_step">Если модель работает медленно, отключите ускорение на GPU и попробуйте обработать то же изображение ещё раз.</string>
 </resources>

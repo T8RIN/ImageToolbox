@@ -2701,7 +2701,7 @@
     <string name="help_tip_pdf_annotations_title">Anotasi PDF</string>
     <string name="help_tip_pdf_annotations_subtitle">Hapus anotasi atau ratakan ketika pemirsa menampilkan komentar dan tanda berbeda</string>
     <string name="help_tip_pdf_annotations_page_title">Kendalikan apa yang masih terlihat</string>
-    <string name="help_tip_pdf_annotations_description">Anotasi dapat berupa komentar, sorotan, gambar, tanda formulir, atau objek PDF tambahan lainnya. Beberapa penampil menampilkannya secara berbeda, jadi menghapus atau meratakannya dapat membuat dokumen bersama lebih mudah diprediksi.</string>
+    <string name="help_tip_pdf_annotations_description">Anda dapat menghapus komentar, sorotan, dan gambar berdasarkan jenisnya atau meratakannya untuk menjadikannya bagian dari halaman.</string>
     <string name="help_tip_pdf_annotations_step_1">Hapus anotasi ketika komentar, sorotan, atau tanda ulasan tidak boleh disertakan dalam salinan yang dibagikan.</string>
     <string name="help_tip_pdf_annotations_step_2">Satukan anotasi dengan isi halaman agar tanda tetap terlihat tanpa mengubah halaman menjadi gambar.</string>
     <string name="help_tip_pdf_annotations_step_3">Simpan salinan asli karena menghapus atau meratakan anotasi mungkin sulit untuk dibatalkan.</string>
@@ -3131,7 +3131,7 @@
     <string name="help_tip_scan_cleanup_step_2">Tingkatkan kontras dengan hati-hati agar teks menjadi lebih jelas tanpa merusak prangko, tanda tangan, atau tanda pensil.</string>
     <string name="help_tip_scan_cleanup_step_3">Jalankan OCR hanya setelah halaman tegak dan dapat dibaca, lalu verifikasi nomor-nomor penting secara manual.</string>
     <string name="help_tip_pdf_optimize_repair_title">Kompres, skala abu-abu, atau perbaiki PDF</string>
-    <string name="help_tip_pdf_optimize_repair_subtitle">Gunakan operasi PDF satu file untuk salinan dokumen yang lebih ringan, dapat dicetak, atau dibuat ulang</string>
+    <string name="help_tip_pdf_optimize_repair_subtitle">Kurangi ukuran file, siapkan PDF untuk dicetak atau perbaiki file yang rusak</string>
     <string name="help_tip_pdf_optimize_repair_page_title">Pilih operasi pembersihan PDF</string>
     <string name="help_tip_pdf_optimize_repair_description">Alat PDF mencakup operasi terpisah untuk kompresi, konversi skala abu-abu, dan perbaikan. Kompresi dan skala abu-abu berfungsi terutama melalui gambar yang disematkan, sementara perbaikan membangun kembali struktur PDF; tidak satu pun dari hal ini yang harus diperlakukan sebagai jaminan perbaikan untuk setiap dokumen.</string>
     <string name="help_tip_pdf_optimize_repair_step_1">Gunakan Kompres PDF ketika dokumen berisi gambar dan ukuran file penting untuk dibagikan.</string>
@@ -3199,9 +3199,9 @@
     <string name="help_tip_color_library_search_title">Jelajahi perpustakaan warna</string>
     <string name="help_tip_color_library_search_subtitle">Cari warna bernama berdasarkan nama atau HEX dan simpan favorit di dekat bagian atas</string>
     <string name="help_tip_color_library_search_page_title">Temukan warna bernama yang dapat digunakan kembali</string>
-    <string name="help_tip_color_library_search_description">Perpustakaan Warna memuat koleksi warna yang diberi nama, mengurutkannya berdasarkan nama, memfilter berdasarkan nama warna atau nilai HEX, dan menyimpan warna favorit sehingga entri penting tetap mudah dijangkau. Hal ini berguna ketika Anda membutuhkan warna bernama asli alih-alih mengambil sampel dari sebuah gambar.</string>
+    <string name="help_tip_color_library_search_description">Di Alat Warna, beri nama warna baru untuk menambahkannya ke pustaka Anda. Untuk mengganti namanya nanti, buka warna tersebut dan ketuk ikon pensil.</string>
     <string name="help_tip_color_library_search_step_1">Telusuri berdasarkan nama warna jika Anda mengetahui keluarganya, seperti merah, biru, batu tulis, atau mint.</string>
-    <string name="help_tip_color_library_search_step_2">Cari berdasarkan HEX ketika Anda sudah memiliki warna numerik dan ingin menemukan entri bernama yang cocok atau terdekat.</string>
+    <string name="help_tip_color_library_search_step_2">Masukkan seluruh atau sebagian kode HEX untuk menemukan warna yang cocok.</string>
     <string name="help_tip_color_library_search_step_3">Ketuk warna untuk melihatnya dalam layar penuh dan geser hasilnya. Tandai warna sebagai favorit agar tetap berada di dekat bagian atas perpustakaan.</string>
     <string name="help_tip_mesh_gradients_collection_title">Gunakan koleksi gradien mesh</string>
     <string name="help_tip_mesh_gradients_collection_subtitle">Unduh sumber daya gradien mesh yang tersedia dan bagikan gambar yang dipilih</string>
@@ -6173,10 +6173,10 @@
     <string name="help_tip_depth_effects_step_1">Pilih gambar Anda dan model kedalaman di AI Tools. Unduh modelnya jika diperlukan; secara opsional pilih peta kedalaman khusus.</string>
     <string name="help_tip_depth_effects_step_2">Pilih hasil kedalaman. Keburaman kedalaman menawarkan kekuatan keburaman, kedalaman fokus, dan rentang fokus; masker kedalaman atau potongan menawarkan fokus dan rentang fokus.</string>
     <string name="help_tip_depth_effects_step_3">Buat pratinjau, bandingkan dengan aslinya, dan sesuaikan efeknya sebelum menyimpan. Gunakan hasil peta kedalaman saat Anda membutuhkan peta itu sendiri.</string>
-    <string name="help_tip_pdf_compression_subtitle">Kurangi ukuran gambar di dalam PDF</string>
-    <string name="help_tip_pdf_compression_description">Kompres PDF mengkompres ulang gambar yang disematkan pada kualitas yang dipilih. Ini menggunakan kontrol kualitas daripada ukuran target dalam KB; dokumen dengan sedikit gambar mungkin menyusut lebih sedikit.</string>
+    <string name="help_tip_pdf_compression_subtitle">Kurangi ukuran file PDF dengan atau tanpa kompresi gambar</string>
+    <string name="help_tip_pdf_compression_description">Pilih kompresi lossless untuk mempertahankan gambar asli. Untuk memperkecil file, nonaktifkan opsi ini lalu sesuaikan kualitas dan resolusi maksimum gambar.</string>
     <string name="help_tip_pdf_compression_step_1">Buka Kompres PDF dan pilih PDF. Jika dilindungi, masukkan kata sandinya saat diminta.</string>
-    <string name="help_tip_pdf_compression_step_2">Sesuaikan Kualitas. Kualitas yang lebih rendah dapat mengurangi ukuran gambar namun dapat membuat teks di dalam halaman yang dipindai lebih sulit dibaca.</string>
+    <string name="help_tip_pdf_compression_step_2">Periksa teks kecil pada halaman yang dipindai sebelum menurunkan kualitas atau resolusi.</string>
     <string name="help_tip_pdf_compression_step_3">Simpan atau bagikan PDF yang telah diproses dan periksa halaman dengan teks kecil atau gambar detail.</string>
     <string name="help_tip_pdf_annotation_cleanup_subtitle">Hapus jenis anotasi yang dipilih dari halaman yang dipilih</string>
     <string name="help_tip_pdf_annotation_cleanup_description">Hapus anotasi dapat menghapus tautan, komentar, sorotan, bentuk, dan bidang formulir. Pemilihan halaman dan jenis anotasi menentukan apa yang dihapus; itu tidak menghapus teks cetak sembarangan.</string>
@@ -11218,4 +11218,20 @@
     <string name="pdf_underline_sub">Garis bawahi kata atau tarik garis di bawah teks</string>
     <string name="pdf_strikethrough_sub">Tarik garis melintasi bagian tengah teks</string>
     <string name="pdf_markup_text_sub">Ketuk untuk menambah atau mengedit teks dan seret untuk memindahkannya</string>
+    <string name="video_preview">Pratinjau Video</string>
+    <string name="video_preview_sub">Jelajahi dan putar video tanpa mengeditnya</string>
+    <string name="video_preview_closing">Jika Anda keluar dari pratinjau sekarang, Anda perlu menambahkan video lagi</string>
+    <string name="help_tip_video_preview_step_1">Pilih satu atau lebih video. Ketuk thumbnail di grid untuk membuka pemutar.</string>
+    <string name="help_tip_video_preview_step_2">Gesek untuk berpindah video. Perbesar dengan dua jari atau gerakkan penggeser untuk melompat ke depan. Anda dapat membagikan video atau membukanya untuk diedit.</string>
+    <string name="help_tip_setting_app_icon_description">Ubah ikon aplikasi di layar beranda Anda</string>
+    <string name="help_tip_setting_app_icon_step_1">Cari berdasarkan nama dan ketuk ikon untuk menggunakannya.</string>
+    <string name="help_tip_setting_app_icon_step_2">Tekan dan tahan ikon untuk menambahkannya ke favorit atau menghapusnya dari favorit.</string>
+    <string name="help_tip_setting_storage_usage_description">Periksa ruang penyimpanan yang tersedia dan lihat berapa banyak ruang yang digunakan aplikasi</string>
+    <string name="help_tip_setting_storage_usage_step_1">Perluas kategori untuk melihat ukuran setiap item.</string>
+    <string name="help_tip_setting_storage_usage_step_2">Ketuk ikon tempat sampah dan periksa nama dan ukuran item sebelum mengonfirmasi penghapusan.</string>
+    <string name="help_tip_pdf_markup_step_1">Pilih kata-kata di halaman untuk disorot, digarisbawahi, atau dicoret.</string>
+    <string name="help_tip_pdf_markup_step_2">Untuk menambahkan teks, pilih alat teks dan ketuk halaman. Seret teks ke tempatnya dan simpan PDF.</string>
+    <string name="help_tip_setting_floating_navigation_bar_step">Matikan ini untuk memindahkan bilah navigasi kembali ke tepi layar.</string>
+    <string name="help_tip_setting_compact_settings_step">Aktifkan ini untuk mengelompokkan pengaturan terkait. Anda masih dapat mencari pengaturan individual berdasarkan nama.</string>
+    <string name="help_tip_setting_use_gpu_step">Jika model berjalan lambat, matikan akselerasi GPU dan coba lagi gambar yang sama.</string>
 </resources>
