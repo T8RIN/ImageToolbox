@@ -39,6 +39,8 @@ import com.tom_roush.pdfbox.pdmodel.interactive.form.PDVariableText
 import com.tom_roush.pdfbox.rendering.PDFRenderer
 import com.tom_roush.pdfbox.rendering.RenderDestination
 import com.tom_roush.pdfbox.util.Matrix
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 
 internal inline fun <T> AndroidPdfHelper.useFlattenRenderer(
     uri: String,
@@ -110,7 +112,17 @@ internal fun PDDocument.drawPrintableAnnotations(page: PDPage) {
     )
 }
 
-internal fun PDDocument.flattenAnnotations(page: PDPage) {
+internal suspend fun PDDocument.flattenAnnotations(): Boolean {
+    var flattened = false
+    pages.forEach { page ->
+        currentCoroutineContext().ensureActive()
+        if (flattenAnnotations(page)) flattened = true
+    }
+    return flattened
+}
+
+internal fun PDDocument.flattenAnnotations(page: PDPage): Boolean {
+    if (!page.cosObject.containsKey(COSName.ANNOTS)) return false
     val annotations = page.annotations
     val marks = annotations.filterIsInstance<PDAnnotationMarkup>().filter {
         it !is PDAnnotationFileAttachment && it !is PDAnnotationSound &&
@@ -124,10 +136,11 @@ internal fun PDDocument.flattenAnnotations(page: PDPage) {
         flattened.add(mark.cosObject)
         mark.popup?.let { flattened.add(it.cosObject) }
     }
-    if (flattened.isEmpty()) return
+    if (flattened.isEmpty()) return false
     page.annotations = annotations.filterNot {
         it.cosObject in flattened || it is PDAnnotationPopup && it.parent?.cosObject in flattened
     }
+    return true
 }
 
 private fun <T : PDAnnotation> PDDocument.drawAppearances(

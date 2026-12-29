@@ -45,6 +45,7 @@ import com.t8rin.imagetoolbox.core.utils.getString
 import com.t8rin.imagetoolbox.core.utils.putEntry
 import com.t8rin.imagetoolbox.feature.pdf_tools.data.utils.BaseMemoryConfig
 import com.t8rin.imagetoolbox.feature.pdf_tools.data.utils.HocrWord
+import com.t8rin.imagetoolbox.feature.pdf_tools.data.utils.applyMarkup
 import com.t8rin.imagetoolbox.feature.pdf_tools.data.utils.asXObject
 import com.t8rin.imagetoolbox.feature.pdf_tools.data.utils.compressImages
 import com.t8rin.imagetoolbox.feature.pdf_tools.data.utils.createPage
@@ -58,6 +59,7 @@ import com.t8rin.imagetoolbox.feature.pdf_tools.data.utils.flattenForms
 import com.t8rin.imagetoolbox.feature.pdf_tools.data.utils.getPageSafe
 import com.t8rin.imagetoolbox.feature.pdf_tools.data.utils.importPagesForCopy
 import com.t8rin.imagetoolbox.feature.pdf_tools.data.utils.importPagesForSplit
+import com.t8rin.imagetoolbox.feature.pdf_tools.data.utils.markupPreview
 import com.t8rin.imagetoolbox.feature.pdf_tools.data.utils.metadata
 import com.t8rin.imagetoolbox.feature.pdf_tools.data.utils.orAll
 import com.t8rin.imagetoolbox.feature.pdf_tools.data.utils.pageIndices
@@ -84,7 +86,9 @@ import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfDarkModeParams
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfDarkModeTheme
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfExtractPagesParams
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfFlattenMode
+import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfMarkupPage
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfMetadata
+import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfPageEdits
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfPageNumbersParams
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfPageRenderMode
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfPageResizeMode
@@ -811,6 +815,53 @@ internal class AndroidPdfManager @Inject constructor(
         }
     }
 
+    override suspend fun getPdfPreview(
+        uri: String
+    ): String = catchPdf {
+        usePdf(uri) { document ->
+            if (!document.flattenAnnotations()) return@usePdf uri
+            document.save(
+                filename = createTempName(key = "preview")
+            )
+        }
+    }
+
+    override suspend fun getMarkupPage(
+        uri: String,
+        index: Int,
+        removed: Set<Int>
+    ): PdfMarkupPage = catchPdf {
+        usePdf(uri) { document ->
+            document.prepareForm()
+            document.markupPreview(
+                index = index,
+                removed = removed
+            ) { renderer ->
+                document.renderPage(
+                    renderer = renderer,
+                    index = index,
+                    scale = 2f,
+                    mode = PdfPageRenderMode.Color
+                )
+            }
+        }
+    }
+
+    override suspend fun markupPdf(
+        uri: String,
+        edits: Map<Int, PdfPageEdits>
+    ): String = catchPdf {
+        usePdf(uri) { document ->
+            document.applyMarkup(edits) { text, font -> text.cleanPdfText(font) }
+            document.save(
+                filename = tempName(
+                    key = "marked",
+                    uri = uri
+                )
+            )
+        }
+    }
+
     override suspend fun protectPdf(
         uri: String,
         password: String
@@ -1111,12 +1162,7 @@ internal class AndroidPdfManager @Inject constructor(
             )
             if (mode != PdfFlattenMode.Rasterize) {
                 if (mode != PdfFlattenMode.Annotations) document.flattenForms()
-                if (mode != PdfFlattenMode.Forms) {
-                    document.pages.forEach { page ->
-                        currentCoroutineContext().ensureActive()
-                        document.flattenAnnotations(page)
-                    }
-                }
+                if (mode != PdfFlattenMode.Forms) document.flattenAnnotations()
                 return@usePdf document.save(filename = filename)
             }
 

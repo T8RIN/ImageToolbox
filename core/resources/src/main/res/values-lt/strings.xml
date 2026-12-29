@@ -11209,4 +11209,14 @@
     <string name="pdf_lossless_sub">Sumažinkite PDF dydį nesuglaudindami vaizdų iš naujo</string>
     <string name="pdf_include_annotations_sub">Eksportuotuose vaizduose rodykite paryškinimus, komentarus ir kitas anotacijas</string>
     <string name="pdf_system_print_sub">Atidarykite sistemos spausdinimo langą, pasirinkite spausdintuvą ir patikrinkite maketą</string>
+    <string name="pdf_markup">PDF žymėjimas</string>
+    <string name="pdf_markup_sub">Pieškite, paryškinkite tekstą ir pridėkite figūrų ar teksto į PDF puslapius</string>
+    <string name="search_keywords_pdf_markup">pdf žymėjimas anotacijos piešti paryškinti pabraukti figūros tekstas</string>
+    <string name="pdf_highlight_text">Paryškinti tekstą</string>
+    <string name="pdf_underline">Pabraukti</string>
+    <string name="pdf_strikethrough">Perbraukti</string>
+    <string name="pdf_highlight_text_sub">Paryškinkite žodžius arba vilkdami pažymėkite sritį</string>
+    <string name="pdf_underline_sub">Pabraukite žodžius arba nubrėžkite liniją po tekstu</string>
+    <string name="pdf_strikethrough_sub">Nubrėžkite liniją per teksto vidurį</string>
+    <string name="pdf_markup_text_sub">Bakstelėkite, kad pridėtumėte ar redaguotumėte tekstą, ir vilkite, kad jį perkeltumėte</string>
 </resources>

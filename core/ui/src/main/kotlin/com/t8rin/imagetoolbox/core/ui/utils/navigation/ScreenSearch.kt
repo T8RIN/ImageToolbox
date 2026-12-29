@@ -226,6 +226,7 @@ private fun Screen.searchKeywordsRes(): Int? = when (this) {
     is PdfTools.OCR -> R.string.search_keywords_pdf_ocr
     is PdfTools.Watermark -> R.string.search_keywords_pdf_watermark
     is PdfTools.Signature -> R.string.search_keywords_pdf_signature
+    is PdfTools.Markup -> R.string.search_keywords_pdf_markup
     is PdfTools.Protect -> R.string.search_keywords_pdf_protect
     is PdfTools.Unlock -> R.string.search_keywords_pdf_unlock
     is PdfTools.Compress -> R.string.search_keywords_pdf_compress

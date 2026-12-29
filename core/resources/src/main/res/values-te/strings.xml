@@ -11209,4 +11209,14 @@
     <string name="pdf_lossless_sub">చిత్రాలను మళ్లీ కంప్రెస్ చేయకుండా PDF పరిమాణాన్ని తగ్గించండి</string>
     <string name="pdf_include_annotations_sub">ఎగుమతి చేసిన చిత్రాలపై హైలైట్‌లు, వ్యాఖ్యలు మరియు ఇతర ఉల్లేఖనాలను చూపండి</string>
     <string name="pdf_system_print_sub">ప్రింటర్‌ని ఎంచుకోవడానికి సిస్టమ్ ప్రింట్ డైలాగ్‌ని తెరిచి, లేఅవుట్‌ని సమీక్షించండి</string>
+    <string name="pdf_markup">PDF మార్కప్</string>
+    <string name="pdf_markup_sub">PDF పేజీల్లో బొమ్మలు గీయండి, వచనాన్ని హైలైట్ చేయండి, ఆకారాలు లేదా వచనాన్ని జోడించండి</string>
+    <string name="search_keywords_pdf_markup">pdf మార్కప్ ఉల్లేఖనాలు గీయడం హైలైట్ అండర్‌లైన్ ఆకారాలు వచనం</string>
+    <string name="pdf_highlight_text">వచనాన్ని హైలైట్ చేయండి</string>
+    <string name="pdf_underline">అండర్‌లైన్ చేయండి</string>
+    <string name="pdf_strikethrough">స్ట్రైక్‌త్రూ</string>
+    <string name="pdf_highlight_text_sub">పదాలను హైలైట్ చేయండి లేదా ప్రాంతాన్ని గుర్తించడానికి లాగండి</string>
+    <string name="pdf_underline_sub">పదాలకు అండర్‌లైన్ చేయండి లేదా వచనం కింద గీత గీయండి</string>
+    <string name="pdf_strikethrough_sub">వచనం మధ్యలో గీత గీయండి</string>
+    <string name="pdf_markup_text_sub">వచనాన్ని జోడించడానికి లేదా సవరించడానికి నొక్కండి. దాన్ని తరలించడానికి లాగండి</string>
 </resources>

@@ -11207,4 +11207,14 @@
     <string name="pdf_lossless_sub">缩小 PDF 文件，无需重新压缩图像</string>
     <string name="pdf_include_annotations_sub">在导出的图像上显示高亮文本、评论和其他批注</string>
     <string name="pdf_system_print_sub">打开系统打印对话框，选择打印机并检查页面布局</string>
+    <string name="pdf_markup">PDF 标记</string>
+    <string name="pdf_markup_sub">在 PDF 页面上绘图、高亮文本或添加形状和文字</string>
+    <string name="search_keywords_pdf_markup">pdf 标记 注释 批注 绘图 高亮 下划线 形状 文本</string>
+    <string name="pdf_highlight_text">高亮文本</string>
+    <string name="pdf_underline">下划线</string>
+    <string name="pdf_strikethrough">删除线</string>
+    <string name="pdf_highlight_text_sub">高亮显示词语，或拖动手指标记区域</string>
+    <string name="pdf_underline_sub">为词语添加下划线，或在文本下方画线</string>
+    <string name="pdf_strikethrough_sub">在文本中间画一条删除线</string>
+    <string name="pdf_markup_text_sub">点按以添加或编辑文本，拖动以移动文本</string>
 </resources>

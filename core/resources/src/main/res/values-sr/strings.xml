@@ -11208,4 +11208,14 @@
     <string name="pdf_lossless_sub">Смањите величину ПДФ-а без поновног компресовања слика</string>
     <string name="pdf_include_annotations_sub">Прикажите истакнути текст, коментаре и друге напомене на извезеним сликама</string>
     <string name="pdf_system_print_sub">Отворите системски прозор за штампање да бисте изабрали штампач и проверили распоред страница</string>
+    <string name="pdf_markup">Означавање ПДФ-а</string>
+    <string name="pdf_markup_sub">Цртајте по страницама ПДФ-а, истичите текст и додајте облике или текст</string>
+    <string name="search_keywords_pdf_markup">pdf пдф означавање напомене цртање истицање подвлачење облици текст</string>
+    <string name="pdf_highlight_text">Истакни текст</string>
+    <string name="pdf_underline">Подвуци</string>
+    <string name="pdf_strikethrough">Прецртај</string>
+    <string name="pdf_highlight_text_sub">Истакните речи или превуците прстом да бисте означили област</string>
+    <string name="pdf_underline_sub">Подвуците речи или нацртајте линију испод текста</string>
+    <string name="pdf_strikethrough_sub">Повуците линију кроз средину текста</string>
+    <string name="pdf_markup_text_sub">Додирните да бисте додали или изменили текст, а затим га превуците да бисте га преместили</string>
 </resources>

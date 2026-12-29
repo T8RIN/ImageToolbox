@@ -11208,4 +11208,14 @@
     <string name="pdf_lossless_sub">Réduire la taille du PDF sans recompresser les images</string>
     <string name="pdf_include_annotations_sub">Afficher les surlignages, les commentaires et les autres annotations sur les images exportées</string>
     <string name="pdf_system_print_sub">Ouvrir la fenêtre d\'impression du système pour choisir une imprimante et vérifier la mise en page</string>
+    <string name="pdf_markup">Annoter un PDF</string>
+    <string name="pdf_markup_sub">Dessinez, surlignez du texte et ajoutez des formes ou du texte aux pages PDF</string>
+    <string name="search_keywords_pdf_markup">pdf annotations annoter dessiner surligner souligner formes texte</string>
+    <string name="pdf_highlight_text">Surligner le texte</string>
+    <string name="pdf_underline">Souligner</string>
+    <string name="pdf_strikethrough">Barrer</string>
+    <string name="pdf_highlight_text_sub">Surlignez des mots ou faites glisser le doigt pour marquer une zone</string>
+    <string name="pdf_underline_sub">Soulignez les mots ou tracez une ligne sous le texte</string>
+    <string name="pdf_strikethrough_sub">Tracez une ligne au milieu du texte</string>
+    <string name="pdf_markup_text_sub">Appuyez pour ajouter ou modifier du texte et faites-le glisser pour le déplacer</string>
 </resources>

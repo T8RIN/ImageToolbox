@@ -11209,4 +11209,14 @@
     <string name="pdf_lossless_sub">Суреттерді қайта сығымдамай, PDF файлының көлемін азайтыңыз</string>
     <string name="pdf_include_annotations_sub">Экспортталған суреттерде ерекшеленген мәтінді, пікірлерді және басқа белгілерді көрсетіңіз</string>
     <string name="pdf_system_print_sub">Принтерді таңдап, беттердің орналасуын тексеру үшін жүйенің басып шығару терезесін ашыңыз</string>
+    <string name="pdf_markup">PDF файлына белгі қою</string>
+    <string name="pdf_markup_sub">PDF беттеріне сурет салыңыз, мәтінді бөлектеңіз, пішіндер немесе мәтін қосыңыз</string>
+    <string name="search_keywords_pdf_markup">pdf белгілеу аннотация сызу бөлектеу астын сызу пішіндер мәтін</string>
+    <string name="pdf_highlight_text">Мәтінді бөлектеу</string>
+    <string name="pdf_underline">Астын сызу</string>
+    <string name="pdf_strikethrough">Үстінен сызу</string>
+    <string name="pdf_highlight_text_sub">Сөздерді бөлектеңіз немесе қажетті аймақты саусағыңызбен сырғытып белгілеңіз</string>
+    <string name="pdf_underline_sub">Сөздердің астын сызыңыз немесе мәтіннің астына сызық жүргізіңіз</string>
+    <string name="pdf_strikethrough_sub">Мәтіннің ортасынан сызық жүргізіңіз</string>
+    <string name="pdf_markup_text_sub">Мәтін қосу немесе өңдеу үшін түртіңіз, ал орнын ауыстыру үшін сүйреңіз</string>
 </resources>

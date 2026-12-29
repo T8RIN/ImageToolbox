@@ -11208,4 +11208,14 @@
     <string name="pdf_lossless_sub">ลดขนาด PDF โดยไม่ต้องบีบอัดรูปภาพใหม่</string>
     <string name="pdf_include_annotations_sub">แสดงไฮไลท์ ความคิดเห็น และคำอธิบายประกอบอื่นๆ บนภาพที่ส่งออก</string>
     <string name="pdf_system_print_sub">เปิดกล่องโต้ตอบการพิมพ์ของระบบเพื่อเลือกเครื่องพิมพ์และตรวจสอบเค้าโครง</string>
+    <string name="pdf_markup">มาร์กอัป PDF</string>
+    <string name="pdf_markup_sub">วาดรูป เน้นข้อความ และเพิ่มรูปร่างหรือข้อความลงในหน้า PDF</string>
+    <string name="search_keywords_pdf_markup">pdf มาร์กอัป คำอธิบายประกอบ วาดรูป เน้นข้อความ ไฮไลต์ ขีดเส้นใต้ รูปร่าง ข้อความ</string>
+    <string name="pdf_highlight_text">เน้นข้อความ</string>
+    <string name="pdf_underline">ขีดเส้นใต้</string>
+    <string name="pdf_strikethrough">ขีดทับ</string>
+    <string name="pdf_highlight_text_sub">เน้นคำหรือลากเพื่อทำเครื่องหมายบริเวณที่ต้องการ</string>
+    <string name="pdf_underline_sub">ขีดเส้นใต้คำหรือลากเส้นใต้ข้อความ</string>
+    <string name="pdf_strikethrough_sub">ลากเส้นผ่านกึ่งกลางข้อความ</string>
+    <string name="pdf_markup_text_sub">แตะเพื่อเพิ่มหรือแก้ไขข้อความแล้วลากเพื่อย้าย</string>
 </resources>

@@ -140,6 +140,8 @@ class AssistantNavigationInstrumentedTest {
 
         val singleOptions = Screen.PdfTools.options(single)
         assertEquals(Screen.PdfTools.options.map { it.id }, singleOptions.map { it.id })
+        assertEquals(Screen.PdfTools.Markup(single.first()), singleOptions[3])
+        assertEquals(singleOptions[3], single.screensFor(ExtraDataType.Pdf)[3])
         assertTrue(Screen.PdfTools.Split(single.first()) in singleOptions)
         assertTrue(Screen.PdfTools.Compress(single) in singleOptions)
         assertTrue(Screen.PdfTools.ImagesToPdf() in singleOptions)
@@ -147,6 +149,7 @@ class AssistantNavigationInstrumentedTest {
         val pair = Screen.PdfTools.options(pdfs)
         assertEquals(pair, pdfs.screensFor(ExtraDataType.Pdf).take(pair.size))
         assertFalse(pair.any { it is Screen.PdfTools.Split || it is Screen.PdfTools.ImagesToPdf })
+        assertFalse(pair.any { it is Screen.PdfTools.Markup })
         assertTrue(Screen.PdfTools.ComparePdf(pdfs) in pair)
 
         val three = pdfs + "file:///third.pdf".toUri()

@@ -106,6 +106,7 @@ fun List<Uri>.screensFor(
                 Screen.PdfTools.Preview(uri),
                 Screen.PdfTools.DarkMode(uris),
                 Screen.PdfTools.ExtractPages(uri),
+                Screen.PdfTools.Markup(uri),
                 Screen.PdfTools.Merge(uris),
                 Screen.PdfTools.Split(uri),
                 Screen.PdfTools.RemovePages(uri),

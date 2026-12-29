@@ -77,6 +77,7 @@ import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.extract_pages.scree
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.flatten.screenLogic.FlattenPdfToolComponent
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.grayscale.screenLogic.GrayscalePdfToolComponent
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.images_to_pdf.screenLogic.ImagesToPdfToolComponent
+import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.markup.screenLogic.MarkupPdfToolComponent
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.merge.screenLogic.MergePdfToolComponent
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.metadata.screenLogic.MetadataPdfToolComponent
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.ocr.screenLogic.OCRPdfToolComponent
@@ -170,6 +171,7 @@ import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.Na
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.LoadNetImage
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.Main
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.MarkupLayers
+import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.MarkupPdfTool
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.MergePdfTool
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.MergeVideoTool
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.MeshGradients
@@ -428,6 +430,7 @@ internal class ChildProvider @Inject constructor(
     private val ocrPdfToolComponentFactory: OCRPdfToolComponent.Factory,
     private val watermarkPdfToolComponentFactory: WatermarkPdfToolComponent.Factory,
     private val signaturePdfToolComponentFactory: SignaturePdfToolComponent.Factory,
+    private val markupPdfToolComponentFactory: MarkupPdfToolComponent.Factory,
     private val protectPdfToolComponentFactory: ProtectPdfToolComponent.Factory,
     private val unlockPdfToolComponentFactory: UnlockPdfToolComponent.Factory,
     private val compressPdfToolComponentFactory: CompressPdfToolComponent.Factory,
@@ -1528,6 +1531,15 @@ internal class ChildProvider @Inject constructor(
 
         is Screen.PdfTools.Signature -> SignaturePdfTool(
             signaturePdfToolComponentFactory(
+                initialUri = config.uri,
+                componentContext = componentContext,
+                onGoBack = ::navigateBack,
+                onNavigate = ::replaceTo
+            )
+        )
+
+        is Screen.PdfTools.Markup -> MarkupPdfTool(
+            markupPdfToolComponentFactory(
                 initialUri = config.uri,
                 componentContext = componentContext,
                 onGoBack = ::navigateBack,

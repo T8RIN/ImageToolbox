@@ -26,7 +26,9 @@ import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfCropParams
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfDarkModeParams
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfExtractPagesParams
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfFlattenMode
+import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfMarkupPage
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfMetadata
+import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfPageEdits
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfPageNumbersParams
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfRemoveAnnotationParams
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfResizeParams
@@ -97,6 +99,21 @@ interface PdfManager : PdfHelper {
     suspend fun addSignature(
         uri: String,
         params: PdfSignatureParams
+    ): String
+
+    suspend fun getPdfPreview(
+        uri: String
+    ): String
+
+    suspend fun getMarkupPage(
+        uri: String,
+        index: Int,
+        removed: Set<Int>
+    ): PdfMarkupPage
+
+    suspend fun markupPdf(
+        uri: String,
+        edits: Map<Int, PdfPageEdits>
     ): String
 
     suspend fun protectPdf(

@@ -344,6 +344,7 @@ internal fun Screen.simpleName(): String = when (this) {
     is PdfTools.OCR -> "PdfTools_OCR"
     is PdfTools.Watermark -> "PdfTools_Watermark"
     is PdfTools.Signature -> "PdfTools_Signature"
+    is PdfTools.Markup -> "PdfTools_Markup"
     is PdfTools.Protect -> "PdfTools_Protect"
     is PdfTools.Unlock -> "PdfTools_Unlock"
     is PdfTools.Compress -> "PdfTools_Compress"
@@ -493,6 +494,7 @@ internal fun Screen.icon(): ImageVector? = when (this) {
     is PdfTools.OCR -> Icons.Outlined.FindInPage
     is PdfTools.Watermark -> Icons.Outlined.WatermarkAlt
     is PdfTools.Signature -> Icons.Outlined.Stylus
+    is PdfTools.Markup -> Icons.Outlined.Draw
     is PdfTools.Protect -> Icons.Outlined.ShieldLock
     is PdfTools.Unlock -> Icons.Outlined.KeyVariant
     is PdfTools.Compress -> Icons.Outlined.Bolt
@@ -642,6 +644,7 @@ internal fun Screen.twoToneIcon(): ImageVector? = when (this) {
     is PdfTools.OCR -> Icons.TwoTone.FindInPage
     is PdfTools.Watermark -> Icons.TwoTone.WatermarkAlt
     is PdfTools.Signature -> Icons.TwoTone.Stylus
+    is PdfTools.Markup -> Icons.TwoTone.Draw
     is PdfTools.Protect -> Icons.TwoTone.ShieldLock
     is PdfTools.Unlock -> Icons.TwoTone.KeyVariant
     is PdfTools.Compress -> Icons.TwoTone.Bolt

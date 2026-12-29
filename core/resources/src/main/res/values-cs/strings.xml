@@ -11209,4 +11209,14 @@
     <string name="pdf_lossless_sub">Zmenšete velikost PDF bez opětovné komprese obrázků</string>
     <string name="pdf_include_annotations_sub">Zobrazte na exportovaných obrázcích zvýraznění, komentáře a další anotace</string>
     <string name="pdf_system_print_sub">Otevřete systémové okno tisku, vyberte tiskárnu a zkontrolujte rozvržení</string>
+    <string name="pdf_markup">Anotace PDF</string>
+    <string name="pdf_markup_sub">Kreslete, zvýrazňujte text a přidávejte tvary nebo text na stránky PDF</string>
+    <string name="search_keywords_pdf_markup">pdf anotace kreslení zvýraznění podtržení tvary text</string>
+    <string name="pdf_highlight_text">Zvýraznit text</string>
+    <string name="pdf_underline">Podtrhnout</string>
+    <string name="pdf_strikethrough">Přeškrtnout</string>
+    <string name="pdf_highlight_text_sub">Zvýrazněte slova nebo přetažením označte oblast</string>
+    <string name="pdf_underline_sub">Podtrhněte slova nebo nakreslete čáru pod textem</string>
+    <string name="pdf_strikethrough_sub">Veďte čáru středem textu</string>
+    <string name="pdf_markup_text_sub">Klepnutím přidáte nebo upravíte text, přetažením ho přesunete</string>
 </resources>

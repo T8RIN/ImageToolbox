@@ -15,6 +15,8 @@
  * along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
  */
 
+@file:Suppress("DeprecatedCallableAddReplaceWith")
+
 package com.t8rin.imagetoolbox.feature.pdf_tools.presentation.root.components.viewer
 
 import android.annotation.SuppressLint
@@ -26,6 +28,7 @@ import android.graphics.Path
 import android.graphics.PixelFormat
 import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
+import android.net.Uri
 import android.os.Build
 import android.text.TextPaint
 import android.view.View
@@ -44,9 +47,7 @@ import androidx.pdf.ExperimentalPdfApi
 import androidx.pdf.PdfDocument
 import androidx.pdf.R
 import androidx.pdf.view.PdfView
-import androidx.pdf.view.ToolBoxView
 import androidx.pdf.viewer.fragment.PdfViewerFragment
-import com.google.android.material.floatingactionbutton.FloatingActionButton
 import com.t8rin.logger.makeLog
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -61,6 +62,8 @@ import kotlin.math.min
 internal class ModernPdfViewerDelegate : PdfViewerFragment() {
     private val _loadingState = MutableStateFlow<Boolean?>(true)
     val loadingState: StateFlow<Boolean?> = _loadingState
+
+    override fun checkAnnotationIntentResolvability(uri: Uri): Boolean = false
 
     override fun onLoadDocumentSuccess(document: PdfDocument) {
         super.onLoadDocumentSuccess(document)
@@ -86,11 +89,6 @@ internal class ModernPdfViewerDelegate : PdfViewerFragment() {
 
     fun setScheme(colorScheme: ColorScheme) {
         currentScheme = colorScheme
-        toolboxView.getEditFab()?.let { fab ->
-            fab.backgroundTintList = ColorStateList.valueOf(colorScheme.tertiaryContainer.toArgb())
-            fab.imageTintList = ColorStateList.valueOf(colorScheme.onTertiaryContainer.toArgb())
-            fab.invalidate()
-        }
 
         pdfSearchView.apply {
             background = GradientDrawable().apply {
@@ -259,17 +257,6 @@ internal class ModernPdfViewerDelegate : PdfViewerFragment() {
 
             override fun getIntrinsicWidth(): Int = (widthDp * density).toInt()
             override fun getIntrinsicHeight(): Int = (heightDp * density).toInt()
-        }
-    }
-
-    private fun ToolBoxView.getEditFab(): FloatingActionButton? {
-        return try {
-            val field = ToolBoxView::class.java.getDeclaredField("editButton")
-            field.isAccessible = true
-            field.get(this) as? FloatingActionButton
-        } catch (t: Throwable) {
-            t.makeLog("getEditFab")
-            null
         }
     }
 

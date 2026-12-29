@@ -11209,4 +11209,14 @@
     <string name="pdf_lossless_sub">इमेज को दोबारा कंप्रेस किए बिना PDF का आकार घटाएँ</string>
     <string name="pdf_include_annotations_sub">एक्सपोर्ट की गई इमेज पर हाइलाइट किया गया टेक्स्ट, टिप्पणियाँ और अन्य एनोटेशन दिखाएँ</string>
     <string name="pdf_system_print_sub">प्रिंटर चुनने और लेआउट जाँचने के लिए सिस्टम का प्रिंट डायलॉग खोलें</string>
+    <string name="pdf_markup">पीडीएफ मार्कअप</string>
+    <string name="pdf_markup_sub">पीडीएफ पेजों पर चित्र बनाएँ, टेक्स्ट हाइलाइट करें और आकृतियाँ या टेक्स्ट जोड़ें</string>
+    <string name="search_keywords_pdf_markup">pdf पीडीएफ मार्कअप एनोटेशन चित्र हाइलाइट अंडरलाइन आकृतियाँ टेक्स्ट</string>
+    <string name="pdf_highlight_text">टेक्स्ट हाइलाइट करें</string>
+    <string name="pdf_underline">अंडरलाइन करें</string>
+    <string name="pdf_strikethrough">टेक्स्ट के बीच से रेखा खींचें</string>
+    <string name="pdf_highlight_text_sub">शब्दों को हाइलाइट करें या किसी हिस्से को चिह्नित करने के लिए उँगली खींचें</string>
+    <string name="pdf_underline_sub">शब्दों को अंडरलाइन करें या टेक्स्ट के नीचे रेखा खींचें</string>
+    <string name="pdf_strikethrough_sub">टेक्स्ट के बीच से एक रेखा खींचें</string>
+    <string name="pdf_markup_text_sub">टेक्स्ट जोड़ने या बदलने के लिए टैप करें और उसे खिसकाने के लिए खींचें</string>
 </resources>

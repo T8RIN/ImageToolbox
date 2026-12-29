@@ -11207,4 +11207,14 @@
     <string name="pdf_lossless_sub">이미지를 다시 압축하지 않고 PDF 파일 크기를 줄입니다</string>
     <string name="pdf_include_annotations_sub">내보낸 이미지에 강조 표시, 댓글 및 기타 주석을 표시합니다</string>
     <string name="pdf_system_print_sub">시스템 인쇄 창을 열어 프린터를 선택하고 레이아웃을 확인합니다</string>
+    <string name="pdf_markup">PDF 마크업</string>
+    <string name="pdf_markup_sub">PDF 페이지에 그림을 그리고 텍스트를 강조 표시하거나 도형이나 텍스트를 추가하세요</string>
+    <string name="search_keywords_pdf_markup">PDF 마크업 주석 그리기 강조 표시 밑줄 도형 텍스트</string>
+    <string name="pdf_highlight_text">텍스트 강조 표시</string>
+    <string name="pdf_underline">밑줄</string>
+    <string name="pdf_strikethrough">취소선</string>
+    <string name="pdf_highlight_text_sub">단어를 강조 표시하거나 드래그하여 영역을 표시하세요</string>
+    <string name="pdf_underline_sub">단어에 밑줄을 긋거나 텍스트 아래에 선을 그으세요</string>
+    <string name="pdf_strikethrough_sub">텍스트 가운데에 취소선을 그으세요</string>
+    <string name="pdf_markup_text_sub">탭하여 텍스트를 추가하거나 편집하고 드래그하여 이동하세요</string>
 </resources>

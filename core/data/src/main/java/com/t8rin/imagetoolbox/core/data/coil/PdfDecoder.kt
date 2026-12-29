@@ -19,6 +19,8 @@
 
 package com.t8rin.imagetoolbox.core.data.coil
 
+import android.graphics.Bitmap
+import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Matrix
 import android.graphics.pdf.PdfRenderer
@@ -39,7 +41,11 @@ import coil3.size.pxOrElse
 import com.t8rin.imagetoolbox.core.domain.model.IntegerSize
 import com.t8rin.imagetoolbox.core.domain.model.flexibleResize
 import com.t8rin.imagetoolbox.core.utils.appContext
+import com.tom_roush.pdfbox.Loader
+import com.tom_roush.pdfbox.pdmodel.interactive.annotation.PDAnnotationMarkup
+import com.tom_roush.pdfbox.rendering.PDFRenderer
 import okio.ByteString.Companion.toByteString
+import java.io.File
 import kotlin.math.roundToInt
 
 internal class PdfDecoder(
@@ -75,16 +81,17 @@ internal class PdfDecoder(
                     val bitmap = createBitmap(
                         (originalWidth * scale).roundToInt().coerceAtLeast(1),
                         (originalHeight * scale).roundToInt().coerceAtLeast(1)
-                    ).apply {
-                        eraseColor(Color.WHITE)
-                    }
-
-                    page.render(
-                        bitmap,
-                        null,
-                        Matrix().apply { setScale(scale, scale) },
-                        PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY
                     )
+
+                    if (!bitmap.renderMarkup(file, pageIndex)) {
+                        bitmap.eraseColor(Color.WHITE)
+                        page.render(
+                            bitmap,
+                            null,
+                            Matrix().apply { setScale(scale, scale) },
+                            PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY
+                        )
+                    }
 
                     bitmap.asImage()
                 }
@@ -96,6 +103,32 @@ internal class PdfDecoder(
             isSampled = true
         )
     }
+
+    private fun Bitmap.renderMarkup(
+        file: File,
+        pageIndex: Int
+    ): Boolean = runCatching {
+        Loader.loadPDF(file).use { document ->
+            val page = document.getPage(pageIndex)
+            val hasMarkup = page.annotations.any {
+                it is PDAnnotationMarkup && !it.isHidden && !it.isInvisible && !it.isNoView
+            }
+            if (!hasMarkup) return false
+
+            val box = page.cropBox
+            val rotated = page.rotation == 90 || page.rotation == 270
+            PDFRenderer(document).apply {
+                isSubsamplingAllowed = true
+                setAnnotationsFilter { !it.isInvisible }
+            }.renderPageToGraphics(
+                pageIndex,
+                Canvas(this),
+                width / if (rotated) box.height else box.width,
+                height / if (rotated) box.width else box.height
+            )
+            true
+        }
+    }.getOrDefault(false)
 
     class Factory : Decoder.Factory {
         override fun create(

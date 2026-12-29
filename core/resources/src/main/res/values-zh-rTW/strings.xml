@@ -11206,4 +11206,14 @@
     <string name="pdf_lossless_sub">縮小 PDF 檔案，不重新壓縮圖片</string>
     <string name="pdf_include_annotations_sub">在匯出的圖片上顯示醒目提示的文字、留言和其他註解</string>
     <string name="pdf_system_print_sub">開啟系統列印對話方塊，選擇印表機並檢查頁面配置</string>
+    <string name="pdf_markup">PDF 標記</string>
+    <string name="pdf_markup_sub">在 PDF 頁面上繪圖、標示文字或新增圖形和文字</string>
+    <string name="search_keywords_pdf_markup">pdf 標記 註解 繪圖 標示 螢光筆 底線 圖形 文字</string>
+    <string name="pdf_highlight_text">標示文字</string>
+    <string name="pdf_underline">加底線</string>
+    <string name="pdf_strikethrough">刪除線</string>
+    <string name="pdf_highlight_text_sub">標示文字，或拖曳以標記區域</string>
+    <string name="pdf_underline_sub">為文字加上底線，或在文字下方畫線</string>
+    <string name="pdf_strikethrough_sub">在文字中間畫一條刪除線</string>
+    <string name="pdf_markup_text_sub">輕觸以新增或編輯文字，拖曳以移動文字</string>
 </resources>

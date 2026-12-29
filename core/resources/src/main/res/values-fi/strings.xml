@@ -11209,4 +11209,14 @@
     <string name="pdf_lossless_sub">Pienennä PDF-tiedoston kokoa pakkaamatta kuvia uudelleen</string>
     <string name="pdf_include_annotations_sub">Näytä korostukset, kommentit ja muut merkinnät viedyissä kuvissa</string>
     <string name="pdf_system_print_sub">Avaa järjestelmän tulostusikkuna, valitse tulostin ja tarkista asettelu</string>
+    <string name="pdf_markup">PDF-merkinnät</string>
+    <string name="pdf_markup_sub">Piirrä, korosta tekstiä ja lisää muotoja tai tekstiä PDF-sivuille</string>
+    <string name="search_keywords_pdf_markup">pdf merkinnät huomautukset piirrä korosta alleviivaa muodot teksti</string>
+    <string name="pdf_highlight_text">Korosta tekstiä</string>
+    <string name="pdf_underline">Alleviivaa</string>
+    <string name="pdf_strikethrough">Yliviivaa</string>
+    <string name="pdf_highlight_text_sub">Korosta sanoja tai merkitse alue vetämällä</string>
+    <string name="pdf_underline_sub">Alleviivaa sanat tai piirrä viiva tekstin alle</string>
+    <string name="pdf_strikethrough_sub">Piirrä viiva tekstin keskikohdan läpi</string>
+    <string name="pdf_markup_text_sub">Lisää tai muokkaa tekstiä napauttamalla ja siirrä sitä vetämällä</string>
 </resources>

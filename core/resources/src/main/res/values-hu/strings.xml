@@ -11208,4 +11208,14 @@
     <string name="pdf_lossless_sub">Csökkentse a PDF méretét a képek újratömörítése nélkül</string>
     <string name="pdf_include_annotations_sub">Jelenítse meg a kiemeléseket, megjegyzéseket és egyéb jelöléseket az exportált képeken</string>
     <string name="pdf_system_print_sub">Nyissa meg a rendszer nyomtatási ablakát, válasszon nyomtatót, és ellenőrizze az elrendezést</string>
+    <string name="pdf_markup">PDF-jelölések</string>
+    <string name="pdf_markup_sub">Rajzoljon a PDF oldalaira, emeljen ki szöveget, és adjon hozzá alakzatokat vagy szöveget</string>
+    <string name="search_keywords_pdf_markup">pdf jelölés annotáció rajzolás kiemelés aláhúzás alakzatok szöveg</string>
+    <string name="pdf_highlight_text">Szöveg kiemelése</string>
+    <string name="pdf_underline">Aláhúzás</string>
+    <string name="pdf_strikethrough">Áthúzás</string>
+    <string name="pdf_highlight_text_sub">Emeljen ki szavakat, vagy az ujját húzva jelöljön meg egy területet</string>
+    <string name="pdf_underline_sub">Húzza alá a szavakat, vagy húzzon vonalat a szöveg alá</string>
+    <string name="pdf_strikethrough_sub">Húzzon vonalat a szöveg közepén keresztül</string>
+    <string name="pdf_markup_text_sub">Koppintással adhat hozzá vagy szerkeszthet szöveget, húzással pedig áthelyezheti</string>
 </resources>

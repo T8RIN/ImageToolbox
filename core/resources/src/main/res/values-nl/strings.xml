@@ -11207,4 +11207,14 @@
     <string name="pdf_lossless_sub">Verklein het PDF-bestand zonder afbeeldingen opnieuw te comprimeren</string>
     <string name="pdf_include_annotations_sub">Toon markeringen, opmerkingen en andere annotaties op geëxporteerde afbeeldingen</string>
     <string name="pdf_system_print_sub">Open het afdrukvenster van het systeem om een printer te kiezen en de lay-out te controleren</string>
+    <string name="pdf_markup">PDF annoteren</string>
+    <string name="pdf_markup_sub">Teken, markeer tekst en voeg vormen of tekst toe aan PDF-pagina\'s</string>
+    <string name="search_keywords_pdf_markup">pdf markering annoteren tekenen markeren onderstrepen vormen tekst</string>
+    <string name="pdf_highlight_text">Tekst markeren</string>
+    <string name="pdf_underline">Onderstrepen</string>
+    <string name="pdf_strikethrough">Doorhalen</string>
+    <string name="pdf_highlight_text_sub">Markeer woorden of sleep om een gebied te markeren</string>
+    <string name="pdf_underline_sub">Onderstreep woorden of teken een lijn onder de tekst</string>
+    <string name="pdf_strikethrough_sub">Trek een lijn door het midden van de tekst</string>
+    <string name="pdf_markup_text_sub">Tik om tekst toe te voegen of te bewerken en sleep om deze te verplaatsen</string>
 </resources>

@@ -11206,4 +11206,14 @@
     <string name="pdf_lossless_sub">PDF verkleinern, ohne die Bilder erneut zu komprimieren</string>
     <string name="pdf_include_annotations_sub">Hervorhebungen, Kommentare und andere Anmerkungen auf exportierten Bildern anzeigen</string>
     <string name="pdf_system_print_sub">Druckdialog des Systems öffnen, um einen Drucker auszuwählen und das Layout zu prüfen</string>
+    <string name="pdf_markup">PDF kommentieren</string>
+    <string name="pdf_markup_sub">Zeichnen Sie auf PDF-Seiten, heben Sie Text hervor und fügen Sie Formen oder Text hinzu</string>
+    <string name="search_keywords_pdf_markup">pdf markieren kommentieren zeichnen hervorheben unterstreichen Formen Text</string>
+    <string name="pdf_highlight_text">Text hervorheben</string>
+    <string name="pdf_underline">Unterstreichen</string>
+    <string name="pdf_strikethrough">Durchstreichen</string>
+    <string name="pdf_highlight_text_sub">Heben Sie Wörter hervor oder markieren Sie einen Bereich durch Ziehen</string>
+    <string name="pdf_underline_sub">Unterstreichen Sie Wörter oder zeichnen Sie eine Linie unter dem Text</string>
+    <string name="pdf_strikethrough_sub">Zeichnen Sie eine Linie durch die Mitte des Textes</string>
+    <string name="pdf_markup_text_sub">Tippen Sie, um Text hinzuzufügen oder zu bearbeiten. Ziehen Sie den Text, um ihn zu verschieben</string>
 </resources>

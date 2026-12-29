@@ -51,7 +51,7 @@ import kotlin.math.min
 import kotlin.math.roundToInt
 import kotlin.math.sin
 
-internal fun Canvas.drawPathWithGradient(
+fun Canvas.drawPathWithGradient(
     path: Path,
     paint: Paint,
     palette: GradientPalette?,
@@ -279,7 +279,7 @@ private fun Canvas.drawSoftGradientStroke(
     }
 }
 
-internal class GradientStrokeCache {
+class GradientStrokeCache {
     private var bitmap: Bitmap? = null
     private var tip: Bitmap? = null
     internal var interiorCoverage: Bitmap? = null

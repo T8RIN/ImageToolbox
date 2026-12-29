@@ -76,6 +76,7 @@ class ModernPdfViewerLifecycleTest {
             await { findPdfView(fragment.requireView())?.pdfDocument?.pageCount == 7 }
             instrumentation.runOnMainSync {
                 assertEquals(false, fragment.loadingState.value)
+                assertEquals(false, fragment.isToolboxVisible)
                 assertNotNull(findPdfView(fragment.requireView()))
                 fragment.setScheme(lightColorScheme())
                 activity.supportFragmentManager.beginTransaction().remove(fragment).commitNow()

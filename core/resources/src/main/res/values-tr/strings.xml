@@ -11207,4 +11207,14 @@
     <string name="pdf_lossless_sub">Görüntüleri yeniden sıkıştırmadan PDF boyutunu küçültün</string>
     <string name="pdf_include_annotations_sub">Dışa aktarılan görüntülerde vurgulamaları, yorumları ve diğer ek açıklamaları gösterin</string>
     <string name="pdf_system_print_sub">Yazıcı seçmek ve sayfa düzenini kontrol etmek için sistemin yazdırma penceresini açın</string>
+    <string name="pdf_markup">PDF işaretleme</string>
+    <string name="pdf_markup_sub">PDF sayfalarına çizim yapın, metni vurgulayın ve şekiller veya metin ekleyin</string>
+    <string name="search_keywords_pdf_markup">pdf işaretleme ek açıklama çizim vurgulama altını çizme şekiller metin</string>
+    <string name="pdf_highlight_text">Metni vurgula</string>
+    <string name="pdf_underline">Altını çiz</string>
+    <string name="pdf_strikethrough">Üstünü çiz</string>
+    <string name="pdf_highlight_text_sub">Kelimeleri vurgulayın veya bir alanı işaretlemek için parmağınızı sürükleyin</string>
+    <string name="pdf_underline_sub">Kelimelerin altını çizin veya metnin altına bir çizgi çizin</string>
+    <string name="pdf_strikethrough_sub">Metnin ortasından geçen bir çizgi çizin</string>
+    <string name="pdf_markup_text_sub">Metin eklemek veya düzenlemek için dokunun ve taşımak için sürükleyin</string>
 </resources>

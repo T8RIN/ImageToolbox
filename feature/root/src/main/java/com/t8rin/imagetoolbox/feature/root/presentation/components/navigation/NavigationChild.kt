@@ -140,6 +140,8 @@ import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.grayscale.Grayscale
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.grayscale.screenLogic.GrayscalePdfToolComponent
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.images_to_pdf.ImagesToPdfToolContent
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.images_to_pdf.screenLogic.ImagesToPdfToolComponent
+import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.markup.MarkupPdfToolContent
+import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.markup.screenLogic.MarkupPdfToolComponent
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.merge.MergePdfToolContent
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.merge.screenLogic.MergePdfToolComponent
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.metadata.MetadataPdfToolContent
@@ -1507,6 +1509,16 @@ internal sealed interface NavigationChild {
 
         @Composable
         override fun Content() = SignaturePdfToolContent(component)
+    }
+
+    class MarkupPdfTool(private val component: MarkupPdfToolComponent) : NavigationChild {
+        override fun assistantScreen(source: Screen?) = source.assistantScreen(
+            listOfNotNull(component.uri),
+            "haveChanges" to component.haveChanges
+        )
+
+        @Composable
+        override fun Content() = MarkupPdfToolContent(component)
     }
 
     class ProtectPdfTool(private val component: ProtectPdfToolComponent) : NavigationChild {

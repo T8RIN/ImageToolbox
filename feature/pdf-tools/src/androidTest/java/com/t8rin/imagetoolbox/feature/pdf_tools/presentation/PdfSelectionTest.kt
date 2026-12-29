@@ -18,9 +18,11 @@
 package com.t8rin.imagetoolbox.feature.pdf_tools.presentation
 
 import android.graphics.Bitmap
+import android.graphics.Color
 import android.net.Uri
 import androidx.core.graphics.createBitmap
 import androidx.core.net.toUri
+import androidx.test.filters.SdkSuppress
 import androidx.test.platform.app.InstrumentationRegistry
 import com.arkivanov.decompose.DefaultComponentContext
 import com.arkivanov.essenty.lifecycle.Lifecycle
@@ -34,17 +36,23 @@ import com.t8rin.imagetoolbox.core.domain.image.ShareProvider
 import com.t8rin.imagetoolbox.core.domain.image.model.ImageFormat
 import com.t8rin.imagetoolbox.core.domain.image.model.ImageInfo
 import com.t8rin.imagetoolbox.core.domain.model.MimeType
+import com.t8rin.imagetoolbox.core.domain.model.OffsetModel
 import com.t8rin.imagetoolbox.core.domain.saving.FileController
 import com.t8rin.imagetoolbox.core.domain.saving.io.Writeable
 import com.t8rin.imagetoolbox.core.domain.saving.model.ImageSaveTarget
 import com.t8rin.imagetoolbox.core.domain.saving.model.SaveResult
 import com.t8rin.imagetoolbox.core.domain.saving.model.SaveTarget
 import com.t8rin.imagetoolbox.core.utils.initAppContext
+import com.t8rin.imagetoolbox.feature.draw.domain.DrawPathMode
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.PdfManager
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.ExtractPagesAction
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfCheckResult
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfCompareParams
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfExtractPagesParams
+import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfMarkup
+import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfMarkupMode
+import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfMarkupPage
+import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfPageEdits
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfPageRenderMode
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PrintPdfParams
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.common.BasePdfToolComponent
@@ -52,13 +60,19 @@ import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.compare.screenLogic
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.compress.screenLogic.CompressPdfToolComponent
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.extract_images.screenLogic.ExtractImagesPdfToolComponent
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.extract_pages.screenLogic.ExtractPagesPdfToolComponent
+import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.markup.screenLogic.MarkupPdfToolComponent
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.merge.screenLogic.MergePdfToolComponent
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.ocr.screenLogic.OCRPdfToolComponent
+import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.preview.screenLogic.PreviewPdfToolComponent
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.print.screenLogic.PrintPdfToolComponent
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.job
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import org.junit.Assert.assertEquals
@@ -66,6 +80,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.io.IOException
 import java.lang.reflect.Proxy
 
 class PdfSelectionTest {
@@ -77,6 +92,21 @@ class PdfSelectionTest {
     private val comparisons = mutableListOf<Pair<String, String>>()
     private var mergedInputs = emptyList<String>()
     private val report = "file:///comparison.pdf".toUri()
+    private val stroke = PdfMarkup(
+        mode = PdfMarkupMode.Draw,
+        color = Color.BLUE,
+        size = 2f,
+        points = listOf(
+            OffsetModel(
+                x = 10f,
+                y = 20f
+            ),
+            OffsetModel(
+                x = 40f,
+                y = 30f
+            )
+        )
+    )
     private val manager = object : PdfManager by unused<PdfManager>() {
         override suspend fun checkPdf(uri: String, password: String?): PdfCheckResult {
             val file = uri.toUri()
@@ -245,6 +275,552 @@ class PdfSelectionTest {
             )
             assertEquals(listOf(plain to null, locked to null, locked to "locked"), checks)
             assertFalse(incomplete.isCompleted)
+        } finally {
+            lifecycle.destroy()
+        }
+    }
+
+    @Test
+    @SdkSuppress(minSdkVersion = 28)
+    fun replacingAndClosingPreviewClearsOnlyTemporaryCopies() = runBlocking(Dispatchers.Main) {
+        val marked = "file:///marked.pdf".toUri()
+        val preview = "file:///preview.pdf".toUri()
+        val broken = "file:///broken.pdf".toUri()
+        val slow = "file:///slow.pdf".toUri()
+        val pending = CompletableDeferred<Job>()
+        val component = PreviewPdfToolComponent(
+            initialUri = marked,
+            componentContext = DefaultComponentContext(lifecycle),
+            onGoBack = {},
+            onNavigate = {},
+            pdfManager = object : PdfManager by manager {
+                override fun setMasterPassword(password: String?) = Unit
+
+                override suspend fun checkPdf(uri: String) = if (uri == broken.toString()) {
+                    PdfCheckResult.Failure(IOException())
+                } else PdfCheckResult.Open(1)
+
+                override suspend fun getPdfPreview(uri: String): String = when (uri) {
+                    marked.toString() -> preview.toString()
+                    slow.toString() -> {
+                        pending.complete(currentCoroutineContext().job)
+                        awaitCancellation()
+                    }
+
+                    else -> uri
+                }
+            },
+            shareProvider = unused(),
+            fileController = unused(),
+            dispatchersHolder = unused()
+        )
+        try {
+            await { component.previewUri == preview }
+            assertEquals(marked, component.uri)
+            component.setUri(slow)
+            await { pending.isCompleted }
+            assertTrue(component.isImageLoading)
+            component.setUri(broken)
+            await { component.componentScope.coroutineContext.job.children.none() }
+            assertTrue(pending.await().isCancelled)
+            assertFalse(component.isImageLoading)
+            assertNull(component.previewUri)
+            component.setUri(plain)
+            await { component.previewUri == plain }
+            assertEquals(listOf(preview.toString()), cleared)
+            component.setUri(marked)
+            await { component.previewUri == preview }
+            assertEquals(listOf(preview.toString()), cleared)
+        } finally {
+            lifecycle.destroy()
+        }
+        assertEquals(listOf(preview.toString(), preview.toString()), cleared)
+    }
+
+    @Test
+    fun markupHistoryFollowsPagesAndRestoresClearedAnnotations() = runBlocking(Dispatchers.Main) {
+        val first = PdfPageEdits(added = listOf(stroke))
+        val second = PdfPageEdits(
+            added = listOf(stroke.copy(color = Color.RED)),
+            removed = setOf(0)
+        )
+        val both = mapOf(0 to first, 1 to second)
+        val component = markupComponent()
+        try {
+            component.awaitPage(0)
+            component.addMark(stroke)
+            component.updateDrawPathMode(DrawPathMode.OutlinedStar())
+            component.updateDrawMode(PdfMarkupMode.Text)
+            component.selectPage(1)
+            component.awaitPage(1)
+            assertEquals(PdfMarkupMode.Text, component.drawMode)
+            component.updateDrawMode(PdfMarkupMode.Marker)
+            assertEquals(DrawPathMode.OutlinedStar(), component.drawPathMode)
+            component.updatePage(second)
+            component.awaitPage(1)
+            assertEquals(both, component.edits)
+            assertTrue(component.haveChanges)
+            assertTrue(component.canUndo)
+
+            component.clearPage()
+            component.awaitPage(1)
+            assertEquals(mapOf(0 to first), component.edits)
+            component.undo()
+            component.awaitPage(1)
+            assertEquals(both, component.edits)
+            assertTrue(component.canRedo)
+
+            component.undo()
+            component.awaitPage(1)
+            assertEquals(mapOf(0 to first), component.edits)
+            component.undo()
+            component.awaitPage(0)
+            assertTrue(component.edits.isEmpty())
+            assertFalse(component.haveChanges)
+            assertFalse(component.canUndo)
+
+            component.redo()
+            assertEquals(mapOf(0 to first), component.edits)
+            component.redo()
+            component.awaitPage(1)
+            assertEquals(both, component.edits)
+            component.redo()
+            component.awaitPage(1)
+            assertEquals(mapOf(0 to first), component.edits)
+            assertFalse(component.canRedo)
+            assertTrue(component.haveChanges)
+        } finally {
+            lifecycle.destroy()
+        }
+    }
+
+    @Test
+    fun openingAnotherPdfClearsMarkupAndIgnoresAnOlderRender() = runBlocking(Dispatchers.Main) {
+        val slow = "file:///slow.pdf".toUri()
+        val latest = "file:///latest.pdf".toUri()
+        val checking = CompletableDeferred<Unit>()
+        val checked = CompletableDeferred<Unit>()
+        val rendering = CompletableDeferred<Job>()
+        val component = markupComponent(
+            pdfManager = object : PdfManager by manager {
+                override suspend fun checkPdf(
+                    uri: String,
+                    password: String?
+                ): PdfCheckResult {
+                    if (uri == slow.toString()) {
+                        checking.complete(Unit)
+                        checked.await()
+                    }
+                    return PdfCheckResult.Open(2)
+                }
+            },
+            beforeRender = { uri, _ ->
+                if (uri == slow.toString()) {
+                    rendering.complete(currentCoroutineContext().job)
+                    awaitCancellation()
+                }
+            }
+        )
+        try {
+            component.awaitPage(0)
+            component.addMark(stroke)
+            component.setUri(plain)
+            assertEquals(listOf(stroke), component.pageEdits.added)
+
+            component.setUri(slow)
+            await { checking.isCompleted }
+            assertEquals(slow, component.uri)
+            assertNull(component.page)
+            assertTrue(component.edits.isEmpty())
+            assertFalse(component.haveChanges)
+            assertFalse(component.canUndo)
+            assertFalse(component.canRedo)
+            component.addMark(stroke)
+            assertTrue(component.edits.isEmpty())
+
+            checked.complete(Unit)
+            await { rendering.isCompleted }
+            assertTrue(component.isImageLoading)
+            component.setUri(latest)
+            withTimeout(5_000) { rendering.await().join() }
+            assertTrue(rendering.await().isCancelled)
+            component.awaitPage(0)
+            assertEquals(latest, component.uri)
+            assertTrue(component.edits.isEmpty())
+            assertFalse(component.canUndo)
+            assertFalse(component.canRedo)
+        } finally {
+            lifecycle.destroy()
+        }
+    }
+
+    @Test
+    fun pageSelectionAndUndoCancelPendingMarkupRenders() = runBlocking(Dispatchers.Main) {
+        var pending = CompletableDeferred<Job>()
+        var pause = false
+        val component = markupComponent(
+            beforeRender = { _, index ->
+                if (pause && index == 1) {
+                    pending.complete(currentCoroutineContext().job)
+                    awaitCancellation()
+                }
+            }
+        )
+        try {
+            val edit = PdfPageEdits(added = listOf(stroke))
+            component.awaitPage(0)
+            component.updatePage(edit)
+            component.selectPage(1)
+            component.awaitPage(1)
+            component.updatePage(edit)
+            component.selectPage(0)
+            component.awaitPage(0)
+
+            pause = true
+            component.selectPage(1)
+            await { pending.isCompleted }
+            assertEquals(1, component.targetPage)
+            assertEquals(0, component.pageIndex)
+            component.selectPage(0)
+            assertEquals(0, component.targetPage)
+            withTimeout(5_000) { pending.await().join() }
+            component.awaitPage(0)
+
+            pending = CompletableDeferred()
+            component.undo()
+            await { pending.isCompleted }
+            component.undo()
+            withTimeout(5_000) { pending.await().join() }
+            component.awaitPage(0)
+            assertTrue(component.edits.isEmpty())
+            assertFalse(component.haveChanges)
+            assertTrue(component.canRedo)
+        } finally {
+            lifecycle.destroy()
+        }
+    }
+
+    @Test
+    fun markupRetriesTheSelectedPdfWithTheEnteredPassword() = runBlocking(Dispatchers.Main) {
+        val locked = "file:///locked".toUri()
+        val component = markupComponent(pdfManager = manager)
+        try {
+            component.awaitPage(0)
+            component.setUri(locked)
+            await { component.showPasswordRequestDialog }
+            assertEquals(locked, component.uri)
+            assertNull(component.page)
+
+            component.setPassword("wrong")
+            component.setUri(component.uri)
+            await { component.showPasswordRequestDialog }
+            assertEquals(locked to "wrong", checks.last())
+
+            component.setPassword("locked")
+            component.setUri(component.uri)
+            component.awaitPage(0)
+            assertEquals("$locked-unlocked".toUri(), component.uri)
+            component.selectPage(1)
+            component.awaitPage(1)
+
+            val next = "file:///next".toUri()
+            component.setUri(next)
+            await { component.showPasswordRequestDialog }
+            assertEquals(next to null, checks.last())
+        } finally {
+            lifecycle.destroy()
+        }
+    }
+
+    @Test
+    fun dismissingMarkupPasswordClosesTheTool() = runBlocking(Dispatchers.Main) {
+        var closed = false
+        val component = markupComponent(
+            pdfManager = manager,
+            onGoBack = { closed = true }
+        )
+        try {
+            component.awaitPage(0)
+            component.setUri("file:///locked".toUri())
+            await { component.showPasswordRequestDialog }
+            component.dismissPassword()
+            assertTrue(closed)
+            assertFalse(component.showPasswordRequestDialog)
+        } finally {
+            lifecycle.destroy()
+        }
+    }
+
+    @Test
+    fun lateUnlockDoesNotReplaceTheSelectedPdf() = runBlocking(Dispatchers.Main) {
+        val locked = "file:///locked".toUri()
+        val finish = CompletableDeferred<Unit>()
+        val component = markupComponent(
+            pdfManager = object : PdfManager by manager {
+                override suspend fun checkPdf(
+                    uri: String,
+                    password: String?
+                ): PdfCheckResult {
+                    val result = manager.checkPdf(
+                        uri = uri,
+                        password = password
+                    )
+                    if (result is PdfCheckResult.Protected.Unlocked) finish.await()
+                    return result
+                }
+            }
+        )
+        try {
+            component.awaitPage(0)
+            component.setUri(locked)
+            await { component.showPasswordRequestDialog }
+            component.setPassword("locked")
+            component.setUri(component.uri)
+            await { checks.last().second == "locked" }
+            component.setUri(plain)
+            component.awaitPage(0)
+            component.addMark(stroke)
+            finish.complete(Unit)
+            await { component.componentScope.coroutineContext.job.children.none() }
+            assertEquals(plain, component.uri)
+            assertEquals(listOf(stroke), component.pageEdits.added)
+        } finally {
+            finish.complete(Unit)
+            lifecycle.destroy()
+        }
+    }
+
+    @Test
+    fun failedReplacementLeavesNoPreviousPageOrEdits() = runBlocking(Dispatchers.Main) {
+        val broken = "file:///broken.pdf".toUri()
+        val component = markupComponent(
+            pdfManager = object : PdfManager by manager {
+                override suspend fun checkPdf(
+                    uri: String,
+                    password: String?
+                ) = if (uri == plain.toString()) {
+                    PdfCheckResult.Open(2)
+                } else PdfCheckResult.Failure(IOException())
+            }
+        )
+        try {
+            component.awaitPage(0)
+            component.addMark(stroke)
+            component.setUri(broken)
+            await { component.componentScope.coroutineContext.job.children.none() }
+            assertEquals(broken, component.uri)
+            assertNull(component.page)
+            assertFalse(component.isImageLoading)
+            assertTrue(component.edits.isEmpty())
+            component.setUri(plain)
+            component.awaitPage(0)
+            assertFalse(component.canUndo)
+        } finally {
+            lifecycle.destroy()
+        }
+    }
+
+    @Test
+    fun failedPageChangeRestoresThePreviewAfterErasingAnAnnotation() =
+        runBlocking(Dispatchers.Main) {
+            var failed = false
+            val component = markupComponent(
+                beforeRender = { _, index ->
+                    if (index == 1) {
+                        failed = true
+                        throw IOException()
+                    }
+                }
+            )
+            try {
+                component.awaitPage(0)
+                val edits = PdfPageEdits(removed = setOf(1))
+                component.updatePage(edits)
+                component.selectPage(1)
+                await { failed }
+                component.awaitPage(0)
+                assertEquals(edits.removed, component.page?.removed)
+            } finally {
+                lifecycle.destroy()
+            }
+        }
+
+    @Test
+    fun unchangedMarkupCopiesThePdfWithoutRewritingTheSource() = runBlocking(Dispatchers.Main) {
+        InstrumentationRegistry.getInstrumentation().targetContext.initAppContext()
+        val saved = mutableListOf<Pair<String, String>>()
+        val copied = mutableListOf<String>()
+        val component = markupComponent(
+            fileController = object : FileController by unused<FileController>() {
+                override suspend fun transferBytes(
+                    fromUri: String,
+                    toUri: String
+                ): SaveResult {
+                    saved += fromUri to toUri
+                    return SaveResult.Success(savingPath = toUri)
+                }
+
+                override suspend fun transferBytes(
+                    fromUri: String,
+                    to: Writeable
+                ): SaveResult {
+                    copied += fromUri
+                    return SaveResult.Success(savingPath = "")
+                }
+            },
+            shareProvider = object :
+                ImageShareProvider<Bitmap> by unused<ImageShareProvider<Bitmap>>() {
+                override suspend fun cacheDataOrThrow(
+                    filename: String,
+                    writeData: suspend (Writeable) -> Unit
+                ): String {
+                    writeData(unused())
+                    return "content://cache/$filename"
+                }
+            }
+        )
+        try {
+            component.awaitPage(0)
+            val target = "file:///output.pdf".toUri()
+            listOf(plain, "file:/plain.pdf".toUri(), target).forEach {
+                component.saveTo(it)
+                await { component.componentScope.coroutineContext.job.children.none() }
+            }
+            assertEquals(listOf(plain.toString() to target.toString()), saved)
+
+            component.addMark(stroke)
+            component.undo()
+            val output = withTimeout(5_000) { component.prepareOutput().await() }
+            assertEquals(listOf("content://cache/plain.pdf".toUri()), output)
+            assertEquals(listOf(plain.toString()), copied)
+            assertFalse(component.haveChanges)
+            assertTrue(component.canRedo)
+        } finally {
+            lifecycle.destroy()
+        }
+        assertTrue(cleared.isEmpty())
+    }
+
+    @Test
+    fun cancellingMarkupExportClearsItsPendingFile() = runBlocking(Dispatchers.Main) {
+        lateinit var component: MarkupPdfToolComponent
+        component = markupComponent(
+            pdfManager = object : PdfManager by markupManager {
+                override suspend fun markupPdf(
+                    uri: String,
+                    edits: Map<Int, PdfPageEdits>
+                ): String {
+                    component.cancelSaving()
+                    return "$uri-marked"
+                }
+            }
+        )
+        try {
+            component.awaitPage(0)
+            component.updatePage(PdfPageEdits(added = listOf(stroke)))
+            val output = component.prepareOutput()
+            await { cleared.isNotEmpty() }
+            assertEquals(listOf("$plain-marked"), cleared)
+            assertFalse(component.isSaving)
+            assertFalse(output.isCompleted)
+            assertTrue(component.haveChanges)
+        } finally {
+            lifecycle.destroy()
+        }
+    }
+
+    @Test
+    fun savingMarkupDoesNotMarkTheNextPdfAsSaved() = runBlocking(Dispatchers.Main) {
+        val saved = CompletableDeferred<Unit>()
+        val next = "file:///next.pdf".toUri()
+        val edits = PdfPageEdits(added = listOf(stroke))
+        val component = markupComponent(
+            pdfManager = object : PdfManager by markupManager {
+                override suspend fun markupPdf(
+                    uri: String,
+                    edits: Map<Int, PdfPageEdits>
+                ): String = "$uri-marked"
+            },
+            fileController = object : FileController by unused<FileController>() {
+                override suspend fun transferBytes(
+                    fromUri: String,
+                    toUri: String
+                ): SaveResult {
+                    saved.await()
+                    return SaveResult.Success(savingPath = toUri)
+                }
+            }
+        )
+        try {
+            component.awaitPage(0)
+            component.updatePage(edits)
+            component.saveTo("file:///output.pdf".toUri())
+            await { component.isSaving }
+            component.setUri(next)
+            component.awaitPage(0)
+            assertEquals(next, component.uri)
+            component.updatePage(edits)
+            saved.complete(Unit)
+            await { !component.isSaving }
+            assertEquals(listOf("$plain-marked"), cleared)
+            assertTrue(component.haveChanges)
+            component.undo()
+            component.redo()
+            assertTrue(component.haveChanges)
+        } finally {
+            saved.complete(Unit)
+            lifecycle.destroy()
+        }
+    }
+
+    @Test
+    fun sharingMarkupKeepsSharedAndLaterStrokesUnsaved() = runBlocking(Dispatchers.Main) {
+        val first = PdfPageEdits(added = listOf(stroke))
+        val latest = PdfPageEdits(added = listOf(stroke, stroke.copy(color = Color.RED)))
+        var rendered = emptyMap<Int, PdfPageEdits>()
+        val shared = CompletableDeferred<List<String>>()
+        val finish = CompletableDeferred<Unit>()
+        val result = CompletableDeferred<Unit>()
+        val component = markupComponent(
+            pdfManager = object : PdfManager by markupManager {
+                override suspend fun markupPdf(
+                    uri: String,
+                    edits: Map<Int, PdfPageEdits>
+                ): String {
+                    rendered = edits
+                    return "$uri-marked"
+                }
+            },
+            shareProvider = object :
+                ImageShareProvider<Bitmap> by unused<ImageShareProvider<Bitmap>>() {
+                override suspend fun shareUris(uris: List<String>) {
+                    shared.complete(uris)
+                    finish.await()
+                }
+            }
+        )
+        try {
+            component.awaitPage(0)
+            component.updatePage(first)
+            component.performSharing(
+                onSuccess = { result.complete(Unit) },
+                onFailure = { result.completeExceptionally(it) }
+            )
+            assertEquals(listOf("$plain-marked"), withTimeout(5_000) { shared.await() })
+            component.updatePage(latest)
+            finish.complete(Unit)
+            withTimeout(5_000) { result.await() }
+            assertEquals(mapOf(0 to first), rendered)
+            assertEquals(mapOf(0 to latest), component.edits)
+            assertTrue(component.haveChanges)
+
+            component.undo()
+            assertEquals(rendered, component.edits)
+            assertTrue(component.haveChanges)
+            component.undo()
+            assertFalse(component.haveChanges)
+            component.redo()
+            assertTrue(component.haveChanges)
         } finally {
             lifecycle.destroy()
         }
@@ -563,6 +1139,62 @@ class PdfSelectionTest {
         } finally {
             lifecycle.destroy()
         }
+    }
+
+    private val markupManager = object : PdfManager by manager {
+        override suspend fun checkPdf(
+            uri: String,
+            password: String?
+        ) = PdfCheckResult.Open(2)
+    }
+
+    private fun markupComponent(
+        pdfManager: PdfManager = markupManager,
+        fileController: FileController = unused(),
+        shareProvider: ImageShareProvider<Bitmap> = unused(),
+        onGoBack: () -> Unit = {},
+        beforeRender: suspend (String, Int) -> Unit = { _, _ -> }
+    ) = MarkupPdfToolComponent(
+        initialUri = plain,
+        componentContext = DefaultComponentContext(lifecycle),
+        onGoBack = onGoBack,
+        onNavigate = {},
+        pdfManager = object : PdfManager by pdfManager {
+            private var password: String? = null
+
+            override fun setMasterPassword(password: String?) {
+                this.password = password
+            }
+
+            override suspend fun checkPdf(uri: String) = pdfManager.checkPdf(uri, password)
+
+            override suspend fun getMarkupPage(
+                uri: String,
+                index: Int,
+                removed: Set<Int>
+            ): PdfMarkupPage {
+                beforeRender(uri, index)
+                return PdfMarkupPage(
+                    index = index,
+                    removed = removed,
+                    image = Triple(uri, index, removed),
+                    width = 100f,
+                    height = 100f,
+                    pageCount = 2,
+                    words = emptyList(),
+                    annotations = emptyList()
+                )
+            }
+        },
+        shareProvider = shareProvider,
+        fileController = fileController,
+        dispatchersHolder = unused()
+    )
+
+    private suspend fun MarkupPdfToolComponent.awaitPage(index: Int) = await {
+        val removed = edits[index]?.removed.orEmpty()
+        pageIndex == index && page?.image == Triple(uri.toString(), index, removed) &&
+                !isImageLoading
     }
 
     private fun BasePdfToolComponent.prepareOutput(): CompletableDeferred<List<Uri>> {

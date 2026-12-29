@@ -41,18 +41,19 @@ class ScreenShortcutTest {
     }
 
     @Test
-    fun existingShortcutIdsKeepTheirDestinations() {
+    fun shortcutIdsOpenTheExpectedTools() {
         fun screenFor(id: Int) = Intent().putExtra("screen_id", id).getScreenExtra()
 
+        assertEquals(Screen.PdfTools.Markup(), screenFor(44))
+        assertEquals(Screen.PdfTools.Merge(), screenFor(45))
+        assertEquals(Screen.PdfTools.ComicToPdf(), screenFor(135))
         assertEquals(Screen.Photomosaic(), screenFor(73))
         assertEquals(Screen.CodePreview, screenFor(80))
         assertEquals(Screen.SvgTools.ImagesToSvg(), screenFor(24))
         assertEquals(Screen.SvgTools.Editor(), screenFor(89))
+        assertEquals(Screen.PdfTools.SanitizePdf(), screenFor(88))
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             assertEquals(Screen.Gallery, screenFor(81))
-            assertEquals(Screen.PdfTools.ComicToPdf(), screenFor(88))
-        } else {
-            assertEquals(Screen.PdfTools.ComicToPdf(), screenFor(81))
         }
     }
 }

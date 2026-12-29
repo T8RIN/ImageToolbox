@@ -11208,4 +11208,14 @@
     <string name="pdf_lossless_sub">Kurangi ukuran PDF tanpa mengompresi ulang gambar</string>
     <string name="pdf_include_annotations_sub">Tampilkan sorotan, komentar, dan anotasi lainnya pada gambar yang diekspor</string>
     <string name="pdf_system_print_sub">Buka dialog pencetakan sistem untuk memilih printer dan meninjau tata letaknya</string>
+    <string name="pdf_markup">Anotasi PDF</string>
+    <string name="pdf_markup_sub">Buat gambar, sorot teks, dan tambahkan bentuk atau teks ke halaman PDF</string>
+    <string name="search_keywords_pdf_markup">pdf anotasi menggambar sorot garis bawah bentuk teks</string>
+    <string name="pdf_highlight_text">Sorot teks</string>
+    <string name="pdf_underline">Garis bawahi</string>
+    <string name="pdf_strikethrough">Coret</string>
+    <string name="pdf_highlight_text_sub">Sorot kata atau seret untuk menandai suatu area</string>
+    <string name="pdf_underline_sub">Garis bawahi kata atau tarik garis di bawah teks</string>
+    <string name="pdf_strikethrough_sub">Tarik garis melintasi bagian tengah teks</string>
+    <string name="pdf_markup_text_sub">Ketuk untuk menambah atau mengedit teks dan seret untuk memindahkannya</string>
 </resources>

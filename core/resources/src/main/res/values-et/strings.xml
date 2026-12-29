@@ -11207,4 +11207,14 @@
     <string name="pdf_lossless_sub">Vähendage PDF-i suurust ilma pilte uuesti tihendamata</string>
     <string name="pdf_include_annotations_sub">Kuvage eksporditud piltidel esiletõstud, kommentaarid ja muud märkused</string>
     <string name="pdf_system_print_sub">Printeri valimiseks ja paigutuse ülevaatamiseks avage süsteemi printimise dialoog</string>
+    <string name="pdf_markup">PDF-i märgistamine</string>
+    <string name="pdf_markup_sub">Joonistage, tõstke teksti esile ja lisage PDF-i lehekülgedele kujundeid või teksti</string>
+    <string name="search_keywords_pdf_markup">pdf märgistus märkused joonistamine esiletõstmine allajoonimine kujundid tekst</string>
+    <string name="pdf_highlight_text">Tõsta tekst esile</string>
+    <string name="pdf_underline">Jooni alla</string>
+    <string name="pdf_strikethrough">Kriipsuta läbi</string>
+    <string name="pdf_highlight_text_sub">Tõstke sõnad esile või lohistage ala märkimiseks</string>
+    <string name="pdf_underline_sub">Kriipsutage sõnad alla või tõmmake teksti alla joon</string>
+    <string name="pdf_strikethrough_sub">Tõmmake joon läbi teksti keskosa</string>
+    <string name="pdf_markup_text_sub">Teksti lisamiseks või muutmiseks puudutage ekraani, teisaldamiseks lohistage teksti</string>
 </resources>

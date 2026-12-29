@@ -11209,4 +11209,14 @@
     <string name="pdf_lossless_sub">Bawasan ang laki ng PDF nang hindi muling kino-compress ang mga larawan</string>
     <string name="pdf_include_annotations_sub">Ipakita ang mga highlight, komento at iba pang anotasyon sa mga na-export na larawan</string>
     <string name="pdf_system_print_sub">Buksan ang dialog ng pag-print ng system para pumili ng printer at suriin ang layout</string>
+    <string name="pdf_markup">Mga anotasyon sa PDF</string>
+    <string name="pdf_markup_sub">Gumuhit, i-highlight ang teksto at magdagdag ng mga hugis o teksto sa mga pahinang PDF</string>
+    <string name="search_keywords_pdf_markup">pdf anotasyon gumuhit i-highlight salungguhitan hugis teksto</string>
+    <string name="pdf_highlight_text">I-highlight ang teksto</string>
+    <string name="pdf_underline">Salungguhitan</string>
+    <string name="pdf_strikethrough">Guhitan sa gitna</string>
+    <string name="pdf_highlight_text_sub">I-highlight ang mga salita o i-drag upang markahan ang isang lugar</string>
+    <string name="pdf_underline_sub">Salungguhitan ang mga salita o gumuhit ng linya sa ibaba ng teksto</string>
+    <string name="pdf_strikethrough_sub">Gumuhit ng linya sa gitna ng teksto</string>
+    <string name="pdf_markup_text_sub">I-tap para magdagdag o mag-edit ng teksto at i-drag ito para ilipat</string>
 </resources>

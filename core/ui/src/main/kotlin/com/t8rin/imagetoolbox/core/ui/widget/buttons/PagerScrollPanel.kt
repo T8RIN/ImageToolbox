@@ -18,9 +18,9 @@
 package com.t8rin.imagetoolbox.core.ui.widget.buttons
 
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.pager.PagerState
-import com.t8rin.imagetoolbox.core.resources.Icons
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -32,9 +32,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.icons.ArrowBackIos
 import com.t8rin.imagetoolbox.core.resources.icons.ArrowForwardIos
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedIconButton
+import com.t8rin.imagetoolbox.core.ui.widget.enhanced.hapticsClickable
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.container
 import kotlinx.coroutines.launch
@@ -46,22 +48,39 @@ fun PagerScrollPanel(
 ) {
     val scope = rememberCoroutineScope()
 
+    PagerScrollPanel(
+        currentPage = { pagerState.currentPage },
+        pageCount = pagerState.pageCount,
+        onPageChange = {
+            scope.launch { pagerState.animateScrollToPage(it) }
+        },
+        modifier = modifier
+    )
+}
+
+@Composable
+fun PagerScrollPanel(
+    currentPage: () -> Int,
+    pageCount: Int,
+    onPageChange: (Int) -> Unit,
+    modifier: Modifier = Modifier,
+    onPageClick: (() -> Unit)? = null
+) {
     Row(
-        modifier = modifier.container(
-            shape = ShapeDefaults.circle,
-            resultPadding = 4.dp
-        ),
+        modifier = modifier
+            .container(
+                shape = ShapeDefaults.circle,
+                resultPadding = 0.dp
+            )
+            .then(
+                if (onPageClick != null) Modifier.hapticsClickable(onClick = onPageClick)
+                else Modifier
+            )
+            .padding(4.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         EnhancedIconButton(
-            onClick = {
-                scope.launch {
-                    pagerState.animateScrollToPage(
-                        (pagerState.currentPage - 1).takeIf { it >= 0 }
-                            ?: (pagerState.pageCount - 1)
-                    )
-                }
-            },
+            onClick = { onPageChange((currentPage() - 1).takeIf { it >= 0 } ?: (pageCount - 1)) },
             containerColor = MaterialTheme.colorScheme.surface
         ) {
             Icon(
@@ -72,7 +91,7 @@ fun PagerScrollPanel(
         }
 
         Text(
-            text = "${pagerState.currentPage + 1} / ${pagerState.pageCount}",
+            text = "${currentPage() + 1} / $pageCount",
             modifier = Modifier.weight(1f),
             fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center,
@@ -80,13 +99,7 @@ fun PagerScrollPanel(
         )
 
         EnhancedIconButton(
-            onClick = {
-                scope.launch {
-                    pagerState.animateScrollToPage(
-                        (pagerState.currentPage + 1) % pagerState.pageCount
-                    )
-                }
-            },
+            onClick = { onPageChange((currentPage() + 1) % pageCount) },
             containerColor = MaterialTheme.colorScheme.surface
         ) {
             Icon(

@@ -19,7 +19,6 @@
 
 package com.t8rin.imagetoolbox.core.ui.utils.navigation
 
-import android.os.Build
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.Stable
@@ -764,6 +763,7 @@ sealed class Screen(
                 add(Preview(uri))
                 add(ImagesToPdf())
                 add(ExtractPages(uri))
+                add(Markup(uri))
             }
             add(Merge(uris))
             if (single) {
@@ -805,7 +805,7 @@ sealed class Screen(
         data class Merge(
             val uris: List<Uri>? = null
         ) : Screen(
-            id = 44,
+            id = 45,
             title = R.string.merge_pdf,
             subtitle = R.string.merge_pdf_sub
         )
@@ -814,7 +814,7 @@ sealed class Screen(
         data class Split(
             val uri: Uri? = null
         ) : Screen(
-            id = 45,
+            id = 58,
             title = R.string.split_pdf,
             subtitle = R.string.split_pdf_sub
         )
@@ -823,7 +823,7 @@ sealed class Screen(
         data class Rotate(
             val uri: Uri? = null
         ) : Screen(
-            id = 46,
+            id = 47,
             title = R.string.rotate_pdf,
             subtitle = R.string.rotate_pdf_sub
         )
@@ -832,7 +832,7 @@ sealed class Screen(
         data class Rearrange(
             val uri: Uri? = null
         ) : Screen(
-            id = 47,
+            id = 59,
             title = R.string.rearrange_pdf,
             subtitle = R.string.rearrange_pdf_sub
         )
@@ -841,7 +841,7 @@ sealed class Screen(
         data class PageNumbers(
             val uris: List<Uri>? = null
         ) : Screen(
-            id = 48,
+            id = 50,
             title = R.string.page_numbers,
             subtitle = R.string.page_numbers_sub
         )
@@ -850,7 +850,7 @@ sealed class Screen(
         data class OCR(
             val uris: List<Uri>? = null
         ) : Screen(
-            id = 49,
+            id = 62,
             title = R.string.pdf_to_text,
             subtitle = R.string.pdf_to_text_sub
         )
@@ -859,7 +859,7 @@ sealed class Screen(
         data class Watermark(
             val uri: Uri? = null
         ) : Screen(
-            id = 50,
+            id = 51,
             title = R.string.watermark_pdf,
             subtitle = R.string.watermark_pdf_sub
         )
@@ -868,16 +868,25 @@ sealed class Screen(
         data class Signature(
             val uri: Uri? = null
         ) : Screen(
-            id = 51,
+            id = 54,
             title = R.string.signature,
             subtitle = R.string.signature_sub
+        )
+
+        @Serializable
+        data class Markup(
+            val uri: Uri? = null
+        ) : Screen(
+            id = 44,
+            title = R.string.pdf_markup,
+            subtitle = R.string.pdf_markup_sub
         )
 
         @Serializable
         data class Protect(
             val uris: List<Uri>? = null
         ) : Screen(
-            id = 52,
+            id = 53,
             title = R.string.protect_pdf,
             subtitle = R.string.protect_pdf_sub
         )
@@ -886,7 +895,7 @@ sealed class Screen(
         data class Unlock(
             val uris: List<Uri>? = null
         ) : Screen(
-            id = 53,
+            id = 86,
             title = R.string.unlock_pdf,
             subtitle = R.string.unlock_pdf_sub
         )
@@ -895,7 +904,7 @@ sealed class Screen(
         data class Compress(
             val uris: List<Uri>? = null
         ) : Screen(
-            id = 54,
+            id = 67,
             title = R.string.compress_pdf,
             subtitle = R.string.compress_pdf_sub
         )
@@ -904,7 +913,7 @@ sealed class Screen(
         data class Grayscale(
             val uris: List<Uri>? = null
         ) : Screen(
-            id = 55,
+            id = 56,
             title = R.string.grayscale,
             subtitle = R.string.grayscale_pdf_sub
         )
@@ -913,7 +922,7 @@ sealed class Screen(
         data class Repair(
             val uris: List<Uri>? = null
         ) : Screen(
-            id = 56,
+            id = 52,
             title = R.string.repair_pdf,
             subtitle = R.string.repair_pdf_sub
         )
@@ -922,7 +931,7 @@ sealed class Screen(
         data class Metadata(
             val uri: Uri? = null
         ) : Screen(
-            id = 57,
+            id = 61,
             title = R.string.metadata,
             subtitle = R.string.metadata_pdf_sub
         )
@@ -931,7 +940,7 @@ sealed class Screen(
         data class RemovePages(
             val uri: Uri? = null
         ) : Screen(
-            id = 58,
+            id = 46,
             title = R.string.remove_pages_pdf,
             subtitle = R.string.remove_pages_pdf_sub
         )
@@ -940,7 +949,7 @@ sealed class Screen(
         data class Crop(
             val uri: Uri? = null
         ) : Screen(
-            id = 59,
+            id = 48,
             title = R.string.crop_pdf,
             subtitle = R.string.crop_pdf_sub
         )
@@ -949,7 +958,7 @@ sealed class Screen(
         data class Flatten(
             val uris: List<Uri>? = null
         ) : Screen(
-            id = 60,
+            id = 63,
             title = R.string.flatten_pdf,
             subtitle = R.string.flatten_pdf_sub
         )
@@ -958,7 +967,7 @@ sealed class Screen(
         data class ExtractImages(
             val uris: List<Uri>? = null
         ) : Screen(
-            id = 61,
+            id = 49,
             title = R.string.extract_images,
             subtitle = R.string.extract_images_sub
         )
@@ -967,7 +976,7 @@ sealed class Screen(
         data class ZipConvert(
             val uris: List<Uri>? = null
         ) : Screen(
-            id = 62,
+            id = 87,
             title = R.string.zip_pdf,
             subtitle = R.string.zip_pdf_sub
         )
@@ -976,8 +985,7 @@ sealed class Screen(
         data class ComicToPdf(
             val uri: Uri? = null
         ) : Screen(
-            // Gallery is unavailable on Android 7, where existing shortcuts use 81 for Comic to PDF.
-            id = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) 88 else 81,
+            id = 135,
             title = R.string.comic_to_pdf,
             subtitle = R.string.comic_to_pdf_sub
         )
@@ -986,7 +994,7 @@ sealed class Screen(
         data class Print(
             val uris: List<Uri>? = null
         ) : Screen(
-            id = 63,
+            id = 55,
             title = R.string.print_pdf,
             subtitle = R.string.print_pdf_sub
         )
@@ -1022,7 +1030,7 @@ sealed class Screen(
         data class RemoveAnnotations(
             val uri: Uri? = null
         ) : Screen(
-            id = 67,
+            id = 60,
             title = R.string.remove_annotations,
             subtitle = R.string.remove_annotations_sub
         )
@@ -1031,7 +1039,7 @@ sealed class Screen(
         data class PdfContactSheet(
             val uris: List<Uri>? = null
         ) : Screen(
-            id = 87,
+            id = 79,
             title = R.string.pdf_contact_sheet,
             subtitle = R.string.pdf_contact_sheet_sub
         )
@@ -1040,7 +1048,7 @@ sealed class Screen(
         data class ComparePdf(
             val uris: List<Uri>? = null
         ) : Screen(
-            id = 74,
+            id = 75,
             title = R.string.compare_pdf,
             subtitle = R.string.compare_pdf_sub
         )
@@ -1049,7 +1057,7 @@ sealed class Screen(
         data class ResizePdfPages(
             val uris: List<Uri>? = null
         ) : Screen(
-            id = 75,
+            id = 76,
             title = R.string.resize_pdf_pages,
             subtitle = R.string.resize_pdf_pages_sub
         )
@@ -1058,7 +1066,7 @@ sealed class Screen(
         data class SanitizePdf(
             val uris: List<Uri>? = null
         ) : Screen(
-            id = 76,
+            id = 88,
             title = R.string.sanitize_pdf,
             subtitle = R.string.sanitize_pdf_sub
         )
@@ -1067,7 +1075,7 @@ sealed class Screen(
         data class DarkMode(
             val uris: List<Uri>? = null
         ) : Screen(
-            id = 86,
+            id = 57,
             title = R.string.pdf_dark_mode,
             subtitle = R.string.pdf_dark_mode_sub
         )
@@ -1785,7 +1793,7 @@ sealed class Screen(
         val isPaletteFile: Boolean? = null,
         val paletteFormat: String? = null
     ) : Screen(
-        id = 79,
+        id = 74,
         title = R.string.palette_pdf,
         subtitle = R.string.palette_pdf_sub
     )

@@ -11208,4 +11208,14 @@
     <string name="pdf_lossless_sub">Giảm dung lượng tệp PDF mà không nén lại hình ảnh</string>
     <string name="pdf_include_annotations_sub">Hiển thị phần văn bản được tô sáng, nhận xét và các chú thích khác trên ảnh đã xuất</string>
     <string name="pdf_system_print_sub">Mở hộp thoại in hệ thống để chọn máy in và xem lại bố cục</string>
+    <string name="pdf_markup">Đánh dấu PDF</string>
+    <string name="pdf_markup_sub">Vẽ, tô sáng văn bản và thêm hình dạng hoặc văn bản vào trang PDF</string>
+    <string name="search_keywords_pdf_markup">pdf đánh dấu chú thích vẽ tô sáng gạch chân hình dạng văn bản</string>
+    <string name="pdf_highlight_text">Tô sáng văn bản</string>
+    <string name="pdf_underline">Gạch chân</string>
+    <string name="pdf_strikethrough">Gạch ngang</string>
+    <string name="pdf_highlight_text_sub">Tô sáng các từ hoặc kéo để đánh dấu một vùng</string>
+    <string name="pdf_underline_sub">Gạch chân các từ hoặc vẽ một đường bên dưới văn bản</string>
+    <string name="pdf_strikethrough_sub">Vẽ một đường ngang giữa văn bản</string>
+    <string name="pdf_markup_text_sub">Nhấn để thêm hoặc chỉnh sửa văn bản, kéo để di chuyển</string>
 </resources>

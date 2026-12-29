@@ -11209,4 +11209,14 @@
     <string name="pdf_lossless_sub">Reduza o tamanho do PDF sem recomprimir imagens</string>
     <string name="pdf_include_annotations_sub">Mostre trechos destacados, comentários e outras anotações nas imagens exportadas</string>
     <string name="pdf_system_print_sub">Abra a janela de impressão do sistema para escolher uma impressora e conferir o layout</string>
+    <string name="pdf_markup">Anotar PDF</string>
+    <string name="pdf_markup_sub">Desenhe, destaque trechos e adicione formas ou texto às páginas do PDF</string>
+    <string name="search_keywords_pdf_markup">pdf marcação anotar desenhar destacar sublinhar formas texto</string>
+    <string name="pdf_highlight_text">Destacar texto</string>
+    <string name="pdf_underline">Sublinhar</string>
+    <string name="pdf_strikethrough">Tachar</string>
+    <string name="pdf_highlight_text_sub">Destaque palavras ou arraste para marcar uma área</string>
+    <string name="pdf_underline_sub">Sublinhe as palavras ou desenhe uma linha abaixo do texto</string>
+    <string name="pdf_strikethrough_sub">Desenhe uma linha no meio do texto</string>
+    <string name="pdf_markup_text_sub">Toque para adicionar ou editar texto e arraste para movê-lo</string>
 </resources>

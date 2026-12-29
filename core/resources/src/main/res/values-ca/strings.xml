@@ -11208,4 +11208,14 @@
     <string name="pdf_lossless_sub">Reduïu la mida del PDF sense tornar a comprimir les imatges</string>
     <string name="pdf_include_annotations_sub">Mostreu el text ressaltat, els comentaris i altres anotacions a les imatges exportades</string>
     <string name="pdf_system_print_sub">Obriu el diàleg d\'impressió del sistema per triar una impressora i revisar la disposició de les pàgines</string>
+    <string name="pdf_markup">Anotacions en PDF</string>
+    <string name="pdf_markup_sub">Dibuixa, ressalta text i afegeix formes o text a les pàgines del PDF</string>
+    <string name="search_keywords_pdf_markup">pdf marcatge anotació dibuixa ressaltat subratllat formes text</string>
+    <string name="pdf_highlight_text">Ressalta el text</string>
+    <string name="pdf_underline">Subratlla</string>
+    <string name="pdf_strikethrough">Ratlla</string>
+    <string name="pdf_highlight_text_sub">Ressalta paraules o arrossega el dit per marcar una àrea</string>
+    <string name="pdf_underline_sub">Subratlla paraules o dibuixa una línia a sota del text</string>
+    <string name="pdf_strikethrough_sub">Dibuixa una línia pel mig del text</string>
+    <string name="pdf_markup_text_sub">Toca per afegir o editar text i arrossega’l per moure’l</string>
 </resources>

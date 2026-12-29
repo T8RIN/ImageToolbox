@@ -20,7 +20,6 @@ package com.t8rin.imagetoolbox.feature.pdf_tools.presentation.preview
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import com.t8rin.imagetoolbox.core.resources.Icons
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -31,11 +30,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.t8rin.imagetoolbox.core.domain.model.MimeType
+import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.Search
 import com.t8rin.imagetoolbox.core.ui.utils.content_pickers.rememberFilePicker
 import com.t8rin.imagetoolbox.core.ui.utils.helper.ContextUtils.rememberFilename
-import com.t8rin.imagetoolbox.core.ui.utils.helper.ImageUtils.rememberPdfPages
 import com.t8rin.imagetoolbox.core.ui.utils.helper.isPortraitOrientationAsState
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedIconButton
 import com.t8rin.imagetoolbox.feature.pdf_tools.data.utils.canUseNewPdfFully
@@ -49,7 +48,8 @@ fun PreviewPdfToolContent(
 ) {
     val isPortrait by isPortraitOrientationAsState()
 
-    var isSearching by remember(component.uri) {
+    val previewUri = component.previewUri
+    var isSearching by remember(previewUri) {
         mutableStateOf(false)
     }
 
@@ -60,17 +60,17 @@ fun PreviewPdfToolContent(
             onSuccess = component::setUri
         ),
         isPickedAlready = component.initialUri != null,
-        canShowScreenData = component.uri != null,
-        title = component.uri?.let {
+        canShowScreenData = previewUri != null,
+        title = component.uri?.takeIf { previewUri != null }?.let {
             rememberFilename(it)
         }.orEmpty().ifEmpty { stringResource(R.string.preview_pdf) },
         actions = {},
-        forceImagePreviewToMax = component.uri != null,
+        forceImagePreviewToMax = previewUri != null,
         placeControlsSeparately = true,
         canShare = true,
         canSave = false,
         topAppBarPersistentActions = {
-            if (component.uri != null && canUseNewPdfFully()) {
+            if (canUseNewPdfFully()) {
                 EnhancedIconButton(
                     onClick = {
                         isSearching = !isSearching
@@ -85,12 +85,12 @@ fun PreviewPdfToolContent(
         },
         drawBottomShadow = !isSearching,
         controls = {
-            if (rememberPdfPages(component.uri).value > 0) {
+            if (previewUri != null) {
                 PdfViewer(
                     modifier = Modifier
                         .fillMaxSize()
                         .padding(bottom = if (isPortrait) 104.dp else 0.dp),
-                    uri = component.uri,
+                    uri = previewUri,
                     contentPadding = PaddingValues(),
                     isSearching = isSearching
                 )

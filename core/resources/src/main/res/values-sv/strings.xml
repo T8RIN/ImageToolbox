@@ -11208,4 +11208,14 @@
     <string name="pdf_lossless_sub">Minska PDF-filens storlek utan att komprimera om bilderna</string>
     <string name="pdf_include_annotations_sub">Visa markeringar, kommentarer och andra anteckningar på exporterade bilder</string>
     <string name="pdf_system_print_sub">Öppna systemets utskriftsdialog för att välja skrivare och kontrollera layouten</string>
+    <string name="pdf_markup">Anteckna i PDF</string>
+    <string name="pdf_markup_sub">Rita på PDF-sidor, markera text och lägg till former eller text</string>
+    <string name="search_keywords_pdf_markup">pdf markering annotera rita markera understryka former text</string>
+    <string name="pdf_highlight_text">Färgmarkera text</string>
+    <string name="pdf_underline">Stryk under</string>
+    <string name="pdf_strikethrough">Stryk över</string>
+    <string name="pdf_highlight_text_sub">Färgmarkera ord eller dra för att markera ett område</string>
+    <string name="pdf_underline_sub">Stryk under ord eller rita en linje under texten</string>
+    <string name="pdf_strikethrough_sub">Rita ett streck genom mitten av texten</string>
+    <string name="pdf_markup_text_sub">Tryck för att lägga till eller redigera text och dra för att flytta den</string>
 </resources>

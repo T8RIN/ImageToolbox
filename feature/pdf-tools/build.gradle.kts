@@ -25,6 +25,7 @@ plugins {
 android.namespace = "com.t8rin.imagetoolbox.feature.pdf_tools"
 
 dependencies {
+    implementation(projects.feature.draw)
     implementation(projects.lib.archive)
     implementation(projects.lib.exif)
     implementation(projects.lib.opencvTools)

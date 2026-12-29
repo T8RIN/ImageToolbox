@@ -11209,4 +11209,14 @@
     <string name="pdf_lossless_sub">Zmniejsz rozmiar pliku PDF bez ponownej kompresji obrazów</string>
     <string name="pdf_include_annotations_sub">Pokaż wyróżnienia tekstu, komentarze i inne adnotacje na eksportowanych obrazach</string>
     <string name="pdf_system_print_sub">Otwórz systemowe okno drukowania, aby wybrać drukarkę i sprawdzić układ stron</string>
+    <string name="pdf_markup">Adnotacje w PDF</string>
+    <string name="pdf_markup_sub">Rysuj, wyróżniaj tekst i dodawaj kształty lub tekst na stronach PDF</string>
+    <string name="search_keywords_pdf_markup">pdf adnotacje rysowanie wyróżnianie podkreślanie kształty tekst</string>
+    <string name="pdf_highlight_text">Wyróżnij tekst</string>
+    <string name="pdf_underline">Podkreśl</string>
+    <string name="pdf_strikethrough">Przekreśl</string>
+    <string name="pdf_highlight_text_sub">Wyróżnij słowa lub przeciągnij palcem, aby zaznaczyć obszar</string>
+    <string name="pdf_underline_sub">Podkreśl słowa lub narysuj linię pod tekstem</string>
+    <string name="pdf_strikethrough_sub">Narysuj linię przez środek tekstu</string>
+    <string name="pdf_markup_text_sub">Dotknij, aby dodać lub edytować tekst. Aby go przenieść, przeciągnij palcem</string>
 </resources>

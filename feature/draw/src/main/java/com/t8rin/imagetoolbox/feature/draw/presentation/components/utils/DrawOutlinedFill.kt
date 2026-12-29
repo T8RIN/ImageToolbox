@@ -26,7 +26,7 @@ import com.t8rin.imagetoolbox.core.data.image.utils.createShader
 import com.t8rin.imagetoolbox.feature.draw.domain.DrawPathMode
 import kotlin.math.roundToInt
 
-internal fun Canvas.drawOutlinedFill(
+fun Canvas.drawOutlinedFill(
     path: Path,
     strokePaint: Paint,
     mode: DrawPathMode.Outlined,

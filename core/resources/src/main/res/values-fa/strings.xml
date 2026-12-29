@@ -11209,4 +11209,14 @@
     <string name="pdf_lossless_sub">حجم فایل PDF را بدون فشرده‌سازی دوبارهٔ تصاویر کاهش دهید</string>
     <string name="pdf_include_annotations_sub">متن‌های برجسته‌شده، نظرات و سایر حاشیه‌نویسی‌ها را روی تصاویر خروجی نشان دهید</string>
     <string name="pdf_system_print_sub">برای انتخاب چاپگر و بررسی چیدمان صفحه، پنجرهٔ چاپ سیستم را باز کنید</string>
+    <string name="pdf_markup">حاشیه‌نویسی PDF</string>
+    <string name="pdf_markup_sub">روی صفحات PDF نقاشی بکشید، متن را برجسته کنید و شکل یا متن اضافه کنید</string>
+    <string name="search_keywords_pdf_markup">pdf نشانه‌گذاری حاشیه‌نویسی نقاشی برجسته‌سازی زیرخط شکل متن</string>
+    <string name="pdf_highlight_text">برجسته کردن متن</string>
+    <string name="pdf_underline">زیرخط</string>
+    <string name="pdf_strikethrough">خط زدن متن</string>
+    <string name="pdf_highlight_text_sub">کلمات را برجسته کنید یا با کشیدن انگشت، ناحیه‌ای را مشخص کنید</string>
+    <string name="pdf_underline_sub">زیر کلمات خط بکشید یا زیر متن یک خط بکشید</string>
+    <string name="pdf_strikethrough_sub">یک خط از وسط متن بکشید</string>
+    <string name="pdf_markup_text_sub">برای افزودن یا ویرایش متن ضربه بزنید و برای جابه‌جایی آن را بکشید</string>
 </resources>

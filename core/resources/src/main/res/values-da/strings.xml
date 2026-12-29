@@ -11209,4 +11209,14 @@
     <string name="pdf_lossless_sub">Reducer PDF-størrelsen uden at komprimere billeder igen</string>
     <string name="pdf_include_annotations_sub">Vis fremhævninger, kommentarer og andre anmærkninger på eksporterede billeder</string>
     <string name="pdf_system_print_sub">Åbn systemets udskriftsdialog for at vælge en printer og kontrollere layoutet</string>
+    <string name="pdf_markup">PDF-markering</string>
+    <string name="pdf_markup_sub">Tegn, fremhæv tekst og tilføj figurer eller tekst til PDF-sider</string>
+    <string name="search_keywords_pdf_markup">pdf markering anmærkninger tegn fremhæv understreg figurer tekst</string>
+    <string name="pdf_highlight_text">Fremhæv tekst</string>
+    <string name="pdf_underline">Understreg</string>
+    <string name="pdf_strikethrough">Gennemstreg</string>
+    <string name="pdf_highlight_text_sub">Fremhæv ord, eller træk for at markere et område</string>
+    <string name="pdf_underline_sub">Understreg ord, eller tegn en streg under teksten</string>
+    <string name="pdf_strikethrough_sub">Tegn en streg gennem midten af teksten</string>
+    <string name="pdf_markup_text_sub">Tryk for at tilføje eller redigere tekst, og træk i teksten for at flytte den</string>
 </resources>

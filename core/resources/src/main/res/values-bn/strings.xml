@@ -11207,4 +11207,14 @@
     <string name="pdf_lossless_sub">ছবিগুলো আবার সংকুচিত না করে PDF ফাইলের আকার কমান</string>
     <string name="pdf_include_annotations_sub">এক্সপোর্ট করা ছবিগুলিতে হাইলাইট, মন্তব্য এবং অন্যান্য টীকা দেখান</string>
     <string name="pdf_system_print_sub">প্রিন্টার বেছে নিতে ও পৃষ্ঠার বিন্যাস দেখতে সিস্টেমের প্রিন্ট ডায়ালগ খুলুন</string>
+    <string name="pdf_markup">পিডিএফ মার্কআপ</string>
+    <string name="pdf_markup_sub">আঁকুন, লেখা হাইলাইট করুন এবং পিডিএফের পৃষ্ঠায় আকৃতি বা লেখা যোগ করুন</string>
+    <string name="search_keywords_pdf_markup">pdf পিডিএফ মার্কআপ টীকা আঁকা হাইলাইট আন্ডারলাইন আকৃতি লেখা</string>
+    <string name="pdf_highlight_text">লেখা হাইলাইট করুন</string>
+    <string name="pdf_underline">আন্ডারলাইন করুন</string>
+    <string name="pdf_strikethrough">লেখার মাঝ বরাবর দাগ দিন</string>
+    <string name="pdf_highlight_text_sub">শব্দ হাইলাইট করুন বা কোনো অংশ চিহ্নিত করতে আঙুল টানুন</string>
+    <string name="pdf_underline_sub">শব্দের নিচে দাগ দিন বা লেখার নিচে একটি রেখা আঁকুন</string>
+    <string name="pdf_strikethrough_sub">লেখার মাঝ বরাবর একটি রেখা আঁকুন</string>
+    <string name="pdf_markup_text_sub">লেখা যোগ বা সম্পাদনা করতে ট্যাপ করুন এবং সরাতে টেনে নিন</string>
 </resources>

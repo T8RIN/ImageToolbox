@@ -11210,4 +11210,14 @@
     <string name="pdf_lossless_sub">Reduceți dimensiunea fișierului PDF fără a recomprima imaginile</string>
     <string name="pdf_include_annotations_sub">Afișați evidențieri, comentarii și alte adnotări pe imaginile exportate</string>
     <string name="pdf_system_print_sub">Deschideți fereastra de imprimare a sistemului pentru a alege o imprimantă și a verifica așezarea în pagină</string>
+    <string name="pdf_markup">Adnotare PDF</string>
+    <string name="pdf_markup_sub">Desenați, evidențiați text și adăugați forme sau text în paginile PDF</string>
+    <string name="search_keywords_pdf_markup">pdf marcaje adnotare desen evidențiere subliniere forme text</string>
+    <string name="pdf_highlight_text">Evidențiați textul</string>
+    <string name="pdf_underline">Subliniați</string>
+    <string name="pdf_strikethrough">Text tăiat</string>
+    <string name="pdf_highlight_text_sub">Evidențiați cuvinte sau trageți pentru a marca o zonă</string>
+    <string name="pdf_underline_sub">Subliniați cuvintele sau trageți o linie sub text</string>
+    <string name="pdf_strikethrough_sub">Desenați o linie prin mijlocul textului</string>
+    <string name="pdf_markup_text_sub">Atingeți pentru a adăuga sau edita text și trageți pentru a-l muta</string>
 </resources>

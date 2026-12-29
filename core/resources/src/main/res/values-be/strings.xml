@@ -11211,4 +11211,14 @@
     <string name="pdf_lossless_sub">Паменшыце памер PDF без паўторнага сціскання выяў</string>
     <string name="pdf_include_annotations_sub">Паказвайце вылучэнні, каментарыі і іншыя пазнакі на экспартаваных выявах</string>
     <string name="pdf_system_print_sub">Адкрыйце сістэмнае акно друку, каб выбраць прынтар і праверыць макет</string>
+    <string name="pdf_markup">Разметка PDF</string>
+    <string name="pdf_markup_sub">Малюйце, вылучайце тэкст і дадавайце фігуры або тэкст на старонкі PDF</string>
+    <string name="search_keywords_pdf_markup">pdf разметка анатацыі маляваць вылучыць падкрэсліць фігуры тэкст</string>
+    <string name="pdf_highlight_text">Вылучыць тэкст</string>
+    <string name="pdf_underline">Падкрэсліць</string>
+    <string name="pdf_strikethrough">Закрэсліць</string>
+    <string name="pdf_highlight_text_sub">Вылучыце словы або правядзіце пальцам па патрэбнай вобласці</string>
+    <string name="pdf_underline_sub">Падкрэсліце словы або правядзіце лінію пад тэкстам</string>
+    <string name="pdf_strikethrough_sub">Правядзіце лінію праз сярэдзіну тэксту</string>
+    <string name="pdf_markup_text_sub">Націсніце, каб дадаць або змяніць тэкст. Перацягніце яго, каб перамясціць</string>
 </resources>

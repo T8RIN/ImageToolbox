@@ -11213,4 +11213,14 @@
     <string name="pdf_lossless_sub">قلّل حجم ملف PDF دون إعادة ضغط الصور</string>
     <string name="pdf_include_annotations_sub">أظهر النص المميز والتعليقات والشروح الأخرى على الصور المصدّرة</string>
     <string name="pdf_system_print_sub">افتح نافذة الطباعة في النظام لاختيار طابعة ومراجعة تخطيط الصفحة</string>
+    <string name="pdf_markup">إضافة شروح إلى PDF</string>
+    <string name="pdf_markup_sub">ارسم وميّز النص وأضف أشكالًا أو نصوصًا إلى صفحات PDF</string>
+    <string name="search_keywords_pdf_markup">pdf شروح تعليق رسم تمييز تسطير أشكال نص</string>
+    <string name="pdf_highlight_text">تمييز النص</string>
+    <string name="pdf_underline">تسطير</string>
+    <string name="pdf_strikethrough">شطب النص</string>
+    <string name="pdf_highlight_text_sub">ميّز الكلمات أو اسحب لتحديد منطقة</string>
+    <string name="pdf_underline_sub">ضع خطًا تحت الكلمات أو ارسم خطًا أسفل النص</string>
+    <string name="pdf_strikethrough_sub">ارسم خطًا في منتصف النص</string>
+    <string name="pdf_markup_text_sub">انقر لإضافة نص أو تحريره واسحبه لنقله</string>
 </resources>

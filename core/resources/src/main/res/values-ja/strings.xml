@@ -11206,4 +11206,14 @@
     <string name="pdf_lossless_sub">画像を再圧縮せずに PDF のファイルサイズを小さくします</string>
     <string name="pdf_include_annotations_sub">書き出した画像にハイライトやコメントなどの注釈を表示します</string>
     <string name="pdf_system_print_sub">システムの印刷画面を開いてプリンターを選択し、レイアウトを確認します</string>
+    <string name="pdf_markup">PDF マークアップ</string>
+    <string name="pdf_markup_sub">PDF のページに絵を描いたり、テキストを強調表示したり、図形やテキストを追加したりできます</string>
+    <string name="search_keywords_pdf_markup">PDF マークアップ 注釈を付ける 描画 ハイライト 下線 図形 テキスト</string>
+    <string name="pdf_highlight_text">テキストを強調表示する</string>
+    <string name="pdf_underline">下線</string>
+    <string name="pdf_strikethrough">取り消し線</string>
+    <string name="pdf_highlight_text_sub">単語を強調表示するか、ドラッグして領域をマークします</string>
+    <string name="pdf_underline_sub">単語に下線を付けるか、テキストの下に線を引きます</string>
+    <string name="pdf_strikethrough_sub">テキストの中央に取り消し線を引きます</string>
+    <string name="pdf_markup_text_sub">タップしてテキストを追加または編集し、ドラッグして移動します</string>
 </resources>

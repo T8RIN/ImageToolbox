@@ -11210,4 +11210,14 @@
     <string name="pdf_lossless_sub">הקטן את קובץ ה-PDF בלי לדחוס שוב את התמונות</string>
     <string name="pdf_include_annotations_sub">הצג הדגשות, הערות וסימונים אחרים בתמונות המיוצאות</string>
     <string name="pdf_system_print_sub">פתח את חלון ההדפסה של המערכת כדי לבחור מדפסת ולבדוק את פריסת העמודים</string>
+    <string name="pdf_markup">סימון במסמך PDF</string>
+    <string name="pdf_markup_sub">צייר, הדגש טקסט והוסף צורות או טקסט לדפי PDF</string>
+    <string name="search_keywords_pdf_markup">pdf סימון הערות ציור הדגשה קו תחתון צורות טקסט</string>
+    <string name="pdf_highlight_text">הדגש טקסט</string>
+    <string name="pdf_underline">קו תחתון</string>
+    <string name="pdf_strikethrough">קו חוצה</string>
+    <string name="pdf_highlight_text_sub">הדגש מילים או גרור כדי לסמן אזור</string>
+    <string name="pdf_underline_sub">מתח קו מתחת למילים או צייר קו מתחת לטקסט</string>
+    <string name="pdf_strikethrough_sub">צייר קו באמצע הטקסט</string>
+    <string name="pdf_markup_text_sub">הקש כדי להוסיף או לערוך טקסט וגרור כדי להזיז אותו</string>
 </resources>

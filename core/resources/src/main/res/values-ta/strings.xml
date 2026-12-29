@@ -11209,4 +11209,14 @@
     <string name="pdf_lossless_sub">படங்களை மீண்டும் சுருக்காமல் PDF அளவைக் குறைக்கவும்</string>
     <string name="pdf_include_annotations_sub">ஏற்றுமதி செய்த படங்களில் முன்னிலைப்படுத்திய உரை, கருத்துகள் மற்றும் பிற சிறுகுறிப்புகளைக் காட்டவும்</string>
     <string name="pdf_system_print_sub">அச்சுப்பொறியைத் தேர்ந்தெடுத்து பக்க அமைப்பைச் சரிபார்க்க, கணினியின் அச்சுச் சாளரத்தைத் திறக்கவும்</string>
+    <string name="pdf_markup">PDF-இல் குறியிடுதல்</string>
+    <string name="pdf_markup_sub">PDF பக்கங்களில் வரையவும், உரையை முன்னிலைப்படுத்தவும், வடிவங்கள் அல்லது உரையைச் சேர்க்கவும்</string>
+    <string name="search_keywords_pdf_markup">pdf குறியிடுதல் சிறுகுறிப்பு வரைதல் முன்னிலைப்படுத்துதல் அடிக்கோடு வடிவங்கள் உரை</string>
+    <string name="pdf_highlight_text">உரையை முன்னிலைப்படுத்தவும்</string>
+    <string name="pdf_underline">அடிக்கோடிடவும்</string>
+    <string name="pdf_strikethrough">உரையின் நடுவே கோடிடவும்</string>
+    <string name="pdf_highlight_text_sub">சொற்களை முன்னிலைப்படுத்தவும் அல்லது ஒரு பகுதியைக் குறிக்க விரலை இழுக்கவும்</string>
+    <string name="pdf_underline_sub">சொற்களை அடிக்கோடிடவும் அல்லது உரைக்குக் கீழே கோடு வரையவும்</string>
+    <string name="pdf_strikethrough_sub">உரையின் நடுவே ஒரு கோடு வரையவும்</string>
+    <string name="pdf_markup_text_sub">உரையைச் சேர்க்க அல்லது திருத்தத் தட்டவும். நகர்த்துவதற்கு அதை இழுக்கவும்</string>
 </resources>

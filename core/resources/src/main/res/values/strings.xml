@@ -11256,4 +11256,14 @@
     <string name="pdf_lossless_sub">Reduce the PDF size without recompressing images</string>
     <string name="pdf_include_annotations_sub">Show highlights, comments and other annotations on exported images</string>
     <string name="pdf_system_print_sub">Open the system print dialog to choose a printer and review the layout</string>
+    <string name="pdf_markup">PDF Markup</string>
+    <string name="pdf_markup_sub">Draw, highlight text and add shapes or text to PDF pages</string>
+    <string name="search_keywords_pdf_markup">pdf markup annotate draw highlight underline shapes text</string>
+    <string name="pdf_highlight_text">Highlight text</string>
+    <string name="pdf_underline">Underline</string>
+    <string name="pdf_strikethrough">Strikethrough</string>
+    <string name="pdf_highlight_text_sub">Highlight words or drag to mark an area</string>
+    <string name="pdf_underline_sub">Underline words or draw a line below text</string>
+    <string name="pdf_strikethrough_sub">Draw a line through the middle of the text</string>
+    <string name="pdf_markup_text_sub">Tap to add or edit text and drag to move it</string>
 </resources>
