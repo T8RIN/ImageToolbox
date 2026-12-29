@@ -21,6 +21,7 @@ import android.os.Build
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.updateTransition
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
@@ -28,15 +29,17 @@ import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
@@ -133,7 +136,7 @@ internal fun AppIconSettingItem(
     )
 
     var isSearching by rememberSaveable(showPickerSheet) { mutableStateOf(false) }
-    var searchQuery by rememberSaveable(isSearching) { mutableStateOf("") }
+    var searchQuery by rememberSaveable(showPickerSheet) { mutableStateOf("") }
 
     EnhancedModalBottomSheet(
         visible = showPickerSheet,
@@ -194,7 +197,10 @@ internal fun AppIconSettingItem(
                                 .padding(16.dp)
                         )
                         EnhancedIconButton(
-                            onClick = { isSearching = true },
+                            onClick = {
+                                searchQuery = ""
+                                isSearching = true
+                            },
                             containerColor = MaterialTheme.colorScheme.tertiaryContainer
                         ) {
                             Icon(
@@ -280,120 +286,147 @@ internal fun AppIconSettingItem(
         }
 
         val icons = if (selectedTab == 0) AppIcon.entries else favoriteIcons
-        val keyword = searchQuery.trim()
-        val filteredIcons = if (keyword.isEmpty()) icons else {
+        val keyword = if (isSearching) searchQuery.trim() else ""
+
+        val filteredIcons = if (isSearching) {
             val titles = remember(LocalConfiguration.current) {
-                AppIcon.entries.associateWith {
-                    "${appContext.getString(it.title)} ${appContext.getStringEnglish(it.title)}"
+                AppIcon.entries.associateWith { icon ->
+                    val title = appContext.getString(icon.title)
+                    val english = appContext.getStringEnglish(icon.title)
+                    "$title $english"
                 }
             }
             remember(icons, keyword, titles) {
-                icons.filter { titles.getValue(it).contains(keyword, ignoreCase = true) }
+                if (keyword.isEmpty()) icons
+                else icons.filter { titles.getValue(it).contains(keyword, ignoreCase = true) }
             }
-        }
+        } else icons
 
-        Box {
-            LazyVerticalGrid(
-                columns = GridCells.Adaptive(68.dp),
-                state = rememberLazyGridState(initialFirstVisibleItemIndex = value.ordinal),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .animateContentSizeNoClip(),
-                verticalArrangement = Arrangement.spacedBy(6.dp),
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-                contentPadding = PaddingValues(16.dp),
-                flingBehavior = enhancedFlingBehavior()
-            ) {
-                items(
-                    items = filteredIcons,
-                    key = AppIcon::name
-                ) { icon ->
-                    val selected = icon == value
+        val gridState = rememberLazyGridState(initialFirstVisibleItemIndex = value.ordinal)
+        val themeTransition = updateTransition(themed)
+        val opaque = MaterialTheme.colorScheme.surface.alpha == 1f
 
-                    Box(
-                        modifier = Modifier
-                            .container(
-                                color = selectableContainerColor(selected),
-                                borderColor = selectableContainerBorderColor(selected),
-                                resultPadding = 0.dp
-                            )
-                            .hapticsCombinedClickable(
-                                onClick = { onValueChange(icon) },
-                                onLongClick = {
-                                    scope.launch { interactor.toggleFavoriteAppIcon(icon) }
-                                }
-                            )
-                            .animateItem(),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Column(
-                            modifier = Modifier.padding(8.dp),
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.spacedBy(4.dp)
+        BoxWithConstraints {
+            AnimatedContent(
+                targetState = filteredIcons to keyword.isNotEmpty(),
+                contentKey = { [entries, searching] -> if (entries.isEmpty()) searching else null },
+                modifier = Modifier.animateContentSizeNoClip()
+            ) { [entries, searching] ->
+                LazyVerticalGrid(
+                    columns = GridCells.Adaptive(68.dp),
+                    state = gridState,
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    contentPadding = PaddingValues(16.dp),
+                    flingBehavior = enhancedFlingBehavior()
+                ) {
+                    if (entries.isEmpty()) {
+                        item(
+                            span = {
+                                GridItemSpan(maxCurrentLineSpan)
+                            },
+                            key = "EMPTY"
                         ) {
-                            AnimatedContent(targetState = themed) { isThemed ->
-                                AppIconPreview(
-                                    icon = icon,
-                                    size = 48.dp,
-                                    shape = AppIconShape,
-                                    themed = isThemed
+                            Column(
+                                modifier = Modifier
+                                    .animateItem()
+                                    .fillMaxWidth()
+                                    .heightIn(
+                                        min = maxHeight / 2,
+                                        max = maxHeight
+                                    )
+                                    .padding(24.dp),
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                verticalArrangement = Arrangement.spacedBy(
+                                    space = 8.dp,
+                                    alignment = Alignment.CenterVertically
+                                )
+                            ) {
+                                Text(
+                                    text = stringResource(
+                                        if (searching) R.string.nothing_found_by_search
+                                        else R.string.app_icon_favorites_hint
+                                    ),
+                                    fontSize = 18.sp,
+                                    textAlign = TextAlign.Center
+                                )
+                                Icon(
+                                    imageVector = if (searching) Icons.Outlined.SearchOff else Icons.Outlined.Bookmark,
+                                    contentDescription = null,
+                                    modifier = Modifier.size(140.dp)
                                 )
                             }
-                            Text(
-                                text = stringResource(icon.title),
-                                style = MaterialTheme.typography.labelSmall,
-                                fontSize = 9.sp,
-                                lineHeight = 14.sp,
-                                maxLines = 1,
-                                modifier = Modifier.marquee()
-                            )
-                        }
-                        BoxAnimatedVisibility(
-                            visible = icon.name in favorites,
-                            modifier = Modifier
-                                .align(Alignment.TopEnd)
-                                .padding(4.dp)
-                        ) {
-                            Icon(
-                                imageVector = Icons.Rounded.Bookmark,
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.onTertiaryContainer,
-                                modifier = Modifier
-                                    .size(20.dp)
-                                    .background(
-                                        color = MaterialTheme.colorScheme.tertiaryContainer,
-                                        shape = CircleShape
-                                    )
-                                    .padding(3.dp)
-                            )
                         }
                     }
-                }
-            }
+                    items(
+                        items = entries,
+                        key = AppIcon::name
+                    ) { icon ->
+                        val selected = icon == value
+                        val color = selectableContainerColor(selected)
 
-            BoxAnimatedVisibility(visible = filteredIcons.isEmpty()) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .fillMaxHeight(0.5f)
-                        .padding(24.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterVertically)
-                ) {
-                    Text(
-                        text = stringResource(
-                            if (keyword.isEmpty()) R.string.app_icon_favorites_hint
-                            else R.string.nothing_found_by_search
-                        ),
-                        fontSize = 18.sp,
-                        textAlign = TextAlign.Center
-                    )
-                    Icon(
-                        imageVector = if (keyword.isEmpty()) Icons.Outlined.Bookmark
-                        else Icons.Outlined.SearchOff,
-                        contentDescription = null,
-                        modifier = Modifier.size(140.dp)
-                    )
+                        Box(
+                            modifier = Modifier
+                                .container(
+                                    color = color,
+                                    borderColor = selectableContainerBorderColor(selected),
+                                    resultPadding = 0.dp
+                                )
+                                .hapticsCombinedClickable(
+                                    onClick = { onValueChange(icon) },
+                                    onLongClick = {
+                                        scope.launch { interactor.toggleFavoriteAppIcon(icon) }
+                                    }
+                                )
+                                .animateItem(),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Column(
+                                modifier = Modifier.padding(8.dp),
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                verticalArrangement = Arrangement.spacedBy(4.dp)
+                            ) {
+                                themeTransition.AnimatedContent { isThemed ->
+                                    AppIconPreview(
+                                        icon = icon,
+                                        size = 48.dp,
+                                        shape = AppIconShape,
+                                        themed = isThemed
+                                    )
+                                }
+                                Text(
+                                    text = stringResource(icon.title),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    fontSize = 9.sp,
+                                    lineHeight = 14.sp,
+                                    maxLines = 1,
+                                    modifier = Modifier.marquee(
+                                        edgesColor = if (opaque) color else Color.Unspecified
+                                    )
+                                )
+                            }
+                            BoxAnimatedVisibility(
+                                visible = icon.name in favorites,
+                                modifier = Modifier
+                                    .align(Alignment.TopEnd)
+                                    .padding(4.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Rounded.Bookmark,
+                                    contentDescription = null,
+                                    tint = MaterialTheme.colorScheme.onTertiaryContainer,
+                                    modifier = Modifier
+                                        .size(20.dp)
+                                        .background(
+                                            color = MaterialTheme.colorScheme.tertiaryContainer,
+                                            shape = CircleShape
+                                        )
+                                        .padding(3.dp)
+                                )
+                            }
+                        }
+                    }
                 }
             }
 

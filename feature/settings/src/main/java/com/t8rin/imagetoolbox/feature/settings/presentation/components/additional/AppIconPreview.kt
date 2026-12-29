@@ -18,6 +18,7 @@
 package com.t8rin.imagetoolbox.feature.settings.presentation.components.additional
 
 import android.os.Build
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.requiredSize
@@ -29,14 +30,15 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.Dp
+import coil3.compose.AsyncImage
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.shapes.MaterialStarShape
 import com.t8rin.imagetoolbox.core.settings.domain.model.AppIcon
 import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
-import com.t8rin.imagetoolbox.core.ui.widget.image.Picture
 
 @Composable
 internal fun AppIconPreview(
@@ -59,15 +61,23 @@ internal fun AppIconPreview(
             .background(background),
         contentAlignment = Alignment.Center
     ) {
-        Picture(
-            model = drawable ?: painterResource(R.drawable.ic_launcher_foreground),
-            modifier = Modifier.requiredSize(size * 1.5f),
-            colorFilter = if (useThemed) {
-                ColorFilter.tint(colorResource(R.color.onPrimary))
-            } else null,
-            shimmerEnabled = false,
-            crossfadeEnabled = false,
-            showTransparencyChecker = false
-        )
+        val iconModifier = Modifier.requiredSize(size * 1.5f)
+        val tint = if (useThemed) ColorFilter.tint(colorResource(R.color.onPrimary)) else null
+        if (drawable == null) {
+            Image(
+                painter = painterResource(R.drawable.ic_launcher_foreground),
+                contentDescription = null,
+                modifier = iconModifier,
+                colorFilter = tint
+            )
+        } else {
+            AsyncImage(
+                model = drawable,
+                contentDescription = null,
+                modifier = iconModifier,
+                contentScale = ContentScale.Crop,
+                colorFilter = tint
+            )
+        }
     }
 }
