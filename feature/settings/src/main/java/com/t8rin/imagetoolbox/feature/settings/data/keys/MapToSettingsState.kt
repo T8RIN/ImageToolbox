@@ -182,6 +182,7 @@ internal fun Preferences.toSettingsState(
     iconShape = (this[ICON_SHAPE] ?: default.iconShape)?.takeIf { it >= 0 },
     appIcon = AppIcon.fromName(this[APP_ICON]) ?: default.appIcon,
     useThemedAppIcon = this[USE_THEMED_APP_ICON] ?: default.useThemedAppIcon,
+    favoriteAppIcons = this[FAVORITE_APP_ICONS] ?: default.favoriteAppIcons,
     useEmojiAsPrimaryColor = this[USE_EMOJI_AS_PRIMARY_COLOR]
         ?: default.useEmojiAsPrimaryColor,
     dragHandleWidth = this[DRAG_HANDLE_WIDTH] ?: default.dragHandleWidth,

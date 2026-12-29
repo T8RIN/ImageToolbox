@@ -480,6 +480,8 @@ fun SingleEditContent(
         onUpdateDrawLineStyle = component::updateDrawLineStyle,
         helperGridParams = component.helperGridParams,
         onUpdateHelperGridParams = component::updateHelperGridParams,
+        transparencyCheckerMode = component.transparencyCheckerMode,
+        onUpdateTransparencyCheckerMode = component::updateTransparencyCheckerMode,
         onRemovePath = component::removePath
     )
 
@@ -508,7 +510,9 @@ fun SingleEditContent(
         onUpdateDrawPathMode = component::updateDrawPathMode,
         autoBackgroundRemover = component.getBackgroundRemover(),
         helperGridParams = component.helperGridParams,
-        onUpdateHelperGridParams = component::updateHelperGridParams
+        onUpdateHelperGridParams = component::updateHelperGridParams,
+        transparencyCheckerMode = component.transparencyCheckerMode,
+        onUpdateTransparencyCheckerMode = component::updateTransparencyCheckerMode
     )
 
     ToneCurvesEditOption(

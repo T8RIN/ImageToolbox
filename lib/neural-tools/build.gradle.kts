@@ -27,6 +27,6 @@ dependencies {
     implementation(projects.core.utils)
     api(libs.toolbox.liteRt)
     implementation(libs.awxkee.aire)
-    implementation(libs.opencv)
+    implementation(libs.toolbox.openCv)
     implementation(libs.tesseract)
 }

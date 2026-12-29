@@ -21,5 +21,15 @@ import com.t8rin.imagetoolbox.core.domain.image.model.Preset
 
 data class PdfExtractPagesParams(
     val pages: List<Int>? = null,
-    val preset: Preset.Percentage = Preset.Original
+    val preset: Preset.Percentage = Preset.Original,
+    val mode: PdfPageRenderMode = PdfPageRenderMode.System,
+    val includeAnnotations: Boolean = true
 )
+
+enum class PdfPageRenderMode {
+    System,
+    Color,
+    Transparent,
+    Grayscale,
+    BlackAndWhite
+}

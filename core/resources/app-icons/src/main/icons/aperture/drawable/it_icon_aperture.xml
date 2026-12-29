@@ -1,0 +1,74 @@
+<!--
+  ~ ImageToolbox is an image editor for android
+  ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  ~
+  ~ You should have received a copy of the Apache License
+  ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
+  -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:pathData="M0 0H108V108H0Z"
+        android:fillColor="@color/it_aperture_background" />
+    <path
+        android:pathData="M76.96 34.08 84.32 56.15 110.1 133.4 149.81 70.48Z"
+        android:fillColor="@color/it_aperture_gradient_2" />
+    <path
+        android:pathData="M84.32 56.15 73.92 76.96 37.52 149.81 110.1 133.4Z"
+        android:fillColor="@color/it_aperture_gradient_3" />
+    <path
+        android:pathData="M73.92 76.96 51.85 84.32 -25.4 110.1 37.52 149.81Z"
+        android:fillColor="@color/it_aperture_gradient_4" />
+    <path
+        android:pathData="M51.85 84.32 31.04 73.92 -41.81 37.52 -25.4 110.1Z"
+        android:fillColor="@color/it_aperture_gradient_5" />
+    <path
+        android:pathData="M31.04 73.92 23.68 51.85 -2.1 -25.4 -41.81 37.52Z"
+        android:fillColor="@color/it_aperture_gradient_6" />
+    <path
+        android:pathData="M23.68 51.85 34.08 31.04 70.48 -41.81 -2.1 -25.4Z"
+        android:fillColor="@color/it_aperture_gradient_7" />
+    <path
+        android:pathData="M34.08 31.04 56.15 23.68 133.4 -2.1 70.48 -41.81Z"
+        android:fillColor="@color/it_aperture_gradient_8" />
+    <path
+        android:pathData="M56.15 23.68 76.96 34.08 149.81 70.48 133.4 -2.1Z"
+        android:fillColor="@color/it_aperture_gradient_9" />
+    <path
+        android:pathData="M84.32 56.15 110.1 133.4M73.92 76.96 37.52 149.81M51.85 84.32 -25.4 110.1M31.04 73.92 -41.81 37.52M23.68 51.85 -2.1 -25.4M34.08 31.04 70.48 -41.81M56.15 23.68 133.4 -2.1M76.96 34.08 149.81 70.48"
+        android:strokeColor="#101418"
+        android:strokeWidth="1.1"
+        android:strokeLineJoin="round"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M52.65 21.1a1.35 1.35 0 1 1 2.7 0a1.35 1.35 0 1 1 -2.7 0Z"
+        android:fillColor="#C9765C" />
+    <group
+        android:scaleX="0.8"
+        android:scaleY="0.8"
+        android:translateX="12"
+        android:translateY="11">
+        <path
+            android:fillColor="#E1E7E5"
+            android:fillType="evenOdd"
+            android:pathData="@string/it_logo_pencil" />
+        <path
+            android:fillColor="#E1E7E5"
+            android:pathData="@string/it_logo_frame" />
+        <path
+            android:fillColor="#E1E7E5"
+            android:pathData="@string/it_logo_sun" />
+    </group>
+</vector>

@@ -22,6 +22,7 @@ import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
 import androidx.core.graphics.createBitmap
+import androidx.core.graphics.get
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.t8rin.gif_converter.GifDecoder
 import com.t8rin.imagetoolbox.feature.compare.domain.CompareAnimationParams
@@ -110,23 +111,25 @@ class CompareAnimationRendererTest {
                 assertEquals(params.frames().size, total)
                 completedFrames = done
             }
-            val decoder = GifDecoder().apply { read(output.toByteArray()) }
-            assertEquals(params.frames().size, decoder.frameCount)
-            var duration = 0
-            var sawBefore = false
-            var sawAfter = false
-            repeat(decoder.frameCount) {
-                decoder.advance()
-                duration += decoder.nextDelay
-                val frame = requireNotNull(decoder.nextFrame)
-                assertEquals(renderer.width, frame.width)
-                assertEquals(renderer.height, frame.height)
-                val color = frame.getPixel(100, 50)
-                sawBefore = sawBefore || color == Color.RED
-                sawAfter = sawAfter || color == Color.BLUE
+            GifDecoder().use { decoder ->
+                decoder.read(output.toByteArray())
+                assertEquals(params.frames().size, decoder.frameCount)
+                var duration = 0
+                var sawBefore = false
+                var sawAfter = false
+                repeat(decoder.frameCount) {
+                    decoder.advance()
+                    duration += decoder.nextDelay
+                    val frame = requireNotNull(decoder.nextFrame)
+                    assertEquals(renderer.width, frame.width)
+                    assertEquals(renderer.height, frame.height)
+                    val color = frame[100, 50]
+                    sawBefore = sawBefore || color == Color.RED
+                    sawAfter = sawAfter || color == Color.BLUE
+                }
+                assertEquals(params.durationMillis, duration)
+                assertTrue(sawBefore && sawAfter)
             }
-            assertEquals(params.durationMillis, duration)
-            assertTrue(sawBefore && sawAfter)
         }
     }
 
@@ -164,23 +167,25 @@ class CompareAnimationRendererTest {
                 )
                 val output = ByteArrayOutputStream()
                 renderer.writeGif(output, params) { _, _ -> }
-                val decoder = GifDecoder().apply { read(output.toByteArray()) }
-                assertEquals(params.frames().size, decoder.frameCount)
-                params.frames().forEachIndexed { index, animationFrame ->
-                    decoder.advance()
-                    val frame = requireNotNull(decoder.nextFrame)
-                    renderer.draw(Canvas(expected), animationFrame.position, params)
-                    for (y in 0 until expected.height step 4) {
-                        for (x in 0 until expected.width step 4) {
-                            val reference = expected.getPixel(x, y)
-                            val actual = frame.getPixel(x, y)
-                            assertSimilarColor(
-                                expected = reference,
-                                actual = actual,
-                                message = "Frame $index at ($x, $y), vertical=$vertical, labels=$labels",
-                                // GIF quantization also changes the antialiased label colors.
-                                tolerance = if (labels) 32 else 12
-                            )
+                GifDecoder().use { decoder ->
+                    decoder.read(output.toByteArray())
+                    assertEquals(params.frames().size, decoder.frameCount)
+                    params.frames().forEachIndexed { index, animationFrame ->
+                        decoder.advance()
+                        val frame = requireNotNull(decoder.nextFrame)
+                        renderer.draw(Canvas(expected), animationFrame.position, params)
+                        for (y in 0 until expected.height step 4) {
+                            for (x in 0 until expected.width step 4) {
+                                val reference = expected[x, y]
+                                val actual = frame[x, y]
+                                assertSimilarColor(
+                                    expected = reference,
+                                    actual = actual,
+                                    message = "Frame $index at ($x, $y), vertical=$vertical, labels=$labels",
+                                    // GIF quantization also changes the antialiased label colors.
+                                    tolerance = if (labels) 32 else 12
+                                )
+                            }
                         }
                     }
                 }
@@ -238,25 +243,27 @@ class CompareAnimationRendererTest {
             val output = ByteArrayOutputStream()
             CompareAnimationRenderer(images[0], images[1], width, height, "Before", "After")
                 .writeGif(output, params) { _, _ -> }
-            val decoder = GifDecoder().apply { read(output.toByteArray()) }
-            assertEquals(2048, width)
-            params.frames().forEach { animationFrame ->
-                decoder.advance()
-                val frame = requireNotNull(decoder.nextFrame)
-                assertEquals(width, frame.width)
-                assertEquals(height, frame.height)
-                if (animationFrame.durationMillis == 500) {
-                    val index = animationFrame.position.toInt()
-                    assertSimilarColor(colors[index], frame.getPixel(width / 2, 10))
-                    assertSimilarColor(
-                        colors[(index + 1) % 4],
-                        frame.getPixel(width / 2, height - 10)
-                    )
-                    assertSimilarColor(colors[(index + 2) % 4], frame.getPixel(10, height / 2))
-                    assertSimilarColor(
-                        colors[(index + 3) % 4],
-                        frame.getPixel(width - 10, height / 2)
-                    )
+            GifDecoder().use { decoder ->
+                decoder.read(output.toByteArray())
+                assertEquals(2048, width)
+                params.frames().forEach { animationFrame ->
+                    decoder.advance()
+                    val frame = requireNotNull(decoder.nextFrame)
+                    assertEquals(width, frame.width)
+                    assertEquals(height, frame.height)
+                    if (animationFrame.durationMillis == 500) {
+                        val index = animationFrame.position.toInt()
+                        assertSimilarColor(colors[index], frame[width / 2, 10])
+                        assertSimilarColor(
+                            colors[(index + 1) % 4],
+                            frame[width / 2, height - 10]
+                        )
+                        assertSimilarColor(colors[(index + 2) % 4], frame[10, height / 2])
+                        assertSimilarColor(
+                            colors[(index + 3) % 4],
+                            frame[width - 10, height / 2]
+                        )
+                    }
                 }
             }
         } finally {

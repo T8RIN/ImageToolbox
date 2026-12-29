@@ -1,0 +1,86 @@
+<!--
+  ~ ImageToolbox is an image editor for android
+  ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  ~
+  ~ You should have received a copy of the Apache License
+  ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
+  -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:pathData="M0 0H108V108H0Z"
+        android:fillColor="#F5F1E5" />
+    <path
+        android:pathData="M0 14Q23 3 33 15C47 6 70 18 57 29C44 44 18 29 24 49C13 66 11 55 0 64Z"
+        android:fillColor="@color/it_watercolors_gradient_1" />
+    <path
+        android:pathData="M56 15C75 17 93 8 94 20Q110 29 79 46C71 37 72 25 54 31Q53 23 42 24Q45 11 56 15Z"
+        android:fillColor="@color/it_watercolors_gradient_2" />
+    <path
+        android:pathData="M75 67C81 61 75 43 90 46Q110 39 108 63C96 63 96 89 80 89L47 96L34 79Q66 82 75 67Z"
+        android:fillColor="@color/it_watercolors_gradient_3" />
+    <path
+        android:pathData="M12 54C38 52 18 84 43 77Q62 76 62 92L45 108H0Z"
+        android:fillColor="@color/it_watercolors_gradient_4" />
+    <path
+        android:pathData="M11 23Q30 41 42 21Q38 37 28 35Q17 34 16 44Z"
+        android:fillColor="#D66B57" />
+    <path
+        android:pathData="M40 29Q62 8 78 27Q62 18 45 30Z"
+        android:fillColor="#E3A142" />
+    <path
+        android:pathData="M70 88Q76 63 94 59C86 62 82 94 70 88Z"
+        android:fillColor="#5885A6" />
+    <path
+        android:pathData="M29.2 41a1.8 1.8 0 1 1 3.6 0a1.8 1.8 0 1 1 -3.6 0ZM35 38a1 1 0 1 1 2 0a1 1 0 1 1 -2 0ZM27 47a1 1 0 1 1 2 0a1 1 0 1 1 -2 0ZM30.2 24a2.8 2.8 0 1 1 5.6 0a2.8 2.8 0 1 1 -5.6 0ZM39.2 17a1.8 1.8 0 1 1 3.6 0a1.8 1.8 0 1 1 -3.6 0ZM38 13a1 1 0 1 1 2 0a1 1 0 1 1 -2 0ZM77 35a2 2 0 1 1 4 0a2 2 0 1 1 -4 0ZM73.8 30a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1 -2.4 0Z"
+        android:fillColor="#C74F41" />
+    <path
+        android:pathData="M67.9 78a1.1 1.1 0 1 1 2.2 0a1.1 1.1 0 1 1 -2.2 0ZM62.8 85a2.2 2.2 0 1 1 4.4 0a2.2 2.2 0 1 1 -4.4 0ZM76.4 53a2.6 2.6 0 1 1 5.2 0a2.6 2.6 0 1 1 -5.2 0ZM82.5 42a1.5 1.5 0 1 1 3 0a1.5 1.5 0 1 1 -3 0ZM86 46a1 1 0 1 1 2 0a1 1 0 1 1 -2 0ZM89.7 50a3.3 3.3 0 1 1 6.6 0a3.3 3.3 0 1 1 -6.6 0ZM34.4 77a1.6 1.6 0 1 1 3.2 0a1.6 1.6 0 1 1 -3.2 0Z"
+        android:fillColor="#4A658C" />
+    <path
+        android:pathData="M20 95L48 81L63 79L55 84L25 102Z"
+        android:fillColor="#F9EBD7" />
+    <path
+        android:pathData="M12 102L46 80L49 85L16 108Z"
+        android:fillColor="#91452D" />
+    <path
+        android:pathData="M44 81L55 78L58 83L48 86Z"
+        android:fillColor="#AE816C" />
+    <path
+        android:pathData="M55 78C66 75 63 82 73 73Q70 83 57 83Z"
+        android:fillColor="#3E4E62" />
+    <path
+        android:pathData="M58 79Q61 79 66 79"
+        android:strokeColor="#9EBCDB"
+        android:strokeWidth="1.4"
+        android:strokeLineJoin="round"
+        android:strokeLineCap="round" />
+    <group
+        android:scaleX="0.8"
+        android:scaleY="0.8"
+        android:translateX="12"
+        android:translateY="11">
+        <path
+            android:fillColor="#273C55"
+            android:fillType="evenOdd"
+            android:pathData="@string/it_logo_pencil" />
+        <path
+            android:fillColor="#273C55"
+            android:pathData="@string/it_logo_frame" />
+        <path
+            android:fillColor="#273C55"
+            android:pathData="@string/it_logo_sun" />
+    </group>
+</vector>

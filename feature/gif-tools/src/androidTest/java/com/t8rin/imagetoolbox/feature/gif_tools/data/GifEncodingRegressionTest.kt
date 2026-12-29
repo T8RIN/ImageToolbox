@@ -20,6 +20,7 @@ package com.t8rin.imagetoolbox.feature.gif_tools.data
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Color
+import androidx.core.graphics.get
 import androidx.core.net.toUri
 import androidx.test.platform.app.InstrumentationRegistry
 import com.t8rin.awebp.decoder.AnimatedWebpDecoder
@@ -118,12 +119,14 @@ class GifEncodingRegressionTest {
             val params = GifParams.Default.copy(crossfadeCount = 6, dontStack = true)
             val output = converter().createGifFromImageUris(uris, params, { throw it }, {})!!
             assertEquals(3, decodes)
-            val decoder = GifDecoder().apply { read(read(output)) }
-            assertEquals(19, decoder.frameCount)
-            repeat(decoder.frameCount) {
-                decoder.advance()
-                assertNotNull(decoder.nextFrame)
-                assertEquals(80, decoder.nextDelay)
+            GifDecoder().use { decoder ->
+                decoder.read(read(output))
+                assertEquals(19, decoder.frameCount)
+                repeat(decoder.frameCount) {
+                    decoder.advance()
+                    assertNotNull(decoder.nextFrame)
+                    assertEquals(80, decoder.nextDelay)
+                }
             }
         } finally {
             files.forEach(File::delete)
@@ -143,15 +146,17 @@ class GifEncodingRegressionTest {
             }
             val params = GifParams.Default.copy(interpolateFrames = true)
             val output = converter().createGifFromImageUris(uris, params, { throw it }, {})!!
-            val decoder = GifDecoder().apply { read(read(output)) }
-            assertEquals(3, decodes)
-            assertEquals(5, decoder.frameCount)
-            for (delay in listOf(40, 40, 40, 50, 80)) {
-                decoder.advance()
-                val frame = requireNotNull(decoder.nextFrame)
-                assertEquals(64, frame.width)
-                assertEquals(48, frame.height)
-                assertEquals(delay, decoder.nextDelay)
+            GifDecoder().use { decoder ->
+                decoder.read(read(output))
+                assertEquals(3, decodes)
+                assertEquals(5, decoder.frameCount)
+                for (delay in listOf(40, 40, 40, 50, 80)) {
+                    decoder.advance()
+                    val frame = requireNotNull(decoder.nextFrame)
+                    assertEquals(64, frame.width)
+                    assertEquals(48, frame.height)
+                    assertEquals(delay, decoder.nextDelay)
+                }
             }
         } finally {
             files.forEach(File::delete)
@@ -179,19 +184,21 @@ class GifEncodingRegressionTest {
                 onFailure = { throw it },
                 onProgress = {}
             )!!
-            val decoder = GifDecoder().apply { read(read(result)) }
-            assertEquals(5, decoder.frameCount)
-            val midpoints = mutableListOf<IntArray>()
-            repeat(decoder.frameCount) { index ->
-                decoder.advance()
-                val frame = requireNotNull(decoder.nextFrame)
-                if (index == 1 || index == 3) {
-                    val pixels = IntArray(frame.width * frame.height)
-                    frame.getPixels(pixels, 0, frame.width, 0, 0, frame.width, frame.height)
-                    midpoints += pixels
+            GifDecoder().use { decoder ->
+                decoder.read(read(result))
+                assertEquals(5, decoder.frameCount)
+                val midpoints = mutableListOf<IntArray>()
+                repeat(decoder.frameCount) { index ->
+                    decoder.advance()
+                    val frame = requireNotNull(decoder.nextFrame)
+                    if (index == 1 || index == 3) {
+                        val pixels = IntArray(frame.width * frame.height)
+                        frame.getPixels(pixels, 0, frame.width, 0, 0, frame.width, frame.height)
+                        midpoints += pixels
+                    }
                 }
+                assertArrayEquals(midpoints.first(), midpoints.last())
             }
-            assertArrayEquals(midpoints.first(), midpoints.last())
         } finally {
             files.forEach(File::delete)
         }
@@ -229,20 +236,22 @@ class GifEncodingRegressionTest {
                 val ordered =
                     if (reverse) colors.indices.reversed().toList() else colors.indices.toList()
                 val indexes = if (boomerang) ordered + ordered.dropLast(1).reversed() else ordered
-                val decoder = GifDecoder().apply { read(read(output)) }
-                assertEquals(indexes.size * 2, decoder.frameCount)
-                repeat(2) { clip ->
-                    indexes.forEachIndexed { index, original ->
-                        decoder.advance()
-                        val bitmap = requireNotNull(decoder.nextFrame)
-                        assertEquals(
-                            colors[original],
-                            bitmap.getPixel(bitmap.width / 2, bitmap.height / 2)
-                        )
-                        assertEquals(
-                            100 + original * 20 + if (clip == 0 && index == indexes.lastIndex) 70 else 0,
-                            decoder.nextDelay
-                        )
+                GifDecoder().use { decoder ->
+                    decoder.read(read(output))
+                    assertEquals(indexes.size * 2, decoder.frameCount)
+                    repeat(2) { clip ->
+                        indexes.forEachIndexed { index, original ->
+                            decoder.advance()
+                            val bitmap = requireNotNull(decoder.nextFrame)
+                            assertEquals(
+                                colors[original],
+                                bitmap[bitmap.width / 2, bitmap.height / 2]
+                            )
+                            assertEquals(
+                                100 + original * 20 + if (clip == 0 && index == indexes.lastIndex) 70 else 0,
+                                decoder.nextDelay
+                            )
+                        }
                     }
                 }
             }

@@ -26,6 +26,7 @@ android.namespace = "com.t8rin.imagetoolbox.feature.pdf_tools"
 
 dependencies {
     implementation(projects.lib.archive)
+    implementation(projects.lib.exif)
     implementation(projects.lib.opencvTools)
     implementation(libs.androidx.pdf.viewer.fragment)
     implementation(libs.androidx.fragment.compose)

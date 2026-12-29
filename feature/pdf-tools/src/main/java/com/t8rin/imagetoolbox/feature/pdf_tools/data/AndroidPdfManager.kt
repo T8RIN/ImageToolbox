@@ -24,11 +24,9 @@ import androidx.core.net.toUri
 import com.awxkee.aire.Aire
 import com.t8rin.archive.ArchiveEngine
 import com.t8rin.archive.ArchivePath
-import com.t8rin.imagetoolbox.core.data.saving.io.ByteArrayReadable
 import com.t8rin.imagetoolbox.core.data.saving.io.StreamWriteable
 import com.t8rin.imagetoolbox.core.data.saving.io.UriReadable
 import com.t8rin.imagetoolbox.core.data.saving.io.shielded
-import com.t8rin.imagetoolbox.core.data.utils.computeFromReadable
 import com.t8rin.imagetoolbox.core.data.utils.outputStream
 import com.t8rin.imagetoolbox.core.domain.PDF
 import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
@@ -36,33 +34,40 @@ import com.t8rin.imagetoolbox.core.domain.image.ImageGetter
 import com.t8rin.imagetoolbox.core.domain.image.ImageShareProvider
 import com.t8rin.imagetoolbox.core.domain.image.model.ImageFormat
 import com.t8rin.imagetoolbox.core.domain.image.model.ImageInfo
-import com.t8rin.imagetoolbox.core.domain.model.HashingType
 import com.t8rin.imagetoolbox.core.domain.model.IntegerSize
 import com.t8rin.imagetoolbox.core.domain.model.Position
 import com.t8rin.imagetoolbox.core.domain.utils.timestamp
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.utils.createZip
+import com.t8rin.imagetoolbox.core.utils.fileSize
 import com.t8rin.imagetoolbox.core.utils.filename
 import com.t8rin.imagetoolbox.core.utils.getString
 import com.t8rin.imagetoolbox.core.utils.putEntry
 import com.t8rin.imagetoolbox.feature.pdf_tools.data.utils.BaseMemoryConfig
 import com.t8rin.imagetoolbox.feature.pdf_tools.data.utils.HocrWord
 import com.t8rin.imagetoolbox.feature.pdf_tools.data.utils.asXObject
+import com.t8rin.imagetoolbox.feature.pdf_tools.data.utils.compressImages
 import com.t8rin.imagetoolbox.feature.pdf_tools.data.utils.createPage
 import com.t8rin.imagetoolbox.feature.pdf_tools.data.utils.createPdf
 import com.t8rin.imagetoolbox.feature.pdf_tools.data.utils.crop
 import com.t8rin.imagetoolbox.feature.pdf_tools.data.utils.defaultFont
-import com.t8rin.imagetoolbox.feature.pdf_tools.data.utils.getAllImages
+import com.t8rin.imagetoolbox.feature.pdf_tools.data.utils.displaySize
+import com.t8rin.imagetoolbox.feature.pdf_tools.data.utils.extractImages
+import com.t8rin.imagetoolbox.feature.pdf_tools.data.utils.flattenAnnotations
+import com.t8rin.imagetoolbox.feature.pdf_tools.data.utils.flattenForms
 import com.t8rin.imagetoolbox.feature.pdf_tools.data.utils.getPageSafe
 import com.t8rin.imagetoolbox.feature.pdf_tools.data.utils.importPagesForCopy
 import com.t8rin.imagetoolbox.feature.pdf_tools.data.utils.importPagesForSplit
 import com.t8rin.imagetoolbox.feature.pdf_tools.data.utils.metadata
 import com.t8rin.imagetoolbox.feature.pdf_tools.data.utils.orAll
 import com.t8rin.imagetoolbox.feature.pdf_tools.data.utils.pageIndices
+import com.t8rin.imagetoolbox.feature.pdf_tools.data.utils.prepareForm
+import com.t8rin.imagetoolbox.feature.pdf_tools.data.utils.printPages
 import com.t8rin.imagetoolbox.feature.pdf_tools.data.utils.save
 import com.t8rin.imagetoolbox.feature.pdf_tools.data.utils.setAlpha
 import com.t8rin.imagetoolbox.feature.pdf_tools.data.utils.setColor
 import com.t8rin.imagetoolbox.feature.pdf_tools.data.utils.transformImages
+import com.t8rin.imagetoolbox.feature.pdf_tools.data.utils.useFlattenRenderer
 import com.t8rin.imagetoolbox.feature.pdf_tools.data.utils.writePage
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.PdfHelper
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.PdfManager
@@ -78,8 +83,10 @@ import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfCropParams
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfDarkModeParams
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfDarkModeTheme
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfExtractPagesParams
+import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfFlattenMode
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfMetadata
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfPageNumbersParams
+import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfPageRenderMode
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfPageResizeMode
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfRemoveAnnotationParams
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfResizeParams
@@ -115,18 +122,20 @@ import com.tom_roush.pdfbox.pdmodel.interactive.annotation.PDAnnotationTextMarku
 import com.tom_roush.pdfbox.pdmodel.interactive.annotation.PDAnnotationUnknown
 import com.tom_roush.pdfbox.pdmodel.interactive.annotation.PDAnnotationWidget
 import com.tom_roush.pdfbox.pdmodel.interactive.viewerpreferences.PDViewerPreferences
+import com.tom_roush.pdfbox.rendering.PDFRenderer
 import com.tom_roush.pdfbox.text.PDFTextStripper
 import com.tom_roush.pdfbox.util.Matrix
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.buffer
 import kotlinx.coroutines.flow.channelFlow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.withContext
-import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.FileOutputStream
+import java.io.StringWriter
 import javax.inject.Inject
 import kotlin.math.max
 import kotlin.math.min
@@ -145,40 +154,61 @@ internal class AndroidPdfManager @Inject constructor(
         params: PdfExtractPagesParams
     ): Flow<ExtractPagesAction> = channelFlow {
         val scale = params.preset.value / 100f
-        val dpi = 72f * scale
+
+        suspend fun extract(
+            indices: List<Int>,
+            render: (Int) -> Bitmap
+        ) {
+            val pages = params.pages.orEmpty().ifEmpty { indices }
+            send(ExtractPagesAction.PagesCount(pages.size))
+            pages.forEach { index ->
+                ensureActive()
+                send(
+                    ExtractPagesAction.Progress(
+                        index = index,
+                        image = render(index)
+                    )
+                )
+            }
+        }
 
         catchPdf {
-            useAndroidPdfRenderer(uri) { renderer ->
-                params.pages.orAll(renderer).also {
-                    send(ExtractPagesAction.PagesCount(it.size))
-                }.forEach { pageIndex ->
-                    send(
-                        ExtractPagesAction.Progress(
-                            index = pageIndex,
-                            image = renderer.safeRenderDpi(
-                                pageIndex = pageIndex,
-                                dpi = dpi
-                            )
+            if (params.mode == PdfPageRenderMode.System) {
+                useAndroidPdfRenderer(uri) { renderer ->
+                    extract(renderer.pageIndices) {
+                        renderer.safeRenderDpi(
+                            pageIndex = it,
+                            dpi = 72f * scale
                         )
-                    )
+                    }
+                }
+            } else {
+                usePdf(uri) { document ->
+                    if (params.includeAnnotations) document.prepareForm()
+                    val renderer = PDFRenderer(document).apply {
+                        isSubsamplingAllowed = true
+                        if (!params.includeAnnotations) setAnnotationsFilter { false }
+                    }
+                    extract(document.pageIndices) {
+                        document.renderPage(
+                            renderer = renderer,
+                            index = it,
+                            scale = scale,
+                            mode = params.mode
+                        )
+                    }
                 }
             }
         }
-        close()
-    }.flowOn(defaultDispatcher)
+    }.buffer(0).flowOn(defaultDispatcher)
 
     override suspend fun createPdf(
         imageUris: List<String>,
         params: PdfCreationParams
     ): String = catchPdf {
-        createPdfFromPreparedImages(
-            images = prepareImagesForPdf(
-                imageUris = imageUris,
-                params = params
-            ),
-            quality = params.quality / 100f,
-            scaleDirection = params.scaleDirection,
-            addTextLayer = null
+        createPdfFromImages(
+            imageUris = imageUris,
+            params = params
         )
     }
 
@@ -387,21 +417,16 @@ internal class AndroidPdfManager @Inject constructor(
         pages: List<SearchablePdfPage>,
         params: PdfCreationParams
     ): String = catchPdf {
-        createPdfFromPreparedImages(
-            images = prepareImagesForPdf(
-                imageUris = pages.map(SearchablePdfPage::imageUri),
-                params = params
-            ),
-            quality = params.quality / 100f,
-            scaleDirection = params.scaleDirection,
-            addTextLayer = { pageIndex, pageWidth, pageHeight, document ->
-                val page = pages.getOrNull(pageIndex) ?: return@createPdfFromPreparedImages
+        createPdfFromImages(
+            imageUris = pages.map(SearchablePdfPage::imageUri),
+            params = params,
+            addTextLayer = { pageIndex, pageWidth, pageHeight, font ->
+                val page = pages[pageIndex]
                 val hocrData = page.hocr.let(::parseHocrData)
                 val sourcePageWidth = hocrData.pageBox?.width?.takeIf { it > 0f } ?: pageWidth
                 val sourcePageHeight = hocrData.pageBox?.height?.takeIf { it > 0f } ?: pageHeight
                 val scaleX = (pageWidth / sourcePageWidth).coerceAtLeast(0.0001f)
                 val scaleY = (pageHeight / sourcePageHeight).coerceAtLeast(0.0001f)
-                val font = document.defaultFont
 
                 val words = hocrData.words
                     .ifEmpty {
@@ -466,11 +491,11 @@ internal class AndroidPdfManager @Inject constructor(
     override suspend fun mergePdfs(uris: List<String>): String = catchPdf {
         PDFMergerUtility().run {
             uris.forEach { uri ->
-                addSource(UriReadable(uri.toUri(), context).stream)
+                addSource(context, uri.toUri())
             }
             shareProvider.cacheDataOrThrow(filename = tempName("merged")) { output ->
                 destinationStream = output.outputStream()
-                mergeDocuments(BaseMemoryConfig)
+                mergeDocuments(BaseMemoryConfig.streamCache)
             }
         }
     }
@@ -838,19 +863,51 @@ internal class AndroidPdfManager @Inject constructor(
 
     override suspend fun compressPdf(
         uri: String,
-        quality: Float
+        quality: Float,
+        maxDpi: Int,
+        lossless: Boolean
     ): String = catchPdf {
+        val input = uri.toUri()
+        val filename = tempName(
+            key = "compressed",
+            uri = uri
+        )
         usePdf(uri) { document ->
-            document.transformImages(
+            document.compressImages(
                 quality = quality,
-                transform = { it }
+                maxDpi = maxDpi,
+                lossless = lossless
             )
-            document.save(
-                filename = tempName(
-                    key = "compressed",
-                    uri = uri
-                )
-            )
+            shareProvider.cacheDataOrThrow(filename) { output ->
+                val stream = output.outputStream()
+                document.save(StreamWriteable(stream).shielded())
+                val channel = (stream as? FileOutputStream)?.channel ?: return@cacheDataOrThrow
+                val size = channel.size()
+
+                fun openInput() = UriReadable(
+                    uri = input,
+                    context = context
+                ).stream
+
+                val originalSize = input.fileSize()?.takeIf { it > 0L }
+                    ?: openInput().use {
+                        val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
+                        var total = 0L
+                        while (total <= size) {
+                            currentCoroutineContext().ensureActive()
+                            val read = it.read(buffer)
+                            if (read < 0) break
+                            total += read
+                        }
+                        total
+                    }
+                if (size >= originalSize) {
+                    openInput().use {
+                        channel.truncate(0)
+                        it.copyTo(stream)
+                    }
+                }
+            }
         }
     }
 
@@ -997,13 +1054,25 @@ internal class AndroidPdfManager @Inject constructor(
 
     override suspend fun stripText(uri: String): List<String> = catchPdf {
         usePdf(uri) { document ->
-            PDFTextStripper().run {
-                document.pageIndices.map { pageIndex ->
-                    startPage = pageIndex + 1
-                    endPage = pageIndex + 1
-                    getText(document).trim()
+            val pages = MutableList(document.numberOfPages) { "" }
+            val writer = StringWriter()
+            object : PDFTextStripper() {
+                override fun processPage(page: PDPage) {
+                    val source = if (page.rotation == 0) page else {
+                        PDPage(COSDictionary(page.cosObject)).apply { rotation = 0 }
+                    }
+                    super.processPage(source)
                 }
+
+                override fun endPage(page: PDPage) {
+                    pages[currentPageNo - 1] = writer.toString().trim()
+                    writer.buffer.setLength(0)
+                }
+            }.apply {
+                handleRotatedText = true
+                writeText(document, writer)
             }
+            pages
         }
     }
 
@@ -1032,37 +1101,44 @@ internal class AndroidPdfManager @Inject constructor(
 
     override suspend fun flattenPdf(
         uri: String,
-        quality: Float
+        quality: Float,
+        mode: PdfFlattenMode
     ): String = catchPdf {
-        val dpi = 72f + (228f * quality)
-
         usePdf(uri) { document ->
-            useAndroidPdfRenderer(uri) { renderer ->
+            val filename = createTempName(
+                key = "flattened",
+                uri = uri
+            )
+            if (mode != PdfFlattenMode.Rasterize) {
+                if (mode != PdfFlattenMode.Annotations) document.flattenForms()
+                if (mode != PdfFlattenMode.Forms) {
+                    document.pages.forEach { page ->
+                        currentCoroutineContext().ensureActive()
+                        document.flattenAnnotations(page)
+                    }
+                }
+                return@usePdf document.save(filename = filename)
+            }
+
+            val dpi = 72f + (228f * quality)
+            useFlattenRenderer(
+                uri = uri,
+                document = document
+            ) { render ->
                 createPdf { newDoc ->
                     document.pages.forEachIndexed { index, page ->
-                        val cropBox = page.cropBox
+                        currentCoroutineContext().ensureActive()
+                        val pageSize = page.displaySize()
+                        val pdImage = render(index, dpi).asXObject(
+                            document = newDoc,
+                            quality = quality
+                        )
 
-                        val pdImage = renderer
-                            .safeRenderDpi(index, dpi)
-                            .asXObject(newDoc, quality)
-
-                        newDoc.createPage(PDPage(cropBox)) {
-                            drawImage(
-                                pdImage,
-                                0f,
-                                0f,
-                                cropBox.width,
-                                cropBox.height
-                            )
+                        newDoc.createPage(PDPage(pageSize)) {
+                            drawImage(pdImage, 0f, 0f, pageSize.width, pageSize.height)
                         }
                     }
-
-                    newDoc.save(
-                        filename = createTempName(
-                            key = "flattened",
-                            uri = uri
-                        )
-                    )
+                    newDoc.save(filename = filename)
                 }
             }
         }
@@ -1100,39 +1176,8 @@ internal class AndroidPdfManager @Inject constructor(
             shareProvider.cacheDataOrThrow(
                 filename = filename
             ) { output ->
-                val seen = mutableSetOf<Any>()
-                var index = 0
-
-                output.outputStream().createZip { zip ->
-                    for (xObject in document.getAllImages()) {
-                        if (xObject.width <= 0 || xObject.height <= 0) continue
-                        if (!seen.add(xObject.cosObject)) continue
-
-                        val suffix = xObject.suffix?.lowercase() ?: "png"
-                        val stream = if (suffix == "jpg" || suffix == "jp2" || suffix == "tiff") {
-                            xObject.stream.createInputStream()
-                        } else {
-                            val data = ByteArrayOutputStream().apply {
-                                use {
-                                    xObject.image.compress(
-                                        Bitmap.CompressFormat.PNG,
-                                        100,
-                                        it
-                                    )
-                                }
-                            }.toByteArray()
-
-                            if (!seen.add(HashingType.MD5.computeFromReadable(ByteArrayReadable(data)))) continue
-
-                            data.inputStream()
-                        }
-
-                        zip.putEntry(
-                            name = "extracted_${index++}.$suffix",
-                            input = stream
-                        )
-                        hasImages = true
-                    }
+                hasImages = output.outputStream().createZip { zip ->
+                    document.extractImages(zip)
                 }
             }
         }
@@ -1184,110 +1229,37 @@ internal class AndroidPdfManager @Inject constructor(
         uri: String,
         params: PrintPdfParams
     ): String = catchPdf {
-        val dpi = 72f + (228f * params.quality)
-
         usePdf(uri) { document ->
-            useAndroidPdfRenderer(uri) { renderer ->
-                createPdf { newDoc ->
-                    val pagesPerSheet = params.pagesPerSheet.coerceIn(PrintPdfParams.pageRange)
-
-                    val gridSize = params.gridSize
-
-                    val totalPages = document.numberOfPages
-                    val sheetsNeeded = (totalPages + pagesPerSheet - 1) / pagesPerSheet
-
-                    for (sheetIndex in 0 until sheetsNeeded) {
-                        val startPageIndex = sheetIndex * pagesPerSheet
-                        val firstPageOnSheet = document.getPage(startPageIndex)
-
-                        val cropBox = params.calculatePageSize(firstPageOnSheet)?.let { size ->
-                            PDRectangle(size.width.toFloat(), size.height.toFloat())
-                        } ?: firstPageOnSheet.cropBox
-
-                        newDoc.createPage(PDPage(cropBox)) {
-                            val pageWidth = cropBox.width
-                            val pageHeight = cropBox.height
-
-                            val rows = gridSize.first
-                            val cols = gridSize.second
-
-                            val cellWidth = pageWidth / cols
-                            val cellHeight = pageHeight / rows
-
-                            val margin = if (params.marginPercent > 0) {
-                                (minOf(
-                                    pageWidth,
-                                    pageHeight
-                                ) * params.marginPercent / 100f).coerceAtLeast(0f)
-                            } else 0f
-
-                            val availableContentWidth = if (margin > 0) {
-                                (pageWidth - (cols + 1) * margin) / cols
-                            } else cellWidth
-
-                            val availableContentHeight = if (margin > 0) {
-                                (pageHeight - (rows + 1) * margin) / rows
-                            } else cellHeight
-
-                            for (i in 0 until pagesPerSheet) {
-                                val pageIndex = startPageIndex + i
-                                if (pageIndex >= totalPages) break
-
-                                val sourcePage = document.getPage(pageIndex)
-                                val sourceWidth = sourcePage.cropBox.width
-                                val sourceHeight = sourcePage.cropBox.height
-
-                                val scale = minOf(
-                                    availableContentWidth / sourceWidth,
-                                    availableContentHeight / sourceHeight
-                                ).coerceAtMost(1f)
-
-                                val scaledWidth = sourceWidth * scale
-                                val scaledHeight = sourceHeight * scale
-
-                                val col = i % cols
-                                val row = i / cols
-
-                                val cellLeft = col * cellWidth
-                                val cellBottom = pageHeight - (row + 1) * cellHeight
-
-                                val x: Float
-                                val y: Float
-
-                                if (margin > 0) {
-                                    val contentLeft = cellLeft + margin
-                                    val contentBottom = cellBottom + margin
-                                    val contentCenterX = contentLeft + availableContentWidth / 2
-                                    val contentCenterY = contentBottom + availableContentHeight / 2
-                                    x = contentCenterX - scaledWidth / 2
-                                    y = contentCenterY - scaledHeight / 2
-                                } else {
-                                    x = cellLeft + (cellWidth - scaledWidth) / 2
-                                    y = cellBottom + (cellHeight - scaledHeight) / 2
-                                }
-
-                                val pdImage = renderer
-                                    .safeRenderDpi(
-                                        pageIndex = pageIndex,
-                                        dpi = (dpi * scale).coerceAtLeast(36f)
-                                    )
-                                    .asXObject(
-                                        document = newDoc,
-                                        quality = params.quality
-                                    )
-
-                                drawImage(pdImage, x, y, scaledWidth, scaledHeight)
-                            }
+            createPdf { newDoc ->
+                if (params.rasterize) {
+                    val dpi = 72f + (228f * params.quality)
+                    useFlattenRenderer(
+                        uri = uri,
+                        document = document,
+                        forPrint = true
+                    ) { render ->
+                        newDoc.printPages(
+                            source = document,
+                            params = params
+                        ) { index, scale ->
+                            render(index, (dpi * scale).coerceAtLeast(36f)).asXObject(
+                                document = newDoc,
+                                quality = params.quality
+                            )
                         }
                     }
-
-                    newDoc.save(
-                        filename = createTempName(
-                            key = "printed",
-                            uri = uri
-                        )
+                } else {
+                    newDoc.printPages(
+                        source = document,
+                        params = params
                     )
                 }
+                newDoc.save(
+                    filename = createTempName(
+                        key = "printed",
+                        uri = uri
+                    )
+                )
             }
         }
     }

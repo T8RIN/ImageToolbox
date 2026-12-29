@@ -20,10 +20,10 @@ package com.t8rin.imagetoolbox.feature.pdf_tools.data
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.utils.DefaultPdfFont
 import com.tom_roush.fontbox.ttf.TTFParser
+import com.tom_roush.pdfbox.io.RandomAccessReadBuffer
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.tukaani.xz.XZInputStream
-import java.io.ByteArrayInputStream
 import java.nio.file.Files
 import java.nio.file.Path
 import javax.xml.parsers.DocumentBuilderFactory
@@ -43,8 +43,8 @@ class DefaultPdfFontTest {
             Files.size(fontResource) < fontBytes.size
         )
 
-        val missingGlyphs = TTFParser(false, true)
-            .parse(ByteArrayInputStream(fontBytes))
+        val missingGlyphs = TTFParser()
+            .parse(RandomAccessReadBuffer(fontBytes))
             .use { font ->
                 assertTrue(
                     "Expected the complete Noto Emoji glyph set",

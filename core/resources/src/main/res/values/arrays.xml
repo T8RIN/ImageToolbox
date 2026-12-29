@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?><!--
   ~ ImageToolbox is an image editor for android
-  ~ Copyright (c) 2025 T8RIN (Malik Mukhametzyanov)
+  ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
   ~
   ~ Licensed under the Apache License, Version 2.0 (the "License");
   ~ you may not use this file except in compliance with the License.
@@ -32,7 +32,9 @@
         <item>ceb</item>
         <item>ces</item>
         <item>chi_sim</item>
+        <item>chi_sim_vert</item>
         <item>chi_tra</item>
+        <item>chi_tra_vert</item>
         <item>chr</item>
         <item>cos</item>
         <item>cym</item>
@@ -72,6 +74,7 @@
         <item>ita</item>
         <item>jav</item>
         <item>jpn</item>
+        <item>jpn_vert</item>
         <item>kan</item>
         <item>kat</item>
         <item>kaz</item>
@@ -79,6 +82,7 @@
         <item>kir</item>
         <item>kmr</item>
         <item>kor</item>
+        <item>kor_vert</item>
         <item>kur</item>
         <item>lao</item>
         <item>lat</item>

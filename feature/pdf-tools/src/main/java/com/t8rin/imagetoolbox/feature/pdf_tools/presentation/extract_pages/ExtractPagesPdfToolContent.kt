@@ -48,6 +48,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.t8rin.imagetoolbox.core.data.coil.PdfImageRequest
+import com.t8rin.imagetoolbox.core.domain.image.model.ImageFormatGroup
 import com.t8rin.imagetoolbox.core.domain.image.model.ImageFrames
 import com.t8rin.imagetoolbox.core.domain.image.model.Preset
 import com.t8rin.imagetoolbox.core.domain.model.MimeType
@@ -55,11 +56,13 @@ import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.Close
 import com.t8rin.imagetoolbox.core.resources.icons.Image
+import com.t8rin.imagetoolbox.core.resources.icons.NoteSticky
 import com.t8rin.imagetoolbox.core.resources.icons.SelectAll
 import com.t8rin.imagetoolbox.core.ui.utils.content_pickers.rememberFilePicker
 import com.t8rin.imagetoolbox.core.ui.utils.helper.ImageUtils.rememberPdfPages
 import com.t8rin.imagetoolbox.core.ui.utils.helper.isPortraitOrientationAsState
 import com.t8rin.imagetoolbox.core.ui.widget.controls.page.PageSelectionItem
+import com.t8rin.imagetoolbox.core.ui.widget.controls.selection.DataSelector
 import com.t8rin.imagetoolbox.core.ui.widget.controls.selection.ImageFormatSelector
 import com.t8rin.imagetoolbox.core.ui.widget.controls.selection.PresetSelector
 import com.t8rin.imagetoolbox.core.ui.widget.controls.selection.QualitySelector
@@ -68,6 +71,8 @@ import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedIconButton
 import com.t8rin.imagetoolbox.core.ui.widget.image.ImagesPreviewWithSelection
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.container
+import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceRowSwitch
+import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfPageRenderMode
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.common.BasePdfToolContent
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.common.PdfPreviewItem
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.extract_pages.screenLogic.ExtractPagesPdfToolComponent
@@ -219,6 +224,36 @@ fun ExtractPagesPdfToolContent(
                     }
                 }
             )
+            Spacer(Modifier.height(8.dp))
+            DataSelector(
+                value = params.mode,
+                onValueChange = component::updateMode,
+                entries = PdfPageRenderMode.entries,
+                title = stringResource(R.string.mode),
+                titleIcon = Icons.Outlined.Image,
+                spanCount = 1,
+                itemContentText = {
+                    stringResource(
+                        when (it) {
+                            PdfPageRenderMode.System -> R.string.system
+                            PdfPageRenderMode.Color -> R.string.color
+                            PdfPageRenderMode.Transparent -> R.string.code_preview_transparent_background
+                            PdfPageRenderMode.Grayscale -> R.string.grayscale
+                            PdfPageRenderMode.BlackAndWhite -> R.string.black_and_white
+                        }
+                    )
+                }
+            )
+            AnimatedVisibility(params.mode != PdfPageRenderMode.System) {
+                PreferenceRowSwitch(
+                    modifier = Modifier.padding(top = 8.dp),
+                    title = stringResource(R.string.pdf_include_annotations),
+                    subtitle = stringResource(R.string.pdf_include_annotations_sub),
+                    startIcon = Icons.Outlined.NoteSticky,
+                    checked = params.includeAnnotations,
+                    onClick = component::updateIncludeAnnotations
+                )
+            }
             if (component.imageInfo.imageFormat.canChangeCompressionValue) {
                 Spacer(Modifier.height(8.dp))
             }
@@ -229,6 +264,10 @@ fun ExtractPagesPdfToolContent(
             )
             Spacer(Modifier.height(8.dp))
             ImageFormatSelector(
+                forceEnabled = true,
+                entries = if (params.mode == PdfPageRenderMode.Transparent) {
+                    ImageFormatGroup.alphaContainedEntries
+                } else ImageFormatGroup.entries,
                 value = component.imageInfo.imageFormat,
                 onValueChange = component::updateImageFormat,
                 quality = component.imageInfo.quality,

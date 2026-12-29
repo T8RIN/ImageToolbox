@@ -27,10 +27,12 @@ import com.t8rin.imagetoolbox.feature.erase_background.domain.AutoBackgroundRemo
 import com.t8rin.imagetoolbox.feature.erase_background.domain.AutoBackgroundRemoverBackendFactory
 import com.t8rin.imagetoolbox.feature.erase_background.domain.model.BgModelType
 import com.t8rin.logger.makeLog
+import com.t8rin.neural_tools.LiteRtSession
 import com.t8rin.neural_tools.bgremover.BgRemover
 import com.t8rin.neural_tools.bgremover.ViTMatte
 import com.t8rin.trickle.TrickleUtils
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.job
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -63,21 +65,27 @@ internal class AndroidAutoBackgroundRemover @Inject constructor(
         onFailure: (Throwable) -> Unit
     ) {
         appScope.launch {
+            LiteRtSession.deferGpuVerificationUntil(coroutineContext.job)
             runSuspendCatching {
-                val cutout = backendFactory.create(modelType)
-                    .performBackgroundRemove(image)
-                    .getOrThrow()
+                val backend = backendFactory.create(modelType)
+                val cutout = backend.performBackgroundRemove(image).getOrThrow()
+                fun recycleCutout() {
+                    if (cutout !== image && !cutout.isRecycled) cutout.recycle()
+                }
+
                 try {
                     if (refineEdges) {
+                        backend.close()
                         ViTMatte.refine(
                             source = image,
-                            cutout = cutout
+                            cutout = cutout,
+                            onTrimapReady = ::recycleCutout
                         )
                     } else {
                         null
                     } ?: cutout.healAlpha(image)
                 } finally {
-                    if (cutout !== image) cutout.recycle()
+                    recycleCutout()
                 }
             }.onSuccess(onSuccess).onFailure {
                 onFailure(it.makeLog())
@@ -85,9 +93,6 @@ internal class AndroidAutoBackgroundRemover @Inject constructor(
         }
     }
 
-    override fun cleanup() {
-        BgRemover.closeAll()
-        appScope.launch { ViTMatte.close() }
-    }
+    override fun cleanup() = BgRemover.closeAll()
 
 }

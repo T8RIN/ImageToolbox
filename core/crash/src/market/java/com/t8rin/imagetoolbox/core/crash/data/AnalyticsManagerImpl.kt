@@ -133,7 +133,12 @@ private fun Throwable.isExpectedFailure(): Boolean {
 
             is EOFException -> it.message == "connection closed"
             is IOException -> it.message == "Required SETTINGS preface not received"
-            else -> it.javaClass.name == "android.system.GaiException"
+            is SecurityException -> it.message?.endsWith(
+                "requires that you obtain access using ACTION_OPEN_DOCUMENT or related APIs"
+            ) == true
+
+            else -> it.javaClass.name == "android.system.GaiException" ||
+                    it.javaClass.name == "com.t8rin.gmic.model.GmicException"
         }
     }
 }

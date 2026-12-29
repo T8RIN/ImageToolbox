@@ -97,11 +97,12 @@ class AnimatedJxlConversionInstrumentedTest {
             quality = Quality.Base(100)
         ) { _, bytes -> webp = bytes }
 
-        val gifDecoder = GifDecoder()
-        assertEquals(0, gifDecoder.read(requireNotNull(gif)))
-        assertEquals(3, gifDecoder.frameCount)
-        assertEquals(2, gifDecoder.loopCount)
-        assertArrayEquals(durations, IntArray(3, gifDecoder::getDelay))
+        GifDecoder().use { gifDecoder ->
+            assertEquals(0, gifDecoder.read(requireNotNull(gif)))
+            assertEquals(3, gifDecoder.frameCount)
+            assertEquals(2, gifDecoder.loopCount)
+            assertArrayEquals(durations, IntArray(3, gifDecoder::getDelay))
+        }
 
         val apngInfo = parseApng(requireNotNull(apng))
         assertEquals(3, apngInfo.frameCount)

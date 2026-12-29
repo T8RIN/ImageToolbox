@@ -28,7 +28,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v6
 
       - name: Build Market AAB
-        run: bash ./gradlew :app:bundleMarketRelease --build-cache --max-workers=3 -Pkotlin.daemon.jvmargs=-Xmx4g
+        run: bash ./gradlew :app:bundleMarketRelease --build-cache --max-workers=3 -PplayStore -Pkotlin.daemon.jvmargs=-Xmx4g
 
       - name: Sign Market AAB
         env:
@@ -40,6 +40,11 @@ jobs:
           trap 'rm -f "$keystore"' EXIT
           echo "$SIGNING_KEY" | base64 --decode > "$keystore"
           for bundle in app/build/outputs/bundle/marketRelease/*.aab; do
+            unzip -p "$bundle" base/manifest/AndroidManifest.xml > "$RUNNER_TEMP/manifest.pb"
+            if grep -aFq 'android.permission.READ_CONTACTS' "$RUNNER_TEMP/manifest.pb"; then
+              echo "::error::Play Store bundle requests READ_CONTACTS"
+              exit 1
+            fi
             jarsigner -keystore "$keystore" \
               -storepass:env KEY_STORE_PASS \
               -keypass:env KEY_STORE_PASS \

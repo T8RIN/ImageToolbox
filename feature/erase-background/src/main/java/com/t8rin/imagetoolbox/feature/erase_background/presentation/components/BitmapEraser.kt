@@ -66,6 +66,7 @@ import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsS
 import com.t8rin.imagetoolbox.core.ui.utils.helper.ImageUtils.createScaledBitmap
 import com.t8rin.imagetoolbox.core.ui.utils.helper.scaleToFitCanvas
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.HelperGridParams
+import com.t8rin.imagetoolbox.core.ui.widget.modifier.TransparencyCheckerMode
 import com.t8rin.imagetoolbox.feature.draw.domain.DrawMode
 import com.t8rin.imagetoolbox.feature.draw.domain.DrawPathMode
 import com.t8rin.imagetoolbox.feature.draw.presentation.components.UiPathPaint
@@ -95,6 +96,7 @@ fun BitmapEraser(
     onErased: (Bitmap) -> Unit = {},
     panEnabled: Boolean,
     helperGridParams: HelperGridParams = remember { HelperGridParams() },
+    transparencyCheckerMode: TransparencyCheckerMode = TransparencyCheckerMode.Auto,
 ) {
     val zoomState = rememberZoomState()
     val scope = rememberCoroutineScope()
@@ -394,6 +396,7 @@ fun BitmapEraser(
                 onUpdateDrawDownPosition = { drawDownPosition = it },
                 drawEnabled = !panEnabled,
                 helperGridParams = helperGridParams,
+                transparencyCheckerMode = transparencyCheckerMode,
                 drawBitmapBorder = settingsState.drawBitmapBorder,
                 beforeHelperGridModifier = Modifier.drawBehind {
                     if (originalImagePreviewAlpha != 0f) {

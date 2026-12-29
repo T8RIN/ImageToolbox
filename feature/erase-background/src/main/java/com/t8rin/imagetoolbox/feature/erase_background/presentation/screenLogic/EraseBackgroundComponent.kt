@@ -43,6 +43,7 @@ import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.state.savable
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.HelperGridParams
+import com.t8rin.imagetoolbox.core.ui.widget.modifier.TransparencyCheckerMode
 import com.t8rin.imagetoolbox.feature.draw.domain.DrawPathMode
 import com.t8rin.imagetoolbox.feature.draw.domain.ImageDrawApplier
 import com.t8rin.imagetoolbox.feature.draw.presentation.components.UiPathPaint
@@ -129,6 +130,12 @@ class EraseBackgroundComponent @AssistedInject internal constructor(
         initial = HelperGridParams()
     )
     val helperGridParams: HelperGridParams by _helperGridParams
+
+    private val _transparencyCheckerMode = fileController.savable(
+        scope = componentScope,
+        initial = TransparencyCheckerMode.Auto
+    )
+    val transparencyCheckerMode by _transparencyCheckerMode
 
     private fun updateBitmap(bitmap: Bitmap?) {
         componentScope.launch {
@@ -441,6 +448,10 @@ class EraseBackgroundComponent @AssistedInject internal constructor(
 
     fun updateHelperGridParams(params: HelperGridParams) {
         _helperGridParams.update { params }
+    }
+
+    fun updateTransparencyCheckerMode(mode: TransparencyCheckerMode) {
+        _transparencyCheckerMode.update { mode }
     }
 
     @AssistedFactory

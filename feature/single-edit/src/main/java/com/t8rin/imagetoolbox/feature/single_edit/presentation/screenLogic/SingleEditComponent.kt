@@ -76,6 +76,7 @@ import com.t8rin.imagetoolbox.core.ui.utils.navigation.coroutineScope
 import com.t8rin.imagetoolbox.core.ui.utils.state.savable
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.HelperGridParams
+import com.t8rin.imagetoolbox.core.ui.widget.modifier.TransparencyCheckerMode
 import com.t8rin.imagetoolbox.core.utils.imageSize
 import com.t8rin.imagetoolbox.feature.draw.domain.DrawLineStyle
 import com.t8rin.imagetoolbox.feature.draw.domain.DrawMode
@@ -252,6 +253,12 @@ class SingleEditComponent @AssistedInject internal constructor(
         initial = HelperGridParams()
     )
     val helperGridParams: HelperGridParams by _helperGridParams
+
+    private val _transparencyCheckerMode = fileController.savable(
+        scope = componentScope,
+        initial = TransparencyCheckerMode.Auto
+    )
+    val transparencyCheckerMode by _transparencyCheckerMode
 
     private val isAlwaysClearExif: Boolean get() = settingsManager.settingsState.value.isAlwaysClearExif
 
@@ -1103,6 +1110,10 @@ class SingleEditComponent @AssistedInject internal constructor(
 
     fun updateHelperGridParams(params: HelperGridParams) {
         _helperGridParams.update { params }
+    }
+
+    fun updateTransparencyCheckerMode(mode: TransparencyCheckerMode) {
+        _transparencyCheckerMode.update { mode }
     }
 
     override fun currentHistorySnapshot(): HistorySnapshot = HistorySnapshot(

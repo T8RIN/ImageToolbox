@@ -431,12 +431,16 @@ internal class AndroidImageTextReader @Inject constructor(
         val locale = Locale.forLanguageTag(
             if (lang.contains("chi_sim")) "zh-CN"
             else if (lang.contains("chi_tra")) "zh-TW"
-            else lang
+            else lang.removeSuffix("_vert")
         )
-        return locale.getDisplayName(
+        val name = locale.getDisplayName(
             if (useDefaultLocale) Locale.getDefault()
             else locale
         ).replaceFirstChar { it.uppercase(locale) }
+
+        return if (useDefaultLocale && lang.endsWith("_vert")) {
+            "$name · ${getString(R.string.vertical)}"
+        } else name
     }
 
     override suspend fun exportLanguagesToZip(): String? = withContext(ioDispatcher) {

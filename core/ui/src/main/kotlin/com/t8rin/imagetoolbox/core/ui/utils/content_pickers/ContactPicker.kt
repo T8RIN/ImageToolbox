@@ -20,15 +20,23 @@
 package com.t8rin.imagetoolbox.core.ui.utils.content_pickers
 
 import android.Manifest
-import android.content.Context
-import android.content.pm.PackageManager
+import android.app.Activity
+import android.content.ContentUris
+import android.content.Intent
 import android.database.Cursor
 import android.net.Uri
-import android.provider.ContactsContract
-import androidx.activity.compose.ManagedActivityResultLauncher
+import android.os.Build
+import android.provider.ContactsContract.CommonDataKinds.Email
+import android.provider.ContactsContract.CommonDataKinds.Organization
+import android.provider.ContactsContract.CommonDataKinds.Phone
+import android.provider.ContactsContract.CommonDataKinds.StructuredName
+import android.provider.ContactsContract.CommonDataKinds.StructuredPostal
+import android.provider.ContactsContract.CommonDataKinds.Website
+import android.provider.ContactsContract.Contacts
+import android.provider.ContactsContract.Data
+import android.provider.ContactsPickerSessionContract
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.activity.result.launch
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -39,94 +47,95 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.Stable
-import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.core.content.ContextCompat
+import com.t8rin.imagetoolbox.core.domain.utils.runSuspendCatching
 import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.Person
 import com.t8rin.imagetoolbox.core.ui.theme.mixedContainer
 import com.t8rin.imagetoolbox.core.ui.theme.onMixedContainer
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
+import com.t8rin.imagetoolbox.core.ui.utils.helper.ContextUtils.isInstalledFromPlayStore
+import com.t8rin.imagetoolbox.core.ui.utils.helper.ContextUtils.isPermissionDeclared
+import com.t8rin.imagetoolbox.core.ui.utils.permission.PermissionUtils.hasPermissionAllowed
 import com.t8rin.imagetoolbox.core.ui.utils.provider.LocalComponentActivity
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedButton
 import com.t8rin.imagetoolbox.core.utils.appContext
 import com.t8rin.imagetoolbox.core.utils.getString
 import com.t8rin.logger.makeLog
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-private data class ContactPickerImpl(
-    val context: Context,
-    val pickContact: ManagedActivityResultLauncher<Void?, Uri?>,
-    val requestPermissionLauncher: ManagedActivityResultLauncher<String, Boolean>,
-    val onFailure: (Throwable) -> Unit
-) : ContactPicker {
-
-    override fun pickContact() {
-        "Pick Contact Start".makeLog()
-        runCatching {
-            if (ContextCompat.checkSelfPermission(
-                    context,
-                    Manifest.permission.READ_CONTACTS
-                ) == PackageManager.PERMISSION_GRANTED
-            ) {
-                pickContact.launch()
-            } else {
-                requestPermissionLauncher.launch(Manifest.permission.READ_CONTACTS)
-            }
-        }.onFailure {
-            it.makeLog("Pick Contact Failure")
-            onFailure(it)
-        }.onSuccess {
-            "Pick Contact Success".makeLog()
-        }
-    }
-
-}
-
-
 @Stable
 @Immutable
-interface ContactPicker : ResultLauncher {
+fun interface ContactPicker : ResultLauncher {
     fun pickContact()
     override fun launch() = pickContact()
 }
 
 @Composable
 fun rememberContactPicker(
+    phoneOnly: Boolean = false,
     onFailure: () -> Unit = {},
     onSuccess: (Contact) -> Unit,
 ): ContactPicker {
     val scope = rememberCoroutineScope()
     val context = LocalComponentActivity.current
+    val useContactPermission = remember(context) {
+        Build.VERSION.SDK_INT < Build.VERSION_CODES.CINNAMON_BUN &&
+                !context.isInstalledFromPlayStore() &&
+                context.isPermissionDeclared(Manifest.permission.READ_CONTACTS)
+    }
 
-    val pickContact = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.PickContact(),
-        onResult = { uri ->
-            uri?.takeIf {
-                it != Uri.EMPTY
-            }?.let {
-                scope.launch {
-                    delay(200)
-                    onSuccess(it.parseContact())
-                }
-            } ?: onFailure()
+    val launcher = rememberLauncherForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        val uri = result.data?.data
+        if (result.resultCode != Activity.RESULT_OK || uri == null || uri == Uri.EMPTY) {
+            onFailure()
+            return@rememberLauncherForActivityResult
         }
-    )
+
+        scope.launch {
+            val contact = runSuspendCatching {
+                uri.parseContact(useContactPermission)
+            }.onFailure(AppToastHost::showFailureToast).getOrNull()
+
+            if (contact == null || contact.isEmpty() || phoneOnly && contact.phones.isEmpty()) {
+                onFailure()
+            } else onSuccess(contact)
+        }
+    }
+
+    val picker = remember(launcher, useContactPermission, phoneOnly, onFailure) {
+        val intent = createContactPickerIntent(useContactPermission, phoneOnly)
+        ContactPicker {
+            "Pick Contact Start".makeLog()
+            runCatching {
+                launcher.launch(intent)
+            }.onFailure {
+                it.makeLog("Pick Contact Failure")
+                onFailure()
+                AppToastHost.showFailureToast(it)
+            }.onSuccess {
+                "Pick Contact Success".makeLog()
+            }
+        }
+    }
+
+    if (!useContactPermission) return picker
 
     val requestPermissionLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission()
-    ) { isGranted: Boolean ->
+    ) { isGranted ->
         if (isGranted) {
-            pickContact.launch()
+            picker.pickContact()
         } else {
             AppToastHost.showToast(
                 message = getString(R.string.grant_contact_permission),
@@ -135,24 +144,51 @@ fun rememberContactPicker(
         }
     }
 
-    return remember(pickContact) {
-        derivedStateOf {
-            ContactPickerImpl(
-                context = context,
-                pickContact = pickContact,
-                requestPermissionLauncher = requestPermissionLauncher,
-                onFailure = {
-                    onFailure()
-                    AppToastHost.showFailureToast(it)
-                }
-            )
+    return remember(context, picker, requestPermissionLauncher) {
+        ContactPicker {
+            if (context.hasPermissionAllowed(Manifest.permission.READ_CONTACTS)) {
+                picker.pickContact()
+            } else {
+                requestPermissionLauncher.launch(Manifest.permission.READ_CONTACTS)
+            }
         }
-    }.value
+    }
+}
+
+private fun createContactPickerIntent(
+    useContactPermission: Boolean,
+    phoneOnly: Boolean
+): Intent {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.CINNAMON_BUN) {
+        return Intent(Intent.ACTION_PICK).setType(
+            if (useContactPermission) Contacts.CONTENT_TYPE else Phone.CONTENT_TYPE
+        )
+    }
+
+    val fields = arrayListOf(Phone.CONTENT_ITEM_TYPE)
+    if (!phoneOnly) {
+        fields.add(StructuredName.CONTENT_ITEM_TYPE)
+        fields.add(Email.CONTENT_ITEM_TYPE)
+        fields.add(StructuredPostal.CONTENT_ITEM_TYPE)
+        fields.add(Organization.CONTENT_ITEM_TYPE)
+        fields.add(Website.CONTENT_ITEM_TYPE)
+    }
+
+    return Intent(ContactsPickerSessionContract.ACTION_PICK_CONTACTS).putStringArrayListExtra(
+        ContactsPickerSessionContract.EXTRA_PICK_CONTACTS_REQUESTED_DATA_FIELDS,
+        fields
+    )
 }
 
 @Composable
-fun ContactPickerButton(onPicked: (Contact) -> Unit) {
-    val contactPicker = rememberContactPicker(onSuccess = onPicked)
+fun ContactPickerButton(
+    phoneOnly: Boolean = false,
+    onPicked: (Contact) -> Unit
+) {
+    val contactPicker = rememberContactPicker(
+        phoneOnly = phoneOnly,
+        onSuccess = onPicked
+    )
 
     EnhancedButton(
         onClick = contactPicker::pickContact,
@@ -259,142 +295,123 @@ data class Contact(
         addresses.isEmpty() && emails.isEmpty() && name.isEmpty() && organization.isBlank() && phones.isEmpty() && title.isBlank() && urls.isEmpty()
 }
 
-private suspend fun Uri.parseContact(): Contact = withContext(Dispatchers.IO) {
-    val context = appContext
-    val resolver = context.contentResolver
-    var contactId: String? = null
-    var name = Contact.PersonName()
-    var organization = ""
+private suspend fun Uri.parseContact(
+    useContactPermission: Boolean
+): Contact? = withContext(Dispatchers.IO) {
+    val resolver = appContext.contentResolver
+    val dataUri = if (useContactPermission) {
+        val id = resolver.query(
+            this@parseContact,
+            arrayOf(Contacts._ID),
+            null,
+            null,
+            null
+        )?.use {
+            if (it.moveToFirst()) it.getLong(0) else null
+        } ?: return@withContext null
+
+        Uri.withAppendedPath(
+            ContentUris.withAppendedId(Contacts.CONTENT_URI, id),
+            Contacts.Data.CONTENT_DIRECTORY
+        )
+    } else this@parseContact
+
+    resolver.query(
+        dataUri,
+        arrayOf(
+            Data.MIMETYPE,
+            Data.DATA1,
+            Data.DATA2,
+            Data.DATA3,
+            Data.DATA4,
+            Data.DATA5,
+            Data.DATA6,
+            Contacts.DISPLAY_NAME,
+            Contacts.PHONETIC_NAME
+        ),
+        null,
+        null,
+        null
+    )?.use { it.readContact() }
+}
+
+private fun Cursor.readContact(): Contact {
+    var name: Contact.PersonName? = null
+    var organization: String? = null
     var title = ""
+    var displayName = ""
     val phones = mutableListOf<Contact.Phone>()
     val emails = mutableListOf<Contact.Email>()
     val addresses = mutableListOf<Contact.Address>()
     val urls = mutableListOf<String>()
 
-    resolver.query(this@parseContact, null, null, null, null)?.use { cursor ->
-        if (cursor.moveToFirst()) {
-            contactId = cursor.getStringOrEmpty(ContactsContract.Contacts._ID)
-        }
-    }
-
-    contactId?.let { id ->
-        // StructuredName
-        resolver.query(
-            ContactsContract.Data.CONTENT_URI,
-            null,
-            "${ContactsContract.Data.CONTACT_ID}=? AND ${ContactsContract.Data.MIMETYPE}=?",
-            arrayOf(id, ContactsContract.CommonDataKinds.StructuredName.CONTENT_ITEM_TYPE),
-            null
-        )?.use { c ->
-            if (c.moveToFirst()) {
+    while (moveToNext()) {
+        when (getStringOrEmpty(Data.MIMETYPE)) {
+            StructuredName.CONTENT_ITEM_TYPE -> if (name == null) {
                 name = Contact.PersonName(
-                    first = c.getStringOrEmpty(ContactsContract.CommonDataKinds.StructuredName.GIVEN_NAME),
-                    formattedName = c.getStringOrEmpty(ContactsContract.CommonDataKinds.StructuredName.DISPLAY_NAME),
-                    last = c.getStringOrEmpty(ContactsContract.CommonDataKinds.StructuredName.FAMILY_NAME),
-                    middle = c.getStringOrEmpty(ContactsContract.CommonDataKinds.StructuredName.MIDDLE_NAME),
-                    prefix = c.getStringOrEmpty(ContactsContract.CommonDataKinds.StructuredName.PREFIX),
-                    pronunciation = c.getStringOrEmpty(ContactsContract.Contacts.PHONETIC_NAME),
-                    suffix = c.getStringOrEmpty(ContactsContract.CommonDataKinds.StructuredName.SUFFIX)
+                    first = getStringOrEmpty(StructuredName.GIVEN_NAME),
+                    formattedName = getStringOrEmpty(StructuredName.DISPLAY_NAME),
+                    last = getStringOrEmpty(StructuredName.FAMILY_NAME),
+                    middle = getStringOrEmpty(StructuredName.MIDDLE_NAME),
+                    prefix = getStringOrEmpty(StructuredName.PREFIX),
+                    pronunciation = getStringOrEmpty(Contacts.PHONETIC_NAME),
+                    suffix = getStringOrEmpty(StructuredName.SUFFIX)
                 )
             }
-        }
 
-        // Phones
-        resolver.query(
-            ContactsContract.CommonDataKinds.Phone.CONTENT_URI,
-            null,
-            "${ContactsContract.CommonDataKinds.Phone.CONTACT_ID} = ?",
-            arrayOf(id),
-            null
-        )?.use { c ->
-            while (c.moveToNext()) {
+            Phone.CONTENT_ITEM_TYPE -> {
+                displayName = getStringOrEmpty(Contacts.DISPLAY_NAME)
                 phones.add(
                     Contact.Phone(
-                        number = c.getStringOrEmpty(ContactsContract.CommonDataKinds.Phone.NUMBER),
-                        type = c.getIntOrZero(ContactsContract.CommonDataKinds.Phone.TYPE)
+                        number = getStringOrEmpty(Phone.NUMBER),
+                        type = getIntOrZero(Phone.TYPE)
                     )
                 )
             }
-        }
 
-        // Emails
-        resolver.query(
-            ContactsContract.CommonDataKinds.Email.CONTENT_URI,
-            null,
-            "${ContactsContract.CommonDataKinds.Email.CONTACT_ID} = ?",
-            arrayOf(id),
-            null
-        )?.use { c ->
-            while (c.moveToNext()) {
+            Email.CONTENT_ITEM_TYPE -> {
                 emails.add(
                     Contact.Email(
-                        address = c.getStringOrEmpty(ContactsContract.CommonDataKinds.Email.ADDRESS),
+                        address = getStringOrEmpty(Email.ADDRESS),
                         body = "",
                         subject = "",
-                        type = c.getIntOrZero(ContactsContract.CommonDataKinds.Email.TYPE)
+                        type = getIntOrZero(Email.TYPE)
                     )
                 )
             }
-        }
 
-        // Addresses
-        resolver.query(
-            ContactsContract.CommonDataKinds.StructuredPostal.CONTENT_URI,
-            null,
-            "${ContactsContract.CommonDataKinds.StructuredPostal.CONTACT_ID} = ?",
-            arrayOf(id),
-            null
-        )?.use { c ->
-            while (c.moveToNext()) {
-                val address = c.getStringOrEmpty(
-                    ContactsContract.CommonDataKinds.StructuredPostal.FORMATTED_ADDRESS
-                )
+            StructuredPostal.CONTENT_ITEM_TYPE -> {
+                val address = getStringOrEmpty(StructuredPostal.FORMATTED_ADDRESS)
                 if (address.isNotBlank()) {
                     addresses.add(
                         Contact.Address(
                             addressLines = address.split("\n"),
-                            type = c.getIntOrZero(ContactsContract.CommonDataKinds.StructuredPostal.TYPE)
+                            type = getIntOrZero(StructuredPostal.TYPE)
                         )
                     )
                 }
             }
-        }
 
-        // Organization + Title
-        resolver.query(
-            ContactsContract.Data.CONTENT_URI,
-            null,
-            "${ContactsContract.Data.CONTACT_ID}=? AND ${ContactsContract.Data.MIMETYPE}=?",
-            arrayOf(id, ContactsContract.CommonDataKinds.Organization.CONTENT_ITEM_TYPE),
-            null
-        )?.use { c ->
-            if (c.moveToFirst()) {
-                organization =
-                    c.getStringOrEmpty(ContactsContract.CommonDataKinds.Organization.COMPANY)
-                title = c.getStringOrEmpty(ContactsContract.CommonDataKinds.Organization.TITLE)
+            Organization.CONTENT_ITEM_TYPE -> if (organization == null) {
+                organization = getStringOrEmpty(Organization.COMPANY)
+                title = getStringOrEmpty(Organization.TITLE)
             }
-        }
 
-        // Websites
-        resolver.query(
-            ContactsContract.Data.CONTENT_URI,
-            null,
-            "${ContactsContract.Data.CONTACT_ID}=? AND ${ContactsContract.Data.MIMETYPE}=?",
-            arrayOf(id, ContactsContract.CommonDataKinds.Website.CONTENT_ITEM_TYPE),
-            null
-        )?.use { c ->
-            while (c.moveToNext()) {
-                val url = c.getStringOrEmpty(ContactsContract.CommonDataKinds.Website.URL)
+            Website.CONTENT_ITEM_TYPE -> {
+                val url = getStringOrEmpty(Website.URL)
                 if (url.isNotBlank()) urls.add(url)
             }
         }
     }
 
-    Contact(
+    return Contact(
         addresses = addresses,
         emails = emails,
-        name = name,
-        organization = organization,
+        name = name ?: Contact.PersonName().copy(
+            first = displayName,
+            formattedName = displayName
+        ),
+        organization = organization.orEmpty(),
         phones = phones,
         title = title,
         urls = urls

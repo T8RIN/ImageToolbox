@@ -30,15 +30,25 @@ import com.google.ai.edge.litert.TensorBuffer
 import com.t8rin.litert.FloatModel
 import com.t8rin.logger.Logger
 import com.t8rin.logger.makeLog
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.asCoroutineDispatcher
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.debounce
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 import org.tensorflow.lite.Interpreter
 import java.io.Closeable
 import java.io.File
 import java.nio.FloatBuffer
 import java.util.concurrent.CancellationException
-import java.util.concurrent.CompletableFuture
 import java.util.concurrent.ExecutionException
 import java.util.concurrent.Executors
+import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicReference
 import kotlin.math.abs
+import kotlin.time.Duration.Companion.nanoseconds
 
 class LiteRtSession private constructor(
     private val file: File,
@@ -84,20 +94,37 @@ class LiteRtSession private constructor(
     } else CompiledModel.GpuOptions.Precision.FP16
     private val version = "$runtimeVersion-$gpuPrecision"
     private val key = "$version-$checksum"
+    private val gpuKey = "fast-$key"
+
+    val needsGpuVerification: Boolean
+        get() = floatModelThreads == null && useGpu &&
+                !settings.contains(gpuKey) && settings.getBoolean(key, true)
 
     private val useGpu: Boolean
         get() = !isArcFace && NeuralTool.useGpu()
 
-    val needsGpuVerification: Boolean
-        get() = floatModelThreads == null && useGpu && !settings.contains(key)
+    private fun hasVerificationMemory(bytes: Long): Boolean {
+        val memory = ActivityManager.MemoryInfo().apply {
+            context.getSystemService<ActivityManager>()?.getMemoryInfo(this)
+        }
+        val runtime = Runtime.getRuntime()
+        val available = runtime.maxMemory() - runtime.totalMemory() + runtime.freeMemory()
+        return !memory.lowMemory && memory.availMem - memory.threshold > bytes && available > bytes
+    }
 
     val isUsingGpu: Boolean
         get() = engine?.accelerator == Accelerator.GPU
 
     val canKeepGpuSession: Boolean
         get() {
-            if (!isUsingGpu || !settings.getBoolean(key, false)) return false
-            if (!isAiDetector) return isSmallModel && engine?.hasSmallInput == true
+            if (!isAiDetector) {
+                return isSmallModel && engine?.hasSmallInput == true &&
+                        (verifyingGpu.get() === this || isUsingGpu && settings.getBoolean(
+                            gpuKey,
+                            false
+                        ))
+            }
+            if (!isUsingGpu || !settings.getBoolean(gpuKey, false)) return false
 
             val manager = context.getSystemService<ActivityManager>() ?: return false
             if (manager.isLowRamDevice) return false
@@ -106,7 +133,10 @@ class LiteRtSession private constructor(
             return !memory.lowMemory
         }
 
-    private val worker = Executors.newSingleThreadExecutor()
+    private var worker = Executors.newSingleThreadExecutor()
+    private var idle = false
+
+    @Volatile
     private var engine: Engine? = null
     private var interpreter: Interpreter? = null
     private var cpuModel: FloatModel? = null
@@ -115,10 +145,11 @@ class LiteRtSession private constructor(
     fun prepare(dynamicDepth: Boolean = false) {
         if (worker.isShutdown) return
 
+        idle = false
         worker.execute {
             if (engine != null || cpuModel != null) return@execute
             val useFloatModel = floatModelThreads != null || dynamicDepth
-            if (!useFloatModel && (!useGpu || !settings.getBoolean(key, false))) return@execute
+            if (!useFloatModel && (!useGpu || !settings.getBoolean(gpuKey, false))) return@execute
             try {
                 verifyModel()
                 if (useFloatModel) floatModel()
@@ -131,14 +162,21 @@ class LiteRtSession private constructor(
         }
     }
 
+    @Synchronized
+    private fun submit(inference: () -> FloatArray) = worker.submit<FloatArray>(inference).also {
+        idle = false
+    }
+
     fun run(
         input: FloatArray,
         shape: IntArray? = null,
         control: FloatArray? = null,
         inputName: String = "input",
-        verificationTile: Boolean = false
+        verificationTile: Boolean = false,
+        firstTile: Boolean = true,
+        lastTile: Boolean = true
     ): FloatArray = try {
-        worker.submit<FloatArray> {
+        submit {
             if (engine == null && interpreter == null && cpuModel == null) {
                 verifyModel()
             }
@@ -161,7 +199,9 @@ class LiteRtSession private constructor(
                         shape = shape,
                         control = control,
                         inputName = inputName,
-                        verificationTile = verificationTile
+                        verificationTile = verificationTile,
+                        firstTile = firstTile,
+                        lastTile = lastTile
                     )
                 }
             }
@@ -193,60 +233,166 @@ class LiteRtSession private constructor(
         return model.run(input, shape, outputShape)
     }
 
-    private fun canVerifyInParallel(verificationTile: Boolean, inputSize: Int): Boolean {
-        if (verificationTile) return isSmallModel && inputSize <= 128 * 128 * 3
-        return name in PARALLEL_VERIFICATION_MODELS
-    }
-
     private fun runCompiled(
         input: FloatArray,
         shape: IntArray?,
         control: FloatArray?,
         inputName: String,
-        verificationTile: Boolean
+        verificationTile: Boolean,
+        firstTile: Boolean,
+        lastTile: Boolean
     ): FloatArray {
         fun Engine.infer() = run(input, shape, control, inputName)
-        fun cpuReference() = Engine(Accelerator.CPU).use { it.infer() }
 
-        val verified = settings.getBoolean(key, false)
-        if (!useGpu || (!verified && settings.contains(key))) {
-            return engine(Accelerator.CPU).infer()
-        }
-
-        if (!verified) settings.edit(commit = true) { putBoolean(key, false) }
-
-        val pending = if (!verified && canVerifyInParallel(verificationTile, input.size)) {
-            CompletableFuture.supplyAsync { cpuReference() }
-        } else null
-
-        fun fallback(error: Throwable): FloatArray {
-            blockGpu(error)
-            return pending?.get() ?: engine(Accelerator.CPU).infer()
-        }
-
-        val result = try {
+        fun inferGpu(reference: FloatArray? = null): FloatArray = try {
             engine(Accelerator.GPU).infer().also { values ->
-                check(values.all { it.isFinite() }) { "Invalid GPU result for $name" }
+                if (reference == null) {
+                    check(values.all { it.isFinite() }) { "Invalid GPU result for $name" }
+                } else {
+                    check(matches(reference, values)) { "GPU output differs for $name" }
+                    settings.edit { putBoolean(gpuKey, true) }
+                }
             }
         } catch (error: CancellationException) {
             throw error
         } catch (error: Exception) {
-            return fallback(error)
+            blockGpu(error)
+            reference ?: engine(Accelerator.CPU).infer()
         } catch (error: LinkageError) {
-            return fallback(error)
+            blockGpu(error)
+            reference ?: engine(Accelerator.CPU).infer()
         }
 
-        if (verified) return result
+        if (!useGpu) return engine(Accelerator.CPU).infer()
 
-        val reference = pending?.get() ?: cpuReference()
-        if (!matches(reference, result)) {
-            blockGpu(IllegalStateException("GPU output differs for $name"))
-            return reference
+        val verified = if (firstTile) settings.getBoolean(gpuKey, false) else isUsingGpu
+        if (verified) return inferGpu()
+        if (!lastTile || !needsGpuVerification || verifyingGpu.get() != null) {
+            return engine(Accelerator.CPU).infer()
         }
 
-        settings.edit { putBoolean(key, true) }
-        "GPU output verified for $name".makeLog(TAG)
+        val cpu = engine(Accelerator.CPU)
+        val started = System.nanoTime()
+        val result = cpu.infer()
+        val elapsed = System.nanoTime() - started
+        val bytes =
+            (input.size.toLong() + (control?.size ?: 0) + 2L * result.size) * Float.SIZE_BYTES
+        if (!hasVerificationMemory(bytes) || !verifyingGpu.compareAndSet(null, this)) return result
+
+        if (verificationTile) {
+            try {
+                if (!needsGpuVerification) return result
+                settings.edit(commit = true) { putBoolean(gpuKey, false) }
+                return inferGpu(result)
+            } catch (error: OutOfMemoryError) {
+                blockGpu(error)
+                return result
+            } finally {
+                verifyingGpu.set(null)
+            }
+        }
+
+        try {
+            verifyGpu(
+                input = input.copyOf(),
+                shape = shape?.copyOf(),
+                control = control?.copyOf(),
+                inputName = inputName,
+                reference = result.copyOf(),
+                cpuTime = elapsed
+            )
+        } catch (error: OutOfMemoryError) {
+            verifyingGpu.set(null)
+            error.makeLog(TAG, Logger.Level.Warn)
+        }
         return result
+    }
+
+    private fun releaseCpu() {
+        val release = synchronized(this) {
+            idle = true
+            if (worker.isShutdown) null else worker.submit {
+                if (engine?.accelerator == Accelerator.CPU) {
+                    engine?.close()
+                    engine = null
+                }
+            }
+        }
+        if (release == null) worker.awaitTermination(Long.MAX_VALUE, TimeUnit.NANOSECONDS)
+        else release.get()
+    }
+
+    private fun verifyGpu(
+        input: FloatArray,
+        shape: IntArray?,
+        control: FloatArray?,
+        inputName: String,
+        reference: FloatArray,
+        cpuTime: Long
+    ) {
+        val probe = Executors.newSingleThreadExecutor()
+        CoroutineScope(probe.asCoroutineDispatcher()).launch {
+            var retained = false
+            try {
+                // Keep the CPU session warm if another image follows immediately.
+                pendingOperations.debounce(cpuTime.nanoseconds).first { it == 0 }
+                releaseCpu()
+                if (!needsGpuVerification) return@launch
+                val bytes = reference.size.toLong() * Float.SIZE_BYTES
+                fun canContinue() =
+                    useGpu && pendingOperations.value == 0 && hasVerificationMemory(bytes)
+                if (!canContinue()) return@launch
+                verifyModel()
+                settings.edit(commit = true) { putBoolean(gpuKey, false) }
+
+                val gpu = openGpuEngine()
+                try {
+                    fun measure(): Long {
+                        val started = System.nanoTime()
+                        val result = gpu.run(input, shape, control, inputName)
+                        val elapsed = System.nanoTime() - started
+                        check(matches(reference, result)) { "GPU output differs for $name" }
+                        return elapsed
+                    }
+
+                    val gpuTime = if (canContinue()) {
+                        measure()
+                        if (canContinue()) measure() else null
+                    } else null
+                    if (gpuTime == null || !file.isFile || !canContinue()) {
+                        settings.edit { remove(gpuKey) }
+                        return@launch
+                    }
+
+                    if (gpuTime < cpuTime) {
+                        synchronized(this@LiteRtSession) {
+                            // LiteRT must run on the same thread that opened the GPU model.
+                            if (idle && !worker.isShutdown) {
+                                worker.shutdown()
+                                worker = probe
+                                engine = gpu
+                                retained = true
+                            }
+                            settings.edit { putBoolean(gpuKey, true) }
+                        }
+                    }
+                    "GPU verification for $name CPU=${cpuTime / 1_000_000}ms GPU=${gpuTime / 1_000_000}ms".makeLog(
+                        TAG
+                    )
+                } finally {
+                    if (!retained) gpu.close()
+                }
+            } catch (error: Exception) {
+                error.makeLog(TAG, Logger.Level.Warn)
+            } catch (error: LinkageError) {
+                error.makeLog(TAG, Logger.Level.Warn)
+            } catch (error: OutOfMemoryError) {
+                error.makeLog(TAG, Logger.Level.Warn)
+            } finally {
+                if (!retained) probe.shutdown()
+                verifyingGpu.set(null)
+            }
+        }
     }
 
     private fun engine(accelerator: Accelerator): Engine {
@@ -255,23 +401,28 @@ class LiteRtSession private constructor(
             it.close()
             engine = null
         }
-        val sharedKey = "$key-shared"
-        return if (accelerator == Accelerator.GPU && settings.getBoolean(sharedKey, true)) {
-            try {
-                Engine(accelerator, shareConstants = true)
-            } catch (error: LiteRtException) {
-                Engine(accelerator).also {
-                    error.makeLog(TAG, Logger.Level.Warn)
-                    settings.edit { putBoolean(sharedKey, false) }
-                }
-            }
+        return if (accelerator == Accelerator.GPU) {
+            openGpuEngine()
         } else {
             Engine(accelerator, cacheWeights = cacheWeights)
         }.also { engine = it }
     }
 
+    private fun openGpuEngine(): Engine {
+        val sharedKey = "$key-shared"
+        if (!settings.getBoolean(sharedKey, true)) return Engine(Accelerator.GPU)
+        return try {
+            Engine(Accelerator.GPU, shareConstants = true)
+        } catch (error: LiteRtException) {
+            Engine(Accelerator.GPU).also {
+                error.makeLog(TAG, Logger.Level.Warn)
+                settings.edit { putBoolean(sharedKey, false) }
+            }
+        }
+    }
+
     private fun blockGpu(error: Throwable) {
-        settings.edit { putBoolean(key, false) }
+        settings.edit { putBoolean(gpuKey, false) }
         error.makeLog(TAG, Logger.Level.Warn)
         engine?.close()
         engine = null
@@ -378,11 +529,13 @@ class LiteRtSession private constructor(
             "ddcolor_artistic.tflite" to 4
         )
 
-        private val PARALLEL_VERIFICATION_MODELS = setOf(
-            "uvdoc_grid.tflite",
-            "modnet_portrait_matting.tflite",
-            "ai_detector_resnet50_fp32.tflite"
-        )
+        private val verifyingGpu = AtomicReference<LiteRtSession>()
+        private val pendingOperations = MutableStateFlow(0)
+
+        fun deferGpuVerificationUntil(job: Job) {
+            pendingOperations.update { it + 1 }
+            job.invokeOnCompletion { pendingOperations.update { it - 1 } }
+        }
 
         private val FP32_MODELS = setOf(
             "u2net.tflite",

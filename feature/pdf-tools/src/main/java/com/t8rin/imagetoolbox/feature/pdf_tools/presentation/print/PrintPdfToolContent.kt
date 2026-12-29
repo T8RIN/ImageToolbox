@@ -17,9 +17,12 @@
 
 package com.t8rin.imagetoolbox.feature.pdf_tools.presentation.print
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import com.t8rin.imagetoolbox.core.resources.Icons
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -28,9 +31,15 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.t8rin.imagetoolbox.core.domain.image.model.ImageFormat
 import com.t8rin.imagetoolbox.core.domain.image.model.Quality
+import com.t8rin.imagetoolbox.core.resources.Book2
+import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
+import com.t8rin.imagetoolbox.core.resources.icons.FileImage
+import com.t8rin.imagetoolbox.core.resources.icons.OpenInNew
+import com.t8rin.imagetoolbox.core.resources.icons.Print
 import com.t8rin.imagetoolbox.core.resources.icons.Receipt
 import com.t8rin.imagetoolbox.core.resources.icons.ViewWeek
+import com.t8rin.imagetoolbox.core.ui.utils.provider.LocalComponentActivity
 import com.t8rin.imagetoolbox.core.ui.widget.controls.selection.DataSelector
 import com.t8rin.imagetoolbox.core.ui.widget.controls.selection.QualitySelector
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedButtonGroup
@@ -38,6 +47,8 @@ import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedSliderItem
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.derivative.OnlyAllowedSliderItem
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.container
+import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceItem
+import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceRowSwitch
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PageOrientation
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PageSize
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PrintPdfParams
@@ -50,33 +61,76 @@ fun PrintPdfToolContent(
     component: PrintPdfToolComponent
 ) {
     val params = component.params
+    val activity = LocalComponentActivity.current
 
     BatchPdfToolContent(
         component = component,
         title = stringResource(R.string.print_pdf),
         controls = {
-            QualitySelector(
-                imageFormat = ImageFormat.Jpg,
-                quality = Quality.Base((params.quality * 100).roundToInt()),
-                onQualityChange = {
-                    component.updateParams(
-                        params.copy(quality = it.qualityValue / 100f)
-                    )
+            PreferenceItem(
+                title = stringResource(R.string.pdf_system_print),
+                subtitle = stringResource(R.string.pdf_system_print_sub),
+                startIcon = Icons.TwoTone.Print,
+                enabled = component.canProcess,
+                onClick = {
+                    component.prepareForPrinting { uri, name, pageCount, onFinish ->
+                        activity.printDocument(
+                            uri = uri,
+                            name = name,
+                            pageCount = pageCount,
+                            booklet = params.booklet,
+                            releaseFile = onFinish
+                        )
+                    }
                 },
-                autoCoerce = false
+                endIcon = Icons.Rounded.OpenInNew,
+                shape = ShapeDefaults.large,
+                modifier = Modifier.fillMaxWidth()
             )
             Spacer(Modifier.height(8.dp))
-            OnlyAllowedSliderItem(
-                label = stringResource(id = R.string.pages_per_sheet),
-                icon = Icons.Outlined.ViewWeek,
-                value = component.params.pagesPerSheet,
-                allowed = PrintPdfParams.pagesMapping.keys,
-                onValueChange = { component.updateParams(params.copy(pagesPerSheet = it)) },
-                valueSuffix = ""
+            PreferenceRowSwitch(
+                title = stringResource(R.string.pdf_booklet),
+                subtitle = stringResource(R.string.pdf_booklet_sub),
+                startIcon = Icons.Outlined.Book2,
+                checked = params.booklet,
+                onClick = { component.updateParams(params.copy(booklet = it)) },
+                shape = ShapeDefaults.top
             )
+            Spacer(Modifier.height(4.dp))
+            PreferenceRowSwitch(
+                title = stringResource(R.string.pdf_rasterize_pages),
+                subtitle = stringResource(R.string.pdf_rasterize_pages_sub),
+                startIcon = Icons.Outlined.FileImage,
+                checked = params.rasterize,
+                onClick = { component.updateParams(params.copy(rasterize = it)) },
+                shape = ShapeDefaults.bottom
+            )
+            AnimatedVisibility(params.rasterize) {
+                QualitySelector(
+                    modifier = Modifier.padding(top = 8.dp),
+                    imageFormat = ImageFormat.Jpg,
+                    quality = Quality.Base((params.quality * 100).roundToInt()),
+                    onQualityChange = {
+                        component.updateParams(params.copy(quality = it.qualityValue / 100f))
+                    },
+                    autoCoerce = false
+                )
+            }
+            AnimatedVisibility(!params.booklet) {
+                Column(Modifier.padding(top = 8.dp)) {
+                    OnlyAllowedSliderItem(
+                        label = stringResource(id = R.string.pages_per_sheet),
+                        icon = Icons.Outlined.ViewWeek,
+                        value = params.pagesPerSheet,
+                        allowed = PrintPdfParams.pagesMapping.keys,
+                        onValueChange = { component.updateParams(params.copy(pagesPerSheet = it)) },
+                        valueSuffix = ""
+                    )
+                }
+            }
             Spacer(Modifier.height(8.dp))
             DataSelector(
-                value = component.params.pageSize,
+                value = params.pageSize,
                 onValueChange = { component.updateParams(params.copy(pageSize = it)) },
                 entries = remember {
                     listOf(PageSize.Auto) + PageSize.entries
@@ -92,26 +146,31 @@ fun PrintPdfToolContent(
                 },
                 shape = ShapeDefaults.large
             )
-            Spacer(Modifier.height(8.dp))
-            EnhancedButtonGroup(
-                modifier = Modifier
-                    .container(ShapeDefaults.large),
-                title = stringResource(id = R.string.orientation),
-                entries = PageOrientation.entries,
-                value = component.params.orientation,
-                onValueChange = { component.updateParams(params.copy(orientation = it)) },
-                itemContent = { value ->
-                    Text(
-                        stringResource(
-                            when (value) {
-                                PageOrientation.ORIGINAL -> R.string.original
-                                PageOrientation.VERTICAL -> R.string.vertical
-                                PageOrientation.HORIZONTAL -> R.string.horizontal
-                            }
+            AnimatedVisibility(
+                visible = !params.booklet,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                EnhancedButtonGroup(
+                    modifier = Modifier
+                        .padding(top = 8.dp)
+                        .container(ShapeDefaults.large),
+                    title = stringResource(id = R.string.orientation),
+                    entries = PageOrientation.entries,
+                    value = params.orientation,
+                    onValueChange = { component.updateParams(params.copy(orientation = it)) },
+                    itemContent = { value ->
+                        Text(
+                            stringResource(
+                                when (value) {
+                                    PageOrientation.ORIGINAL -> R.string.original
+                                    PageOrientation.VERTICAL -> R.string.vertical
+                                    PageOrientation.HORIZONTAL -> R.string.horizontal
+                                }
+                            )
                         )
-                    )
-                }
-            )
+                    }
+                )
+            }
             Spacer(Modifier.height(8.dp))
             EnhancedSliderItem(
                 value = params.marginPercent,

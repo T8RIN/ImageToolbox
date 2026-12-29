@@ -23,23 +23,24 @@ data class PrintPdfParams(
     val pagesPerSheet: Int = 1,
     val marginPercent: Float = 0f,
     val quality: Float = 0.85f,
+    val booklet: Boolean = false,
+    val rasterize: Boolean = false
 ) {
-    val pageSizeFinal = if (pageSize == PageSize.Auto) {
-        null
+    val gridSize = if (booklet) {
+        1 to 2
     } else {
-        when (orientation) {
-            PageOrientation.ORIGINAL -> null
-            PageOrientation.VERTICAL -> pageSize
-            PageOrientation.HORIZONTAL -> pageSize.run { copy(width = height, height = width) }
+        pagesMapping.getOrDefault(pagesPerSheet, 1 to 1).let {
+            if (orientation == PageOrientation.HORIZONTAL) it.second to it.first else it
         }
     }
 
-    val gridSize = pagesMapping.getOrDefault(pagesPerSheet, 1 to 1).let {
-        when (orientation) {
-            PageOrientation.ORIGINAL,
-            PageOrientation.VERTICAL -> it
+    internal fun sheetPages(pageCount: Int): List<List<Int>> {
+        if (!booklet) return List(pageCount) { it }.chunked(gridSize.first * gridSize.second)
 
-            PageOrientation.HORIZONTAL -> it.second to it.first
+        val paddedCount = (pageCount + 3) / 4 * 4
+        return List(paddedCount / 2) { side ->
+            val opposite = paddedCount - side - 1
+            if (side % 2 == 0) listOf(opposite, side) else listOf(side, opposite)
         }
     }
 
@@ -55,10 +56,6 @@ data class PrintPdfParams(
                 12 to (4 to 3),
                 16 to (4 to 4)
             )
-        }
-
-        val pageRange by lazy {
-            pagesMapping.keys.sorted().run { first()..last() }
         }
     }
 }

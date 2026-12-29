@@ -15,11 +15,8 @@
  * along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
  */
 
-@file:Suppress("UnnecessaryVariable")
-
 package com.t8rin.imagetoolbox.feature.watermarking.data
 
-import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Paint
 import android.graphics.PorterDuffXfermode
@@ -53,25 +50,20 @@ import com.t8rin.imagetoolbox.feature.watermarking.domain.WatermarkApplier
 import com.t8rin.imagetoolbox.feature.watermarking.domain.WatermarkParams
 import com.t8rin.imagetoolbox.feature.watermarking.domain.WatermarkingType
 import com.t8rin.logger.makeLog
+import com.watermark.androidwm.DetectedWatermark
+import com.watermark.androidwm.Watermark
 import com.watermark.androidwm.WatermarkBuilder
-import com.watermark.androidwm.WatermarkDetector
-import com.watermark.androidwm.bean.WatermarkImage
-import com.watermark.androidwm.bean.WatermarkText
-import com.watermark.androidwm.listener.BuildFinishListener
-import com.watermark.androidwm.listener.DetectFinishListener
-import com.watermark.androidwm.task.DetectionReturnValue
-import com.watermark.androidwm.utils.BitmapUtils
-import dagger.hilt.android.qualifiers.ApplicationContext
-import kotlinx.coroutines.InternalCoroutinesApi
+import com.watermark.androidwm.detectWatermark
 import kotlinx.coroutines.coroutineScope
-import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
-import kotlin.coroutines.resume
 import kotlin.math.roundToInt
 
+private const val ERROR_PIXELS_NOT_ENOUGH =
+    "The Pixels in background are too small to put the watermark in, " +
+            "the data has been lost! Please make sure the maxImageSize is bigger enough!"
+
 internal class AndroidWatermarkApplier @Inject constructor(
-    @ApplicationContext private val context: Context,
     private val imageGetter: ImageGetter<Bitmap>,
     private val imageScaler: ImageScaler<Bitmap>,
     private val imageTransformer: ImageTransformer<Bitmap>,
@@ -85,43 +77,12 @@ internal class AndroidWatermarkApplier @Inject constructor(
         params: WatermarkParams
     ): Bitmap? = withContext(defaultDispatcher) {
         when (val type = params.watermarkingType) {
-            is WatermarkingType.Text -> {
-                WatermarkBuilder
-                    .create(context, image, !originalSize)
-                    .loadWatermarkText(
-                        WatermarkText(type.text)
-                            .setPositionX(params.positionX.toDouble())
-                            .setPositionY(params.positionY.toDouble())
-                            .setRotation(params.rotation.toDouble())
-                            .setTextAlpha(
-                                (params.alpha * 255).roundToInt()
-                            )
-                            .setTextSize(
-                                type.params.size.toDouble()
-                            )
-                            .setBackgroundColor(type.params.backgroundColor)
-                            .setTextColor(type.params.color)
-                            .apply {
-                                type.params.font.toTypeface()?.let(::setTextTypeface)
-                            }
-                            .setTextStyle(
-                                Paint.Style.FILL
-                            )
-                    )
-                    .setTileMode(params.isRepeated)
-                    .apply {
-                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                            setBlendMode(
-                                params.overlayMode.toAndroidBlendMode()
-                            )
-                        } else {
-                            setPorterDuffMode(
-                                params.overlayMode.toPorterDuffMode()
-                            )
-                        }
-                    }
-                    .generateImage(type.digitalParams)
-            }
+            is WatermarkingType.Text -> params.generateImage(
+                image = image,
+                originalSize = originalSize,
+                watermark = type.params.toWatermark(type.text, params.alpha),
+                digitalParams = type.digitalParams
+            )
 
             is WatermarkingType.Image -> {
                 imageGetter.getImage(
@@ -131,31 +92,12 @@ internal class AndroidWatermarkApplier @Inject constructor(
                         (image.height * type.size).toInt()
                     )
                 )?.let { watermarkSource ->
-                    WatermarkBuilder
-                        .create(context, image, !originalSize)
-                        .loadWatermarkImage(
-                            WatermarkImage(watermarkSource)
-                                .setPositionX(params.positionX.toDouble())
-                                .setPositionY(params.positionY.toDouble())
-                                .setRotation(params.rotation.toDouble())
-                                .setImageAlpha(
-                                    (params.alpha * 255).roundToInt()
-                                )
-                                .setSize(type.size.toDouble())
-                        )
-                        .setTileMode(params.isRepeated)
-                        .apply {
-                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                                setBlendMode(
-                                    params.overlayMode.toAndroidBlendMode()
-                                )
-                            } else {
-                                setPorterDuffMode(
-                                    params.overlayMode.toPorterDuffMode()
-                                )
-                            }
-                        }
-                        .generateImage(type.digitalParams)
+                    params.generateImage(
+                        image = image,
+                        originalSize = originalSize,
+                        watermark = Watermark.Image(watermarkSource, type.size),
+                        digitalParams = type.digitalParams
+                    )
                 }
             }
 
@@ -185,59 +127,76 @@ internal class AndroidWatermarkApplier @Inject constructor(
         }
     }
 
-    @OptIn(InternalCoroutinesApi::class)
     override suspend fun checkHiddenWatermark(
         image: Bitmap
     ): HiddenWatermark? = runSuspendCatching {
-        val returnValue = suspendCancellableCoroutine<DetectionReturnValue?> { continuation ->
-            val task = WatermarkDetector
-                .create(image)
-                .detect(
-                    object : DetectFinishListener {
-                        override fun onSuccess(returnValue: DetectionReturnValue) =
-                            continuation.resume(returnValue)
-
-                        override fun onFailure(message: String?) = continuation.resume(null)
-                    }
-                )
-            continuation.invokeOnCancellation { task.cancel(true) }
-        } ?: return@runSuspendCatching null
-
-        returnValue.watermarkBitmap?.let { watermark ->
-            shareProvider.cacheImage(
-                image = watermark,
+        when (val watermark = withContext(defaultDispatcher) { image.detectWatermark() }) {
+            is DetectedWatermark.Image -> shareProvider.cacheImage(
+                image = watermark.bitmap,
                 imageInfo = ImageInfo(
-                    width = watermark.width,
-                    height = watermark.height,
+                    width = watermark.bitmap.width,
+                    height = watermark.bitmap.height,
                     imageFormat = ImageFormat.Png.Lossless
                 )
             )?.let(HiddenWatermark::Image)
-        } ?: returnValue.watermarkString
-            ?.takeIf { it.isNotEmpty() }
-            ?.let(HiddenWatermark::Text)
-    }.getOrNull()
 
-    @OptIn(InternalCoroutinesApi::class)
-    private suspend fun WatermarkBuilder.generateImage(
-        params: DigitalParams
-    ): Bitmap? = runSuspendCatching {
-        if (params.isInvisible) {
-            suspendCancellableCoroutine { continuation ->
-                val cancel = setInvisibleWMListener(
-                    params.isLSB,
-                    object : BuildFinishListener<Bitmap> {
-                        override fun onSuccess(image: Bitmap) = continuation.resume(image)
-                        override fun onFailure(reason: String) = (reason to params)
-                            .makeLog("WatermarkBuilder.generateImage")
-                            .run { continuation.resume(null) }
-                    }
-                )
-                continuation.invokeOnCancellation { cancel.run() }
-            }
-        } else {
-            watermark?.outputImage
+            is DetectedWatermark.Text -> watermark.text
+                .takeIf { it.isNotEmpty() }
+                ?.let(HiddenWatermark::Text)
+
+            null -> null
         }
     }.getOrNull()
+
+    private suspend fun WatermarkParams.generateImage(
+        image: Bitmap,
+        originalSize: Boolean,
+        watermark: Watermark,
+        digitalParams: DigitalParams
+    ): Bitmap? = runSuspendCatching {
+        val builder = WatermarkBuilder(
+            image = image,
+            resizeBackgroundImg = !originalSize,
+            watermark = watermark
+        )
+        if (digitalParams.isInvisible) {
+            builder.embed(digitalParams.isLSB).also {
+                if (it == null) {
+                    (ERROR_PIXELS_NOT_ENOUGH to digitalParams).makeLog("WatermarkBuilder.generateImage")
+                }
+            }
+        } else {
+            builder.draw(
+                positionX = positionX,
+                positionY = positionY,
+                rotation = rotation,
+                isTileMode = isRepeated,
+                paint = overlayMode.watermarkPaint().apply {
+                    alpha = (this@generateImage.alpha * 255).roundToInt()
+                }
+            )
+        }
+    }.getOrNull()
+
+    private fun TextParams.toWatermark(
+        text: String,
+        alpha: Float
+    ) = Watermark.Text(
+        text = text,
+        size = size,
+        alpha = (alpha * 255).roundToInt(),
+        color = color,
+        backgroundColor = backgroundColor,
+        typeface = font.toTypeface()
+    )
+
+    private fun BlendingMode.watermarkPaint() = Paint().apply {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            blendMode = toAndroidBlendMode()
+        } else {
+            xfermode = PorterDuffXfermode(toPorterDuffMode())
+        }
+    }
 
     private suspend fun drawStamp(
         image: Bitmap,
@@ -249,29 +208,12 @@ internal class AndroidWatermarkApplier @Inject constructor(
         text: String,
     ): Bitmap = coroutineScope {
         image.copy(Bitmap.Config.ARGB_8888, true).applyCanvas {
-            val watermark = WatermarkText(text)
-                .setTextAlpha(
-                    (alpha * 255).roundToInt()
-                )
-                .setTextSize(
-                    params.size.toDouble()
-                )
-                .setBackgroundColor(params.backgroundColor)
-                .setTextColor(params.color)
-                .apply {
-                    params.font.toTypeface()?.let(::setTextTypeface)
-                }
-                .setTextStyle(
-                    Paint.Style.FILL
-                )
-
             val verticalPadding = padding - (6f * padding / 20f)
-            val horizontalPadding = padding
 
-            val processedText = BitmapUtils.textAsBitmap(context, watermark, image)
+            val processedText = params.toWatermark(text, alpha).asBitmap(image)
             val scaled = imageScaler.scaleImage(
                 image = processedText,
-                width = (processedText.width - 2 * horizontalPadding).roundToInt(),
+                width = (processedText.width - 2 * padding).roundToInt(),
                 height = (processedText.height - 2 * verticalPadding).roundToInt(),
                 resizeType = ResizeType.Flexible
             )
@@ -289,15 +231,9 @@ internal class AndroidWatermarkApplier @Inject constructor(
             drawBitmap(
                 bitmap = textBitmap,
                 position = position,
-                paint = Paint().apply {
-                    if (Build.VERSION.SDK_INT >= 29) {
-                        blendMode = overlayMode.toAndroidBlendMode()
-                    } else {
-                        xfermode = PorterDuffXfermode(overlayMode.toPorterDuffMode())
-                    }
-                },
+                paint = overlayMode.watermarkPaint(),
                 verticalPadding = verticalPadding,
-                horizontalPadding = horizontalPadding
+                horizontalPadding = padding
             )
         }
     }

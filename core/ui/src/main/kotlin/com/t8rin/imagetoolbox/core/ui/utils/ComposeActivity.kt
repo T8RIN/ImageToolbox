@@ -162,6 +162,7 @@ abstract class ComposeActivity : AppCompatActivity() {
         }.launchIn(lifecycleScope)
 
         if (savedInstanceState == null) onFirstLaunch()
+        if (isFinishing) return
 
         setContent(
             parent = window.decorView.createLifecycleAwareWindowRecomposer(

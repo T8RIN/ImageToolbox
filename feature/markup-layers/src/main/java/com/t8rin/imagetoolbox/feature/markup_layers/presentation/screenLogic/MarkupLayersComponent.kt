@@ -50,6 +50,7 @@ import com.t8rin.imagetoolbox.core.domain.saving.FileController
 import com.t8rin.imagetoolbox.core.domain.saving.model.ImageSaveTarget
 import com.t8rin.imagetoolbox.core.domain.utils.smartJob
 import com.t8rin.imagetoolbox.core.domain.utils.timestamp
+import com.t8rin.imagetoolbox.core.domain.utils.update
 import com.t8rin.imagetoolbox.core.filters.domain.FilterProvider
 import com.t8rin.imagetoolbox.core.filters.domain.model.Filter
 import com.t8rin.imagetoolbox.core.filters.domain.model.FilterValues
@@ -65,6 +66,7 @@ import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.state.savable
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.HelperGridParams
+import com.t8rin.imagetoolbox.core.ui.widget.modifier.TransparencyCheckerMode
 import com.t8rin.imagetoolbox.core.utils.filename
 import com.t8rin.imagetoolbox.feature.draw.domain.DrawBehavior
 import com.t8rin.imagetoolbox.feature.draw.domain.ImageDrawApplier
@@ -187,6 +189,16 @@ class MarkupLayersComponent @AssistedInject internal constructor(
 
     internal fun updateHelperGridParams(params: HelperGridParams) {
         _helperGridParams.set(params)
+    }
+
+    private val _transparencyCheckerMode = fileController.savable(
+        scope = componentScope,
+        initial = TransparencyCheckerMode.Auto
+    )
+    internal val transparencyCheckerMode by _transparencyCheckerMode
+
+    internal fun updateTransparencyCheckerMode(mode: TransparencyCheckerMode) {
+        _transparencyCheckerMode.update { mode }
     }
 
     private var _params by fileController.savable(

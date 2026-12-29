@@ -22,6 +22,7 @@ import android.net.Uri
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
 import com.arkivanov.decompose.ComponentContext
 import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
 import com.t8rin.imagetoolbox.core.domain.image.ImageShareProvider
@@ -29,6 +30,7 @@ import com.t8rin.imagetoolbox.core.domain.saving.FileController
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.PdfManager
+import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfFlattenMode
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.common.BatchPdfToolComponent
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
@@ -57,6 +59,14 @@ class FlattenPdfToolComponent @AssistedInject internal constructor(
     private val _quality: MutableState<Float> = mutableFloatStateOf(0.85f)
     val quality by _quality
 
+    private val _mode = mutableStateOf(PdfFlattenMode.Rasterize)
+    val mode by _mode
+
+    fun updateMode(mode: PdfFlattenMode) {
+        registerChanges()
+        _mode.value = mode
+    }
+
     fun updateQuality(quality: Float) {
         registerChanges()
         _quality.update { quality }
@@ -64,7 +74,8 @@ class FlattenPdfToolComponent @AssistedInject internal constructor(
 
     override suspend fun processPdf(uri: String): String = pdfManager.flattenPdf(
         uri = uri,
-        quality = quality
+        quality = quality,
+        mode = mode
     )
 
     @AssistedFactory

@@ -20,111 +20,112 @@
     android:viewportWidth="108"
     android:viewportHeight="108">
     <path
-        android:pathData="M7 11Q48 15 43 34M11 46Q14 69 41 88M95 26Q74 29 75 50M91 54Q89 83 47 94"
-        android:strokeColor="@color/onPrimary"
-        android:strokeAlpha="0.17"
-        android:strokeWidth="2.6"
-        android:strokeLineJoin="round"
-        android:strokeLineCap="round" />
-    <path
-        android:pathData="M32 21C47.8 35.06 33.24 45.64 25.58 57.44C25.72 43.94 13.05 33.44 32 21Z"
+        android:pathData="M75.32 38.03c.94 .15 1.87 .25 2.79 .28q-2.14 4.81-1.81 11.63q.02 .54-.34 .93q-.36 .4-.9 .43q-.54 .02-.93-.34q-.4-.36-.43-.9q-.33-6.94 1.62-12.03ZM95.18 27.29q-1.3 .18-2.51 .44c.11-.24 .22-.48 .33-.73c-.7-.56-1.38-1.08-2.05-1.55q1.84-.45 3.87-.74q.53-.07 .96 .25q.43 .32 .51 .86q.07 .53-.25 .96q-.32 .43-.86 .51ZM92.3 54.09l-.03 .35c-.28 .05-.57 .11-.84 .17l.02-.1c.09-.53 .19-1.06 .28-1.59q.13 .09 .25 .23q.35 .4 .32 .94Z"
         android:fillColor="@color/onPrimary"
-        android:fillAlpha="0.2" />
+        android:fillAlpha="0.235" />
     <path
-        android:pathData="M32 21Q31.3 43.42 25.58 57.44C25.72 43.94 13.05 33.44 32 21Z"
+        android:pathData="M7.13 9.71q20.81 2.03 30.07 7.94l.56 .37l-1.25 2.3l-.71-.47q-8.74-5.59-28.93-7.56q-.53-.05-.87-.46q-.35-.42-.29-.96q.05-.53 .46-.87q.42-.35 .96-.29ZM49.28 94.73c-.06-.09-.12-.18-.18-.27c.24-.82 .43-1.67 .59-2.55q16.57-4.77 26.3-12.57c-.11 1.23-.27 2.46-.51 3.68q-10.09 7.23-26.2 11.71ZM12.29 45.83l.04 .33c-.57 2.03-.72 4.59-.33 7.84c.83 .23 1.63 .43 2.38 .59q1.75 4.99 4.76 9.79c-.77 .55-1.43 1.14-1.94 1.81q-6.13-9.6-7.49-20.02q-.07-.54 .26-.96q.33-.43 .86-.5q.54-.07 .96 .26q.43 .33 .5 .86ZM38.74 18.72q8.03 6.06 5.52 15.61q-.14 .52-.6 .79q-.47 .27-.99 .14q-.52-.14-.79-.6q-.27-.47-.14-.99q.87-3.31 .19-6.13c.52-.31 .87-.89 .87-1.54c0-.99-.81-1.8-1.8-1.8c-.17 0-.34 .02-.5 .07q-1.14-1.73-3.02-3.23l1.26-2.32Z"
         android:fillColor="@color/onPrimary"
-        android:fillAlpha="0.19" />
+        android:fillAlpha="0.235" />
     <path
-        android:pathData="M12 54C9.83 35.74 24.6 39.13 35.76 37.37C28.34 44.98 30.49 59.18 12 54Z"
+        android:pathData="M32 21c1.02 .9 1.9 1.79 2.68 2.67l-2.21 4.04q-.28 .53 .24 .82q.53 .28 .82-.24l1.98-3.63c7.71 9.7 1.41 17.81-5.02 26.09c-1.72 2.21-3.44 4.43-4.91 6.69q1.3-3.18 2.34-6.8c1.14-1.59 2.03-3.46 2.95-5.39c1.31-2.75 2.68-5.61 4.89-7.88c-1.66 .26-3.41 .41-5.17 .53l.27-1.96c.09-.03 .18-.06 .27-.09c1.18-.34 2.39-.59 3.65-.65c-.98-.65-1.95-1.38-2.91-2.14l.69-1.85q.21-.56-.35-.77q-.56-.21-.77 .35l-.03 .06q.43-4.7 .59-9.85Z"
         android:fillColor="@color/onPrimary"
-        android:fillAlpha="0.2" />
+        android:fillAlpha="0.33" />
     <path
-        android:pathData="M12 54Q24.6 41.66 35.76 37.37C28.34 44.98 30.49 59.18 12 54Z"
+        android:pathData="M32 21q-.16 5.15-.59 9.85l-.53 1.42c-.11-.09-.22-.17-.33-.26c-2.03-1.63-4.04-3.25-6.1-4.28C26.08 25.53 28.5 23.3 32 21ZM27.92 50.64q-1.04 3.62-2.34 6.8c.01-1.4-.11-2.76-.32-4.1c1.05-.73 1.91-1.66 2.66-2.7ZM28.72 38.03c-1.84 .12-3.68 .25-5.42 .48c1.44-.3 2.89-.86 4.38-1.43c.54-.21 1.08-.42 1.63-.62ZM30.86 35.94l-.27 1.96c-.18 .02-.37 .03-.55 .04l.74-1.98c.03-.01 .05-.02 .08-.02ZM21.73 38.77c0-.01 0-.02 0-.03c.09-.01 .18-.02 .28-.02c-.1 .01-.19 .03-.28 .05Z"
         android:fillColor="@color/onPrimary"
-        android:fillAlpha="0.19" />
+        android:fillAlpha="0.11" />
     <path
-        android:pathData="M54 3C72.14 10.78 59.81 20.45 54.47 30C52.1 20.32 37.7 14.63 54 3Z"
+        android:pathData="M12 54c-1.31-10.99 3.52-14.14 10.01-15.28c.43-.05 .86-.11 1.29-.21c1.74-.23 3.58-.36 5.42-.48l-.28 .76q-.21 .56 .35 .77q.56 .21 .77-.35l.48-1.27c1.94-.13 3.88-.28 5.72-.57Q24.6 41.66 12 54Z"
         android:fillColor="@color/onPrimary"
-        android:fillAlpha="0.2" />
+        android:fillAlpha="0.405" />
+    <path
+        android:pathData="M12 54Q24.6 41.66 35.76 37.37c-2.21 2.27-3.58 5.13-4.89 7.88c-2.26 4.75-4.38 9.19-10.45 9.79l4.07-5.69q.35-.49-.14-.84q-.49-.35-.84 .14L18.9 55.11c-1.92-.01-4.19-.35-6.9-1.11Z"
+        android:fillColor="@color/onPrimary"
+        android:fillAlpha="0.16" />
+    <path
+        android:pathData="M54 3c14.67 6.29 9.42 13.82 4.04 21.51c-1.27 1.83-2.55 3.66-3.57 5.49Q57.48 19.14 54 3Z"
+        android:fillColor="@color/onPrimary"
+        android:fillAlpha="0.335" />
     <path
         android:pathData="M54 3Q57.48 19.14 54.47 30C52.1 20.32 37.7 14.63 54 3Z"
         android:fillColor="@color/onPrimary"
-        android:fillAlpha="0.19" />
+        android:fillAlpha="0.095" />
     <path
-        android:pathData="M93 27C84.51 46.37 69.95 35.79 56.36 32.15C69.24 28.12 75.31 12.82 93 27Z"
+        android:pathData="M93 27c-2.03 4.63-4.4 7.55-7.03 9.26c-1.6-.6-3.57-1.03-5.97-1.26c-.67 1.18-1.22 2.28-1.66 3.31c-4.45-.08-9.25-1.81-14.1-3.56c-2.63-.95-5.27-1.9-7.88-2.6Q71.46 33.26 93 27Z"
         android:fillColor="@color/onPrimary"
-        android:fillAlpha="0.2" />
+        android:fillAlpha="0.32" />
     <path
-        android:pathData="M93 27Q71.46 33.26 56.36 32.15C69.24 28.12 75.31 12.82 93 27Z"
+        android:pathData="M93 27q-21.54 6.26-36.64 5.15c3.65-1.14 6.75-3.19 9.73-5.21l7.1-2.37q.57-.19 .38-.76q-.1-.28-.29-.38q-.19-.09-.47 0l-2.9 .97C76.08 20.56 82.49 18.58 93 27Z"
         android:fillColor="@color/onPrimary"
-        android:fillAlpha="0.19" />
+        android:fillAlpha="0.125" />
     <path
-        android:pathData="M80 35C98.17 36.72 91.41 50.02 90.49 60.96C84.88 52.36 70.64 51.47 80 35Z"
+        android:pathData="M80 35c14.69 1.39 13.09 10.35 11.45 19.51c-.01 .03-.02 .06-.02 .1c-.75 .16-1.47 .33-2.15 .52Q86.75 45.93 80 35Z"
         android:fillColor="@color/onPrimary"
-        android:fillAlpha="0.2" />
+        android:fillAlpha="0.47" />
     <path
-        android:pathData="M80 35Q88.96 49.5 90.49 60.96C84.88 52.36 70.64 51.47 80 35Z"
+        android:pathData="M80 35q6.75 10.93 9.28 20.13c-1.2 .33-2.3 .71-3.28 1.12c-.66-.53-1.32-1.04-1.98-1.55C78.48 50.44 73.43 46.56 80 35Z"
         android:fillColor="@color/onPrimary"
-        android:fillAlpha="0.19" />
+        android:fillAlpha="0.175" />
     <path
-        android:pathData="M95 54C107.12 75.37 87.16 79 74.33 87.07C79.53 73.77 69.53 57.4 95 54Z"
+        android:pathData="M95 54c9.8 17.28-1.37 22.96-12.79 28.77c-2.7 1.37-5.42 2.75-7.88 4.3Q85.86 75.88 95 54Z"
         android:fillColor="@color/onPrimary"
-        android:fillAlpha="0.2" />
+        android:fillAlpha="0.375" />
     <path
-        android:pathData="M95 54Q85.86 75.88 74.33 87.07C79.53 73.77 69.53 57.4 95 54Z"
+        android:pathData="M95 54Q85.86 75.88 74.33 87.07c1.55-3.97 1.75-8.21 1.94-12.3c.1-2.05 .19-4.06 .45-5.98l3.74 7.48q.27 .53 .81 .27q.53-.27 .27-.81L77.97 68.6c1.5 1.1 3.88 .71 8.03-2.6c.65-6.17-.85-7.85-3.15-8.08C85.56 56.11 89.43 54.74 95 54Z"
         android:fillColor="@color/onPrimary"
-        android:fillAlpha="0.19" />
+        android:fillAlpha="0.135" />
     <path
-        android:pathData="M32 104C22.68 83.77 40.84 82.86 52.93 77.21C47.3 88.34 55.09 103.92 32 104Z"
+        android:pathData="M32 104c-2.47-5.36-3.01-9.36-2.24-12.46c1.95 .41 3.97 .7 6.01 1.01c.95 .14 1.9 .28 2.86 .43Q35.24 97.96 32 104ZM52.93 77.21q-4.65 3.57-9.06 8.82c-.88-1.46-1.76-2.91-2.67-4.32c1.42-.56 2.88-1.08 4.35-1.6c2.52-.91 5.06-1.82 7.38-2.9Z"
         android:fillColor="@color/onPrimary"
-        android:fillAlpha="0.2" />
+        android:fillAlpha="0.365" />
     <path
-        android:pathData="M32 104Q41.79 85.76 52.93 77.21C47.3 88.34 55.09 103.92 32 104Z"
+        android:pathData="M32 104q3.24-6.04 6.63-11.02c3.37 .54 6.79 1.23 10.13 2.53c-1.78 4.91-5.78 8.45-16.76 8.49ZM49.1 94.46c-1.57-2.34-3.06-4.81-4.54-7.27c-.23-.39-.46-.77-.69-1.16q4.41-5.25 9.06-8.82c-.86 1.69-1.4 3.48-1.79 5.31l-5.49 3.99q-.49 .36-.14 .84q.18 .25 .39 .28q.21 .03 .45-.14l4.46-3.25c-.2 1.2-.36 2.41-.51 3.6c-.3 2.31-.6 4.56-1.2 6.62Z"
         android:fillColor="@color/onPrimary"
-        android:fillAlpha="0.19" />
+        android:fillAlpha="0.13" />
     <path
-        android:pathData="M10 70C33.84 59.73 39.76 81.46 50.26 96.14C34.33 88.95 16.12 97.59 10 70Z"
+        android:pathData="M31.6 73c0 .77 .63 1.4 1.4 1.4c.77 0 1.4-.63 1.4-1.4c0-.01 0-.01 0-.02c3.89 3.76 7.02 8.96 10.16 14.21c1.84 3.06 3.69 6.13 5.7 8.95Q39.91 86.04 22.87 76.59c5.85-1.16 6.98-3.86 6.87-7.11c1.1 .6 2.13 1.32 3.12 2.13c-.71 .07-1.26 .66-1.26 1.39ZM10 70c2.26-.97 4.36-1.66 6.32-2.09c-.45 1.55-.14 3.46 1.32 5.88Q13.96 71.88 10 70Z"
         android:fillColor="@color/onPrimary"
-        android:fillAlpha="0.2" />
+        android:fillAlpha="0.185" />
     <path
-        android:pathData="M10 70Q36.25 82.47 50.26 96.14C34.33 88.95 16.12 97.59 10 70Z"
+        android:pathData="M10 70q3.96 1.88 7.64 3.79c.59 .98 1.37 2.05 2.36 3.21c1.06-.1 2.02-.24 2.87-.41q17.04 9.45 27.39 19.55c-4.75-2.15-9.71-2.88-14.49-3.59C24.54 90.88 14.29 89.36 10 70Z"
         android:fillColor="@color/onPrimary"
-        android:fillAlpha="0.19" />
+        android:fillAlpha="0.44" />
     <path
-        android:pathData="M12 32C20.59 20.48 27.34 30.27 34.78 35.2C26.36 35.57 19.96 44.78 12 32Z"
+        android:pathData="M12 32c6.94-9.31 12.68-4.7 18.55 .01c.11 .09 .22 .17 .33 .26l-.55 1.49Q22.67 31.77 12 32ZM31.87 33.06c.96 .76 1.93 1.49 2.91 2.14q-1.56-.62-3.29-1.12l.38-1.02Z"
         android:fillColor="@color/onPrimary"
-        android:fillAlpha="0.2" />
+        android:fillAlpha="0.475" />
     <path
-        android:pathData="M12 32Q25.98 31.7 34.78 35.2C26.36 35.57 19.96 44.78 12 32Z"
+        android:pathData="M12 32q10.67-.23 18.33 1.76l-1.02 2.7c-.55 .2-1.09 .41-1.63 .62C22.4 39.11 17.58 40.96 12 32ZM30.78 35.96l.71-1.88q1.73 .5 3.29 1.12c-1.38 .06-2.71 .36-4 .76Z"
         android:fillColor="@color/onPrimary"
-        android:fillAlpha="0.19" />
+        android:fillAlpha="0.235" />
     <path
-        android:pathData="M20 77C9.89 65.12 21.98 63.42 29.08 59.18C27.38 66.39 35.57 75.51 20 77Z"
+        android:pathData="M20 77c-8.17-9.6-1.84-12.55 4.64-15.57c1.54-.72 3.08-1.44 4.44-2.25Q23.17 65.15 20 77Z"
         android:fillColor="@color/onPrimary"
-        android:fillAlpha="0.28" />
+        android:fillAlpha="0.515" />
     <path
         android:pathData="M20 77Q23.17 65.15 29.08 59.18C27.38 66.39 35.57 75.51 20 77Z"
         android:fillColor="@color/onPrimary"
-        android:fillAlpha="0.19" />
+        android:fillAlpha="0.175" />
     <path
-        android:pathData="M86 66C75.62 74.28 76.27 64.27 74.26 58.38C79.32 59.83 87.36 53.11 86 66Z"
+        android:pathData="M86 66c-4.15 3.31-6.53 3.7-8.03 2.6l-.43-.87q-.22-.44-.62-.34c-.81-1.36-1.25-3.34-1.7-5.33c-.29-1.27-.58-2.55-.96-3.68Q77.74 63.3 86 66Z"
         android:fillColor="@color/onPrimary"
-        android:fillAlpha="0.25" />
+        android:fillAlpha="0.525" />
     <path
         android:pathData="M86 66Q77.74 63.3 74.26 58.38C79.32 59.83 87.36 53.11 86 66Z"
         android:fillColor="@color/onPrimary"
-        android:fillAlpha="0.19" />
+        android:fillAlpha="0.205" />
     <path
         android:pathData="M29 39L32 31M39 17L33 28M19 56L24 49M61 28L73 24M81 76L77 68M57 79L46 87"
         android:strokeColor="@color/onPrimary"
-        android:strokeAlpha="0.25"
+        android:strokeAlpha="0.55"
         android:strokeWidth="1.2"
         android:strokeLineJoin="round"
         android:strokeLineCap="round" />
     <path
         android:pathData="M39.2 26a1.8 1.8 0 1 1 3.6 0a1.8 1.8 0 1 1 -3.6 0ZM44.8 24a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1 -2.4 0ZM50.9 32a1.1 1.1 0 1 1 2.2 0a1.1 1.1 0 1 1 -2.2 0ZM77.6 55a1.4 1.4 0 1 1 2.8 0a1.4 1.4 0 1 1 -2.8 0ZM67.3 78a1.7 1.7 0 1 1 3.4 0a1.7 1.7 0 1 1 -3.4 0ZM31.6 73a1.4 1.4 0 1 1 2.8 0a1.4 1.4 0 1 1 -2.8 0Z"
         android:fillColor="@color/onPrimary"
-        android:fillAlpha="0.35" />
+        android:fillAlpha="0.555" />
     <group
         android:scaleX="0.8"
         android:scaleY="0.8"

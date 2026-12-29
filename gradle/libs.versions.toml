@@ -1,6 +1,6 @@
 [versions]
-versionName = "4.4.0-alpha02"
-versionCode = "292"
+versionName = "4.4.0-alpha03"
+versionCode = "293"
 
 androidMinSdk = "24"
 androidTargetSdk = "37"
@@ -65,13 +65,13 @@ mlkitSegmentationSelfie = "16.0.0-beta6"
 mlkitSubjectSegmentation = "16.0.0-beta1"
 
 # T8RIN
-imageToolboxLibs = "9.0.0"
+imageToolboxLibs = "9.0.1"
 imageToolboxLiteRt = "1.2.0"
-evaluator = "1.0.0"
-fadingEdges = "1.0.4"
+imageToolboxOpenCv = "5.1.0"
 quickie = "1.19.1"
 tiffDecoder = "1.1.1"
-trickle = "2.2.1"
+trickle = "2.2.2"
+pdfBox = "3.0.8"
 
 # UI
 backdrop = "2.0.2"
@@ -99,7 +99,6 @@ coil = "3.7.0"
 coilResvg = "1.3.0"
 
 awebp = "3.0.5"
-opencv = "5.1.0"
 tesseract = "4.9.0"
 zxingCore = "3.6.0"
 
@@ -114,7 +113,6 @@ commonsCompress = "1.28.0"
 jsoup = "1.24.1"
 junrar = "8.1.2"
 libarchiveAndroid = "1.1.7"
-pdfBox = "2.0.27.0"
 snowballStemmer = "1.3.0.581.1"
 xz = "1.13"
 
@@ -214,24 +212,17 @@ mlkit-segmentation-selfie = { module = "com.google.mlkit:segmentation-selfie", v
 mlkit-subject-segmentation = { module = "com.google.android.gms:play-services-mlkit-subject-segmentation", version.ref = "mlkitSubjectSegmentation" }
 
 # T8RIN
-toolbox-advancedCrop = { module = "com.github.T8RIN.ImageToolboxLibs:advanced-crop", version.ref = "imageToolboxLibs" }
-toolbox-androidwm = { module = "com.github.T8RIN.ImageToolboxLibs:androidwm", version.ref = "imageToolboxLibs" }
 toolbox-archiveBrotli = { module = "com.github.T8RIN.ImageToolboxLibs:archive-brotli", version.ref = "imageToolboxLibs" }
 toolbox-djvuCoder = { module = "com.github.T8RIN.ImageToolboxLibs:djvu-coder", version.ref = "imageToolboxLibs" }
-toolbox-fastNoise = { module = "com.github.T8RIN.ImageToolboxLibs:fast-noise", version.ref = "imageToolboxLibs" }
 toolbox-fractalEngine = { module = "com.github.T8RIN.ImageToolboxLibs:fractal-engine", version.ref = "imageToolboxLibs" }
-toolbox-gifConverter = { module = "com.github.T8RIN.ImageToolboxLibs:gif-converter", version.ref = "imageToolboxLibs" }
 toolbox-gmic = { module = "com.github.T8RIN.ImageToolboxLibs:gmic", version.ref = "imageToolboxLibs" }
 toolbox-gpuimage = { module = "com.github.T8RIN.ImageToolboxLibs:gpuimage", version.ref = "imageToolboxLibs" }
-toolbox-histogram = { module = "com.github.T8RIN.ImageToolboxLibs:histogram", version.ref = "imageToolboxLibs" }
 toolbox-jhlabs = { module = "com.github.T8RIN.ImageToolboxLibs:jhlabs", version.ref = "imageToolboxLibs" }
 toolbox-jp2decoder = { module = "com.github.T8RIN.ImageToolboxLibs:jp2decoder", version.ref = "imageToolboxLibs" }
-toolbox-qoiCoder = { module = "com.github.T8RIN.ImageToolboxLibs:qoi-coder", version.ref = "imageToolboxLibs" }
 toolbox-rawCoder = { module = "com.github.T8RIN.ImageToolboxLibs:raw-coder", version.ref = "imageToolboxLibs" }
 
 toolbox-liteRt = { module = "com.github.T8RIN:ImageToolboxLiteRT", version.ref = "imageToolboxLiteRt" }
-evaluator = { module = "com.github.T8RIN:KotlinEvaluator", version.ref = "evaluator" }
-fadingEdges = { module = "com.github.t8rin:ComposeFadingEdges", version.ref = "fadingEdges" }
+toolbox-openCv = { module = "com.github.T8RIN:ImageToolboxOpenCV", version.ref = "imageToolboxOpenCv" }
 quickie-bundled = { module = "com.github.T8RIN.QuickieExtended:quickie-bundled", version.ref = "quickie" }
 quickie-foss = { module = "com.github.T8RIN.QuickieExtended:quickie-foss", version.ref = "quickie" }
 tiffDecoder = { module = "com.github.T8RIN:TiffDecoder", version.ref = "tiffDecoder" }
@@ -270,7 +261,6 @@ coil-video = { module = "io.coil-kt.coil3:coil-video", version.ref = "coil" }
 
 animation-awebp = { module = "com.github.penfeizhou.android.animation:awebp", version.ref = "awebp" }
 animation-awebp-encoder = { module = "com.github.penfeizhou.android.animation:awebpencoder", version.ref = "awebp" }
-opencv = { module = "org.opencv:opencv", version.ref = "opencv" }
 tesseract = { module = "cz.adaptech.tesseract4android:tesseract4android", version.ref = "tesseract" }
 zxing-core = { module = "com.google.zxing:core", version.ref = "zxingCore" }
 
@@ -288,7 +278,7 @@ commons-compress = { module = "org.apache.commons:commons-compress", version.ref
 jsoup = { module = "org.jsoup:jsoup", version.ref = "jsoup" }
 junrar = { module = "com.github.junrar:junrar", version.ref = "junrar" }
 libarchive-android = { module = "me.zhanghai.android.libarchive:library", version.ref = "libarchiveAndroid" }
-pdfbox = { module = "com.tom-roush:pdfbox-android", version.ref = "pdfBox" }
+pdfbox = { module = "com.github.T8RIN:PdfBox-Android", version.ref = "pdfBox" }
 snowball-stemmer = { module = "com.github.rholder:snowball-stemmer", version.ref = "snowballStemmer" }
 xz = { module = "org.tukaani:xz", version.ref = "xz" }
 

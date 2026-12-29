@@ -15,9 +15,10 @@
  * along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
  */
 
+@file:Suppress("unused")
+
 package com.t8rin.imagetoolbox.feature.pdf_tools.data.utils
 
-import android.graphics.Path
 import android.graphics.PointF
 import com.tom_roush.pdfbox.contentstream.PDFGraphicsStreamEngine
 import com.tom_roush.pdfbox.contentstream.operator.Operator
@@ -90,7 +91,7 @@ internal open class PdfContentStreamEditor(val document: PDDocument, page: PDPag
     override fun drawImage(pdImage: PDImage?) {
     }
 
-    override fun clip(windingRule: Path.FillType?) {
+    override fun clip(windingRule: Int) {
     }
 
     @Throws(IOException::class)
@@ -122,11 +123,11 @@ internal open class PdfContentStreamEditor(val document: PDDocument, page: PDPag
     override fun strokePath() {
     }
 
-    override fun fillPath(windingRule: Path.FillType?) {
+    override fun fillPath(windingRule: Int) {
 
     }
 
-    override fun fillAndStrokePath(windingRule: Path.FillType?) {
+    override fun fillAndStrokePath(windingRule: Int) {
 
     }
 
@@ -195,17 +196,14 @@ internal fun PDDocument.removeText(linesToRemove: Set<String>) {
             val recentChars = StringBuilder()
             val TEXT_SHOWING_OPERATORS = listOf("Tj", "'", "\"", "TJ")
 
-            @Suppress("DEPRECATION")
-            @Deprecated("Deprecated in Java")
             override fun showGlyph(
                 textRenderingMatrix: Matrix,
                 font: PDFont,
                 code: Int,
-                unicode: String,
                 displacement: Vector
             ) {
-                recentChars.append(unicode)
-                super.showGlyph(textRenderingMatrix, font, code, unicode, displacement)
+                font.toUnicode(code)?.let { recentChars.append(it) }
+                super.showGlyph(textRenderingMatrix, font, code, displacement)
             }
 
             override fun write(

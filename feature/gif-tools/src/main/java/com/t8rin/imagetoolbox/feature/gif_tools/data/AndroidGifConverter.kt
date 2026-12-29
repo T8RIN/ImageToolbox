@@ -51,14 +51,13 @@ import com.t8rin.imagetoolbox.feature.gif_tools.domain.GifMergeParams
 import com.t8rin.imagetoolbox.feature.gif_tools.domain.GifParams
 import com.t8rin.neural_tools.animation.Rife
 import dagger.hilt.android.qualifiers.ApplicationContext
-import kotlinx.coroutines.cancel
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.mapNotNull
-import kotlinx.coroutines.isActive
+import kotlinx.coroutines.runInterruptible
 import kotlinx.coroutines.withContext
 import oupson.apng.encoder.ApngEncoder
 import java.io.ByteArrayOutputStream
@@ -258,10 +257,6 @@ internal class AndroidGifConverter @Inject constructor(
                 try {
                     items.forEachIndexed { clipIndex, item ->
                         currentCoroutineContext().ensureActive()
-                        val decoder = GifDecoder().apply {
-                            read(requireNotNull(item.uri.bytes))
-                        }
-                        require(decoder.frameCount > 0)
                         val transitionDelay = if (clipIndex < items.lastIndex) {
                             params.transitionDelayMillis.coerceAtLeast(0)
                         } else 0
@@ -309,19 +304,24 @@ internal class AndroidGifConverter @Inject constructor(
                         }
 
                         try {
-                            repeat(decoder.frameCount) { index ->
-                                currentCoroutineContext().ensureActive()
-                                decoder.advance()
-                                val bitmap = decoder.nextFrame ?: return@repeat
-                                val duration =
-                                    decoder.nextDelay.coerceAtLeast(MIN_FRAME_DELAY_MILLIS)
-                                if (item.reverse || item.boomerang) {
-                                    frames += GifFrame(bitmap.toSoftware(), duration)
-                                } else {
-                                    writeFrame(
-                                        GifFrame(bitmap, duration),
-                                        index == decoder.frameCount - 1
-                                    )
+                            GifDecoder().use { decoder ->
+                                runInterruptible { decoder.read(requireNotNull(item.uri.bytes)) }
+                                require(decoder.frameCount > 0)
+                                repeat(decoder.frameCount) { index ->
+                                    currentCoroutineContext().ensureActive()
+                                    decoder.advance()
+                                    val bitmap =
+                                        runInterruptible { decoder.nextFrame } ?: return@repeat
+                                    val duration =
+                                        decoder.nextDelay.coerceAtLeast(MIN_FRAME_DELAY_MILLIS)
+                                    if (item.reverse || item.boomerang) {
+                                        frames += GifFrame(bitmap.toSoftware(), duration)
+                                    } else {
+                                        writeFrame(
+                                            GifFrame(bitmap, duration),
+                                            index == decoder.frameCount - 1
+                                        )
+                                    }
                                 }
                             }
                             val ordered = frames.transform(item)
@@ -435,36 +435,37 @@ internal class AndroidGifConverter @Inject constructor(
     ) = withContext(defaultDispatcher) {
         gifUris.forEach { uri ->
             runSuspendCatching {
-                val decoder = GifDecoder().apply {
-                    read(requireNotNull(uri.bytes))
-                }
-                require(decoder.frameCount > 0)
-                decoder.advance()
-                val firstFrame = requireNotNull(decoder.nextFrame)
                 val output = ByteArrayOutputStream()
-                val encoder = ApngEncoder(
-                    outputStream = output,
-                    width = firstFrame.width,
-                    height = firstFrame.height,
-                    numberOfFrames = decoder.frameCount
-                ).apply {
-                    setEncodeAlpha(true)
-                    setOptimiseApng(false)
-                    setRepetitionCount(decoder.loopCount.coerceAtLeast(0))
-                }
-                encoder.writeFrame(
-                    btm = firstFrame,
-                    delay = decoder.nextDelay.coerceAtLeast(MIN_FRAME_DELAY_MILLIS).toFloat()
-                )
-                repeat(decoder.frameCount - 1) {
-                    currentCoroutineContext().ensureActive()
+                GifDecoder().use { decoder ->
+                    runInterruptible { decoder.read(requireNotNull(uri.bytes)) }
+                    require(decoder.frameCount > 0)
                     decoder.advance()
+                    val firstFrame = requireNotNull(runInterruptible { decoder.nextFrame })
+                    val encoder = ApngEncoder(
+                        outputStream = output,
+                        width = firstFrame.width,
+                        height = firstFrame.height,
+                        numberOfFrames = decoder.frameCount
+                    ).apply {
+                        setEncodeAlpha(true)
+                        setOptimiseApng(false)
+                        setRepetitionCount(decoder.loopCount.coerceAtLeast(0))
+                    }
                     encoder.writeFrame(
-                        btm = requireNotNull(decoder.nextFrame),
+                        btm = firstFrame,
                         delay = decoder.nextDelay.coerceAtLeast(MIN_FRAME_DELAY_MILLIS).toFloat()
                     )
+                    repeat(decoder.frameCount - 1) {
+                        currentCoroutineContext().ensureActive()
+                        decoder.advance()
+                        encoder.writeFrame(
+                            btm = requireNotNull(runInterruptible { decoder.nextFrame }),
+                            delay = decoder.nextDelay.coerceAtLeast(MIN_FRAME_DELAY_MILLIS)
+                                .toFloat()
+                        )
+                    }
+                    encoder.writeEnd()
                 }
-                encoder.writeEnd()
                 onProgress(uri, output.toByteArray())
             }
         }
@@ -475,25 +476,18 @@ internal class AndroidGifConverter @Inject constructor(
         imageFrames: ImageFrames,
         onGetFramesCount: (frames: Int) -> Unit
     ): Flow<Pair<Bitmap, Int>> = flow {
-        val bytes = gifUri.bytes
-        val decoder = GifDecoder().apply {
-            read(bytes)
-        }
-        onGetFramesCount(decoder.frameCount)
-        val indexes = imageFrames
-            .getFramePositions(decoder.frameCount)
-            .map { it - 1 }
-        repeat(decoder.frameCount) { pos ->
-            if (!currentCoroutineContext().isActive) {
-                currentCoroutineContext().cancel(null)
-                return@repeat
+        GifDecoder().use { decoder ->
+            runInterruptible { decoder.read(gifUri.bytes) }
+            onGetFramesCount(decoder.frameCount)
+            val selected = (imageFrames as? ImageFrames.ManualSelection)
+                ?.framePositions?.toHashSet()
+            for (position in 1..decoder.frameCount) {
+                currentCoroutineContext().ensureActive()
+                decoder.advance()
+                if (selected != null && position !in selected) continue
+                val frame = runInterruptible { decoder.nextFrame } ?: continue
+                emit(frame to decoder.nextDelay)
             }
-            decoder.advance()
-            decoder.nextFrame?.let { frame ->
-                frame to decoder.nextDelay
-            }?.takeIf {
-                pos in indexes
-            }?.let { emit(it) }
         }
     }.catch {
         failureNotifier.send(it)

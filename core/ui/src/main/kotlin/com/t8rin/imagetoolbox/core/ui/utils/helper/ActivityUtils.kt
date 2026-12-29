@@ -1,6 +1,6 @@
 /*
  * ImageToolbox is an image editor for android
- * Copyright (c) 2024 T8RIN (Malik Mukhametzyanov)
+ * Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,6 +17,8 @@
 
 package com.t8rin.imagetoolbox.core.ui.utils.helper
 
+import android.app.Activity
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.provider.MediaStore
@@ -35,6 +37,32 @@ val MediaPickerActivityClass: Class<*> by lazy {
     Class.forName(
         "com.t8rin.imagetoolbox.feature.media_picker.presentation.MediaPickerActivity"
     )
+}
+
+fun Context.bringAppToFront() {
+    startActivity(
+        Intent.makeMainActivity(ComponentName(this, AppActivityClass))
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+    )
+}
+
+fun Activity.redirectAppLaunch(): Boolean {
+    if (isTaskRoot) {
+        if (!intent.hasCategory(Intent.CATEGORY_LAUNCHER)) bringAppToFront()
+        return false
+    }
+    if (intent.flags and Intent.FLAG_ACTIVITY_NEW_TASK == 0) return false
+
+    finish()
+    if (intent.action != Intent.ACTION_MAIN) {
+        startActivity(
+            Intent(intent)
+                .setClass(this, AppActivityClass)
+                .setFlags(intent.flags and Intent.FLAG_ACTIVITY_NEW_TASK.inv())
+                .addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP)
+        )
+    }
+    return true
 }
 
 fun createMediaPickerIntent(

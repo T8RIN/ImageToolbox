@@ -69,6 +69,7 @@ import com.t8rin.imagetoolbox.core.ui.utils.helper.ImageUtils.createScaledBitmap
 import com.t8rin.imagetoolbox.core.ui.utils.helper.scaleToFitCanvas
 import com.t8rin.imagetoolbox.core.ui.widget.dialogs.LoadingDialog
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.HelperGridParams
+import com.t8rin.imagetoolbox.core.ui.widget.modifier.TransparencyCheckerMode
 import com.t8rin.imagetoolbox.core.ui.widget.saver.OneTimeEffect
 import com.t8rin.imagetoolbox.feature.draw.domain.DrawLineStyle
 import com.t8rin.imagetoolbox.feature.draw.domain.DrawMode
@@ -138,6 +139,7 @@ fun BitmapDrawer(
     isGradientMirrored: Boolean = false,
     drawLineStyle: DrawLineStyle = DrawLineStyle.None,
     helperGridParams: HelperGridParams = remember { HelperGridParams() },
+    transparencyCheckerMode: TransparencyCheckerMode = TransparencyCheckerMode.Auto,
     showLineAngle: Boolean = false,
     onRemovePath: (UiPathPaint) -> Unit = {},
     pendingSpotHealPaths: List<UiPathPaint> = emptyList(),
@@ -931,6 +933,7 @@ fun BitmapDrawer(
                 drawEnabled = !panEnabled && !isWarpInputLocked && pendingCommit == null && drawImageBitmap != null &&
                         (renderedPaths == paths || isEraserOn || (drawMode !is DrawMode.PathEffect && drawMode !is DrawMode.SpotHeal && drawMode !is DrawMode.Warp)),
                 helperGridParams = helperGridParams,
+                transparencyCheckerMode = transparencyCheckerMode,
                 drawBitmapBorder = settingsState.drawBitmapBorder
             )
 

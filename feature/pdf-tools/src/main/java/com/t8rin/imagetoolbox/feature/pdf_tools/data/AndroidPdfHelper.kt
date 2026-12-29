@@ -19,12 +19,14 @@ package com.t8rin.imagetoolbox.feature.pdf_tools.data
 
 import android.content.Context
 import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.graphics.Color.WHITE
 import androidx.core.graphics.createBitmap
 import androidx.core.graphics.scale
 import androidx.core.net.toFile
 import androidx.core.net.toUri
 import androidx.core.text.HtmlCompat
+import com.t8rin.exif.ExifInterface
 import com.t8rin.imagetoolbox.core.data.utils.aspectRatio
 import com.t8rin.imagetoolbox.core.data.utils.observeHasChanges
 import com.t8rin.imagetoolbox.core.domain.PDF
@@ -38,26 +40,30 @@ import com.t8rin.imagetoolbox.core.domain.image.model.ImageScaleDirection
 import com.t8rin.imagetoolbox.core.domain.image.model.ImageScaleMode
 import com.t8rin.imagetoolbox.core.domain.image.model.ResizeType
 import com.t8rin.imagetoolbox.core.domain.image.model.ScaleColorSpace
+import com.t8rin.imagetoolbox.core.domain.model.sizeTo
 import com.t8rin.imagetoolbox.core.domain.utils.runSuspendCatching
 import com.t8rin.imagetoolbox.core.domain.utils.timestamp
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.utils.filename
 import com.t8rin.imagetoolbox.core.utils.getString
+import com.t8rin.imagetoolbox.core.utils.mimeType
 import com.t8rin.imagetoolbox.feature.pdf_tools.data.utils.HocrData
 import com.t8rin.imagetoolbox.feature.pdf_tools.data.utils.HocrPageBox
 import com.t8rin.imagetoolbox.feature.pdf_tools.data.utils.HocrWord
+import com.t8rin.imagetoolbox.feature.pdf_tools.data.utils.PdfPageImage
 import com.t8rin.imagetoolbox.feature.pdf_tools.data.utils.asXObject
 import com.t8rin.imagetoolbox.feature.pdf_tools.data.utils.createPage
 import com.t8rin.imagetoolbox.feature.pdf_tools.data.utils.createPdf
+import com.t8rin.imagetoolbox.feature.pdf_tools.data.utils.defaultFont
+import com.t8rin.imagetoolbox.feature.pdf_tools.data.utils.readPdfJpeg
 import com.t8rin.imagetoolbox.feature.pdf_tools.data.utils.safeOpenPdf
 import com.t8rin.imagetoolbox.feature.pdf_tools.data.utils.save
 import com.t8rin.imagetoolbox.feature.pdf_tools.data.utils.setMetadata
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.PdfHelper
-import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PageSize
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfCheckResult
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfCreationParams
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfMetadata
-import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PrintPdfParams
+import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfPageRenderMode
 import com.t8rin.logger.makeLog
 import com.t8rin.opencv_tools.image_comparison.ImageDiffTool
 import com.t8rin.opencv_tools.image_comparison.model.ComparisonType
@@ -68,7 +74,10 @@ import com.tom_roush.pdfbox.pdmodel.common.PDRectangle
 import com.tom_roush.pdfbox.pdmodel.encryption.InvalidPasswordException
 import com.tom_roush.pdfbox.pdmodel.font.PDFont
 import com.tom_roush.pdfbox.pdmodel.graphics.blend.BlendMode
+import com.tom_roush.pdfbox.rendering.ImageType
+import com.tom_roush.pdfbox.rendering.PDFRenderer
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -295,15 +304,11 @@ internal class AndroidPdfHelper @Inject constructor(
     ): Bitmap = openPage(pageIndex).use { page ->
         val pageWidth = page.width.coerceAtLeast(1)
         val pageHeight = page.height.coerceAtLeast(1)
-        val dimensionScale = minOf(
-            MAX_RENDERED_PDF_PAGE_DIMENSION / pageWidth.toFloat(),
-            MAX_RENDERED_PDF_PAGE_DIMENSION / pageHeight.toFloat()
+        val safeScale = safeScale(
+            width = pageWidth.toFloat(),
+            height = pageHeight.toFloat(),
+            scale = scale
         )
-        val pixelScale = sqrt(
-            MAX_RENDERED_PDF_PAGE_PIXELS.toDouble() /
-                    (pageWidth.toDouble() * pageHeight.toDouble())
-        ).toFloat()
-        val safeScale = minOf(scale, dimensionScale, pixelScale).coerceAtLeast(0.01f)
 
         createBitmap(
             (pageWidth * safeScale).toInt().coerceAtLeast(1),
@@ -323,7 +328,39 @@ internal class AndroidPdfHelper @Inject constructor(
     val AndroidPdfRenderer.pageIndices: List<Int>
         get() = List(pageCount) { it }
 
-    fun List<Int>?.orAll(renderer: AndroidPdfRenderer) = orEmpty().ifEmpty { renderer.pageIndices }
+    internal fun PDDocument.renderPage(
+        renderer: PDFRenderer,
+        index: Int,
+        scale: Float,
+        mode: PdfPageRenderMode
+    ): Bitmap {
+        val page = getPage(index)
+        val box = page.cropBox
+        return renderer.renderImage(
+            index,
+            safeScale(
+                width = box.width,
+                height = box.height,
+                scale = scale * page.userUnit
+            ),
+            when (mode) {
+                PdfPageRenderMode.Transparent -> ImageType.ARGB
+                PdfPageRenderMode.Grayscale -> ImageType.GRAY
+                PdfPageRenderMode.BlackAndWhite -> ImageType.BINARY
+                else -> ImageType.RGB
+            }
+        )
+    }
+
+    private fun safeScale(
+        width: Float,
+        height: Float,
+        scale: Float
+    ): Float {
+        val dimensionScale = MAX_RENDERED_PDF_PAGE_DIMENSION / max(width, height)
+        val pixelScale = sqrt(MAX_RENDERED_PDF_PAGE_PIXELS / (width.toDouble() * height)).toFloat()
+        return minOf(scale.coerceAtLeast(0.01f), dimensionScale, pixelScale)
+    }
 
     internal suspend fun PDDocument.save(
         filename: String,
@@ -344,19 +381,6 @@ internal class AndroidPdfHelper @Inject constructor(
             }
         )
     }
-
-    internal fun PrintPdfParams.calculatePageSize(
-        firstPageOnSheet: PDPage
-    ) = pageSizeFinal
-        ?: copy(
-            pageSize = firstPageOnSheet.cropBox.run {
-                PageSize(
-                    width = width.roundToInt(),
-                    height = height.roundToInt(),
-                    name = "Auto"
-                )
-            }
-        ).pageSizeFinal
 
     internal fun parseHocrData(hocr: String): HocrData {
         val pageBox = HOCR_PAGE_REGEX.find(hocr)?.let { match ->
@@ -422,35 +446,97 @@ internal class AndroidPdfHelper @Inject constructor(
         }.isSuccess
     }
 
-    internal suspend fun prepareImagesForPdf(
-        imageUris: List<String>,
-        params: PdfCreationParams
-    ): List<Bitmap> {
-        val scale = params.preset.value / 100f
-        return imageUris.mapNotNull { uri ->
-            imageGetter.getImage(data = uri)?.let {
-                imageScaler.scaleImage(
-                    image = it,
-                    width = (it.width * scale).roundToInt(),
-                    height = (it.height * scale).roundToInt(),
-                    resizeType = ResizeType.Flexible
-                )
-            }
-        }
+    private suspend fun prepareImageForPdf(
+        uri: String,
+        scale: Float
+    ): Bitmap? {
+        val image = imageGetter.getImage(data = uri) ?: return null
+        if (scale == 1f) return image
+        return imageScaler.scaleImage(
+            image = image,
+            width = (image.width * scale).roundToInt().coerceAtLeast(1),
+            height = (image.height * scale).roundToInt().coerceAtLeast(1),
+            resizeType = ResizeType.Flexible
+        ).also { if (it !== image) image.recycle() }
     }
 
-    internal suspend fun createPdfFromPreparedImages(
-        images: List<Bitmap>,
-        quality: Float,
-        scaleDirection: ImageScaleDirection,
-        addTextLayer: (PDPageContentStream.(pageIndex: Int, pageWidth: Float, pageHeight: Float, document: PDDocument) -> Unit)?
-    ): String {
-        if (images.isEmpty()) error("No PDF created")
+    private suspend fun getPdfImageWidth(
+        uri: String,
+        scale: Float
+    ): Int? {
+        val [width, height] = runCatching {
+            val input = uri.toUri()
+            val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+            context.contentResolver.openInputStream(input)?.use {
+                BitmapFactory.decodeStream(it, null, bounds)
+            }
+            if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return@runCatching null
 
-        return createPdf { newDoc ->
-            val targetWidth = scaleDirection.targetDimension(images.map { it.width })
+            val rotated = when (bounds.outMimeType) {
+                "image/jpeg", "image/webp" -> context.contentResolver.openInputStream(input)?.use {
+                    ExifInterface(it).rotationDegrees % 180 != 0
+                } ?: return@runCatching null
 
-            images.forEachIndexed { index, image ->
+                "image/png", "image/gif", "image/bmp" -> false
+                else -> return@runCatching null
+            }
+            if (rotated) bounds.outHeight sizeTo bounds.outWidth
+            else bounds.outWidth sizeTo bounds.outHeight
+        }.getOrNull() ?: imageGetter.getImage(data = uri)?.run {
+            (width sizeTo height).also { recycle() }
+        } ?: return null
+
+        val target = (max(width, height) * scale).roundToInt().coerceAtLeast(1)
+        return if (width >= height) target
+        else (target.toLong() * width / height).toInt().coerceAtLeast(1)
+    }
+
+    internal suspend fun createPdfFromImages(
+        imageUris: List<String>,
+        params: PdfCreationParams,
+        addTextLayer: (PDPageContentStream.(
+            pageIndex: Int,
+            pageWidth: Float,
+            pageHeight: Float,
+            font: PDFont
+        ) -> Unit)? = null
+    ): String = createPdf { document ->
+        val scale = params.preset.value / 100f
+        val widths = if (params.scaleDirection == ImageScaleDirection.None) {
+            emptyList()
+        } else imageUris.map { uri ->
+            currentCoroutineContext().ensureActive()
+            getPdfImageWidth(
+                uri = uri,
+                scale = scale
+            )
+        }
+        val targetWidth = params.scaleDirection.targetDimension(widths.filterNotNull())
+        val font by lazy { document.defaultFont }
+
+        imageUris.forEachIndexed { index, uri ->
+            currentCoroutineContext().ensureActive()
+            val canEmbedJpeg = params.quality == 100 && scale == 1f &&
+                    (targetWidth == null || targetWidth == widths[index])
+            val jpeg = if (canEmbedJpeg) {
+                runSuspendCatching {
+                    val input = uri.toUri()
+                    if (input.mimeType(context) != "image/jpeg") return@runSuspendCatching null
+                    context.contentResolver.openInputStream(input)?.use {
+                        document.readPdfJpeg(it).takeIf { page ->
+                            targetWidth == null || page.width.toInt() == targetWidth
+                        }
+                    }
+                }.onFailure {
+                    it.makeLog("createPdf")
+                }.getOrNull()
+            } else null
+
+            val pageImage = jpeg ?: run {
+                val image = prepareImageForPdf(
+                    uri = uri,
+                    scale = scale
+                ) ?: return@forEachIndexed
                 val bitmap = if (targetWidth != null && image.width != targetWidth) {
                     imageScaler.scaleImage(
                         image = image,
@@ -459,33 +545,32 @@ internal class AndroidPdfHelper @Inject constructor(
                         imageScaleMode = ImageScaleMode.Bicubic(ScaleColorSpace.SRGB)
                     )
                 } else image
-
-                val pageHeight = bitmap.height.toFloat()
-                val pageWidth = bitmap.width.toFloat()
-                newDoc.createPage(
-                    PDPage(
-                        PDRectangle(
-                            pageWidth,
-                            pageHeight
+                try {
+                    PdfPageImage(
+                        image = bitmap.asXObject(
+                            document = document,
+                            quality = params.quality / 100f
                         )
                     )
-                ) {
-                    drawImage(
-                        bitmap.asXObject(newDoc, quality),
-                        0f,
-                        0f,
-                        pageWidth,
-                        pageHeight
-                    )
-                    addTextLayer?.invoke(this, index, pageWidth, pageHeight, newDoc)
+                } finally {
+                    if (bitmap !== image) bitmap.recycle()
+                    image.recycle()
                 }
             }
 
-            shareProvider.cacheData(
-                writeData = newDoc::save,
-                filename = createTempName(key = "")
-            ) ?: error("No PDF created")
+            val pageWidth = pageImage.width
+            val pageHeight = pageImage.height
+            document.createPage(PDPage(PDRectangle(pageWidth, pageHeight))) {
+                drawImage(pageImage.image, pageImage.matrix)
+                addTextLayer?.invoke(this, index, pageWidth, pageHeight, font)
+            }
         }
+
+        if (document.numberOfPages == 0) error("No PDF created")
+        shareProvider.cacheData(
+            writeData = document::save,
+            filename = createTempName(key = "")
+        ) ?: error("No PDF created")
     }
 
     internal fun String.fitPdfWidth(

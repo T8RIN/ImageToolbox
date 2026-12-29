@@ -25,6 +25,7 @@ import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfCreationParams
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfCropParams
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfDarkModeParams
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfExtractPagesParams
+import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfFlattenMode
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfMetadata
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfPageNumbersParams
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfRemoveAnnotationParams
@@ -113,7 +114,9 @@ interface PdfManager : PdfHelper {
 
     suspend fun compressPdf(
         uri: String,
-        quality: Float
+        quality: Float,
+        maxDpi: Int = 0,
+        lossless: Boolean = false
     ): String
 
     suspend fun convertToGrayscale(
@@ -149,7 +152,8 @@ interface PdfManager : PdfHelper {
 
     suspend fun flattenPdf(
         uri: String,
-        quality: Float
+        quality: Float,
+        mode: PdfFlattenMode = PdfFlattenMode.Rasterize
     ): String
 
     suspend fun detectPdfAutoRotations(

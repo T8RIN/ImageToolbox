@@ -26,6 +26,7 @@ import com.t8rin.imagetoolbox.core.ksp.annotations.FilterDefinition
 import com.t8rin.imagetoolbox.core.ksp.annotations.FilterGroups
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.feature.filters.data.transformation.FilterTransformation
+import com.t8rin.neural_tools.faces.YuNetFaceDetector
 import com.t8rin.opencv_tools.red_eye.RedEyeRemover
 
 @FilterDefinition(group = FilterGroups.ENHANCEMENT)
@@ -38,7 +39,10 @@ internal class AutoRemoveRedEyesFilter(
         size: IntegerSize
     ): Bitmap = RedEyeRemover.removeRedEyes(
         bitmap = input,
-        minEyeSize = 35.0,
+        eyes = YuNetFaceDetector.detectEyes(
+            image = input,
+            minEyeSize = 35.0
+        ),
         redThreshold = value.threshold.toDouble()
     )
 

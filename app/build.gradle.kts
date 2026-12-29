@@ -188,6 +188,9 @@ androidComponents {
 
     onVariants { variant ->
         variant.sources.manifests.addStaticManifestFile("src/main/AppIconsManifest.xml")
+        if (variant.flavorName == "market" && providers.gradleProperty("playStore").isPresent) {
+            variant.sources.manifests.addStaticManifestFile("src/market/PlayStoreManifest.xml")
+        }
     }
 
     onVariants(selector().withBuildType("release")) { variant ->

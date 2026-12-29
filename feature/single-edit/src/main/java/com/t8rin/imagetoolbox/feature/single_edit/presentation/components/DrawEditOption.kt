@@ -82,12 +82,14 @@ import com.t8rin.imagetoolbox.core.ui.widget.controls.UndoRedoButtons
 import com.t8rin.imagetoolbox.core.ui.widget.controls.selection.AlphaSelector
 import com.t8rin.imagetoolbox.core.ui.widget.controls.selection.HelperGridParamsSelector
 import com.t8rin.imagetoolbox.core.ui.widget.controls.selection.MagnifierEnabledSelector
+import com.t8rin.imagetoolbox.core.ui.widget.controls.selection.TransparencyCheckerModeSelector
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedFloatingActionButton
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedIconButton
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedTopAppBar
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedTopAppBarType
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.HelperGridParams
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
+import com.t8rin.imagetoolbox.core.ui.widget.modifier.TransparencyCheckerMode
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.container
 import com.t8rin.imagetoolbox.core.ui.widget.other.DrawLockScreenOrientation
 import com.t8rin.imagetoolbox.core.ui.widget.saver.ColorSaver
@@ -138,6 +140,8 @@ fun DrawEditOption(
     onApplySpotHeal: () -> Unit,
     helperGridParams: HelperGridParams,
     onUpdateHelperGridParams: (HelperGridParams) -> Unit,
+    transparencyCheckerMode: TransparencyCheckerMode,
+    onUpdateTransparencyCheckerMode: (TransparencyCheckerMode) -> Unit,
     addFiltersSheetComponent: AddFiltersSheetComponent,
     filterTemplateCreationSheetComponent: FilterTemplateCreationSheetComponent,
     onRemovePath: (UiPathPaint) -> Unit
@@ -458,6 +462,11 @@ fun DrawEditOption(
                         onValueChange = onUpdateHelperGridParams,
                         modifier = Modifier.padding(horizontal = 16.dp)
                     )
+                    TransparencyCheckerModeSelector(
+                        value = transparencyCheckerMode,
+                        onValueChange = onUpdateTransparencyCheckerMode,
+                        modifier = Modifier.padding(horizontal = 16.dp)
+                    )
                     MagnifierEnabledSelector(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -565,6 +574,7 @@ fun DrawEditOption(
                         backgroundColor = Color.Transparent,
                         drawLineStyle = drawLineStyle,
                         helperGridParams = helperGridParams,
+                        transparencyCheckerMode = transparencyCheckerMode,
                         showLineAngle = showLineAngle,
                         onRemovePath = onRemovePath
                     )

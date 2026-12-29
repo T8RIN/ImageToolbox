@@ -44,6 +44,7 @@ internal object MetadataCleaner {
     )
     private val EXIF_IDENTIFIER: ByteArray = "Exif\u0000\u0000"
         .toByteArray(StandardCharsets.US_ASCII)
+    private val ICC_IDENTIFIER = "ICC_PROFILE\u0000".encodeToByteArray()
     private val XMP_IDENTIFIER: ByteArray = "http://ns.adobe.com/xap/1.0/\u0000"
         .toByteArray(StandardCharsets.US_ASCII)
     private val EXTENDED_XMP_IDENTIFIER: ByteArray = "http://ns.adobe.com/xmp/extension/\u0000"
@@ -75,7 +76,7 @@ internal object MetadataCleaner {
             ExtendedExifContainer.clearIsoBmffMetadata(source, output)
         } else {
             FileInputStream(source).use { input ->
-                MetadataCleaner.remove(input, output)
+                remove(input, output)
             }
         }
     }
@@ -105,7 +106,13 @@ internal object MetadataCleaner {
     }
 
     @Throws(IOException::class)
-    private fun removeJpeg(input: DataInputStream, output: OutputStream) {
+    fun removeJpeg(
+        input: DataInputStream,
+        output: OutputStream,
+        forEmbedding: Boolean = false
+    ): Pair<Int, ByteArray?> {
+        var orientation = ExifInterface.ORIENTATION_NORMAL
+        var profileParts = emptyArray<ByteArray?>()
         output.write(0xff)
         output.write(0xd8)
         var marker = readJpegMarker(input, output)
@@ -113,7 +120,7 @@ internal object MetadataCleaner {
             if (marker == 0xd9) {
                 output.write(0xff)
                 output.write(marker)
-                return
+                return orientation to profileParts.joinProfile()
             }
             require(marker != 0xd8 && marker != 0, "Invalid JPEG marker")
             if (marker == 0x01 || (marker >= 0xd0 && marker <= 0xd7)) {
@@ -126,18 +133,51 @@ internal object MetadataCleaner {
             require(length >= 2, "Invalid JPEG segment length")
             val payload = ByteArray(length - 2)
             input.readFully(payload)
-            val metadata = marker == 0xfe || marker == 0xed || (marker == 0xe1 && (startsWith(
-                payload,
-                EXIF_IDENTIFIER
-            )
-                    || startsWith(payload, XMP_IDENTIFIER)
-                    || startsWith(
-                payload,
-                EXTENDED_XMP_IDENTIFIER
-            ))) // JPEG XT repeats the box header in each APP11 fragment. Only JUMBF boxes
-                    // are metadata; other APP11 boxes can contain JPEG XT image data.
-                    || (marker == 0xeb && payload.size >= 16 && payload[0] == 'J'.code.toByte() && payload[1] == 'P'.code.toByte() && payload[12] == 'j'.code.toByte() && payload[13] == 'u'.code.toByte() && payload[14] == 'm'.code.toByte() && payload[15] == 'b'.code.toByte())
-            if (!metadata) {
+            val keep = if (forEmbedding && marker in 0xe0..0xef) {
+                if (marker == 0xe1 && startsWith(payload, EXIF_IDENTIFIER)) {
+                    val value = ExifInterface(
+                        payload.inputStream(),
+                        ExifInterface.STREAM_TYPE_EXIF_DATA_ONLY
+                    ).getAttributeInt(
+                        ExifInterface.TAG_ORIENTATION,
+                        ExifInterface.ORIENTATION_UNDEFINED
+                    )
+                    if (value in ExifInterface.ORIENTATION_NORMAL..ExifInterface.ORIENTATION_ROTATE_270) {
+                        orientation = value
+                    }
+                } else if (marker == 0xe2 && startsWith(payload, ICC_IDENTIFIER)) {
+                    val offset = ICC_IDENTIFIER.size
+                    require(payload.size > offset + 2, "Invalid JPEG ICC segment")
+                    val index = payload[offset].toInt() and 0xff
+                    val count = payload[offset + 1].toInt() and 0xff
+                    if (profileParts.isEmpty()) profileParts = arrayOfNulls(count)
+                    require(
+                        count == profileParts.size && index in 1..count && profileParts[index - 1] == null,
+                        "Invalid JPEG ICC sequence"
+                    )
+                    profileParts[index - 1] = payload
+                }
+                when (marker) {
+                    0xe0 -> payload.size == 14 && startsWith(
+                        payload,
+                        "JFIF\u0000".encodeToByteArray()
+                    )
+
+                    0xee -> payload.size == 12 && startsWith(payload, "Adobe".encodeToByteArray())
+                    else -> false
+                }
+            } else when (marker) {
+                0xfe, 0xed -> false
+                0xe1 -> !startsWith(payload, EXIF_IDENTIFIER) &&
+                        !startsWith(payload, XMP_IDENTIFIER) &&
+                        !startsWith(payload, EXTENDED_XMP_IDENTIFIER)
+
+                0xeb -> payload.size < 16 || payload[0] != 'J'.code.toByte() ||
+                        payload[1] != 'P'.code.toByte() || payload.decodeToString(12, 16) != "jumb"
+
+                else -> true
+            }
+            if (keep) {
                 output.write(0xff)
                 output.write(marker)
                 output.write(length shr 8)
@@ -151,6 +191,19 @@ internal object MetadataCleaner {
             else
                 readJpegMarker(input, output)
         }
+    }
+
+    private fun Array<ByteArray?>.joinProfile(): ByteArray? {
+        if (isEmpty()) return null
+        val offset = ICC_IDENTIFIER.size + 2
+        val parts = requireNoNulls()
+        val profile = ByteArray(parts.sumOf { it.size - offset })
+        var position = 0
+        for (part in parts) {
+            part.copyInto(profile, position, offset)
+            position += part.size - offset
+        }
+        return profile
     }
 
     @Throws(IOException::class)
@@ -334,4 +387,14 @@ internal object MetadataCleaner {
             throw IOException(message)
         }
     }
+}
+
+fun InputStream.copyJpegWithoutMetadata(output: OutputStream): Pair<Int, ByteArray?> {
+    val input = DataInputStream(buffered())
+    require(input.readUnsignedShort() == 0xffd8) { "Invalid JPEG signature" }
+    return MetadataCleaner.removeJpeg(
+        input = input,
+        output = output,
+        forEmbedding = true
+    )
 }

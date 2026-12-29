@@ -86,6 +86,7 @@ import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.shapeByInteraction
 import com.t8rin.imagetoolbox.core.ui.widget.other.EmojiItem
 import com.t8rin.imagetoolbox.feature.settings.domain.model.AppAppearance
+import com.t8rin.imagetoolbox.feature.settings.presentation.components.additional.AppIconPreview
 
 @Composable
 internal fun AppThemePreview(

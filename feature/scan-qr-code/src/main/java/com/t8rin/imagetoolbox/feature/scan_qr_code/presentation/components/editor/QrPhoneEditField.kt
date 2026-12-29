@@ -20,7 +20,6 @@ package com.t8rin.imagetoolbox.feature.scan_qr_code.presentation.components.edit
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.text.KeyboardOptions
-import com.t8rin.imagetoolbox.core.resources.Icons
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -28,6 +27,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.t8rin.imagetoolbox.core.domain.model.QrType
+import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.HashTag
 import com.t8rin.imagetoolbox.core.ui.utils.content_pickers.ContactPickerButton
@@ -57,6 +57,7 @@ internal fun QrPhoneEditField(
         )
 
         ContactPickerButton(
+            phoneOnly = true,
             onPicked = { onValueChange(value.copy(number = it.phones.firstOrNull()?.number.orEmpty())) }
         )
     }

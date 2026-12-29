@@ -47,20 +47,23 @@ object ViTMatte {
     private const val LONGEST_SIDE = 768
     private val openCvReady by lazy(OpenCVLoader::initLocal)
     private val sessionLock = Mutex()
-    private var session: FloatModel? = null
 
     val model: DownloadableModel
         field = ModelFiles(
             "vitmatte",
             ModelFiles.Model(
                 name = MODEL,
-                size = 28_195_288L,
-                sha256 = "06d6094f01d0e8e3037094725240c08155a4c522a4c32a661f026c8ace0cc7dd"
+                size = 28_236_400L,
+                sha256 = "cf8395f722e12640fd14d2b6c236e4a7535c0be5ae92c21c87fc39d0148957e8"
             ),
             name = "ViTMatte Small"
         )
 
-    suspend fun refine(source: Bitmap, cutout: Bitmap): Bitmap? {
+    suspend fun refine(
+        source: Bitmap,
+        cutout: Bitmap,
+        onTrimapReady: () -> Unit = {}
+    ): Bitmap? {
         require(source.width == cutout.width && source.height == cutout.height)
         val ratio = minOf(1f, LONGEST_SIDE.toFloat() / maxOf(source.width, source.height))
         val width = (source.width * ratio).roundToInt().coerceAtLeast(1)
@@ -72,6 +75,7 @@ object ViTMatte {
             if (scaledCutout !== cutout) scaledCutout.recycle()
         }
         if (matte.none { it == 0.5f }) return null
+        onTrimapReady()
 
         val inputWidth = (width + 31) / 32 * 32
         val inputHeight = (height + 31) / 32 * 32
@@ -133,31 +137,19 @@ object ViTMatte {
         width: Int,
         height: Int
     ): FloatArray = sessionLock.withLock {
-        val current = session ?: FloatModel(
+        FloatModel(
             model.file(MODEL),
             Runtime.getRuntime().availableProcessors().coerceIn(1, 6)
-        ).also { session = it }
-
-        try {
+        ).use { session ->
             withCancellableInference { signal ->
-                current.runCancellable(
+                session.runCancellable(
                     signal = signal,
                     input = input,
                     shape = intArrayOf(1, 4, height, width),
                     outputShape = intArrayOf(1, 1, height, width)
                 )
             }
-        } catch (error: Throwable) {
-            closeSession()
-            throw error
         }
-    }
-
-    suspend fun close() = sessionLock.withLock { closeSession() }
-
-    private fun closeSession() {
-        session?.close()
-        session = null
     }
 
     private fun trimap(cutout: Bitmap): FloatArray {

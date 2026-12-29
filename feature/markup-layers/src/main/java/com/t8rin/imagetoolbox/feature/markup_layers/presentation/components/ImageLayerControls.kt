@@ -263,6 +263,8 @@ internal fun ImageLayerControls(
                     onDetectFaces = component::detectDrawFaces,
                     helperGridParams = component.helperGridParams,
                     onUpdateHelperGridParams = component::updateHelperGridParams,
+                    transparencyCheckerMode = component.transparencyCheckerMode,
+                    onUpdateTransparencyCheckerMode = component::updateTransparencyCheckerMode,
                     onRequestFiltering = component::filter,
                     addFiltersSheetComponent = component.addFiltersSheetComponent,
                     filterTemplateCreationSheetComponent = component.filterTemplateCreationSheetComponent
@@ -297,7 +299,9 @@ internal fun ImageLayerControls(
                     addPath = state::addPath,
                     autoBackgroundRemover = component.autoBackgroundRemover,
                     helperGridParams = component.helperGridParams,
-                    onUpdateHelperGridParams = component::updateHelperGridParams
+                    onUpdateHelperGridParams = component::updateHelperGridParams,
+                    transparencyCheckerMode = component.transparencyCheckerMode,
+                    onUpdateTransparencyCheckerMode = component::updateTransparencyCheckerMode
                 )
             }
         }

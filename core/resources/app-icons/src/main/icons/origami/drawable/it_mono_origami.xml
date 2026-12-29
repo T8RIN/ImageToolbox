@@ -20,57 +20,57 @@
     android:viewportWidth="108"
     android:viewportHeight="108">
     <path
-        android:pathData="M0 17L53 36 37 0H0Z"
+        android:pathData="M0 17L0 0L37 0L52.12 34.02L4 9L14.47 22.19ZM52.75 35.44L53 36l-.92-.33l.67-.23Z"
         android:fillColor="@color/onPrimary"
-        android:fillAlpha="0.08" />
+        android:fillAlpha="0.129" />
     <path
         android:pathData="M4 9L54 35 29 29 31 43Z"
         android:fillColor="@color/onPrimary"
-        android:fillAlpha="0.33" />
+        android:fillAlpha="0.421" />
     <path
         android:pathData="M31 43L54 35 29 29Z"
         android:fillColor="@color/onPrimary"
-        android:fillAlpha="0.2" />
+        android:fillAlpha="0.269" />
     <path
-        android:pathData="M54 35L41 8 96 0 65 19Z"
+        android:pathData="M54 35L41 8L96 0L67.47 17.49L66 17Z"
         android:fillColor="@color/onPrimary"
-        android:fillAlpha="0.12" />
+        android:fillAlpha="0.175" />
     <path
         android:pathData="M54 35L66 17 78 21 72 25Z"
         android:fillColor="@color/onPrimary"
-        android:fillAlpha="0.35" />
+        android:fillAlpha="0.445" />
     <path
         android:pathData="M78 21L85 32 72 25Z"
         android:fillColor="@color/onPrimary"
-        android:fillAlpha="0.42" />
+        android:fillAlpha="0.46" />
     <path
-        android:pathData="M-3 50L32 66 47 90 0 108Z"
+        android:pathData="M-3 50l9.32 4.26L26 80l-9.25 21.59L0 108ZM44.82 86.51l-2.02 1.1L32 66L44.82 86.51Z"
         android:fillColor="@color/onPrimary"
-        android:fillAlpha="0.25" />
+        android:fillAlpha="0.328" />
     <path
         android:pathData="M0 46L32 66 26 80Z"
         android:fillColor="@color/onPrimary"
-        android:fillAlpha="0.24" />
+        android:fillAlpha="0.316" />
     <path
-        android:pathData="M32 66L53 108H14L26 80Z"
+        android:pathData="M32 66L42.8 87.61L20 100l25.28-7.44l3.54 7.09L43 108l-29 0Z"
         android:fillColor="@color/onPrimary"
-        android:fillAlpha="0.18" />
+        android:fillAlpha="0.246" />
     <path
-        android:pathData="M66 75L108 25V108H43Z"
+        android:pathData="M66 75L48 108l-5 0L66 75l42-50l0 83l-19 0L83 57Z"
         android:fillColor="@color/onPrimary"
-        android:fillAlpha="0.29" />
+        android:fillAlpha="0.374" />
     <path
         android:pathData="M66 75L83 57 89 108Z"
         android:fillColor="@color/onPrimary"
-        android:fillAlpha="0.16" />
+        android:fillAlpha="0.222" />
     <path
         android:pathData="M66 75L20 100 54 90Z"
         android:fillColor="@color/onPrimary"
-        android:fillAlpha="0.12" />
+        android:fillAlpha="0.175" />
     <path
         android:pathData="M66 75L89 108H48Z"
         android:fillColor="@color/onPrimary"
-        android:fillAlpha="0.29" />
+        android:fillAlpha="0.374" />
     <group
         android:scaleX="0.8"
         android:scaleY="0.8"

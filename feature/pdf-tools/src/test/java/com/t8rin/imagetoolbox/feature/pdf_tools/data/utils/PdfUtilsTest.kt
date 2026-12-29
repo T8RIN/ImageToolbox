@@ -17,6 +17,7 @@
 
 package com.t8rin.imagetoolbox.feature.pdf_tools.data.utils
 
+import com.tom_roush.pdfbox.Loader
 import com.tom_roush.pdfbox.pdmodel.PDDocument
 import com.tom_roush.pdfbox.pdmodel.PDPage
 import com.tom_roush.pdfbox.pdmodel.PDPageContentStream
@@ -57,7 +58,7 @@ class PdfUtilsTest {
             assertEquals(3, shared.xObjectNames.count())
         }
 
-        PDDocument.load(output.toByteArray()).use { result ->
+        Loader.loadPDF(output.toByteArray()).use { result ->
             assertEquals(2, result.numberOfPages)
             result.pages.forEachIndexed { index, page ->
                 val name = page.resources.xObjectNames.single()

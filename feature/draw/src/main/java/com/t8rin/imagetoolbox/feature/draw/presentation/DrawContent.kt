@@ -359,6 +359,7 @@ fun DrawContent(
                     backgroundGradient = component.backgroundGradient,
                     drawLineStyle = drawLineStyle,
                     helperGridParams = component.helperGridParams,
+                    transparencyCheckerMode = component.transparencyCheckerMode,
                     showLineAngle = showLineAngle,
                     onRemovePath = component::removePath
                 )

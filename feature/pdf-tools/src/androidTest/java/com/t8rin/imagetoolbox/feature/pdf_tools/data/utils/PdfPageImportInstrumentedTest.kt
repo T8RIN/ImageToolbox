@@ -24,7 +24,9 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.t8rin.imagetoolbox.core.domain.saving.io.InputFileNotFoundException
 import com.t8rin.imagetoolbox.core.resources.R
+import com.tom_roush.pdfbox.Loader
 import com.tom_roush.pdfbox.cos.COSName
+import com.tom_roush.pdfbox.io.RandomAccessReadBuffer
 import com.tom_roush.pdfbox.pdmodel.PDDocument
 import com.tom_roush.pdfbox.pdmodel.PDPage
 import com.tom_roush.pdfbox.pdmodel.PDResources
@@ -161,7 +163,7 @@ class PdfPageImportInstrumentedTest {
             }
         }
 
-        PDDocument.load(output.toByteArray()).use { result ->
+        Loader.loadPDF(output.toByteArray()).use { result ->
             assertEquals(2.0f, result.version)
             assertEquals(1, result.numberOfPages)
             assertNotNull(result.getPage(0).resources)
@@ -204,7 +206,7 @@ class PdfPageImportInstrumentedTest {
                 target.save(output)
             }
         }
-        PDDocument.load(output.toByteArray()).use { document ->
+        Loader.loadPDF(output.toByteArray()).use { document ->
             assertEquals(2, document.numberOfPages)
             val links = document.getPage(1).annotations.map { it as PDAnnotationLink }
             assertSame(
@@ -224,7 +226,7 @@ class PdfPageImportInstrumentedTest {
         val output = ByteArrayOutputStream()
 
         context.assets.open("pdf20-utf8-test.pdf").use { input ->
-            PDDocument.load(input).use { source ->
+            Loader.loadPDF(RandomAccessReadBuffer(input)).use { source ->
                 PDDocument().use { target ->
                     target.document.version = source.version
                     target.importPagesForCopy(listOf(source.getPageSafe(0)))
@@ -233,7 +235,7 @@ class PdfPageImportInstrumentedTest {
             }
         }
 
-        PDDocument.load(output.toByteArray()).use { result ->
+        Loader.loadPDF(output.toByteArray()).use { result ->
             assertEquals(2.0f, result.version)
             assertEquals(1, result.numberOfPages)
 

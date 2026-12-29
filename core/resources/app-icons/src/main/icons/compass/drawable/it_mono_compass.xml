@@ -1,0 +1,61 @@
+<!--
+  ~ ImageToolbox is an image editor for android
+  ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  ~
+  ~ You should have received a copy of the Apache License
+  ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
+  -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:pathData="M62.1 23.77 62.75 21.35M69.65 26.89 70.9 24.73M75.21 32.79 77.9 30.1M81.11 38.35 83.27 37.1M84.23 45.9 86.65 45.25M84.23 62.1 86.65 62.75M81.11 69.65 83.27 70.9M75.21 75.21 77.9 77.9M69.65 81.11 70.9 83.27M62.1 84.23 62.75 86.65M45.9 84.23 45.25 86.65M38.35 81.11 37.1 83.27M32.79 75.21 30.1 77.9M26.89 69.65 24.73 70.9M23.77 62.1 21.35 62.75M23.77 45.9 21.35 45.25M26.89 38.35 24.73 37.1M32.79 32.79 30.1 30.1M38.35 26.89 37.1 24.73M45.9 23.77 45.25 21.35"
+        android:strokeColor="@color/onPrimary"
+        android:strokeAlpha="0.43"
+        android:strokeWidth="1.02"
+        android:strokeLineJoin="round"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M54 76.7l0 11l-4.23-4l4.23-7ZM31.3 54l-11 0l4-4.23l7 4.23ZM76.7 54l11 0l-4 4.23L76.7 54ZM54 31.3l4.1-7.12l.13 .12L54 31.3Z"
+        android:fillColor="@color/onPrimary"
+        android:fillAlpha="0.2" />
+    <path
+        android:pathData="M54 76.7l4.23 7L54 87.7ZM76.7 54l7-4.23l4 4.23ZM31.3 54l-7 4.23L20.3 54ZM54 31.3l-4.23-7l.13-.12Z"
+        android:fillColor="@color/onPrimary"
+        android:fillAlpha="0.45" />
+    <path
+        android:pathData="M54 20.3L58.2 24L54 31.3Z"
+        android:fillColor="@color/onPrimary"
+        android:fillAlpha="0.59" />
+    <path
+        android:pathData="M54 20.3V31.3L49.8 24Z"
+        android:fillColor="@color/onPrimary"
+        android:fillAlpha="0.32" />
+    <group
+        android:scaleX="0.8"
+        android:scaleY="0.8"
+        android:translateX="12"
+        android:translateY="11">
+        <path
+            android:fillColor="@color/onPrimary"
+            android:fillType="evenOdd"
+            android:pathData="@string/it_logo_pencil" />
+        <path
+            android:fillColor="@color/onPrimary"
+            android:pathData="@string/it_logo_frame" />
+        <path
+            android:fillColor="@color/onPrimary"
+            android:pathData="@string/it_logo_sun" />
+    </group>
+</vector>

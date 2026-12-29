@@ -22,7 +22,7 @@ plugins {
 android.namespace = "com.t8rin.documentscanner"
 
 dependencies {
-    implementation(libs.opencv)
+    implementation(libs.toolbox.openCv)
     implementation(libs.androidx.appcompat)
     implementation(projects.lib.exif)
 

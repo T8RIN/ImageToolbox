@@ -112,8 +112,20 @@ abstract class BatchPdfToolComponent internal constructor(
 
     protected abstract suspend fun processPdf(uri: String): String
 
-    protected open suspend fun savePdf(input: String, output: Uri): SaveResult =
-        fileController.transferBytes(fromUri = processPdf(input), toUri = output.toString())
+    protected open suspend fun savePdf(
+        input: String,
+        output: Uri
+    ): SaveResult {
+        val uri = processPdf(input)
+        return try {
+            fileController.transferBytes(
+                fromUri = uri,
+                toUri = output.toString()
+            )
+        } finally {
+            pdfManager.clearPdfCache(uri)
+        }
+    }
 
     override fun saveTo(uri: Uri) {
         val pdf = selectedPdfs.singleOrNull() ?: return

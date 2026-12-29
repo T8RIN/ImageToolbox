@@ -45,6 +45,7 @@ class AppearanceKeysTest {
         val legacy = preferences.toSettingsState(defaults, jsonParser)
         assertEquals(AppIcon.Default, legacy.appIcon)
         assertFalse(legacy.useThemedAppIcon)
+        assertTrue(legacy.favoriteAppIcons.isEmpty())
 
         preferences[APP_ICON] = "unknown"
         assertEquals(
@@ -52,6 +53,8 @@ class AppearanceKeysTest {
             preferences.toSettingsState(defaults, jsonParser).appIcon
         )
 
+        val favorites = setOf(AppIcon.Default.name, AppIcon.Signature.name)
+        preferences[FAVORITE_APP_ICONS] = favorites
         AppIcon.entries.forEach { icon ->
             val appearance = AppAppearance.from(
                 defaults.copy(
@@ -65,6 +68,7 @@ class AppearanceKeysTest {
             val restored = preferences.toSettingsState(defaults, jsonParser)
             assertEquals(icon, restored.appIcon)
             assertTrue(restored.useThemedAppIcon)
+            assertEquals(favorites, restored.favoriteAppIcons)
         }
     }
 
@@ -107,6 +111,7 @@ class AppearanceKeysTest {
 
         val changed = settings.copy(
             galleryColumns = 9,
+            favoriteAppIcons = setOf(AppIcon.Signature.name),
             hapticsStrength = 30,
             mainScreenTitle = "Another title",
             systemBarsVisibility = SystemBarsVisibility.entries.first { it != settings.systemBarsVisibility },

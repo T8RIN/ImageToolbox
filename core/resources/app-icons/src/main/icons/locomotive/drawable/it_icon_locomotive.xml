@@ -1,0 +1,86 @@
+<!--
+  ~ ImageToolbox is an image editor for android
+  ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  ~
+  ~ You should have received a copy of the Apache License
+  ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
+  -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:pathData="M0 0H108V108H0Z"
+        android:fillColor="#1E3044" />
+    <path
+        android:pathData="M0 45L28 23L40 37L0 69ZM75 48L91 22L108 43V72Z"
+        android:fillColor="#344E66" />
+    <path
+        android:pathData="M78 69C84 60 70 56 78 48C88 41 82 36 79 29C69 26 63 35 51 31C44 34 38 29 36 24C26 26 17 25 6 12C30 22 40 10 46 16C52 12 61 15 64 21C74 17 90 24 88 36C99 44 91 53 86 55Q79 58 82 69Z"
+        android:fillColor="#74A3AD" />
+    <path
+        android:pathData="M40 20Q45 24 49 22Q52 30 62 24M79 50Q85 50 87 44"
+        android:strokeColor="#F4DFC1"
+        android:strokeWidth="2.25"
+        android:strokeLineJoin="round"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M0 85h108v3h-108Z"
+        android:fillColor="#A47157" />
+    <path
+        android:pathData="M2 91l3 -5M8 91l3 -5M14 91l3 -5M20 91l3 -5M26 91l3 -5M32 91l3 -5M38 91l3 -5M44 91l3 -5M50 91l3 -5M56 91l3 -5M62 91l3 -5M68 91l3 -5M74 91l3 -5M80 91l3 -5M86 91l3 -5M92 91l3 -5M98 91l3 -5"
+        android:strokeColor="#6D4D40"
+        android:strokeWidth="2.7"
+        android:strokeLineJoin="round"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M27 61H32L34 70L44 76H67L74 71L76 64H84L82 72L87 82H16V70H27Z"
+        android:fillColor="#CE4141" />
+    <path
+        android:pathData="M28 65H31L33 72H28ZM44 78H63V80H44ZM73 62H85V66H73Z"
+        android:fillColor="#FACA71" />
+    <path
+        android:pathData="M18 73h6v5h-6ZM26 74h6v4h-6Z"
+        android:fillColor="#F7E2A9" />
+    <path
+        android:pathData="M34.5 82a4.5 4.5 0 1 1 9 0a4.5 4.5 0 1 1 -9 0ZM46.5 82a4.5 4.5 0 1 1 9 0a4.5 4.5 0 1 1 -9 0ZM58.5 82a4.5 4.5 0 1 1 9 0a4.5 4.5 0 1 1 -9 0ZM70.5 82a4.5 4.5 0 1 1 9 0a4.5 4.5 0 1 1 -9 0Z"
+        android:fillColor="#102335" />
+    <path
+        android:pathData="M36.4 82a2.6 2.6 0 1 1 5.2 0a2.6 2.6 0 1 1 -5.2 0ZM48.4 82a2.6 2.6 0 1 1 5.2 0a2.6 2.6 0 1 1 -5.2 0ZM60.4 82a2.6 2.6 0 1 1 5.2 0a2.6 2.6 0 1 1 -5.2 0ZM72.4 82a2.6 2.6 0 1 1 5.2 0a2.6 2.6 0 1 1 -5.2 0Z"
+        android:fillColor="#F4C266" />
+    <path
+        android:pathData="M39 82L51 82L63 82L75 82"
+        android:strokeColor="#FDEACB"
+        android:strokeWidth="1.45"
+        android:strokeLineJoin="round"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M26 51a1 1 0 1 1 2 0a1 1 0 1 1 -2 0ZM63.7 15a1.3 1.3 0 1 1 2.6 0a1.3 1.3 0 1 1 -2.6 0ZM82 33a1 1 0 1 1 2 0a1 1 0 1 1 -2 0ZM23.6 37a1.4 1.4 0 1 1 2.8 0a1.4 1.4 0 1 1 -2.8 0Z"
+        android:fillColor="#FFCA5A" />
+    <group
+        android:scaleX="0.8"
+        android:scaleY="0.8"
+        android:translateX="12"
+        android:translateY="11">
+        <path
+            android:fillColor="#FFEEBB"
+            android:fillType="evenOdd"
+            android:pathData="@string/it_logo_pencil" />
+        <path
+            android:fillColor="#FFEEBB"
+            android:pathData="@string/it_logo_frame" />
+        <path
+            android:fillColor="#FFEEBB"
+            android:pathData="@string/it_logo_sun" />
+    </group>
+</vector>

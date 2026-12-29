@@ -17,6 +17,7 @@
 
 package com.t8rin.imagetoolbox.app.presentation.components.functions
 
+import android.app.ActivityManager
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
@@ -30,6 +31,7 @@ import com.t8rin.imagetoolbox.core.domain.utils.runSuspendCatching
 import com.t8rin.imagetoolbox.core.settings.domain.model.AppIcon
 import com.t8rin.imagetoolbox.core.settings.domain.model.SettingsState
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
+import com.t8rin.imagetoolbox.core.ui.utils.helper.bringAppToFront
 import com.t8rin.logger.makeLog
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
@@ -98,8 +100,15 @@ private fun Context.updateAppIcon(icon: String) {
         return
     }
 
+    val previous = active - icon
+    val previousComponents = previous.map(::component)
+    val tasks = getSystemService<ActivityManager>()?.appTasks.orEmpty()
+    if (tasks.any { it.taskInfo?.baseIntent?.component in previousComponents }) {
+        bringAppToFront()
+    }
+
     val changes = mutableListOf<PackageManager.ComponentEnabledSetting>()
-    (listOf(icon) + (active - icon)).forEach { item ->
+    (listOf(icon) + previous).forEach { item ->
         val state = when {
             item == icon && item != AppIcon.Default.name -> PackageManager.COMPONENT_ENABLED_STATE_ENABLED
             item != icon && item == AppIcon.Default.name -> PackageManager.COMPONENT_ENABLED_STATE_DISABLED

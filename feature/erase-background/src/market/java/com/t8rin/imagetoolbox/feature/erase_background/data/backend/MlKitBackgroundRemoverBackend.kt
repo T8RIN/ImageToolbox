@@ -177,9 +177,12 @@ private object MlKitSubjectBackgroundRemover {
 
         segmenter.process(input)
             .addOnSuccessListener {
-                onFinish(Result.success(it?.foregroundBitmap ?: bitmap))
+                val foreground = it?.foregroundBitmap ?: bitmap
+                if (foreground !== copyBitmap) copyBitmap.recycle()
+                onFinish(Result.success(foreground))
             }
             .addOnFailureListener { e ->
+                copyBitmap.recycle()
                 onFinish(Result.failure(e))
             }
     }

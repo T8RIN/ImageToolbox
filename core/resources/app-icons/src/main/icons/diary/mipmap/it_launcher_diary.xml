@@ -1,0 +1,81 @@
+<!--
+  ~ ImageToolbox is an image editor for android
+  ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  ~
+  ~ You should have received a copy of the Apache License
+  ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
+  -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="72"
+    android:viewportHeight="72">
+    <group
+        android:translateX="-18"
+        android:translateY="-18">
+        <path
+            android:pathData="M18 54a36 36 0 1 1 72 0a36 36 0 1 1 -72 0Z"
+            android:fillColor="@color/it_diary_background" />
+        <path
+            android:pathData="M18 54c0-2.91 .35-5.75 1-8.46l0 16.92c-.65-2.71-1-5.55-1-8.46Z"
+            android:fillColor="#3C4544" />
+        <path
+            android:pathData="M19 62.46l0-16.92c.5-2.06 1.17-4.05 2-5.95l0 28.82c-.83-1.9-1.5-3.89-2-5.95ZM86 70.51c-.32 .61-.65 1.21-1 1.8l0-36.62c.35 .59 .68 1.19 1 1.8l0 33.02Z"
+            android:fillColor="#AF8855" />
+        <path
+            android:pathData="M31 78.43l47 0q.24 0 .41 .16q.16 .17 .16 .41q0 .24-.16 .41q-.17 .16-.41 .16l-47 0q-.24 0-.41-.16q-.17-.17-.17-.41q0-.24 .17-.41q.17-.16 .41-.16ZM29.67 27.47c.38-.36 .78-.71 1.19-1.05l33.14 0q.24 0 .41 .17q.16 .17 .16 .41q0 .24-.16 .41q-.17 .17-.41 .17l-34 0q-.19 0-.33-.11ZM34.99 84.57c-.59-.36-1.17-.75-1.74-1.14l32.75 0q.24 0 .41 .16q.16 .17 .16 .41q0 .24-.16 .41q-.17 .16-.41 .16l-31.01 0ZM30 31.42l27 0q.24 0 .41 .17q.16 .17 .17 .41q-.01 .24-.17 .41q-.17 .17-.41 .17l-27 0q-.24 0-.41-.17q-.17-.17-.17-.41q0-.24 .17-.41q.17-.17 .41-.17ZM48.45 89.57c-1.71-.26-3.39-.65-5.01-1.14l21.12 0c-1.62 .49-3.3 .88-5.01 1.14l-11.1 0Z"
+            android:fillColor="#B2A181" />
+        <path
+            android:pathData="M36.42 22.58c.73-.41 1.48-.8 2.23-1.16l10.35 0q.24 0 .41 .17q.16 .17 .17 .41q-.01 .24-.17 .41q-.17 .17-.41 .17l-12.58 0Z"
+            android:fillColor="#B2A181" />
+        <path
+            android:pathData="M39 21.26L39 38l-5-5l-5 5l0-9.9c2.91-2.81 6.28-5.13 10-6.84Z"
+            android:fillColor="#8F3638" />
+        <path
+            android:pathData="M35 23.42L35 29l-2 3l0-7.24c.65-.47 1.32-.92 2-1.34Z"
+            android:fillColor="#B05C44" />
+        <path
+            android:pathData="M81.46 77.28c-3.8 4.47-8.66 8.01-14.2 10.2Q69 81.49 70 76l5-5l-4 1q5-18 18-18q-2.21 12.81-7.54 23.28Z"
+            android:fillColor="#284C53" />
+        <path
+            android:pathData="M84 52l5.68-2.84c.06 .5 .12 1 .17 1.51L89 60l-5 3l2-6l-5 5l-4 2Z"
+            android:fillColor="#284C53" />
+        <path
+            android:pathData="M74.5 83.6c-.93 .64-1.89 1.25-2.88 1.8q8.81-13.42 15.71-30.67q.11-.28 .38-.4q.28-.11 .56 0q.28 .11 .4 .38q.11 .28 0 .56Q82.38 71.01 74.5 83.6Z"
+            android:fillColor="@color/it_diary_gradient_2" />
+        <path
+            android:pathData="M51 85Q41 75 41 82Q41 89 55 80Q63 77 60 81T68 83"
+            android:strokeColor="#4A4441"
+            android:strokeWidth="1.2"
+            android:strokeLineJoin="round"
+            android:strokeLineCap="round" />
+        <path
+            android:pathData="M18.31 58.75c-.06-.5-.12-1-.17-1.5l6.86 0q.31 0 .53 .22q.22 .22 .22 .53q0 .31-.22 .53q-.22 .22-.53 .22l-6.69 0ZM19.63 64.75c-.15-.5-.3-1-.43-1.5l5.8 0q.31 0 .53 .22q.22 .22 .22 .53q0 .31-.22 .53q-.22 .22-.53 .22l-5.37 0ZM22.13 70.75c-.26-.49-.51-.99-.75-1.5l3.62 0q.31 0 .53 .22q.22 .22 .22 .53q0 .31-.22 .53q-.22 .22-.53 .22l-2.87 0Z"
+            android:fillColor="@color/it_diary_gradient_2" />
+        <group
+            android:scaleX="0.8"
+            android:scaleY="0.8"
+            android:translateX="12"
+            android:translateY="11">
+            <path
+                android:fillColor="#333438"
+                android:fillType="evenOdd"
+                android:pathData="@string/it_logo_pencil" />
+            <path
+                android:fillColor="#333438"
+                android:pathData="@string/it_logo_frame" />
+            <path
+                android:fillColor="#333438"
+                android:pathData="@string/it_logo_sun" />
+        </group>
+    </group>
+</vector>
