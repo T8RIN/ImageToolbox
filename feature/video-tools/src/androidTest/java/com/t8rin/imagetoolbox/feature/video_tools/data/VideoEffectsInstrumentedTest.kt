@@ -26,17 +26,22 @@ import androidx.media3.effect.RgbMatrix
 import androidx.media3.effect.TimestampWrapper
 import com.awxkee.aire.ColorMatrices
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.alpha
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.NegativeFilter
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.needsHistory
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.previewEffects
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.readCubeLut
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.visualEffects
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFade
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter
-import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter.Type
+import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilterValues
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoInfo
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoPreviewFrame
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoRange
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.GeneratedVideoFilterCatalog
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.newFilter
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.withLut
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.withValue
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.launch
@@ -58,26 +63,22 @@ class VideoEffectsInstrumentedTest {
         fps = 10f
     )
 
-    private fun filters(vararg layers: VideoFilter) = VideoParams.Filters(layers.toList())
+    private fun filters(vararg filters: VideoFilter<*>) = VideoParams.Filters(filters.toList())
 
     @Test
     fun neutralAdjustmentsAndZeroStrengthSkipRendering() {
         assertTrue(VideoParams.Adjust().visualEffects(info).isEmpty())
         assertTrue(
-            filters(
-                VideoFilter(
-                    type = Type.Negative,
-                    amount = 0
-                )
-            ).visualEffects(info).isEmpty()
+            filters(NegativeFilter(VideoFilterValues.negative(strength = 0f)))
+                .visualEffects(info).isEmpty()
         )
-        assertTrue(filters(VideoFilter(Type.CubeLut)).visualEffects(info).isEmpty())
+        assertTrue(filters(VideoFilter.CubeLut::class.newFilter()).visualEffects(info).isEmpty())
         assertTrue(VideoParams.Fade(VideoFade()).visualEffects(info).isEmpty())
     }
 
     @Test
     fun switchingFiltersAtPartialStrengthMatchesExportWithoutRebuildingThePreview() {
-        var params = filters(VideoFilter(Type.Sepia))
+        var params = filters(VideoFilter.Sepia::class.newFilter())
         val key = params.compositionKey
         val preview = params.previewEffects(
             info = info,
@@ -86,8 +87,10 @@ class VideoEffectsInstrumentedTest {
             }
         ).single() as RgbMatrix
 
-        Type.entries.filter { it.isMatrix }.forEach { filter ->
-            params = filters(filter.newFilter().copy(amount = 65))
+        for (registration in GeneratedVideoFilterCatalog.registrations) {
+            val filter = registration.create(null)
+            if (filter !is VideoFilter.Matrix<*>) continue
+            params = filters(filter.withValue(filter.withSingleNumber(0.65f)))
             assertEquals(key, params.compositionKey)
             val export = params.visualEffects(info).single() as RgbMatrix
             assertArrayEquals(export.getMatrix(0, false), preview.getMatrix(0, false), 0.0001f)
@@ -95,10 +98,10 @@ class VideoEffectsInstrumentedTest {
     }
 
     @Test
-    fun theEntireChainSharesTheRangeAndDisabledLayersPassThrough() {
-        val negative = VideoFilter(Type.Negative)
-        val warm = VideoFilter(Type.Warm)
-        val hidden = Type.Grayscale.newFilter().copy(enabled = false)
+    fun theEntireChainSharesTheRangeAndDisabledFiltersPassThrough() {
+        val negative = VideoFilter.Negative::class.newFilter()
+        val warm = VideoFilter.Warm::class.newFilter()
+        val hidden = VideoFilter.Grayscale::class.newFilter().apply { isVisible = false }
         var params = filters(negative, hidden, warm).copy(
             range = VideoRange(
                 startMs = 100,
@@ -176,7 +179,7 @@ class VideoEffectsInstrumentedTest {
 
     @Test
     fun batchesDoNotCrossHistoryAnimationOrDedicatedEffects() {
-        val simple = List(4) { VideoFilter(Type.Brightness) }
+        val simple = List(4) { VideoFilter.Brightness::class.newFilter() }
         assertEquals(3, VideoParams.Filters(simple.take(3)).visualEffects(info).size)
         val lut = VideoParams.Filters.Lut(
             path = "test",
@@ -186,31 +189,29 @@ class VideoEffectsInstrumentedTest {
             )
         )
         val boundaries = listOf(
-            VideoFilter(Type.Negative),
-            VideoFilter(Type.ToneCurves),
-            VideoFilter(
-                type = Type.CubeLut,
-                lut = lut
-            ),
-            VideoFilter(Type.ChromaKey),
-            Type.FilmGrain.newFilter(),
-            VideoFilter(Type.Waves),
-            VideoFilter(Type.Glow),
-            VideoFilter(Type.HighPass),
-            VideoFilter(Type.Unsharp),
-            VideoFilter(Type.Sketch),
-            Type.GaussianBlur.newFilter(),
-            Type.BilateralBlur.newFilter(),
-            Type.TiltShift.newFilter(),
-            Type.Dilation.newFilter(),
-            Type.Erode.newFilter(),
-            VideoFilter(Type.BoxBlur)
-        ) + Type.entries.filter { it.needsHistory }.map { VideoFilter(it) }
+            VideoFilter.Negative::class.newFilter(),
+            VideoFilter.ToneCurves::class.newFilter(),
+            VideoFilter.CubeLut::class.newFilter().withLut(lut),
+            VideoFilter.ChromaKey::class.newFilter(),
+            VideoFilter.FilmGrain::class.newFilter(),
+            VideoFilter.Waves::class.newFilter(),
+            VideoFilter.Glow::class.newFilter(),
+            VideoFilter.HighPass::class.newFilter(),
+            VideoFilter.Unsharp::class.newFilter(),
+            VideoFilter.Sketch::class.newFilter(),
+            VideoFilter.GaussianBlur::class.newFilter(),
+            VideoFilter.BilateralBlur::class.newFilter(),
+            VideoFilter.TiltShift::class.newFilter(),
+            VideoFilter.Dilation::class.newFilter(),
+            VideoFilter.Erode::class.newFilter(),
+            VideoFilter.BoxBlur::class.newFilter()
+        ) + GeneratedVideoFilterCatalog.registrations.map { it.create(null) }
+            .filter { it.transformation.needsHistory }
         for (boundary in boundaries) {
             val params = VideoParams.Filters(simple + boundary + simple)
-            assertEquals(boundary.type.name, 3, params.visualEffects(info).size)
+            assertEquals(boundary.serializationKey, 3, params.visualEffects(info).size)
             assertEquals(
-                boundary.type.name,
+                boundary.serializationKey,
                 3,
                 params.previewEffects(
                     info = info,
@@ -244,7 +245,7 @@ class VideoEffectsInstrumentedTest {
 
     @Test
     fun blurEndsBeforeTheFirstUnselectedFrame() {
-        val params = filters(Type.GaussianBlur.newFilter()).copy(
+        val params = filters(VideoFilter.GaussianBlur::class.newFilter()).copy(
             range = VideoRange(
                 startMs = 200,
                 endMs = 800

@@ -88,7 +88,7 @@ internal fun BaseGlShaderProgram.drawPattern(input: Int, frame: IntArray, timeUs
     return IntArray(frame.size) { pixels.get(it * 4).toInt() and 0xff }
 }
 
-internal fun VideoFilter.applyTo(input: Int, pattern: IntArray): IntArray {
+internal fun VideoFilter<*>.applyTo(input: Int, pattern: IntArray): IntArray {
     val info = VideoInfo(
         width = 32,
         height = 32,
@@ -110,7 +110,7 @@ internal fun VideoFilter.applyTo(input: Int, pattern: IntArray): IntArray {
         }
     )
     assertArrayEquals(
-        type.name,
+        this::class.simpleName,
         output,
         preview.withProgram(
             block = {

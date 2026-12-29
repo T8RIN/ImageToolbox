@@ -114,14 +114,8 @@
 -keep class com.t8rin.imagetoolbox.core.domain.model.RectModel { *; }
 
 # Moshi reflects saved video filter chains and frame styles.
--keep class com.t8rin.imagetoolbox.feature.video_tools.data.StoredVideoFilterLibrary { *; }
 -keep class com.t8rin.imagetoolbox.feature.video_tools.data.StoredVideoFilter { *; }
--keep class com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter { *; }
--keep class com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter$ChromaKey { *; }
--keep class com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter$Heatmap { *; }
 -keep class com.t8rin.imagetoolbox.feature.video_tools.presentation.framing.model.VideoFrameStyle* { *; }
--keep enum com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter$Type { *; }
--keep class com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams$Filters$Lut { *; }
 -keep class com.t8rin.imagetoolbox.core.domain.model.OffsetModel { *; }
 -keep enum com.t8rin.imagetoolbox.core.filters.domain.model.enums.BlurEdgeMode { *; }
 

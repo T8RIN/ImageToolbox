@@ -26,20 +26,23 @@ import androidx.core.graphics.get
 import androidx.media3.common.util.UnstableApi
 import com.t8rin.imagetoolbox.core.domain.model.GradientPalette
 import com.t8rin.imagetoolbox.core.filters.domain.model.enums.TransferFunc
-import com.t8rin.imagetoolbox.core.filters.domain.model.params.BlackHatParams
-import com.t8rin.imagetoolbox.core.filters.domain.model.params.ClosingParams
-import com.t8rin.imagetoolbox.core.filters.domain.model.params.ColorMatrix3x3Params
-import com.t8rin.imagetoolbox.core.filters.domain.model.params.Convolution3x3Params
-import com.t8rin.imagetoolbox.core.filters.domain.model.params.FeedbackParams
-import com.t8rin.imagetoolbox.core.filters.domain.model.params.GradientMapParams
-import com.t8rin.imagetoolbox.core.filters.domain.model.params.LinearBoxBlurParams
-import com.t8rin.imagetoolbox.core.filters.domain.model.params.MorphologicalGradientParams
-import com.t8rin.imagetoolbox.core.filters.domain.model.params.OpeningParams
-import com.t8rin.imagetoolbox.core.filters.domain.model.params.TopHatParams
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.VideoFilterThumbnail
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.gpuEffect
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.BlackAndWhiteFilter
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.BlackHatFilter
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.ClosingFilter
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.ColorMatrix3x3Filter
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.Convolution3x3Filter
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.FeedbackFilter
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.GradientMapFilter
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.LinearBoxBlurFilter
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.MorphologicalGradientFilter
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.OpeningFilter
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.TopHatFilter
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.ViridisFilter
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter
-import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter.Type
+import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilterValues
+import com.t8rin.imagetoolbox.feature.video_tools.domain.model.copy
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.newFilter
 import com.t8rin.opencv_tools.color_map.ColorMap
 import com.t8rin.opencv_tools.color_map.model.ColorMapType
@@ -55,7 +58,7 @@ class VideoPhotoFilterInstrumentedTest {
     fun blackAndWhiteUsesPhotoLuminanceAndPreservesTheSourceAtZeroStrength() {
         render(
             block = { input ->
-                val filter = Type.BlackAndWhite.newFilter()
+                val filter = VideoFilter.BlackAndWhite::class.newFilter().transformation
                 filter.gpuEffect().withProgram(
                     block = {
                         drawFrame(input, 0)
@@ -64,7 +67,8 @@ class VideoPhotoFilterInstrumentedTest {
                         assertEquals(red(), channel(2))
                     }
                 )
-                filter.copy(amount = 0).gpuEffect().withProgram(
+                val neutral = BlackAndWhiteFilter(VideoFilterValues.blackAndWhite(strength = 0))
+                neutral.gpuEffect().withProgram(
                     block = {
                         drawFrame(input, 0)
                         assertEquals(40, red())
@@ -86,7 +90,7 @@ class VideoPhotoFilterInstrumentedTest {
                 }
                 assertArrayEquals(
                     expected,
-                    Type.JavaLookAndFeel.newFilter().applyTo(
+                    VideoFilter.JavaLookAndFeel::class.newFilter().applyTo(
                         input = input,
                         pattern = IntArray(expected.size) { 24 }
                     )
@@ -103,7 +107,7 @@ class VideoPhotoFilterInstrumentedTest {
                 val center = 16 * 32 + 16
                 pattern[center - 32 + 1] = 71
                 pattern[center - 32 + 2] = 70
-                val result = Type.SimpleSketch.newFilter().applyTo(
+                val result = VideoFilter.SimpleSketch::class.newFilter().applyTo(
                     input = input,
                     pattern = pattern
                 )
@@ -119,7 +123,9 @@ class VideoPhotoFilterInstrumentedTest {
     @Test
     fun simpleSketchThumbnailUsesThePhotoChannelOrder() {
         val input = createBitmap(32, 32).apply { eraseColor(Color.rgb(40, 100, 180)) }
-        val thumbnail = VideoFilterThumbnail(Type.SimpleSketch.newFilter()).render(
+        val thumbnail = VideoFilterThumbnail(
+            VideoFilter.SimpleSketch::class.newFilter().transformation
+        ).render(
             input = input,
             previous = null
         )
@@ -132,17 +138,14 @@ class VideoPhotoFilterInstrumentedTest {
         render(
             block = { input ->
                 val line = IntArray(32 * 32) { if (it % 32 == 16) 255 else 0 }
-                val params = FeedbackParams(
+                val params = VideoFilterValues.feedback(
                     distance = 4f,
                     angle = 0f,
                     rotation = 0f,
                     zoom = 0f
                 )
-                val layer = VideoFilter(
-                    type = Type.Feedback,
-                    parameters = params
-                )
-                val result = layer.applyTo(
+                val filter = FeedbackFilter(params)
+                val result = filter.applyTo(
                     input = input,
                     pattern = line
                 )
@@ -155,7 +158,7 @@ class VideoPhotoFilterInstrumentedTest {
                 val white = IntArray(line.size) { 255 }
                 assertArrayEquals(
                     white,
-                    layer.copy(parameters = params.copy(zoom = -1f)).applyTo(
+                    FeedbackFilter(params.copy(zoom = -1f)).applyTo(
                         input = input,
                         pattern = white
                     )
@@ -181,17 +184,17 @@ class VideoPhotoFilterInstrumentedTest {
                 )
                 val expected =
                     IntArray(ramp.size) { Color.red(reference.getPixel(it % 32, it / 32)) }
-                val layer = Type.Viridis.newFilter()
+                val filter = VideoFilter.Viridis::class.newFilter()
                 assertArrayEquals(
                     expected,
-                    layer.applyTo(
+                    filter.applyTo(
                         input = input,
                         pattern = ramp
                     )
                 )
                 assertArrayEquals(
                     ramp,
-                    layer.copy(amount = 0).applyTo(
+                    ViridisFilter(VideoFilterValues.viridis(strength = 0)).applyTo(
                         input = input,
                         pattern = ramp
                     )
@@ -205,11 +208,11 @@ class VideoPhotoFilterInstrumentedTest {
         render(
             block = { input ->
                 val ramp = IntArray(32 * 32) { it % 256 }
-                var layer = Type.GradientMap.newFilter()
-                layer.gpuEffect(at = { layer }).withProgram(
+                var filter = VideoFilter.GradientMap::class.newFilter().transformation
+                filter.gpuEffect(at = { filter }).withProgram(
                     block = {
                         for (palette in listOf(GradientPalette.Fire, GradientPalette.Ocean)) {
-                            layer = layer.copy(parameters = GradientMapParams(palette))
+                            filter = GradientMapFilter(VideoFilterValues.gradientMap(palette))
                             val colors = palette.sampleColors(256)
                             val expected =
                                 IntArray(ramp.size) { Color.red(colors[ramp[it]].colorInt) }
@@ -233,30 +236,26 @@ class VideoPhotoFilterInstrumentedTest {
                 val spot = IntArray(32 * 32).apply { this[16 * 32 + 16] = 255 }
                 val hole = IntArray(spot.size) { 255 - spot[it] }
                 for (circle in listOf(true, false)) {
-                    val opening = VideoFilter(
-                        type = Type.Opening,
-                        parameters = OpeningParams(
+                    val opening = OpeningFilter(
+                        value = VideoFilterValues.opening(
                             justSize = 5f,
                             useCircleKernel = circle
                         )
                     )
-                    val closing = VideoFilter(
-                        type = Type.Closing,
-                        parameters = ClosingParams(
+                    val closing = ClosingFilter(
+                        value = VideoFilterValues.closing(
                             justSize = 5f,
                             useCircleKernel = circle
                         )
                     )
-                    val top = VideoFilter(
-                        type = Type.TopHat,
-                        parameters = TopHatParams(
+                    val top = TopHatFilter(
+                        value = VideoFilterValues.topHat(
                             justSize = 5f,
                             useCircleKernel = circle
                         )
                     )
-                    val black = VideoFilter(
-                        type = Type.BlackHat,
-                        parameters = BlackHatParams(
+                    val black = BlackHatFilter(
+                        value = VideoFilterValues.blackHat(
                             justSize = 5f,
                             useCircleKernel = circle
                         )
@@ -318,16 +317,15 @@ class VideoPhotoFilterInstrumentedTest {
                             val low = if (contains(x - 23, y - 19)) 0 else 100
                             high - low
                         }
-                        val layer = VideoFilter(
-                            type = Type.MorphologicalGradient,
-                            parameters = MorphologicalGradientParams(
+                        val filter = MorphologicalGradientFilter(
+                            value = VideoFilterValues.morphologicalGradient(
                                 justSize = size.toFloat(),
                                 useCircleKernel = circle
                             )
                         )
                         assertArrayEquals(
                             expected,
-                            layer.applyTo(
+                            filter.applyTo(
                                 input = input,
                                 pattern = pattern
                             )
@@ -343,14 +341,13 @@ class VideoPhotoFilterInstrumentedTest {
         render(
             block = { input ->
                 val step = IntArray(32 * 32) { if (it % 32 < 16) 0 else 255 }
-                val layer = VideoFilter(
-                    type = Type.LinearBoxBlur,
-                    parameters = LinearBoxBlurParams(
+                val filter = LinearBoxBlurFilter(
+                    value = VideoFilterValues.linearBoxBlur(
                         radius = 1,
                         transferFunction = TransferFunc.GAMMA2P2
                     )
                 )
-                val output = layer.applyTo(
+                val output = filter.applyTo(
                     input = input,
                     pattern = step
                 )
@@ -365,13 +362,11 @@ class VideoPhotoFilterInstrumentedTest {
         render(
             block = { input ->
                 val line = IntArray(32 * 32) { if (it % 32 == 16) 160 else 0 }
-                val matrix = VideoFilter(
-                    type = Type.ColorMatrix3x3,
-                    parameters = ColorMatrix3x3Params(FloatArray(9).apply { this[1] = 0.5f })
+                val matrix = ColorMatrix3x3Filter(
+                    value = VideoFilterValues.colorMatrix3x3(FloatArray(9).apply { this[1] = 0.5f })
                 )
-                val convolution = VideoFilter(
-                    type = Type.Convolution3x3,
-                    parameters = Convolution3x3Params(FloatArray(9).apply { this[5] = 1f })
+                val convolution = Convolution3x3Filter(
+                    value = VideoFilterValues.convolution3x3(FloatArray(9).apply { this[5] = 1f })
                 )
                 val dimmed = matrix.applyTo(
                     input = input,

@@ -145,6 +145,81 @@ class FilterDefinitionProcessorTest {
     }
 
     @Test
+    fun `a video filter definition generates parameters and registers the editor`() {
+        val fixture = videoFixture()
+
+        fixture.processSuccessfully()
+
+        val files = fixture.generatedSources.associateBy { it.name }
+        val editor = files.getValue("UiSampleFilter.kt").readText()
+        val catalog = files.getValue("UiVideoFilterRegistrations.kt").readText()
+        assertTrue("SampleFilterCodec.kt" in files)
+        assertTrue("VideoFilter.Sample.Value::amount -> FilterFieldItem(" in editor)
+        assertTrue("SampleFilter(value = value)" in editor)
+        assertTrue("type = VideoFilter.Sample::class" in catalog)
+        assertTrue("group = Temporal" in catalog)
+        assertTrue("SampleFilterCodec::decode" in catalog)
+        assertTrue("UiSampleFilter(" in catalog)
+        fixture.compile(
+            listOf(files.getValue("VideoFilterValues.kt"), files.getValue("SampleParams.kt"))
+        )
+    }
+
+    @Test
+    fun `shared photo values are accepted by the video codec and editor`() {
+        val fixture = videoFixture(value = "Filter.Sample.Value")
+        fixture.processSuccessfully()
+
+        val files = fixture.generatedSources.associateBy { it.name }
+        val photo = "com.t8rin.imagetoolbox.core.filters.domain.model.Filter.Sample.Value"
+        assertTrue("from(value: $photo)" in files.getValue("SampleFilterCodec.kt").readText())
+        assertTrue("value as? $photo" in files.getValue("UiSampleFilter.kt").readText())
+    }
+
+    @Test
+    fun `an empty video filter validates the stored fields and reuses its domain value`() {
+        val fixture = videoFixture(
+            schema = "Empty",
+            value = "Filter.EmptyValue"
+        )
+
+        fixture.processSuccessfully()
+
+        val files = fixture.generatedSources.associateBy { it.name }
+        val editor = files.getValue("UiSampleFilter.kt").readText()
+        val catalog = files.getValue("UiVideoFilterRegistrations.kt").readText()
+        assertFalse("SampleParams.kt" in files)
+        assertFalse("SampleFilterCodec.kt" in files)
+        assertTrue("class UiSampleFilter : UiVideoFilter<" in editor)
+        assertTrue("structuredParameters {}" in editor)
+        assertTrue("VideoFilterValues.sample()" in editor)
+        assertTrue("StoredParameterValues(it, emptyList())" in catalog)
+        assertTrue("VideoFilterValues.sample()" in catalog)
+        assertTrue("create = { _ -> UiSampleFilter() }" in catalog)
+        fixture.compile(listOf(files.getValue("VideoFilterValues.kt")))
+    }
+
+    @Test
+    fun `video contracts require a definition for each filter`() {
+        val fixture = videoFixture(
+            filters = """
+                interface Missing : VideoFilter<Missing.Value> {
+                    interface Value : Filter.ParameterValue { val intensity: Float }
+                }
+            """
+        )
+
+        fixture.assertError("Expected one video filter definition for Missing")
+    }
+
+    @Test
+    fun `video transformations cannot declare their own visibility`() {
+        val fixture = videoFixture(parameters = ", override val isVisible: Boolean = true")
+
+        fixture.assertError("A filter must declare value and only supported optional parameters")
+    }
+
+    @Test
     fun `mutable value properties are rejected with the offending field name`() {
         val fixture = Fixture()
         fixture.source(
@@ -224,6 +299,63 @@ class FilterDefinitionProcessorTest {
         )
 
         fixture.assertError("Filter implementations must be named NameFilter in")
+    }
+
+    private fun videoFixture(
+        filters: String = "",
+        parameters: String = "",
+        schema: String = "Structured",
+        value: String = "Filter.ParameterValue { val amount: Float }"
+    ) = Fixture().apply {
+        source(
+            "Filter.kt",
+            contract(
+                """
+                interface Sample : Filter<Sample.Value> {
+                    interface Value : ParameterValue { val amount: Float }
+                }
+                """
+            ).replace("@GenerateFilterValues", "")
+        )
+        source(
+            "VideoFilter.kt",
+            """
+            package com.t8rin.imagetoolbox.feature.video_tools.domain.model
+
+            import com.t8rin.imagetoolbox.core.filters.domain.model.Filter
+            import com.t8rin.imagetoolbox.core.ksp.annotations.GenerateFilterValues
+
+            @GenerateFilterValues
+            interface VideoFilter<T : Filter.ParameterValue> : Filter<T> {
+                val isVisible: Boolean get() = true
+                interface Marker
+                interface Sample : VideoFilter<Sample.Value> {
+                    interface Value : $value
+                }
+                $filters
+            }
+            """
+        )
+        source(
+            "SampleFilter.kt",
+            """
+            package com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model
+
+            import com.t8rin.imagetoolbox.core.filters.domain.model.Filter
+            import com.t8rin.imagetoolbox.core.ksp.annotations.FilterDefinition
+            import com.t8rin.imagetoolbox.core.ksp.annotations.FilterGroups
+            import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter
+
+            @FilterDefinition(group = FilterGroups.TEMPORAL)
+            class SampleFilter(
+                override val value: VideoFilter.Sample.Value$parameters
+            ) : VideoFilter.Marker, VideoFilter.Sample {
+                companion object : Filter.Schema.$schema<VideoFilter.Sample.Value> {
+                    override val info = "Sample"
+                }
+            }
+            """
+        )
     }
 
     private fun sampleFixture() = Fixture().apply {

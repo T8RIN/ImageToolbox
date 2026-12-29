@@ -18,15 +18,28 @@
 package com.t8rin.imagetoolbox.feature.video_tools.domain.model
 
 import com.t8rin.imagetoolbox.core.data.testJsonParser
+import com.t8rin.imagetoolbox.core.domain.model.FileModel
 import com.t8rin.imagetoolbox.core.domain.model.GradientPalette
-import com.t8rin.imagetoolbox.core.filters.domain.model.FilterValues
+import com.t8rin.imagetoolbox.core.filters.domain.model.TemplateFilter
 import com.t8rin.imagetoolbox.core.filters.domain.model.enums.BlurEdgeMode
-import com.t8rin.imagetoolbox.feature.video_tools.data.decodeVideoFilterLibrary
-import com.t8rin.imagetoolbox.feature.video_tools.data.encodeVideoFilterLibrary
-import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter.Type
+import com.t8rin.imagetoolbox.feature.video_tools.data.decodeVideoFilterTemplates
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.ChromaKeyFilter
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.ChromaKeyFilterCodec
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.DenoiseFilter
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.GlowFilter
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.MotionBlurFilter
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.MotionHeatmapFilter
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.ToneCurvesFilter
+import com.t8rin.imagetoolbox.feature.video_tools.data.encodeVideoFilterTemplates
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.GeneratedVideoFilterCatalog
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.newFilter
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.toUiFilter
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.withValue
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotSame
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -40,9 +53,12 @@ class VideoFilterTest {
     )
 
     @Test
-    fun chainRangeResolvesForTheSelectedVideoWithoutChangingTheLayers() {
+    fun chainRangeResolvesForTheSelectedVideoWithoutChangingTheFilters() {
         val filters = VideoParams.Filters(
-            layers = listOf(VideoFilter(Type.GaussianBlur), VideoFilter(Type.Sepia)),
+            filters = listOf(
+                VideoFilter.GaussianBlur::class.newFilter(),
+                VideoFilter.Sepia::class.newFilter()
+            ),
             range = VideoRange(3000)
         )
         val params: VideoParams = filters
@@ -65,114 +81,83 @@ class VideoFilterTest {
     }
 
     @Test
-    fun reorderingDuplicateLayersPreservesTheChainRange() {
-        val original = VideoFilter(
-            type = Type.GaussianBlur,
-            id = 1
-        )
-        val duplicate = original.copy(
-            id = 2,
-            amount = 25
-        )
-        val lut = VideoFilter(
-            type = Type.CubeLut,
-            id = 3
-        )
+    fun reorderingDuplicateFiltersPreservesTheChainRange() {
+        val original = GlowFilter(VideoFilterValues.glow(0.5f)).toUiFilter()
+        val duplicate = original.withValue(original.value)
+        assertEquals(original.value, duplicate.value)
+        assertNotSame(original, duplicate)
+        val lut = VideoFilter.CubeLut::class.newFilter()
         val chain = VideoParams.Filters(
-            layers = listOf(original, duplicate, lut),
+            filters = listOf(original, duplicate, lut),
             range = VideoRange(
                 startMs = 400,
                 endMs = 800
             )
         )
-        val first = chain.reordered(listOf(2L, 3L, 1L))
-        assertEquals(listOf(duplicate, lut, original), first.layers)
-        val moved = first.reordered(listOf(3L, 1L, 2L))
-        assertEquals(listOf(lut, original, duplicate), moved.layers)
+        val items = chain.filters.associateBy { it.toUiFilter() }
+        assertEquals(3, items.size)
+        val [first, second, third] = items.keys.toList()
+        val moved = chain.copy(
+            filters = listOf(second, third, first).map(items::getValue)
+        )
+        assertSame(duplicate, moved.filters[0])
+        assertSame(lut, moved.filters[1])
+        assertSame(original, moved.filters[2])
         assertEquals(chain.range, moved.range)
-        assertEquals(0L, moved.layers[1].forTemplate().id)
     }
 
     @Test
-    fun templatesPersistOrderValuesAndPathsButNotPixelsOrSourceFiles() {
-        val lut = VideoParams.Filters.Lut(
-            path = "file:///example.cube",
-            table = VideoParams.Filters.Lut.Table(
-                size = 2,
-                colors = IntArray(8)
-            )
-        )
-        val layers = listOf(
-            VideoFilter(
-                type = Type.Glow,
-                amount = 80,
-                detail = 8,
-                enabled = false
-            ),
-            VideoFilter(
-                type = Type.CubeLut,
-                amount = 75,
-                lut = lut
-            ),
-            VideoFilter(
-                type = Type.MotionBlur,
-                parameters = FilterValues.motionBlur(
-                    angle = -65f,
+    fun localTemplatesPersistOrderParametersAndChromaBackgroundUri() {
+        val filters = listOf(
+            GlowFilter(VideoFilterValues.glow(0.8f)).toUiFilter().apply { isVisible = false },
+            MotionBlurFilter(
+                value = VideoFilterValues.motionBlur(
+                    angle = 295f,
                     edgeMode = BlurEdgeMode.Wrap,
                     kernelSize = 15
                 )
             ),
-            VideoFilter(
-                type = Type.ToneCurves,
-                controlPoints = listOf(
-                    listOf(0f, 0f, 0.25f, 0.16f, 0.75f, 0.84f, 1f, 1f),
-                    listOf(0f, 1f, 1f, 0f)
+            ToneCurvesFilter(
+                value = VideoFilterValues.toneCurves(
+                    controlPoints = listOf(
+                        listOf(0f, 0f, 0.25f, 0.16f, 0.75f, 0.84f, 1f, 1f),
+                        listOf(0f, 1f, 1f, 0f)
+                    )
                 )
             ),
-            VideoFilter(
-                type = Type.MotionHeatmap,
-                heatmap = VideoFilter.Heatmap(
+            MotionHeatmapFilter(
+                value = VideoFilterValues.motionHeatmap(
                     sensitivity = 42,
                     trailMs = 1720,
                     opacity = 76,
                     palette = GradientPalette.Custom(GradientPalette.Fire.colors.reversed())
                 )
             ),
-            VideoFilter(
-                type = Type.ChromaKey,
-                chromaKey = VideoFilter.ChromaKey(
+            ChromaKeyFilter(
+                value = ChromaKeyFilterCodec.Default.copy(
                     tolerance = 25,
-                    background = VideoClip(
-                        info = video,
-                        uri = "content://media/backdrop"
-                    )
+                    background = FileModel("content://media/backdrop")
                 )
             ),
-            VideoFilter(
-                type = Type.Glow,
-                amount = 50
-            )
+            GlowFilter(VideoFilterValues.glow(0.5f)),
+            DenoiseFilter(VideoFilterValues.denoise(strength = 0.8f, radius = 4))
         )
-        val data = VideoFilterLibrary(
-            favorites = listOf(Type.Glow, Type.TemporalDenoise),
-            recent = listOf(Type.CubeLut),
-            templates = mapOf("film" to layers.map { it.forTemplate() })
-        )
+        val templates = listOf(TemplateFilter("film", filters))
         val parser = testJsonParser()
-        val encoded = requireNotNull(parser.encodeVideoFilterLibrary(data))
-        assertFalse("range" in encoded)
-        assertFalse("table" in encoded)
-        val restored = requireNotNull(parser.decodeVideoFilterLibrary(encoded))
-        assertEquals(data, restored)
-        val chain = restored.templates.getValue("film")
-        assertEquals(layers.map { it.type }, chain.map { it.type })
-        assertEquals(lut.path, chain[1].lut?.path)
-        assertNull(chain[1].lut?.table)
-        assertEquals(layers[2].parameters, chain[2].parameters)
-        assertEquals(layers[3].controlPoints, chain[3].controlPoints)
-        assertEquals("content://media/backdrop", chain[5].chromaKey?.backgroundUri)
-        assertNull(chain[5].chromaKey?.background)
-        assertFalse(VideoParams.Filters(chain.takeLast(2)).ready)
+        val encoded = requireNotNull(parser.encodeVideoFilterTemplates(templates))
+        assertTrue("v1|" in encoded)
+        val restored = requireNotNull(parser.decodeVideoFilterTemplates(encoded)).single()
+        assertEquals("film", restored.name)
+        val chain = restored.filters.map { it as VideoFilter<*> }
+        assertEquals(
+            filters.map { it.toUiFilter().serializationKey },
+            chain.map { it.toUiFilter().serializationKey }
+        )
+        assertEquals(filters.map { it.isVisible }, chain.map { it.isVisible })
+        assertEquals(filters.map { it.toUiFilter().value }, chain.map { it.value })
+        val key = chain.filterIsInstance<VideoFilter.ChromaKey>().single()
+        assertEquals("content://media/backdrop", key.value.background.uri)
+        assertFalse(VideoParams.Filters(chain).ready)
     }
 
     @Test
@@ -181,52 +166,53 @@ class VideoFilterTest {
             info = video,
             uri = "video"
         )
-        val params = VideoFilter.ChromaKey(background = background)
-        val key = VideoFilter(
-            type = Type.ChromaKey,
-            chromaKey = params
-        )
-        val color = VideoFilter(Type.ChromaKey)
-        val filters = VideoParams.Filters(listOf(key, color))
+        val params = ChromaKeyFilterCodec.Default.copy(background = FileModel(background.uri))
+        val key = ChromaKeyFilter(params).toUiFilter()
+        val color = key.withValue(params.copy(background = FileModel("")))
+        val hidden = key.withValue(params).apply { isVisible = false }
+        val filters = VideoParams.Filters(listOf(key, color), background = background)
         assertTrue(filters.multiVideo)
         assertTrue(filters.ready)
-        assertFalse(filters.copy(layers = listOf(key, key)).ready)
-        assertTrue(filters.copy(layers = listOf(key.copy(enabled = false), key)).ready)
+        assertFalse(filters.copy(filters = listOf(key, key)).ready)
+        assertTrue(filters.copy(filters = listOf(hidden, key)).ready)
         assertEquals(0, filters.backgroundIndex)
         assertEquals(filters.compositionKey, filters.copy(showOriginal = true).compositionKey)
-        val edited = key.copy(chromaKey = params.copy(softness = 25))
+        val edited = key.withValue(params.copy(softness = 25))
         assertEquals(
             filters.compositionKey,
             filters.copy(
-                layers = listOf(edited, color),
+                filters = listOf(edited, color),
                 range = VideoRange(
                     startMs = 100,
                     endMs = 500
                 )
             ).compositionKey
         )
-        val cropped = key.copy(chromaKey = params.copy(crop = false))
-        assertFalse(filters.compositionKey == filters.copy(layers = listOf(cropped, color)).compositionKey)
-        val moved = filters.copy(layers = listOf(color, key))
+        val cropped = key.withValue(params.copy(crop = false))
+        assertFalse(
+            filters.compositionKey == filters.copy(filters = listOf(cropped, color)).compositionKey
+        )
+        val moved = filters.copy(filters = listOf(color, key))
         assertEquals(1, moved.backgroundIndex)
         assertFalse(filters.compositionKey == moved.compositionKey)
-        assertFalse(filters.copy(layers = listOf(key.copy(enabled = false), color)).multiVideo)
+        assertFalse(filters.copy(filters = listOf(hidden, color)).multiVideo)
     }
 
     @Test
     fun slidersAndIntervalsKeepTheCompositionAndChangingStructureRebuildsIt() {
-        for (type in Type.entries) {
-            val layer = VideoFilter(type)
-            assertTrue(layer.amount in type.limits)
-            assertTrue(layer.detail in type.detailLimits)
-            val params = VideoParams.Filters(listOf(layer))
-            val edited = layer.copy(
-                enabled = false,
-                amount = type.limits.first,
-                detail = type.detailLimits.last
-            )
+        for (registration in GeneratedVideoFilterCatalog.registrations) {
+            val filter = registration.create(null)
+            val params = VideoParams.Filters(listOf(filter))
+            val number = filter.singleNumber
+            val value = if (number != null) {
+                val range = filter.parameters.controls.single().valueRange
+                assertTrue(registration.key, number in range)
+                val target = if (number == range.start) range.endInclusive else range.start
+                filter.withSingleNumber(target)
+            } else filter.value
+            val edited = filter.withValue(value).apply { isVisible = false }
             val adjusted = params.copy(
-                layers = listOf(edited),
+                filters = listOf(edited),
                 range = VideoRange(
                     startMs = 300,
                     endMs = 1000
@@ -234,8 +220,9 @@ class VideoFilterTest {
             )
             assertEquals(params.compositionKey, adjusted.compositionKey)
             assertFalse(adjusted.ready)
-            assertEquals(type != Type.CubeLut, params.ready)
-            assertFalse(params.compositionKey == VideoParams.Filters(listOf(layer, layer)).compositionKey)
+            assertEquals(registration.type != VideoFilter.CubeLut::class, params.ready)
+            val twoFilters = VideoParams.Filters(listOf(filter, filter))
+            assertFalse(params.compositionKey == twoFilters.compositionKey)
         }
     }
 }

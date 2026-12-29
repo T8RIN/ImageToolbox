@@ -18,8 +18,6 @@
 package com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model
 
 import com.t8rin.imagetoolbox.core.filters.presentation.model.UiFilter
-import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.registration
-import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -28,10 +26,10 @@ class VideoFilterEditorInstrumentedTest {
 
     @Test
     fun eachCategoryHasAtLeastFifteenDistinctFilters() {
-        val groups = VideoFilter.Type.entries.groupBy { it.ui.group }
+        val groups = GeneratedVideoFilterCatalog.registrations.groupBy { it.group }
         assertEquals(15, groups.size)
         groups.forEach { [category, types] ->
-            val titles = types.map { it.info.title }.toSet()
+            val titles = types.map { it.create(null).title }.toSet()
             assertTrue(category.toString(), titles.size >= 15)
             assertEquals(category.toString(), types.size, titles.size)
         }
@@ -41,34 +39,39 @@ class VideoFilterEditorInstrumentedTest {
     fun videoLutsMatchThePhotoCollection() {
         val group = UiFilter.Group.LUT
         val photo = group.filters(canAddTemplates = true).map { it.title }.toSet()
-        val video = VideoFilter.Type.entries.filter { it.ui.group == group }
-        assertEquals(photo, video.map { it.info.title }.toSet())
+        val video = GeneratedVideoFilterCatalog.registrations.filter { it.group == group }
+        assertEquals(photo, video.map { it.create(null).title }.toSet())
     }
 
     @Test
     fun sharedEditorsKeepPhotoCategoriesControlsAndDefaults() {
-        val categories = buildMap {
-            UiFilter.groups.forEach { group ->
-                group.filters(canAddTemplates = true).forEach {
-                    put(it.serializationKey, group)
-                }
-            }
-        }
+        val photos = UiFilter.groups.flatMap { group ->
+            group.filters(canAddTemplates = true).map { it.title to (group to it) }
+        }.toMap()
+        var shared = 0
+        for (registration in GeneratedVideoFilterCatalog.registrations) {
+            val filter = registration.type.newFilter().transformation
+            val video = filter.toUiFilter()
+            assertEquals(registration.key, filter.value.javaClass, video.value.javaClass)
+            assertEquals(registration.key, filter::class, video.transformation::class)
+            assertEquals(registration.key, filter.value, video.transformation.value)
+            assertEquals(registration.key, filter.isVisible, video.isVisible)
+            assertEquals(registration.key, filter.value, video.newInstance().value)
 
-        for (type in VideoFilter.Type.entries) {
-            val layer = type.newFilter()
-            assertEquals(type.name, type.registration.parameterType, layer.parameters?.javaClass)
-            val video = UiVideoFilter(layer)
-            assertEquals(type.name, layer, video.newInstance().value)
-            val editor = type.ui.editor(layer) ?: continue
-            val photo = editor.newInstance()
+            val [group, photo] = photos[video.title] ?: continue
+            if (photo.value.javaClass.interfaces.none { it.isInstance(video.value) }) continue
 
-            assertEquals(type.name, categories[photo.serializationKey], type.ui.group)
-            assertEquals(type.name, photo.info, video.info)
-            assertEquals(type.name, photo.schema.parameters?.controls, video.schema.parameters?.controls)
-            assertEquals(type.name, photo.singleNumber, video.singleNumber)
-            assertEquals(type.name, photo.value, editor.value)
-            assertEquals(type.name, layer, type.ui.update(layer, photo.value))
+            shared++
+            assertEquals(registration.key, group, registration.group)
+            assertEquals(registration.key, photo.info, video.info)
+            assertEquals(
+                registration.key,
+                photo.schema.parameters?.controls,
+                video.schema.parameters?.controls
+            )
+            assertEquals(registration.key, photo.singleNumber, video.singleNumber)
+            assertEquals(registration.key, photo.value, photo.copy(video.value).value)
         }
+        assertEquals(222, shared)
     }
 }

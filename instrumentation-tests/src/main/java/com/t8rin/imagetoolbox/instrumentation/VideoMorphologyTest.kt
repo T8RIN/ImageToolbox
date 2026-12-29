@@ -21,14 +21,14 @@ import android.graphics.Color
 import androidx.core.graphics.createBitmap
 import com.t8rin.imagetoolbox.core.data.testJsonParser
 import com.t8rin.imagetoolbox.core.domain.model.IntegerSize
-import com.t8rin.imagetoolbox.core.filters.domain.model.FilterValues
+import com.t8rin.imagetoolbox.core.filters.domain.model.TemplateFilter
+import com.t8rin.imagetoolbox.core.filters.presentation.model.UiFilter
 import com.t8rin.imagetoolbox.feature.filters.data.AndroidFilterProvider
-import com.t8rin.imagetoolbox.feature.video_tools.data.decodeVideoFilterLibrary
-import com.t8rin.imagetoolbox.feature.video_tools.data.encodeVideoFilterLibrary
+import com.t8rin.imagetoolbox.feature.video_tools.data.decodeVideoFilterTemplates
+import com.t8rin.imagetoolbox.feature.video_tools.data.encodeVideoFilterTemplates
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter
-import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter.Type
-import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilterLibrary
-import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.ui
+import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilterValues
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.GeneratedVideoFilterCatalog
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
@@ -45,35 +45,43 @@ class VideoMorphologyTest {
             width = 24,
             height = 16
         )
-        val filters = listOf(
-            Type.Dilation to FilterValues::dilation,
-            Type.Erode to FilterValues::erode,
-            Type.Opening to FilterValues::opening,
-            Type.Closing to FilterValues::closing,
-            Type.TopHat to FilterValues::topHat,
-            Type.BlackHat to FilterValues::blackHat,
-            Type.MorphologicalGradient to FilterValues::morphologicalGradient
+        val kernels = listOf(
+            VideoFilter.Dilation::class to VideoFilterValues::dilation,
+            VideoFilter.Erode::class to VideoFilterValues::erode,
+            VideoFilter.Opening::class to VideoFilterValues::opening,
+            VideoFilter.Closing::class to VideoFilterValues::closing,
+            VideoFilter.TopHat::class to VideoFilterValues::topHat,
+            VideoFilter.BlackHat::class to VideoFilterValues::blackHat,
+            VideoFilter.MorphologicalGradient::class to VideoFilterValues::morphologicalGradient
         )
 
         suspend fun checkKernel(width: Int, circle: Boolean) {
-            val layers = filters.map { [type, parameters] ->
-                VideoFilter(
-                    type = type,
-                    parameters = parameters(width.toFloat(), circle)
-                )
+            val filters = kernels.map { [type, parameters] ->
+                GeneratedVideoFilterCatalog.create(type, parameters(width.toFloat(), circle))
             }
-            val library = VideoFilterLibrary(templates = mapOf("Small" to layers))
-            val json = requireNotNull(parser.encodeVideoFilterLibrary(library))
+            val template = TemplateFilter("Small", filters)
+            val json = requireNotNull(parser.encodeVideoFilterTemplates(listOf(template)))
             val restored = requireNotNull(
-                parser.decodeVideoFilterLibrary(
+                parser.decodeVideoFilterTemplates(
                     json = json,
                     strict = true
                 )
             )
-            assertEquals(library, restored)
-            for (layer in restored.templates.getValue("Small")) {
-                val photo = requireNotNull(layer.type.ui.editor(layer))
-                assertEquals(layer.parameters, photo.value)
+            assertEquals(template.name, restored.single().name)
+            val saved = restored.single().filters
+            assertEquals(filters.size, saved.size)
+            for ([index, filter] in saved.withIndex()) {
+                val original = filters[index]
+                assertEquals(original::class, filter::class)
+                assertEquals(original.value, filter.value)
+                assertEquals(original.isVisible, filter.isVisible)
+                val photo = UiFilter.Group.Effects.filters(canAddTemplates = true)
+                    .single { it.title == original.title }
+                    .copy(filter.value)
+                assertEquals(
+                    requireNotNull(parser.toJson(filter.value, filter.value.javaClass)),
+                    parser.toJson(photo.value, photo.value.javaClass)
+                )
                 val input = createBitmap(
                     width = size.width,
                     height = size.height
@@ -98,24 +106,25 @@ class VideoMorphologyTest {
                             else -> maxOf(dx, dy) <= 1
                         }
                         val expected = when {
-                            width < 3 -> when (layer.type) {
-                                Type.TopHat, Type.BlackHat, Type.MorphologicalGradient -> 0
+                            width < 3 -> when (filter) {
+                                is VideoFilter.TopHat, is VideoFilter.BlackHat,
+                                is VideoFilter.MorphologicalGradient -> 0
                                 else -> Color.red(input.getPixel(x, y))
                             }
 
-                            else -> when (layer.type) {
-                                Type.Dilation -> if (bright && inside) 200 else 100
-                                Type.Erode -> if (!bright && inside) 0 else 100
-                                Type.Opening -> if (!bright && center) 0 else 100
-                                Type.Closing -> if (bright && center) 200 else 100
-                                Type.TopHat -> if (bright && center) 100 else 0
-                                Type.BlackHat -> if (!bright && center) 100 else 0
-                                Type.MorphologicalGradient -> if (inside) 100 else 0
-                                else -> error(layer.type)
+                            else -> when (filter) {
+                                is VideoFilter.Dilation -> if (bright && inside) 200 else 100
+                                is VideoFilter.Erode -> if (!bright && inside) 0 else 100
+                                is VideoFilter.Opening -> if (!bright && center) 0 else 100
+                                is VideoFilter.Closing -> if (bright && center) 200 else 100
+                                is VideoFilter.TopHat -> if (bright && center) 100 else 0
+                                is VideoFilter.BlackHat -> if (!bright && center) 100 else 0
+                                is VideoFilter.MorphologicalGradient -> if (inside) 100 else 0
+                                else -> error(original.serializationKey)
                             }
                         }
                         assertEquals(
-                            "${layer.type} size=$width circle=$circle ($x, $y)",
+                            "${original.serializationKey} size=$width circle=$circle ($x, $y)",
                             expected,
                             Color.red(result.getPixel(x, y))
                         )

@@ -35,6 +35,7 @@ import androidx.media3.common.audio.AudioProcessor
 import androidx.media3.common.util.UnstableApi
 import com.t8rin.exif.ExifInterface
 import com.t8rin.imagetoolbox.core.domain.image.model.ImageFormat
+import com.t8rin.imagetoolbox.core.domain.model.FileModel
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.settings.domain.model.MarkupLayerOutline
 import com.t8rin.imagetoolbox.feature.video_tools.data.audio.analyzeAudio
@@ -42,6 +43,11 @@ import com.t8rin.imagetoolbox.feature.video_tools.data.audio.audioDuration
 import com.t8rin.imagetoolbox.feature.video_tools.data.audio.audioEffects
 import com.t8rin.imagetoolbox.feature.video_tools.data.codec.MediaDecoder
 import com.t8rin.imagetoolbox.feature.video_tools.data.codec.decodePcm
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.BrightnessFilter
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.CubeLutFilter
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.MotionHeatmapFilter
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.MotionHeatmapFilterCodec
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.ToneCurvesFilter
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.readCubeLut
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.stabilization
 import com.t8rin.imagetoolbox.feature.video_tools.data.export.VideoExporter
@@ -62,15 +68,19 @@ import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoCodec
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoExportParams
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFade
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter
+import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilterValues
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoInfo
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoPreviewFrame
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoRange
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoScale
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoSplitMode
+import com.t8rin.imagetoolbox.feature.video_tools.domain.model.copy
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.output
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.ranges
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.newFilter
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.toUiFilter
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.withValue
 import com.t8rin.imagetoolbox.feature.watermarking.domain.WatermarkApplier
 import com.t8rin.imagetoolbox.feature.watermarking.domain.WatermarkParams
 import com.t8rin.imagetoolbox.feature.watermarking.domain.WatermarkingType
@@ -411,9 +421,8 @@ class VideoExporterInstrumentedTest {
         opacity: Int = 85
     ) = VideoParams.Filters(
         listOf(
-            VideoFilter(
-                type = VideoFilter.Type.MotionHeatmap,
-                heatmap = VideoFilter.Heatmap(
+            MotionHeatmapFilter(
+                value = MotionHeatmapFilterCodec.Default.copy(
                     sensitivity = sensitivity,
                     trailMs = trailMs,
                     opacity = opacity
@@ -1613,7 +1622,7 @@ class VideoExporterInstrumentedTest {
             ).maxLuma(0) > 150
         )
 
-        val negative = VideoParams.Filters(listOf(VideoFilter(VideoFilter.Type.Negative)))
+        val negative = VideoParams.Filters(listOf(VideoFilter.Negative::class.newFilter()))
         val filtered = export(
             input = source,
             params = negative
@@ -1623,28 +1632,36 @@ class VideoExporterInstrumentedTest {
 
         val file = createFile("cube")
         file.writeText("LUT_3D_SIZE 2\n" + "1 1 1\n".repeat(8))
-        val layer = VideoFilter(
-            type = VideoFilter.Type.CubeLut,
-            lut = VideoParams.Filters.Lut(
-                path = file.toUri().toString(),
-                table = file.bufferedReader().use { it.readCubeLut() }
+        val path = file.toUri().toString()
+        val filter = CubeLutFilter(
+            value = VideoFilterValues.cubeLut(
+                file = FileModel(path),
+                intensity = 1f,
+                lut = VideoParams.Filters.Lut(
+                    path = path,
+                    table = file.bufferedReader().use { it.readCubeLut() }
+                )
             )
         )
-        val lut = VideoParams.Filters(listOf(layer))
+        val lut = VideoParams.Filters(listOf(filter))
         assertTrue(
             export(
                 input = source,
                 params = lut
             ).maxLuma(1_800) > 210
         )
-        val disabled = negative.copy(layers = negative.layers + layer.copy(enabled = false))
+        val disabled = negative.copy(
+            filters = negative.filters + filter.toUiFilter().apply { isVisible = false }
+        )
         assertTrue(
             export(
                 input = source,
                 params = disabled
             ).maxLuma(1_800) < 120
         )
-        val noEffect = VideoParams.Filters(listOf(layer.copy(amount = 0)))
+        val noEffect = VideoParams.Filters(
+            listOf(filter.withValue(filter.value.copy(intensity = 0f)))
+        )
         assertTrue(
             export(
                 input = source,
@@ -1652,13 +1669,10 @@ class VideoExporterInstrumentedTest {
             ).maxLuma(0) < 60
         )
         val chain = VideoParams.Filters(
-            layers = listOf(
-                VideoFilter(VideoFilter.Type.Denoise),
-                layer,
-                VideoFilter(
-                    type = VideoFilter.Type.Brightness,
-                    amount = 10
-                )
+            filters = listOf(
+                VideoFilter.Denoise::class.newFilter(),
+                filter,
+                BrightnessFilter(VideoFilterValues.brightness(bias = 0.1f))
             ),
             range = VideoRange(
                 startMs = 400,
@@ -1678,14 +1692,13 @@ class VideoExporterInstrumentedTest {
     }
 
     @Test
-    fun timedCurvesRespectLayerOrderAndTheSourceTrack() = runBlocking(Dispatchers.IO) {
+    fun timedCurvesRespectFilterOrderAndTheSourceTrack() = runBlocking(Dispatchers.IO) {
         val source = input()
-        val curves = VideoFilter(
-            type = VideoFilter.Type.ToneCurves,
-            controlPoints = listOf(listOf(0f, 1f, 1f, 1f))
+        val curves = ToneCurvesFilter(
+            value = VideoFilterValues.toneCurves(listOf(listOf(0f, 1f, 1f, 1f)))
         )
         val params = VideoParams.Filters(
-            layers = listOf(curves, VideoFilter(VideoFilter.Type.Negative)),
+            filters = listOf(curves, VideoFilter.Negative::class.newFilter()),
             range = VideoRange(
                 startMs = 400,
                 endMs = 1_000
@@ -1757,7 +1770,7 @@ class VideoExporterInstrumentedTest {
         )
 
         val blur = VideoParams.Filters(
-            layers = listOf(VideoFilter.Type.GaussianBlur.newFilter()),
+            filters = listOf(VideoFilter.GaussianBlur::class.newFilter()),
             range = VideoRange(
                 startMs = 300,
                 endMs = 1_200

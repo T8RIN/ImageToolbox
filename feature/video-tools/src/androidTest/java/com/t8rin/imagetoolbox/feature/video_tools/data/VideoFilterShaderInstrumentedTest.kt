@@ -30,23 +30,40 @@ import androidx.media3.effect.DefaultGlObjectsProvider
 import androidx.media3.effect.GlEffect
 import androidx.media3.effect.GlShaderProgram
 import com.t8rin.imagetoolbox.core.domain.model.ColorModel
+import com.t8rin.imagetoolbox.core.domain.model.ImageModel
 import com.t8rin.imagetoolbox.core.filters.domain.model.enums.BlurEdgeMode
-import com.t8rin.imagetoolbox.core.filters.domain.model.params.CirclePixelationParams
-import com.t8rin.imagetoolbox.core.filters.domain.model.params.CrtCurvatureParams
-import com.t8rin.imagetoolbox.core.filters.domain.model.params.FalseColorParams
-import com.t8rin.imagetoolbox.core.filters.domain.model.params.MotionBlurParams
-import com.t8rin.imagetoolbox.core.filters.domain.model.params.SaturationParams
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.LookupFilter
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.decodeLookup
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.gpuEffect
-import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.lookupResource
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.AnaglyphFilter
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.BoxBlurFilter
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.CinematicFilter
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.CirclePixelationFilter
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.CrtCurvatureFilter
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.DeinterlaceFilter
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.DeinterlaceFilterCodec
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.DenoiseFilter
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.FalseColorFilter
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.HopePosterFilter
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.LUT512x512Filter
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.LUT512x512FilterCodec
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.MotionBlurFilter
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.NadirZenithFilter
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.PixelationFilter
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.SaturationFilter
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.ThresholdFilter
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.VibranceFilter
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.previewEffects
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.visualEffects
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter
-import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter.Type
+import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilterValues
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoInfo
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams.Filters
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoPreviewFrame
+import com.t8rin.imagetoolbox.feature.video_tools.domain.model.copy
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.GeneratedVideoFilterCatalog
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.newFilter
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.withValue
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -54,6 +71,7 @@ import org.junit.Test
 import java.nio.ByteBuffer
 import kotlin.math.abs
 import kotlin.random.Random
+import kotlin.reflect.KClass
 
 class VideoFilterShaderInstrumentedTest {
 
@@ -61,30 +79,35 @@ class VideoFilterShaderInstrumentedTest {
     fun gpuFiltersCompileRespondToSlidersAndBypassOutsideTheirRange() {
         render(
             block = { input ->
-                for (type in Type.entries) {
-                    if (type.isMatrix || type == Type.CubeLut) continue
-                    val original = type.newFilter()
-                    var layer: VideoFilter? = original
-                    val effect = original.gpuEffect(at = { layer })
+                for (registration in GeneratedVideoFilterCatalog.registrations) {
+                    val editor = registration.create(null)
+                    val original = editor.transformation
+                    if (original is VideoFilter.Matrix<*> || original is VideoFilter.CubeLut) continue
+                    var filter: VideoFilter<*>? = original
+                    val effect = original.gpuEffect(at = { filter })
                     val program =
                         effect.toGlShaderProgram(videoTestContext, false) as BaseGlShaderProgram
                     try {
                         program.configure(32, 32)
                         program.drawFrame(input, 0)
                         program.drawFrame(input, 40_000)
-                        if (type == Type.Brightness) assertEquals(168.0, red().toDouble(), 1.0)
-                        layer = original.copy(
-                            amount = type.limits.last,
-                            detail = type.detailLimits.last
-                        )
+                        if (original is VideoFilter.Brightness) {
+                            assertEquals(168.0, red().toDouble(), 1.0)
+                        }
+                        if (editor.singleNumber != null) {
+                            val range = editor.parameters.controls.single().valueRange
+                            filter = editor.withValue(
+                                editor.withSingleNumber(range.endInclusive)
+                            ).transformation
+                        }
                         program.drawFrame(input, 80_000)
-                        if (type == Type.Brightness) assertEquals(255, red())
+                        if (original is VideoFilter.Brightness) assertEquals(255, red())
                         program.flush()
-                        layer = null
+                        filter = null
                         program.drawFrame(input, 0)
-                        assertEquals(type.name, 40, red())
+                        assertEquals(registration.key, 40, red())
                     } catch (error: Exception) {
-                        throw AssertionError(type.name, error)
+                        throw AssertionError(registration.key, error)
                     } finally {
                         program.release()
                     }
@@ -98,10 +121,12 @@ class VideoFilterShaderInstrumentedTest {
         render(
             block = { input ->
                 val ramp = IntArray(32 * 32) { it % 256 }
-                for (type in Type.entries) {
-                    val image = type.lookupResource?.decodeLookup() ?: continue
-                    val layer = VideoFilter(type)
-                    val output = layer.applyTo(
+                for (registration in GeneratedVideoFilterCatalog.registrations) {
+                    val editor = registration.create(null)
+                    val filter = editor.transformation
+                    if (filter !is LookupFilter) continue
+                    val image = filter.resource.decodeLookup()
+                    val output = filter.applyTo(
                         input = input,
                         pattern = ramp
                     )
@@ -109,36 +134,44 @@ class VideoFilterShaderInstrumentedTest {
                         val index = value * 63 / 255
                         val pixel = image.getPixel(index % 8 * 64 + index, index / 8 * 64 + index)
                         assertEquals(
-                            type.name,
+                            registration.key,
                             Color.red(pixel).toDouble(),
                             output[value].toDouble(),
                             2.0
                         )
                     }
                     image.recycle()
+                    val neutral = if (filter is VideoFilter.LUT512x512) {
+                        filter.withValue(filter.value.copy(intensity = 0f))
+                    } else editor.withValue(editor.withSingleNumber(0f))
                     assertArrayEquals(
-                        type.name,
+                        registration.key,
                         ramp,
-                        layer.copy(amount = 0).applyTo(
+                        neutral.applyTo(
                             input = input,
                             pattern = ramp
                         )
                     )
                 }
 
-                fun lookup(color: Int) = Filters.Lut(
-                    path = "lookup.png",
-                    table = Filters.Lut.Table(
-                        size = 512,
-                        colors = IntArray(512 * 512) { color }
+                fun lookup(color: Int): LUT512x512Filter {
+                    val lut = Filters.Lut(
+                        path = "lookup.png",
+                        table = Filters.Lut.Table(
+                            size = 512,
+                            colors = IntArray(512 * 512) { color }
+                        )
                     )
-                )
+                    return LUT512x512Filter(
+                        value = LUT512x512FilterCodec.Default.copy(
+                            image = ImageModel(lut.path),
+                            lut = lut
+                        )
+                    )
+                }
 
-                var layer = VideoFilter(
-                    type = Type.LUT512x512,
-                    lut = lookup(Color.RED)
-                )
-                layer.gpuEffect(at = { layer }).withProgram(
+                var filter = lookup(Color.RED)
+                filter.gpuEffect(at = { filter }).withProgram(
                     block = {
                         assertEquals(
                             255,
@@ -148,7 +181,7 @@ class VideoFilterShaderInstrumentedTest {
                                 timeUs = 0
                             ).first()
                         )
-                        layer = layer.copy(amount = 50)
+                        filter = LUT512x512Filter(filter.value.copy(intensity = 0.5f))
                         assertEquals(
                             128.0,
                             drawPattern(
@@ -158,10 +191,7 @@ class VideoFilterShaderInstrumentedTest {
                             ).first().toDouble(),
                             1.0
                         )
-                        layer = layer.copy(
-                            amount = 100,
-                            lut = lookup(Color.BLUE)
-                        )
+                        filter = lookup(Color.BLUE)
                         assertEquals(
                             0,
                             drawPattern(
@@ -175,7 +205,7 @@ class VideoFilterShaderInstrumentedTest {
                 )
                 assertArrayEquals(
                     IntArray(ramp.size),
-                    layer.applyTo(
+                    filter.applyTo(
                         input = input,
                         pattern = ramp
                     )
@@ -205,13 +235,19 @@ class VideoFilterShaderInstrumentedTest {
                     GLES20.GL_UNSIGNED_BYTE,
                     pixels
                 )
-                for (type in listOf(Type.Sobel, Type.LuminanceGradient, Type.SobelThreshold)) {
-                    val program = VideoFilter(type).gpuEffect()
+                val filters = listOf(
+                    VideoFilter.Sobel::class,
+                    VideoFilter.LuminanceGradient::class,
+                    VideoFilter.SobelThreshold::class
+                )
+                for (type in filters) {
+                    val program = type.newFilter().transformation.gpuEffect()
                         .toGlShaderProgram(videoTestContext, false) as BaseGlShaderProgram
                     try {
                         program.configure(32, 32)
                         program.drawFrame(input, 0)
-                        assertEquals(type.name, if (type == Type.SobelThreshold) 0 else 255, red())
+                        val expected = if (type == VideoFilter.SobelThreshold::class) 0 else 255
+                        assertEquals(type.simpleName, expected, red())
                     } finally {
                         program.release()
                     }
@@ -225,26 +261,26 @@ class VideoFilterShaderInstrumentedTest {
         val rising = IntArray(32 * 32) { if (it % 32 < 16) 0 else 255 }
         val falling = IntArray(rising.size) { 255 - rising[it] }
         render(block = { input ->
-            fun Type.edge(pattern: IntArray) = newFilter().applyTo(
+            fun KClass<out VideoFilter<*>>.edge(pattern: IntArray) = newFilter().applyTo(
                 input = input,
                 pattern = pattern
             )
 
-            val sobel = Type.SobelSimple.edge(rising)
+            val sobel = VideoFilter.SobelSimple::class.edge(rising)
             assertEquals(255, sobel[15])
             assertEquals(255, sobel[16])
-            assertEquals(0, Type.SobelSimple.edge(falling)[16])
-            val laplacian = Type.LaplacianSimple.edge(rising)
+            assertEquals(0, VideoFilter.SobelSimple::class.edge(falling)[16])
+            val laplacian = VideoFilter.LaplacianSimple::class.edge(rising)
             assertEquals(0, laplacian[15])
             assertEquals(255, laplacian[16])
             assertEquals(0, laplacian[17])
-            val binaryPattern = Type.LocalBinaryPattern.edge(pattern = rising)
+            val binaryPattern = VideoFilter.LocalBinaryPattern::class.edge(pattern = rising)
             assertEquals(0, binaryPattern[14])
             assertEquals(131, binaryPattern[15])
             assertEquals(0, binaryPattern[16])
-            assertEquals(56, Type.LocalBinaryPattern.edge(pattern = falling)[16])
+            assertEquals(56, VideoFilter.LocalBinaryPattern::class.edge(pattern = falling)[16])
             for ([pattern, green] in listOf(rising to 0, falling to 255)) {
-                Type.LuminanceGradientMap.edge(pattern = pattern)
+                VideoFilter.LuminanceGradientMap::class.edge(pattern = pattern)
                 assertEquals(127.5, red().toDouble(), 0.5)
                 assertEquals(green, channel(1))
                 assertEquals(255, channel(2))
@@ -255,7 +291,7 @@ class VideoFilterShaderInstrumentedTest {
     @Test
     fun panoramaPolesKeepTheirSidesWhenConvertingInBothDirections() {
         val poles = IntArray(32 * 32) { if (it / 32 < 16) 180 else 70 }
-        val filter = Type.NadirZenith.newFilter()
+        val filter = VideoFilter.NadirZenith::class.newFilter()
         render(block = { input ->
             val panels = filter.applyTo(
                 input = input,
@@ -263,7 +299,7 @@ class VideoFilterShaderInstrumentedTest {
             )
             assertEquals(180, panels[16 * 32 + 8])
             assertEquals(70, panels[16 * 32 + 24])
-            val panorama = filter.copy(amount = 1).applyTo(
+            val panorama = NadirZenithFilter(VideoFilterValues.nadirZenith(mode = 1)).applyTo(
                 input = input,
                 pattern = panels
             )
@@ -277,8 +313,8 @@ class VideoFilterShaderInstrumentedTest {
     fun falseColorReplacesBothColorsOnThePausedFrame() {
         render(
             block = { input ->
-                var layer = Type.FalseColor.newFilter()
-                val program = layer.gpuEffect(at = { layer })
+                var filter = VideoFilter.FalseColor::class.newFilter().transformation
+                val program = filter.gpuEffect(at = { filter })
                     .toGlShaderProgram(videoTestContext, false) as BaseGlShaderProgram
                 try {
                     program.configure(32, 32)
@@ -300,8 +336,8 @@ class VideoFilterShaderInstrumentedTest {
                         level = 255,
                         expected = Color.MAGENTA
                     )
-                    layer = layer.copy(
-                        parameters = FalseColorParams(
+                    filter = FalseColorFilter(
+                        value = VideoFilterValues.falseColor(
                             darkColor = ColorModel(Color.BLUE),
                             lightColor = ColorModel(Color.GREEN)
                         )
@@ -326,7 +362,7 @@ class VideoFilterShaderInstrumentedTest {
         render(
             block = { input ->
                 val paper = IntArray(32 * 32) { if (it % 32 in 15..17) 20 else 220 }
-                val result = VideoFilter(Type.Sketch).applyTo(
+                val result = VideoFilter.Sketch::class.newFilter().applyTo(
                     input = input,
                     pattern = paper
                 )
@@ -342,10 +378,7 @@ class VideoFilterShaderInstrumentedTest {
         val ramp = IntArray(32 * 32) { it % 32 * 7 }
         render(
             block = { input ->
-                val cells = VideoFilter(
-                    type = Type.Pixelation,
-                    amount = 1200
-                ).applyTo(
+                val cells = PixelationFilter(VideoFilterValues.pixelation(size = 12f)).applyTo(
                     input = input,
                     pattern = ramp
                 )
@@ -355,10 +388,7 @@ class VideoFilterShaderInstrumentedTest {
                 assertEquals(ramp[28], cells[29])
                 assertEquals(ramp[31], cells[31])
 
-                val shifted = VideoFilter(
-                    type = Type.Anaglyph,
-                    amount = 2
-                ).applyTo(
+                val shifted = AnaglyphFilter(VideoFilterValues.anaglyph(amount = 2f)).applyTo(
                     input = input,
                     pattern = ramp
                 )
@@ -373,10 +403,8 @@ class VideoFilterShaderInstrumentedTest {
     fun hopePosterKeepsThePaletteAndAlternatesRowsInTheHighlights() {
         val ramp = IntArray(32 * 32) { it % 32 * 8 }
         render(block = { input ->
-            val filter = VideoFilter(
-                type = Type.HopePoster,
-                amount = 0,
-                detail = 0
+            val filter = HopePosterFilter(
+                value = VideoFilterValues.hopePoster(gamma = 0, smoothness = 0)
             )
             val poster = filter.applyTo(
                 input = input,
@@ -388,7 +416,7 @@ class VideoFilterShaderInstrumentedTest {
             assertEquals(90, poster[25])
             assertEquals(253, poster[32 + 25])
             assertEquals(253, poster[30])
-            val brighter = filter.copy(amount = 1).applyTo(
+            val brighter = HopePosterFilter(filter.value.copy(gamma = 1)).applyTo(
                 input = input,
                 pattern = ramp
             )
@@ -400,9 +428,8 @@ class VideoFilterShaderInstrumentedTest {
     fun crtSeparatesChannelsHorizontallyAndKeepsTheCurvedEdges() {
         val ramp = IntArray(32 * 32) { it % 32 * 7 }
         render(block = { input ->
-            val separated = VideoFilter(
-                type = Type.CrtCurvature,
-                parameters = CrtCurvatureParams(
+            val separated = CrtCurvatureFilter(
+                value = VideoFilterValues.crtCurvature(
                     curvature = 0f,
                     vignette = 0f,
                     chroma = 0.125f
@@ -416,9 +443,8 @@ class VideoFilterShaderInstrumentedTest {
             assertEquals(ramp[16], channel(1))
             assertEquals(ramp[20], channel(2))
 
-            val curved = VideoFilter(
-                type = Type.CrtCurvature,
-                parameters = CrtCurvatureParams(
+            val curved = CrtCurvatureFilter(
+                value = VideoFilterValues.crtCurvature(
                     curvature = 1f,
                     vignette = 0.5f,
                     chroma = 0f
@@ -441,9 +467,8 @@ class VideoFilterShaderInstrumentedTest {
         )
         fun cells(layers: Float) = Filters(
             listOf(
-                VideoFilter(
-                    type = Type.CirclePixelation,
-                    parameters = CirclePixelationParams(layers = layers)
+                CirclePixelationFilter(
+                    value = VideoFilterValues.circlePixelation(layers = layers)
                 )
             )
         )
@@ -505,15 +530,20 @@ class VideoFilterShaderInstrumentedTest {
         render(
             block = { input ->
                 for ([type, expected] in listOf(
-                    Type.Glow to 120,
-                    Type.HighPass to 128,
-                    Type.Unsharp to 40
+                    VideoFilter.Glow::class to 120,
+                    VideoFilter.HighPass::class to 128,
+                    VideoFilter.Unsharp::class to 40
                 )) {
-                    val result = VideoFilter(type).applyTo(
+                    val result = type.newFilter().applyTo(
                         input = input,
                         pattern = gray
                     )
-                    assertEquals(type.name, expected.toDouble(), result[16].toDouble(), 1.0)
+                    assertEquals(
+                        type.simpleName,
+                        expected.toDouble(),
+                        result[16].toDouble(),
+                        1.0
+                    )
                 }
             }
         )
@@ -523,13 +553,13 @@ class VideoFilterShaderInstrumentedTest {
     fun colorControlsUseThePhotoFilterUnits() {
         render(
             block = { input ->
-                fun check(layer: VideoFilter, red: Int, green: Int, blue: Int) {
-                    layer.gpuEffect().withProgram(
+                fun check(filter: VideoFilter<*>, red: Int, green: Int, blue: Int) {
+                    filter.gpuEffect().withProgram(
                         block = {
                             drawFrame(input, 0)
                             listOf(red, green, blue).forEachIndexed { index, expected ->
                                 assertEquals(
-                                    layer.type.name,
+                                    filter::class.simpleName,
                                     expected.toDouble(),
                                     channel(index).toDouble(),
                                     2.0
@@ -539,15 +569,14 @@ class VideoFilterShaderInstrumentedTest {
                     )
                 }
 
-                fun saturation(strength: Float, toneMap: Boolean) = VideoFilter(
-                    type = Type.Saturation,
-                    parameters = SaturationParams(
+                fun saturation(strength: Float, toneMap: Boolean) = SaturationFilter(
+                    value = VideoFilterValues.saturation(
                         strength = strength,
                         enableTonemapping = toneMap
                     )
                 )
                 check(
-                    layer = saturation(
+                    filter = saturation(
                         strength = 0f,
                         toneMap = false
                     ),
@@ -556,7 +585,7 @@ class VideoFilterShaderInstrumentedTest {
                     blue = 101
                 )
                 check(
-                    layer = saturation(
+                    filter = saturation(
                         strength = 0f,
                         toneMap = true
                     ),
@@ -565,7 +594,7 @@ class VideoFilterShaderInstrumentedTest {
                     blue = 72
                 )
                 check(
-                    layer = saturation(
+                    filter = saturation(
                         strength = 1f,
                         toneMap = false
                     ),
@@ -574,7 +603,7 @@ class VideoFilterShaderInstrumentedTest {
                     blue = 180
                 )
                 check(
-                    layer = saturation(
+                    filter = saturation(
                         strength = 1f,
                         toneMap = true
                     ),
@@ -583,7 +612,7 @@ class VideoFilterShaderInstrumentedTest {
                     blue = 153
                 )
                 check(
-                    layer = saturation(
+                    filter = saturation(
                         strength = 2f,
                         toneMap = false
                     ),
@@ -592,55 +621,49 @@ class VideoFilterShaderInstrumentedTest {
                     blue = 255
                 )
                 check(
-                    layer = Type.Saturation.newFilter(),
+                    filter = VideoFilter.Saturation::class.newFilter().transformation,
                     red = 0,
                     green = 46,
                     blue = 205
                 )
                 check(
-                    layer = VideoFilter(
-                        type = Type.Vibrance,
-                        amount = 50
-                    ),
+                    filter = VibranceFilter(VideoFilterValues.vibrance(vibrance = 0.5f)),
                     red = 77,
                     green = 137,
                     blue = 217
                 )
                 check(
-                    layer = VideoFilter(Type.Hue),
+                    filter = VideoFilter.Hue::class.newFilter().transformation,
                     red = 141,
                     green = 48,
                     blue = 182
                 )
                 check(
-                    layer = VideoFilter(Type.Cinematic),
+                    filter = VideoFilter.Cinematic::class.newFilter().transformation,
                     red = 28,
                     green = 116,
                     blue = 201
                 )
                 check(
-                    layer = Type.FilmNegative.newFilter(),
+                    filter = VideoFilter.FilmNegative::class.newFilter().transformation,
                     red = 255,
                     green = 197,
                     blue = 0
                 )
                 check(
-                    layer = Type.ColorPoster.newFilter(),
+                    filter = VideoFilter.ColorPoster::class.newFilter().transformation,
                     red = 40,
                     green = 133,
                     blue = 119
                 )
                 check(
-                    layer = Type.HableFilmicToneMapping.newFilter(),
+                    filter = VideoFilter.HableFilmicToneMapping::class.newFilter().transformation,
                     red = 18,
                     green = 52,
                     blue = 95
                 )
                 check(
-                    layer = VideoFilter(
-                        type = Type.Cinematic,
-                        amount = 0
-                    ),
+                    filter = CinematicFilter(VideoFilterValues.cinematic(exposure = 0f)),
                     red = 0,
                     green = 0,
                     blue = 0
@@ -655,9 +678,8 @@ class VideoFilterShaderInstrumentedTest {
         render(
             block = { input ->
                 for (level in listOf(0, 128, 255)) {
-                    val output = VideoFilter(
-                        type = Type.Threshold,
-                        amount = level
+                    val output = ThresholdFilter(
+                        value = VideoFilterValues.threshold(threshold = level.toFloat())
                     ).applyTo(
                         input = input,
                         pattern = ramp
@@ -685,16 +707,15 @@ class VideoFilterShaderInstrumentedTest {
         }
         render(
             block = { input ->
-                var layer = VideoFilter(
-                    type = Type.Denoise,
-                    amount = 55
+                var filter = DenoiseFilter(
+                    value = VideoFilterValues.denoise(strength = 0.55f, radius = 2)
                 )
-                val program = layer.gpuEffect(at = { layer })
+                val program = filter.gpuEffect(at = { filter })
                     .toGlShaderProgram(videoTestContext, false) as BaseGlShaderProgram
                 try {
                     program.configure(32, 32)
                     for (radius in listOf(1, 2, 5)) {
-                        layer = layer.copy(detail = radius)
+                        filter = DenoiseFilter(filter.value.copy(radius = radius))
                         val filtered = program.drawPattern(
                             input = input,
                             frame = noisy,
@@ -710,7 +731,7 @@ class VideoFilterShaderInstrumentedTest {
                         )
                         assertTrue("Radius $radius", result[16] - result[15] >= 28)
                     }
-                    layer = layer.copy(amount = 0)
+                    filter = DenoiseFilter(filter.value.copy(strength = 0f))
                     assertTrue(
                         noisy.contentEquals(
                             program.drawPattern(
@@ -738,9 +759,8 @@ class VideoFilterShaderInstrumentedTest {
                     if (x == column) 100 else 72
                 }
                 for (radius in listOf(1, 2, 5)) {
-                    val filter = VideoFilter(
-                        type = Type.Denoise,
-                        detail = radius
+                    val filter = DenoiseFilter(
+                        value = VideoFilterValues.denoise(strength = 0.45f, radius = radius)
                     )
                     val result = filter.applyTo(
                         input = input,
@@ -761,10 +781,8 @@ class VideoFilterShaderInstrumentedTest {
         val noisy = IntArray(clean.size) { clean[it] + random.nextInt(-22, 23) }
         fun error(frame: IntArray) = frame.indices.sumOf { abs(frame[it] - clean[it]) }
         render(block = { input ->
-            val filtered = VideoFilter(
-                type = Type.Denoise,
-                amount = 100,
-                detail = 5
+            val filtered = DenoiseFilter(
+                value = VideoFilterValues.denoise(strength = 1f, radius = 5)
             ).applyTo(
                 input = input,
                 pattern = noisy
@@ -777,8 +795,8 @@ class VideoFilterShaderInstrumentedTest {
     fun motionBlurHasNoGapsAlongEitherAxis() {
         render(
             block = { input ->
-                var layer = Type.MotionBlur.newFilter()
-                val program = layer.gpuEffect(at = { layer })
+                var filter = VideoFilter.MotionBlur::class.newFilter().transformation
+                val program = filter.gpuEffect(at = { filter })
                     .toGlShaderProgram(videoTestContext, false) as BaseGlShaderProgram
                 try {
                     program.configure(32, 32)
@@ -786,8 +804,8 @@ class VideoFilterShaderInstrumentedTest {
                         fun coordinate(i: Int) = if (angle == 0) i % 32 else i / 32
                         val line = IntArray(32 * 32) { if (coordinate(it) == 16) 255 else 0 }
                         for (radius in listOf(0, 1, 10, 15, 50, 100)) {
-                            layer = layer.copy(
-                                parameters = MotionBlurParams(
+                            filter = MotionBlurFilter(
+                                value = VideoFilterValues.motionBlur(
                                     kernelSize = 2 * radius + 1,
                                     angle = angle.toFloat(),
                                     edgeMode = BlurEdgeMode.Clamp
@@ -827,10 +845,7 @@ class VideoFilterShaderInstrumentedTest {
         )
         val params = Filters(
             listOf(
-                VideoFilter(
-                    type = Type.BoxBlur,
-                    amount = 2
-                )
+                BoxBlurFilter(VideoFilterValues.boxBlur(kernelSize = 2f))
             )
         )
         val preview = params.previewEffects(
@@ -890,8 +905,8 @@ class VideoFilterShaderInstrumentedTest {
     fun deinterlaceRebuildsFastPansOnTheFirstFrameAfterSeek() {
         render(
             block = { input ->
-                var layer = VideoFilter(Type.Deinterlace)
-                val program = layer.gpuEffect(at = { layer })
+                var filter = DeinterlaceFilter(DeinterlaceFilterCodec.Default)
+                val program = filter.gpuEffect(at = { filter })
                     .toGlShaderProgram(videoTestContext, false) as BaseGlShaderProgram
                 try {
                     program.configure(32, 32)
@@ -899,7 +914,7 @@ class VideoFilterShaderInstrumentedTest {
                     val frame = IntArray(32 * 32) { value(it, (31 - it / 32) % 2) }
                     for (field in 0..1) {
                         program.flush()
-                        layer = layer.copy(detail = field)
+                        filter = DeinterlaceFilter(filter.value.copy(field = field))
                         val output = program.drawPattern(
                             input = input,
                             frame = frame,
@@ -918,14 +933,14 @@ class VideoFilterShaderInstrumentedTest {
     fun deinterlaceRebuildsMovingFieldsAndPreservesStaticSinglePixelStripes() {
         render(
             block = { input ->
-                var layer = VideoFilter(Type.Deinterlace)
-                val program = layer.gpuEffect(at = { layer })
+                var filter = DeinterlaceFilter(DeinterlaceFilterCodec.Default)
+                val program = filter.gpuEffect(at = { filter })
                     .toGlShaderProgram(videoTestContext, false) as BaseGlShaderProgram
                 try {
                     program.configure(32, 32)
                     for (field in 0..1) {
                         program.flush()
-                        layer = layer.copy(detail = field)
+                        filter = DeinterlaceFilter(filter.value.copy(field = field))
                         repeat(5) { frame ->
                             fun pattern(i: Int, parity: Int): Int {
                                 val x = i % 32
@@ -968,8 +983,8 @@ class VideoFilterShaderInstrumentedTest {
     fun deinterlaceFollowsRepeatingEdgesWhenIndividualPixelsDoNotChange() {
         render(
             block = { input ->
-                val layer = VideoFilter(Type.Deinterlace)
-                val program = layer.gpuEffect()
+                val filter = VideoFilter.Deinterlace::class.newFilter().transformation
+                val program = filter.gpuEffect()
                     .toGlShaderProgram(videoTestContext, false) as BaseGlShaderProgram
                 try {
                     program.configure(32, 32)

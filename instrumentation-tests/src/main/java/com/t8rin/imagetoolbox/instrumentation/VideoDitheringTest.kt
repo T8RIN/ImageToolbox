@@ -20,11 +20,11 @@ package com.t8rin.imagetoolbox.instrumentation
 import android.graphics.Color
 import androidx.core.graphics.createBitmap
 import com.t8rin.imagetoolbox.core.domain.model.IntegerSize
+import com.t8rin.imagetoolbox.core.filters.presentation.model.UiFilter
 import com.t8rin.imagetoolbox.feature.filters.data.AndroidFilterProvider
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.VideoFilterThumbnail
-import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter.Type
+import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.newFilter
-import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.ui
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertTrue
@@ -57,38 +57,40 @@ class VideoDitheringTest {
         }
 
         val filters = listOf(
-            Type.SimpleThresholdDithering,
-            Type.BayerTwoDithering,
-            Type.BayerThreeDithering,
-            Type.BayerFourDithering,
-            Type.BayerEightDithering,
-            Type.BayerSixteenDithering,
-            Type.Clustered2x2Dithering,
-            Type.Clustered4x4Dithering,
-            Type.Clustered8x8Dithering,
-            Type.ClusteredDotDithering,
-            Type.HorizontalLinesDithering,
-            Type.VerticalLinesDithering,
-            Type.DiagonalLinesDithering,
-            Type.CrosshatchMatrixDithering,
-            Type.WaveLinesDithering,
-            Type.HexagonalDotDithering,
-            Type.SpiralHalftoneDithering,
-            Type.DiamondDithering,
-            Type.BlueNoiseDithering
+            VideoFilter.SimpleThresholdDithering::class,
+            VideoFilter.BayerTwoDithering::class,
+            VideoFilter.BayerThreeDithering::class,
+            VideoFilter.BayerFourDithering::class,
+            VideoFilter.BayerEightDithering::class,
+            VideoFilter.BayerSixteenDithering::class,
+            VideoFilter.Clustered2x2Dithering::class,
+            VideoFilter.Clustered4x4Dithering::class,
+            VideoFilter.Clustered8x8Dithering::class,
+            VideoFilter.ClusteredDotDithering::class,
+            VideoFilter.HorizontalLinesDithering::class,
+            VideoFilter.VerticalLinesDithering::class,
+            VideoFilter.DiagonalLinesDithering::class,
+            VideoFilter.CrosshatchMatrixDithering::class,
+            VideoFilter.WaveLinesDithering::class,
+            VideoFilter.HexagonalDotDithering::class,
+            VideoFilter.SpiralHalftoneDithering::class,
+            VideoFilter.DiamondDithering::class,
+            VideoFilter.BlueNoiseDithering::class
         )
         for (type in filters) {
-            val layer = type.newFilter()
-            val photo = requireNotNull(type.ui.editor(layer))
+            val filter = type.newFilter()
+            val photo = UiFilter.Group.Dithering.filters(canAddTemplates = true)
+                .single { it.title == filter.title }
+                .copy(filter.value)
             val expected = provider.filterToTransformation(photo).transform(
                 input = source(),
                 size = size
             )
-            val actual = VideoFilterThumbnail(layer).transform(
+            val actual = VideoFilterThumbnail(filter.transformation).transform(
                 input = source(),
                 size = size
             )
-            assertTrue(type.name, expected.sameAs(actual))
+            assertTrue(filter.serializationKey, expected.sameAs(actual))
         }
     }
 }

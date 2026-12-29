@@ -37,10 +37,13 @@ import androidx.media3.effect.MatrixTransformation
 import com.t8rin.exif.ExifInterface
 import com.t8rin.gif_converter.GifEncoder
 import com.t8rin.imagetoolbox.core.domain.model.DomainAspectRatio
+import com.t8rin.imagetoolbox.core.domain.model.FileModel
 import com.t8rin.imagetoolbox.feature.video_tools.data.audio.analyzeAudio
 import com.t8rin.imagetoolbox.feature.video_tools.data.audio.audioDuration
 import com.t8rin.imagetoolbox.feature.video_tools.data.codec.MediaDecoder
 import com.t8rin.imagetoolbox.feature.video_tools.data.codec.decodePcm
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.ChromaKeyFilter
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.ChromaKeyFilterCodec
 import com.t8rin.imagetoolbox.feature.video_tools.data.export.VideoExporter
 import com.t8rin.imagetoolbox.feature.video_tools.data.export.mediaComposition
 import com.t8rin.imagetoolbox.feature.video_tools.data.frames.animationInfo
@@ -57,6 +60,7 @@ import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoTransition
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.sourcePosition
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.preview.createCompositionPlayer
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.preview.previewRatio
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.newFilter
 import com.t8rin.imagetoolbox.feature.watermarking.domain.WatermarkApplier
 import com.t8rin.imagetoolbox.feature.watermarking.domain.WatermarkParams
 import kotlinx.coroutines.CompletableDeferred
@@ -352,22 +356,17 @@ class MediaCompositionInstrumentedTest {
         val input = video()
         val background = video(1000)
         val red = image(createBitmap(320, 240).applyCanvas { drawColor(Color.RED) })
-        fun filters(key: VideoFilter.ChromaKey) = VideoParams.Filters(
-            layers = listOf(
-                VideoFilter(
-                    type = VideoFilter.Type.ChromaKey,
-                    chromaKey = key
-                )
-            )
-        )
-        val params = VideoFilter.ChromaKey(
+        val params = ChromaKeyFilterCodec.Default.copy(
             key = Color.BLACK,
             color = Color.RED,
             tolerance = 30,
             softness = 5
         )
         for (source in listOf(null, red.still(2000))) {
-            val options = filters(params.copy(background = source))
+            val options = VideoParams.Filters(
+                filters = listOf(ChromaKeyFilter(params.copy(background = FileModel(source?.uri.orEmpty())))),
+                background = source
+            )
             val [left, right] = options.previewAt(
                 timeMs = 100,
                 inputs = listOf(input)
@@ -381,11 +380,16 @@ class MediaCompositionInstrumentedTest {
             assertTrue(result.red(100) > 190)
             assertTrue(result.red(1400) in 120..205)
         }
-        val loop = filters(
-            params.copy(
-                tolerance = 100,
-                background = background.clip()
-            )
+        val loop = VideoParams.Filters(
+            filters = listOf(
+                ChromaKeyFilter(
+                    value = params.copy(
+                        tolerance = 100,
+                        background = FileModel(background.toString())
+                    )
+                )
+            ),
+            background = background.clip()
         )
         val [start, end] = loop.previewAt(
             timeMs = 1300,
@@ -405,16 +409,16 @@ class MediaCompositionInstrumentedTest {
     fun timedChromaKeyCompositesBetweenFiltersAndBypassesForOriginal() = runBlocking(Dispatchers.IO) {
         val source = video()
         val backdrop = image(createBitmap(320, 240).apply { eraseColor(Color.BLUE) })
-        val negative = VideoFilter(VideoFilter.Type.Negative)
-        val key = VideoFilter(
-            type = VideoFilter.Type.ChromaKey,
-            chromaKey = VideoFilter.ChromaKey(
+        val negative = VideoFilter.Negative::class.newFilter()
+        val key = ChromaKeyFilter(
+            value = ChromaKeyFilterCodec.Default.copy(
                 key = Color.WHITE,
-                background = backdrop.still(2000)
+                background = FileModel(backdrop.toString())
             )
         )
         val params = VideoParams.Filters(
-            layers = listOf(negative, key, negative),
+            filters = listOf(negative, key, negative),
+            background = backdrop.still(2000),
             range = VideoRange(
                 startMs = 200,
                 endMs = 500

@@ -28,6 +28,7 @@ dependencies {
     implementation(projects.feature.watermarking)
     implementation(projects.feature.pickColor)
     implementation(projects.feature.compare)
+    implementation(projects.feature.filters)
     implementation(projects.lib.opencvTools)
     implementation(libs.coil.video)
     implementation(libs.toolbox.gpuimage)

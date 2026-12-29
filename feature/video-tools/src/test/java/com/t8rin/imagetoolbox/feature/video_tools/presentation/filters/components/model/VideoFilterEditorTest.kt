@@ -18,15 +18,15 @@
 package com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model
 
 import com.t8rin.imagetoolbox.core.domain.model.ImageModel
-import com.t8rin.imagetoolbox.core.filters.domain.model.Filter
-import com.t8rin.imagetoolbox.core.filters.domain.model.FilterValues
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter
-import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter.Type
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams
+import com.t8rin.imagetoolbox.feature.video_tools.domain.model.copy
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
 import org.junit.Test
+import kotlin.math.pow
+import kotlin.reflect.KClass
 
 class VideoFilterEditorTest {
 
@@ -39,164 +39,62 @@ class VideoFilterEditorTest {
                 colors = IntArray(4)
             )
         )
-        val layer = VideoFilter(
-            type = Type.LUT512x512,
-            lut = lut
-        )
-        fun change(path: String) = layer.type.ui.update(
-            layer,
-            FilterValues.lut512x512(
-                image = ImageModel(path),
-                intensity = 0.36f
-            )
-        )
-
-        val adjusted = change(lut.path)
-        assertEquals(36, adjusted.amount)
+        val filter = VideoFilter.LUT512x512::class.newFilter().withLut(lut) as VideoFilter.LUT512x512
+        val params = filter.value.copy(intensity = 0.36f)
+        val adjusted = filter.withValue(params) as VideoFilter.LUT512x512
+        assertEquals(params, adjusted.value)
         assertSame(lut, adjusted.lut)
-        val replacement = requireNotNull(change("content://lut/blue").lut)
-        assertEquals("content://lut/blue", replacement.path)
-        assertNull(replacement.table)
+        val changed = adjusted.withValue(
+            adjusted.value.copy(image = ImageModel("content://lut/blue"))
+        ) as VideoFilter.LUT512x512
+        assertEquals("content://lut/blue", changed.value.image.data)
+        assertNull(changed.lut)
     }
 
     @Test
     fun photoSliderValuesMatchTheVideoRangeDefaultAndStep() {
         fun check(
-            type: Type,
+            type: KClass<out VideoFilter<*>>,
             minimum: Float,
             default: Float,
             maximum: Float,
-            parameter: (Float) -> Filter.ParameterValue,
-            step: Float = 0.01f
+            roundTo: Int = 2
         ) {
-            val layer = VideoFilter(type)
-            fun amount(value: Float) = type.ui.update(layer, parameter(value)).amount
-
-            assertEquals(type.name, type.default, amount(default))
-            assertEquals(type.name, type.limits.first, amount(minimum))
-            assertEquals(type.name, type.limits.last, amount(maximum))
-            assertEquals(type.name, type.limits.first + 1, amount(minimum + step))
-            assertEquals(type.name, type.limits.last - 1, amount(maximum - step))
+            val editor = type.newFilter()
+            val name = editor.serializationKey
+            val control = editor.parameters.controls.single()
+            assertEquals(name, minimum..maximum, control.valueRange)
+            assertEquals(name, roundTo, control.roundTo)
+            assertEquals(name, default, requireNotNull(editor.singleNumber), 0f)
+            val step = 10f.pow(-roundTo)
+            for (value in listOf(minimum, minimum + step, maximum - step, maximum)) {
+                val edited = editor.withValue(editor.withSingleNumber(value))
+                assertEquals(name, value, requireNotNull(edited.singleNumber), 0.000001f)
+            }
         }
 
-        check(
-            type = Type.Brightness,
-            minimum = -1f,
-            default = 0.5f,
-            maximum = 1f,
-            parameter = FilterValues::brightness
-        )
-        check(
-            type = Type.Contrast,
-            minimum = 0f,
-            default = 2f,
-            maximum = 2f,
-            parameter = FilterValues::contrast
-        )
-        check(
-            type = Type.Vibrance,
-            minimum = -5f,
-            default = 3f,
-            maximum = 5f,
-            parameter = FilterValues::vibrance
-        )
-        check(
-            type = Type.Exposure,
-            minimum = -4f,
-            default = 1f,
-            maximum = 4f,
-            parameter = FilterValues::exposure
-        )
-        check(
-            type = Type.Gamma,
-            minimum = 0f,
-            default = 1f,
-            maximum = 2f,
-            parameter = FilterValues::gamma
-        )
-        check(
-            type = Type.Hue,
-            minimum = 0f,
-            default = 90f,
-            maximum = 255f,
-            parameter = FilterValues::hue
-        )
-        check(
-            type = Type.HighlightsShadows,
-            minimum = 0f,
-            default = 0.25f,
-            maximum = 2f,
-            parameter = FilterValues::highlightsAndShadows
-        )
-        check(
-            type = Type.BleachBypass,
-            minimum = 0f,
-            default = 1f,
-            maximum = 1f,
-            parameter = FilterValues::bleachBypass
-        )
-        check(
-            type = Type.Cinematic,
-            minimum = -4f,
-            default = 1f,
-            maximum = 4f,
-            parameter = FilterValues::acesFilmicToneMapping
-        )
-        check(
-            type = Type.Glow,
-            minimum = 0f,
-            default = 0.5f,
-            maximum = 1f,
-            parameter = FilterValues::glow
-        )
-        check(Type.Posterize, 1f, 5f, 40f, FilterValues::posterize, step = 1f)
-        check(
-            type = Type.Solarize,
-            minimum = 0f,
-            default = 0.5f,
-            maximum = 1f,
-            parameter = FilterValues::solarize
-        )
-        check(Type.Threshold, 0f, 128f, 255f, FilterValues::threshold, step = 1f)
-        check(Type.Halftone, 0.001f, 0.005f, 0.02f, FilterValues::halftone, step = 0.0001f)
-        check(
-            type = Type.Pixelation,
-            minimum = 5f,
-            default = 25f,
-            maximum = 200f,
-            parameter = FilterValues::pixelation
-        )
-        check(Type.Sketch, 3f, 5f, 9f, FilterValues::sketch, step = 1f)
-        check(Type.Sobel, 1f, 1f, 25f, FilterValues::sobelEdgeDetection, step = 1f)
-        check(
-            type = Type.Emboss,
-            minimum = 0f,
-            default = 1f,
-            maximum = 4f,
-            parameter = FilterValues::emboss
-        )
-        check(Type.Anaglyph, 0f, 20f, 100f, FilterValues::anaglyph, step = 1f)
-        check(
-            type = Type.Sharpen,
-            minimum = -1f,
-            default = 1f,
-            maximum = 1f,
-            parameter = FilterValues::sharpen
-        )
-        check(
-            type = Type.HighPass,
-            minimum = 1f,
-            default = 10f,
-            maximum = 100f,
-            parameter = FilterValues::highPass
-        )
-        check(
-            type = Type.Unsharp,
-            minimum = 0f,
-            default = 0.5f,
-            maximum = 1f,
-            parameter = FilterValues::unsharp
-        )
-        check(Type.BoxBlur, 0f, 10f, 100f, FilterValues::boxBlur, step = 1f)
+        check(VideoFilter.Brightness::class, -1f, 0.5f, 1f)
+        check(VideoFilter.Contrast::class, 0f, 2f, 2f)
+        check(VideoFilter.Vibrance::class, -5f, 3f, 5f)
+        check(VideoFilter.Exposure::class, -4f, 1f, 4f)
+        check(VideoFilter.Gamma::class, 0f, 1f, 2f)
+        check(VideoFilter.Hue::class, 0f, 90f, 255f)
+        check(VideoFilter.HighlightsShadows::class, 0f, 0.25f, 2f)
+        check(VideoFilter.BleachBypass::class, 0f, 1f, 1f)
+        check(VideoFilter.Cinematic::class, -4f, 1f, 4f)
+        check(VideoFilter.Glow::class, 0f, 0.5f, 1f)
+        check(VideoFilter.Posterize::class, 1f, 5f, 40f, roundTo = 0)
+        check(VideoFilter.Solarize::class, 0f, 0.5f, 1f)
+        check(VideoFilter.Threshold::class, 0f, 128f, 255f, roundTo = 0)
+        check(VideoFilter.Halftone::class, 0.001f, 0.005f, 0.02f, roundTo = 4)
+        check(VideoFilter.Pixelation::class, 5f, 25f, 200f)
+        check(VideoFilter.Sketch::class, 3f, 5f, 9f, roundTo = 0)
+        check(VideoFilter.Sobel::class, 1f, 1f, 25f, roundTo = 0)
+        check(VideoFilter.Emboss::class, 0f, 1f, 4f)
+        check(VideoFilter.Anaglyph::class, 0f, 20f, 100f, roundTo = 0)
+        check(VideoFilter.Sharpen::class, -1f, 1f, 1f)
+        check(VideoFilter.HighPass::class, 1f, 10f, 100f)
+        check(VideoFilter.Unsharp::class, 0f, 0.5f, 1f)
+        check(VideoFilter.BoxBlur::class, 0f, 10f, 100f, roundTo = 0)
     }
 }

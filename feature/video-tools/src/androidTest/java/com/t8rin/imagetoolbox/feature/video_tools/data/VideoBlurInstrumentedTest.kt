@@ -28,21 +28,20 @@ import androidx.media3.common.util.UnstableApi
 import androidx.media3.effect.GlEffect
 import com.t8rin.imagetoolbox.core.domain.model.IntegerSize
 import com.t8rin.imagetoolbox.core.filters.domain.model.enums.BlurEdgeMode
-import com.t8rin.imagetoolbox.core.filters.domain.model.params.BilaterialBlurParams
-import com.t8rin.imagetoolbox.core.filters.domain.model.params.DilationParams
-import com.t8rin.imagetoolbox.core.filters.domain.model.params.ErodeParams
-import com.t8rin.imagetoolbox.core.filters.domain.model.params.GaussianBlurParams
-import com.t8rin.imagetoolbox.core.filters.domain.model.params.MotionBlurParams
-import com.t8rin.imagetoolbox.core.filters.domain.model.params.RadialTiltShiftParams
-import com.t8rin.imagetoolbox.core.filters.domain.model.params.ZoomBlurParams
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.VideoFilterThumbnail
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.BilateralBlurFilter
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.GaussianBlurFilter
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.MotionBlurFilter
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.TiltShiftFilter
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.ZoomBlurFilter
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.previewEffects
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter
-import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter.Type
+import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilterValues
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoInfo
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams.Filters
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoPreviewFrame
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoRange
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.GeneratedVideoFilterCatalog
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.newFilter
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
@@ -62,9 +61,8 @@ class VideoBlurInstrumentedTest {
     @Test
     fun previewBlurSurvivesSeekingBackAndChangingTheRange() {
         val line = IntArray(32 * 32) { if (it % 32 == 16) 255 else 0 }
-        fun blur(radius: Float, sigma: Float) = VideoFilter(
-            type = Type.GaussianBlur,
-            parameters = GaussianBlurParams(
+        fun blur(radius: Float, sigma: Float) = GaussianBlurFilter(
+            value = VideoFilterValues.gaussianBlur(
                 radius = radius,
                 sigma = sigma,
                 edgeMode = BlurEdgeMode.Clamp
@@ -72,7 +70,7 @@ class VideoBlurInstrumentedTest {
         )
 
         var params = Filters(
-            layers = listOf(
+            filters = listOf(
                 blur(
                     radius = 4f,
                     sigma = 2f
@@ -149,7 +147,7 @@ class VideoBlurInstrumentedTest {
 
                         paused = null
                         params = Filters(
-                            layers = listOf(
+                            filters = listOf(
                                 blur(
                                     radius = 12f,
                                     sigma = 5f
@@ -200,15 +198,14 @@ class VideoBlurInstrumentedTest {
                         BlurEdgeMode.Reflect -> 100.0
                         BlurEdgeMode.Reflect101 -> 65.0
                     }
-                    val layer = VideoFilter(
-                        type = Type.MotionBlur,
-                        parameters = MotionBlurParams(
+                    val filter = MotionBlurFilter(
+                        value = VideoFilterValues.motionBlur(
                             kernelSize = 5,
                             angle = 0f,
                             edgeMode = mode
                         )
                     )
-                    val output = layer.applyTo(
+                    val output = filter.applyTo(
                         input = input,
                         pattern = pattern
                     )
@@ -223,9 +220,8 @@ class VideoBlurInstrumentedTest {
         val line = IntArray(32 * 32) { if (it % 32 == 16) 128 else 96 }
         render(
             block = { input ->
-                fun center(spatial: Float, range: Float) = VideoFilter(
-                    type = Type.BilateralBlur,
-                    parameters = BilaterialBlurParams(
+                fun center(spatial: Float, range: Float) = BilateralBlurFilter(
+                    value = VideoFilterValues.bilateralBlur(
                         radius = 4,
                         spatialSigma = spatial,
                         rangeSigma = range,
@@ -264,9 +260,8 @@ class VideoBlurInstrumentedTest {
             this[23 * 32 + 8] = 255
             this[23 * 32 + 24] = 255
         }
-        val tilt = VideoFilter(
-            type = Type.TiltShift,
-            parameters = RadialTiltShiftParams(
+        val tilt = TiltShiftFilter(
+            value = VideoFilterValues.tiltShift(
                 blurRadius = 6f,
                 sigma = 3f,
                 anchorX = center,
@@ -274,9 +269,8 @@ class VideoBlurInstrumentedTest {
                 holeRadius = 0.2f
             )
         )
-        val zoom = VideoFilter(
-            type = Type.ZoomBlur,
-            parameters = ZoomBlurParams(
+        val zoom = ZoomBlurFilter(
+            value = VideoFilterValues.zoomBlur(
                 blurSize = 10f,
                 blurCenterX = center,
                 blurCenterY = center
@@ -287,8 +281,8 @@ class VideoBlurInstrumentedTest {
             this[8, 8] = Color.WHITE
             this[24, 8] = Color.WHITE
         }
-        for (layer in listOf(tilt, zoom)) {
-            val thumbnail = VideoFilterThumbnail(layer).transform(
+        for (filter in listOf(tilt, zoom)) {
+            val thumbnail = VideoFilterThumbnail(filter).transform(
                 bitmap,
                 IntegerSize(
                     width = 32,
@@ -297,15 +291,16 @@ class VideoBlurInstrumentedTest {
             )
             render(
                 block = { input ->
-                    val output = layer.applyTo(
+                    val output = filter.applyTo(
                         input = input,
                         pattern = dots
                     )
-                    assertTrue(layer.type.name, output[23 * 32 + 8] >= 254)
-                    assertTrue(layer.type.name, output[23 * 32 + 24] in 1..127)
+                    val name = filter::class.simpleName
+                    assertTrue(name, output[23 * 32 + 8] >= 254)
+                    assertTrue(name, output[23 * 32 + 24] in 1..127)
                     for (i in output.indices) {
                         val value = Color.red(thumbnail[i % 32, 31 - i / 32])
-                        assertEquals(layer.type.name, output[i].toDouble(), value.toDouble(), 2.0)
+                        assertEquals(name, output[i].toDouble(), value.toDouble(), 2.0)
                     }
                 }
             )
@@ -316,8 +311,8 @@ class VideoBlurInstrumentedTest {
     fun dilationAndErosionChangeKernelOnTheSameFrame() {
         render(
             block = { input ->
-                for (type in listOf(Type.Dilation, Type.Erode)) {
-                    val dot = if (type == Type.Dilation) 255 else 0
+                for (type in listOf(VideoFilter.Dilation::class, VideoFilter.Erode::class)) {
+                    val dot = if (type == VideoFilter.Dilation::class) 255 else 0
                     val pattern = IntArray(32 * 32) { 255 - dot }
                     pattern[16 * 32 + 16] = dot
                     var params = Filters(listOf(type.newFilter()))
@@ -329,25 +324,18 @@ class VideoBlurInstrumentedTest {
                         block = {
                             for (size in listOf(1, 2, 7, 8, 25, 45, 84, 150)) {
                                 for (circle in listOf(false, true)) {
-                                    val kernel = if (type == Type.Dilation) {
-                                        DilationParams(
+                                    val kernel = if (type == VideoFilter.Dilation::class) {
+                                        VideoFilterValues.dilation(
                                             justSize = size.toFloat(),
                                             useCircleKernel = circle
                                         )
                                     } else {
-                                        ErodeParams(
+                                        VideoFilterValues.erode(
                                             justSize = size.toFloat(),
                                             useCircleKernel = circle
                                         )
                                     }
-                                    params = Filters(
-                                        listOf(
-                                            VideoFilter(
-                                                type = type,
-                                                parameters = kernel
-                                            )
-                                        )
-                                    )
+                                    params = Filters(listOf(GeneratedVideoFilterCatalog.create(type, kernel)))
                                     val output = drawPattern(
                                         input = input,
                                         frame = pattern,
