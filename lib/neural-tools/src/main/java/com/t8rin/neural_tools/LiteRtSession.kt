@@ -88,8 +88,15 @@ class LiteRtSession private constructor(
     private val useGpu: Boolean
         get() = !isArcFace && NeuralTool.useGpu()
 
+    private val canVerifyGpu by lazy {
+        val memory = ActivityManager.MemoryInfo().apply {
+            context.getSystemService<ActivityManager>()?.getMemoryInfo(this)
+        }
+        !memory.lowMemory && memory.availMem > memory.threshold
+    }
+
     val needsGpuVerification: Boolean
-        get() = floatModelThreads == null && useGpu && !settings.contains(key)
+        get() = floatModelThreads == null && useGpu && !settings.contains(key) && canVerifyGpu
 
     val isUsingGpu: Boolean
         get() = engine?.accelerator == Accelerator.GPU
@@ -209,7 +216,7 @@ class LiteRtSession private constructor(
         fun cpuReference() = Engine(Accelerator.CPU).use { it.infer() }
 
         val verified = settings.getBoolean(key, false)
-        if (!useGpu || (!verified && settings.contains(key))) {
+        if (!useGpu || (!verified && (settings.contains(key) || !canVerifyGpu))) {
             return engine(Accelerator.CPU).infer()
         }
 

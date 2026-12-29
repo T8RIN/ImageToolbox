@@ -53,8 +53,8 @@ object ViTMatte {
             "vitmatte",
             ModelFiles.Model(
                 name = MODEL,
-                size = 28_195_288L,
-                sha256 = "06d6094f01d0e8e3037094725240c08155a4c522a4c32a661f026c8ace0cc7dd"
+                size = 28_236_400L,
+                sha256 = "cf8395f722e12640fd14d2b6c236e4a7535c0be5ae92c21c87fc39d0148957e8"
             ),
             name = "ViTMatte Small"
         )
