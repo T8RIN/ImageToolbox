@@ -30,7 +30,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.key
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -50,31 +49,31 @@ import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.screenLog
 internal fun FilterControls(
     component: FiltersVideoToolComponent,
     playback: VideoPlayback?,
-    layers: List<VideoFilter>,
+    filters: List<UiVideoFilter<*>>,
     histogram: @Composable () -> Unit = {},
     onAddFilter: () -> Unit,
     onReorder: (() -> Unit)?
 ) {
     AnimatedContent(
         modifier = Modifier.fillMaxWidth(),
-        targetState = layers,
+        targetState = filters,
         contentKey = { it.isNotEmpty() },
         contentAlignment = Alignment.TopCenter,
         transitionSpec = {
             fadeIn() + expandVertically() togetherWith fadeOut() + shrinkVertically()
         }
-    ) { filters ->
+    ) { currentFilters ->
         Column(
             modifier = Modifier.fillMaxWidth(),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            if (filters.isNotEmpty()) {
+            if (currentFilters.isNotEmpty()) {
                 histogram()
                 VideoFilterChain(
                     component = component,
                     playback = playback,
-                    layers = filters,
+                    filters = currentFilters,
                     onAddFilter = onAddFilter,
                     onReorder = onReorder
                 )
@@ -94,7 +93,7 @@ internal fun FilterControls(
 private fun VideoFilterChain(
     component: FiltersVideoToolComponent,
     playback: VideoPlayback?,
-    layers: List<VideoFilter>,
+    filters: List<UiVideoFilter<*>>,
     onAddFilter: () -> Unit,
     onReorder: (() -> Unit)?
 ) {
@@ -111,18 +110,21 @@ private fun VideoFilterChain(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            layers.forEach { layer ->
-                key(layer.id) {
+            filters.forEachIndexed { index, filter ->
+                key(index, filter::class) {
+                    val canDuplicate =
+                        filter !is VideoFilter.ChromaKey || filter.value.background.uri.isEmpty()
                     VideoFilterItem(
                         component = component,
-                        layer = layer,
+                        filter = filter,
+                        index = index,
                         playback = playback,
                         onLongPress = onReorder,
-                        onDuplicate = if (!component.creatingTemplate && layer.chromaKey?.background == null) {
-                            { component.duplicateFilter(layer.id) }
+                        onDuplicate = if (!component.creatingTemplate && canDuplicate) {
+                            { component.duplicateFilterAtIndex(index) }
                         } else null,
-                        onCreateTemplate = if (layer.enabled && canCreateTemplate) {
-                            { component.createTemplate(listOf(layer)) }
+                        onCreateTemplate = if (filter.isVisible && canCreateTemplate) {
+                            { component.createTemplate(listOf(filter)) }
                         } else null
                     )
                 }
@@ -130,7 +132,7 @@ private fun VideoFilterChain(
             AddFilterButton(
                 modifier = Modifier.padding(horizontal = 16.dp),
                 onClick = onAddFilter,
-                onCreateTemplate = if (canCreateTemplate) {
+                onCreateTemplate = if (canCreateTemplate && filters.all { it.canUseTemplate }) {
                     { component.createTemplate() }
                 } else null
             )
@@ -141,14 +143,14 @@ private fun VideoFilterChain(
 @Composable
 internal fun VideoFilterItem(
     component: FiltersVideoToolComponent,
-    layer: VideoFilter,
+    filter: UiVideoFilter<*>,
+    index: Int,
     playback: VideoPlayback?,
-    onRemove: () -> Unit = { component.removeFilter(layer.id) },
+    onRemove: () -> Unit = { component.removeFilterAtIndex(index) },
     onLongPress: (() -> Unit)? = null,
     onDuplicate: (() -> Unit)? = null,
     onCreateTemplate: (() -> Unit)? = null
 ) {
-    val filter = remember(layer) { UiVideoFilter(layer) }
     FilterItem(
         filter = filter,
         modifier = Modifier.fillMaxWidth(),
@@ -157,17 +159,20 @@ internal fun VideoFilterItem(
         onRemove = onRemove,
         onLongPress = onLongPress,
         onDuplicate = onDuplicate,
-        onFilterChange = {
-            component.updateFilter((it as VideoFilter).copy(enabled = filter.isVisible))
+        onFilterChange = { value ->
+            component.updateFilter(
+                value = value,
+                index = index
+            )
         },
         onCreateTemplate = onCreateTemplate
     ) {
-        layer.chromaKey?.let { params ->
+        if (filter is VideoFilter.ChromaKey) {
             ChromaKeyParamsItem(
                 component = component,
                 playback = playback,
-                layerId = layer.id,
-                params = params
+                params = filter.value,
+                onChange = { component.updateFilter(it, index) }
             )
         }
     }

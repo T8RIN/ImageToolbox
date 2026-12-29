@@ -23,7 +23,6 @@ import com.t8rin.imagetoolbox.feature.video_tools.domain.model.AudioAnalysis
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.CameraPath
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.MotionPhotoInfo
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoCapabilities
-import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoInfo
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoPreviewFrame
@@ -60,7 +59,7 @@ internal interface VideoManager<Image, Preview, Output> {
 
     suspend fun readLut(
         uri: String,
-        type: VideoFilter.Type = VideoFilter.Type.CubeLut
+        isImage: Boolean
     ): VideoParams.Filters.Lut
 
     suspend fun audioDuration(uri: String): Long

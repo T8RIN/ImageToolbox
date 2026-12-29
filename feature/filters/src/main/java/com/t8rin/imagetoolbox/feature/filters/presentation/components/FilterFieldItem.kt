@@ -47,7 +47,7 @@ private val fieldEditors: Map<KProperty1<*, *>, FieldEditor<*>> = listOf<FieldEd
     }
 ).associateBy { it.property }
 
-internal fun requireFieldEditors(parameters: StructuredParameters<*>) {
+fun requireFieldEditors(parameters: StructuredParameters<*>) {
     val missing = parameters.fields.filter { [property, field] ->
         !field.hasEditor && property !in fieldEditors
     }.keys
@@ -57,7 +57,7 @@ internal fun requireFieldEditors(parameters: StructuredParameters<*>) {
 }
 
 @Composable
-internal fun <T> FilterFieldItem(
+fun <T> FilterFieldItem(
     property: KProperty1<*, T>,
     field: FilterField<T>,
     value: T,

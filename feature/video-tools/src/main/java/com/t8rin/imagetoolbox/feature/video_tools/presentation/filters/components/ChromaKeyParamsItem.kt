@@ -45,6 +45,7 @@ import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedIconButton
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedSliderItem
 import com.t8rin.imagetoolbox.feature.pick_color.presentation.components.PickColorFromImageSheet
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter
+import com.t8rin.imagetoolbox.feature.video_tools.domain.model.copy
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.preview.VideoPlayback
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.screenLogic.FiltersVideoToolComponent
 import kotlin.math.roundToInt
@@ -53,15 +54,9 @@ import kotlin.math.roundToInt
 internal fun ChromaKeyParamsItem(
     component: FiltersVideoToolComponent,
     playback: VideoPlayback?,
-    layerId: Long,
-    params: VideoFilter.ChromaKey
+    params: VideoFilter.ChromaKey.Value,
+    onChange: (VideoFilter.ChromaKey.Value) -> Unit
 ) {
-    val onChange = { value: VideoFilter.ChromaKey ->
-        component.updateChromaKey(
-            layerId = layerId,
-            value = value
-        )
-    }
     val onKeyChange = { color: Color -> onChange(params.copy(key = color.toArgb())) }
     Column(modifier = Modifier.padding(8.dp)) {
         ColorRowSelector(
@@ -112,14 +107,8 @@ internal fun ChromaKeyParamsItem(
         )
         ChromaBackground(
             params = params,
-            allowMedia = component.params.layers.none { it.id != layerId && it.chromaKey?.background != null },
-            onChange = onChange,
-            onSelect = {
-                component.selectBackground(
-                    layerId = layerId,
-                    uri = it
-                )
-            }
+            filters = component.params,
+            onChange = onChange
         )
     }
 }

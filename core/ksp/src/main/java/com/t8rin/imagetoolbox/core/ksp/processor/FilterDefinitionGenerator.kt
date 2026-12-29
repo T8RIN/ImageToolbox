@@ -24,6 +24,7 @@ import com.google.devtools.ksp.processing.KSPLogger
 import com.google.devtools.ksp.processing.Resolver
 import com.google.devtools.ksp.symbol.KSClassDeclaration
 import com.google.devtools.ksp.symbol.KSFile
+import com.google.devtools.ksp.symbol.KSPropertyDeclaration
 import com.google.devtools.ksp.symbol.KSType
 import com.google.devtools.ksp.symbol.KSTypeAlias
 import com.google.devtools.ksp.symbol.Variance
@@ -33,97 +34,70 @@ internal class FilterDefinitionGenerator(
     private val codegen: CodeGenerator,
     private val logger: KSPLogger
 ) {
-    fun read(resolver: Resolver): List<FilterSpec> {
+    private fun read(resolver: Resolver): List<FilterSpec> {
         return resolver
-            .getSymbolsWithAnnotation("$PACKAGE.core.ksp.annotations.FilterDefinition")
+            .getSymbolsWithAnnotation(ANNOTATION)
             .filterIsInstance<KSClassDeclaration>()
             .mapNotNull { declaration ->
                 val className = declaration.simpleName.asString()
                 val source = declaration.containingFile ?: return@mapNotNull null
+                val modelPackage = declaration.packageName.asString()
+                val isVideo = modelPackage == VIDEO_MODEL_PACKAGE
+                val contract = if (isVideo) VIDEO_FILTER else FILTER
                 val group = declaration.annotations.first {
                     it.annotationType.resolve().declaration.qualifiedName?.asString() == ANNOTATION
                 }.arguments.single().value as String
-                val hasUi = group != FilterGroups.HIDDEN
                 val constructor = declaration.primaryConstructor?.parameters.orEmpty()
                 val value = constructor.singleOrNull { it.name?.asString() == "value" }
-                if (declaration.packageName.asString() != MODEL_PACKAGE || !className.endsWith("Filter")) {
+                if ((!isVideo && modelPackage != MODEL_PACKAGE) || !className.endsWith("Filter")) {
                     logger.error(
-                        "Filter implementations must be named NameFilter in $MODEL_PACKAGE",
+                        "Filter implementations must be named NameFilter in $MODEL_PACKAGE or $VIDEO_MODEL_PACKAGE",
                         declaration
                     )
                     return@mapNotNull null
                 }
-                if (value == null || constructor.any {
-                        it.name?.asString() !in setOf(
-                            "value",
-                            "onError"
-                        )
-                    }) {
+                val onError = !isVideo && constructor.any { it.name?.asString() == "onError" }
+                val expectedSize = if (onError) 2 else 1
+                if (value == null || constructor.size != expectedSize) {
                     logger.error(
-                        "A filter must declare a value parameter and optional onError callback",
+                        "A filter must declare value and only supported optional parameters",
                         declaration
                     )
                     return@mapNotNull null
                 }
-                if (hasUi && group !in groups) {
+                val groups = if (isVideo) videoGroups else photoGroups
+                if (group !in groups) {
                     logger.error("Unknown filter group: $group", declaration)
                     return@mapNotNull null
                 }
-                val companion = declaration.declarations.filterIsInstance<KSClassDeclaration>()
-                    .singleOrNull { it.isCompanionObject }
                 val declaredType = value.type.resolve()
                 val typeName = declaredType.renderType()
-                val schemaTypes = companion?.superTypes.orEmpty()
-                    .map { it.resolve() }
-                    .mapNotNull { type ->
-                        val name = type.declaration.qualifiedName?.asString()
-                        if (name?.startsWith(SCHEMA_PREFIX) == true) name.removePrefix(SCHEMA_PREFIX) to type
-                        else null
-                    }.toMap()
-                val empty = "Empty" in schemaTypes
-                val customEditor = "Custom" in schemaTypes
-                val expectedSchema = when {
-                    !hasUi -> "HiddenValue"
-                    empty -> "Empty"
-                    customEditor -> "Custom"
-                    else -> "Structured"
-                }
-                val schema = schemaTypes[expectedSchema]
-                if (schema == null) {
-                    logger.error(
-                        "The companion must implement Filter.Schema.$expectedSchema",
-                        declaration
-                    )
-                    return@mapNotNull null
-                }
-                if (schema.arguments.singleOrNull()?.type?.resolve()?.renderType() != typeName
+                val schema = declaration.schema(typeName, group != FilterGroups.HIDDEN)
+                    ?: return@mapNotNull null
+                val empty = schema == "Empty"
+                val owner = declaredType.declaration.parentDeclaration
+                val ownerName = owner?.qualifiedName?.asString()
+                val parents = declaration.superTypes.map {
+                    it.resolve().declaration.qualifiedName?.asString()
+                }.toList()
+                if (owner == null || ownerName !in parents ||
+                    owner.parentDeclaration?.qualifiedName?.asString() != contract ||
+                    typeName != "$ownerName.Value"
                 ) {
-                    logger.error("The schema value type must match $typeName", declaration)
-                    return@mapNotNull null
-                }
-
-                val parents =
-                    declaration.superTypes.map { it.resolve().declaration.qualifiedName?.asString() }
-                        .toList()
-                val domain = parents.filterNotNull()
-                    .firstOrNull { it.startsWith("$DOMAIN_PACKAGE.Filter.") }
-                    ?.removePrefix("$DOMAIN_PACKAGE.")
-                if (domain == null || typeName != "$DOMAIN_PACKAGE.$domain.Value") {
                     logger.error(
                         "The filter constructor must use its domain interface's Value",
                         declaration
                     )
                     return@mapNotNull null
                 }
+                val filterName = owner.simpleName.asString()
                 val shader = "$SHADER_PACKAGE.ShaderEffectFilter" in parents
                 val model = if (!empty) {
                     parameterModel(
-                        domain.removePrefix("Filter.") + "Params",
+                        "${filterName}Params",
                         declaredType,
-                        className,
-                        source
-                    )
-                        ?: return@mapNotNull null
+                        className
+                    ) ?: return@mapNotNull null
                 } else null
                 if (empty && (declaredType.declaration as? KSClassDeclaration)?.getAllProperties()
                         ?.any() != false
@@ -150,20 +124,45 @@ internal class FilterDefinitionGenerator(
                 FilterSpec(
                     name = className,
                     group = group,
-                    domain = domain,
-                    onError = constructor.any { it.name?.asString() == "onError" },
-                    customEditor = customEditor,
+                    filterName = filterName,
+                    onError = onError,
+                    customEditor = schema == "Custom",
                     model = model,
-                    source = source
+                    source = source,
+                    isVideo = isVideo
                 )
-            }.sortedBy(FilterSpec::name).toList()
+            }.toList()
+    }
+
+    private fun KSClassDeclaration.schema(typeName: String, hasUi: Boolean): String? {
+        val companion = declarations.filterIsInstance<KSClassDeclaration>()
+            .singleOrNull { it.isCompanionObject }
+        val schemaTypes = companion?.superTypes.orEmpty()
+            .map { it.resolve() }
+            .filter { it.declaration.parentDeclaration?.qualifiedName?.asString() == "$FILTER.Schema" }
+            .associateBy { it.declaration.simpleName.asString() }
+        val expected = when {
+            !hasUi -> "HiddenValue"
+            "Empty" in schemaTypes -> "Empty"
+            "Custom" in schemaTypes -> "Custom"
+            else -> "Structured"
+        }
+        val schema = schemaTypes[expected]
+        if (schema == null) {
+            logger.error("The companion must implement Filter.Schema.$expected", this)
+            return null
+        }
+        if (schema.arguments.singleOrNull()?.type?.resolve()?.renderType() != typeName) {
+            logger.error("The schema value type must match $typeName", this)
+            return null
+        }
+        return expected
     }
 
     private fun parameterModel(
         name: String,
         value: KSType,
-        owner: String,
-        source: KSFile
+        owner: String
     ): ParameterModel? {
         val declaration = value.declaration as? KSClassDeclaration ?: return null
         val valueType = value.renderType()
@@ -175,7 +174,15 @@ internal class FilterDefinitionGenerator(
             )
             return null
         }
-        return ParameterModel(name, valueType, owner, fields, source)
+        val inputType = if (declaration.packageName.asString() == VIDEO_DOMAIN_PACKAGE &&
+            declaration.declarations.none { it is KSPropertyDeclaration }
+        ) {
+            declaration.superTypes.singleOrNull()?.resolve()?.takeIf {
+                val contract = it.declaration.parentDeclaration?.parentDeclaration
+                contract?.qualifiedName?.asString() == FILTER
+            }
+        } else null
+        return ParameterModel(name, inputType?.renderType() ?: valueType, owner, fields)
     }
 
     private fun parameterFields(
@@ -210,32 +217,38 @@ internal class FilterDefinitionGenerator(
             }
     }
 
+    private fun KSClassDeclaration.values() =
+        declarations.filterIsInstance<KSClassDeclaration>().mapNotNull { filter ->
+            val value = filter.declarations.filterIsInstance<KSClassDeclaration>()
+                .singleOrNull { it.simpleName.asString() == "Value" } ?: return@mapNotNull null
+            filter.simpleName.asString() to value
+        }.toList()
+
     fun generateValueFactories(resolver: Resolver): Boolean {
         val root =
             resolver.getSymbolsWithAnnotation("$PACKAGE.core.ksp.annotations.GenerateFilterValues")
                 .filterIsInstance<KSClassDeclaration>().singleOrNull() ?: return false
         val source = root.containingFile ?: return false
-        val filters = root.declarations.filterIsInstance<KSClassDeclaration>()
-            .mapNotNull { filter ->
-                val value = filter.declarations.filterIsInstance<KSClassDeclaration>()
-                    .singleOrNull { it.simpleName.asString() == "Value" } ?: return@mapNotNull null
-                filter.simpleName.asString() to value
-            }.sortedBy { it.first }.toList()
+        val domain = root.packageName.asString()
+        val contract = root.simpleName.asString()
+        val factories = "${contract}Values"
+        val params = "$domain.params"
+        val filters = root.values().sortedBy { it.first }
         val values = filters.mapNotNull { [name, declaration] ->
-            val fields = parameterFields(declaration, "Filter.$name.Value", "FilterValues")
+            val fields = parameterFields(declaration, "$contract.$name.Value", factories)
                 ?: return@mapNotNull null
             name to fields
         }
         values.filter { it.second.isNotEmpty() }.forEach { [name, fields] ->
-            write(Dependencies(false, source), PARAMS_PACKAGE, "${name}Params") {
-                appendValueModel("${name}Params", "$DOMAIN_PACKAGE.Filter.$name.Value", fields)
+            write(Dependencies(false, source), params, "${name}Params") {
+                appendValueModel("${name}Params", "$domain.$contract.$name.Value", fields)
             }
         }
-        write(Dependencies(false, source), DOMAIN_PACKAGE, "FilterValues") {
-            appendLine("object FilterValues {")
+        write(Dependencies(false, source), domain, factories) {
+            appendLine("object $factories {")
             values.forEachIndexed { index, [name, fields] ->
                 if (index > 0) appendLine()
-                val type = "Filter.$name.Value"
+                val type = "$contract.$name.Value"
                 val factory = name.factoryName()
                 if (fields.isEmpty()) {
                     appendLine("    fun $factory(): $type = ${name}Value")
@@ -244,19 +257,19 @@ internal class FilterDefinitionGenerator(
                 } else {
                     appendLine("    fun $factory(")
                     appendLine(fields.joinToString(",\n") { "        ${it.name}: ${it.type}" })
-                    appendLine("    ): $type = $PARAMS_PACKAGE.${name}Params(")
+                    appendLine("    ): $type = $params.${name}Params(")
                     appendLine(fields.joinToString(",\n") { "        ${it.name} = ${it.name}" })
                     appendLine("    )")
                 }
             }
             appendLine("}")
             values.filter { it.second.isNotEmpty() }.forEach { [name, fields] ->
-                val type = "Filter.$name.Value"
+                val type = "$contract.$name.Value"
                 val factory = name.factoryName()
                 appendLine()
                 appendLine("fun $type.copy(")
                 appendLine(fields.joinToString(",\n") { "    ${it.name}: ${it.type} = this.${it.name}" })
-                appendLine("): $type = FilterValues.$factory(")
+                appendLine("): $type = $factories.$factory(")
                 appendLine(fields.joinToString(",\n") { "    ${it.name} = ${it.name}" })
                 appendLine(")")
             }
@@ -264,7 +277,25 @@ internal class FilterDefinitionGenerator(
         return true
     }
 
-    fun generate(specs: List<FilterSpec>) {
+    fun generate(resolver: Resolver): Boolean {
+        val definitions = read(resolver).groupBy(FilterSpec::isVideo)
+        definitions.forEach { [isVideo, specs] ->
+            val contract = if (isVideo) {
+                resolver.getClassDeclarationByName(resolver.getKSNameFromString(VIDEO_FILTER))
+            } else null
+            if (isVideo && contract == null) {
+                logger.error("Missing VideoFilter contract")
+                return@forEach
+            }
+            generate(
+                specs = specs.sortedBy { if (isVideo) it.domain else it.name },
+                videoContract = contract
+            )
+        }
+        return definitions.isNotEmpty()
+    }
+
+    private fun generate(specs: List<FilterSpec>, videoContract: KSClassDeclaration?) {
         val duplicates =
             specs.map(FilterSpec::name).duplicates() + specs.map(FilterSpec::domain).duplicates()
         if (duplicates.isNotEmpty()) {
@@ -272,31 +303,58 @@ internal class FilterDefinitionGenerator(
             return
         }
 
-        specs.mapNotNull(FilterSpec::model).forEach { model ->
-            write(Dependencies(false, model.source), MODEL_PACKAGE, "${model.owner}Codec") {
-                appendCodec(model)
+        val isVideo = videoContract != null
+        if (videoContract != null) {
+            val entries = videoContract.values().map { it.first }.toSet()
+            val names = specs.map(FilterSpec::filterName).toSet()
+            if (entries != names) {
+                for (name in (entries - names) + (names - entries)) {
+                    logger.error("Expected one video filter definition for $name", videoContract)
+                }
+                return
             }
         }
+
+        val uiPackage = if (isVideo) VIDEO_UI_PACKAGE else UI_PACKAGE
         specs.forEach { spec ->
+            val dependencies = Dependencies(false, spec.source)
+            spec.model?.let { model ->
+                write(dependencies, spec.modelPackage, "${spec.name}Codec") {
+                    appendCodec(model, isVideo)
+                }
+            }
             spec.uiName?.let { name ->
-                write(Dependencies(false, spec.source), UI_PACKAGE, name) {
-                    appendUiFilter(spec, name)
+                write(dependencies, uiPackage, name) { appendUiFilter(spec, name) }
+            }
+        }
+
+        val sources = specs.map(FilterSpec::source) + listOfNotNull(videoContract?.containingFile)
+        val dependencies = Dependencies(true, *sources.distinct().toTypedArray())
+        val presentationPackage = if (isVideo) VIDEO_UI_PACKAGE else PRESENTATION_PACKAGE
+        val registration = if (isVideo) "UiVideoFilterRegistration" else "UiFilterRegistration"
+        if (!isVideo) {
+            write(dependencies, MODEL_PACKAGE, "FilterRegistrations") {
+                appendLine("import $FILTER")
+                appendLine()
+                appendMappings(specs, "FilterRegistration", "FilterRegistration<*>") {
+                    appendRegistration(it)
                 }
             }
         }
-        write(
-            Dependencies(true, *specs.map(FilterSpec::source).distinct().toTypedArray()),
-            MODEL_PACKAGE,
-            "FilterRegistrations"
-        ) {
-            appendMappings(specs)
-        }
-        write(
-            Dependencies(true, *specs.map(FilterSpec::source).distinct().toTypedArray()),
-            PRESENTATION_PACKAGE,
-            "UiFilterRegistrations"
-        ) {
-            appendUiMappings(specs.filter { it.uiName != null })
+        write(dependencies, presentationPackage, "${registration}s") {
+            if (isVideo) {
+                appendLine("import $VIDEO_FILTER")
+                appendLine("import $UI_PACKAGE.UiFilter.Group")
+                appendLine()
+                appendLine("internal const val VIDEO_FILTER_COUNT = ${specs.size}")
+            } else {
+                appendLine("import $FILTER")
+                appendLine("import $UI_PACKAGE.*")
+            }
+            appendLine()
+            appendMappings(specs.filter { it.uiName != null }, registration) {
+                appendUiRegistration(it, registration)
+            }
         }
     }
 
@@ -353,11 +411,14 @@ internal class FilterDefinitionGenerator(
         } else appendLine()
     }
 
-    private fun Appendable.appendCodec(model: ParameterModel) {
-        appendLine("import $PARAMS_PACKAGE.${model.name}")
+    private fun Appendable.appendCodec(model: ParameterModel, isVideo: Boolean) {
+        val domain = if (isVideo) VIDEO_DOMAIN_PACKAGE else DOMAIN_PACKAGE
+        appendLine("import $domain.params.${model.name}")
         appendLine("import $SERIALIZATION_PACKAGE.StoredParameterValues")
-        appendLine("import $SERIALIZATION_PACKAGE.storedFieldOrder")
-        appendLine("import $SERIALIZATION_PACKAGE.storedParameterValues")
+        if (!isVideo) {
+            appendLine("import $SERIALIZATION_PACKAGE.storedFieldOrder")
+            appendLine("import $SERIALIZATION_PACKAGE.storedParameterValues")
+        }
         appendLine()
         appendLine("internal object ${model.owner}Codec {")
         val hasArray = model.fields.any { it.isArray }
@@ -381,48 +442,59 @@ internal class FilterDefinitionGenerator(
         appendLine("        )")
         appendLine("    }")
         appendLine()
-        appendLine("    private val storedFieldOrder by lazy {")
-        appendLine("        ${model.valueType.removeSuffix(".Value")}::class.storedFieldOrder()")
-        appendLine("    }")
-        appendLine()
-        appendLine("    fun from(value: ${model.valueType}): ${model.name} {")
+        if (!isVideo) {
+            appendLine("    private val storedFieldOrder by lazy {")
+            appendLine("        ${model.inputType.removeSuffix(".Value")}::class.storedFieldOrder()")
+            appendLine("    }")
+            appendLine()
+        }
+        appendLine("    fun from(value: ${model.inputType}): ${model.name} {")
         appendLine("        fieldOrder")
         appendLine("        return value as? ${model.name} ?: ${model.name}(")
         appendLine(model.fields.joinToString(",\n") { "            ${it.name} = value.${it.name}" })
         appendLine("        )")
         appendLine("    }")
-        appendLine()
-        if (model.fields.any { it.hasConcreteTypeArguments }) {
-            appendLine("    @Suppress(\"UNCHECKED_CAST\")")
+        if (!isVideo) {
+            appendLine()
+            if (model.fields.any { it.hasConcreteTypeArguments }) {
+                appendLine("    @Suppress(\"UNCHECKED_CAST\")")
+            }
+            appendLine("    fun readStoredValue(value: Any?): ${model.name}? {")
+            appendLine("        val stored = storedParameterValues(value, storedFieldOrder.size) ?: return null")
+            appendLine("        return ${model.name}(")
+            appendLine(model.fields.joinToString(",\n") { field ->
+                val storedValue = "stored[storedFieldOrder.indexOf(${field.reference})]"
+                val decoded = if (field.nullable) {
+                    "$storedValue?.let { it as? ${field.type.removeSuffix("?")} ?: return null }"
+                } else "$storedValue as? ${field.type} ?: return null"
+                "            ${field.name} = if (${field.reference} !in storedFieldOrder) ${field.source}.default else $decoded"
+            })
+            appendLine("        )")
+            appendLine("    }")
         }
-        appendLine("    fun readStoredValue(value: Any?): ${model.name}? {")
-        appendLine("        val stored = storedParameterValues(value, storedFieldOrder.size) ?: return null")
-        appendLine("        return ${model.name}(")
-        appendLine(model.fields.joinToString(",\n") { field ->
-            val storedValue = "stored[storedFieldOrder.indexOf(${field.reference})]"
-            val decoded = if (field.nullable) {
-                "$storedValue?.let { it as? ${field.type.removeSuffix("?")} ?: return null }"
-            } else "$storedValue as? ${field.type} ?: return null"
-            "            ${field.name} = if (${field.reference} !in storedFieldOrder) ${field.source}.default else $decoded"
-        })
-        appendLine("        )")
-        appendLine("    }")
         appendLine()
         appendLine("    fun decode(value: String): ${model.name} {")
-        appendLine("        val fields = StoredParameterValues(value, fieldOrder, storedFieldOrder)")
+        if (isVideo) appendLine("        require(${model.owner}.parameters.isSerializable)")
+        val order = if (isVideo) "fieldOrder" else "fieldOrder, storedFieldOrder"
+        appendLine("        val fields = StoredParameterValues(value, $order)")
         appendLine("        return ${model.name}(")
         appendLine(model.fields.joinToString(",\n") { field ->
             val nullable = if (field.nullable) ", nullable = true" else ""
             "            ${field.name} = fields.read(${field.reference}, ${field.source}$nullable)"
         })
-        appendLine("        )")
+        if (isVideo) {
+            appendLine("        ).also { require(${model.owner}.parameters.isValid(it)) }")
+        } else appendLine("        )")
         appendLine("    }")
         appendLine("}")
     }
 
     private fun Appendable.appendUiFilter(spec: FilterSpec, name: String) {
-        appendLine("import $MODEL_PACKAGE.${spec.name}")
-        appendLine("import $DOMAIN_PACKAGE.Filter")
+        appendLine("import ${spec.modelPackage}.${spec.name}")
+        val singleField = spec.fields.singleOrNull()
+        val singleInt = spec.isVideo && singleField?.kind == FieldKind.Integer
+        appendLine(if (spec.isVideo) "import $VIDEO_FILTER" else "import $FILTER")
+        if (singleInt) appendLine("import kotlin.math.roundToInt")
         if (spec.domain == "Filter.RawGmic") {
             appendLine("import androidx.compose.runtime.getValue")
             appendLine("import androidx.compose.runtime.mutableStateOf")
@@ -437,28 +509,28 @@ internal class FilterDefinitionGenerator(
             appendLine("import androidx.compose.ui.unit.dp")
             appendLine("import $PACKAGE.feature.filters.presentation.components.FilterFieldItem")
             appendLine("import $PACKAGE.feature.filters.presentation.components.requireFieldEditors")
-
         }
         appendLine()
-        if (spec.model == null) {
-            appendLine("class $name : UiFilter<${spec.domainValueType}>(")
-        } else {
-            appendLine("class $name(")
+        val base = if (spec.isVideo) "UiVideoFilter" else "UiFilter"
+        if (spec.isVideo) append("internal ")
+        append("class $name")
+        if (!spec.empty) {
+            appendLine("(")
             appendLine("    override val value: ${spec.valueType} = ${spec.defaultValue}")
-            appendLine(") : UiFilter<${spec.domainValueType}>(")
+            append(")")
         }
+        appendLine(" : $base<${spec.domainValueType}>(")
         appendLine("    schema = ${spec.name},")
+        if (spec.isVideo) {
+            val fields = if (spec.empty) "$MODEL_PACKAGE.structuredParameters {}"
+            else "${spec.name}.parameters"
+            appendLine("    parameters = $fields,")
+        }
         appendLine("""    serializationKey = "${spec.uiKey}",""")
         appendLine(if (spec.empty) "    value = ${spec.defaultValue}" else "    value = value")
-        val interfaces = listOfNotNull(
-            spec.domain,
-            "FilterParameterEditor".takeIf { spec.hasGeneratedEditor }
-        )
-        append(")")
-        interfaces.forEach { append(", $it") }
+        append("), ${spec.domain}")
+        if (spec.hasGeneratedEditor && !spec.isVideo) append(", FilterParameterEditor")
         appendLine(" {")
-        val create =
-            if (spec.empty) "$name()" else "$name(${spec.typedValue("value")} ?: ${spec.defaultValue})"
         if (spec.hasGeneratedEditor) {
             appendLine("    init {")
             appendLine("        ${spec.codecType}.fieldOrder")
@@ -466,15 +538,22 @@ internal class FilterDefinitionGenerator(
             appendLine("    }")
             appendLine()
         }
-        appendLine("    override fun recreate(value: Any?): $name = $create")
+        appendLine("    override fun recreate(value: Any?): $name = ${spec.createUiFilter}")
+        if (spec.isVideo) {
+            appendLine()
+            appendLine("    override val transformation by lazy { ${spec.name}(value = value) }")
+        }
         if (spec.domain == "Filter.RawGmic") {
             appendLine()
             appendLine("    override var auxiliaryImages: List<ImageModel> by mutableStateOf(emptyList())")
         }
-        spec.fields.singleOrNull()?.takeIf { it.kind == FieldKind.Number }?.let {
+        if (singleField != null && (singleField.kind == FieldKind.Number || singleInt)) {
+            val read =
+                if (singleInt) "value.${singleField.name}.toFloat()" else "value.${singleField.name}"
+            val write = if (singleInt) "value.roundToInt()" else "value"
             appendLine()
-            appendLine("    override val singleNumber get() = value.${it.name}")
-            appendLine("    override fun withSingleNumber(value: Float) = this.value.copy(${it.name} = value)")
+            appendLine("    override val singleNumber get() = $read")
+            appendLine("    override fun withSingleNumber(value: Float) = this.value.copy(${singleField.name} = $write)")
         }
         if (spec.hasGeneratedEditor) appendEditor(spec)
         appendLine("}")
@@ -502,17 +581,21 @@ internal class FilterDefinitionGenerator(
         appendLine("    }")
     }
 
-    private fun Appendable.appendMappings(specs: List<FilterSpec>) {
-        appendLine("import $DOMAIN_PACKAGE.Filter")
-        appendLine()
+    private fun Appendable.appendMappings(
+        specs: List<FilterSpec>,
+        name: String,
+        type: String = name,
+        emit: Appendable.(FilterSpec) -> Unit
+    ) {
+        val function = name.replaceFirstChar(Char::lowercase) + "s"
         val chunks = specs.chunked(64)
-        appendLine("internal fun filterRegistrations(): List<FilterRegistration<*>> = buildList {")
-        chunks.indices.forEach { appendLine("    addAll(filterRegistrations$it())") }
+        appendLine("internal fun $function(): List<$type> = buildList {")
+        chunks.indices.forEach { appendLine("    addAll($function$it())") }
         appendLine("}")
         chunks.forEachIndexed { index, chunk ->
             appendLine()
-            appendLine("private fun filterRegistrations$index(): List<FilterRegistration<*>> = listOf(")
-            chunk.forEach { spec -> appendRegistration(spec) }
+            appendLine("private fun $function$index(): List<$type> = listOf(")
+            chunk.forEach { emit(it) }
             appendLine(")")
         }
     }
@@ -548,70 +631,69 @@ internal class FilterDefinitionGenerator(
         appendLine("    ),")
     }
 
-    private fun Appendable.appendUiMappings(specs: List<FilterSpec>) {
-        appendLine("import $DOMAIN_PACKAGE.Filter")
-        appendLine("import $UI_PACKAGE.*")
-        appendLine()
-        val chunks = specs.chunked(64)
-        appendLine("internal fun uiFilterRegistrations(): List<UiFilterRegistration> = buildList {")
-        chunks.indices.forEach { appendLine("    addAll(uiFilterRegistrations$it())") }
-        appendLine("}")
-        chunks.forEachIndexed { index, chunk ->
-            appendLine()
-            appendLine("private fun uiFilterRegistrations$index(): List<UiFilterRegistration> = listOf(")
-            chunk.forEach { spec ->
-                appendLine("    UiFilterRegistration(")
-                appendLine("        type = ${spec.domain}::class,")
-                appendLine("""        group = "${spec.group}",""")
-                appendLine("""        key = "${spec.uiKey}",""")
-                val create = if (spec.empty) "${spec.uiName}()"
-                else "${spec.uiName}(${spec.typedValue("value")} ?: ${spec.defaultValue})"
-                val parameter = if (spec.empty) "_" else "value"
-                appendLine("        create = { $parameter -> $create }")
-                appendLine("    ),")
+    private fun Appendable.appendUiRegistration(spec: FilterSpec, type: String) {
+        appendLine("    $type(")
+        appendLine("        type = ${spec.domain}::class,")
+        appendLine("""        key = "${spec.uiKey}",""")
+        if (spec.isVideo) {
+            val group = if (spec.group in customGroups) spec.group else "Group.${spec.group}"
+            appendLine("        group = $group,")
+            appendLine("        implementation = ${spec.modelPackage}.${spec.name}::class,")
+            if (spec.model != null) {
+                val parameters = "${spec.modelPackage}.${spec.name}.parameters"
+                appendLine("""        paramsKey = "${spec.model.name}",""")
+                appendLine("        decodeParams = ${spec.codecType}::decode,")
+                appendLine("        encodeParams = { ${spec.typedValue("it")}?.takeIf($parameters::isValid)?.let($parameters::encode) },")
             }
-            appendLine(")")
-        }
+        } else appendLine("""        group = "${spec.group}",""")
+        val parameter = if (spec.empty) "_" else "value"
+        appendLine("        create = { $parameter -> ${spec.createUiFilter} }")
+        appendLine("    ),")
     }
 
-    internal data class FilterSpec(
+    private data class FilterSpec(
         val name: String,
         val group: String,
-        val domain: String,
+        val filterName: String,
         val onError: Boolean,
         val customEditor: Boolean,
         val model: ParameterModel?,
-        val source: KSFile
+        val source: KSFile,
+        val isVideo: Boolean
     ) {
-        val domainValueType get() = "$DOMAIN_PACKAGE.$domain.Value"
+        private val domainPackage get() = if (isVideo) VIDEO_DOMAIN_PACKAGE else DOMAIN_PACKAGE
+        private val contract get() = if (isVideo) "VideoFilter" else "Filter"
+        val domain get() = "$contract.$filterName"
+        val modelPackage get() = if (isVideo) VIDEO_MODEL_PACKAGE else MODEL_PACKAGE
+        val domainValueType get() = "$domainPackage.$domain.Value"
         val uiName get() = if (group == FilterGroups.HIDDEN) null else "Ui$name"
         val empty get() = model == null
-        val valueType get() = "$PARAMS_PACKAGE.${requireNotNull(model).name}"
+        val valueType get() = "$domainPackage.params.${requireNotNull(model).name}"
         val fields get() = model?.fields.orEmpty()
         val hasGeneratedEditor
             get() = group != FilterGroups.HIDDEN && !customEditor && fields.isNotEmpty()
-        val codecType get() = "$MODEL_PACKAGE.${name}Codec"
+        val codecType get() = "$modelPackage.${name}Codec"
         val defaultValue
             get() = if (empty) {
-                val factory = domain.removePrefix("Filter.").factoryName()
-                "$DOMAIN_PACKAGE.FilterValues.$factory()"
+                "$domainPackage.${contract}Values.${filterName.factoryName()}()"
             } else "$codecType.Default"
 
         fun typedValue(value: String): String =
-            "($value as? $domainValueType)?.let($codecType::from)"
+            "($value as? ${requireNotNull(model).inputType})?.let($codecType::from)"
 
-        val uiKey get() = "$UI_PACKAGE.$uiName"
+        val createUiFilter
+            get() = if (empty) "$uiName()" else "$uiName(${typedValue("value")} ?: $defaultValue)"
+        val uiKey get() = if (isVideo) "$VIDEO_UI_PACKAGE.$uiName" else "$UI_PACKAGE.$uiName"
     }
 
-    internal data class ParameterModel(
+    private data class ParameterModel(
         val name: String,
-        val valueType: String,
+        val inputType: String,
         val owner: String,
-        val fields: List<Field>,
-        val source: KSFile
+        val fields: List<Field>
     )
 
-    internal data class Field(
+    private data class Field(
         val name: String,
         val kind: FieldKind,
         val type: String,
@@ -624,7 +706,7 @@ internal class FilterDefinitionGenerator(
         val isArray get() = type.removeSuffix("?") == "kotlin.FloatArray"
     }
 
-    internal enum class FieldKind(val qualifiedType: String?) {
+    private enum class FieldKind(val qualifiedType: String?) {
         Number("kotlin.Float"),
         Integer("kotlin.Int"),
         Color("$PACKAGE.core.domain.model.ColorModel"),
@@ -635,15 +717,19 @@ internal class FilterDefinitionGenerator(
         private const val PACKAGE = "com.t8rin.imagetoolbox"
         private const val ANNOTATION = "$PACKAGE.core.ksp.annotations.FilterDefinition"
         private const val DOMAIN_PACKAGE = "$PACKAGE.core.filters.domain.model"
-        private const val SCHEMA_PREFIX = "$DOMAIN_PACKAGE.Filter.Schema."
+        private const val FILTER = "$DOMAIN_PACKAGE.Filter"
         private const val MODEL_PACKAGE = "$PACKAGE.feature.filters.data.model"
-        private const val PARAMS_PACKAGE = "$DOMAIN_PACKAGE.params"
+        private const val VIDEO_PACKAGE = "$PACKAGE.feature.video_tools"
+        private const val VIDEO_DOMAIN_PACKAGE = "$VIDEO_PACKAGE.domain.model"
+        private const val VIDEO_FILTER = "$VIDEO_DOMAIN_PACKAGE.VideoFilter"
+        private const val VIDEO_MODEL_PACKAGE = "$VIDEO_PACKAGE.data.effects.filters.model"
+        private const val VIDEO_UI_PACKAGE = "$VIDEO_PACKAGE.presentation.filters.components.model"
         private const val UI_PACKAGE = "$PACKAGE.core.filters.presentation.model"
         private const val PRESENTATION_PACKAGE = "$PACKAGE.feature.filters.presentation.model"
         private const val SERIALIZATION_PACKAGE =
             "$PACKAGE.feature.filters.data.utils.serialization"
         private const val SHADER_PACKAGE = "$PACKAGE.feature.filters.data.utils.gpu"
-        private val groups = setOf(
+        private val commonGroups = setOf(
             FilterGroups.SIMPLE,
             FilterGroups.COLOR,
             FilterGroups.LUT,
@@ -659,6 +745,9 @@ internal class FilterDefinitionGenerator(
             FilterGroups.GEOMETRY,
             FilterGroups.DITHERING
         )
+        private val customGroups = setOf(FilterGroups.CINEMA, FilterGroups.TEMPORAL)
+        private val photoGroups = commonGroups + FilterGroups.HIDDEN
+        private val videoGroups = commonGroups + customGroups
     }
 }
 

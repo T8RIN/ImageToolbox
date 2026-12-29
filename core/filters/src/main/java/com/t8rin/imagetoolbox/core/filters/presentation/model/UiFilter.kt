@@ -78,7 +78,7 @@ abstract class UiFilter<T : Any> protected constructor(
 
     protected abstract fun recreate(value: Any?): UiFilter<T>
 
-    fun copy(value: Any): UiFilter<T> = recreate(value).also { copied ->
+    open fun copy(value: Any): UiFilter<T> = recreate(value).also { copied ->
         copied.isVisible = isVisible
         if (this is Filter.RawGmic && copied is Filter.RawGmic) {
             copied.auxiliaryImages = auxiliaryImages

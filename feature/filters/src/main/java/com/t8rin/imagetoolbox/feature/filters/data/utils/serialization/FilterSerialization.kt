@@ -17,6 +17,7 @@
 
 package com.t8rin.imagetoolbox.feature.filters.data.utils.serialization
 
+import com.t8rin.imagetoolbox.core.domain.TEMPLATE_EXT
 import com.t8rin.imagetoolbox.core.filters.domain.FilterFactory
 import com.t8rin.imagetoolbox.core.filters.domain.model.Filter
 import com.t8rin.imagetoolbox.core.filters.domain.model.TemplateFilter
@@ -27,34 +28,69 @@ import javax.inject.Inject
 
 internal class FilterSerialization @Inject constructor(
     private val factory: FilterFactory
-) {
+) : FilterListSerializer<Filter<*>>() {
+
+    override fun key(filter: Filter<*>) = factory.key(filter)
+        ?: requireNotNull(GeneratedFilterRegistry.transformationKey(filter))
+
+    override fun encodeParams(filter: Filter<*>) = GeneratedFilterRegistry.encodeParams(filter)
+
+    override fun restoreStored(key: String, params: Pair<String, String>?) =
+        GeneratedFilterRegistry.restoreStored(key, params, factory)
+}
+
+abstract class FilterListSerializer<out F : Filter<*>> {
+
+    protected abstract fun key(filter: Filter<*>): String
+
+    protected abstract fun encodeParams(filter: Filter<*>): Pair<String, String>?
+
+    protected open fun restoreDefault(key: String): F? = restoreStored(key, null)
+
+    protected abstract fun restoreStored(key: String, params: Pair<String, String>?): F?
+
+    protected open fun encodeName(name: String): String = name
+
+    protected open fun decodeName(name: String): String = name
+
     fun encodeFilters(filters: List<Filter<*>>, includeValue: Boolean = false): String =
         filters.joinToString(separator = FILTERS_SEPARATOR) { filter ->
-            (factory.key(filter)
-                ?: requireNotNull(GeneratedFilterRegistry.transformationKey(filter)))
-                .replace(REAL_PACKAGE, PACKAGE_ALIAS) + if (includeValue) {
-                VALUE_SEPARATOR + GeneratedFilterRegistry.encodeParams(filter)
+            key(filter).replace(REAL_PACKAGE, PACKAGE_ALIAS) + if (includeValue) {
+                VALUE_SEPARATOR + encodeParams(filter)
                     ?.let { it.first + VALUE_SEPARATOR + it.second }
             } else ""
         }.trim()
 
-    fun decodeFilters(value: String, includeValue: Boolean): List<Filter<*>> =
+    fun decodeFilters(value: String, includeValue: Boolean): List<F> =
         value.split(FILTERS_SEPARATOR).mapNotNull { line ->
             if (line.trim().isEmpty()) return@mapNotNull null
 
             val parts = line.split(VALUE_SEPARATOR, limit = 3)
             val key = parts[0].trim().replace(PACKAGE_ALIAS, REAL_PACKAGE)
+            if (!includeValue) return@mapNotNull restoreDefault(key)
+
             val params = when {
-                !includeValue || parts.size == 1 -> null
+                parts.size == 1 -> null
                 parts.size == 3 -> parts[1] to parts[2]
                 else -> {
                     require(parts[1].trim() == "null") { "Missing filter parameter payload" }
                     "null" to ""
                 }
             }
-            val filter = GeneratedFilterRegistry.restoreStored(key, params, factory)
-            if (includeValue) requireNotNull(filter) { "Unknown filter $key" } else filter
+            requireNotNull(restoreStored(key, params)) { "Unknown filter $key" }
         }
+
+    fun serializeTemplateFilter(templateFilter: TemplateFilter): String =
+        encodeTemplates(listOf(templateFilter))
+
+    fun encodeTemplateFilter(templateFilter: TemplateFilter): String =
+        TemplateLinkCodec.encode(serializeTemplateFilter(templateFilter))
+
+    fun decodeTemplateFilter(content: String): TemplateFilter {
+        val template = decodeTemplates(TemplateLinkCodec.decode(content)).single()
+        require(template.filters.isNotEmpty()) { "Empty filter template" }
+        return template
+    }
 
     fun decodeTemplates(value: String, skipInvalid: Boolean = false): List<TemplateFilter> =
         value.split(TEMPLATES_SEPARATOR).filter(String::isNotBlank).mapNotNull { entry ->
@@ -62,7 +98,7 @@ internal class FilterSerialization @Inject constructor(
                 val splitData = entry.split(TEMPLATE_CONTENT_SEPARATOR, limit = 2)
                 require(splitData.size == 2) { "Missing template contents" }
                 TemplateFilter(
-                    name = splitData[0],
+                    name = decodeName(splitData[0]),
                     filters = decodeFilters(splitData[1], true)
                 )
             }
@@ -74,8 +110,16 @@ internal class FilterSerialization @Inject constructor(
 
     fun encodeTemplates(templates: List<TemplateFilter>): String =
         templates.joinToString(separator = TEMPLATES_SEPARATOR) {
-            it.name + TEMPLATE_CONTENT_SEPARATOR + encodeFilters(it.filters, true)
+            encodeName(it.name) + TEMPLATE_CONTENT_SEPARATOR + encodeFilters(it.filters, true)
         }
+}
+
+fun TemplateFilter.archiveEntryName(index: Int): String {
+    val safeName = name
+        .trim()
+        .replace(Regex("[^\\p{L}\\p{N}._-]+"), "_")
+        .ifEmpty { "template" }
+    return "${index + 1}_$safeName.$TEMPLATE_EXT"
 }
 
 private const val FILTERS_SEPARATOR = ","

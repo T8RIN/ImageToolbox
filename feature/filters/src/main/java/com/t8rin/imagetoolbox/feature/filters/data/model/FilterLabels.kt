@@ -45,7 +45,7 @@ internal val PaletteTransferSpace.label: Int
         PaletteTransferSpace.LUV -> R.string.color_space_luv
     }
 
-internal val TransferFunc.label: Int
+val TransferFunc.label: Int
     get() = when (this) {
         TransferFunc.SRGB -> R.string.transfer_srgb
         TransferFunc.REC709 -> R.string.transfer_rec709
@@ -53,7 +53,7 @@ internal val TransferFunc.label: Int
         TransferFunc.GAMMA2P8 -> R.string.transfer_gamma_2_8
     }
 
-internal val BlurEdgeMode.label: Int
+val BlurEdgeMode.label: Int
     get() = when (this) {
         BlurEdgeMode.Clamp -> R.string.tile_mode_clamp
         BlurEdgeMode.Reflect101 -> R.string.mirror_101
@@ -69,7 +69,7 @@ internal val FadeSide.label: Int
         FadeSide.Bottom -> R.string.bottom
     }
 
-internal val MirrorSide.label: Int
+val MirrorSide.label: Int
     get() = when (this) {
         MirrorSide.LeftToRight -> R.string.left_to_right
         MirrorSide.RightToLeft -> R.string.right_to_left
@@ -77,7 +77,7 @@ internal val MirrorSide.label: Int
         MirrorSide.BottomToTop -> R.string.bottom_to_top
     }
 
-internal val PolarCoordinatesType.label: Int
+val PolarCoordinatesType.label: Int
     get() = when (this) {
         PolarCoordinatesType.RECT_TO_POLAR -> R.string.rect_to_polar
         PolarCoordinatesType.POLAR_TO_RECT -> R.string.polar_to_rect

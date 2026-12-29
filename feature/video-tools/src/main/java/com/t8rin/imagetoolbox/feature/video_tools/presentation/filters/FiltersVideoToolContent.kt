@@ -40,7 +40,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.arkivanov.decompose.extensions.compose.stack.Children
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import com.t8rin.imagetoolbox.core.domain.model.ImageModel
@@ -65,7 +64,6 @@ import com.t8rin.imagetoolbox.core.ui.widget.image.Picture
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.detectSwipes
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.fadingEdges
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.transparencyChecker
-import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.BaseVideoToolContent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.controls.VideoSwitch
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.preview.VideoPlayback
@@ -80,8 +78,7 @@ import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.component
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.VideoFilterTemplateManager
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.VideoFiltersSheet
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.VideoFiltersStart
-import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.UiVideoFilter
-import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.layer
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.VIDEO_FILTER_COUNT
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.screenLogic.FiltersVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.screenLogic.VideoFiltersDestination
 
@@ -117,15 +114,14 @@ private fun VideoFiltersContent(
     var showPicker by rememberSaveable { mutableStateOf(false) }
     var showReorder by rememberSaveable { mutableStateOf(false) }
     val isPortrait by isPortraitOrientationAsState()
-    val library by component.library.collectAsStateWithLifecycle()
     val params = component.params
     val previewParams = if (showOriginal) params.copy(showOriginal = true) else params
-    val previewing = component.creatingTemplate || component.previewLayers.isNotEmpty()
+    val previewing = component.creatingTemplate || component.previewFilters.isNotEmpty()
     var previewUri by rememberSaveable(component.creatingTemplate) { mutableStateOf<Uri?>(null) }
-    val editorLayers =
-        if (component.creatingTemplate) component.templateLayers else component.layers
+    val editorFilters =
+        if (component.creatingTemplate) component.templateFilters else component.filters
     var lastFrame by remember(component.selectedUri) { mutableStateOf<Bitmap?>(null) }
-    val reorder: (() -> Unit)? = if (editorLayers.size > 1) {
+    val reorder: (() -> Unit)? = if (editorFilters.size > 1) {
         { showReorder = true }
     } else null
     val addFilter = { showPicker = true }
@@ -142,7 +138,6 @@ private fun VideoFiltersContent(
     val picker = @Composable {
         VideoFiltersSheet(
             component = component,
-            library = library,
             visible = showPicker,
             onVisibleChange = { showPicker = it }
         )
@@ -152,7 +147,6 @@ private fun VideoFiltersContent(
             component = component,
             playback = playback,
             onPreviewChange = { previewUri = it },
-            templateNames = library.templates.keys,
             onAddFilter = addFilter,
             onReorder = reorder,
             onApply = {
@@ -163,10 +157,7 @@ private fun VideoFiltersContent(
     }
 
     if (destination == VideoFiltersDestination.TemplateManager) {
-        VideoFilterTemplateManager(
-            component = component,
-            templates = library.templates
-        )
+        VideoFilterTemplateManager(component)
         val provider = LocalFilterPreviewModelProvider.current
         CompositionLocalProvider(
             LocalFilterPreviewModelProvider provides rememberFilterPreviewProvider(
@@ -182,7 +173,7 @@ private fun VideoFiltersContent(
         component = component,
         previewParams = previewParams,
         forceImagePreviewToMax = showOriginal,
-        titleBadgeCount = VideoFilter.Type.entries.size,
+        titleBadgeCount = VIDEO_FILTER_COUNT,
         noDataControls = { onPickVideo ->
             VideoFiltersStart(
                 onPickVideo = onPickVideo,
@@ -270,7 +261,7 @@ private fun VideoFiltersContent(
             }
             AnimatedVisibility(
                 modifier = Modifier.fillMaxWidth(),
-                visible = component.layers.isNotEmpty()
+                visible = component.filters.isNotEmpty()
             ) {
                 VideoSwitch(
                     title = stringResource(R.string.video_filter_selection),
@@ -283,7 +274,7 @@ private fun VideoFiltersContent(
             FilterControls(
                 component = component,
                 playback = playback,
-                layers = component.layers,
+                filters = component.filters,
                 histogram = {
                     if (playback != null) VideoFilterHistogram(lastFrame)
                 },
@@ -298,15 +289,10 @@ private fun VideoFiltersContent(
         }
     )
 
-    val reorderItems = remember(showReorder) {
-        if (showReorder) editorLayers.map(::UiVideoFilter) else emptyList()
-    }
     FilterReorderSheet(
-        filterList = reorderItems,
+        filterList = editorFilters,
         visible = showReorder,
         onDismiss = { showReorder = false },
-        onReorder = { filters ->
-            component.reorder(filters.map { it.layer.id })
-        }
+        onReorder = component::updateFiltersOrder
     )
 }

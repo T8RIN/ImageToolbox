@@ -48,7 +48,7 @@ import com.t8rin.imagetoolbox.core.ui.widget.text.RoundedTextField
 import com.t8rin.imagetoolbox.core.ui.widget.text.TitleItem
 
 @Composable
-internal fun DistortPerspectiveParamsItem(
+fun DistortPerspectiveParamsItem(
     value: Value,
     filter: Filter<Value>,
     onFilterChange: (value: Value) -> Unit,

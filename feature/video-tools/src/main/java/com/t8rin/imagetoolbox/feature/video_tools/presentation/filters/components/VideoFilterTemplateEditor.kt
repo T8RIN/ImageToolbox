@@ -38,6 +38,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.t8rin.imagetoolbox.core.domain.model.ImageModel
 import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
@@ -57,7 +58,6 @@ import com.t8rin.imagetoolbox.core.ui.widget.text.RoundedTextField
 import com.t8rin.imagetoolbox.core.ui.widget.text.TitleItem
 import com.t8rin.imagetoolbox.core.utils.getString
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.preview.VideoPlayback
-import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.info
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.screenLogic.FiltersVideoToolComponent
 
 @Composable
@@ -66,20 +66,22 @@ internal fun VideoFilterTemplateEditor(
     playback: VideoPlayback?,
     previewImage: ImageModel?,
     onPreviewChange: (Uri) -> Unit,
-    templateNames: Set<String>,
     onAddFilter: () -> Unit,
     onReorder: (() -> Unit)?
 ) {
+    val templates by component.templatesFlow.collectAsStateWithLifecycle()
     val creating = component.creatingTemplate
     val originalName = component.editingTemplateName
-    val layers = component.templateLayers
+    val filters = component.templateFilters
     var name by rememberSaveable(creating, originalName) {
         mutableStateOf(
-            originalName ?: layers.firstOrNull()?.let { getString(it.type.info.title) }
-                .orEmpty()
+            originalName ?: filters.firstOrNull()?.let {
+                getString(it.title)
+            }.orEmpty()
         )
     }
-    val duplicate = name.trim() != originalName && name.trim() in templateNames
+    val trimmedName = name.trim()
+    val duplicate = trimmedName != originalName && templates.any { it.name == trimmedName }
     var showExit by remember(creating) { mutableStateOf(false) }
     val position = remember(creating) {
         playback?.positionMs?.takeIf { creating && !playback.playing }
@@ -92,14 +94,14 @@ internal fun VideoFilterTemplateEditor(
         }
     }
     val navigateBack = {
-        if (layers.isNotEmpty()) showExit = true else dismiss()
+        if (filters.isNotEmpty()) showExit = true else dismiss()
     }
 
     EnhancedModalBottomSheet(
         visible = creating,
         onDismiss = { if (!it) navigateBack() },
         cancelable = false,
-        enableBackHandler = layers.isEmpty(),
+        enableBackHandler = filters.isEmpty(),
         title = {
             TitleItem(
                 text = stringResource(R.string.create_template),
@@ -108,7 +110,7 @@ internal fun VideoFilterTemplateEditor(
         },
         confirmButton = {
             EnhancedButton(
-                enabled = component.previewReady && name.isNotBlank() && !duplicate,
+                enabled = component.canSaveTemplate && name.isNotBlank() && !duplicate,
                 containerColor = MaterialTheme.colorScheme.secondaryContainer,
                 onClick = { component.saveTemplate(name) }
             ) {
@@ -131,7 +133,7 @@ internal fun VideoFilterTemplateEditor(
         }
     ) {
         BackHandler(
-            enabled = creating && layers.isNotEmpty(),
+            enabled = creating && filters.isNotEmpty(),
             onBack = navigateBack
         )
         VideoFilterPreviewContent(
@@ -166,7 +168,7 @@ internal fun VideoFilterTemplateEditor(
             FilterControls(
                 component = component,
                 playback = playback,
-                layers = layers,
+                filters = filters,
                 onAddFilter = onAddFilter,
                 onReorder = onReorder
             )

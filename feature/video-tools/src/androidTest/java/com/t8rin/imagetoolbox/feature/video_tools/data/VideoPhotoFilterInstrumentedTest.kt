@@ -40,10 +40,13 @@ import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.Mor
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.OpeningFilter
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.TopHatFilter
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.ViridisFilter
-import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilterValues
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.copy
-import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.newFilter
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.UiBlackAndWhiteFilter
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.UiGradientMapFilter
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.UiJavaLookAndFeelFilter
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.UiSimpleSketchFilter
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.UiViridisFilter
 import com.t8rin.opencv_tools.color_map.ColorMap
 import com.t8rin.opencv_tools.color_map.model.ColorMapType
 import org.junit.Assert.assertArrayEquals
@@ -58,7 +61,7 @@ class VideoPhotoFilterInstrumentedTest {
     fun blackAndWhiteUsesPhotoLuminanceAndPreservesTheSourceAtZeroStrength() {
         render(
             block = { input ->
-                val filter = VideoFilter.BlackAndWhite::class.newFilter().transformation
+                val filter = UiBlackAndWhiteFilter().transformation
                 filter.gpuEffect().withProgram(
                     block = {
                         drawFrame(input, 0)
@@ -90,7 +93,7 @@ class VideoPhotoFilterInstrumentedTest {
                 }
                 assertArrayEquals(
                     expected,
-                    VideoFilter.JavaLookAndFeel::class.newFilter().applyTo(
+                    UiJavaLookAndFeelFilter().applyTo(
                         input = input,
                         pattern = IntArray(expected.size) { 24 }
                     )
@@ -107,7 +110,7 @@ class VideoPhotoFilterInstrumentedTest {
                 val center = 16 * 32 + 16
                 pattern[center - 32 + 1] = 71
                 pattern[center - 32 + 2] = 70
-                val result = VideoFilter.SimpleSketch::class.newFilter().applyTo(
+                val result = UiSimpleSketchFilter().applyTo(
                     input = input,
                     pattern = pattern
                 )
@@ -124,7 +127,7 @@ class VideoPhotoFilterInstrumentedTest {
     fun simpleSketchThumbnailUsesThePhotoChannelOrder() {
         val input = createBitmap(32, 32).apply { eraseColor(Color.rgb(40, 100, 180)) }
         val thumbnail = VideoFilterThumbnail(
-            VideoFilter.SimpleSketch::class.newFilter().transformation
+            UiSimpleSketchFilter().transformation
         ).render(
             input = input,
             previous = null
@@ -184,7 +187,7 @@ class VideoPhotoFilterInstrumentedTest {
                 )
                 val expected =
                     IntArray(ramp.size) { Color.red(reference.getPixel(it % 32, it / 32)) }
-                val filter = VideoFilter.Viridis::class.newFilter()
+                val filter = UiViridisFilter()
                 assertArrayEquals(
                     expected,
                     filter.applyTo(
@@ -208,7 +211,7 @@ class VideoPhotoFilterInstrumentedTest {
         render(
             block = { input ->
                 val ramp = IntArray(32 * 32) { it % 256 }
-                var filter = VideoFilter.GradientMap::class.newFilter().transformation
+                var filter = UiGradientMapFilter().transformation
                 filter.gpuEffect(at = { filter }).withProgram(
                     block = {
                         for (palette in listOf(GradientPalette.Fire, GradientPalette.Ocean)) {

@@ -91,16 +91,6 @@ internal abstract class ShaderEffectFilter(
     }
 }
 
-private val ShaderUniform.declaration: String
-    get() {
-        val type = when (this) {
-            is ShaderUniform.Number -> "float"
-            is ShaderUniform.Color -> "vec4"
-            is ShaderUniform.Point -> "vec2"
-        }
-        return "uniform $type $name;"
-    }
-
 internal abstract class FieldEffectFilter(
     uniforms: List<ShaderUniform>,
     body: String

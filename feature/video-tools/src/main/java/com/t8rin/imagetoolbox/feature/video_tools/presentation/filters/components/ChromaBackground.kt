@@ -29,6 +29,7 @@ import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
+import com.t8rin.imagetoolbox.core.domain.model.FileModel
 import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.BackgroundColor
@@ -45,22 +46,25 @@ import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.container
 import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceItem
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter
+import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams
+import com.t8rin.imagetoolbox.feature.video_tools.domain.model.copy
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.controls.AnimatedVideoControls
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.controls.VideoFillSwitch
 
 @Composable
 internal fun ChromaBackground(
-    params: VideoFilter.ChromaKey,
-    allowMedia: Boolean,
-    onChange: (VideoFilter.ChromaKey) -> Unit,
-    onSelect: (Uri) -> Unit
+    params: VideoFilter.ChromaKey.Value,
+    filters: VideoParams.Filters,
+    onChange: (VideoFilter.ChromaKey.Value) -> Unit
 ) {
+    val background = filters.background?.takeIf { it.uri == params.background.uri }
+    val allowMedia = filters.background == null || background != null
+    val onSelect = { uri: Uri -> onChange(params.copy(background = FileModel(uri.toString()))) }
     val image = rememberImagePicker(onSuccess = onSelect)
     val video = rememberVideoPicker(
         picker = Picker.Single,
         onSuccess = { it.firstOrNull()?.let(onSelect) }
     )
-    val source = params.background
     Column {
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             if (allowMedia) {
@@ -72,14 +76,14 @@ internal fun ChromaBackground(
                         stringResource(R.string.video)
                     ),
                     selectedIndex = when {
-                        source == null -> 0
-                        source.info.isImage -> 1
+                        background == null -> 0
+                        background.info.isImage -> 1
                         else -> 2
                     },
                     isScrollable = false,
                     onIndexChange = {
                         when (it) {
-                            0 -> onChange(params.copy(background = null))
+                            0 -> onChange(params.copy(background = FileModel("")))
                             1 -> image.launch()
                             2 -> video.launch()
                         }
@@ -90,7 +94,7 @@ internal fun ChromaBackground(
                 )
             }
             AnimatedContent(
-                targetState = source,
+                targetState = background,
                 modifier = Modifier.fillMaxWidth()
             ) { clip ->
                 if (clip == null) {
@@ -125,7 +129,7 @@ internal fun ChromaBackground(
                 }
             }
         }
-        AnimatedVideoControls(visible = source != null) {
+        AnimatedVideoControls(visible = background != null) {
             VideoFillSwitch(
                 checked = params.crop,
                 onChange = { onChange(params.copy(crop = it)) }

@@ -67,7 +67,6 @@ import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoBitrateMode
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoCodec
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoExportParams
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFade
-import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilterValues
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoInfo
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams
@@ -78,9 +77,10 @@ import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoSplitMode
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.copy
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.output
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.ranges
-import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.newFilter
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.UiDenoiseFilter
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.UiGaussianBlurFilter
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.UiNegativeFilter
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.toUiFilter
-import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.withValue
 import com.t8rin.imagetoolbox.feature.watermarking.domain.WatermarkApplier
 import com.t8rin.imagetoolbox.feature.watermarking.domain.WatermarkParams
 import com.t8rin.imagetoolbox.feature.watermarking.domain.WatermarkingType
@@ -1622,7 +1622,7 @@ class VideoExporterInstrumentedTest {
             ).maxLuma(0) > 150
         )
 
-        val negative = VideoParams.Filters(listOf(VideoFilter.Negative::class.newFilter()))
+        val negative = VideoParams.Filters(listOf(UiNegativeFilter()))
         val filtered = export(
             input = source,
             params = negative
@@ -1636,21 +1636,20 @@ class VideoExporterInstrumentedTest {
         val filter = CubeLutFilter(
             value = VideoFilterValues.cubeLut(
                 file = FileModel(path),
-                intensity = 1f,
-                lut = VideoParams.Filters.Lut(
-                    path = path,
-                    table = file.bufferedReader().use { it.readCubeLut() }
-                )
+                intensity = 1f
             )
         )
-        val lut = VideoParams.Filters(listOf(filter))
+        val lut = VideoParams.Filters(
+            filters = listOf(filter),
+            luts = mapOf(path to file.bufferedReader().use { it.readCubeLut() })
+        )
         assertTrue(
             export(
                 input = source,
                 params = lut
             ).maxLuma(1_800) > 210
         )
-        val disabled = negative.copy(
+        val disabled = lut.copy(
             filters = negative.filters + filter.toUiFilter().apply { isVisible = false }
         )
         assertTrue(
@@ -1659,8 +1658,8 @@ class VideoExporterInstrumentedTest {
                 params = disabled
             ).maxLuma(1_800) < 120
         )
-        val noEffect = VideoParams.Filters(
-            listOf(filter.withValue(filter.value.copy(intensity = 0f)))
+        val noEffect = lut.copy(
+            filters = listOf(filter.toUiFilter().copy(filter.value.copy(intensity = 0f)))
         )
         assertTrue(
             export(
@@ -1668,9 +1667,9 @@ class VideoExporterInstrumentedTest {
                 params = noEffect
             ).maxLuma(0) < 60
         )
-        val chain = VideoParams.Filters(
+        val chain = lut.copy(
             filters = listOf(
-                VideoFilter.Denoise::class.newFilter(),
+                UiDenoiseFilter(),
                 filter,
                 BrightnessFilter(VideoFilterValues.brightness(bias = 0.1f))
             ),
@@ -1698,7 +1697,7 @@ class VideoExporterInstrumentedTest {
             value = VideoFilterValues.toneCurves(listOf(listOf(0f, 1f, 1f, 1f)))
         )
         val params = VideoParams.Filters(
-            filters = listOf(curves, VideoFilter.Negative::class.newFilter()),
+            filters = listOf(curves, UiNegativeFilter()),
             range = VideoRange(
                 startMs = 400,
                 endMs = 1_000
@@ -1770,7 +1769,7 @@ class VideoExporterInstrumentedTest {
         )
 
         val blur = VideoParams.Filters(
-            filters = listOf(VideoFilter.GaussianBlur::class.newFilter()),
+            filters = listOf(UiGaussianBlurFilter()),
             range = VideoRange(
                 startMs = 300,
                 endMs = 1_200

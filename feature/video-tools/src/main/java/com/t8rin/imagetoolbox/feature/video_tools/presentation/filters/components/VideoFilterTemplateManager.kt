@@ -20,64 +20,42 @@ package com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.componen
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.t8rin.imagetoolbox.core.filters.domain.model.TemplateFilter
 import com.t8rin.imagetoolbox.core.filters.presentation.widget.FilterTemplateManagerContent
-import com.t8rin.imagetoolbox.core.ui.utils.helper.rememberPrevious
-import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter
-import com.t8rin.imagetoolbox.feature.video_tools.domain.model.canExportTemplate
+import com.t8rin.imagetoolbox.feature.video_tools.data.canExportTemplate
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.screenLogic.FiltersVideoToolComponent
 
 @Composable
 internal fun VideoFilterTemplateManager(
-    component: FiltersVideoToolComponent,
-    templates: Map<String, List<VideoFilter>>
+    component: FiltersVideoToolComponent
 ) {
+    val templates by component.templatesFlow.collectAsStateWithLifecycle()
     var infoName by rememberSaveable { mutableStateOf<String?>(null) }
-    val items = remember(templates) { templates.toTemplateFilters() }
-    fun selected(items: List<TemplateFilter>) =
-        items.associate { it.name to templates.getValue(it.name) }
 
     FilterTemplateManagerContent(
-        templates = items,
+        templates = templates,
         isLoading = component.isImageLoading && !component.creatingTemplate,
         onGoBack = component::hideTemplateManager,
         onCreate = { component.createTemplate() },
         onInfo = { infoName = it.name },
-        onDuplicate = { component.duplicateTemplate(it.name) },
+        onDuplicate = component::duplicateTemplateFilter,
         onImport = component::importTemplates,
-        onExport = { selection, uri, onSuccess ->
-            component.exportTemplates(
-                templates = selected(selection),
-                uri = uri,
-                onSuccess = onSuccess
-            )
-        },
-        onShare = { component.shareTemplates(selected(it)) },
-        onDelete = { selection -> component.deleteTemplates(selection.map { it.name }) },
+        onExport = component::exportTemplates,
+        onShare = component::shareTemplates,
+        onDelete = component::removeTemplateFilters,
         onRequestFilterMapping = component::filterToTransformation,
-        canExport = { templates.getValue(it.name).canExportTemplate },
+        canExport = { it.canExportTemplate },
         exportFilename = component::templateFilename
     )
 
-    val info = items.find { it.name == infoName }?.let { it to templates.getValue(it.name) }
-    val previousInfo = rememberPrevious(info, shouldUpdate = { _, value -> value != null })
-    val [template, layers] = info ?: previousInfo ?: return
-
+    val info = infoName?.let { name -> templates.find { it.name == name } }
     VideoFilterTemplateInfoSheet(
         component = component,
         visible = info != null,
-        template = template,
-        layers = layers,
-        onEdit = {
-            component.editTemplate(
-                name = template.name,
-                layers = layers
-            )
-        },
-        onDelete = { component.deleteTemplate(template.name) },
+        template = info ?: TemplateFilter.Default,
         onDismiss = { infoName = null }
     )
 }

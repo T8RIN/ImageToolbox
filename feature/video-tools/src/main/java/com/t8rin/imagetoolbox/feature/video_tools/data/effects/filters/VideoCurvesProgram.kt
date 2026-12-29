@@ -24,17 +24,17 @@ import jp.co.cyberagent.android.gpuimage.filter.GPUImageFilter
 
 internal class VideoCurvesProgram(
     hdr: Boolean,
-    private val at: (Long) -> VideoFilter?
+    private val at: (Long) -> VideoFilter<*>?
 ) : VideoFilterChainProgram(hdr) {
     private var points = emptyList<List<Float>>()
     override var filters = emptyList<GPUImageFilter>()
         private set
 
     override fun activeFilters(timeUs: Long): List<GPUImageFilter> {
-        val layer = at(timeUs) ?: return emptyList()
-        if (points != layer.controlPoints) {
+        val filter = at(timeUs) as? VideoFilter.ToneCurves ?: return emptyList()
+        if (points != filter.value.controlPoints) {
             val previous = filters
-            points = layer.controlPoints
+            points = filter.value.controlPoints
             filters = ImageCurvesEditorState(points).buildFilters(previous)
             previous.forEach { if (it !in filters) it.destroy() }
             configureFilters()

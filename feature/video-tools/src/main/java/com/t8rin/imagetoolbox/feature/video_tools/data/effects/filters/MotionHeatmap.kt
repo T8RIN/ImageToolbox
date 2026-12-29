@@ -38,7 +38,7 @@ import kotlin.math.exp
 internal class MotionHeatmap(
     hdr: Boolean,
     preview: Boolean,
-    private val at: (Long) -> VideoFilter?
+    private val at: (Long) -> VideoFilter<*>?
 ) : BaseGlShaderProgram(hdr, 1) {
     private val accumulate = previewProgram(ACCUMULATE_SHADER)
     private val composite = previewProgram(HEATMAP_SHADER)
@@ -80,7 +80,7 @@ internal class MotionHeatmap(
     }
 
     override fun drawFrame(inputTexId: Int, presentationTimeUs: Long) {
-        val params = at(presentationTimeUs)?.heatmap
+        val params = (at(presentationTimeUs) as? VideoFilter.MotionHeatmap)?.value
         if (params == null) {
             history.bypass(presentationTimeUs)
             composite.setFloatUniform("opacity", 0f)
@@ -141,7 +141,7 @@ internal class MotionHeatmap(
 
 private const val PALETTE_SIZE = 256
 
-private val VideoFilter.Heatmap.gain get() = 1f + sensitivity * 0.14f
+private val VideoFilter.MotionHeatmap.Value.gain get() = 1f + sensitivity * 0.14f
 
 private fun GradientPalette.writeColors(colors: ByteBuffer) {
     colors.clear()
@@ -156,7 +156,7 @@ private fun GradientPalette.writeColors(colors: ByteBuffer) {
 }
 
 internal class MotionHeatmapThumbnail(
-    private val params: VideoFilter.Heatmap,
+    private val params: VideoFilter.MotionHeatmap.Value,
     previous: Bitmap
 ) : GPUImageTwoInputFilter(THUMBNAIL_SHADER) {
     private var paletteTexture = OpenGlUtils.NO_TEXTURE

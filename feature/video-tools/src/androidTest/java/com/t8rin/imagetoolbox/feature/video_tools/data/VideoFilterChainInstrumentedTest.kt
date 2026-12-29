@@ -31,21 +31,29 @@ import androidx.media3.common.util.UnstableApi
 import androidx.media3.effect.BaseGlShaderProgram
 import androidx.media3.effect.GlEffect
 import com.t8rin.curves.ImageCurvesEditorState
+import com.t8rin.imagetoolbox.core.domain.model.FileModel
 import com.t8rin.imagetoolbox.core.domain.model.IntegerSize
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.effect
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.VideoFilterThumbnail
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.gpuEffect
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.BrightnessFilter
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.ChromaKeyFilter
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.ChromaKeyFilterCodec
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.ContrastFilter
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.ToneCurvesFilter
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.previewEffect
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.previewEffects
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.visualEffects
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoClip
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter
-import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter.Type
+import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilterValues
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoInfo
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams.Filters
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams.Filters.Lut
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoPreviewFrame
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoRange
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.UiChromaKeyFilter
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.toUiFilter
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
@@ -63,33 +71,18 @@ class VideoFilterChainInstrumentedTest {
             durationMs = 1000,
             fps = 25f
         )
-        val layers = listOf(
-            VideoFilter(
-                type = Type.Brightness,
-                amount = 20
-            ),
-            VideoFilter(
-                type = Type.Contrast,
-                amount = -50
-            ),
-            VideoFilter(
-                type = Type.Brightness,
-                amount = 20
-            ),
-            VideoFilter(
-                type = Type.Contrast,
-                amount = 100
-            ),
-            VideoFilter(
-                type = Type.Brightness,
-                amount = -20
-            )
+        val filters = listOf(
+            BrightnessFilter(VideoFilterValues.brightness(bias = 0.2f)),
+            ContrastFilter(VideoFilterValues.contrast(gain = 0.5f)),
+            BrightnessFilter(VideoFilterValues.brightness(bias = 0.2f)),
+            ContrastFilter(VideoFilterValues.contrast(gain = 2f)),
+            BrightnessFilter(VideoFilterValues.brightness(bias = -0.2f))
         )
         render(
             block = { input ->
                 for (count in 4..5) {
                     var params = Filters(
-                        layers = layers.take(count),
+                        filters = filters.take(count).map { it.toUiFilter() },
                         range = VideoRange(
                             startMs = 100,
                             endMs = 800
@@ -171,10 +164,11 @@ class VideoFilterChainInstrumentedTest {
                                     timeUs = 900_000,
                                     expectedRed = filtered
                                 )
-                                fun checkLayers(enabled: IntRange, expectedRed: Int) {
+                                fun checkFilters(visible: IntRange, expectedRed: Int) {
                                     params = params.copy(
-                                        layers = params.layers.mapIndexed { index, layer ->
-                                            layer.copy(enabled = index in enabled)
+                                        filters = filters.take(count).mapIndexed { index, filter ->
+                                            filter.toUiFilter()
+                                                .apply { isVisible = index in visible }
                                         }
                                     )
                                     check(
@@ -182,28 +176,28 @@ class VideoFilterChainInstrumentedTest {
                                         expectedRed = expectedRed
                                     )
                                 }
-                                checkLayers(
-                                    enabled = 0..0,
+                                checkFilters(
+                                    visible = 0..0,
                                     expectedRed = 91
                                 )
-                                checkLayers(
-                                    enabled = 0..1,
+                                checkFilters(
+                                    visible = 0..1,
                                     expectedRed = 109
                                 )
-                                checkLayers(
-                                    enabled = 0..2,
+                                checkFilters(
+                                    visible = 0..2,
                                     expectedRed = 160
                                 )
-                                checkLayers(
-                                    enabled = 1 until count,
+                                checkFilters(
+                                    visible = 1 until count,
                                     expectedRed = if (count == 4) 143 else 92
                                 )
-                                checkLayers(
-                                    enabled = 2 until count,
+                                checkFilters(
+                                    visible = 2 until count,
                                     expectedRed = if (count == 4) 55 else 4
                                 )
-                                checkLayers(
-                                    enabled = 3..3,
+                                checkFilters(
+                                    visible = 3..3,
                                     expectedRed = 0
                                 )
                                 params = params.copy(
@@ -211,7 +205,12 @@ class VideoFilterChainInstrumentedTest {
                                         startMs = 450,
                                         endMs = 800
                                     ),
-                                    layers = params.layers.map { it.copy(enabled = it.amount != -50) }
+                                    filters = filters.take(count).map { filter ->
+                                        filter.toUiFilter().apply {
+                                            isVisible = filter !is VideoFilter.Contrast ||
+                                                    filter.value.gain != 0.5f
+                                        }
+                                    }
                                 )
                                 check(
                                     timeUs = 900_000,
@@ -236,7 +235,7 @@ class VideoFilterChainInstrumentedTest {
     fun curvesUpdateChannelsAndMultiplePassesOnAPausedFrame() = runBlocking(Dispatchers.IO) {
         val identity = ImageCurvesEditorState.Default.controlPoints
         val inverted = listOf(0f, 1f, 1f, 0f)
-        val curves = VideoFilter(Type.ToneCurves)
+        val curves = ToneCurvesFilter(VideoFilterValues.toneCurves(identity))
         val redOnly = identity.toMutableList().apply { this[1] = inverted }
         val combined = redOnly.toMutableList().apply {
             this[4] = listOf(0f, 0.35f, 1f, 1f)
@@ -244,22 +243,23 @@ class VideoFilterChainInstrumentedTest {
             this[11] = listOf(0f, 0.6f, 1f, 0.6f)
             this[18] = listOf(0.4f, -0.2f)
         }
-        val still = VideoFilterThumbnail(curves.copy(controlPoints = combined)).transform(
+        val adjusted = ToneCurvesFilter(VideoFilterValues.toneCurves(combined))
+        val still = VideoFilterThumbnail(adjusted).transform(
             input = createBitmap(32, 32).apply { eraseColor(Color.rgb(40, 100, 180)) },
             size = IntegerSize(
                 width = 32,
                 height = 32
             )
         )[16, 16]
-        var layer: VideoFilter? = curves
+        var filter: VideoFilter<*>? = curves
         render(
             block = { input ->
-                val preview = curves.gpuEffect(at = { layer })
+                val preview = curves.gpuEffect(at = { filter })
                     .toGlShaderProgram(videoTestContext, false) as BaseGlShaderProgram
                 try {
                     preview.configure(32, 32)
                     fun draw(points: List<List<Float>>): Int {
-                        layer = curves.copy(controlPoints = points)
+                        filter = ToneCurvesFilter(VideoFilterValues.toneCurves(points))
                         preview.drawFrame(input, 0)
                         return red()
                     }
@@ -280,7 +280,7 @@ class VideoFilterChainInstrumentedTest {
                         result,
                         draw(combined.toMutableList().apply { this[4] = inverted })
                     )
-                    val export = curves.copy(controlPoints = combined).gpuEffect()
+                    val export = adjusted.gpuEffect()
                         .toGlShaderProgram(videoTestContext, false) as BaseGlShaderProgram
                     try {
                         export.configure(32, 32)
@@ -289,7 +289,7 @@ class VideoFilterChainInstrumentedTest {
                     } finally {
                         export.release()
                     }
-                    layer = null
+                    filter = null
                     preview.drawFrame(input, 0)
                     assertEquals(40, red())
                     assertEquals(result, draw(combined))
@@ -308,30 +308,17 @@ class VideoFilterChainInstrumentedTest {
         try {
             val image = createBitmap(64, 32).apply { eraseColor(Color.BLUE) }
             file.outputStream().use { image.compress(Bitmap.CompressFormat.PNG, 100, it) }
-            val clip = VideoClip(
-                info = VideoInfo(
-                    width = 64,
-                    height = 32,
-                    durationMs = 0,
-                    isImage = true
-                ),
-                uri = file.toUri().toString()
-            )
-            val key = VideoFilter.ChromaKey(background = clip)
-            val layer = VideoFilter(
-                type = Type.ChromaKey,
-                chromaKey = key,
-                id = 1
-            )
+            val key =
+                ChromaKeyFilterCodec.Default.copy(background = FileModel(file.toUri().toString()))
             val input = createBitmap(32, 32).apply { eraseColor(Color.GREEN) }
             val size = IntegerSize(
                 width = 32,
                 height = 32
             )
-            val crop = VideoFilterThumbnail(layer.forTemplate())
-            val fit =
-                VideoFilterThumbnail(layer.copy(chromaKey = key.copy(crop = false)).forTemplate())
-            assertEquals(VideoFilterThumbnail(layer).cacheKey, crop.cacheKey)
+            val filter = ChromaKeyFilter(key)
+            val crop = VideoFilterThumbnail(filter)
+            val fit = VideoFilterThumbnail(ChromaKeyFilter(key.copy(crop = false)))
+            assertEquals(VideoFilterThumbnail(filter.toUiFilter()).cacheKey, crop.cacheKey)
             assertNotEquals(crop.cacheKey, fit.cacheKey)
             val cropped = crop.transform(
                 input = input,
@@ -353,27 +340,17 @@ class VideoFilterChainInstrumentedTest {
     fun chromaKeyPreservesSoftAlphaAndRemovesSpillOnlyWhereNeeded() {
         render(
             block = { input ->
-                val key = VideoFilter.ChromaKey(
+                val key = ChromaKeyFilterCodec.Default.copy(
                     key = Color.BLUE,
                     color = Color.RED,
                     tolerance = 28,
                     softness = 20,
                     spill = 0,
-                    background = VideoClip(
-                        info = VideoInfo(
-                            width = 32,
-                            height = 32,
-                            durationMs = 1000
-                        ),
-                        uri = "background"
-                    )
+                    background = FileModel("background")
                 )
-                val filter = VideoFilter(
-                    type = Type.ChromaKey,
-                    chromaKey = key
-                )
-                var layer: VideoFilter? = filter
-                val effect = filter.gpuEffect(at = { layer })
+                val filter = ChromaKeyFilter(key)
+                var current: VideoFilter<*>? = filter
+                val effect = filter.gpuEffect(at = { current })
                 val program =
                     effect.toGlShaderProgram(videoTestContext, false) as BaseGlShaderProgram
                 try {
@@ -382,17 +359,17 @@ class VideoFilterChainInstrumentedTest {
                     assertEquals(127.0, channel(3).toDouble(), 3.0)
                     assertEquals(180, channel(2))
 
-                    layer = filter.copy(chromaKey = key.copy(spill = 100))
+                    current = ChromaKeyFilter(key.copy(spill = 100))
                     program.drawFrame(input, 0)
                     assertEquals(127.0, channel(3).toDouble(), 3.0)
                     assertEquals(104.0, channel(2).toDouble(), 3.0)
 
-                    layer = filter.copy(chromaKey = key.copy(background = null))
+                    current = ChromaKeyFilter(key.copy(background = FileModel("")))
                     program.drawFrame(input, 0)
                     assertEquals(255, channel(3))
                     assertEquals(148.0, red().toDouble(), 3.0)
 
-                    layer = null
+                    current = null
                     program.drawFrame(input, 0)
                     assertEquals(255, channel(3))
                     assertEquals(40, red())
@@ -407,12 +384,9 @@ class VideoFilterChainInstrumentedTest {
     fun chromaKeyHandlesShadowsAndKeepsNeutralForegroundOnDimScreens() {
         render(
             block = {
-                val key = VideoFilter.ChromaKey(color = Color.RED)
-                var layer = VideoFilter(
-                    type = Type.ChromaKey,
-                    chromaKey = key
-                )
-                val program = layer.gpuEffect(at = { layer })
+                val key = ChromaKeyFilterCodec.Default.copy(color = Color.RED)
+                var filter = ChromaKeyFilter(key)
+                val program = filter.gpuEffect(at = { filter })
                     .toGlShaderProgram(videoTestContext, false) as BaseGlShaderProgram
                 try {
                     program.configure(32, 32)
@@ -423,7 +397,7 @@ class VideoFilterChainInstrumentedTest {
                             program.drawFrame(input, 0)
                             val result = Color.rgb(red(), channel(1), channel(2))
                             assertEquals(
-                                "Key ${layer.chromaKey?.key}, source $source",
+                                "Key ${filter.value.key}, source $source",
                                 expected,
                                 result
                             )
@@ -435,7 +409,7 @@ class VideoFilterChainInstrumentedTest {
                         source = Color.rgb(4, 56, 6),
                         expected = Color.RED
                     )
-                    layer = layer.copy(chromaKey = key.copy(key = Color.rgb(8, 108, 12)))
+                    filter = ChromaKeyFilter(key.copy(key = Color.rgb(8, 108, 12)))
                     check(
                         source = Color.rgb(14, 192, 21),
                         expected = Color.RED
@@ -453,7 +427,7 @@ class VideoFilterChainInstrumentedTest {
                         expected = Color.WHITE
                     )
                     val shadow = Color.rgb(4, 28, 6)
-                    layer = layer.copy(chromaKey = key.copy(key = shadow))
+                    filter = ChromaKeyFilter(key.copy(key = shadow))
                     check(
                         source = shadow,
                         expected = Color.RED
@@ -479,17 +453,14 @@ class VideoFilterChainInstrumentedTest {
 
     @Test
     fun chromaKeySoftnessDoesNotLeaveAHaloAroundAnExactMatch() {
-        val key = VideoFilter.ChromaKey(
+        val key = ChromaKeyFilterCodec.Default.copy(
             key = Color.BLACK,
             color = Color.WHITE,
             tolerance = 0
         )
         val edge = IntArray(32 * 32) { if (it % 32 < 16) 0 else 255 }
         render(block = { input ->
-            val filter = VideoFilter(
-                type = Type.ChromaKey,
-                chromaKey = key
-            )
+            val filter = ChromaKeyFilter(key)
             val result = filter.applyTo(
                 input = input,
                 pattern = edge
@@ -506,31 +477,22 @@ class VideoFilterChainInstrumentedTest {
             height = 32,
             durationMs = 1000
         )
-        val key = VideoFilter.ChromaKey(
+        val key = ChromaKeyFilterCodec.Default.copy(
             key = Color.rgb(40, 100, 180),
-            background = VideoClip(
-                info = info,
-                uri = "first"
-            )
+            background = FileModel("first")
         )
-        val layer = VideoFilter(
-            type = Type.ChromaKey,
-            chromaKey = key
-        )
+        val filter = ChromaKeyFilter(key)
         val params = Filters(
-            layers = listOf(layer),
+            filters = listOf(filter),
+            background = VideoClip(uri = "first", info = info),
             range = VideoRange(
                 startMs = 100,
                 endMs = 500
             )
         )
-        val switched = layer.copy(
-            chromaKey = key.copy(
-                background = VideoClip(
-                    info = info,
-                    uri = "second"
-                )
-            )
+        val switched = params.copy(
+            filters = listOf(ChromaKeyFilter(key.copy(background = FileModel("second")))),
+            background = VideoClip(uri = "second", info = info)
         )
         render(
             block = { input ->
@@ -594,7 +556,9 @@ class VideoFilterChainInstrumentedTest {
                     check(
                         position = 300,
                         alpha = 255,
-                        filters = Filters(listOf(layer.copy(enabled = false)))
+                        filters = params.copy(
+                            filters = listOf(filter.toUiFilter().apply { isVisible = false })
+                        )
                     )
                     check(
                         position = 300,
@@ -608,12 +572,12 @@ class VideoFilterChainInstrumentedTest {
                     check(
                         position = 300,
                         alpha = 255,
-                        filters = Filters(listOf(switched))
+                        filters = switched
                     )
                     check(
                         position = 300,
                         alpha = 255,
-                        filters = Filters(listOf(VideoFilter(Type.ChromaKey)))
+                        filters = Filters(listOf(UiChromaKeyFilter()))
                     )
                     check(
                         position = 300,
@@ -630,7 +594,7 @@ class VideoFilterChainInstrumentedTest {
     fun cubeStrengthAndIntervalBypassMatchExport() {
         render(
             block = { input ->
-                val table = Lut.Table(
+                val table = Lut(
                     size = 2,
                     colors = intArrayOf(
                         Color.WHITE, Color.GREEN, Color.BLUE, Color.RED,

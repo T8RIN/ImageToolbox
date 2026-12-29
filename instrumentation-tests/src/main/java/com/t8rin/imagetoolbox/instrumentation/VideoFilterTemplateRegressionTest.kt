@@ -17,30 +17,40 @@
 
 package com.t8rin.imagetoolbox.instrumentation
 
-import com.t8rin.imagetoolbox.core.data.testJsonParser
+import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import com.t8rin.imagetoolbox.core.data.testDispatchersHolder
 import com.t8rin.imagetoolbox.core.domain.model.FileModel
+import com.t8rin.imagetoolbox.core.domain.model.ImageModel
 import com.t8rin.imagetoolbox.core.filters.domain.model.TemplateFilter
-import com.t8rin.imagetoolbox.feature.video_tools.data.decodeVideoFilterTemplates
+import com.t8rin.imagetoolbox.feature.video_tools.data.AndroidVideoFilterProvider
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.ChromaKeyFilter
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.ChromaKeyFilterCodec
-import com.t8rin.imagetoolbox.feature.video_tools.data.encodeVideoFilterTemplates
 import com.t8rin.imagetoolbox.feature.video_tools.data.readVideoFilterTemplates
 import com.t8rin.imagetoolbox.feature.video_tools.data.writeVideoFilterTemplates
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter
+import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilterValues
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.GeneratedVideoFilterCatalog
-import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.newFilter
-import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.withLut
-import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.withValue
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.UiGlowFilter
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.UiSepiaFilter
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNull
+import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
+import org.junit.Rule
 import org.junit.Test
+import org.junit.rules.TemporaryFolder
 import java.io.ByteArrayOutputStream
 
 class VideoFilterTemplateRegressionTest {
+
+    @get:Rule
+    val temporary = TemporaryFolder()
 
     private val lookups = setOf(VideoFilter.CubeLut::class, VideoFilter.LUT512x512::class)
 
@@ -56,13 +66,12 @@ class VideoFilterTemplateRegressionTest {
             val saved = actual.filters[index]
             assertEquals(filter::class, saved::class)
             assertEquals(filter.value, saved.value)
-            assertEquals(filter.isVisible, saved.isVisible)
+            assertTrue(saved.isVisible)
         }
     }
 
     @Test
     fun allSupportedFilterParametersSurviveTemplateSerialization() {
-        val parser = testJsonParser()
         val filters = supported.mapIndexed { index, registration ->
             val filter = registration.create(null)
             filter.isVisible = index % 2 == 0
@@ -70,35 +79,63 @@ class VideoFilterTemplateRegressionTest {
             val number = filter.singleNumber ?: return@mapIndexed filter
             val range = filter.parameters.controls.single().valueRange
             val updated = if (number == range.start) range.endInclusive else range.start
-            filter.withValue(filter.withSingleNumber(updated))
+            filter.copy(filter.withSingleNumber(updated))
         }
         val template = TemplateFilter("All", filters)
-        val json = requireNotNull(parser.encodeVideoFilterTemplates(listOf(template)))
-        val restored = requireNotNull(parser.decodeVideoFilterTemplates(json, strict = true))
+        val encoded = GeneratedVideoFilterCatalog.encodeTemplates(listOf(template))
+        val restored = GeneratedVideoFilterCatalog.decodeTemplates(encoded)
         assertTemplate(template, restored.single())
     }
 
     @Test
     fun archiveRestoresAllSupportedFiltersInOrder() = runBlocking {
-        val parser = testJsonParser()
         val filters = supported.map { it.create(null) }
         val template = TemplateFilter("All", filters)
         val output = ByteArrayOutputStream()
-        parser.writeVideoFilterTemplates(listOf(template), output)
-        val imported = parser.readVideoFilterTemplates(output.toByteArray().inputStream())
+        writeVideoFilterTemplates(listOf(template), output)
+        val imported = readVideoFilterTemplates(output.toByteArray().inputStream())
         assertTemplate(template, imported.single())
     }
 
     @Test
+    fun importingTheSameNameKeepsDifferentFilterOrderAndIgnoresVisibility() = runBlocking {
+        val scope = CoroutineScope(Dispatchers.IO)
+        try {
+            val provider = AndroidVideoFilterProvider(
+                dataStore = PreferenceDataStoreFactory.create(scope = scope) {
+                    temporary.root.resolve("filters.preferences_pb")
+                },
+                dispatchersHolder = testDispatchersHolder()
+            )
+            val original = TemplateFilter("Film", listOf(UiGlowFilter(), UiSepiaFilter()))
+            val reordered = original.copy(filters = original.filters.reversed())
+            val hidden = original.copy(
+                filters = listOf(UiGlowFilter().apply { isVisible = false }, UiSepiaFilter())
+            )
+            provider.saveTemplate(original)
+            for (template in listOf(original, reordered, hidden)) {
+                val code = requireNotNull(provider.templateString(template))
+                assertEquals(1, provider.importTemplate(code))
+            }
+
+            val saved = provider.getTemplateFilters().first()
+            assertEquals(2, saved.size)
+            assertTemplate(original, saved.first())
+            assertTemplate(reordered.copy(name = saved[1].name), saved[1])
+        } finally {
+            scope.cancel()
+        }
+    }
+
+    @Test
     fun chromaKeyStoresTheSelectedBackgroundUri() {
-        val parser = testJsonParser()
         val uri = "content://samples/background"
         val filter = ChromaKeyFilter(
             value = ChromaKeyFilterCodec.Default.copy(crop = false, background = FileModel(uri))
         )
         val template = TemplateFilter("Chroma", listOf(filter))
-        val json = requireNotNull(parser.encodeVideoFilterTemplates(listOf(template)))
-        val restored = requireNotNull(parser.decodeVideoFilterTemplates(json, strict = true))
+        val encoded = GeneratedVideoFilterCatalog.encodeTemplates(listOf(template))
+        val restored = GeneratedVideoFilterCatalog.decodeTemplates(encoded)
         val saved = restored.single().filters.single() as VideoFilter.ChromaKey
         assertEquals(uri, saved.value.background.uri)
         assertFalse(saved.value.crop)
@@ -106,20 +143,20 @@ class VideoFilterTemplateRegressionTest {
 
     @Test
     fun loadedLookupFiltersAreReadyForPreviewButExcludedFromTemplates() {
-        val parser = testJsonParser()
         for (type in lookups) {
-            val lut = VideoParams.Filters.Lut(
-                path = "content://samples/lookup",
-                table = VideoParams.Filters.Lut.Table(
-                    size = 2,
-                    colors = IntArray(8)
-                )
-            )
-            val filter = type.newFilter().withLut(lut)
-            assertTrue(VideoParams.Filters(listOf(filter)).ready)
+            val lut = VideoParams.Filters.Lut(size = 2, colors = IntArray(8))
+            val uri = "content://samples/lookup"
+            val value = if (type == VideoFilter.CubeLut::class) {
+                VideoFilterValues.cubeLut(FileModel(uri), intensity = 1f)
+            } else VideoFilterValues.lut512x512(ImageModel(uri), intensity = 1f)
+
+            val filter = GeneratedVideoFilterCatalog.create(type, value)
+            assertTrue(VideoParams.Filters(listOf(filter), luts = mapOf(uri to lut)).ready)
             assertFalse(filter.canUseTemplate)
             val template = TemplateFilter("Custom", listOf(filter))
-            assertNull(parser.encodeVideoFilterTemplates(listOf(template)))
+            assertThrows(IllegalArgumentException::class.java) {
+                GeneratedVideoFilterCatalog.encodeTemplates(listOf(template))
+            }
         }
     }
 }

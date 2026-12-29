@@ -42,7 +42,6 @@ import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams.Filte
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoPreviewFrame
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoRange
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.GeneratedVideoFilterCatalog
-import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.newFilter
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertArrayEquals
@@ -315,7 +314,7 @@ class VideoBlurInstrumentedTest {
                     val dot = if (type == VideoFilter.Dilation::class) 255 else 0
                     val pattern = IntArray(32 * 32) { 255 - dot }
                     pattern[16 * 32 + 16] = dot
-                    var params = Filters(listOf(type.newFilter()))
+                    var params = Filters(listOf(GeneratedVideoFilterCatalog.create(type)))
                     val preview = params.previewEffects(
                         info = info,
                         frame = { VideoPreviewFrame(params) }

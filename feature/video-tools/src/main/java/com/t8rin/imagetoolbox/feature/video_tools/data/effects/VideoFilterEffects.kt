@@ -26,22 +26,28 @@ import androidx.media3.common.util.UnstableApi
 import androidx.media3.effect.GlEffect
 import androidx.media3.effect.RgbMatrix
 import androidx.media3.effect.TimestampWrapper
+import com.t8rin.imagetoolbox.core.domain.model.ImageModel
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.GPUFilterTransformation
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.VideoFilterBatchProgram
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.gpuEffect
-import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.matrix
-import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.multiPass
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.isAnimatedFilter
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.LUT512x512Filter
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.needsHistory
+import com.t8rin.imagetoolbox.feature.video_tools.domain.model.MatrixFilter
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter
-import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter.Type
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoInfo
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoPreviewFrame
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.contains
+import com.t8rin.imagetoolbox.feature.video_tools.domain.model.copy
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.resolve
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.UiVideoFilter
+import kotlin.math.roundToInt
 
 internal fun VideoParams.Filters.filterEffects(
     info: VideoInfo,
     preview: (() -> VideoPreviewFrame)? = null,
-    indices: IntRange = layers.indices
+    indices: IntRange = filters.indices
 ): List<Effect> = buildList {
     val interval = range?.resolve(info)?.takeIf { it.startMs > 0 || it.endMs < info.durationMs }
     val batch = mutableListOf<VideoFilterBatchProgram.Pass>()
@@ -64,77 +70,94 @@ internal fun VideoParams.Filters.filterEffects(
                 }
             )
         } else {
-            batch.forEach { addEffect(it.layer.gpuEffect(at = it.at)) }
+            batch.forEach { addEffect(it.filter.gpuEffect(at = it.at)) }
         }
         batch.clear()
     }
 
     indices.forEach { index ->
-        val layer = layers[index]
-        if (preview == null && (!layer.enabled || layer.type.isMatrix && layer.amount == 0)) {
+        val source = filters[index]
+        val filter = transformation(source)
+        if (preview == null && (!source.isVisible || filter is MatrixFilter && filter.strength == 0f)) {
             return@forEach
         }
-        val active: (Long) -> VideoFilter? = if (preview == null) {
-            { timeUs -> layer.takeIf { interval == null || timeUs / 1000 in interval } }
+        val active: (Long) -> VideoFilter<*>? = if (preview == null) {
+            { timeUs -> filter.takeIf { interval == null || timeUs / 1000 in interval } }
         } else {
-            fun(timeUs: Long): VideoFilter? {
+            var previous = source
+            var activeFilter = filter
+            fun(timeUs: Long): VideoFilter<*>? {
                 val frame = preview()
-                val filters = frame.params as? VideoParams.Filters ?: return null
-                if (filters.showOriginal) return null
-                val current = filters.layers.getOrNull(index) ?: return null
-                if (!current.enabled || filters.compositionKey[index] != compositionKey[index]) return null
+                val params = frame.params as? VideoParams.Filters ?: return null
+                if (params.showOriginal) return null
+                val current = params.filters.getOrNull(index) ?: return null
+                if (!current.isVisible || params.compositionKey[index] != compositionKey[index]) return null
                 val time = frame.pausedPositionMs ?: (timeUs / 1000)
-                return current.takeIf { filters.range == null || time in filters.range }
+                if (params.range != null && time !in params.range) return null
+                if (current !== previous) {
+                    previous = current
+                    activeFilter = params.transformation(current)
+                }
+                return activeFilter
             }
         }
-        if (layer.type.batchable) {
+        if (filter.batchable) {
             batch += VideoFilterBatchProgram.Pass(
-                layer = layer,
+                filter = filter,
                 at = active
             )
             return@forEach
         }
         flushBatch()
 
-        val effect = if (preview == null) layer.effect() else layer.previewEffect(active)
-        if (effect != null) addEffect(effect)
+        val effect = when {
+            filter is VideoFilter.CubeLut -> {
+                val lut = luts[filter.value.file.uri] ?: return@forEach
+                if (preview == null) lut.effect(filter.strength)
+                else lut.previewEffect { (active(it) as? VideoFilter.CubeLut)?.strength ?: 0 }
+            }
+
+            filter is MatrixFilter -> filter.effect(if (preview == null) null else active)
+            preview == null -> filter.gpuEffect()
+            else -> filter.gpuEffect(at = active)
+        }
+        addEffect(effect)
     }
     flushBatch()
 }
 
-private val Type.batchable: Boolean
-    get() = when (this) {
-        Type.CubeLut, Type.ChromaKey, Type.ToneCurves, Type.FilmGrain,
-        Type.Waves, Type.Vhs, Type.Scanlines, Type.Glitch -> false
+internal val VideoFilter<*>.transformation: VideoFilter<*>
+    get() = if (this is UiVideoFilter<*>) transformation else this
 
-        else -> !isMatrix && !needsHistory && !multiPass
-    }
-
-private fun VideoFilter.effect(): GlEffect? = when {
-    type.isMatrix -> {
-        val matrix = matrix()
-        RgbMatrix { _, _ -> matrix }
-    }
-
-    type == Type.CubeLut -> lut?.table?.effect(amount)
-    else -> gpuEffect()
+private fun VideoParams.Filters.transformation(filter: VideoFilter<*>): VideoFilter<*> {
+    if (filter !is VideoFilter.LUT512x512) return filter.transformation
+    val uri = filter.value.image.data as? String ?: return filter.transformation
+    val table = luts[uri] ?: return filter.transformation
+    return LUT512x512Filter(filter.value.copy(image = ImageModel(table)))
 }
 
-private fun VideoFilter.previewEffect(at: (Long) -> VideoFilter?): GlEffect? = when {
-    type.isMatrix -> {
-        val identity = GlUtil.create4x4IdentityMatrix()
-        var previous: VideoFilter? = null
-        var matrix = identity
-        RgbMatrix { timeUs, _ ->
-            val filter = at(timeUs)
-            if (filter !== previous) {
-                previous = filter
-                matrix = filter?.matrix() ?: identity
-            }
-            matrix
-        }
+private val VideoFilter<*>.batchable: Boolean
+    get() = this is GPUFilterTransformation && this !is VideoFilter.ChromaKey &&
+            !needsHistory && !isAnimatedFilter && !multiPass
+
+private val VideoFilter.CubeLut.strength: Int
+    get() = (value.intensity * 100f).roundToInt()
+
+private fun MatrixFilter.effect(at: ((Long) -> VideoFilter<*>?)?): RgbMatrix {
+    if (at == null) {
+        val matrix = matrix()
+        return RgbMatrix { _, _ -> matrix }
     }
 
-    type == Type.CubeLut -> lut?.table?.previewEffect(strength = { at(it)?.amount ?: 0 })
-    else -> gpuEffect(at = at)
+    val identity = GlUtil.create4x4IdentityMatrix()
+    var previous: VideoFilter<*>? = null
+    var matrix = identity
+    return RgbMatrix { timeUs, _ ->
+        val filter = at(timeUs)
+        if (filter !== previous) {
+            previous = filter
+            matrix = (filter as? MatrixFilter)?.matrix() ?: identity
+        }
+        matrix
+    }
 }

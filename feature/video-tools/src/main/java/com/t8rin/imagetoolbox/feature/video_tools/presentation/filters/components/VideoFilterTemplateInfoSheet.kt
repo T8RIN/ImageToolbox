@@ -21,8 +21,7 @@ import androidx.compose.runtime.Composable
 import com.t8rin.imagetoolbox.core.domain.model.MimeType
 import com.t8rin.imagetoolbox.core.filters.domain.model.TemplateFilter
 import com.t8rin.imagetoolbox.core.filters.presentation.widget.FilterTemplateInfoSheetContent
-import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter
-import com.t8rin.imagetoolbox.feature.video_tools.domain.model.canExportTemplate
+import com.t8rin.imagetoolbox.feature.video_tools.data.canExportTemplate
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.screenLogic.FiltersVideoToolComponent
 
 @Composable
@@ -30,38 +29,32 @@ internal fun VideoFilterTemplateInfoSheet(
     component: FiltersVideoToolComponent,
     visible: Boolean,
     template: TemplateFilter,
-    layers: List<VideoFilter>,
-    onEdit: () -> Unit,
-    onDelete: () -> Unit,
+    onEdit: () -> Unit = {},
     onDismiss: () -> Unit
 ) {
     FilterTemplateInfoSheetContent(
         visible = visible,
         onDismiss = { if (!it) onDismiss() },
         templateFilter = template,
-        onShareImage = { component.addFiltersSheetComponent.shareImage(it) },
-        onSaveImage = { component.addFiltersSheetComponent.saveImage(it) },
+        onShareImage = component.addFiltersSheetComponent::shareImage,
+        onSaveImage = component.addFiltersSheetComponent::saveImage,
         onSaveFile = { uri, _ ->
             component.exportTemplates(
-                templates = mapOf(template.name to layers),
+                templates = listOf(template),
                 uri = uri
             )
         },
-        onConvertTemplateFilterToString = {
-            component.templateString(
-                name = it.name,
-                layers = layers
-            )
-        },
-        onRemoveTemplateFilter = { onDelete() },
-        onShareFile = { component.shareTemplates(mapOf(template.name to layers)) },
+        onConvertTemplateFilterToString = component::templateString,
+        onRemoveTemplateFilter = component::removeTemplateFilter,
+        onShareFile = { component.shareTemplates(listOf(template)) },
         onRequestTemplateFilename = component::templateFilename,
         onRequestFilterMapping = component::filterToTransformation,
         onEdit = {
             onDismiss()
             onEdit()
+            component.editTemplate(template)
         },
-        canShare = layers.canExportTemplate,
+        canShare = template.canExportTemplate,
         fileMimeType = MimeType.Zip
     )
 }

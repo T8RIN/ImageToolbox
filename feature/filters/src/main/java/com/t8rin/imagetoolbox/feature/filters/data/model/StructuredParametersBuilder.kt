@@ -29,7 +29,7 @@ import com.t8rin.imagetoolbox.core.filters.domain.model.params.GmicFilterParams
 import com.t8rin.imagetoolbox.core.settings.domain.model.FontType
 import kotlin.reflect.KProperty1
 
-internal class StructuredParametersBuilder<T : Filter.ParameterValue> {
+class StructuredParametersBuilder<T : Filter.ParameterValue> internal constructor() {
     private val fields = mutableMapOf<KProperty1<in T, *>, FilterField<*>>()
 
     private fun <V> bind(property: KProperty1<in T, V>, field: FilterField<V>) {
@@ -45,7 +45,7 @@ internal class StructuredParametersBuilder<T : Filter.ParameterValue> {
     ) = bind(this, floatParam(title, default, range, roundTo))
 
     fun KProperty1<in T, Int>.int(
-        @StringRes title: Int,
+        @StringRes title: Int? = null,
         default: Int,
         range: IntRange,
         roundTo: Int = 0
@@ -86,7 +86,7 @@ internal class StructuredParametersBuilder<T : Filter.ParameterValue> {
         allowAlpha: Boolean = false
     ) = bind(this, colorParam(title, default, allowAlpha))
 
-    fun KProperty1<in T, GmicFilterParams>.gmic(vararg fields: GmicField) =
+    internal fun KProperty1<in T, GmicFilterParams>.gmic(vararg fields: GmicField) =
         bind(this, gmicParam(*fields))
 
     fun KProperty1<in T, String>.text(@StringRes title: Int, default: () -> String) =
@@ -127,5 +127,5 @@ internal class StructuredParametersBuilder<T : Filter.ParameterValue> {
     val <V> KProperty1<in T, V>.editor: FilterParameterEditor<V>
         get() = FilterParameterEditor(parameter)
 
-    fun build(): StructuredParameters<T> = StructuredParameters(fields.toMap())
+    internal fun build(): StructuredParameters<T> = StructuredParameters(fields.toMap())
 }

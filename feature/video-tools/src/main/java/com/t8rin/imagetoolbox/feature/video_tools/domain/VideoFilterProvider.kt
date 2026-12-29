@@ -19,42 +19,43 @@ package com.t8rin.imagetoolbox.feature.video_tools.domain
 
 import com.t8rin.imagetoolbox.core.domain.saving.io.Writeable
 import com.t8rin.imagetoolbox.core.domain.transformation.Transformation
+import com.t8rin.imagetoolbox.core.filters.domain.model.TemplateFilter
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter
-import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilterLibrary
 import kotlinx.coroutines.flow.Flow
 
 internal interface VideoFilterProvider<Image> {
 
-    val library: Flow<VideoFilterLibrary>
+    fun getFavoriteFilters(): Flow<List<VideoFilter<*>>>
 
-    fun thumbnail(filter: VideoFilter): Transformation<Image>
+    fun getRecentFilters(): Flow<List<VideoFilter<*>>>
 
-    suspend fun addRecent(types: List<VideoFilter.Type>)
+    fun getTemplateFilters(): Flow<List<TemplateFilter>>
 
-    suspend fun toggleFavorite(type: VideoFilter.Type)
+    fun thumbnail(filter: VideoFilter<*>): Transformation<Image>
 
-    suspend fun reorderFavorites(order: List<VideoFilter.Type>)
+    suspend fun addRecent(filters: List<VideoFilter<*>>)
+
+    suspend fun toggleFavorite(filter: VideoFilter<*>)
+
+    suspend fun reorderFavorites(order: List<VideoFilter<*>>)
 
     suspend fun saveTemplate(
-        name: String,
-        layers: List<VideoFilter>,
+        template: TemplateFilter,
         originalName: String? = null
     )
-
-    suspend fun deleteTemplate(name: String) = deleteTemplates(listOf(name))
 
     suspend fun deleteTemplates(names: List<String>)
 
     suspend fun duplicateTemplate(name: String)
 
-    suspend fun templateString(name: String, layers: List<VideoFilter>): String?
+    suspend fun templateString(template: TemplateFilter): String?
 
     suspend fun importTemplate(value: String): Int
 
     suspend fun importTemplates(uris: List<String>): Int
 
     suspend fun exportTemplates(
-        templates: Map<String, List<VideoFilter>>,
+        templates: List<TemplateFilter>,
         destination: Writeable
     )
 }

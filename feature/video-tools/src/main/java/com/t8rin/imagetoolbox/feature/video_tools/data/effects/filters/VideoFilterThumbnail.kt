@@ -34,25 +34,34 @@ import coil3.toBitmap
 import com.t8rin.curves.GPUImageToneCurveFilter
 import com.t8rin.imagetoolbox.core.domain.model.IntegerSize
 import com.t8rin.imagetoolbox.core.domain.transformation.Transformation
+import com.t8rin.imagetoolbox.core.filters.domain.model.Filter
 import com.t8rin.imagetoolbox.core.utils.appContext
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.transformation
+import com.t8rin.imagetoolbox.feature.video_tools.domain.model.MatrixFilter
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter
-import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter.Type
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.UiVideoFilter
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.toUiFilter
 import jp.co.cyberagent.android.gpuimage.GPUImage
 import jp.co.cyberagent.android.gpuimage.filter.GPUImageColorMatrixFilter
 import jp.co.cyberagent.android.gpuimage.filter.GPUImageFilterGroup
 import kotlinx.coroutines.runInterruptible
 
 internal class VideoFilterThumbnail(
-    private val value: VideoFilter
+    source: VideoFilter<*>
 ) : Transformation<Bitmap> {
-    override val cacheKey = "video_${value.forTemplate()}"
+    private val filter = source.transformation
+
+    override val cacheKey = when (source) {
+        is UiVideoFilter<*> -> source.thumbnailKey()
+        else -> source.toUiFilter().thumbnailKey()
+    }
+
+    private val needsPrevious = filter.needsHistory && filter.isAnimatedFilter
 
     override suspend fun transform(input: Bitmap, size: IntegerSize): Bitmap {
-        if (!value.enabled || value.type == Type.CubeLut) return input
+        if (filter is VideoFilter.CubeLut) return input
         val result = runInterruptible {
-            val previous = if (value.type.needsHistory && value.type != Type.Deinterlace) {
-                input.previousFrame()
-            } else null
+            val previous = if (needsPrevious) input.previousFrame() else null
             try {
                 render(
                     input = input,
@@ -62,11 +71,11 @@ internal class VideoFilterThumbnail(
                 previous?.recycle()
             }
         }
-        val key = value.chromaKey ?: return result
-        val uri = key.background?.uri ?: key.backgroundUri ?: return result
+        if (filter !is VideoFilter.ChromaKey) return result
+        val uri = filter.value.background.uri.ifEmpty { return result }
         return result.withBackground(
             uri = uri,
-            crop = key.crop
+            crop = filter.value.crop
         )
     }
 
@@ -106,33 +115,36 @@ internal class VideoFilterThumbnail(
     }
 
     internal fun render(input: Bitmap, previous: Bitmap?): Bitmap {
-        if (value.type.needsHistory && previous == null && value.type != Type.Deinterlace) return input
+        if (needsPrevious && previous == null) return input
 
-        val filter = when {
-            value.type.isMatrix -> {
-                val matrix = value.matrix()
+        val gpuFilter = when {
+            filter is MatrixFilter -> {
+                val matrix = filter.matrix()
                 GPUImageColorMatrixFilter(1f, FloatArray(16) { matrix[it / 4 + it % 4 * 4] })
             }
 
-            value.type.multiPass -> GPUImageFilterGroup(
-                value.type.passes(isThumbnail = true).onEach { it.layer = value }
+            filter is GPUFilterTransformation && filter.multiPass -> GPUImageFilterGroup(
+                filter.createPasses(isThumbnail = true).onEach { it.currentFilter = filter }
             )
 
-            value.type == Type.MotionHeatmap -> MotionHeatmapThumbnail(
-                params = requireNotNull(value.heatmap),
+            filter is VideoFilter.MotionHeatmap -> MotionHeatmapThumbnail(
+                params = filter.value,
                 previous = requireNotNull(previous)
             )
 
-            value.type == Type.ToneCurves -> GPUImageToneCurveFilter(value.controlPoints)
+            filter is VideoFilter.ToneCurves -> GPUImageToneCurveFilter(filter.value.controlPoints)
             else -> VideoGpuImageFilter(
-                type = value.type,
+                filter = filter,
                 previousFrame = previous,
                 isThumbnail = true
-            ).apply { layer = value }
+            ).also { it.currentFilter = filter }
         }
         return GPUImage(appContext).apply {
             setImage(input)
-            setFilter(filter)
+            setFilter(gpuFilter)
         }.bitmapWithFilterApplied
     }
 }
+
+private fun <T : Filter.ParameterValue> UiVideoFilter<T>.thumbnailKey() =
+    "$serializationKey:${parameters.cacheKey(value)}"

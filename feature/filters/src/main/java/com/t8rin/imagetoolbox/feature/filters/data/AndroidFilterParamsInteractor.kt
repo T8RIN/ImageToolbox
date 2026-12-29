@@ -29,7 +29,6 @@ import com.t8rin.archive.ArchiveCompressionLevel
 import com.t8rin.archive.ArchiveFormat
 import com.t8rin.archive.SevenZipCompressionMethod
 import com.t8rin.archive.ZipCompressionMethod
-import com.t8rin.imagetoolbox.core.domain.TEMPLATE_EXT
 import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
 import com.t8rin.imagetoolbox.core.domain.image.ImageCompressor
 import com.t8rin.imagetoolbox.core.domain.image.ImageGetter
@@ -47,7 +46,7 @@ import com.t8rin.imagetoolbox.core.utils.toImageModel
 import com.t8rin.imagetoolbox.feature.archive_tools.domain.ArchiveManager
 import com.t8rin.imagetoolbox.feature.archive_tools.domain.model.ArchiveExtractionOptions
 import com.t8rin.imagetoolbox.feature.filters.data.utils.serialization.FilterSerialization
-import com.t8rin.imagetoolbox.feature.filters.data.utils.serialization.TemplateLinkCodec
+import com.t8rin.imagetoolbox.feature.filters.data.utils.serialization.archiveEntryName
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
@@ -117,17 +116,17 @@ internal class AndroidFilterParamsInteractor @Inject constructor(
         replacing: TemplateFilter?
     ) {
         val currentTemplates = getTemplateFilters().first()
-        val replacingContent = replacing?.let(::serializeTemplateFilter)
-        val newContent = serializeTemplateFilter(templateFilter)
+        val replacingContent = replacing?.let(serialization::serializeTemplateFilter)
+        val newContent = serialization.serializeTemplateFilter(templateFilter)
         val alreadyAdded = replacing == null && currentTemplates.any {
-            serializeTemplateFilter(it) == newContent
+            serialization.serializeTemplateFilter(it) == newContent
         }
 
         if (alreadyAdded) return
 
         val nextTemplates = currentTemplates
             .filterNot { template ->
-                val content = serializeTemplateFilter(template)
+                val content = serialization.serializeTemplateFilter(template)
                 content == replacingContent || content == newContent
             }
             .plus(templateFilter)
@@ -143,7 +142,7 @@ internal class AndroidFilterParamsInteractor @Inject constructor(
         onFailure: suspend () -> Unit
     ) {
         runCatching {
-            decodeTemplateFilter(string).also { addTemplateFilter(it) }
+            serialization.decodeTemplateFilter(string).also { addTemplateFilter(it) }
         }.onSuccess { templateFilter ->
             onSuccess(templateFilter.name, templateFilter.filters.size)
         }.onFailure {
@@ -153,12 +152,12 @@ internal class AndroidFilterParamsInteractor @Inject constructor(
 
     override suspend fun convertTemplateFilterToString(
         templateFilter: TemplateFilter
-    ): String = encodeTemplateFilter(templateFilter)
+    ): String = serialization.encodeTemplateFilter(templateFilter)
 
     override suspend fun removeTemplateFilter(templateFilter: TemplateFilter) {
-        val content = serializeTemplateFilter(templateFilter)
+        val content = serialization.serializeTemplateFilter(templateFilter)
         val nextTemplates = getTemplateFilters().first().filterNot {
-            serializeTemplateFilter(it) == content
+            serialization.serializeTemplateFilter(it) == content
         }
         dataStore.edit { prefs ->
             prefs[TEMPLATE_FILTERS] = serialization.encodeTemplates(nextTemplates)
@@ -219,7 +218,7 @@ internal class AndroidFilterParamsInteractor @Inject constructor(
                         templateFilter.archiveEntryName(index)
                     ).apply {
                         bufferedWriter().use { writer ->
-                            writer.write(encodeTemplateFilter(templateFilter))
+                            writer.write(serialization.encodeTemplateFilter(templateFilter))
                         }
                     }.toUri().toString()
                 }
@@ -295,20 +294,8 @@ internal class AndroidFilterParamsInteractor @Inject constructor(
         }
     }
 
-    private fun serializeTemplateFilter(templateFilter: TemplateFilter): String =
-        serialization.encodeTemplates(listOf(templateFilter))
-
-    private fun encodeTemplateFilter(templateFilter: TemplateFilter): String =
-        TemplateLinkCodec.encode(serializeTemplateFilter(templateFilter))
-
-    private fun decodeTemplateFilter(content: String): TemplateFilter {
-        val template = serialization.decodeTemplates(TemplateLinkCodec.decode(content)).single()
-        require(template.filters.isNotEmpty()) { "Empty filter template" }
-        return template
-    }
-
     private fun decodeTemplateFilterOrNull(content: String): TemplateFilter? =
-        runCatching { decodeTemplateFilter(content) }.getOrNull()
+        runCatching { serialization.decodeTemplateFilter(content) }.getOrNull()
 
     private suspend fun readText(uri: String): String? = withContext(ioDispatcher) {
         runCatching {
@@ -316,14 +303,6 @@ internal class AndroidFilterParamsInteractor @Inject constructor(
                 ?.bufferedReader()
                 ?.use { it.readText() }
         }.getOrNull()
-    }
-
-    private fun TemplateFilter.archiveEntryName(index: Int): String {
-        val safeName = name
-            .trim()
-            .replace(Regex("[^\\p{L}\\p{N}._-]+"), "_")
-            .ifEmpty { "template" }
-        return "${index + 1}_$safeName.$TEMPLATE_EXT"
     }
 }
 

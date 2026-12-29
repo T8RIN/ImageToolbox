@@ -24,8 +24,6 @@ import com.t8rin.imagetoolbox.core.domain.model.IntegerSize
 import com.t8rin.imagetoolbox.core.filters.domain.model.TemplateFilter
 import com.t8rin.imagetoolbox.core.filters.presentation.model.UiFilter
 import com.t8rin.imagetoolbox.feature.filters.data.AndroidFilterProvider
-import com.t8rin.imagetoolbox.feature.video_tools.data.decodeVideoFilterTemplates
-import com.t8rin.imagetoolbox.feature.video_tools.data.encodeVideoFilterTemplates
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilterValues
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.GeneratedVideoFilterCatalog
@@ -60,13 +58,8 @@ class VideoMorphologyTest {
                 GeneratedVideoFilterCatalog.create(type, parameters(width.toFloat(), circle))
             }
             val template = TemplateFilter("Small", filters)
-            val json = requireNotNull(parser.encodeVideoFilterTemplates(listOf(template)))
-            val restored = requireNotNull(
-                parser.decodeVideoFilterTemplates(
-                    json = json,
-                    strict = true
-                )
-            )
+            val encoded = GeneratedVideoFilterCatalog.encodeTemplates(listOf(template))
+            val restored = GeneratedVideoFilterCatalog.decodeTemplates(encoded)
             assertEquals(template.name, restored.single().name)
             val saved = restored.single().filters
             assertEquals(filters.size, saved.size)

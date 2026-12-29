@@ -63,7 +63,6 @@ import com.t8rin.imagetoolbox.feature.video_tools.domain.VideoManager
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.CameraPath
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoCapabilities
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoExportParams
-import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoInfo
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoPreviewFrame
@@ -198,13 +197,13 @@ internal class AndroidVideoManager @Inject constructor(
 
     override suspend fun readLut(
         uri: String,
-        type: VideoFilter.Type
+        isImage: Boolean
     ): VideoParams.Filters.Lut = withContext(ioDispatcher) {
         require((fileController.getSize(uri) ?: 0) <= maxMediaBufferSize()) {
             getString(R.string.file_is_too_large)
         }
-        val table = runSuspendCatching {
-            if (type == VideoFilter.Type.LUT512x512) {
+        runSuspendCatching {
+            if (isImage) {
                 uri.readLookupBitmap().lookupTable()
             } else {
                 val stream = checkNotNull(appContext.contentResolver.openInputStream(uri.toUri()))
@@ -213,10 +212,6 @@ internal class AndroidVideoManager @Inject constructor(
         }.getOrElse {
             error(getString(R.string.file_is_corrupted_or_unsupported))
         }
-        VideoParams.Filters.Lut(
-            path = uri,
-            table = table
-        )
     }
 
     override suspend fun audioDuration(uri: String): Long = runInterruptible(ioDispatcher) {

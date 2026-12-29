@@ -20,27 +20,25 @@ package com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.componen
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import com.t8rin.imagetoolbox.core.filters.domain.model.TemplateFilter
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.t8rin.imagetoolbox.core.filters.presentation.widget.FilterTemplateAddingGroup
 import com.t8rin.imagetoolbox.core.filters.presentation.widget.TemplateFilterSelectionItem
 import com.t8rin.imagetoolbox.core.filters.presentation.widget.addFilters.FilterTemplatesList
-import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter
-import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.UiVideoFilter
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.screenLogic.FiltersVideoToolComponent
 
 @Composable
 internal fun VideoFilterTemplates(
     component: FiltersVideoToolComponent,
-    templates: Map<String, List<VideoFilter>>,
     showImages: Boolean,
     onDismiss: () -> Unit
 ) {
+    val templateFilters by component.templatesFlow.collectAsStateWithLifecycle()
+
     FilterTemplatesList(
-        templateFilters = remember(templates) { templates.toTemplateFilters() },
+        templateFilters = templateFilters,
         addingGroup = {
             FilterTemplateAddingGroup(
                 onAddTemplateFilterFromString = component::importTemplate,
@@ -52,15 +50,14 @@ internal fun VideoFilterTemplates(
             )
         }
     ) { template, shape ->
-        val layers = templates.getValue(template.name)
         var showInfo by rememberSaveable { mutableStateOf(false) }
         TemplateFilterSelectionItem(
             templateFilter = template,
             onClick = {
                 onDismiss()
-                component.applyTemplate(layers)
+                component.applyTemplate(template)
             },
-            onLongClick = { component.previewTemplate(layers) },
+            onLongClick = { component.previewTemplate(template) },
             onInfoClick = { showInfo = true },
             onRequestFilterMapping = component::filterToTransformation,
             showPreviewImage = showImages,
@@ -71,23 +68,8 @@ internal fun VideoFilterTemplates(
             component = component,
             visible = showInfo,
             template = template,
-            layers = layers,
-            onEdit = {
-                onDismiss()
-                component.editTemplate(
-                    name = template.name,
-                    layers = layers
-                )
-            },
-            onDelete = { component.deleteTemplate(template.name) },
+            onEdit = onDismiss,
             onDismiss = { showInfo = false }
         )
     }
-}
-
-internal fun Map<String, List<VideoFilter>>.toTemplateFilters() = map { [name, layers] ->
-    TemplateFilter(
-        name = name,
-        filters = layers.map(::UiVideoFilter)
-    )
 }

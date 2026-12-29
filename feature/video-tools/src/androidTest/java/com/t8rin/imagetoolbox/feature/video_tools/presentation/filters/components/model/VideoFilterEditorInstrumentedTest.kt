@@ -50,7 +50,7 @@ class VideoFilterEditorInstrumentedTest {
         }.toMap()
         var shared = 0
         for (registration in GeneratedVideoFilterCatalog.registrations) {
-            val filter = registration.type.newFilter().transformation
+            val filter = registration.create(null).transformation
             val video = filter.toUiFilter()
             assertEquals(registration.key, filter.value.javaClass, video.value.javaClass)
             assertEquals(registration.key, filter::class, video.transformation::class)

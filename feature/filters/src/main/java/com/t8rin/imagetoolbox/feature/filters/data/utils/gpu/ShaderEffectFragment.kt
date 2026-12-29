@@ -24,13 +24,7 @@ internal fun String.toFragmentShader(uniforms: List<ShaderUniform>): String = bu
     appendLine("varying highp vec2 textureCoordinate;")
     appendLine("uniform sampler2D inputImageTexture;")
     appendLine("uniform vec2 imageAspect;")
-    uniforms.forEach {
-        val type = when (it) {
-            is ShaderUniform.Number -> "float"
-            is ShaderUniform.Color -> "vec4"
-        }
-        appendLine("uniform $type ${it.name};")
-    }
+    uniforms.forEach { appendLine(it.declaration) }
     if (uniforms.none { it.name == "offsetX" }) appendLine("const float offsetX = 0.0;")
     if (uniforms.none { it.name == "offsetY" }) appendLine("const float offsetY = 0.0;")
     if (uniforms.none { it.name == "scale" }) appendLine("const float scale = 1.0;")

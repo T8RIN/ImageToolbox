@@ -19,7 +19,7 @@ package com.t8rin.imagetoolbox.feature.filters.data.model
 
 import com.t8rin.imagetoolbox.core.filters.domain.model.FilterParam
 
-internal class FilterParameterEditor<T>(
+class FilterParameterEditor<T> internal constructor(
     private val bind: (FilterField<T>) -> Unit
 ) {
     operator fun invoke(

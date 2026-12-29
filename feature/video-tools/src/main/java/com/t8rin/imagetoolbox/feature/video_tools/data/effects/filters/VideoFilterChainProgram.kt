@@ -34,21 +34,21 @@ internal class VideoFilterBatchProgram(
 ) : VideoFilterChainProgram(hdr) {
 
     class Pass(
-        val layer: VideoFilter,
-        val at: (Long) -> VideoFilter?
+        val filter: VideoFilter<*>,
+        val at: (Long) -> VideoFilter<*>?
     )
 
-    override val filters = passes.map { VideoGpuImageFilter(it.layer.type) }
+    override val filters = passes.map { VideoGpuImageFilter(it.filter) }
     private val active = ArrayList<GPUImageFilter>(passes.size)
 
     override fun activeFilters(timeUs: Long): List<GPUImageFilter> {
         active.clear()
         passes.forEachIndexed { index, pass ->
-            val layer = pass.at(timeUs) ?: return@forEachIndexed
-            val filter = filters[index]
-            filter.layer = layer
-            filter.timeUs = timeUs
-            active.add(filter)
+            val filter = pass.at(timeUs) ?: return@forEachIndexed
+            val gpuFilter = filters[index]
+            gpuFilter.currentFilter = filter
+            gpuFilter.timeUs = timeUs
+            active.add(gpuFilter)
         }
         return active
     }

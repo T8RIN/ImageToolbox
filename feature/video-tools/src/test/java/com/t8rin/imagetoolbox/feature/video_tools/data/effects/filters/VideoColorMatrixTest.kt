@@ -18,11 +18,12 @@
 package com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters
 
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.GrayscaleFilter
+import com.t8rin.imagetoolbox.feature.video_tools.domain.model.MatrixFilter
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilterValues
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.GeneratedVideoFilterCatalog
-import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.newFilter
-import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.withValue
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.UiSepiaFilter
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.UiVideoFilter
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -32,18 +33,20 @@ class VideoColorMatrixTest {
 
     private val fixed = GeneratedVideoFilterCatalog.registrations
         .map { it.create(null) }
-        .filter { it is VideoFilter.Matrix<*> && it !is VideoFilter.Grayscale }
+        .filter { it.transformation is MatrixFilter && it !is VideoFilter.Grayscale }
+
+    private val UiVideoFilter<*>.matrix get() = (transformation as MatrixFilter).matrix()
 
     @Test
     fun colorGradesPreserveAlphaAndInterpolateFromIdentity() {
         for (filter in fixed) {
-            val full = filter.transformation.matrix()
+            val full = filter.matrix
             assertEquals(16, full.size)
             assertTrue(filter.serializationKey, full.all(Float::isFinite))
             assertEquals(1f, full[15], 0f)
             for (index in listOf(3, 7, 11)) assertEquals(0f, full[index], 0f)
-            val neutral = filter.withValue(filter.withSingleNumber(0f)).transformation.matrix()
-            val partial = filter.withValue(filter.withSingleNumber(0.25f)).transformation.matrix()
+            val neutral = filter.copy(filter.withSingleNumber(0f)).matrix
+            val partial = filter.copy(filter.withSingleNumber(0.25f)).matrix
             for (i in full.indices) {
                 val identity = if (i % 5 == 0) 1f else 0f
                 assertEquals(identity, neutral[i], 0f)
@@ -54,7 +57,7 @@ class VideoColorMatrixTest {
 
     @Test
     fun fixedGradesAreDistinct() {
-        assertEquals(fixed.size, fixed.distinctBy { it.transformation.matrix().toList() }.size)
+        assertEquals(fixed.size, fixed.distinctBy { it.matrix.toList() }.size)
     }
 
     @Test
@@ -87,7 +90,7 @@ class VideoColorMatrixTest {
                 0.189f, 0.168f, 0.131f, 0f,
                 0f, 0f, 0f, 1f
             ),
-            VideoFilter.Sepia::class.newFilter().transformation.matrix(),
+            UiSepiaFilter().matrix,
             0.00001f
         )
     }

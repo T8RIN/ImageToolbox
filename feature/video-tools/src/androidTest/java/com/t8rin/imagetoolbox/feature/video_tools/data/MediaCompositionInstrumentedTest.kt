@@ -52,7 +52,6 @@ import com.t8rin.imagetoolbox.feature.video_tools.data.input.imageVideoFrame
 import com.t8rin.imagetoolbox.feature.video_tools.data.input.imageVideoInfo
 import com.t8rin.imagetoolbox.feature.video_tools.data.input.videoInfo
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoClip
-import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoPreviewFrame
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoRange
@@ -60,7 +59,7 @@ import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoTransition
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.sourcePosition
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.preview.createCompositionPlayer
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.preview.previewRatio
-import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.newFilter
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.UiNegativeFilter
 import com.t8rin.imagetoolbox.feature.watermarking.domain.WatermarkApplier
 import com.t8rin.imagetoolbox.feature.watermarking.domain.WatermarkParams
 import kotlinx.coroutines.CompletableDeferred
@@ -409,7 +408,7 @@ class MediaCompositionInstrumentedTest {
     fun timedChromaKeyCompositesBetweenFiltersAndBypassesForOriginal() = runBlocking(Dispatchers.IO) {
         val source = video()
         val backdrop = image(createBitmap(320, 240).apply { eraseColor(Color.BLUE) })
-        val negative = VideoFilter.Negative::class.newFilter()
+        val negative = UiNegativeFilter()
         val key = ChromaKeyFilter(
             value = ChromaKeyFilterCodec.Default.copy(
                 key = Color.WHITE,

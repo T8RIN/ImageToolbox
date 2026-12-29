@@ -63,11 +63,10 @@ import com.t8rin.imagetoolbox.core.ui.widget.image.imageStickyHeader
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.container
 import com.t8rin.imagetoolbox.core.ui.widget.text.marquee
 import com.t8rin.imagetoolbox.core.ui.widget.utils.rememberAvailableHeight
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.isAnimatedFilter
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.preview.PlaybackControls
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.preview.VideoPlayback
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.preview.VideoPreview
-import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.info
-import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.isAnimatedFilter
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.screenLogic.FiltersVideoToolComponent
 
 @Composable
@@ -75,13 +74,12 @@ internal fun VideoFilterPreviewSheet(
     component: FiltersVideoToolComponent,
     playback: VideoPlayback?,
     onPreviewChange: (Uri) -> Unit,
-    templateNames: Set<String>,
     onAddFilter: () -> Unit,
     onReorder: (() -> Unit)?,
     onApply: () -> Unit
 ) {
-    val layers = component.previewLayers
-    val visible = layers.isNotEmpty()
+    val filters = component.previewFilters
+    val visible = filters.isNotEmpty()
     val previewImage = if (playback == null && (component.creatingTemplate || visible)) {
         LocalFilterPreviewModelProvider.current.preview
     } else null
@@ -91,7 +89,6 @@ internal fun VideoFilterPreviewSheet(
         playback = playback.takeUnless { visible },
         previewImage = previewImage,
         onPreviewChange = onPreviewChange,
-        templateNames = templateNames,
         onAddFilter = onAddFilter,
         onReorder = onReorder
     )
@@ -100,7 +97,7 @@ internal fun VideoFilterPreviewSheet(
         playback?.positionMs?.takeIf { visible && !playback.playing }
     }
     val dismiss = {
-        component.setPreview(emptyList())
+        component.setPreviewData(null)
         if (playback != null && position != null) {
             playback.pause()
             playback.seek(position)
@@ -108,7 +105,7 @@ internal fun VideoFilterPreviewSheet(
     }
     val compositionKey = component.params.compositionKey
     val previousKey = rememberPrevious(compositionKey)
-    val temporal = layers.any { it.enabled && it.type.isAnimatedFilter }
+    val temporal = filters.any { it.isVisible && it.transformation.isAnimatedFilter }
     DisposableEffect(visible, playback, temporal) {
         if (playback != null && position != null) {
             val range = component.params.range
@@ -146,7 +143,8 @@ internal fun VideoFilterPreviewSheet(
                     title = {
                         Text(
                             text = stringResource(
-                                layers.singleOrNull()?.type?.info?.title ?: R.string.filter_preview
+                                filters.singleOrNull()?.title
+                                    ?: R.string.filter_preview
                             ),
                             modifier = Modifier.marquee()
                         )
@@ -171,14 +169,16 @@ internal fun VideoFilterPreviewSheet(
                 .navigationBarsPadding()
                 .padding(bottom = 16.dp)
         ) {
-            layers.forEach { layer ->
-                key(layer.id) {
+            filters.forEachIndexed { index, filter ->
+                key(index, filter::class) {
                     VideoFilterItem(
                         component = component,
-                        layer = layer,
+                        filter = filter,
+                        index = index,
                         playback = playback,
                         onRemove = {
-                            if (layers.size == 1) dismiss() else component.removeFilter(layer.id)
+                            if (filters.size == 1) dismiss()
+                            else component.removeFilterAtIndex(index)
                         }
                     )
                 }

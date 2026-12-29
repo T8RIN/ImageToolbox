@@ -159,6 +159,8 @@ class FilterDefinitionProcessorTest {
         assertTrue("type = VideoFilter.Sample::class" in catalog)
         assertTrue("group = Temporal" in catalog)
         assertTrue("SampleFilterCodec::decode" in catalog)
+        assertTrue("SampleFilter.parameters::encode" in catalog)
+        assertTrue("SampleFilter.parameters::isValid" in catalog)
         assertTrue("UiSampleFilter(" in catalog)
         fixture.compile(
             listOf(files.getValue("VideoFilterValues.kt"), files.getValue("SampleParams.kt"))
@@ -177,7 +179,7 @@ class FilterDefinitionProcessorTest {
     }
 
     @Test
-    fun `an empty video filter validates the stored fields and reuses its domain value`() {
+    fun `an empty video filter reuses its domain value without a parameter codec`() {
         val fixture = videoFixture(
             schema = "Empty",
             value = "Filter.EmptyValue"
@@ -193,8 +195,9 @@ class FilterDefinitionProcessorTest {
         assertTrue("class UiSampleFilter : UiVideoFilter<" in editor)
         assertTrue("structuredParameters {}" in editor)
         assertTrue("VideoFilterValues.sample()" in editor)
-        assertTrue("StoredParameterValues(it, emptyList())" in catalog)
-        assertTrue("VideoFilterValues.sample()" in catalog)
+        assertFalse("paramsKey =" in catalog)
+        assertFalse("decodeParams =" in catalog)
+        assertFalse("encodeParams =" in catalog)
         assertTrue("create = { _ -> UiSampleFilter() }" in catalog)
         fixture.compile(listOf(files.getValue("VideoFilterValues.kt")))
     }

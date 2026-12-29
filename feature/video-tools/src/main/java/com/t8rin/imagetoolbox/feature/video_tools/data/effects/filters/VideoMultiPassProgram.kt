@@ -22,75 +22,19 @@ package com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters
 import androidx.annotation.OptIn
 import androidx.media3.common.util.UnstableApi
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter
-import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter.Type
 import jp.co.cyberagent.android.gpuimage.filter.GPUImageFilter
 
-internal val Type.multiPass: Boolean
-    get() = (registration.effect as? VideoGpuEffect)?.multiPass == true
-
-internal fun Type.passes(isThumbnail: Boolean): List<VideoGpuImageFilter> = buildList {
-    fun addPair(type: Type, source: VideoGpuImageFilter? = null) {
-        val first = VideoGpuImageFilter(
-            type = type,
-            source = source,
-            isThumbnail = isThumbnail
-        )
-        add(first)
-        add(
-            VideoGpuImageFilter(
-                type = type,
-                firstPass = first
-            )
-        )
-    }
-
-    when (this@passes) {
-        Type.Opening, Type.TopHat -> {
-            addPair(Type.Erode)
-            addPair(Type.Dilation)
-        }
-
-        Type.Closing, Type.BlackHat -> {
-            addPair(Type.Dilation)
-            addPair(Type.Erode)
-        }
-
-        Type.MorphologicalGradient -> {
-            addPair(Type.Erode)
-            addPair(
-                type = Type.MorphologicalGradient,
-                source = first()
-            )
-        }
-
-        Type.Isophotes -> {
-            addPair(Type.GaussianBlur)
-            add(VideoGpuImageFilter(type = Type.Isophotes))
-        }
-
-        else -> addPair(this@passes)
-    }
-    if (this@passes == Type.TopHat || this@passes == Type.BlackHat) {
-        add(
-            VideoGpuImageFilter(
-                type = this@passes,
-                firstPass = first()
-            )
-        )
-    }
-}
-
 internal class VideoMultiPassProgram(
-    type: Type,
+    filter: GPUFilterTransformation,
     hdr: Boolean,
-    private val at: (Long) -> VideoFilter?
+    private val at: (Long) -> VideoFilter<*>?
 ) : VideoFilterChainProgram(hdr) {
 
-    override val filters = type.passes(isThumbnail = false)
+    override val filters = filter.createPasses(isThumbnail = false)
 
     override fun activeFilters(timeUs: Long): List<GPUImageFilter> {
-        val layer = at(timeUs) ?: return emptyList()
-        filters.forEach { it.layer = layer }
+        val filter = at(timeUs) ?: return emptyList()
+        filters.forEach { it.currentFilter = filter }
         return filters
     }
 }

@@ -18,14 +18,13 @@
 package com.t8rin.imagetoolbox.feature.filters.data.utils.serialization
 
 import com.t8rin.imagetoolbox.feature.filters.data.model.FilterField
-import java.nio.charset.CharacterCodingException
 import kotlin.io.encoding.Base64
 import kotlin.reflect.KProperty1
 
-internal class StoredParameterValues(
+class StoredParameterValues(
     value: String,
     properties: List<KProperty1<*, *>>,
-    legacyOrder: List<KProperty1<*, *>>
+    legacyOrder: List<KProperty1<*, *>> = emptyList()
 ) {
     private val named = isNamed(value)
 

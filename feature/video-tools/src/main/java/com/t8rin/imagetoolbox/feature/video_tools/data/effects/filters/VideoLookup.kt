@@ -29,15 +29,19 @@ import com.awxkee.jxlcoderlibjxl.JxlCoder
 import com.t8rin.imagetoolbox.core.data.image.utils.static
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.utils.appContext
-import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.VideoLookup
-import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter.Type
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams.Filters.Lut
-import java.io.File
+import jp.co.cyberagent.android.gpuimage.filter.GPUImageLookupFilter
 
 private const val LOOKUP_SIZE = 512
 
-internal val Type.lookupResource: Int?
-    get() = (registration.effect as? VideoLookup)?.resource
+internal abstract class LookupFilter(
+    val resource: Int,
+    val intensity: Float
+) : GPUFilterTransformation() {
+
+    override fun fragmentShader(firstPass: VideoGpuImageFilter?) =
+        GPUImageLookupFilter.LOOKUP_FRAGMENT_SHADER
+}
 
 internal fun Int.decodeLookup(): Bitmap = appContext.resources.openRawResource(this).use { stream ->
     when (this) {
@@ -60,22 +64,15 @@ internal suspend fun String.readLookupBitmap(): Bitmap {
     return bitmap.scale(LOOKUP_SIZE, LOOKUP_SIZE)
 }
 
-internal fun Bitmap.lookupTable(): Lut.Table {
+internal fun Bitmap.lookupTable(): Lut {
     val colors = IntArray(width * height)
     getPixels(colors, 0, width, 0, 0, width, height)
-    return Lut.Table(
+    return Lut(
         size = width,
         colors = colors
     )
 }
 
-internal fun Lut.Table.lookupBitmap(): Bitmap = createBitmap(size, size).apply {
+internal fun Lut.lookupBitmap(): Bitmap = createBitmap(size, size).apply {
     setPixels(colors, 0, size, 0, 0, size, size)
-}
-
-internal fun File.validateLookupImage() {
-    val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-    BitmapFactory.decodeFile(path, bounds)
-    require(bounds.outWidth == LOOKUP_SIZE && bounds.outHeight == LOOKUP_SIZE && bounds.outMimeType == "image/png")
-    requireNotNull(BitmapFactory.decodeFile(path)).recycle()
 }

@@ -27,12 +27,13 @@ import com.t8rin.imagetoolbox.core.filters.presentation.widget.filterItem.Filter
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedSliderItem
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter
+import com.t8rin.imagetoolbox.feature.video_tools.domain.model.copy
 import kotlin.math.roundToInt
 
 @Composable
 internal fun HeatmapParamsItem(
-    params: VideoFilter.Heatmap,
-    onValueChange: (VideoFilter.Heatmap) -> Unit,
+    params: VideoFilter.MotionHeatmap.Value,
+    onValueChange: (VideoFilter.MotionHeatmap.Value) -> Unit,
     previewOnly: Boolean
 ) {
     Column(modifier = Modifier.padding(8.dp)) {

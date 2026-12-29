@@ -24,230 +24,204 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import com.t8rin.imagetoolbox.core.data.utils.outputStream
+import com.t8rin.imagetoolbox.core.domain.TEMPLATE_EXT
 import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
-import com.t8rin.imagetoolbox.core.domain.json.JsonParser
+import com.t8rin.imagetoolbox.core.domain.model.ifVisible
 import com.t8rin.imagetoolbox.core.domain.saving.io.Writeable
-import com.t8rin.imagetoolbox.core.domain.utils.ListUtils.toggle
+import com.t8rin.imagetoolbox.core.domain.transformation.EmptyTransformation
+import com.t8rin.imagetoolbox.core.domain.transformation.Transformation
+import com.t8rin.imagetoolbox.core.domain.utils.ListUtils.replaceAt
+import com.t8rin.imagetoolbox.core.domain.utils.ListUtils.toggleByClass
 import com.t8rin.imagetoolbox.core.domain.utils.runSuspendCatching
+import com.t8rin.imagetoolbox.core.filters.domain.model.TemplateFilter
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.utils.appContext
+import com.t8rin.imagetoolbox.core.utils.filename
 import com.t8rin.imagetoolbox.core.utils.getString
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.VideoFilterThumbnail
 import com.t8rin.imagetoolbox.feature.video_tools.domain.VideoFilterProvider
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter
-import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilterLibrary
-import com.t8rin.imagetoolbox.feature.video_tools.domain.model.canExportTemplate
-import kotlinx.coroutines.CancellationException
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.GeneratedVideoFilterCatalog
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.GeneratedVideoFilterCatalog.serializeTemplateFilter
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.toUiFilter
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
-import java.io.ByteArrayOutputStream
-import java.io.File
 import java.io.InputStream
 import javax.inject.Inject
-import kotlin.io.encoding.Base64
 
 internal class AndroidVideoFilterProvider @Inject constructor(
     private val dataStore: DataStore<Preferences>,
-    private val jsonParser: JsonParser,
     dispatchersHolder: DispatchersHolder
 ) : VideoFilterProvider<Bitmap>, DispatchersHolder by dispatchersHolder {
 
-    private val key = stringPreferencesKey("video_filter_library")
+    override fun getFavoriteFilters(): Flow<List<VideoFilter<*>>> = getFilters(FAVORITE_FILTERS)
 
-    override val library = dataStore.data
+    override fun getRecentFilters(): Flow<List<VideoFilter<*>>> = getFilters(RECENT_FILTERS)
+
+    override fun getTemplateFilters(): Flow<List<TemplateFilter>> =
+        dataStore.data
+            .map { it[TEMPLATE_FILTERS] }
+            .distinctUntilChanged()
+            .map { value ->
+                value?.let { GeneratedVideoFilterCatalog.decodeTemplates(it, skipInvalid = true) }
+                    .orEmpty()
+            }
+            .flowOn(defaultDispatcher)
+
+    private fun getFilters(key: Preferences.Key<String>) = dataStore.data
         .map { it[key] }
         .distinctUntilChanged()
-        .map(::decode)
+        .map { value ->
+            value?.let { GeneratedVideoFilterCatalog.decodeFilters(it, false) }.orEmpty()
+        }
         .flowOn(defaultDispatcher)
 
-    private fun decode(value: String?): VideoFilterLibrary =
-        value?.let(jsonParser::decodeVideoFilterLibrary) ?: VideoFilterLibrary()
+    override fun thumbnail(filter: VideoFilter<*>): Transformation<Bitmap> = filter.ifVisible {
+        VideoFilterThumbnail(this)
+    } ?: EmptyTransformation()
 
-    override fun thumbnail(filter: VideoFilter) = VideoFilterThumbnail(filter)
+    override suspend fun addRecent(filters: List<VideoFilter<*>>) = updateFilters(RECENT_FILTERS) {
+        (filters.asReversed() + it).distinctBy(GeneratedVideoFilterCatalog::key).take(20)
+    }
 
-    override suspend fun addRecent(types: List<VideoFilter.Type>) = update(
-        transform = {
-            copy(recent = (types.asReversed() + recent).distinct().take(20))
+    override suspend fun toggleFavorite(filter: VideoFilter<*>) = updateFilters(FAVORITE_FILTERS) {
+        it.toggleByClass(filter.toUiFilter())
+    }
+
+    override suspend fun reorderFavorites(order: List<VideoFilter<*>>) =
+        updateFilters(FAVORITE_FILTERS) { favorites ->
+            val current = favorites.associateByTo(mutableMapOf(), GeneratedVideoFilterCatalog::key)
+            order.mapNotNull { current.remove(GeneratedVideoFilterCatalog.key(it)) } + current.values
         }
-    )
-
-    override suspend fun toggleFavorite(type: VideoFilter.Type) = update(
-        transform = {
-            copy(favorites = favorites.toggle(type))
-        }
-    )
-
-    override suspend fun reorderFavorites(order: List<VideoFilter.Type>) = update(
-        transform = {
-            copy(favorites = order.intersect(favorites).toList() + (favorites - order.toSet()))
-        }
-    )
 
     override suspend fun saveTemplate(
-        name: String,
-        layers: List<VideoFilter>,
+        template: TemplateFilter,
         originalName: String?
-    ) = update(
-        transform = {
-            require(name == originalName || name !in templates) {
-                getString(R.string.video_filter_duplicate_template)
-            }
-            val renamed = if (originalName == null || name == originalName) templates
-            else templates.mapKeys { if (it.key == originalName) name else it.key }
-            copy(templates = renamed + (name to layers.map { it.forTemplate() }))
-        }
-    )
+    ) = updateTemplates { templates ->
+        val existing = templates.find { it.name == template.name }
+        if (existing != null && originalName == null &&
+            serializeTemplateFilter(existing) == serializeTemplateFilter(template)
+        ) return@updateTemplates templates
 
-    override suspend fun deleteTemplates(names: List<String>) = update(
-        transform = {
-            copy(templates = templates - names.toSet())
+        require(existing == null || template.name == originalName) {
+            getString(R.string.video_filter_duplicate_template)
         }
-    )
+        val index = templates.indexOfFirst { it.name == originalName }
+        if (index < 0) templates + template
+        else templates.replaceAt(index) { template }
+    }
 
-    override suspend fun duplicateTemplate(name: String) = update(
-        transform = {
-            val layers = templates[name] ?: return@update this
-            copy(templates = templates + (templates.availableName(name) to layers))
-        }
-    )
+    override suspend fun deleteTemplates(names: List<String>) = updateTemplates { templates ->
+        val selected = names.toSet()
+        templates.filterNot { it.name in selected }
+    }
 
-    private fun Map<String, *>.availableName(name: String): String {
+    override suspend fun duplicateTemplate(name: String) = updateTemplates { templates ->
+        val template = templates.find { it.name == name } ?: return@updateTemplates templates
+        val names = templates.mapTo(mutableSetOf()) { it.name }
+        templates + template.copy(name = names.availableName(name))
+    }
+
+    private fun Set<String>.availableName(name: String): String {
         var result = name
         while (result in this) result = getString(R.string.template_copy_name, result)
         return result
     }
 
     override suspend fun templateString(
-        name: String,
-        layers: List<VideoFilter>
+        template: TemplateFilter
     ): String? = withContext(defaultDispatcher) {
-        if (!layers.canExportTemplate || layers.any { it.lut != null }) return@withContext null
+        if (!template.canExportTemplate) return@withContext null
         runSuspendCatching {
-            val output = ByteArrayOutputStream()
-            jsonParser.writeVideoFilterTemplates(
-                templates = mapOf(name to layers),
-                output = output,
-                openLut = ::openLut
-            )
-            val content = QR_PREFIX + Base64.encode(output.toByteArray())
-            content.takeIf { it.length <= MAX_QR_LENGTH }
+            GeneratedVideoFilterCatalog.encodeTemplateFilter(template)
+                .takeIf { it.length <= MAX_QR_LENGTH }
         }.getOrNull()
     }
 
     override suspend fun importTemplate(value: String): Int = withContext(ioDispatcher) {
-        if (value.length > MAX_QR_LENGTH || !value.startsWith(QR_PREFIX)) return@withContext 0
+        if (value.length > MAX_QR_LENGTH) return@withContext 0
         runSuspendCatching {
-            val archive = Base64.decode(value.removePrefix(QR_PREFIX))
-            importArchive(
-                input = archive.inputStream(),
-                fromQr = true
-            )
+            addTemplates(listOf(GeneratedVideoFilterCatalog.decodeTemplateFilter(value)))
         }.getOrDefault(0)
     }
 
     override suspend fun importTemplates(uris: List<String>): Int = withContext(ioDispatcher) {
-        prepareLuts(library.first())
-        uris.distinct().sumOf { uri ->
+        uris.distinct().sumOf { source ->
             runSuspendCatching {
-                val input = requireNotNull(appContext.contentResolver.openInputStream(uri.toUri()))
-                importArchive(input)
+                val uri = source.toUri()
+                val single = uri.filename()?.endsWith(".$TEMPLATE_EXT") == true
+                val input = requireNotNull(appContext.contentResolver.openInputStream(uri))
+                if (single) {
+                    val content = input.use { it.readTemplateContent().decodeToString() }
+                    addTemplates(listOf(GeneratedVideoFilterCatalog.decodeTemplateFilter(content)))
+                } else importArchive(input)
             }.getOrDefault(0)
         }
     }
 
-    internal suspend fun importArchive(
-        input: InputStream,
-        fromQr: Boolean = false
-    ): Int {
-        val files = mutableListOf<File>()
-        try {
-            val imported = jsonParser.readVideoFilterTemplates(
-                input = input,
-                createLut = {
-                    require(!fromQr)
-                    File.createTempFile("lut_", ".$it", lutDirectory).also(files::add)
-                }
-            )
-            if (fromQr) require(imported.size == 1)
-            currentCoroutineContext().ensureActive()
-            var publishing = false
-            try {
-                update {
-                    val merged = templates.toMutableMap()
-                    for ([name, layers] in imported) {
-                        if (merged[name] != layers) merged[merged.availableName(name)] = layers
-                    }
-                    publishing = true
-                    copy(templates = merged)
-                }
-            } catch (e: CancellationException) {
-                // DataStore may have committed before resuming us. prepareLuts removes orphans.
-                if (publishing) files.clear()
-                throw e
+    internal suspend fun importArchive(input: InputStream): Int =
+        addTemplates(readVideoFilterTemplates(input))
+
+    private suspend fun addTemplates(imported: List<TemplateFilter>): Int {
+        require(imported.all { it.name.isNotBlank() && it.canExportTemplate })
+        currentCoroutineContext().ensureActive()
+        updateTemplates { templates ->
+            val merged = templates.associateByTo(mutableMapOf()) { it.name }
+            for (template in imported) {
+                val content = merged[template.name]?.let(::serializeTemplateFilter)
+                if (content != null && content == serializeTemplateFilter(template)) continue
+                val name = merged.keys.availableName(template.name)
+                merged[name] = template.copy(name = name)
             }
-            files.clear()
-            return imported.size
-        } finally {
-            files.forEach { it.delete() }
+            merged.values.toList()
         }
+        return imported.size
     }
 
     override suspend fun exportTemplates(
-        templates: Map<String, List<VideoFilter>>,
+        templates: List<TemplateFilter>,
         destination: Writeable
     ) = withContext(ioDispatcher) {
-        jsonParser.writeVideoFilterTemplates(
+        writeVideoFilterTemplates(
             templates = templates,
-            output = destination.outputStream(),
-            openLut = ::openLut
+            output = destination.outputStream()
         )
     }
 
-    private fun openLut(path: String): InputStream = requireNotNull(
-        appContext.contentResolver.openInputStream(path.toUri())
-    ) { getString(R.string.file_is_corrupted_or_unsupported) }
+    private suspend fun updateFilters(
+        key: Preferences.Key<String>,
+        transform: (List<VideoFilter<*>>) -> List<VideoFilter<*>>
+    ) {
+        dataStore.edit { preferences ->
+            val filters =
+                preferences[key]?.let { GeneratedVideoFilterCatalog.decodeFilters(it, false) }
+                    .orEmpty()
+            preferences[key] = GeneratedVideoFilterCatalog.encodeFilters(transform(filters))
+        }
+    }
 
-    private suspend fun update(
-        transform: VideoFilterLibrary.() -> VideoFilterLibrary
+    private suspend fun updateTemplates(
+        transform: (List<TemplateFilter>) -> List<TemplateFilter>
     ): Unit = withContext(ioDispatcher) {
         dataStore.edit { preferences ->
-            val current = decode(preferences[key])
-            val updated = current.transform()
-            if (updated == current) return@edit
-            val json = jsonParser.encodeVideoFilterLibrary(updated)
-            preferences[key] = requireNotNull(json) { getString(R.string.processing_failed) }
-            if (current.templates !== updated.templates) prepareLuts(
-                library = current,
-                importing = false
-            )
+            val current = preferences[TEMPLATE_FILTERS]
+                ?.let { GeneratedVideoFilterCatalog.decodeTemplates(it, skipInvalid = true) }
+                .orEmpty()
+            preferences[TEMPLATE_FILTERS] =
+                GeneratedVideoFilterCatalog.encodeTemplates(transform(current))
         }
     }
 
     private companion object {
-        const val QR_PREFIX = "ImageToolbox:VideoFilter:"
         const val MAX_QR_LENGTH = 1273
-
-        val lutDirectory by lazy { File(appContext.filesDir, "video_filter_luts") }
-        var prepared = false
-
-        @Synchronized
-        fun prepareLuts(library: VideoFilterLibrary, importing: Boolean = true) {
-            if (prepared) return
-            val paths = library.templates.values
-                .flatMap { layers -> layers.mapNotNull { it.lut?.path } }
-                .filterTo(mutableSetOf()) { it.startsWith("file:") }
-            if (!importing && paths.isEmpty()) return
-
-            lutDirectory.mkdirs()
-            lutDirectory.listFiles()?.forEach { file ->
-                if (file.toUri().toString() !in paths) file.delete()
-            }
-            prepared = true
-        }
     }
 }
+
+private val FAVORITE_FILTERS = stringPreferencesKey("FAVORITE_VIDEO_FILTERS")
+private val RECENT_FILTERS = stringPreferencesKey("RECENT_VIDEO_FILTERS")
+private val TEMPLATE_FILTERS = stringPreferencesKey("VIDEO_FILTER_TEMPLATES")

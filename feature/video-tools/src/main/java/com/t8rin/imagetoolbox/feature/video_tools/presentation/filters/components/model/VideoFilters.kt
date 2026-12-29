@@ -17,23 +17,9 @@
 
 package com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model
 
-import com.t8rin.imagetoolbox.core.domain.model.FileModel
-import com.t8rin.imagetoolbox.core.domain.model.ImageModel
-import com.t8rin.imagetoolbox.core.filters.domain.model.Filter
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter
-import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams.Filters.Lut
-import com.t8rin.imagetoolbox.feature.video_tools.domain.model.copy
 
-internal fun VideoFilter<*>.toUiFilter(): UiVideoFilter<*> =
-    this as? UiVideoFilter<*> ?: GeneratedVideoFilterCatalog.toUiFilter(this)
-
-internal fun VideoFilter<*>.withValue(value: Filter.ParameterValue = this.value) =
-    toUiFilter().copy(value) as UiVideoFilter<*>
-
-internal fun VideoFilter<*>.withLut(lut: Lut) = withValue(
-    when (val params = value) {
-        is VideoFilter.CubeLut.Value -> params.copy(file = FileModel(lut.path), lut = lut)
-        is VideoFilter.LUT512x512.Value -> params.copy(image = ImageModel(lut.path), lut = lut)
-        else -> error(this::class)
-    }
-)
+internal fun VideoFilter<*>.toUiFilter(): UiVideoFilter<*> = when (this) {
+    is UiVideoFilter<*> -> copy(value)
+    else -> GeneratedVideoFilterCatalog.toUiFilter(this)
+}

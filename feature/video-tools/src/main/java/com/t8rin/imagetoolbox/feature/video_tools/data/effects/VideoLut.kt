@@ -40,7 +40,7 @@ import java.util.StringTokenizer
 import kotlin.coroutines.CoroutineContext
 import kotlin.math.roundToInt
 
-internal suspend fun Reader.readCubeLut(): Lut.Table {
+internal suspend fun Reader.readCubeLut(): Lut {
     val context = currentCoroutineContext()
     return runInterruptible(Dispatchers.IO) {
         val min = FloatArray(3)
@@ -112,7 +112,7 @@ internal suspend fun Reader.readCubeLut(): Lut.Table {
                 }
             }
         }
-        Lut.Table(
+        Lut(
             size = length,
             colors = colors
         )
@@ -179,10 +179,10 @@ private fun FloatArray.sampleColor(size: Int, r: Float, g: Float, b: Float): Int
     return Color.rgb(channel(start), channel(start + 1), channel(start + 2))
 }
 
-internal fun Lut.Table.effect(strength: Int): SingleColorLut =
+internal fun Lut.effect(strength: Int): SingleColorLut =
     SingleColorLut.createFromBitmap(bitmap(strength))
 
-internal fun Lut.Table.previewEffect(strength: (Long) -> Int) = GlEffect { _, hdr ->
+internal fun Lut.previewEffect(strength: (Long) -> Int) = GlEffect { _, hdr ->
     object : CompositingProgram(hdr, LUT_SHADER) {
         private var texture = 0
 
@@ -204,7 +204,7 @@ internal fun Lut.Table.previewEffect(strength: (Long) -> Int) = GlEffect { _, hd
     }
 }
 
-private fun Lut.Table.bitmap(strength: Int): Bitmap {
+private fun Lut.bitmap(strength: Int): Bitmap {
     val pixels = if (strength == 100) colors else {
         val ramp = IntArray(size) { (it * 255f / (size - 1)).roundToInt() }
         IntArray(colors.size) { i ->

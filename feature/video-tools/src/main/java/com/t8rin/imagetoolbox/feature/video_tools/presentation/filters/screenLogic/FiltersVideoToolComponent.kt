@@ -20,8 +20,10 @@ package com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.screenLo
 import android.content.Intent
 import android.graphics.Bitmap
 import android.net.Uri
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.toMutableStateList
 import androidx.core.net.toUri
 import coil3.transform.Transformation
 import com.arkivanov.decompose.ComponentContext
@@ -34,12 +36,15 @@ import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
 import com.t8rin.imagetoolbox.core.domain.image.ImageShareProvider
 import com.t8rin.imagetoolbox.core.domain.saving.FileController
 import com.t8rin.imagetoolbox.core.domain.utils.ListUtils.leftFrom
-import com.t8rin.imagetoolbox.core.domain.utils.ListUtils.replaceAt
 import com.t8rin.imagetoolbox.core.domain.utils.ListUtils.rightFrom
 import com.t8rin.imagetoolbox.core.domain.utils.runSuspendCatching
 import com.t8rin.imagetoolbox.core.domain.utils.smartJob
 import com.t8rin.imagetoolbox.core.domain.utils.timestamp
+import com.t8rin.imagetoolbox.core.filters.domain.model.Filter
+import com.t8rin.imagetoolbox.core.filters.domain.model.TemplateFilter
 import com.t8rin.imagetoolbox.core.filters.presentation.model.UiFilter
+import com.t8rin.imagetoolbox.core.filters.presentation.model.createUiFilter
+import com.t8rin.imagetoolbox.core.filters.presentation.model.hasSameValue
 import com.t8rin.imagetoolbox.core.filters.presentation.widget.addFilters.AddFiltersSheetComponent
 import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
@@ -50,24 +55,25 @@ import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.helper.ContextUtils.takePersistablePermission
 import com.t8rin.imagetoolbox.core.ui.utils.helper.toCoil
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
+import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.core.utils.getString
 import com.t8rin.imagetoolbox.feature.video_tools.domain.VideoFilterProvider
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoClip
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter
-import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilterLibrary
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoRange
-import com.t8rin.imagetoolbox.feature.video_tools.domain.model.reordered
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.BaseVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.VideoToolManager
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.GeneratedVideoFilterCatalog
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.UiVideoFilter
-import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.cubeLutFilter
-import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.ui
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.toUiFilter
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
@@ -122,17 +128,37 @@ class FiltersVideoToolComponent @AssistedInject internal constructor(
         addFiltersSheetComponentFactory(componentContext.childContext("addFiltersVideo"))
     }
 
-    internal val library = filterProvider.library.stateIn(
-        scope = componentScope,
-        started = SharingStarted.Lazily,
-        initialValue = VideoFilterLibrary()
-    )
+    internal val favoritesFlow = filterProvider.getFavoriteFilters()
+        .map { filters -> filters.map { it.toUiFilter() } }
+        .stateIn(
+            scope = componentScope,
+            started = SharingStarted.Lazily,
+            initialValue = emptyList()
+        )
+
+    internal val recentFiltersFlow = filterProvider.getRecentFilters()
+        .map { filters -> filters.map { it.toUiFilter() } }
+        .stateIn(
+            scope = componentScope,
+            started = SharingStarted.Lazily,
+            initialValue = emptyList()
+        )
+
+    internal val templatesFlow: StateFlow<List<TemplateFilter>> =
+        filterProvider.getTemplateFilters()
+            .map { it.toMutableStateList() }
+            .stateIn(
+                scope = componentScope,
+                started = SharingStarted.Lazily,
+                initialValue = emptyList()
+            )
 
     private class Preview(
-        layers: List<VideoFilter>,
+        initial: VideoParams.Filters,
         val originalName: String? = null
     ) {
-        val chain = mutableStateOf(VideoParams.Filters(layers))
+        val chain = mutableStateOf(initial)
+        val filters by derivedStateOf { chain.value.filters.map { it.toUiFilter() } }
     }
 
     private val _preview = mutableStateOf<Preview?>(null)
@@ -141,22 +167,21 @@ class FiltersVideoToolComponent @AssistedInject internal constructor(
     private val template by _template
     private val _savingTemplate = mutableStateOf(false)
     private val editor get() = preview ?: template
-    internal val previewLayers get() = preview?.chain?.value?.layers.orEmpty()
-    internal val templateLayers get() = template?.chain?.value?.layers.orEmpty()
-    internal val previewReady get() = editor?.chain?.value?.ready == true && !isImageLoading && !_savingTemplate.value
+    internal val previewFilters get() = preview?.filters.orEmpty()
+    internal val templateFilters get() = template?.filters.orEmpty()
+    internal val previewReady get() = preview?.chain?.value?.ready == true && !isImageLoading
+    internal val canSaveTemplate
+        get() = preview == null && templateFilters.isNotEmpty() && !isImageLoading && !_savingTemplate.value
     internal val creatingTemplate get() = template != null
     internal val editingTemplateName get() = template?.originalName
     private var templatePreviewJob: Job? by smartJob()
 
-    override val haveChanges: Boolean get() = layers.isNotEmpty() && super.haveChanges
+    override val haveChanges: Boolean get() = filters.isNotEmpty() && super.haveChanges
     override val canProcess: Boolean get() = editor == null && params.ready
 
     private val chain get() = super.paramsFor(null)
     private val editingChain get() = editor?.chain?.value ?: chain
-    internal val layers get() = chain.layers
-    private var lastLayerId = 0L
-
-    private fun VideoFilter.newLayer() = copy(id = ++lastLayerId)
+    internal val filters by derivedStateOf { chain.filters.map { it.toUiFilter() } }
 
     private data class Snapshot(
         val chain: VideoParams.Filters,
@@ -206,7 +231,7 @@ class FiltersVideoToolComponent @AssistedInject internal constructor(
             edit(
                 continuous = continuous,
                 action = {
-                    if (value.layers.isEmpty()) ranges.clear()
+                    if (value.filters.isEmpty()) ranges.clear()
                     updateParams(value)
                 }
             )
@@ -237,7 +262,7 @@ class FiltersVideoToolComponent @AssistedInject internal constructor(
         super.setUris(files)
         when {
             replace -> {
-                if (uris.isNotEmpty() && previous.layers.isNotEmpty()) updateParams(previous)
+                if (uris.isNotEmpty() && previous.filters.isNotEmpty()) updateParams(previous)
                 edits.reset()
             }
 
@@ -257,51 +282,70 @@ class FiltersVideoToolComponent @AssistedInject internal constructor(
 
     override fun paramsFor(uri: Uri?): VideoParams.Filters {
         val value = template?.chain?.value ?: super.paramsFor(uri)
-        return if (previewLayers.isEmpty()) value else value.copy(layers = value.layers + previewLayers)
+        val extra = preview?.chain?.value ?: return value
+        return value.append(extra)
     }
 
-    internal fun filterToTransformation(filter: UiFilter<*>): Transformation =
-        if (filter is UiVideoFilter) filterToTransformation(filter.value)
-        else addFiltersSheetComponent.filterToTransformation(filter)
+    private fun VideoParams.Filters.append(other: VideoParams.Filters) = copy(
+        filters = filters + other.filters,
+        background = other.background ?: background,
+        luts = if (other.luts.isEmpty()) luts else luts + other.luts
+    )
 
-    internal fun filterToTransformation(layer: VideoFilter): Transformation {
-        if (layer.enabled && layer.lut != null) {
-            return addFiltersSheetComponent.filterToTransformation(
-                layer.type.ui.editor(layer) ?: layer.cubeLutFilter()
-            )
+    internal fun filterToTransformation(filter: UiFilter<*>): Transformation {
+        if (filter !is UiVideoFilter<*>) return addFiltersSheetComponent.filterToTransformation(
+            filter
+        )
+        val editor = when (val value = filter.value) {
+            is VideoFilter.CubeLut.Value -> createUiFilter(Filter.CubeLut::class, value)
+            is VideoFilter.LUT512x512.Value -> createUiFilter(Filter.LUT512x512::class, value)
+            else -> null
         }
-        return filterProvider.thumbnail(layer).toCoil()
+        return if (filter.isVisible && editor != null) {
+            addFiltersSheetComponent.filterToTransformation(editor)
+        } else filterProvider.thumbnail(filter).toCoil()
     }
 
-    internal fun setPreview(layers: List<VideoFilter>) {
+    internal fun setPreviewData(filter: UiVideoFilter<*>?) {
         cancelTemplatePreview()
-        _preview.value = if (layers.isEmpty()) null else Preview(layers.map { it.newLayer() })
+        _preview.update {
+            filter?.let { Preview(VideoParams.Filters(listOf(it))) }
+        }
     }
 
-    internal fun createTemplate(layers: List<VideoFilter> = this.layers) {
+    internal fun createTemplate(filters: List<UiVideoFilter<*>> = this.filters) {
         cancelTemplatePreview()
-        _template.value = Preview(layers = layers.map { it.newLayer() })
+        val selected = filters.filter { it.canUseTemplate }
+        _template.value = Preview(
+            VideoParams.Filters(
+                filters = selected,
+                background = chain.background?.takeIf { clip ->
+                    selected.any { it is VideoFilter.ChromaKey && it.value.background.uri == clip.uri }
+                }
+            )
+        )
     }
 
     internal fun closeTemplate() {
-        setPreview(emptyList())
+        setPreviewData(null)
         _template.value = null
     }
 
     internal fun applyPreview() {
-        if (preview == null || !previewReady) return
-        val layers = previewLayers
-        setPreview(emptyList())
-        addFilters(layers)
+        val value = preview?.chain?.value ?: return
+        if (!previewReady) return
+        setPreviewData(null)
+        addFilters(value)
     }
 
-    internal fun addFilter(layer: VideoFilter) = addFilters(listOf(layer.newLayer()))
+    internal fun addFilter(filter: UiVideoFilter<*>) {
+        addFilters(VideoParams.Filters(listOf(filter.copy(filter.value))))
+    }
 
-    private fun addFilters(layers: List<VideoFilter>) {
-        if (layers.isEmpty()) return
-        val current = editingChain
-        changeFilters(current.copy(layers = current.layers + layers))
-        editLibrary(action = { filterProvider.addRecent(layers.map { it.type }) })
+    private fun addFilters(value: VideoParams.Filters) {
+        if (value.filters.isEmpty()) return
+        changeFilters(editingChain.append(value))
+        editFilters(action = { filterProvider.addRecent(value.filters) })
     }
 
     private fun changeFilters(value: VideoParams.Filters, continuous: Boolean = false) {
@@ -311,53 +355,87 @@ class FiltersVideoToolComponent @AssistedInject internal constructor(
                 value = value,
                 continuous = continuous
             )
-            value.layers.isEmpty() && preview != null -> setPreview(emptyList())
+            value.filters.isEmpty() && preview != null -> setPreviewData(null)
             else -> current.chain.value = value
         }
     }
 
-    internal fun updateFilter(layer: VideoFilter) {
-        if (layer.lut != null && layer.lut.table == null) {
-            selectLut(
-                path = layer.lut.path,
-                layerId = layer.id,
-                type = layer.type
+    internal fun updateFilter(value: Any, index: Int) {
+        val filter = editingChain.filters.getOrNull(index) ?: return
+        val current = (editor?.filters ?: filters)[index]
+        if (current.hasSameValue(value) && filter.isVisible == current.isVisible) return
+        val updated = current.copy(value)
+
+        if (filter is VideoFilter.ChromaKey && updated is VideoFilter.ChromaKey &&
+            updated.value.background != filter.value.background
+        ) {
+            val uri = updated.value.background.uri
+            if (uri.isEmpty()) return replaceFilter(index, updated, background = null)
+
+            val target = editor
+            return loadExtra(
+                requireSource = false,
+                block = {
+                    val clip = readBackground(uri)
+                    if (editor !== target || editingChain.filters.getOrNull(index) !== filter) return@loadExtra
+                    if (filter.value.background.uri.isEmpty() && params.background != null) return@loadExtra
+                    replaceFilter(index, updated, background = clip)
+                }
             )
-            return
         }
-        val current = editingChain
-        val index = current.layers.indexOfFirst { it.id == layer.id }
-        if (index < 0) return
-        val previous = current.layers[index]
-        if (previous == layer) return
-        changeFilters(
-            value = current.copy(
-                layers = current.layers.replaceAt(
-                    index = index,
-                    transform = { layer }
-                )
-            ),
-            continuous = previous.enabled == layer.enabled && previous.lut == layer.lut &&
-                    previous.chromaKey?.background == layer.chromaKey?.background
+
+        val uri = lutUri(updated)
+        if (!uri.isNullOrEmpty() && uri !in editingChain.luts) {
+            return loadLut(updated, uri, index)
+        }
+
+        replaceFilter(
+            index = index,
+            filter = updated,
+            continuous = filter.isVisible == updated.isVisible && uri == lutUri(filter)
         )
     }
 
-    internal fun removeFilter(layerId: Long) {
+    private fun replaceFilter(
+        index: Int,
+        filter: VideoFilter<*>?,
+        background: VideoClip? = editingChain.background,
+        luts: Map<String, VideoParams.Filters.Lut> = editingChain.luts,
+        continuous: Boolean = false
+    ) {
         val current = editingChain
-        changeFilters(current.copy(layers = current.layers.filterNot { it.id == layerId }))
+        val filters = current.filters.toMutableList()
+        val previous = if (filter == null) filters.removeAt(index) else filters.set(index, filter)
+        val uri = if (continuous) null else lutUri(previous)
+        changeFilters(
+            value = current.copy(
+                filters = filters,
+                background = background?.takeUnless {
+                    filter == null && previous is VideoFilter.ChromaKey && previous.value.background.uri == it.uri
+                },
+                luts = if (uri != null && filters.none { lutUri(it) == uri }) luts - uri else luts
+            ),
+            continuous = continuous
+        )
     }
 
-    internal fun duplicateFilter(layerId: Long) {
-        val current = editingChain
-        val index = current.layers.indexOfFirst { it.id == layerId }
-        if (index < 0) return
-        val layer = current.layers[index]
-        if (layer.chromaKey?.background != null) return
-        val layers = current.layers.toMutableList().apply { add(index + 1, layer.newLayer()) }
-        changeFilters(current.copy(layers = layers))
+    internal fun removeFilterAtIndex(index: Int) {
+        if (index in editingChain.filters.indices) replaceFilter(index, null)
     }
 
-    internal fun reorder(order: List<Long>) = changeFilters(editingChain.reordered(order))
+    internal fun duplicateFilterAtIndex(index: Int) {
+        val current = editingChain
+        val filter = current.filters.getOrNull(index) ?: return
+        if (filter is VideoFilter.ChromaKey && filter.value.background.uri.isNotEmpty()) return
+        val filters = current.filters.toMutableList().apply {
+            add(index + 1, filter.toUiFilter())
+        }
+        changeFilters(current.copy(filters = filters))
+    }
+
+    internal fun updateFiltersOrder(filters: List<UiVideoFilter<*>>) {
+        changeFilters(editingChain.copy(filters = filters))
+    }
 
     internal fun setInterval(enabled: Boolean) {
         val uri = selectedUri ?: return
@@ -391,23 +469,6 @@ class FiltersVideoToolComponent @AssistedInject internal constructor(
         return requireNotNull(original)
     }
 
-    internal fun updateChromaKey(layerId: Long, value: VideoFilter.ChromaKey) {
-        val layer = params.layers.firstOrNull { it.id == layerId } ?: return
-        updateFilter(layer.copy(chromaKey = value))
-    }
-
-    internal fun selectBackground(layerId: Long, uri: Uri) = loadExtra(
-        requireSource = false,
-        block = {
-            val clip = readBackground(uri.toString())
-            val key = params.layers.firstOrNull { it.id == layerId }?.chromaKey ?: return@loadExtra
-            updateChromaKey(
-                layerId = layerId,
-                value = key.copy(background = clip)
-            )
-        }
-    )
-
     private suspend fun readBackground(uri: String): VideoClip {
         val source = videoManager.inspect(
             uri = uri,
@@ -415,105 +476,111 @@ class FiltersVideoToolComponent @AssistedInject internal constructor(
             includeImages = true
         )
         require(source.canPreview) { getString(R.string.video_unsupported) }
-        return VideoClip(
-            info = source,
-            uri = uri
+        return VideoClip(info = source, uri = uri)
+    }
+
+    internal fun addCubeLut(filter: UiFilter<Filter.CubeLut.Value>) {
+        loadLut(
+            filter = GeneratedVideoFilterCatalog.create(
+                type = VideoFilter.CubeLut::class,
+                value = filter.value
+            ),
+            uri = filter.value.file.uri
         )
     }
 
-    internal fun selectLut(
-        path: String,
-        layerId: Long? = null,
-        type: VideoFilter.Type = VideoFilter.Type.CubeLut
+    private fun loadLut(
+        filter: UiVideoFilter<*>,
+        uri: String,
+        index: Int? = null
     ) {
         val target = editor
+        val previous = index?.let { editingChain.filters[it] }
         loadExtra(
             requireSource = false,
             block = {
                 val lut = videoManager.readLut(
-                    uri = path,
-                    type = type
+                    uri = uri,
+                    isImage = filter is VideoFilter.LUT512x512
                 )
                 if (target !== editor) return@loadExtra
-                if (layerId == null) {
-                    addFilter(
-                        VideoFilter(
-                            type = type,
-                            lut = lut
+                if (index == null) {
+                    addFilters(
+                        VideoParams.Filters(
+                            filters = listOf(filter),
+                            luts = mapOf(uri to lut)
                         )
                     )
-                } else {
-                    val layer =
-                        editingChain.layers.firstOrNull { it.id == layerId } ?: return@loadExtra
-                    updateFilter(layer.copy(lut = lut))
+                } else if (editingChain.filters.getOrNull(index) === previous) {
+                    replaceFilter(index, filter, luts = editingChain.luts + (uri to lut))
                 }
             }
         )
     }
 
-    internal fun toggleFavorite(filter: UiVideoFilter) = editLibrary(
+    private fun lutUri(filter: VideoFilter<*>): String? = when (filter) {
+        is VideoFilter.CubeLut -> filter.value.file.uri
+        is VideoFilter.LUT512x512 -> filter.value.image.data as? String
+        else -> null
+    }
+
+    internal fun toggleFavorite(filter: UiVideoFilter<*>) = editFilters(
         action = {
-            filterProvider.toggleFavorite(filter.value.type)
+            filterProvider.toggleFavorite(filter)
         }
     )
 
-    internal fun reorderFavoriteFilters(order: List<UiVideoFilter>) = editLibrary(
+    internal fun reorderFavoriteFilters(order: List<UiVideoFilter<*>>) = editFilters(
         action = {
-            filterProvider.reorderFavorites(order.map { it.value.type })
+            filterProvider.reorderFavorites(order)
         }
     )
 
     internal fun saveTemplate(name: String) {
         val draft = template ?: return
-        if (preview != null || !previewReady || name.isBlank()) return
-        val selected = draft.chain.value.layers
+        if (!canSaveTemplate || name.isBlank()) return
+        val value = draft.chain.value
+        val selected = value.filters
         _savingTemplate.value = true
         componentScope.launch {
             runSuspendCatching {
                 withContext(ioDispatcher) {
-                    selected.mapNotNull { it.lut?.path ?: it.chromaKey?.background?.uri }.distinct()
-                        .forEach {
-                            it.toUri()
-                                .takePersistablePermission(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                        }
+                    value.background?.uri?.toUri()
+                        ?.takePersistablePermission(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                     filterProvider.saveTemplate(
-                        name = name.trim(),
-                        layers = selected,
+                        template = TemplateFilter(
+                            name = name.trim(),
+                            filters = selected
+                        ),
                         originalName = draft.originalName
                     )
                 }
-                if (editor === draft && templateLayers == selected) closeTemplate()
+                if (editor === draft && draft.chain.value === value) closeTemplate()
             }.onFailure(AppToastHost::showFailureToast)
             _savingTemplate.value = false
         }
     }
 
-    internal fun deleteTemplate(name: String) = editLibrary(
+    internal fun removeTemplateFilter(templateFilter: TemplateFilter) =
+        removeTemplateFilters(listOf(templateFilter))
+
+    internal fun removeTemplateFilters(templateFilters: List<TemplateFilter>) = editFilters(
         action = {
-            filterProvider.deleteTemplate(name)
+            filterProvider.deleteTemplates(templateFilters.map { it.name })
         }
     )
 
-    internal fun deleteTemplates(names: List<String>) = editLibrary(
+    internal fun duplicateTemplateFilter(templateFilter: TemplateFilter) = editFilters(
         action = {
-            filterProvider.deleteTemplates(names)
-        }
-    )
-
-    internal fun duplicateTemplate(name: String) = editLibrary(
-        action = {
-            filterProvider.duplicateTemplate(name)
+            filterProvider.duplicateTemplate(templateFilter.name)
             AppToastHost.showConfetti()
         }
     )
 
-    internal suspend fun templateString(name: String, layers: List<VideoFilter>): String? =
-        filterProvider.templateString(
-            name = name,
-            layers = layers
-        )
+    internal suspend fun templateString(template: TemplateFilter): String? =
+        filterProvider.templateString(template)
 
-    internal fun importTemplate(value: String) = editLibrary(
+    internal fun importTemplate(value: String) = editFilters(
         action = {
             val count = filterProvider.importTemplate(value)
             AppToastHost.showToast(
@@ -527,7 +594,7 @@ class FiltersVideoToolComponent @AssistedInject internal constructor(
 
     internal fun importTemplateFile(uri: String) = importTemplates(listOf(uri.toUri()))
 
-    internal fun importTemplates(uris: List<Uri>) = editLibrary(
+    internal fun importTemplates(uris: List<Uri>) = editFilters(
         action = {
             val count = filterProvider.importTemplates(uris.map(Uri::toString))
             AppToastHost.showToast(
@@ -542,7 +609,7 @@ class FiltersVideoToolComponent @AssistedInject internal constructor(
     internal fun templateFilename() = "video_filter_templates_${timestamp()}.zip"
 
     internal fun exportTemplates(
-        templates: Map<String, List<VideoFilter>>,
+        templates: List<TemplateFilter>,
         uri: Uri,
         onSuccess: () -> Unit = {}
     ) {
@@ -561,7 +628,7 @@ class FiltersVideoToolComponent @AssistedInject internal constructor(
         }
     }
 
-    internal fun shareTemplates(templates: Map<String, List<VideoFilter>>) {
+    internal fun shareTemplates(templates: List<TemplateFilter>) {
         componentScope.launch {
             shareProvider.shareData(
                 writeData = { destination ->
@@ -580,87 +647,67 @@ class FiltersVideoToolComponent @AssistedInject internal constructor(
         templatePreviewJob = null
     }
 
-    internal fun previewTemplate(layers: List<VideoFilter>) {
+    internal fun previewTemplate(template: TemplateFilter) {
         templatePreviewJob = componentScope.launch {
             runSuspendCatching {
-                _preview.value = Preview(loadTemplate(layers))
+                _preview.value = Preview(loadTemplate(template))
             }.onFailure(AppToastHost::showFailureToast)
         }
     }
 
-    internal fun editTemplate(name: String, layers: List<VideoFilter>) {
+    internal fun editTemplate(template: TemplateFilter) {
         cancelTemplatePreview()
         val target = editor
         val destination = childStack.value.active
         loadExtra(
             requireSource = false,
             block = {
-                val filters = loadTemplate(
-                    template = layers,
+                val loaded = loadTemplate(
+                    template = template,
                     editing = true
                 )
                 if (editor === target && childStack.value.active === destination) {
                     _template.value = Preview(
-                        layers = filters,
-                        originalName = name
+                        initial = loaded,
+                        originalName = template.name
                     )
                 }
             }
         )
     }
 
-    internal fun applyTemplate(layers: List<VideoFilter>) {
+    internal fun applyTemplate(template: TemplateFilter) {
         cancelTemplatePreview()
         val target = editor
         loadExtra(
             requireSource = false,
             block = {
-                val filters = loadTemplate(layers)
-                if (target === editor) addFilters(filters)
+                val loaded = loadTemplate(template)
+                if (target === editor) addFilters(loaded)
             }
         )
     }
 
     private suspend fun loadTemplate(
-        template: List<VideoFilter>,
+        template: TemplateFilter,
         editing: Boolean = false
-    ): List<VideoFilter> {
-        require(editing || layers.none { it.chromaKey?.background != null } ||
-                template.none { it.chromaKey?.backgroundUri != null }) {
+    ): VideoParams.Filters {
+        val filters = template.filters.map {
+            require(it is VideoFilter<*>)
+            it.toUiFilter()
+        }
+        val background = filters.filterIsInstance<VideoFilter.ChromaKey>()
+            .firstOrNull { it.value.background.uri.isNotEmpty() }
+        require(editing || chain.background == null || background == null) {
             getString(R.string.video_chroma_background_limit)
         }
-        val luts = mutableMapOf<Pair<VideoFilter.Type, String>, VideoParams.Filters.Lut>()
-        return template.map { layer ->
-            val key = layer.chromaKey
-            val background = key?.backgroundUri
-            when {
-                background != null -> {
-                    val clip = readBackground(background)
-                    layer.copy(
-                        chromaKey = key.copy(
-                            background = clip,
-                            backgroundUri = null
-                        )
-                    )
-                }
-
-                layer.lut != null -> {
-                    val path = layer.lut.path
-                    val lut = luts.getOrPut(layer.type to path) {
-                        videoManager.readLut(
-                            uri = path,
-                            type = layer.type
-                        )
-                    }
-                    layer.copy(lut = lut)
-                }
-
-                else -> layer
-            }.newLayer()
-        }
+        return VideoParams.Filters(
+            filters = filters,
+            background = background?.let { readBackground(it.value.background.uri) }
+        )
     }
 
-    private fun editLibrary(action: suspend () -> Unit) {
+    private fun editFilters(action: suspend () -> Unit) {
         componentScope.launch {
             runSuspendCatching { action() }.onFailure(AppToastHost::showFailureToast)
         }

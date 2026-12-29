@@ -67,6 +67,7 @@ import com.t8rin.imagetoolbox.core.domain.model.MimeType
 import com.t8rin.imagetoolbox.core.domain.utils.timestamp
 import com.t8rin.imagetoolbox.core.filters.domain.model.TemplateFilter
 import com.t8rin.imagetoolbox.core.filters.presentation.model.UiFilter
+import com.t8rin.imagetoolbox.core.filters.presentation.model.previewKey
 import com.t8rin.imagetoolbox.core.filters.presentation.widget.addFilters.AddFiltersSheetComponent
 import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
@@ -420,7 +421,10 @@ fun FilterTemplateManagerContent(
                     ) {
                         itemsIndexed(
                             items = templates,
-                            key = { index, template -> "$index-${template.hashCode()}" }
+                            key = { index, template ->
+                                val filters = template.filters.map { it.previewKey() }
+                                "$index-${template.name}-${filters.hashCode()}"
+                            }
                         ) { index, template ->
                             val checked = template in selectedTemplates
                             PreferenceItemOverload(

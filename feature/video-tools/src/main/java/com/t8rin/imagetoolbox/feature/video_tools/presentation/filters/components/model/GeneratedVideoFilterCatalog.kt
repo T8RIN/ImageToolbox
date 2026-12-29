@@ -23,7 +23,10 @@ import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.MotionPhotosAuto
 import com.t8rin.imagetoolbox.core.resources.icons.Movie
+import com.t8rin.imagetoolbox.feature.filters.data.utils.serialization.FilterListSerializer
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter
+import java.net.URLDecoder
+import java.net.URLEncoder
 import kotlin.reflect.KClass
 
 internal data object Cinema : Group.Custom(
@@ -41,11 +44,13 @@ internal class UiVideoFilterRegistration(
     val implementation: KClass<out VideoFilter<*>>,
     val group: Group,
     val key: String,
-    val decode: (String) -> Filter.ParameterValue,
+    val paramsKey: String? = null,
+    val encodeParams: ((Any) -> String?)? = null,
+    val decodeParams: ((String) -> Filter.ParameterValue)? = null,
     val create: (Filter.ParameterValue?) -> UiVideoFilter<*>
 )
 
-internal object GeneratedVideoFilterCatalog {
+internal object GeneratedVideoFilterCatalog : FilterListSerializer<UiVideoFilter<*>>() {
 
     val registrations = uiVideoFilterRegistrations()
     private val byType = registrations.associateBy { it.type }
@@ -57,11 +62,39 @@ internal object GeneratedVideoFilterCatalog {
         value: Filter.ParameterValue? = null
     ): UiVideoFilter<*> = byType.getValue(type).create(value)
 
+    public override fun key(filter: Filter<*>): String {
+        require(filter is VideoFilter<*>)
+        return when (filter) {
+            is UiVideoFilter<*> -> filter.serializationKey
+            else -> byImplementation.getValue(filter::class).key
+        }
+    }
+
     fun toUiFilter(filter: VideoFilter<*>): UiVideoFilter<*> =
         byImplementation.getValue(filter::class).create(filter.value)
 
-    fun restore(key: String, params: String? = null): UiVideoFilter<*>? {
-        val entry = byKey[key] ?: return null
-        return entry.create(params?.let(entry.decode))
+    override fun encodeParams(filter: Filter<*>): Pair<String, String> {
+        if (filter.value is Filter.EmptyValue) return "Unit" to "Unit"
+        val entry = byKey.getValue(key(filter))
+        val payload = requireNotNull(entry.encodeParams?.invoke(filter.value))
+        return requireNotNull(entry.paramsKey) to payload
     }
+
+    override fun restoreDefault(key: String) = byKey[key]?.create?.invoke(null)
+
+    override fun restoreStored(key: String, params: Pair<String, String>?): UiVideoFilter<*>? {
+        val entry = byKey[key] ?: return null
+        requireNotNull(params)
+        if (entry.paramsKey == null) {
+            require(params == ("Unit" to "Unit"))
+            return entry.create(null)
+        }
+        require(params.first == entry.paramsKey)
+        return entry.create(requireNotNull(entry.decodeParams).invoke(params.second))
+    }
+
+    override fun encodeName(name: String): String =
+        URLEncoder.encode(name, "UTF-8").replace("+", "%20")
+
+    override fun decodeName(name: String): String = URLDecoder.decode(name, "UTF-8")
 }

@@ -19,12 +19,21 @@ package com.t8rin.imagetoolbox.feature.filters.data.utils.gpu
 
 import android.graphics.Color
 import android.opengl.GLES20
+import com.t8rin.imagetoolbox.core.domain.model.OffsetModel
 import kotlin.math.min
 
-internal sealed interface ShaderUniform {
+sealed interface ShaderUniform {
     val name: String
 
+    val declaration: String
+        get() = when (this) {
+            is Number -> "uniform float $name;"
+            is Point -> "uniform vec2 $name;"
+            is Color -> "uniform vec4 $name;"
+        }
+
     data class Number(override val name: String, val value: Float) : ShaderUniform
+    data class Point(override val name: String, val value: OffsetModel) : ShaderUniform
     data class Color(override val name: String, val value: Int) : ShaderUniform
 }
 
@@ -42,6 +51,11 @@ internal class ShaderEffectGpuFilter(
             val location = GLES20.glGetUniformLocation(program, uniform.name)
             when (uniform) {
                 is ShaderUniform.Number -> setFloat(location, uniform.value)
+                is ShaderUniform.Point -> setFloatVec2(
+                    location,
+                    floatArrayOf(uniform.value.x, uniform.value.y)
+                )
+
                 is ShaderUniform.Color -> {
                     val color = uniform.value
                     setFloatVec4(

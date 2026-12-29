@@ -30,7 +30,7 @@ import com.t8rin.imagetoolbox.core.settings.domain.model.DomainFontFamily
 import com.t8rin.imagetoolbox.core.settings.domain.model.FontType
 import kotlin.io.encoding.Base64
 
-internal sealed class FilterField<T>(
+sealed class FilterField<T>(
     private val value: () -> T,
     val info: FilterParam
 ) {
@@ -176,7 +176,7 @@ internal fun floatParam(
 ): FilterField.Number = FilterField.Number(default, FilterParam(title, range, roundTo))
 
 internal fun intParam(
-    @StringRes title: Int,
+    @StringRes title: Int?,
     default: Int,
     range: IntRange,
     roundTo: Int = 0
@@ -239,6 +239,7 @@ internal fun stringParam(@StringRes title: Int, default: () -> String): FilterFi
 internal fun floatArrayParam(columns: Int, default: () -> FloatArray): FilterField.Array =
     FilterField.Array(default, columns)
 
+@PublishedApi
 internal inline fun <reified T : Enum<T>> enumParam(
     @StringRes title: Int? = null,
     noinline label: (T) -> Int,
@@ -322,7 +323,7 @@ internal fun <T> editorParam(
     cache
 )
 
-internal fun control(
+fun control(
     @StringRes title: Int? = null,
     valueRange: ClosedFloatingPointRange<Float>,
     roundTo: Int = 2,

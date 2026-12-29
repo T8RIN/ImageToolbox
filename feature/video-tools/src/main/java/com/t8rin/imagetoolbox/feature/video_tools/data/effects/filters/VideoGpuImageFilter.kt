@@ -25,7 +25,6 @@ import com.t8rin.imagetoolbox.core.domain.model.ColorModel
 import com.t8rin.imagetoolbox.core.domain.model.GradientPalette
 import com.t8rin.imagetoolbox.core.domain.model.OffsetModel
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter
-import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter.Type
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams.Filters.Lut
 import com.t8rin.opencv_tools.color_map.ColorMap
 import com.t8rin.opencv_tools.color_map.model.ColorMapType
@@ -34,55 +33,46 @@ import jp.co.cyberagent.android.gpuimage.util.OpenGlUtils
 import java.nio.FloatBuffer
 
 internal class VideoGpuImageFilter(
-    private val type: Type,
+    private val filter: VideoFilter<*>,
     private val firstPass: VideoGpuImageFilter? = null,
     private val source: VideoGpuImageFilter? = null,
     private val previousFrame: Bitmap? = null,
-    internal val isThumbnail: Boolean = false
+    internal val isThumbnail: Boolean = false,
+    private val pass: GPUFilterTransformation? = null
 ) : GPUImageFilter(
-    type.vertexShader,
+    (filter as GPUFilterTransformation).vertexShader,
     """
         #define main applyFilter
-        ${type.fragmentShader(firstPass)}
+        ${(pass ?: filter).fragmentShader(firstPass)}
         #undef main
-        uniform highp float opacity;
+        uniform highp float filterOpacity;
         void main() {
             highp vec4 source = texture2D(inputImageTexture, textureCoordinate);
-            if (opacity == 0.0) {
+            if (filterOpacity == 0.0) {
                 gl_FragColor = source;
                 return;
             }
             applyFilter();
             gl_FragColor = vec4(
-                mix(source.rgb, gl_FragColor.rgb, opacity),
-                ${if (type == Type.ChromaKey) "gl_FragColor.a" else "source.a"}
+                mix(source.rgb, gl_FragColor.rgb, filterOpacity),
+                ${if (filter is VideoFilter.ChromaKey) "gl_FragColor.a" else "source.a"}
             );
         }
     """.trimIndent()
 ) {
-    var layer: VideoFilter? = null
+    var currentFilter: VideoFilter<*>? = null
     var timeUs = 0L
     var previousTexture = 0
 
     internal val vertical: Boolean get() = firstPass != null
 
-    private val lookupResource = type.lookupResource
-    private var lookupTable: Lut.Table? = null
+    private var lookupTable: Lut? = null
     private var lookupTexture = OpenGlUtils.NO_TEXTURE
     private val locations = mutableMapOf<String, Int>()
-    private var last: VideoFilter? = null
+    private var last: VideoFilter<*>? = null
     private var inputTexture = 0
 
     override fun onDraw(textureId: Int, cubeBuffer: FloatBuffer, textureBuffer: FloatBuffer) {
-        val current = layer
-        if (lookupResource != null && current != null) {
-            val table = current.lut?.table
-            if (lookupTexture == OpenGlUtils.NO_TEXTURE || table !== lookupTable) {
-                val bitmap = table?.lookupBitmap() ?: lookupResource.decodeLookup()
-                lookupTexture = OpenGlUtils.loadTexture(bitmap, lookupTexture)
-                lookupTable = table
-            }
-        }
         inputTexture = textureId
         super.onDraw(source?.inputTexture ?: textureId, cubeBuffer, textureBuffer)
     }
@@ -136,10 +126,10 @@ internal class VideoGpuImageFilter(
     }
 
     override fun onDrawArraysPre() {
-        val current = layer
+        val current = currentFilter
         if (current == null) {
             set(
-                name = "opacity",
+                name = "filterOpacity",
                 value = 0f
             )
             last = null
@@ -153,7 +143,7 @@ internal class VideoGpuImageFilter(
             name = "seconds",
             value = timeUs / 1_000_000f
         )
-        if (type.needsHistory) {
+        if (filter.needsHistory) {
             GLES20.glUniform1i(uniform("hasPrevious"), if (previousTexture == 0) 0 else 1)
             if (previousTexture != 0) bindTexture(
                 name = "previous",
@@ -220,17 +210,22 @@ internal class VideoGpuImageFilter(
         GLES20.glActiveTexture(GLES20.GL_TEXTURE0)
     }
 
-    private fun bindParameters(current: VideoFilter) {
+    private fun bindParameters(current: VideoFilter<*>) {
         val dx = 1f / outputWidth
         val dy = 1f / outputHeight
         set(
-            name = "opacity",
+            name = "filterOpacity",
             value = 1f
         )
-        if (lookupResource != null) {
+        if (current is LookupFilter) {
+            val table = (current as? VideoFilter.LUT512x512)?.value?.image?.data as? Lut
+            if (lookupTexture == OpenGlUtils.NO_TEXTURE || table !== lookupTable) {
+                uploadTable(table?.lookupBitmap() ?: current.resource.decodeLookup())
+                lookupTable = table
+            }
             set(
                 name = "intensity",
-                value = current.amount / 100f
+                value = current.intensity
             )
             return
         }
@@ -256,8 +251,7 @@ internal class VideoGpuImageFilter(
         )
         GLES20.glUniform2f(uniform("pixel"), dx, dy)
         GLES20.glUniform1i(uniform("flipY"), if (isThumbnail) 0 else 1)
-        val registration = type.registration
-        val pattern = (registration.effect as? VideoShader)?.pattern
+        val pattern = (filter as? ShaderEffectFilter)?.pattern
         if (pattern != null && lookupTexture == OpenGlUtils.NO_TEXTURE) {
             val table = pattern()
             GLES20.glUniform2f(
@@ -267,6 +261,8 @@ internal class VideoGpuImageFilter(
             )
             uploadTable(table)
         }
-        registration.bind(this, current)
+        with(pass ?: current as GPUFilterTransformation) {
+            configure()
+        }
     }
 }

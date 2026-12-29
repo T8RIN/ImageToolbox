@@ -50,6 +50,7 @@ import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.only
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.shimmer
 import com.t8rin.imagetoolbox.core.utils.appContext
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.toUiFilter
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.screenLogic.FiltersVideoToolComponent
 
 @Composable
@@ -59,14 +60,15 @@ internal fun VideoTemplatePreview(
     portrait: Boolean,
     isTemplateEditor: Boolean
 ) {
-    val layers = if (isTemplateEditor) component.templateLayers else component.params.layers
+    val filters = if (isTemplateEditor) component.templateFilters else component.params.filters
     var bitmap by remember(image) { mutableStateOf<Bitmap?>(null) }
     val request = rememberFilterPreviewRequest(
-        key = layers,
+        key = filters,
         size = 1000,
         scale = Scale.FIT,
         transformations = {
-            layers.filter { it.enabled }.map(component::filterToTransformation)
+            filters.filter { it.isVisible }
+                .map { component.filterToTransformation(it.toUiFilter()) }
         }
     )
     var loading by remember(request) { mutableStateOf(true) }

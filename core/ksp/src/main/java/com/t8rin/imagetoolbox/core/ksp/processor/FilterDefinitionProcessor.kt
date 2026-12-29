@@ -35,13 +35,7 @@ internal class FilterDefinitionProcessor : SymbolProcessorProvider {
 
             override fun process(resolver: Resolver): List<KSAnnotated> {
                 if (!generatedValues) generatedValues = generator.generateValueFactories(resolver)
-                if (!generated) {
-                    val definitions = generator.read(resolver)
-                    if (definitions.isNotEmpty()) {
-                        generator.generate(definitions)
-                        generated = true
-                    }
-                }
+                if (!generated) generated = generator.generate(resolver)
                 return emptyList()
             }
         }

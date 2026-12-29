@@ -15,16 +15,27 @@
  * along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
  */
 
-package com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters
+package com.t8rin.imagetoolbox.feature.video_tools.domain.model
 
-import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.VideoMatrix
-import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter
+internal abstract class MatrixFilter(
+    val strength: Float = 1f
+) {
 
-internal fun VideoFilter.matrix(): FloatArray {
-    val target = (type.registration.effect as VideoMatrix).matrix(this)
-    if (amount == 100) return target
-    return FloatArray(16) { i ->
-        val identity = if (i % 5 == 0) 1f else 0f
-        identity + (target[i] - identity) * amount / 100f
+    abstract fun colorMatrix(): FloatArray
+
+    fun matrix(): FloatArray {
+        val target = colorMatrix()
+        if (strength == 1f) return target
+        return FloatArray(16) { i ->
+            val identity = if (i % 5 == 0) 1f else 0f
+            identity + (target[i] - identity) * strength
+        }
     }
+
+    protected fun rgbMatrix(rgb: FloatArray) = floatArrayOf(
+        rgb[0], rgb[3], rgb[6], 0f,
+        rgb[1], rgb[4], rgb[7], 0f,
+        rgb[2], rgb[5], rgb[8], 0f,
+        0f, 0f, 0f, 1f
+    )
 }

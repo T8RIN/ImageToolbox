@@ -20,6 +20,7 @@ package com.t8rin.imagetoolbox.feature.video_tools.domain.model
 import com.t8rin.imagetoolbox.core.domain.model.DomainAspectRatio
 import com.t8rin.imagetoolbox.core.settings.domain.model.FontType
 import com.t8rin.imagetoolbox.core.settings.domain.model.MarkupLayerOutline
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.transformation
 import com.t8rin.imagetoolbox.feature.watermarking.domain.WatermarkParams
 import kotlin.math.ceil
 import kotlin.math.roundToInt
@@ -82,46 +83,42 @@ sealed class VideoParams(
     ) : Visual()
 
     data class Filters(
-        val layers: List<VideoFilter> = emptyList(),
+        val filters: List<VideoFilter<*>> = emptyList(),
         val range: VideoRange? = null,
-        val showOriginal: Boolean = false
+        val showOriginal: Boolean = false,
+        val background: VideoClip? = null,
+        val luts: Map<String, Lut> = emptyMap()
     ) : Visual() {
-        internal val backgroundIndex =
-            layers.indexOfFirst { it.enabled && it.chromaKey?.background != null }
+        internal val backgroundIndex = if (background == null) -1 else filters.indexOfFirst {
+            it is VideoFilter.ChromaKey && it.isVisible && it.value.background.uri == background.uri
+        }
+
         override val multiVideo get() = backgroundIndex >= 0
         override val usesPlaybackPosition get() = true
-        override val compositionKey = layers.mapIndexed { index, layer ->
+        override val compositionKey = filters.mapIndexed { index, filter ->
             when {
-                layer.type.isMatrix -> VideoFilter.Type.Grayscale
-                layer.type == VideoFilter.Type.CubeLut -> layer.lut
-                index == backgroundIndex -> requireNotNull(layer.chromaKey).run { background to crop }
-                else -> layer.type
+                filter.transformation is MatrixFilter -> MatrixFilter::class
+                filter is VideoFilter.CubeLut -> luts[filter.value.file.uri]
+                filter is VideoFilter.ChromaKey && index == backgroundIndex -> background to filter.value.crop
+                else -> filter::class
             }
         }
 
         internal val ready: Boolean
-            get() = layers.any { it.enabled } && layers.indices.none { index ->
-                val layer = layers[index]
-                layer.enabled && when (layer.type) {
-                    VideoFilter.Type.CubeLut -> layer.lut?.table == null
-                    VideoFilter.Type.LUT512x512 -> layer.lut != null && layer.lut.table == null
-                    VideoFilter.Type.ChromaKey -> layer.chromaKey == null ||
-                            layer.chromaKey.backgroundUri != null && layer.chromaKey.background == null ||
-                            layer.chromaKey.background != null && index != backgroundIndex
-
+            get() = filters.any { it.isVisible } && filters.indices.none { index ->
+                val filter = filters[index]
+                filter.isVisible && when (filter) {
+                    is VideoFilter.CubeLut -> filter.value.file.uri !in luts
+                    is VideoFilter.LUT512x512 -> filter.value.image.data.let { it is String && it !in luts }
+                    is VideoFilter.ChromaKey -> filter.value.background.uri.isNotEmpty() && index != backgroundIndex
                     else -> false
                 }
             }
 
-        data class Lut(
-            val path: String,
-            @Transient val table: Table? = null
-        ) {
-            class Table internal constructor(
-                internal val size: Int,
-                internal val colors: IntArray
-            )
-        }
+        class Lut internal constructor(
+            internal val size: Int,
+            internal val colors: IntArray
+        )
     }
 
     data class Fade(

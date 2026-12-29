@@ -24,18 +24,13 @@ import com.t8rin.imagetoolbox.core.ksp.annotations.FilterDefinition
 import com.t8rin.imagetoolbox.core.ksp.annotations.FilterGroups
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.feature.filters.data.model.structuredParameters
-import com.t8rin.imagetoolbox.feature.video_tools.domain.model.LutFilter
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter.CubeLut.Value
-import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams.Filters.Lut
 
 @FilterDefinition(group = FilterGroups.LUT)
 internal class CubeLutFilter(
     override val value: Value
-) : VideoFilter.CubeLut, LutFilter {
-
-    override val path get() = value.file.uri
-    override var lut: Lut? = null
+) : VideoFilter.CubeLut {
 
     companion object : Filter.Schema.Structured<Value> {
         override val info = FilterInfo(R.string.cube_lut, R.string.filter_help_cube_lut)

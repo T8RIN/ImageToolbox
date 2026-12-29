@@ -23,8 +23,8 @@ import com.t8rin.imagetoolbox.core.filters.domain.model.StructuredFilterParamete
 import com.t8rin.imagetoolbox.feature.filters.data.utils.serialization.StoredParameterValues
 import kotlin.reflect.KProperty1
 
-internal class StructuredParameters<T : Filter.ParameterValue>(
-    val fields: Map<KProperty1<in T, *>, FilterField<*>>
+class StructuredParameters<T : Filter.ParameterValue> internal constructor(
+    internal val fields: Map<KProperty1<in T, *>, FilterField<*>>
 ) : StructuredFilterParameters<T> {
 
     override fun get(property: KProperty1<in T, *>): FilterParam = field(property).info
@@ -38,6 +38,18 @@ internal class StructuredParameters<T : Filter.ParameterValue>(
     }
 
     override val isSerializable: Boolean = fields.values.all { it.isSerializable }
+
+    fun isValid(value: T): Boolean = fields.all { [property, field] ->
+        when (field) {
+            is FilterField.Number, is FilterField.Integer -> {
+                val number = property.get(value) as Number
+                number.toFloat() in field.info.valueRange
+            }
+
+            is FilterField.Array -> (property.get(value) as FloatArray).size == field.default.size
+            else -> true
+        }
+    }
 
     fun orderedFields(
         vararg properties: KProperty1<in T, *>
@@ -74,6 +86,6 @@ internal class StructuredParameters<T : Filter.ParameterValue>(
         if (value == null) null else cacheValue(value as V)
 }
 
-internal fun <T : Filter.ParameterValue> structuredParameters(
+fun <T : Filter.ParameterValue> structuredParameters(
     block: StructuredParametersBuilder<T>.() -> Unit
 ): StructuredParameters<T> = StructuredParametersBuilder<T>().apply(block).build()

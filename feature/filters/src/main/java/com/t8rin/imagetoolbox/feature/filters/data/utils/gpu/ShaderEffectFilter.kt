@@ -18,11 +18,13 @@
 package com.t8rin.imagetoolbox.feature.filters.data.utils.gpu
 
 import com.t8rin.imagetoolbox.core.domain.model.ColorModel
+import com.t8rin.imagetoolbox.core.domain.model.OffsetModel
 import com.t8rin.imagetoolbox.core.filters.domain.model.Filter
 import com.t8rin.imagetoolbox.feature.filters.data.model.FilterField
 import com.t8rin.imagetoolbox.feature.filters.data.model.StructuredParameters
 import com.t8rin.imagetoolbox.feature.filters.data.transformation.GPUFilterTransformation
 import jp.co.cyberagent.android.gpuimage.filter.GPUImageFilter
+import kotlin.reflect.KProperty1
 
 internal abstract class ShaderEffectFilter<T : Any>(
     private val uniforms: List<ShaderUniform>,
@@ -32,22 +34,27 @@ internal abstract class ShaderEffectFilter<T : Any>(
     override fun createFilter(): GPUImageFilter = ShaderEffectGpuFilter(shader, uniforms)
 }
 
-internal fun <T : Filter.ParameterValue> StructuredParameters<T>.uniforms(value: T): List<ShaderUniform> =
-    fields.map { [property, field] ->
-        val raw = property.get(value)
-        when (raw) {
-            is Float -> {
-                val number = (field as? FilterField.Number)?.constrain(raw) ?: raw
-                require(number.isFinite()) { "Shader uniform ${property.name} must be finite" }
-                ShaderUniform.Number(property.name, number)
-            }
-
-            is Int -> ShaderUniform.Number(
-                property.name,
-                ((field as? FilterField.Integer)?.constrain(raw) ?: raw).toFloat()
-            )
-
-            is ColorModel -> ShaderUniform.Color(property.name, raw.colorInt)
-            else -> error("Unsupported shader uniform ${property.name}")
+fun <T : Filter.ParameterValue> StructuredParameters<T>.uniforms(
+    value: T,
+    alias: Pair<KProperty1<in T, *>, String>? = null
+): List<ShaderUniform> = fields.map { [property, field] ->
+    val name = if (alias?.first == property) alias.second else property.name
+    when (val raw = property.get(value)) {
+        is Float -> {
+            val number = (field as? FilterField.Number)?.constrain(raw) ?: raw
+            require(number.isFinite()) { "Shader uniform $name must be finite" }
+            ShaderUniform.Number(name, number)
         }
+
+        is Int -> ShaderUniform.Number(
+            name,
+            ((field as? FilterField.Integer)?.constrain(raw) ?: raw).toFloat()
+        )
+
+        is Boolean -> ShaderUniform.Number(name, if (raw) 1f else 0f)
+        is Enum<*> -> ShaderUniform.Number(name, raw.ordinal.toFloat())
+        is OffsetModel -> ShaderUniform.Point(name, raw)
+        is ColorModel -> ShaderUniform.Color(name, raw.colorInt)
+        else -> error("Unsupported shader uniform $name")
     }
+}

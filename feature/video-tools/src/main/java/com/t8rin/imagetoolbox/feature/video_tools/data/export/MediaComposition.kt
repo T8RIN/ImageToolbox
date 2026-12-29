@@ -44,6 +44,7 @@ import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filterEffects
 import com.t8rin.imagetoolbox.feature.video_tools.data.frames.AnimatedSticker
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoClip
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFade
+import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoInfo
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoPreviewFrame
@@ -211,8 +212,8 @@ internal fun VideoParams.Filters.chromaKey(
     info: VideoInfo,
     preview: (() -> VideoPreviewFrame)?
 ): Composition {
-    val key = requireNotNull(layers[backgroundIndex].chromaKey)
-    val source = requireNotNull(key.background)
+    val key = filters[backgroundIndex] as VideoFilter.ChromaKey
+    val source = requireNotNull(background)
     val before = filterEffects(
         info = info,
         preview = preview,
@@ -221,7 +222,7 @@ internal fun VideoParams.Filters.chromaKey(
     val after = filterEffects(
         info = info,
         preview = preview,
-        indices = backgroundIndex + 1..layers.lastIndex
+        indices = backgroundIndex + 1..filters.lastIndex
     )
     val item = uri.item(info.durationMs).setEffects(Effects(emptyList(), before)).build()
     val foreground = listOf(item).sequence(info.audioTracks.isNotEmpty())
@@ -231,7 +232,7 @@ internal fun VideoParams.Filters.chromaKey(
         size = presentation(
             width = info.width,
             height = info.height,
-            crop = key.crop
+            crop = key.value.crop
         ),
         fps = info.fps.roundToInt(),
         lengthMs = if (loop) source.durationMs else info.durationMs
