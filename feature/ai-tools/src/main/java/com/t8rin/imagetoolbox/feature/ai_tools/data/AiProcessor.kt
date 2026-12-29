@@ -53,6 +53,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
@@ -71,6 +72,7 @@ internal class AiProcessor @Inject constructor(
         listener: AiProgressListener,
         tensors: Pair<ImageTensor, ImageTensor>? = null
     ): Bitmap? = withContext(defaultDispatcher) {
+        LiteRtSession.deferGpuVerificationUntil(coroutineContext.job)
         service.track {
             val info = ModelInfo(
                 model = model,
@@ -158,7 +160,7 @@ internal class AiProcessor @Inject constructor(
         val largest = tiles.first().area
         val tensor = info.tensorSizeFor(largest)
         val pixels = IntArray(tensor.pixelCount)
-        if (info.balanceTiles && session.needsGpuVerification) {
+        if (scale > 1 && info.balanceTiles && session.needsGpuVerification) {
             session.verifyGpu(
                 source = source,
                 info = info,
@@ -195,7 +197,9 @@ internal class AiProcessor @Inject constructor(
                         input = data,
                         shape = info.inputShape(size),
                         control = info.control,
-                        inputName = info.inputName
+                        inputName = info.inputName,
+                        firstTile = tile.index == 0,
+                        lastTile = tile.index == tiles.lastIndex
                     )
                     writing?.join()
 
