@@ -451,15 +451,15 @@ class FiltersVideoToolComponent @AssistedInject internal constructor(
         )
     }
 
-    internal fun toggleFavorite(type: VideoFilter.Type) = editLibrary(
+    internal fun toggleFavorite(filter: UiVideoFilter) = editLibrary(
         action = {
-            filterProvider.toggleFavorite(type)
+            filterProvider.toggleFavorite(filter.value.type)
         }
     )
 
-    internal fun reorderFavoriteFilters(order: List<VideoFilter.Type>) = editLibrary(
+    internal fun reorderFavoriteFilters(order: List<UiVideoFilter>) = editLibrary(
         action = {
-            filterProvider.reorderFavorites(order)
+            filterProvider.reorderFavorites(order.map { it.value.type })
         }
     )
 

@@ -19,18 +19,11 @@ package com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.componen
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
-import com.t8rin.imagetoolbox.core.filters.presentation.model.UiFilter
 import com.t8rin.imagetoolbox.core.filters.presentation.widget.addFilters.FilterPickerSheet
-import com.t8rin.imagetoolbox.core.utils.getString
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter.Type
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilterLibrary
-import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.Cinema
-import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.Temporal
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.UiVideoFilter
-import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.newFilter
-import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.ui
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.screenLogic.FiltersVideoToolComponent
 
 @Composable
@@ -43,50 +36,37 @@ internal fun VideoFiltersSheet(
     LaunchedEffect(visible) {
         if (!visible) component.cancelTemplatePreview()
     }
-    val catalog = remember {
-        Type.entries.associateWith { UiVideoFilter(it.newFilter()) }
+
+    val favoriteFilters = remember(library.favorites) {
+        library.favorites.map(UiVideoFilter.filters::getValue)
     }
-    val groups = remember {
-        val filters = catalog.values
-            .map { it to getString(it.title) }
-            .sortedBy { it.second }
-            .groupBy(
-                keySelector = { it.first.value.type.ui.group },
-                valueTransform = { it.first }
-            )
-        (UiFilter.groups + Cinema + Temporal)
-            .filter { it in filters }
-            .associateWith(filters::getValue)
+    val recentFilters = remember(library.recent) {
+        library.recent.map(UiVideoFilter.filters::getValue)
     }
-    val recentFilters = remember(library.recent) { library.recent.map(catalog::getValue) }
-    val favoriteFilters = remember(library.favorites) { library.favorites.map(catalog::getValue) }
-    key(component.creatingTemplate) {
-        FilterPickerSheet(
-            component = component.addFiltersSheetComponent,
-            visible = visible,
-            onVisibleChange = onVisibleChange,
-            groups = groups,
-            canAddTemplates = !component.creatingTemplate,
-            recentFilters = recentFilters,
-            favoriteFilters = favoriteFilters,
-            canOpenPreview = true,
-            onOpenPreview = { component.setPreview(listOf(it.value)) },
-            onToggleFavorite = { component.toggleFavorite(it.value.type) },
-            onReorderFavorites = { order ->
-                component.reorderFavoriteFilters(order.map { it.value.type })
-            },
-            onRequestFilterMapping = component::filterToTransformation,
-            onFilterPicked = { component.addFilter(it.value) },
-            onCubeLutPicked = { component.selectLut(it.value.file.uri) },
-            isVideo = true,
-            isCubeLut = { it.value.type == Type.CubeLut }
-        ) { showImages ->
-            VideoFilterTemplates(
-                component = component,
-                templates = library.templates,
-                showImages = showImages,
-                onDismiss = { onVisibleChange(false) }
-            )
-        }
+
+    FilterPickerSheet(
+        component = component.addFiltersSheetComponent,
+        visible = visible,
+        onVisibleChange = onVisibleChange,
+        groups = UiVideoFilter.groups,
+        canAddTemplates = !component.creatingTemplate,
+        recentFilters = recentFilters,
+        favoriteFilters = favoriteFilters,
+        canOpenPreview = true,
+        onOpenPreview = { component.setPreview(listOf(it.value)) },
+        onToggleFavorite = component::toggleFavorite,
+        onReorderFavorites = component::reorderFavoriteFilters,
+        onRequestFilterMapping = component::filterToTransformation,
+        onFilterPicked = { component.addFilter(it.value) },
+        onCubeLutPicked = { component.selectLut(it.value.file.uri) },
+        isVideo = true,
+        isCubeLut = { it.value.type == Type.CubeLut }
+    ) { showImages ->
+        VideoFilterTemplates(
+            component = component,
+            templates = library.templates,
+            showImages = showImages,
+            onDismiss = { onVisibleChange(false) }
+        )
     }
 }

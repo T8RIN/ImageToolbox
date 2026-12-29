@@ -32,6 +32,7 @@ import com.t8rin.imagetoolbox.core.filters.presentation.model.createUiFilter
 import com.t8rin.imagetoolbox.core.filters.presentation.widget.filterItem.FilterParamItem
 import com.t8rin.imagetoolbox.core.filters.presentation.widget.filterItem.ToneCurvesParamsItem
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedSlider
+import com.t8rin.imagetoolbox.core.utils.getString
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter.Type
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams
@@ -174,6 +175,26 @@ internal class UiVideoFilter(
                     )
                 }
             }
+        }
+    }
+
+    companion object {
+        val filters by lazy {
+            Type.entries.associateWith { UiVideoFilter(it.newFilter()) }
+        }
+
+        val groups by lazy {
+            val grouped = filters.values
+                .map { it to getString(it.title) }
+                .sortedBy { it.second }
+                .groupBy(
+                    keySelector = { it.first.value.type.ui.group },
+                    valueTransform = { it.first }
+                )
+
+            (UiFilter.groups + Cinema + Temporal)
+                .filter(grouped::containsKey)
+                .associateWith(grouped::getValue)
         }
     }
 }
