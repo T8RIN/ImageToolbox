@@ -425,9 +425,7 @@ class DeleteExifComponent @AssistedInject internal constructor(
             val result = fileController.transferBytes(target.originalUri, output)
             if (result is SaveResult.Error) throw result.throwable
         }
-        withContext(ioDispatcher) {
-            fileController.writeMetadata(cachedUri, target.metadata, replaceExif = replaceExif)
-        }
+        fileController.writeMetadata(cachedUri, target.metadata, replaceExif = replaceExif)
         return cachedUri.toUri()
     }
 

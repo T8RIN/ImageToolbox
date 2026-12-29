@@ -19,6 +19,7 @@ package com.t8rin.imagetoolbox.feature.video_tools.data
 
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import com.t8rin.imagetoolbox.core.data.saving.io.StreamWriteable
+import com.t8rin.imagetoolbox.core.data.testDispatchersHolder
 import com.t8rin.imagetoolbox.core.data.testJsonParser
 import com.t8rin.imagetoolbox.core.domain.model.ColorModel
 import com.t8rin.imagetoolbox.core.domain.model.OffsetModel
@@ -35,7 +36,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
@@ -45,6 +48,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
+import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 import java.util.zip.ZipInputStream
 
@@ -261,6 +265,34 @@ class AndroidVideoFilterProviderTest {
                 assertEquals(listOf(Type.FilmGrain), restored.recent)
             }
         )
+
+    @Test
+    fun cancellingAnImportBeforePublishingKeepsExistingTemplates() = withProvider(
+        block = { provider ->
+            provider.saveTemplate("Original", listOf(VideoFilter(Type.Sepia)))
+            val original = provider.library.first()
+            val output = ByteArrayOutputStream()
+            provider.exportTemplates(
+                templates = mapOf("Imported" to listOf(VideoFilter(Type.Glow, amount = 36))),
+                destination = StreamWriteable(output)
+            )
+            coroutineScope {
+                val job = launch {
+                    val importJob = currentCoroutineContext().job
+                    val archive = object : ByteArrayInputStream(output.toByteArray()) {
+                        override fun close() {
+                            super.close()
+                            importJob.cancel()
+                        }
+                    }
+                    provider.importArchive(archive)
+                }
+                job.join()
+                assertTrue(job.isCancelled)
+            }
+            assertEquals(original, provider.library.first())
+        }
+    )
 
     @Test
     fun archiveEmbedsSharedLutOnceWithoutExposingItsSourcePath() = runBlocking {
@@ -543,7 +575,8 @@ class AndroidVideoFilterProviderTest {
                 block(
                     AndroidVideoFilterProvider(
                         dataStore = store,
-                        jsonParser = testJsonParser()
+                        jsonParser = testJsonParser(),
+                        dispatchersHolder = testDispatchersHolder()
                     )
                 )
             }

@@ -146,7 +146,6 @@ class EditExifComponentTest {
                 }
 
                 "writeMetadata" -> {
-                    assertNotEquals(Looper.getMainLooper(), Looper.myLooper())
                     (args[1] as Metadata).copyTo(ExifInterface(shared).testMetadata())
                     Unit
                 }

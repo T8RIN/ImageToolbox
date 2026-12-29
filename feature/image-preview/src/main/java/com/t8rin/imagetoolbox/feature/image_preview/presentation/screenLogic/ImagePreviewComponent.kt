@@ -34,7 +34,6 @@ import com.t8rin.imagetoolbox.core.utils.appContext
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
-import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.withContext
 
 class ImagePreviewComponent @AssistedInject internal constructor(
@@ -115,7 +114,7 @@ class ImagePreviewComponent @AssistedInject internal constructor(
                     ).ifEmpty { previousUris.orEmpty() }
                 }
             } finally {
-                withContext(NonCancellable + uiDispatcher) {
+                withContext(uiDispatcher) {
                     _folderLoadingCount.value = null
                 }
             }

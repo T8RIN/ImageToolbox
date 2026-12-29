@@ -61,13 +61,11 @@ import com.t8rin.trickle.TrickleUtils.checkHasAlpha
 import com.t8rin.trickle.VvcDecoder
 import com.t8rin.trickle.colorProfile
 import kotlinx.coroutines.CompletableDeferred
-import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
 import okio.Buffer
 import okio.ByteString.Companion.toByteString
@@ -87,6 +85,8 @@ import java.io.IOException
 import java.lang.reflect.Proxy
 import java.nio.ByteBuffer
 import java.nio.IntBuffer
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 
 class ImagePreviewPipelineTest {
     private val bitmap = Bitmap.createBitmap(32, 32, Bitmap.Config.ARGB_8888).apply {
@@ -248,23 +248,23 @@ class ImagePreviewPipelineTest {
     @Test
     fun cancelledEncodingCannotPublishAStaleByteCount() = runBlocking {
         val started = CompletableDeferred<Unit>()
-        val release = CompletableDeferred<Unit>()
+        val release = CountDownLatch(1)
         val sizes = java.util.concurrent.ConcurrentLinkedQueue<Int>()
         val old = launch {
             creator(FakeCompressor {
                 started.complete(Unit)
-                withContext(NonCancellable) { release.await() }
+                check(release.await(5, TimeUnit.SECONDS))
                 111L
             }).createPreview(bitmap, info, onGetByteCount = { sizes.add(it) }, onGetPreview = {})
         }
-        withTimeout(5_000) { started.await() }
-        old.cancel()
         try {
+            withTimeout(5_000) { started.await() }
+            old.cancel()
             creator(FakeCompressor { 222L }).createPreview(
                 bitmap, info, onGetByteCount = { sizes.add(it) }, onGetPreview = {}
             )
         } finally {
-            release.complete(Unit)
+            release.countDown()
             old.join()
         }
         assertEquals(listOf(0, 0, 222), sizes.toList())

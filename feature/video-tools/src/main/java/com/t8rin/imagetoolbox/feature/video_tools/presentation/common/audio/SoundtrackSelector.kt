@@ -43,15 +43,13 @@ import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.VideoToolM
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.controls.AnimatedVideoControls
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.controls.OffsetSelector
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.controls.VideoSwitch
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 
 internal suspend fun VideoToolManager.loadAudio(
     uri: Uri,
     previous: VideoParams.ReplaceAudio? = null
-): Pair<String?, VideoParams.ReplaceAudio> = withContext(Dispatchers.IO) {
+): Pair<String?, VideoParams.ReplaceAudio> {
     val audio = uri.toString()
-    uri.filename() to (previous ?: VideoParams.ReplaceAudio()).copy(
+    return uri.filename() to (previous ?: VideoParams.ReplaceAudio()).copy(
         audio = audio,
         audioDurationMs = audioDuration(audio),
         offsetMs = 0

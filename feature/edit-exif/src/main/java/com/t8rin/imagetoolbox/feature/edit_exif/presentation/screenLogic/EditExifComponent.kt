@@ -162,12 +162,10 @@ class EditExifComponent @AssistedInject internal constructor(
                         )
                     )
                 )?.let { uri ->
-                    withContext(ioDispatcher) {
-                        fileController.writeMetadata(
-                            imageUri = uri,
-                            metadata = exif
-                        )
-                    }
+                    fileController.writeMetadata(
+                        imageUri = uri,
+                        metadata = exif
+                    )
                     onComplete(uri.toUri())
                 }
             } finally {

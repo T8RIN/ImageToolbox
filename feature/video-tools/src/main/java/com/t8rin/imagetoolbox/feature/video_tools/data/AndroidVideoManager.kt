@@ -70,7 +70,6 @@ import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoPreviewFrame
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.photoOutput
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.ranges
 import com.t8rin.imagetoolbox.feature.watermarking.domain.WatermarkApplier
-import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
@@ -481,36 +480,42 @@ internal class AndroidVideoManager @Inject constructor(
                 }
 
                 else -> {
-                    if (params is VideoParams.Reverse) {
-                        ReverseVideo.export(
-                            input = input,
-                            params = params,
-                            output = output,
-                            onProgress = onProgress
-                        )
-                    } else if (params is VideoParams.Silence && info.isHdr && FramesConverter.useBitmapForHdr) {
-                        val video = File.createTempFile("sdr_", ".mp4", folder)
-                        FramesConverter.toSdr(
-                            input = input,
-                            info = info,
-                            output = video,
-                            track = params.track
-                        )
-                        exporter.export(
-                            inputs = listOf(video.toUri()),
-                            params = params.copy(track = 0),
-                            output = output,
-                            onProgress = onProgress
-                        )
-                        video.delete()
-                    } else {
-                        exporter.export(
-                            inputs = uris,
-                            params = params,
-                            output = output,
-                            source = info.takeUnless { it.isHdr && !params.exportOriginal },
-                            onProgress = onProgress
-                        )
+                    when (params) {
+                        is VideoParams.Reverse -> {
+                            ReverseVideo.export(
+                                input = input,
+                                params = params,
+                                output = output,
+                                onProgress = onProgress
+                            )
+                        }
+
+                        is VideoParams.Silence if info.isHdr && FramesConverter.useBitmapForHdr -> {
+                            val video = File.createTempFile("sdr_", ".mp4", folder)
+                            FramesConverter.toSdr(
+                                input = input,
+                                info = info,
+                                output = video,
+                                track = params.track
+                            )
+                            exporter.export(
+                                inputs = listOf(video.toUri()),
+                                params = params.copy(track = 0),
+                                output = output,
+                                onProgress = onProgress
+                            )
+                            video.delete()
+                        }
+
+                        else -> {
+                            exporter.export(
+                                inputs = uris,
+                                params = params,
+                                output = output,
+                                source = info.takeUnless { it.isHdr && !params.exportOriginal },
+                                onProgress = onProgress
+                            )
+                        }
                     }
                     publish(output)
                 }
@@ -536,7 +541,7 @@ internal suspend fun <T> cacheVideoPreview(
             write(directory)
         }
     } catch (throwable: Throwable) {
-        withContext(dispatcher + NonCancellable) { folder?.deleteRecursively() }
+        folder?.deleteRecursively()
         throw throwable
     }
 }

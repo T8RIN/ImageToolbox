@@ -51,7 +51,7 @@ class ImageToolboxTestsPlugin : Plugin<Project> {
                         add("testFixturesImplementation", project(":lib:exif"))
                     }
 
-                    ":feature:ai-tools", ":feature:media-picker" -> {
+                    ":feature:ai-tools", ":feature:assistant", ":feature:draw", ":feature:media-picker" -> {
                         add("androidTestImplementation", testFixtures(project(":core:data")))
                     }
 

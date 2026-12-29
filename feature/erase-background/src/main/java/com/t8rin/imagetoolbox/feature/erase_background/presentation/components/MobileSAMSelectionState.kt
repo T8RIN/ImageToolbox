@@ -22,13 +22,14 @@ import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.neural_tools.bgremover.MobileSAM
 import com.t8rin.neural_tools.withCancellableInference
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.NonCancellable
-import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
@@ -61,27 +62,38 @@ internal class MobileSAMSelectionState(
     val isLoading: Boolean
         get() = !isPrepared || isSegmenting || isApplying
 
-    private val mutex = Mutex()
     private val lifecycleMutex = Mutex()
-    private var session: MobileSAM.Session? = null
     private var previewRequest: Any? = null
 
     fun setPositive(positive: Boolean) {
         _positive.value = positive
     }
 
-    suspend fun prepare() = lifecycleMutex.withLock {
-        _canApply.value = false
-        var created: MobileSAM.Session? = null
+    suspend fun prepare(onApply: (Bitmap) -> Unit) = lifecycleMutex.withLock {
         try {
             withContext(Dispatchers.Default) {
-                created = withCancellableInference(onCancellation = MobileSAM.Session::close) {
+                withCancellableInference(onCancellation = MobileSAM.Session::close) {
                     MobileSAM.openSession(source, it)
+                }.use { session ->
+                    withContext(Dispatchers.Main.immediate) {
+                        _isPrepared.value = true
+                        launch {
+                            snapshotFlow { points }.collectLatest {
+                                updatePreview(session, it)
+                            }
+                        }
+                        snapshotFlow { isApplying }.collect { applying ->
+                            if (applying) {
+                                try {
+                                    applySelection(session)?.let(onApply)
+                                } finally {
+                                    _isApplying.value = false
+                                }
+                            }
+                        }
+                    }
                 }
             }
-            session = created
-            _isPrepared.value = true
-            awaitCancellation()
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
@@ -90,11 +102,13 @@ internal class MobileSAMSelectionState(
             previewRequest = null
             _isPrepared.value = false
             _canApply.value = false
-            session = null
-            withContext(NonCancellable + Dispatchers.Default) {
-                mutex.withLock { created?.close() }
-            }
+            _isApplying.value = false
+            isSegmenting = false
         }
+    }
+
+    fun applySelection() {
+        if (canApply && !isLoading) _isApplying.value = true
     }
 
     fun addPoint(x: Float, y: Float, positive: Boolean) {
@@ -117,9 +131,10 @@ internal class MobileSAMSelectionState(
         isSegmenting = points.any { it.positive }
     }
 
-    suspend fun updatePreview() {
-        val current = session ?: return
-        val selectedPoints = points
+    private suspend fun updatePreview(
+        session: MobileSAM.Session,
+        selectedPoints: List<MobileSAM.Point>
+    ) {
         val request = Any().also { previewRequest = it }
         if (selectedPoints.none { it.positive }) {
             _preview.value = previewSource
@@ -132,14 +147,12 @@ internal class MobileSAMSelectionState(
         _canApply.value = false
         try {
             val result = withContext(Dispatchers.Default) {
-                mutex.withLock {
-                    withCancellableInference(onCancellation = Bitmap::recycle) {
-                        current.segment(
-                            points = selectedPoints,
-                            cancellation = it,
-                            outputImage = previewSource
-                        )
-                    }
+                withCancellableInference(onCancellation = Bitmap::recycle) {
+                    session.segment(
+                        points = selectedPoints,
+                        cancellation = it,
+                        outputImage = previewSource
+                    )
                 }
             }
             if (previewRequest === request) {
@@ -155,19 +168,14 @@ internal class MobileSAMSelectionState(
         }
     }
 
-    suspend fun applySelection(): Bitmap? {
-        val current = session ?: return null
-        if (!canApply || isLoading) return null
+    private suspend fun applySelection(session: MobileSAM.Session): Bitmap? {
         if (previewSource === source) return preview
 
         val selectedPoints = points
-        _isApplying.value = true
         return try {
             withContext(Dispatchers.Default) {
-                mutex.withLock {
-                    withCancellableInference(onCancellation = Bitmap::recycle) {
-                        current.segment(selectedPoints, it)
-                    }
+                withCancellableInference(onCancellation = Bitmap::recycle) {
+                    session.segment(selectedPoints, it)
                 }
             }
         } catch (e: CancellationException) {
@@ -175,8 +183,6 @@ internal class MobileSAMSelectionState(
         } catch (e: Exception) {
             AppToastHost.showFailureToast(e)
             null
-        } finally {
-            _isApplying.value = false
         }
     }
 }

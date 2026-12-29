@@ -17,7 +17,11 @@
 
 package com.t8rin.imagetoolbox.feature.media_picker.di
 
+import android.content.Context
+import com.t8rin.imagetoolbox.core.domain.coroutines.AppScope
+import com.t8rin.imagetoolbox.core.domain.saving.FailureNotifier
 import com.t8rin.imagetoolbox.core.domain.saving.StorageProvider
+import com.t8rin.imagetoolbox.core.settings.domain.SettingsManager
 import com.t8rin.imagetoolbox.feature.media_picker.data.AndroidGalleryIndexScheduler
 import com.t8rin.imagetoolbox.feature.media_picker.data.AndroidGalleryOcrRepository
 import com.t8rin.imagetoolbox.feature.media_picker.data.AndroidMediaActionsManager
@@ -30,7 +34,9 @@ import com.t8rin.imagetoolbox.feature.media_picker.domain.MediaRetriever
 import com.t8rin.imagetoolbox.feature.media_picker.domain.SemanticSearchRepository
 import dagger.Binds
 import dagger.Module
+import dagger.Provides
 import dagger.hilt.InstallIn
+import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import dagger.multibindings.IntoSet
 import javax.inject.Singleton
@@ -49,7 +55,6 @@ internal interface MediaPickerModule {
     ): MediaRetriever
 
     @Binds
-    @Singleton
     fun galleryIndexScheduler(
         impl: AndroidGalleryIndexScheduler
     ): GalleryIndexScheduler
@@ -73,5 +78,25 @@ internal interface MediaPickerModule {
     @Binds
     @IntoSet
     fun semanticSearchStorage(impl: SemanticSearchRepository): StorageProvider
+
+    companion object {
+        @Provides
+        @Singleton
+        fun androidGalleryIndexScheduler(
+            @ApplicationContext context: Context,
+            appScope: AppScope,
+            settingsManager: SettingsManager,
+            failureNotifier: FailureNotifier,
+            semantic: SemanticSearchRepository,
+            ocr: GalleryOcrRepository
+        ): AndroidGalleryIndexScheduler = AndroidGalleryIndexScheduler(
+            context = context,
+            appScope = appScope,
+            settingsManager = settingsManager,
+            failureNotifier = failureNotifier,
+            semantic = semantic,
+            ocr = ocr
+        )
+    }
 
 }

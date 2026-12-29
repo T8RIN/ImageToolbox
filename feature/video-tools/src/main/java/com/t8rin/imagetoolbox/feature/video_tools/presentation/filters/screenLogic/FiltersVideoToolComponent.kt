@@ -68,7 +68,6 @@ import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
@@ -123,13 +122,11 @@ class FiltersVideoToolComponent @AssistedInject internal constructor(
         addFiltersSheetComponentFactory(componentContext.childContext("addFiltersVideo"))
     }
 
-    internal val library = filterProvider.library
-        .flowOn(defaultDispatcher)
-        .stateIn(
-            scope = componentScope,
-            started = SharingStarted.Lazily,
-            initialValue = VideoFilterLibrary()
-        )
+    internal val library = filterProvider.library.stateIn(
+        scope = componentScope,
+        started = SharingStarted.Lazily,
+        initialValue = VideoFilterLibrary()
+    )
 
     private class Preview(
         layers: List<VideoFilter>,
@@ -664,7 +661,7 @@ class FiltersVideoToolComponent @AssistedInject internal constructor(
     }
 
     private fun editLibrary(action: suspend () -> Unit) {
-        componentScope.launch(ioDispatcher) {
+        componentScope.launch {
             runSuspendCatching { action() }.onFailure(AppToastHost::showFailureToast)
         }
     }

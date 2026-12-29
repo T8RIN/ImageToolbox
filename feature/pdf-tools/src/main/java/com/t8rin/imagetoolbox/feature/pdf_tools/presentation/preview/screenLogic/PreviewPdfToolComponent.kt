@@ -84,7 +84,10 @@ class PreviewPdfToolComponent @AssistedInject internal constructor(
     private fun checkSelectedPdf(uri: Uri?) {
         checkPdf(
             uri = uri,
-            onDecrypted = { if (this.uri == uri) _uri.value = it },
+            onDecrypted = {
+                if (this.uri == uri) _uri.value = it
+                else pdfManager.clearPdfCache(it.toString())
+            },
             onSuccess = ::preparePreview
         )
     }

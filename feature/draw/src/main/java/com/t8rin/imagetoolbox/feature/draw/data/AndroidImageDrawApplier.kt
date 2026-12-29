@@ -49,6 +49,7 @@ import com.t8rin.imagetoolbox.core.data.image.utils.drawBitmap
 import com.t8rin.imagetoolbox.core.data.utils.density
 import com.t8rin.imagetoolbox.core.data.utils.safeConfig
 import com.t8rin.imagetoolbox.core.data.utils.toSoftware
+import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
 import com.t8rin.imagetoolbox.core.domain.image.ImageGetter
 import com.t8rin.imagetoolbox.core.domain.image.ImageTransformer
 import com.t8rin.imagetoolbox.core.domain.model.ImageModel
@@ -82,6 +83,7 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.runInterruptible
+import kotlinx.coroutines.withContext
 import javax.inject.Inject
 import kotlin.math.roundToInt
 import android.graphics.Path as NativePath
@@ -91,13 +93,14 @@ internal class AndroidImageDrawApplier @Inject constructor(
     private val imageTransformer: ImageTransformer<Bitmap>,
     private val imageGetter: ImageGetter<Bitmap>,
     private val filterProvider: FilterProvider<Bitmap>,
-) : ImageDrawApplier<Bitmap, Path, Color> {
+    dispatchersHolder: DispatchersHolder
+) : ImageDrawApplier<Bitmap, Path, Color>, DispatchersHolder by dispatchersHolder {
 
     override suspend fun applyDrawToImage(
         drawBehavior: DrawBehavior,
         pathPaints: List<PathPaint<Path, Color>>,
         imageUri: String
-    ): Bitmap? {
+    ): Bitmap? = withContext(defaultDispatcher) {
         val image: Bitmap? = when (drawBehavior) {
             is DrawBehavior.Image -> {
                 imageGetter.getImage(data = imageUri)
@@ -363,7 +366,7 @@ internal class AndroidImageDrawApplier @Inject constructor(
                 }
             }
         }
-        return drawImage?.let { image.overlay(it) }
+        drawImage?.let { image.overlay(it) }
     }
 
     override suspend fun applyEraseToImage(
@@ -379,7 +382,8 @@ internal class AndroidImageDrawApplier @Inject constructor(
         pathPaints: List<PathPaint<Path, Color>>,
         image: Bitmap?,
         shaderSourceUri: String
-    ): Bitmap? = image?.let { it.copy(it.safeConfig, true) }?.let { bitmap ->
+    ): Bitmap? = withContext(defaultDispatcher) {
+        val bitmap = image?.copy(image.safeConfig, true) ?: return@withContext null
         bitmap.applyCanvas {
             val canvasSize = IntegerSize(width, height)
 

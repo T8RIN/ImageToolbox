@@ -34,7 +34,9 @@ import com.t8rin.imagetoolbox.core.settings.presentation.model.key
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.searchText
 import com.t8rin.imagetoolbox.core.ui.widget.utils.screensFor
+import com.t8rin.imagetoolbox.core.ui.widget.utils.withSelectedUris
 import com.t8rin.imagetoolbox.core.utils.appContext
+import com.t8rin.imagetoolbox.core.utils.mimeType
 import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantAnswer
 import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantKnowledge
 import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantReference
@@ -49,14 +51,12 @@ import kotlinx.coroutines.withContext
 import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
-import javax.inject.Singleton
 
-@Singleton
 internal class AndroidAssistantKnowledge @Inject constructor(
     private val helpRepository: HelpRepository,
     private val resources: ResourceManager,
-    private val dispatchers: DispatchersHolder
-) : AssistantKnowledge {
+    dispatchers: DispatchersHolder
+) : AssistantKnowledge, DispatchersHolder by dispatchers {
     private data class Index(
         val help: AssistantSearchIndex<AssistantReference>,
         val tools: AssistantSearchIndex<Screen>,
@@ -98,7 +98,7 @@ internal class AndroidAssistantKnowledge @Inject constructor(
     }
 
     override suspend fun detectLanguage(request: AssistantRequest): String? =
-        withContext(dispatchers.defaultDispatcher) {
+        withContext(defaultDispatcher) {
             val supplied = request.language?.takeIf(String::isNotBlank)
                 ?: labelLanguage(request.query, listOf(locale(request), SOURCE_LANGUAGE))
             if (supplied != null) return@withContext supplied
@@ -137,7 +137,7 @@ internal class AndroidAssistantKnowledge @Inject constructor(
         minimumCoverage: Double?,
         definition: Boolean,
         candidateLimit: Int?
-    ): AssistantAnswer = withContext(dispatchers.defaultDispatcher) {
+    ): AssistantAnswer = withContext(defaultDispatcher) {
         require(request.query.length <= 8000)
         require(minimumCoverage == null || minimumCoverage in 0.0..1.0)
         require(candidateLimit == null || candidateLimit in 1..MAX_REFERENCES)
@@ -168,18 +168,10 @@ internal class AndroidAssistantKnowledge @Inject constructor(
         val mime = mimeType.find(request.context.parameters["selectedImageInfo"].orEmpty())?.value
             ?: request.context.parameters["requestedMime"]
         val compatible = if (mime != null) {
-            val type = when {
-                mime == "application/pdf" -> ExtraDataType.Pdf
-                mime == "image/gif" -> ExtraDataType.Gif
-                mime.startsWith("video/") -> ExtraDataType.Video
-                mime.startsWith("audio/") -> ExtraDataType.Audio
-                mime.startsWith("image/") -> null
-                else -> ExtraDataType.File
-            }
-            withContext(dispatchers.ioDispatcher) {
+            withContext(ioDispatcher) {
                 request.context.selectedUris.map { it.toUri() }
                     .ifEmpty { listOf(android.net.Uri.EMPTY) }
-                    .screensFor(type, includeAllModes = true)
+                    .screensFor(extraDataType(mime), includeAllModes = true)
                     .map { it.simpleName }.toSet()
             }
         } else null
@@ -353,9 +345,9 @@ internal class AndroidAssistantKnowledge @Inject constructor(
         val selected =
             candidates.take(candidateLimit ?: if (hasNormalizedQuery) 1 else MAX_REFERENCES)
                 .map { group ->
-            group.sortedWith(compareByDescending<AssistantReference> { it.tipId in namedReferences }
-                .thenByDescending { scores[it.tipId] ?: 0.0 }).first()
-        }
+                    group.sortedWith(compareByDescending<AssistantReference> { it.tipId in namedReferences }
+                        .thenByDescending { scores[it.tipId] ?: 0.0 }).first()
+                }
         answer(
             selected.take(MAX_REFERENCES),
             language,
@@ -369,7 +361,7 @@ internal class AndroidAssistantKnowledge @Inject constructor(
         reference: AssistantReference,
         workflow: Boolean
     ): AssistantAnswer =
-        withContext(dispatchers.defaultDispatcher) {
+        withContext(defaultDispatcher) {
             val tip = helpRepository.getTip(reference.tipId)
             val guide = if (workflow && tip?.deepLink != null && !tip.isCompleteWorkflow) {
                 helpRepository.tips.firstOrNull {
@@ -411,11 +403,11 @@ internal class AndroidAssistantKnowledge @Inject constructor(
             } else emptyList()
             val source =
                 if (relatedSettings.isEmpty() && relatedTools.isEmpty()) documentation else answer(
-                references,
-                language,
+                    references = references,
+                    language = language,
                     discoveredTools = relatedTools,
-                discoveredSettings = (documentation.settings.map { it.key } + relatedSettings).distinct()
-            )
+                    discoveredSettings = (documentation.settings.map { it.key } + relatedSettings).distinct()
+                )
             source.copy(text = source.references.joinToString("\n\n") { page ->
                 val title = source.tools.firstOrNull { it.helpTipId == page.tipId }?.title
                     ?: source.settings.singleOrNull()?.title ?: page.title
@@ -552,6 +544,26 @@ internal class AndroidAssistantKnowledge @Inject constructor(
         return tool.helpTipId?.let(helpRepository::getTip)
             ?.deepLink?.takeIf { it.simpleName == tool.key }
             ?: catalog.firstOrNull { it.simpleName == tool.key }
+    }
+
+    override suspend fun resolveTool(tool: AssistantTool, selectedUris: List<String>): Screen? {
+        val screen = resolveTool(tool) ?: return null
+        if (selectedUris.isEmpty()) return screen
+        return withContext(ioDispatcher) {
+            runCatching {
+                val uris = selectedUris.map { it.toUri() }
+                screen.withSelectedUris(uris, extraDataType(uris.first().mimeType()))
+            }.getOrDefault(screen)
+        }
+    }
+
+    private fun extraDataType(mime: String?): ExtraDataType? = when {
+        mime == "application/pdf" -> ExtraDataType.Pdf
+        mime == "image/gif" -> ExtraDataType.Gif
+        mime?.startsWith("video/") == true -> ExtraDataType.Video
+        mime?.startsWith("audio/") == true -> ExtraDataType.Audio
+        mime?.startsWith("image/") == true -> null
+        else -> ExtraDataType.File
     }
 
     override fun context(request: AssistantRequest): String = buildString {

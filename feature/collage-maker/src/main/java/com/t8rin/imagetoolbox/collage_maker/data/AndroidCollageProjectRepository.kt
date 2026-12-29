@@ -33,6 +33,7 @@ import com.t8rin.imagetoolbox.core.data.image.utils.createShader
 import com.t8rin.imagetoolbox.core.data.utils.PROJECT_PREVIEW_SIZE
 import com.t8rin.imagetoolbox.core.data.utils.outputStream
 import com.t8rin.imagetoolbox.core.data.utils.putProjectPreview
+import com.t8rin.imagetoolbox.core.domain.coroutines.AppScope
 import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
 import com.t8rin.imagetoolbox.core.domain.json.JsonParser
 import com.t8rin.imagetoolbox.core.domain.saving.io.Writeable
@@ -43,9 +44,9 @@ import com.t8rin.imagetoolbox.core.utils.extension
 import com.t8rin.imagetoolbox.core.utils.filename
 import com.t8rin.imagetoolbox.core.utils.putEntry
 import dagger.hilt.android.qualifiers.ApplicationContext
-import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.ByteArrayOutputStream
 import java.io.File
@@ -60,6 +61,7 @@ import javax.inject.Inject
 internal class AndroidCollageProjectRepository @Inject constructor(
     @ApplicationContext private val context: Context,
     private val jsonParser: JsonParser,
+    private val appScope: AppScope,
     dispatchersHolder: DispatchersHolder
 ) : CollageProjectRepository, DispatchersHolder by dispatchersHolder {
 
@@ -116,23 +118,23 @@ internal class AndroidCollageProjectRepository @Inject constructor(
 
     override suspend fun open(uri: String): CollageProject {
         val directory = File(cacheDirectory, UUID.randomUUID().toString())
-        var loaded = false
         try {
-            val project = withContext(ioDispatcher) {
+            return withContext(ioDispatcher) {
                 check(directory.mkdirs())
                 readArchive(uri, directory)
             }
-            loaded = true
-            return project
-        } finally {
-            if (!loaded) withContext(NonCancellable + ioDispatcher) {
-                directory.deleteRecursively()
-            }
+        } catch (error: Throwable) {
+            deleteDirectory(directory)
+            throw error
         }
     }
 
-    override fun clearCache() {
-        cacheDirectory.deleteRecursively()
+    override fun clearCache() = deleteDirectory(cacheDirectory)
+
+    private fun deleteDirectory(directory: File) {
+        appScope.launch(ioDispatcher) {
+            directory.deleteRecursively()
+        }
     }
 
     private suspend fun readArchive(uri: String, directory: File): CollageProject {

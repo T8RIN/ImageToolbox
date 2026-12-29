@@ -39,7 +39,6 @@ import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.withContext
 
 class SubtitlesVideoToolComponent @AssistedInject internal constructor(
     @Assisted screen: Screen.VideoTools.Subtitles,
@@ -80,7 +79,7 @@ class SubtitlesVideoToolComponent @AssistedInject internal constructor(
     fun selectSubtitles(uri: Uri) {
         subtitleJob = componentScope.launch {
             runSuspendCatching {
-                val name = withContext(ioDispatcher) { uri.filename() }
+                val name = uri.filename()
                 when (name?.substringAfterLast('.')?.lowercase()) {
                     "srt", "vtt", "webvtt", "ssa", "ass" -> {
                         _filename.value = name

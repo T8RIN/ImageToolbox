@@ -19,7 +19,11 @@
 
 package com.t8rin.imagetoolbox.feature.video_tools.presentation.common.preview
 
+import android.graphics.Bitmap
 import android.net.Uri
+import android.os.Handler
+import android.os.Looper
+import android.view.PixelCopy
 import android.view.Surface
 import androidx.annotation.OptIn
 import androidx.compose.runtime.MutableLongState
@@ -28,6 +32,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.core.graphics.createBitmap
 import androidx.core.net.toUri
 import androidx.media3.common.C
 import androidx.media3.common.MediaItem
@@ -44,6 +49,7 @@ import androidx.media3.effect.GlMatrixTransformation
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.transformer.Composition
 import androidx.media3.transformer.CompositionPlayer
+import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoInfo
@@ -59,7 +65,11 @@ import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.BaseVideoT
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.job
+import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlinx.coroutines.withContext
 import java.io.File
+import kotlin.coroutines.resume
+import kotlin.math.roundToInt
 
 internal class VideoPlayback(
     player: Player,
@@ -67,7 +77,7 @@ internal class VideoPlayback(
     private val position: MutableLongState,
     private val info: VideoInfo,
     private var multiVideo: Boolean
-) : Player.Listener {
+) : Player.Listener, DispatchersHolder by component {
     private val _player = mutableStateOf(player)
     val player by _player
 
@@ -79,14 +89,22 @@ internal class VideoPlayback(
 
     private val _loading = mutableStateOf(true)
     val loading by _loading
+
+    private val _ready = mutableStateOf(false)
+    val ready by _ready
+
     private val _playing = mutableStateOf(false)
     val playing by _playing
+
     private val _ratio = mutableFloatStateOf(info.width.toFloat() / info.height)
     val ratio by _ratio
+
     private val _rendering = mutableStateOf(false)
     val rendering by _rendering
+
     private val _reversed = mutableStateOf<File?>(null)
     val reversed by _reversed
+
     private val _renderedDurationMs = mutableLongStateOf(0L)
 
     val outputRatio: Float
@@ -123,8 +141,10 @@ internal class VideoPlayback(
     private var pendingPreview: LongRange? = null
     private var previewEndMs: Long? = null
     private var renderJob: Job? = null
-    var surface: Surface? = null
-        private set
+
+    private val _surface = mutableStateOf<Surface?>(null)
+    val surface by _surface
+
     private var surfaceSize = Size.ZERO
 
     fun setComposition(composition: Composition) {
@@ -166,7 +186,7 @@ internal class VideoPlayback(
     }
 
     fun setSurface(output: Surface, width: Int, height: Int) {
-        surface = output
+        _surface.value = output
         val player = player
         if (player is CompositionPlayer) {
             surfaceSize = Size(width, height)
@@ -195,8 +215,34 @@ internal class VideoPlayback(
 
     fun clearSurface(output: Surface) {
         if (surface !== output) return
-        surface = null
+        _surface.value = null
         player.clearVideoSurface(output)
+    }
+
+    suspend fun filterFrame(size: Int): Bitmap? {
+        val surface = surface ?: return null
+        val ratio = ratio
+        return withContext(defaultDispatcher) {
+            if (!surface.isValid) return@withContext null
+            val preview = createBitmap(size, size)
+            val result = suspendCancellableCoroutine<Int> { continuation ->
+                try {
+                    PixelCopy.request(
+                        surface,
+                        preview,
+                        { continuation.resume(it) },
+                        Handler(Looper.getMainLooper())
+                    )
+                } catch (_: IllegalArgumentException) {
+                    continuation.resume(PixelCopy.ERROR_SOURCE_INVALID)
+                }
+            }
+            if (result != PixelCopy.SUCCESS) return@withContext null
+
+            val width = (size * ratio).roundToInt().coerceIn(1, size)
+            val height = (size / ratio).roundToInt().coerceIn(1, size)
+            Bitmap.createBitmap(preview, (size - width) / 2, (size - height) / 2, width, height)
+        }
     }
 
     private fun releasePlayer() {
@@ -207,7 +253,7 @@ internal class VideoPlayback(
 
     fun release() {
         releasePlayer()
-        surface = null
+        _surface.value = null
         multiVideoComposition = null
         clearReverse()
     }
@@ -231,6 +277,7 @@ internal class VideoPlayback(
     }
 
     override fun onPlaybackStateChanged(playbackState: Int) {
+        _ready.value = playbackState == Player.STATE_READY
         val player = player
         if (playbackState == Player.STATE_ENDED) {
             val preview = previewEndMs != null
@@ -261,14 +308,7 @@ internal class VideoPlayback(
         scrubSeekMs = null
         pause()
         _loading.value = false
-        when ((error as? PlaybackException)?.errorCode) {
-            PlaybackException.ERROR_CODE_DECODING_FORMAT_EXCEEDS_CAPABILITIES,
-            PlaybackException.ERROR_CODE_DECODING_FORMAT_UNSUPPORTED -> AppToastHost.showFailureToast(
-                R.string.video_unsupported
-            )
-
-            else -> AppToastHost.showFailureToast(error)
-        }
+        showVideoPlaybackError(error)
     }
 
     override fun onTracksChanged(tracks: Tracks) {
@@ -286,7 +326,8 @@ internal class VideoPlayback(
         val selection = player.trackSelectionParameters.buildUpon()
             .setOverrideForType(TrackSelectionOverride(group.mediaTrackGroup, 0))
             .build()
-        if (selection != player.trackSelectionParameters) player.trackSelectionParameters = selection
+        if (selection != player.trackSelectionParameters) player.trackSelectionParameters =
+            selection
     }
 
     fun setScrubbing(enabled: Boolean) {
@@ -485,4 +526,17 @@ internal fun Composition.previewRatio(params: VideoParams, info: VideoInfo): Flo
         }
     }
     return width.toFloat() / height
+}
+
+internal fun showVideoPlaybackError(error: Throwable) {
+    when ((error as? PlaybackException)?.errorCode) {
+        PlaybackException.ERROR_CODE_DECODER_INIT_FAILED,
+        PlaybackException.ERROR_CODE_DECODING_FAILED,
+        PlaybackException.ERROR_CODE_DECODING_FORMAT_EXCEEDS_CAPABILITIES,
+        PlaybackException.ERROR_CODE_DECODING_FORMAT_UNSUPPORTED -> AppToastHost.showFailureToast(
+            R.string.video_unsupported
+        )
+
+        else -> AppToastHost.showFailureToast(error)
+    }
 }

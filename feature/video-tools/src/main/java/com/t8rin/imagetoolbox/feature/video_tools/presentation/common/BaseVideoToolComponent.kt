@@ -58,12 +58,13 @@ import com.t8rin.imagetoolbox.feature.video_tools.domain.model.range
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.resolve
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.visualizerInfo
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.IOException
+import kotlin.coroutines.CoroutineContext
+import kotlin.coroutines.EmptyCoroutineContext
 
 internal typealias VideoToolManager = VideoManager<Bitmap, Composition, File>
 
@@ -153,6 +154,10 @@ abstract class BaseVideoToolComponent<P : VideoParams> internal constructor(
             image = bitmap ?: return null,
             format = format
         )
+        if (uri !in sources) {
+            videoManager.releasePreview(file)
+            return null
+        }
         previews.put(uri, file)?.let(videoManager::releasePreview)
         return file.toUri().toString()
     }
@@ -328,18 +333,20 @@ abstract class BaseVideoToolComponent<P : VideoParams> internal constructor(
                 if (skippedSilent) AppToastHost.showFailureToast(R.string.video_no_audio)
             }
             _isImageLoading.value = false
-            if (!animation && (uris.size > 1 || initialParams is VideoParams.Sequence)) {
-                uris.forEach { uri ->
-                    if (preview(uri) != null || sources[uri]?.canPreview != true) return@forEach
-                    runSuspendCatching {
-                        cacheFrame(
-                            uri = uri,
-                            positionMs = 0,
-                            size = 240,
-                            format = ImageFormat.Jpg
-                        )
-                    }
-                }
+            if (initialParams is VideoParams.Sequence) loadPreviews()
+        }
+    }
+
+    internal suspend fun loadPreviews() {
+        uris.forEach { uri ->
+            if (preview(uri) != null || sources[uri]?.canPreview != true) return@forEach
+            runSuspendCatching {
+                cacheFrame(
+                    uri = uri,
+                    positionMs = 0,
+                    size = 240,
+                    format = ImageFormat.Jpg
+                )
             }
         }
     }
@@ -393,13 +400,13 @@ abstract class BaseVideoToolComponent<P : VideoParams> internal constructor(
     private suspend fun createFilename(
         uri: Uri?,
         format: VideoOutput
-    ): String = withContext(ioDispatcher) {
+    ): String {
         val base = uri?.filename()?.substringBeforeLast('.')?.substringAfterLast('/').orEmpty()
         if (params is VideoParams.MotionPhotoCreator) {
-            return@withContext "${base}_${System.currentTimeMillis()}.MP.${format.extension}"
+            return "${base}_${System.currentTimeMillis()}.MP.${format.extension}"
         }
         val action = screen.simpleName.substringAfter('_')
-        "${base}_${action}_${System.currentTimeMillis()}.${format.extension}"
+        return "${base}_${action}_${System.currentTimeMillis()}.${format.extension}"
     }
 
     fun cancelSaving() {
@@ -411,6 +418,7 @@ abstract class BaseVideoToolComponent<P : VideoParams> internal constructor(
 
     fun share() = process(
         onSuccess = AppToastHost::showConfetti,
+        deliveryContext = defaultDispatcher,
         onReady = { files ->
             if (files.size == 1) {
                 shareProvider.shareUri(
@@ -429,6 +437,7 @@ abstract class BaseVideoToolComponent<P : VideoParams> internal constructor(
     private fun process(
         oneTimeSaveLocationUri: String? = null,
         onSuccess: () -> Unit = {},
+        deliveryContext: CoroutineContext = EmptyCoroutineContext,
         onReady: (suspend (List<Uri>) -> Unit)? = null
     ) {
         if (savingJob?.isCompleted == false || !canSave) return
@@ -506,8 +515,7 @@ abstract class BaseVideoToolComponent<P : VideoParams> internal constructor(
                         val outputUris = withContext(ioDispatcher) {
                             files.map { shareProvider.getUriForFile(it.absolutePath).toUri() }
                         }
-                        currentCoroutineContext().ensureActive()
-                        withContext(NonCancellable) {
+                        withContext(deliveryContext) {
                             onReady(outputUris)
                             files.clear()
                         }
@@ -526,12 +534,11 @@ abstract class BaseVideoToolComponent<P : VideoParams> internal constructor(
         }
     }
 
-    private suspend fun videoFailure(uri: Uri, cause: Throwable): IOException =
-        withContext(ioDispatcher) {
-            val name = uri.filename() ?: uri.toString()
-            val reason = cause.localizedMessage ?: getString(R.string.processing_failed)
-            IOException("$name\n$reason", cause)
-        }
+    private suspend fun videoFailure(uri: Uri, cause: Throwable): IOException {
+        val name = uri.filename() ?: uri.toString()
+        val reason = cause.localizedMessage ?: getString(R.string.processing_failed)
+        return IOException("$name\n$reason", cause)
+    }
 
     private fun saveTarget(
         filename: String,

@@ -45,7 +45,6 @@ import com.t8rin.imagetoolbox.feature.media_picker.domain.SemanticSearchReposito
 import com.t8rin.logger.makeLog
 import com.t8rin.neural_tools.faces.ArcFace
 import com.t8rin.neural_tools.search.ClipImageSearch
-import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Job
@@ -63,12 +62,9 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withTimeoutOrNull
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicBoolean
-import javax.inject.Inject
-import javax.inject.Singleton
 
-@Singleton
-internal class AndroidGalleryIndexScheduler @Inject constructor(
-    @ApplicationContext private val context: Context,
+internal class AndroidGalleryIndexScheduler(
+    private val context: Context,
     private val appScope: AppScope,
     private val settingsManager: SettingsManager,
     private val failureNotifier: FailureNotifier,

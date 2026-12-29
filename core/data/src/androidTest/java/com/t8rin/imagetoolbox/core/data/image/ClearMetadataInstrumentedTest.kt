@@ -27,6 +27,7 @@ import android.graphics.ColorSpace
 import android.graphics.Gainmap
 import android.graphics.ImageDecoder
 import android.net.Uri
+import android.os.Looper
 import android.os.ParcelFileDescriptor
 import android.provider.MediaStore
 import android.util.Base64
@@ -55,8 +56,10 @@ import com.t8rin.imagetoolbox.core.settings.domain.SettingsManager
 import com.t8rin.imagetoolbox.core.settings.domain.model.CopyToClipboardMode
 import com.t8rin.imagetoolbox.core.settings.domain.model.FilenameBehavior
 import com.t8rin.imagetoolbox.core.ui.utils.ComposeActivity
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
 import org.junit.After
 import org.junit.Assert.assertArrayEquals
@@ -208,7 +211,17 @@ class ClearMetadataInstrumentedTest {
             val target = source.copyTo(File(directory, "cached.jpg"))
             val metadata = checkNotNull(files.readMetadata(Uri.fromFile(source).toString()))
                 .clearAllAttributes()
-            files.writeMetadata(Uri.fromFile(target).toString(), metadata)
+            var writtenOnMain: Boolean? = null
+            val attributes = object : Metadata by metadata {
+                override fun getAttribute(tag: MetadataTag): String? {
+                    writtenOnMain = Looper.myLooper() == Looper.getMainLooper()
+                    return metadata.getAttribute(tag)
+                }
+            }
+            withContext(Dispatchers.Main) {
+                files.writeMetadata(Uri.fromFile(target).toString(), attributes)
+            }
+            assertEquals(false, writtenOnMain)
 
             val previous = settings.getSettingsState()
             settings.setCopyToClipboardMode(CopyToClipboardMode.Enabled.WithoutSaving)

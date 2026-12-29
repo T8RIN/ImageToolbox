@@ -43,7 +43,7 @@ import javax.crypto.spec.SecretKeySpec
 import javax.inject.Inject
 
 internal class AndroidCryptographyManager @Inject constructor(
-    private val dispatchersHolder: DispatchersHolder
+    dispatchersHolder: DispatchersHolder
 ) : CryptographyManager, DispatchersHolder by dispatchersHolder {
 
     private val CHARS = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"

@@ -33,9 +33,9 @@ import com.t8rin.imagetoolbox.feature.batchrename.domain.model.RenameTarget
 import com.t8rin.imagetoolbox.feature.batchrename.presentation.screenLogic.BatchRenameComponent
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.job
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
@@ -45,6 +45,9 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import kotlin.coroutines.Continuation
+import kotlin.coroutines.resume
+import kotlin.coroutines.suspendCoroutine
 
 class BatchLoadingRegressionTest {
     private val lifecycle = LifecycleRegistry()
@@ -91,18 +94,21 @@ class BatchLoadingRegressionTest {
 
     @Test
     fun replacingSelectionRejectsLateMetadataFromCancelledLoad() = runBlocking {
-        val gate = CompletableDeferred<Unit>()
+        val pending = CompletableDeferred<Continuation<List<RenameFile>>>()
         loadFiles = { uris ->
-            if (uris == listOf("file:///a")) withContext(NonCancellable) { gate.await() }
-            uris.map(::file)
+            if (uris == listOf("file:///a")) suspendCoroutine { pending.complete(it) }
+            else uris.map(::file)
         }
         val component = renameComponent()
         withContext(Dispatchers.Main) { component.setUris(listOf(uri("a"))) }
-        await { reads.isNotEmpty() }
-        withContext(Dispatchers.Main) { component.setUris(listOf(uri("b"))) }
-        await { component.files.map { it.originalName } == listOf("b") }
-        gate.complete(Unit)
-        delay(150)
+        val old = withTimeout(5_000) { pending.await() }
+        try {
+            withContext(Dispatchers.Main) { component.setUris(listOf(uri("b"))) }
+            await { component.files.map { it.originalName } == listOf("b") }
+        } finally {
+            old.resume(listOf(file("file:///a")))
+            old.context.job.join()
+        }
         assertEquals(listOf("b"), component.files.map { it.originalName })
         assertFalse(component.isLoading)
     }
@@ -168,29 +174,35 @@ class BatchLoadingRegressionTest {
 
     @Test
     fun replacingAudioWithSameUriDoesNotLoseNewJobOrPublishOldCover() = runBlocking {
-        val old = CompletableDeferred<Unit>()
+        val pending = CompletableDeferred<Continuation<AudioCoverResult>>()
         val fresh = CompletableDeferred<Unit>()
         var calls = 0
         val retriever = object : AudioCoverRetriever {
             override suspend fun loadCover(audioUri: String): AudioCoverResult {
+                if (audioUri == "file:///b") return AudioCoverResult.Success("file:///b.png")
                 val attempt = ++calls
-                if (attempt == 1) withContext(NonCancellable) { old.await() } else fresh.await()
+                if (attempt == 1) return suspendCoroutine { pending.complete(it) }
+                fresh.await()
                 return AudioCoverResult.Success("file:///cover-$attempt.png")
             }
         }
         val component = audioComponent(retriever)
         withContext(Dispatchers.Main) { component.updateCovers(listOf(uri("a"))) }
-        await { calls == 1 }
-        withContext(Dispatchers.Main) { component.updateCovers(listOf(uri("a"))) }
-        await { calls == 2 }
-        old.complete(Unit)
-        delay(100)
-        withContext(Dispatchers.Main) { component.addCovers(listOf(uri("a"))) }
-        delay(100)
+        val old = withTimeout(5_000) { pending.await() }
+        try {
+            withContext(Dispatchers.Main) { component.updateCovers(listOf(uri("a"))) }
+            await { calls == 2 }
+        } finally {
+            old.resume(AudioCoverResult.Success("file:///cover-1.png"))
+            old.context.job.join()
+        }
+        withContext(Dispatchers.Main) { component.addCovers(listOf(uri("a"), uri("b"))) }
+        await { !component.covers.last().isLoading }
         assertEquals(2, calls)
+        assertTrue(component.covers.first().isLoading)
         fresh.complete(Unit)
         await { component.covers.none { it.isLoading } }
-        assertEquals("file:///cover-2.png", component.covers.single().imageCoverUri.toString())
+        assertEquals("file:///cover-2.png", component.covers.first().imageCoverUri.toString())
     }
 
     @Test

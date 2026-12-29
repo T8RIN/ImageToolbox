@@ -41,7 +41,6 @@ import com.t8rin.imagetoolbox.core.domain.saving.model.FileDeletionResult
 import com.t8rin.imagetoolbox.core.utils.UriReplacements
 import com.t8rin.imagetoolbox.core.utils.distinctUris
 import com.t8rin.imagetoolbox.core.utils.tryExtractOriginal
-import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.currentCoroutineContext
@@ -57,12 +56,9 @@ import java.io.File
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicInteger
 import java.util.concurrent.atomic.AtomicLong
-import javax.inject.Inject
-import javax.inject.Singleton
 
-@Singleton
-internal class OriginalFileDeletionHelper @Inject constructor(
-    @ApplicationContext private val context: Context,
+internal class OriginalFileDeletionHelper(
+    private val context: Context,
     private val appScope: AppScope,
     dispatchersHolder: DispatchersHolder
 ) : FileControllerEventEmitter, DispatchersHolder by dispatchersHolder {

@@ -17,6 +17,7 @@
 
 package com.t8rin.imagetoolbox.core.ui.widget.color_picker
 
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.animation.core.animateFloatAsState
@@ -322,15 +323,13 @@ fun ColorPager(
                                         containerColor = favoriteColorScheme.primaryContainerFixed,
                                         contentColor = favoriteColorScheme.onPrimaryContainerFixed
                                     ) {
-                                        Icon(
-                                            imageVector = if (currentColor.favoriteKey in favoriteColors) {
-                                                Icons.Rounded.BookmarkRemove
-                                            } else {
-                                                Icons.Outlined.Bookmark
-                                            },
-                                            contentDescription = null,
-                                            modifier = Modifier.size(20.dp)
-                                        )
+                                        AnimatedContent(currentColor.favoriteKey in favoriteColors) { favorite ->
+                                            Icon(
+                                                imageVector = if (favorite) Icons.Rounded.BookmarkRemove else Icons.Outlined.Bookmark,
+                                                contentDescription = null,
+                                                modifier = Modifier.size(20.dp)
+                                            )
+                                        }
                                     }
                                 }
                             }

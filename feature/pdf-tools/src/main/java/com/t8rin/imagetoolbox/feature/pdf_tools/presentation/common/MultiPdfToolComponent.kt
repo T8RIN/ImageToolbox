@@ -35,7 +35,6 @@ import com.t8rin.imagetoolbox.core.utils.getString
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.PdfManager
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfCheckResult
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.isActive
@@ -125,8 +124,7 @@ abstract class MultiPdfToolComponent internal constructor(
     }
 
     private suspend fun readPdf(uri: Uri, password: String?): PdfCheckResult {
-        // Keep the decrypted URI long enough to clean it up if the selection changes.
-        val result = withContext(NonCancellable) { pdfManager.checkPdf(uri.toString(), password) }
+        val result = pdfManager.checkPdf(uri.toString(), password)
         val context = currentCoroutineContext()
         if (!context.isActive) {
             if (result is PdfCheckResult.Protected.Unlocked) pdfManager.clearPdfCache(result.decryptedUri)

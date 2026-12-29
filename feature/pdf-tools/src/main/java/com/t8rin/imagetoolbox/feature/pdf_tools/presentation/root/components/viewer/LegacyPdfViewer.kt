@@ -40,7 +40,6 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -73,14 +72,11 @@ import com.t8rin.imagetoolbox.core.utils.appContext
 import com.t8rin.imagetoolbox.feature.pdf_tools.data.utils.PdfRenderer
 import com.t8rin.logger.makeLog
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.ensureActive
-import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.sync.Mutex
-import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import my.nanihadesuka.compose.LazyColumnScrollbar
 import my.nanihadesuka.compose.ScrollbarSelectionMode
@@ -88,6 +84,12 @@ import my.nanihadesuka.compose.ScrollbarSettings
 import net.engawapg.lib.zoomable.rememberZoomState
 import net.engawapg.lib.zoomable.zoomable
 import kotlin.math.sqrt
+
+private class PdfViewerDocument(
+    val renderer: PdfRenderer,
+    val sizes: List<IntegerSize>,
+    val scope: CoroutineScope
+)
 
 @Composable
 internal fun LegacyPdfViewer(
@@ -107,43 +109,28 @@ internal fun LegacyPdfViewer(
         val width = with(density) { this@BoxWithConstraints.maxWidth.toPx() }.toInt()
         val height = (width * sqrt(2f)).toInt()
 
-        val mutex = remember { Mutex() }
-        val document by key(uri) {
-            produceState<Pair<PdfRenderer, List<IntegerSize>>?>(null) {
-                withContext(Dispatchers.IO) {
-                    var renderer: PdfRenderer? = null
+        val document = key(uri) {
+            produceState<PdfViewerDocument?>(null) {
+                withContext(Dispatchers.IO.limitedParallelism(1)) {
                     try {
-                        renderer = PdfRenderer(uri = uri.toString(), onFailure = showError)
-                        renderer?.let { opened ->
-                            val sizes = List(opened.pageCount) { index ->
+                        PdfRenderer(uri = uri.toString(), onFailure = showError)?.use { renderer ->
+                            val sizes = List(renderer.pageCount) { index ->
                                 ensureActive()
-                                opened.openPage(index).let { page ->
-                                    IntegerSize(page.width, page.height)
-                                }
+                                renderer.openPage(index).size
                             }
                             ensureActive()
-                            value = opened to sizes
+                            value = PdfViewerDocument(renderer, sizes, this)
                             awaitCancellation()
                         }
                     } catch (cancellation: CancellationException) {
                         throw cancellation
                     } catch (throwable: Throwable) {
                         showError(throwable)
-                    } finally {
-                        withContext(NonCancellable) {
-                            mutex.withLock { renderer?.close() }
-                        }
                     }
                 }
             }
-        }
-        val renderer = document?.first
-        val pagesSize = document?.second.orEmpty()
-        val pageCount by remember(renderer) {
-            derivedStateOf {
-                renderer?.pageCount ?: 0
-            }
-        }
+        }.value
+        val pageCount = document?.sizes?.size ?: 0
 
         LazyColumnScrollbar(
             state = listState,
@@ -202,6 +189,7 @@ internal fun LegacyPdfViewer(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 flingBehavior = enhancedFlingBehavior()
             ) {
+                if (document == null) return@LazyColumn
                 items(
                     count = pageCount,
                     key = { index -> "$uri-$index" }
@@ -210,7 +198,7 @@ internal fun LegacyPdfViewer(
                         Spacer(Modifier.height(16.dp))
                     } else Spacer(Modifier.height(spacing))
 
-                    val pageSize = pagesSize[index].flexibleResize(width, height)
+                    val pageSize = document.sizes[index].flexibleResize(width, height)
                     val cacheKey = MemoryCache.Key("$uri-$pageSize-$index")
 
                     PdfPage(
@@ -218,8 +206,7 @@ internal fun LegacyPdfViewer(
                         renderWidth = pageSize.width,
                         renderHeight = pageSize.height,
                         index = index,
-                        mutex = mutex,
-                        renderer = renderer,
+                        document = document,
                         cacheKey = cacheKey
                     )
                     if (index == pageCount - 1) {
@@ -248,49 +235,29 @@ private fun PdfPage(
     renderWidth: Int,
     renderHeight: Int,
     zoom: Float = 1f,
-    mutex: Mutex,
-    renderer: PdfRenderer?,
+    document: PdfViewerDocument,
     cacheKey: MemoryCache.Key,
 ) {
-    val imageLoadingScope = rememberCoroutineScope()
-
     val cacheValue: Image? = appContext.imageLoader.memoryCache?.get(cacheKey)?.image
 
     var bitmap: Image? by remember(cacheKey) { mutableStateOf(cacheValue) }
     if (bitmap == null) {
-        DisposableEffect(cacheKey, index) {
-            val job = imageLoadingScope.launch(Dispatchers.IO) {
-                mutex.withLock {
-                    if (!coroutineContext.isActive) return@launch
-                    try {
-                        renderer?.let {
-                            it.openPage(index).let { page ->
-                                val originalWidth = page.width
-                                val originalHeight = page.height
+        DisposableEffect(document, cacheKey) {
+            val job = document.scope.launch {
+                val size = document.sizes[index]
+                val targetSize = size.flexibleResize(renderWidth, renderHeight)
+                val scaleX = targetSize.width / size.width.toFloat()
+                val scaleY = targetSize.height / size.height.toFloat()
+                val scale = minOf(scaleX, scaleY) * 1.2f
 
-                                val targetSize = IntegerSize(
-                                    width = originalWidth,
-                                    height = originalHeight
-                                ).flexibleResize(
-                                    w = renderWidth,
-                                    h = renderHeight
-                                )
-
-                                val scaleX = targetSize.width / originalWidth.toFloat()
-                                val scaleY = targetSize.height / originalHeight.toFloat()
-                                val scale = minOf(scaleX, scaleY) * 1.2f
-
-                                bitmap = renderer.renderImage(
-                                    index,
-                                    scale.coerceAtMost(3f).makeLog("PdfDecoder, scale")
-                                ).asImage()
-                            }
-                        }
-                    } catch (_: Throwable) {
-                        //Just catch and return in case the renderer is being closed
-                        return@launch
-                    }
-                }
+                val image = runCatching {
+                    document.renderer.renderImage(
+                        index,
+                        scale.coerceAtMost(3f).makeLog("PdfDecoder, scale")
+                    ).asImage()
+                }.getOrNull()
+                ensureActive()
+                bitmap = image
             }
             onDispose {
                 job.cancel()

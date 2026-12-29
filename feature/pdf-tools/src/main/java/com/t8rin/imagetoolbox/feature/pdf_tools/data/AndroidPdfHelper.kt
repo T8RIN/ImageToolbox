@@ -209,30 +209,45 @@ internal class AndroidPdfHelper @Inject constructor(
         uri: String,
         password: String?,
         decryptWithoutPassword: Boolean
-    ): PdfCheckResult = withContext(defaultDispatcher) {
-        try {
-            usePdf(uri, password) { document ->
-                val pageCount = document.numberOfPages
-                if (!password.isNullOrBlank() || (decryptWithoutPassword && document.isEncrypted)) {
-                    PdfCheckResult.Protected.Unlocked(
-                        decryptedUri = document.save(
-                            filename = uri.toUri().filename()?.let { "$PDF$it" } ?: tempName(
-                                key = "unlocked",
-                                uri = uri
-                            )
-                        ),
-                        pageCount = pageCount
-                    )
-                } else {
-                    PdfCheckResult.Open(pageCount)
+    ): PdfCheckResult = try {
+        withPdfOutput { onSaved ->
+            withContext(defaultDispatcher) {
+                usePdf(uri, password) { document ->
+                    val pageCount = document.numberOfPages
+                    if (!password.isNullOrBlank() || (decryptWithoutPassword && document.isEncrypted)) {
+                        PdfCheckResult.Protected.Unlocked(
+                            decryptedUri = document.save(
+                                filename = uri.toUri().filename()?.let { "$PDF$it" } ?: tempName(
+                                    key = "unlocked",
+                                    uri = uri
+                                )
+                            ).also(onSaved),
+                            pageCount = pageCount
+                        )
+                    } else {
+                        PdfCheckResult.Open(pageCount)
+                    }
                 }
             }
-        } catch (_: InvalidPasswordException) {
-            PdfCheckResult.Protected.NeedsPassword
-        } catch (t: Throwable) {
-            ensureActive()
-            PdfCheckResult.Failure(t)
-        }.makeLog("checkPdf")
+        }
+    } catch (t: Throwable) {
+        currentCoroutineContext().ensureActive()
+        if (t is InvalidPasswordException) PdfCheckResult.Protected.NeedsPassword
+        else PdfCheckResult.Failure(t)
+    }.makeLog("checkPdf")
+
+    internal suspend fun <T> withPdfOutput(
+        block: suspend (onSaved: (String) -> Unit) -> T
+    ): T {
+        var pending: String? = null
+        try {
+            val result = block { pending = it }
+            currentCoroutineContext().ensureActive()
+            return result
+        } catch (throwable: Throwable) {
+            pending?.let(::clearPdfCache)
+            throw throwable
+        }
     }
 
     internal fun tempName(

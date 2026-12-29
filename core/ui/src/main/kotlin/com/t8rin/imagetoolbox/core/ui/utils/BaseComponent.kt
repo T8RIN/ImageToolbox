@@ -46,7 +46,7 @@ import kotlinx.coroutines.launch as internalLaunch
 @Stable
 @Immutable
 abstract class BaseComponent(
-    private val dispatchersHolder: DispatchersHolder,
+    dispatchersHolder: DispatchersHolder,
     private val componentContext: ComponentContext
 ) : ComponentContext by componentContext,
     DispatchersHolder by dispatchersHolder,

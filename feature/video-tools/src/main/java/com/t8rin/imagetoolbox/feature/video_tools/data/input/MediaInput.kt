@@ -21,9 +21,8 @@ import android.net.Uri
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.utils.fileSize
 import com.t8rin.imagetoolbox.core.utils.getString
-import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
-import kotlinx.coroutines.withContext
 import java.io.InputStream
 
 internal fun maxMediaBufferSize(): Long = Runtime.getRuntime().run {
@@ -31,26 +30,27 @@ internal fun maxMediaBufferSize(): Long = Runtime.getRuntime().run {
     minOf(available / 2, Int.MAX_VALUE.toLong())
 }
 
-internal suspend fun Uri.readMediaBytes(stream: InputStream): ByteArray =
-    withContext(Dispatchers.IO) {
-        val limit = maxMediaBufferSize()
-        require((fileSize() ?: 0L) <= limit) { getString(R.string.file_is_too_large) }
+internal suspend fun Uri.readMediaBytes(stream: InputStream): ByteArray {
+    val context = currentCoroutineContext()
+    context.ensureActive()
+    val limit = maxMediaBufferSize()
+    require((fileSize() ?: 0L) <= limit) { getString(R.string.file_is_too_large) }
 
-        var data = ByteArray(0)
-        val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
-        var size = 0
-        while (true) {
-            ensureActive()
-            val count = stream.read(buffer)
-            if (count < 0) break
-            val next = size.toLong() + count
-            require(next <= limit) { getString(R.string.file_is_too_large) }
-            if (next > data.size) {
-                data = data.copyOf(maxOf(next, data.size * 2L).coerceAtMost(limit).toInt())
-            }
-            buffer.copyInto(data, size, endIndex = count)
-            size += count
+    var data = ByteArray(0)
+    val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
+    var size = 0
+    while (true) {
+        context.ensureActive()
+        val count = stream.read(buffer)
+        if (count < 0) break
+        val next = size.toLong() + count
+        require(next <= limit) { getString(R.string.file_is_too_large) }
+        if (next > data.size) {
+            data = data.copyOf(maxOf(next, data.size * 2L).coerceAtMost(limit).toInt())
         }
-        ensureActive()
-        if (size == data.size) data else data.copyOf(size)
+        buffer.copyInto(data, size, endIndex = count)
+        size += count
     }
+    context.ensureActive()
+    return if (size == data.size) data else data.copyOf(size)
+}

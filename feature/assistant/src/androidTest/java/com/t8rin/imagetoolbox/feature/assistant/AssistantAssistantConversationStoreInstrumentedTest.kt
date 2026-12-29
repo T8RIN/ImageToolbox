@@ -17,10 +17,12 @@
 
 package com.t8rin.imagetoolbox.feature.assistant
 
+import android.content.Context
 import android.content.ContextWrapper
 import android.util.AtomicFile
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import com.t8rin.imagetoolbox.core.data.testDispatchersHolder
 import com.t8rin.imagetoolbox.feature.assistant.data.AndroidAssistantConversationStore
 import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantAnswer
 import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantMessage
@@ -39,6 +41,9 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import java.io.File
+
+internal fun createConversationStore(context: Context) =
+    AndroidAssistantConversationStore(context, testDispatchersHolder())
 
 @RunWith(AndroidJUnit4::class)
 class AssistantAssistantConversationStoreInstrumentedTest {
@@ -98,57 +103,45 @@ class AssistantAssistantConversationStoreInstrumentedTest {
                 )
             )
         )
-        val store = AndroidAssistantConversationStore(context)
+        val store = createConversationStore(context)
         store.load()
         store.update { listOf(sent) }
         store.save()
         assertTrue(file.readFully().decodeToString().contains("content://private/selected/image"))
-        val restored = AndroidAssistantConversationStore(context).load().single()
+        val restored = createConversationStore(context).load().single()
         assertEquals(sent, restored)
     }
 
     @Test
     fun preservesLastCommittedMessagesAfterInterruptedAtomicWrite() = runBlocking {
-        val store = AndroidAssistantConversationStore(context)
+        val store = createConversationStore(context)
         store.load()
         store.update { listOf(fixture) }
         store.save()
         val interrupted = file.startWrite()
         interrupted.write("incomplete JSON".encodeToByteArray())
         file.failWrite(interrupted)
-        val restored = AndroidAssistantConversationStore(context).load()
+        val restored = createConversationStore(context).load()
         assertEquals(1, restored.size)
         assertEquals(fixture.question, restored.single().question)
         store.update { List(100) { fixture.copy(id = it.toLong()) } }
         store.save()
-        val bounded = AndroidAssistantConversationStore(context).load()
+        val bounded = createConversationStore(context).load()
         assertEquals(80, bounded.size)
         assertEquals(20L, bounded.first().id)
         file.baseFile.writeText("invalid conversation")
         assertEquals(80, store.load().size)
-        assertTrue(AndroidAssistantConversationStore(context).load().isEmpty())
-    }
-
-    @Test
-    fun commitsClearedHistoryEvenWhenItsCallerIsCancelled() = runBlocking {
-        val store = AndroidAssistantConversationStore(context)
-        store.load()
-        store.update { listOf(fixture) }
-        store.save()
-        store.update { emptyList() }
-        val saving = launch(start = CoroutineStart.UNDISPATCHED) { store.save() }
-        saving.cancelAndJoin()
-        assertTrue(AndroidAssistantConversationStore(context).load().isEmpty())
+        assertTrue(createConversationStore(context).load().isEmpty())
     }
 
     @Test
     fun allocatesUniqueMessageIdsAfterRestoringAFutureTimestamp() = runBlocking {
         val future = System.currentTimeMillis() + 60_000
-        val store = AndroidAssistantConversationStore(context)
+        val store = createConversationStore(context)
         store.load()
         store.update { listOf(fixture.copy(id = future)) }
         store.save()
-        val restored = AndroidAssistantConversationStore(context)
+        val restored = createConversationStore(context)
         restored.load()
         val ids = List(100) { restored.nextMessageId() }
         assertTrue(ids.first() > future)
@@ -158,7 +151,7 @@ class AssistantAssistantConversationStoreInstrumentedTest {
 
     @Test
     fun sharedConsumersCannotOverwriteNewMessagesOrRestoreClearedOnes() = runBlocking {
-        val store = AndroidAssistantConversationStore(context)
+        val store = createConversationStore(context)
         store.load()
         var olderConsumer = emptyList<AssistantMessage>()
         var newerConsumer = emptyList<AssistantMessage>()
@@ -181,7 +174,7 @@ class AssistantAssistantConversationStoreInstrumentedTest {
             assertEquals(olderConsumer, newerConsumer)
             assertEquals(
                 listOf(1L, 2L),
-                AndroidAssistantConversationStore(context).load().map { it.id })
+                createConversationStore(context).load().map { it.id })
 
             val oldUpdateAndSave = launch(start = CoroutineStart.LAZY) {
                 store.update { messages ->
@@ -194,7 +187,7 @@ class AssistantAssistantConversationStoreInstrumentedTest {
             oldUpdateAndSave.join()
             assertTrue(olderConsumer.isEmpty())
             assertTrue(newerConsumer.isEmpty())
-            assertTrue(AndroidAssistantConversationStore(context).load().isEmpty())
+            assertTrue(createConversationStore(context).load().isEmpty())
         } finally {
             olderObserver.cancelAndJoin()
             newerObserver.cancelAndJoin()

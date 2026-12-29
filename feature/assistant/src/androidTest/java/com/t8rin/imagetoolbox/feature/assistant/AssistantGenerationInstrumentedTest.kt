@@ -37,14 +37,11 @@ import com.t8rin.neural_tools.assistant.AssistantModels
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitCancellation
-import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
 import kotlinx.serialization.json.Json
 import org.json.JSONArray
@@ -392,7 +389,7 @@ class AssistantGenerationInstrumentedTest {
     }
 
     @Test
-    fun downloadsPublishedModelsAndRecoversAfterCancellation(): Unit = runBlocking {
+    fun downloadsPublishedModelsAndRecoversAfterCancellation(): Unit = runBlocking(Dispatchers.IO) {
         assumeTrue(
             "Pass assistantDownloadModels=true to download the published HF packages",
             InstrumentationRegistry.getArguments().getString("assistantDownloadModels") == "true"
@@ -435,8 +432,9 @@ class AssistantGenerationInstrumentedTest {
             report.put("error", failure.toString())
             throw failure
         } finally {
-            withContext(NonCancellable + Dispatchers.IO) {
+            try {
                 models.release()
+            } finally {
                 File(app.cacheDir, "assistant-hf-download.json").writeText(report.toString(2))
             }
         }
@@ -495,7 +493,7 @@ class AssistantGenerationInstrumentedTest {
             observer.cancelDownload(variant)
             withTimeout(30_000) { download.join() }
         } finally {
-            withContext(NonCancellable) { download.cancelAndJoin() }
+            download.cancel()
         }
         assertTrue("Cancellation was not observed for ${variant.id}", cancelled)
         assertFalse("Partial staging survived cancellation", staging.exists())
@@ -555,7 +553,7 @@ class AssistantGenerationInstrumentedTest {
     }
 
     @Test
-    fun managerRejectsMissingOrCorruptedFiles() = runBlocking {
+    fun managerRejectsMissingOrCorruptedFiles() = runBlocking(Dispatchers.IO) {
         val directories = standardModels.associateWith {
             File(app.filesDir, "ai_models/assistant/${it.id}")
         }
@@ -620,21 +618,19 @@ class AssistantGenerationInstrumentedTest {
                         otherModels.installations().single { it.variant == variant }.installed
                     )
                 } finally {
-                    withContext(NonCancellable + Dispatchers.IO) {
-                        if (backup.exists()) check(backup.renameTo(target))
-                        writeFirstByte(original.toInt())
-                        check(target.setLastModified(originalModified))
-                        assertEquals(length, target.length())
-                        assertEquals(original, RandomAccessFile(target, "r").use { it.readByte() })
-                        assertTrue(
-                            "The restored ${variant.id} package failed verification",
-                            models.installations().single { it.variant == variant }.installed
-                        )
-                        assertTrue(
-                            otherModels.installations().single { it.variant == variant }.installed
-                        )
-                    }
+                    if (backup.exists()) check(backup.renameTo(target))
+                    writeFirstByte(original.toInt())
+                    check(target.setLastModified(originalModified))
+                    assertEquals(length, target.length())
+                    assertEquals(original, RandomAccessFile(target, "r").use { it.readByte() })
                 }
+                assertTrue(
+                    "The restored ${variant.id} package failed verification",
+                    models.installations().single { it.variant == variant }.installed
+                )
+                assertTrue(
+                    otherModels.installations().single { it.variant == variant }.installed
+                )
             }
         } finally {
             models.release()

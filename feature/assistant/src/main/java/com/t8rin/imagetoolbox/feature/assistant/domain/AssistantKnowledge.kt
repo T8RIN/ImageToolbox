@@ -53,6 +53,8 @@ interface AssistantKnowledge {
 
     fun resolveTool(tool: AssistantTool): Screen?
 
+    suspend fun resolveTool(tool: AssistantTool, selectedUris: List<String>): Screen?
+
     fun context(request: AssistantRequest): String = ""
 
     fun userPrompt(request: AssistantRequest, answer: AssistantAnswer): String

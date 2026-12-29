@@ -270,28 +270,36 @@ internal class AndroidShareProvider @Inject constructor(
     override suspend fun cacheDataOrThrow(
         filename: String,
         writeData: suspend (Writeable) -> Unit
-    ): String = withContext(ioDispatcher) {
-        val imagesFolder = if (filename.startsWith("temp.")) {
-            File(context.cacheDir, "temp")
-        } else if (filename.startsWith(PDF)) {
-            File(context.cacheDir, "$PDF${Random.nextInt()}")
-        } else {
-            File(context.cacheDir, "cache/${Random.nextInt()}")
-        }
+    ): String {
+        var folder: File? = null
+        try {
+            return withContext(ioDispatcher) {
+                val imagesFolder = if (filename.startsWith("temp.")) {
+                    File(context.cacheDir, "temp")
+                } else if (filename.startsWith(PDF)) {
+                    File(context.cacheDir, "$PDF${Random.nextInt()}")
+                } else {
+                    File(context.cacheDir, "cache/${Random.nextInt()}")
+                }
 
-        imagesFolder.mkdirs()
-        val file = File(imagesFolder, filename.removePrefix(PDF))
-        FileWriteable(file).use {
-            writeData(it)
-        }
+                if (imagesFolder.mkdirs() && !filename.startsWith("temp.")) folder = imagesFolder
+                val file = File(imagesFolder, filename.removePrefix(PDF))
+                FileWriteable(file).use {
+                    writeData(it)
+                }
 
-        getUriForFile(file.absolutePath).also { uri ->
-            if (filename.startsWith(PDF)) {
-                appHistoryRepository.registerSuccessfulSave(
-                    savedBytes = uri.toUri().fileSize() ?: 0,
-                    savedFormat = "PDF"
-                )
+                getUriForFile(file.absolutePath).also { uri ->
+                    if (filename.startsWith(PDF)) {
+                        appHistoryRepository.registerSuccessfulSave(
+                            savedBytes = uri.toUri().fileSize() ?: 0,
+                            savedFormat = "PDF"
+                        )
+                    }
+                }
             }
+        } catch (throwable: Throwable) {
+            folder?.deleteRecursively()
+            throw throwable
         }
     }
 

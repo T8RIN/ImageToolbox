@@ -37,9 +37,9 @@ import com.t8rin.imagetoolbox.feature.image_stacking.domain.toStackImage
 import com.t8rin.imagetoolbox.feature.image_stacking.presentation.screenLogic.ImageStackingComponent
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.job
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
@@ -51,6 +51,9 @@ import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.util.concurrent.CopyOnWriteArrayList
+import kotlin.coroutines.Continuation
+import kotlin.coroutines.resume
+import kotlin.coroutines.suspendCoroutine
 
 class StackingRegressionTest {
     private val lifecycle = LifecycleRegistry()
@@ -169,14 +172,17 @@ class StackingRegressionTest {
 
     @Test
     fun clearingSelectionRejectsLateRenderAndClearsSize() = runBlocking {
-        val gate = CompletableDeferred<Unit>()
-        render = { withContext(NonCancellable) { gate.await() }; source }
+        val pending = CompletableDeferred<Continuation<Bitmap>>()
+        render = { suspendCoroutine { pending.complete(it) } }
         val component = component()
         withContext(Dispatchers.Main) { component.updateUris(uris) }
-        await { renders.size == 1 }
-        withContext(Dispatchers.Main) { component.updateUris(emptyList()) }
-        gate.complete(Unit)
-        delay(500)
+        val renderResult = withTimeout(5_000) { pending.await() }
+        try {
+            withContext(Dispatchers.Main) { component.updateUris(emptyList()) }
+        } finally {
+            renderResult.resume(source)
+            renderResult.context.job.join()
+        }
         assertNull(component.previewBitmap)
         assertNull(component.imageByteSize)
         assertTrue(previews.isEmpty())

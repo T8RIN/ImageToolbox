@@ -816,7 +816,9 @@ internal class AndroidFileController @Inject constructor(
 
     override fun getCacheSize(): Long = context.cacheSize()
 
-    override suspend fun getStorageSize(): StorageSize = context.storageSize()
+    override suspend fun getStorageSize(): StorageSize = withContext(ioDispatcher) {
+        context.storageSize()
+    }
 
     override suspend fun readBytes(
         uri: String,
@@ -942,7 +944,8 @@ internal class AndroidFileController @Inject constructor(
         metadata: Metadata?,
         replaceExif: Boolean
     ) {
-        UriReplacements.resolve(imageUri.toUri()).let { resolvedUri ->
+        withContext(ioDispatcher) {
+            val resolvedUri = UriReplacements.resolve(imageUri.toUri())
             copyMetadata(
                 initialExif = metadata,
                 fileUri = resolvedUri,

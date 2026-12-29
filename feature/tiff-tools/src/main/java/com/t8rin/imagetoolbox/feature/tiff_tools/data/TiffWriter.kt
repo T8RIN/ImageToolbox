@@ -25,11 +25,10 @@ import com.t8rin.imagetoolbox.core.utils.appContext
 import com.t8rin.imagetoolbox.core.utils.extension
 import com.t8rin.tiff_coder.TiffCoder
 import com.t8rin.trickle.colorProfile
-import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.runInterruptible
-import kotlinx.coroutines.withContext
 import org.beyka.tiffbitmapfactory.CompressionScheme
 import java.io.File
 
@@ -40,7 +39,7 @@ suspend fun writeTiff(
     getImage: suspend (Int) -> Bitmap,
     onProgress: () -> Unit,
     onComplete: suspend (File) -> Unit
-) = withContext(Dispatchers.IO) {
+) = coroutineScope {
     val file = File.createTempFile("images", ".tiff", appContext.cacheDir)
     val compression = CompressionScheme.entries[quality.compressionScheme]
     try {

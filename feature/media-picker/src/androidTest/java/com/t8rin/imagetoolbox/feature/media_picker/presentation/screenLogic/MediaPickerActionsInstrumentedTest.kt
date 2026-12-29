@@ -24,6 +24,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.arkivanov.decompose.DefaultComponentContext
 import com.arkivanov.essenty.lifecycle.LifecycleRegistry
 import com.arkivanov.essenty.lifecycle.destroy
+import com.t8rin.imagetoolbox.core.domain.coroutines.AppScope
 import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
 import com.t8rin.imagetoolbox.core.settings.domain.SettingsManager
 import com.t8rin.imagetoolbox.core.settings.domain.model.SettingsState
@@ -49,6 +50,7 @@ import com.t8rin.imagetoolbox.feature.media_picker.domain.model.SemanticSearchCa
 import com.t8rin.imagetoolbox.feature.media_picker.domain.model.SemanticSearchState
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
@@ -381,6 +383,7 @@ class MediaPickerActionsInstrumentedTest {
             override fun getMediaByType(allowedMedia: AllowedMedia) =
                 mediaFlowWithType(Album.ALL_ID, allowedMedia)
         }
+        val testContext = currentCoroutineContext()
         val component = withContext(Dispatchers.Main) {
             MediaPickerComponent(
                 componentContext = DefaultComponentContext(LifecycleRegistry().also(lifecycles::add)),
@@ -414,6 +417,9 @@ class MediaPickerActionsInstrumentedTest {
                     override fun start() = Unit
                     override fun refresh() = Unit
                     override suspend fun stopSemanticSearch() = Unit
+                },
+                appScope = object : AppScope {
+                    override val coroutineContext = testContext
                 },
                 dispatchersHolder = dispatchers
             ).also {

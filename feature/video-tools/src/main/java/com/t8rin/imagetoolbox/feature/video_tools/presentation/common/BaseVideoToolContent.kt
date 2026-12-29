@@ -34,6 +34,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
@@ -285,7 +286,8 @@ internal fun BaseVideoToolContent(
                             key(repairedUri) {
                                 VideoTimeline(
                                     component = component,
-                                    playback = playback
+                                    playback = playback,
+                                    showPlayback = !unsupported && previewParams.previewReady
                                 )
                             }
                         }
@@ -353,6 +355,11 @@ internal fun BaseVideoToolContent(
         )
     }
 
+    if (showPreviewSheet && !component.isImageLoading) {
+        LaunchedEffect(component.uris) {
+            component.loadPreviews()
+        }
+    }
     PickImageFromUrisSheet(
         visible = showPreviewSheet,
         onDismiss = { showPreviewSheet = false },

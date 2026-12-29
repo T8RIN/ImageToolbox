@@ -23,6 +23,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import com.t8rin.imagetoolbox.core.data.testDispatchersHolder
 import com.t8rin.imagetoolbox.core.domain.image.ImageTransformer
 import com.t8rin.imagetoolbox.core.domain.model.ColorModel
 import com.t8rin.imagetoolbox.core.domain.model.GradientPalette
@@ -53,7 +54,8 @@ class DrawExportTest {
             context,
             unusedDependency(),
             unusedDependency(),
-            unusedDependency()
+            unusedDependency(),
+            testDispatchersHolder()
         )
         val size = IntegerSize(256, 256)
         val path = Path().apply {
@@ -153,7 +155,7 @@ class DrawExportTest {
         }
         val applier = AndroidImageDrawApplier(
             InstrumentationRegistry.getInstrumentation().targetContext,
-            transformer, unusedDependency(), provider
+            transformer, unusedDependency(), provider, testDispatchersHolder()
         )
         val result = checkNotNull(
             applier.applyDrawToImage(

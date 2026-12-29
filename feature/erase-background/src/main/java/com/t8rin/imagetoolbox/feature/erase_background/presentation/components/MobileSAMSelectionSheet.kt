@@ -83,24 +83,12 @@ internal fun MobileSAMSelectionSheet(
     onHidden: () -> Unit,
     onApply: (Bitmap) -> Unit
 ) {
-    var applyRequested by remember(state) { mutableStateOf(false) }
+    val currentOnApply by rememberUpdatedState(onApply)
 
     LaunchedEffect(state, visible) {
         if (visible) {
-            state.prepare()
+            state.prepare { currentOnApply(it) }
             onDismiss()
-        }
-    }
-    LaunchedEffect(state, visible, state.isPrepared, state.points) {
-        if (visible) state.updatePreview()
-    }
-    LaunchedEffect(state, visible, applyRequested) {
-        if (visible && applyRequested) {
-            try {
-                state.applySelection()?.let(onApply)
-            } finally {
-                applyRequested = false
-            }
         }
     }
 
@@ -117,9 +105,8 @@ internal fun MobileSAMSelectionSheet(
         },
         confirmButton = {
             EnhancedButton(
-                enabled = visible && state.isPrepared && state.canApply &&
-                        !state.isLoading && !applyRequested,
-                onClick = { applyRequested = true }
+                enabled = visible && state.isPrepared && state.canApply && !state.isLoading,
+                onClick = state::applySelection
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     Text(

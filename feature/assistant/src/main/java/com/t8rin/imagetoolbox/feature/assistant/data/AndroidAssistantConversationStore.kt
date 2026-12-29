@@ -19,11 +19,10 @@ package com.t8rin.imagetoolbox.feature.assistant.data
 
 import android.content.Context
 import android.util.AtomicFile
+import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
 import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantConversationStore
 import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantMessage
 import dagger.hilt.android.qualifiers.ApplicationContext
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
@@ -36,8 +35,9 @@ import java.util.concurrent.atomic.AtomicLong
 import javax.inject.Inject
 
 internal class AndroidAssistantConversationStore @Inject constructor(
-    @ApplicationContext context: Context
-) : AssistantConversationStore {
+    @ApplicationContext context: Context,
+    dispatchers: DispatchersHolder
+) : AssistantConversationStore, DispatchersHolder by dispatchers {
     private val file = AtomicFile(File(context.filesDir, "assistant/conversation.json"))
     private val mutex = Mutex()
     private val json = Json { ignoreUnknownKeys = true }
@@ -48,7 +48,7 @@ internal class AndroidAssistantConversationStore @Inject constructor(
     @Volatile
     private var loaded = false
 
-    override suspend fun load(): List<AssistantMessage> = withContext(Dispatchers.IO) {
+    override suspend fun load(): List<AssistantMessage> = withContext(ioDispatcher) {
         mutex.withLock {
             if (!loaded) {
                 _messages.value = runCatching {
@@ -80,7 +80,7 @@ internal class AndroidAssistantConversationStore @Inject constructor(
     override fun nextMessageId(): Long =
         messageId.updateAndGet { maxOf(it + 1, System.currentTimeMillis()) }
 
-    override suspend fun save() = withContext(NonCancellable + Dispatchers.IO) {
+    override suspend fun save() = withContext(ioDispatcher) {
         mutex.withLock {
             check(loaded) { "Load the conversation before saving it" }
             check(file.baseFile.parentFile!!.mkdirs() || file.baseFile.parentFile!!.isDirectory)

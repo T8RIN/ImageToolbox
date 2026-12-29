@@ -52,9 +52,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
-import javax.inject.Singleton
 
-@Singleton
 class AndroidAssistantGallerySearch @Inject constructor(
     @ApplicationContext private val context: Context,
     private val settings: SettingsProvider,
@@ -63,8 +61,8 @@ class AndroidAssistantGallerySearch @Inject constructor(
     private val ocr: GalleryOcrRepository,
     private val scheduler: GalleryIndexScheduler,
     private val resources: ResourceManager,
-    private val dispatchers: DispatchersHolder
-) : AssistantGallerySearch {
+    dispatchers: DispatchersHolder
+) : AssistantGallerySearch, DispatchersHolder by dispatchers {
     private data class Session(
         val id: Long,
         val query: AssistantGalleryQuery,
@@ -117,7 +115,7 @@ class AndroidAssistantGallerySearch @Inject constructor(
     }
 
     override suspend fun catalog(question: String): AssistantGalleryCatalog =
-        withContext(dispatchers.ioDispatcher) {
+        withContext(ioDispatcher) {
             if (!context.hasSemanticSearchPermission()) return@withContext AssistantGalleryCatalog()
             val albums =
                 mediaRetriever.getAlbumsWithType(AllowedMedia.Photos(null)).first().getOrThrow()
@@ -195,7 +193,7 @@ class AndroidAssistantGallerySearch @Inject constructor(
     }
 
     private suspend fun findPhotos(nextPage: Boolean = false): AssistantAnswer =
-        withContext(dispatchers.ioDispatcher) {
+        withContext(ioDispatcher) {
             val current = checkNotNull(session)
             try {
                 val query = current.query

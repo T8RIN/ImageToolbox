@@ -18,10 +18,6 @@
 package com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components
 
 import android.graphics.Bitmap
-import android.os.Handler
-import android.os.Looper
-import android.view.PixelCopy
-import android.view.Surface
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -40,7 +36,6 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.core.graphics.createBitmap
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
@@ -52,14 +47,9 @@ import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceItemOverload
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.preview.VideoPlayback
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.flow.filterNotNull
-import kotlinx.coroutines.suspendCancellableCoroutine
-import kotlinx.coroutines.withContext
-import kotlin.coroutines.resume
-import kotlin.math.roundToInt
 
 @Composable
 internal fun CaptureHistogramFrame(
@@ -87,10 +77,7 @@ internal fun CaptureHistogramFrame(
                 else Triple(playback.positionMs, filters, generation)
             }.filterNotNull().conflate().collect {
                 delay(250)
-                playback.surface?.filterFrame(
-                    ratio = playback.ratio,
-                    size = 192
-                )?.let(onFrame)
+                playback.filterFrame(size = 192)?.let(onFrame)
             }
         }
     }
@@ -124,26 +111,3 @@ internal fun VideoFilterHistogram(bitmap: Bitmap?) {
         modifier = Modifier.fillMaxWidth()
     )
 }
-
-internal suspend fun Surface.filterFrame(ratio: Float, size: Int): Bitmap? =
-    withContext(Dispatchers.Default) {
-        if (!isValid) return@withContext null
-        val preview = createBitmap(size, size)
-        val result = suspendCancellableCoroutine<Int> { continuation ->
-            try {
-                PixelCopy.request(
-                    this@filterFrame,
-                    preview,
-                    { continuation.resume(it) },
-                    Handler(Looper.getMainLooper())
-                )
-            } catch (_: IllegalArgumentException) {
-                continuation.resume(PixelCopy.ERROR_SOURCE_INVALID)
-            }
-        }
-        if (result != PixelCopy.SUCCESS) return@withContext null
-
-        val width = (size * ratio).roundToInt().coerceIn(1, size)
-        val height = (size / ratio).roundToInt().coerceIn(1, size)
-        Bitmap.createBitmap(preview, (size - width) / 2, (size - height) / 2, width, height)
-    }

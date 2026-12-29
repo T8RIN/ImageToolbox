@@ -24,6 +24,7 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import com.t8rin.imagetoolbox.core.data.utils.outputStream
+import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
 import com.t8rin.imagetoolbox.core.domain.json.JsonParser
 import com.t8rin.imagetoolbox.core.domain.saving.io.Writeable
 import com.t8rin.imagetoolbox.core.domain.utils.ListUtils.toggle
@@ -36,12 +37,12 @@ import com.t8rin.imagetoolbox.feature.video_tools.domain.VideoFilterProvider
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilterLibrary
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.canExportTemplate
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 import java.io.ByteArrayOutputStream
@@ -52,12 +53,17 @@ import kotlin.io.encoding.Base64
 
 internal class AndroidVideoFilterProvider @Inject constructor(
     private val dataStore: DataStore<Preferences>,
-    private val jsonParser: JsonParser
-) : VideoFilterProvider<Bitmap> {
+    private val jsonParser: JsonParser,
+    dispatchersHolder: DispatchersHolder
+) : VideoFilterProvider<Bitmap>, DispatchersHolder by dispatchersHolder {
 
     private val key = stringPreferencesKey("video_filter_library")
 
-    override val library = dataStore.data.map { it[key] }.distinctUntilChanged().map(::decode)
+    override val library = dataStore.data
+        .map { it[key] }
+        .distinctUntilChanged()
+        .map(::decode)
+        .flowOn(defaultDispatcher)
 
     private fun decode(value: String?): VideoFilterLibrary =
         value?.let(jsonParser::decodeVideoFilterLibrary) ?: VideoFilterLibrary()
@@ -119,7 +125,7 @@ internal class AndroidVideoFilterProvider @Inject constructor(
     override suspend fun templateString(
         name: String,
         layers: List<VideoFilter>
-    ): String? = withContext(Dispatchers.Default) {
+    ): String? = withContext(defaultDispatcher) {
         if (!layers.canExportTemplate || layers.any { it.lut != null }) return@withContext null
         runSuspendCatching {
             val output = ByteArrayOutputStream()
@@ -133,7 +139,7 @@ internal class AndroidVideoFilterProvider @Inject constructor(
         }.getOrNull()
     }
 
-    override suspend fun importTemplate(value: String): Int = withContext(Dispatchers.IO) {
+    override suspend fun importTemplate(value: String): Int = withContext(ioDispatcher) {
         if (value.length > MAX_QR_LENGTH || !value.startsWith(QR_PREFIX)) return@withContext 0
         runSuspendCatching {
             val archive = Base64.decode(value.removePrefix(QR_PREFIX))
@@ -144,7 +150,7 @@ internal class AndroidVideoFilterProvider @Inject constructor(
         }.getOrDefault(0)
     }
 
-    override suspend fun importTemplates(uris: List<String>): Int = withContext(Dispatchers.IO) {
+    override suspend fun importTemplates(uris: List<String>): Int = withContext(ioDispatcher) {
         prepareLuts(library.first())
         uris.distinct().sumOf { uri ->
             runSuspendCatching {
@@ -169,19 +175,23 @@ internal class AndroidVideoFilterProvider @Inject constructor(
             )
             if (fromQr) require(imported.size == 1)
             currentCoroutineContext().ensureActive()
-            return withContext(NonCancellable) {
-                update(
-                    transform = {
-                        val merged = templates.toMutableMap()
-                        for ([name, layers] in imported) {
-                            if (merged[name] != layers) merged[merged.availableName(name)] = layers
-                        }
-                        copy(templates = merged)
+            var publishing = false
+            try {
+                update {
+                    val merged = templates.toMutableMap()
+                    for ([name, layers] in imported) {
+                        if (merged[name] != layers) merged[merged.availableName(name)] = layers
                     }
-                )
-                files.clear()
-                imported.size
+                    publishing = true
+                    copy(templates = merged)
+                }
+            } catch (e: CancellationException) {
+                // DataStore may have committed before resuming us. prepareLuts removes orphans.
+                if (publishing) files.clear()
+                throw e
             }
+            files.clear()
+            return imported.size
         } finally {
             files.forEach { it.delete() }
         }
@@ -190,7 +200,7 @@ internal class AndroidVideoFilterProvider @Inject constructor(
     override suspend fun exportTemplates(
         templates: Map<String, List<VideoFilter>>,
         destination: Writeable
-    ) = withContext(Dispatchers.IO) {
+    ) = withContext(ioDispatcher) {
         jsonParser.writeVideoFilterTemplates(
             templates = templates,
             output = destination.outputStream(),
@@ -202,7 +212,9 @@ internal class AndroidVideoFilterProvider @Inject constructor(
         appContext.contentResolver.openInputStream(path.toUri())
     ) { getString(R.string.file_is_corrupted_or_unsupported) }
 
-    private suspend fun update(transform: VideoFilterLibrary.() -> VideoFilterLibrary) {
+    private suspend fun update(
+        transform: VideoFilterLibrary.() -> VideoFilterLibrary
+    ): Unit = withContext(ioDispatcher) {
         dataStore.edit { preferences ->
             val current = decode(preferences[key])
             val updated = current.transform()

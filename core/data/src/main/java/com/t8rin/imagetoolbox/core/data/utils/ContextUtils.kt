@@ -30,9 +30,7 @@ import androidx.core.content.ContextCompat
 import androidx.core.content.getSystemService
 import com.t8rin.imagetoolbox.core.domain.saving.model.StorageSize
 import com.t8rin.imagetoolbox.core.domain.utils.FileMode
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.coroutineScope
-import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.OutputStream
 
@@ -92,7 +90,7 @@ internal fun Context.cacheSize(): Long = runCatching {
     size
 }.getOrNull() ?: 0
 
-internal suspend fun Context.storageSize(): StorageSize = withContext(Dispatchers.IO) {
+internal fun Context.storageSize(): StorageSize {
     val info = applicationInfo
     val free = StatFs(filesDir.absolutePath).availableBytes
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -103,7 +101,7 @@ internal suspend fun Context.storageSize(): StorageSize = withContext(Dispatcher
                 Process.myUserHandle()
             )
         }.getOrNull()?.let {
-            return@withContext StorageSize(
+            return StorageSize(
                 app = it.appBytes,
                 data = it.dataBytes,
                 free = free
@@ -111,7 +109,7 @@ internal suspend fun Context.storageSize(): StorageSize = withContext(Dispatcher
         }
     }
 
-    StorageSize(
+    return StorageSize(
         app = File(info.sourceDir).length() + info.splitSourceDirs.orEmpty().sumOf {
             File(it).length()
         },

@@ -21,6 +21,7 @@ import android.content.Context
 import android.graphics.Bitmap
 import coil3.ImageLoader
 import com.t8rin.exif.ExifInterface
+import com.t8rin.imagetoolbox.core.data.coroutines.AndroidDispatchersHolder
 import com.t8rin.imagetoolbox.core.data.di.JsonModule
 import com.t8rin.imagetoolbox.core.data.image.AndroidImageGetter
 import com.t8rin.imagetoolbox.core.data.image.toMetadata
@@ -36,9 +37,18 @@ import com.t8rin.imagetoolbox.core.domain.resource.ResourceManager
 import com.t8rin.imagetoolbox.core.domain.saving.FailureNotifier
 import com.t8rin.imagetoolbox.core.settings.domain.SettingsProvider
 import com.t8rin.imagetoolbox.core.settings.domain.model.SettingsState
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 
 fun ExifInterface.testMetadata(): Metadata = toMetadata()
+
+fun testDispatchersHolder(): DispatchersHolder = AndroidDispatchersHolder(
+    uiDispatcher = Dispatchers.Main.immediate,
+    ioDispatcher = Dispatchers.IO,
+    encodingDispatcher = Dispatchers.Default,
+    decodingDispatcher = Dispatchers.Default,
+    defaultDispatcher = Dispatchers.Default
+)
 
 fun testJsonParser(): JsonParser = MoshiParser(JsonModule.moshi())
 

@@ -63,13 +63,14 @@ import com.t8rin.neural_tools.assistant.AssistantModels
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.TimeoutCancellationException
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.isActive
+import kotlinx.coroutines.job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.time.LocalDate
@@ -244,19 +245,22 @@ internal class AndroidAssistantRepository @Inject constructor(
                 title = resources.getString(R.string.ai_assistant),
                 description = resources.getString(R.string.assistant_thinking)
             )
-            persistConversation()
-            releaseJob?.join()
-            val answer = if (galleryAction != null) {
-                _progress.value = AssistantRepository.Progress.FindingPhotos
-                galleryAction()
-            } else {
-                withAssistantReplyTimeout(
-                    firstTextTimeoutMillis = when (variant) {
-                        AssistantModel.Max, AssistantModel.VisionMax -> MAX_FIRST_TEXT_TIMEOUT_MS
-                        else -> FIRST_TEXT_TIMEOUT_MS
+            val answer = coroutineScope {
+                generation = coroutineContext.job
+                persistConversation()
+                releaseJob?.join()
+                if (galleryAction != null) {
+                    _progress.value = AssistantRepository.Progress.FindingPhotos
+                    galleryAction()
+                } else {
+                    withAssistantReplyTimeout(
+                        firstTextTimeoutMillis = when (variant) {
+                            AssistantModel.Max, AssistantModel.VisionMax -> MAX_FIRST_TEXT_TIMEOUT_MS
+                            else -> FIRST_TEXT_TIMEOUT_MS
+                        }
+                    ) { onText ->
+                        AnswerGeneration(variant, id, request, onText).run()
                     }
-                ) { onText ->
-                    AnswerGeneration(variant, id, request, onText).run()
                 }
             }
             updateMessage(id) { it.copy(answer = answer, error = null) }
@@ -285,7 +289,7 @@ internal class AndroidAssistantRepository @Inject constructor(
         }
     }
 
-    private suspend fun finishGeneration(releaseModel: Boolean) = withContext(NonCancellable) {
+    private suspend fun finishGeneration(releaseModel: Boolean) {
         try {
             persistConversation()
         } finally {

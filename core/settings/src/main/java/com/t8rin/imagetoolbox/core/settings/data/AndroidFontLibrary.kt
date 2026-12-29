@@ -49,8 +49,7 @@ internal class AndroidFontLibrary @Inject constructor(
     private val downloadManager: DownloadManager,
     private val failureNotifier: FailureNotifier,
     dispatchersHolder: DispatchersHolder
-) : FontLibrary {
-    private val ioDispatcher = dispatchersHolder.ioDispatcher
+) : FontLibrary, DispatchersHolder by dispatchersHolder {
     private val scope = CoroutineScope(SupervisorJob() + ioDispatcher)
     private val directory = File(context.filesDir, "fontPack")
     private val staging = File(context.filesDir, "fontPack.download")

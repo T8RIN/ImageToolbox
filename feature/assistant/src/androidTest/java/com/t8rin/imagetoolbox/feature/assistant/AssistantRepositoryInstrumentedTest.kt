@@ -28,9 +28,9 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.arkivanov.decompose.DefaultComponentContext
 import com.arkivanov.essenty.lifecycle.LifecycleRegistry
 import com.arkivanov.essenty.lifecycle.destroy
+import com.t8rin.imagetoolbox.core.data.testDispatchersHolder
 import com.t8rin.imagetoolbox.core.di.entryPoint
 import com.t8rin.imagetoolbox.core.domain.coroutines.AppScope
-import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
 import com.t8rin.imagetoolbox.core.domain.model.AssistantModel
 import com.t8rin.imagetoolbox.core.domain.saving.KeepAliveService
 import com.t8rin.imagetoolbox.core.resources.R
@@ -39,7 +39,6 @@ import com.t8rin.imagetoolbox.core.settings.domain.SettingsManager
 import com.t8rin.imagetoolbox.core.settings.presentation.model.Setting
 import com.t8rin.imagetoolbox.core.settings.presentation.model.key
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
-import com.t8rin.imagetoolbox.feature.assistant.data.AndroidAssistantConversationStore
 import com.t8rin.imagetoolbox.feature.assistant.data.AndroidAssistantRepository
 import com.t8rin.imagetoolbox.feature.assistant.di.AssistantEntryPoint
 import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantAnswer
@@ -58,6 +57,7 @@ import com.t8rin.neural_tools.assistant.AssistantModels
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -88,7 +88,7 @@ class AssistantRepositoryInstrumentedTest {
     private val context = object : ContextWrapper(app) {
         override fun getFilesDir(): File = directory
     }
-    private val store = AndroidAssistantConversationStore(context)
+    private val store = createConversationStore(context)
     private val appSettings = app.entryPoint<SettingsStateEntryPoint>().settingsManager
     private val settingsState = MutableStateFlow(
         appSettings.settingsState.value.copy(
@@ -104,13 +104,7 @@ class AssistantRepositoryInstrumentedTest {
     private val scope = object : AppScope {
         override val coroutineContext = Dispatchers.Main.immediate + SupervisorJob()
     }
-    private val dispatchers = object : DispatchersHolder {
-        override val uiDispatcher = Dispatchers.Main.immediate
-        override val ioDispatcher = Dispatchers.IO
-        override val defaultDispatcher = Dispatchers.Default
-        override val decodingDispatcher = Dispatchers.Default
-        override val encodingDispatcher = Dispatchers.Default
-    }
+    private val dispatchers = testDispatchersHolder()
     private val retrievedQueries = mutableListOf<List<String>>()
     private var lastGrounding = ""
     private val started = CompletableDeferred<Unit>()
@@ -271,7 +265,7 @@ class AssistantRepositoryInstrumentedTest {
         assertFalse(active)
         assertEquals(1, serviceStarts)
         assertEquals(1, serviceStops)
-        assertEquals(repository.messages.value, AndroidAssistantConversationStore(context).load())
+        assertEquals(repository.messages.value, createConversationStore(context).load())
         waitUntil("Assistant foreground notification was not removed") {
             manager.activeNotifications.none {
                 it.notification.extras.getString(Notification.EXTRA_TITLE) == title
@@ -897,6 +891,48 @@ class AssistantRepositoryInstrumentedTest {
     }
 
     @Test
+    fun clearingHistorySurvivesClosingTheChatWhileSaving() = runBlocking {
+        val finish = CompletableDeferred<Unit>()
+        val saved = CompletableDeferred<Unit>()
+        val repository = create(
+            conversationStore = object : AssistantConversationStore by store {
+                override suspend fun save() {
+                    started.complete(Unit)
+                    finish.await()
+                    store.save()
+                    saved.complete(Unit)
+                }
+            }
+        )
+        val component = component(repository)
+        withContext(Dispatchers.Main) { component.newConversation() }
+        withTimeout(5_000) { started.await() }
+        withContext(Dispatchers.Main) { lifecycles.single().destroy() }
+        finish.complete(Unit)
+        withTimeout(5_000) { saved.await() }
+        assertTrue(createConversationStore(context).load().isEmpty())
+    }
+
+    @Test
+    fun stopDuringInitialSavePersistsThePendingMessage() = runBlocking {
+        val repository = create(
+            conversationStore = object : AssistantConversationStore by store {
+                override suspend fun save() {
+                    if (started.complete(Unit)) awaitCancellation()
+                    store.save()
+                }
+            }
+        )
+        withContext(Dispatchers.Main) { repository.regenerate() }
+        withTimeout(5_000) { started.await() }
+        withContext(Dispatchers.Main) { repository.stop() }
+        withTimeout(5_000) { repository.isGenerating.first { !it } }
+        assertTrue(repository.messages.value.single().answer.text.isEmpty())
+        assertEquals(repository.messages.value, createConversationStore(context).load())
+        assertEquals(1, serviceStops)
+    }
+
+    @Test
     fun stopKeepsTheMessageWithoutAnErrorAndReleasesTheService() = runBlocking {
         val repository = create()
         withContext(Dispatchers.Main) { repository.regenerate() }
@@ -905,7 +941,7 @@ class AssistantRepositoryInstrumentedTest {
         withContext(Dispatchers.Main) { repository.stop() }
         withTimeout(10_000) { repository.isGenerating.first { busy -> !busy } }
         assertEquals(null, repository.messages.value.single().error)
-        assertEquals(repository.messages.value, AndroidAssistantConversationStore(context).load())
+        assertEquals(repository.messages.value, createConversationStore(context).load())
         assertEquals(null, repository.progress.value)
         assertFalse(active)
         assertEquals(1, serviceStops)
@@ -964,7 +1000,7 @@ class AssistantRepositoryInstrumentedTest {
             services.resources.getString(R.string.assistant_generation_error),
             repository.messages.value.single().error
         )
-        assertEquals(repository.messages.value, AndroidAssistantConversationStore(context).load())
+        assertEquals(repository.messages.value, createConversationStore(context).load())
         assertEquals(null, repository.progress.value)
         assertFalse(active)
         assertEquals(1, serviceStops)

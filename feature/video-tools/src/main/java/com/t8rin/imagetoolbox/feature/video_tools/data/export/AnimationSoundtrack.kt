@@ -22,8 +22,8 @@ import androidx.core.net.toUri
 import com.t8rin.imagetoolbox.feature.video_tools.data.frames.animationToVideo
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoInfo
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import java.io.File
 
 internal suspend fun VideoExporter.fromAnimation(
@@ -32,9 +32,10 @@ internal suspend fun VideoExporter.fromAnimation(
     params: VideoParams.FromAnimation,
     output: File,
     onProgress: (Float) -> Unit
-) = withContext(Dispatchers.IO) {
+) {
+    currentCoroutineContext().ensureActive()
     val soundtrack = params.soundtrack
-        ?: return@withContext animationToVideo(
+        ?: return animationToVideo(
             input = input,
             info = info,
             params = params,

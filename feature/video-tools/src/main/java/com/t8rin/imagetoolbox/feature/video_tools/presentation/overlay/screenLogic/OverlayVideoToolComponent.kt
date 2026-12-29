@@ -35,7 +35,6 @@ import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.VideoToolM
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
-import kotlinx.coroutines.withContext
 
 class OverlayVideoToolComponent @AssistedInject internal constructor(
     @Assisted screen: Screen.VideoTools.Overlay,
@@ -92,7 +91,7 @@ class OverlayVideoToolComponent @AssistedInject internal constructor(
             )
             if (params.animation != animation) return@loadExtra
             require(source.canPreview && !source.isImage) { getString(R.string.video_unsupported) }
-            _filename.value = withContext(ioDispatcher) { uri.filename() }
+            _filename.value = uri.filename()
             updateParams(
                 params.copy(
                     video = video,

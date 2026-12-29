@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.core.graphics.createBitmap
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import com.t8rin.imagetoolbox.core.data.testDispatchersHolder
 import com.t8rin.imagetoolbox.core.domain.model.ColorModel
 import com.t8rin.imagetoolbox.core.domain.model.GradientGeometry
 import com.t8rin.imagetoolbox.core.domain.model.GradientPalette
@@ -52,7 +53,9 @@ import androidx.compose.ui.graphics.Color as ComposeColor
 @RunWith(AndroidJUnit4::class)
 class GradientFillExportTest {
     private val context = InstrumentationRegistry.getInstrumentation().targetContext
-    private val applier = AndroidImageDrawApplier(context, unused(), unused(), unused())
+    private val applier = AndroidImageDrawApplier(
+        context, unused(), unused(), unused(), testDispatchersHolder()
+    )
     private val size = IntegerSize(256, 128)
     private val palette =
         GradientPalette.Custom(listOf(ColorModel(Color.RED), ColorModel(Color.BLUE)))

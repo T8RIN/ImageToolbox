@@ -281,6 +281,59 @@ class PdfSelectionTest {
     }
 
     @Test
+    fun replacingPdfsCancelsUnlockAndDiscardsALateCopy() = runBlocking(Dispatchers.Main) {
+        val locked = "file:///locked".toUri()
+        val pending = CompletableDeferred<Job>()
+        val finish = CompletableDeferred<Unit>()
+        lateinit var component: MergePdfToolComponent
+        component = MergePdfToolComponent(
+            initialUris = listOf(locked),
+            componentContext = DefaultComponentContext(lifecycle),
+            onGoBack = {},
+            onNavigate = {},
+            pdfManager = object : PdfManager by manager {
+                override suspend fun checkPdf(
+                    uri: String,
+                    password: String?
+                ): PdfCheckResult {
+                    if (password == "pending") {
+                        pending.complete(currentCoroutineContext().job)
+                        awaitCancellation()
+                    }
+                    val result = manager.checkPdf(uri, password)
+                    if (result is PdfCheckResult.Protected.Unlocked) {
+                        finish.await()
+                        component.setUris(listOf(plain))
+                    }
+                    return result
+                }
+            },
+            shareProvider = unused(),
+            fileController = unused(),
+            dispatchersHolder = unused()
+        )
+        try {
+            await { component.passwordUri == locked }
+            component.setPassword("pending")
+            val job = withTimeout(5_000) { pending.await() }
+            component.setUris(listOf(plain))
+            await { job.isCancelled && component.previewUri(plain) == plain }
+            assertTrue(cleared.isEmpty())
+
+            component.setUris(listOf(locked))
+            await { component.passwordUri == locked }
+            component.setPassword("locked")
+            await { checks.last().second == "locked" }
+            finish.complete(Unit)
+            await { component.previewUri(plain) == plain && cleared.isNotEmpty() }
+            assertNull(component.previewUri(locked))
+            assertEquals(listOf("$locked-unlocked"), cleared)
+        } finally {
+            lifecycle.destroy()
+        }
+    }
+
+    @Test
     @SdkSuppress(minSdkVersion = 28)
     fun replacingAndClosingPreviewClearsOnlyTemporaryCopies() = runBlocking(Dispatchers.Main) {
         val marked = "file:///marked.pdf".toUri()
@@ -584,6 +637,7 @@ class PdfSelectionTest {
             await { component.componentScope.coroutineContext.job.children.none() }
             assertEquals(plain, component.uri)
             assertEquals(listOf(stroke), component.pageEdits.added)
+            assertEquals(listOf("$locked-unlocked"), cleared)
         } finally {
             finish.complete(Unit)
             lifecycle.destroy()

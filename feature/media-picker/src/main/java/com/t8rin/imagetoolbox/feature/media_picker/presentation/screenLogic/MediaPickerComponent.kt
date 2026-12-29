@@ -24,6 +24,7 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.arkivanov.decompose.ComponentContext
+import com.t8rin.imagetoolbox.core.domain.coroutines.AppScope
 import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
 import com.t8rin.imagetoolbox.core.domain.utils.runSuspendCatching
 import com.t8rin.imagetoolbox.core.domain.utils.smartJob
@@ -68,7 +69,6 @@ import dagger.assisted.AssistedInject
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -100,6 +100,7 @@ class MediaPickerComponent @AssistedInject internal constructor(
     private val semanticSearchRepository: SemanticSearchRepository,
     private val galleryOcrRepository: GalleryOcrRepository,
     private val galleryIndexScheduler: GalleryIndexScheduler,
+    private val appScope: AppScope,
     dispatchersHolder: DispatchersHolder
 ) : BaseComponent(dispatchersHolder, componentContext) {
 
@@ -303,21 +304,26 @@ class MediaPickerComponent @AssistedInject internal constructor(
                     settingsManager.setSemanticSearchSettings(prepared)
                 }
             } finally {
-                withContext(NonCancellable) {
-                    runCatching {
-                        semanticSearchRepository.cleanupCategoryReferences(
-                            settingsManager.getSettingsState().semanticSearchSettings
-                        )
-                    }.onFailure { it.makeLog("SemanticSearchReferences") }
-                }
+                cleanupCategoryReferences()
             }
         }
         true
     } catch (e: CancellationException) {
+        appScope.launch(ioDispatcher) {
+            semanticSearchSettingsMutex.withLock { cleanupCategoryReferences() }
+        }
         throw e
     } catch (e: Exception) {
         AppToastHost.showFailureToast(e)
         false
+    }
+
+    private suspend fun cleanupCategoryReferences() {
+        runSuspendCatching {
+            semanticSearchRepository.cleanupCategoryReferences(
+                settingsManager.getSettingsState().semanticSearchSettings
+            )
+        }.onFailure { it.makeLog("SemanticSearchReferences") }
     }
 
     suspend fun previewSemanticSearchCategory(

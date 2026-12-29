@@ -45,6 +45,7 @@ internal interface AssistantModule {
     fun assistantStorage(impl: AssistantRepository): StorageProvider
 
     @Binds
+    @Singleton
     fun knowledge(impl: AndroidAssistantKnowledge): AssistantKnowledge
 
     @Binds
@@ -52,5 +53,6 @@ internal interface AssistantModule {
     fun conversationStore(impl: AndroidAssistantConversationStore): AssistantConversationStore
 
     @Binds
+    @Singleton
     fun gallerySearch(impl: AndroidAssistantGallerySearch): AssistantGallerySearch
 }

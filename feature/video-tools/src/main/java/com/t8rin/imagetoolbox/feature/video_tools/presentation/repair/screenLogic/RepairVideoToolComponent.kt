@@ -38,7 +38,6 @@ import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.isActive
-import kotlinx.coroutines.withContext
 
 class RepairVideoToolComponent @AssistedInject internal constructor(
     @Assisted screen: Screen.VideoTools.Repair,
@@ -98,9 +97,8 @@ class RepairVideoToolComponent @AssistedInject internal constructor(
         _repairProgress.value = 0f
         repairJob = componentScope.launch {
             runSuspendCatching {
-                val [name, sample] = withContext(ioDispatcher) {
-                    uri.filename() to reference?.filename()
-                }
+                val name = uri.filename()
+                val sample = reference?.filename()
                 _inputName.value = name ?: uri.lastPathSegment ?: uri.toString()
                 val [file, info] = videoManager.repair(
                     uri = uri.toString(),

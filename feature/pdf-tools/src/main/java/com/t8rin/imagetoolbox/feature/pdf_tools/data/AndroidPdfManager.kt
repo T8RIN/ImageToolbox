@@ -817,12 +817,14 @@ internal class AndroidPdfManager @Inject constructor(
 
     override suspend fun getPdfPreview(
         uri: String
-    ): String = catchPdf {
-        usePdf(uri) { document ->
-            if (!document.flattenAnnotations()) return@usePdf uri
-            document.save(
-                filename = createTempName(key = "preview")
-            )
+    ): String = helper.withPdfOutput { onSaved ->
+        catchPdf {
+            usePdf(uri) { document ->
+                if (!document.flattenAnnotations()) return@usePdf uri
+                document.save(
+                    filename = createTempName(key = "preview")
+                ).also(onSaved)
+            }
         }
     }
 
@@ -850,15 +852,17 @@ internal class AndroidPdfManager @Inject constructor(
     override suspend fun markupPdf(
         uri: String,
         edits: Map<Int, PdfPageEdits>
-    ): String = catchPdf {
-        usePdf(uri) { document ->
-            document.applyMarkup(edits) { text, font -> text.cleanPdfText(font) }
-            document.save(
-                filename = tempName(
-                    key = "marked",
-                    uri = uri
-                )
-            )
+    ): String = helper.withPdfOutput { onSaved ->
+        catchPdf {
+            usePdf(uri) { document ->
+                document.applyMarkup(edits) { text, font -> text.cleanPdfText(font) }
+                document.save(
+                    filename = tempName(
+                        key = "marked",
+                        uri = uri
+                    )
+                ).also(onSaved)
+            }
         }
     }
 

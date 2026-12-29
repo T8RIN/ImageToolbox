@@ -47,10 +47,8 @@ import com.t8rin.imagetoolbox.feature.video_tools.data.input.durationUs
 import com.t8rin.imagetoolbox.feature.video_tools.data.input.videoInfo
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.AudioFormat
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
-import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.IOException
 import java.io.RandomAccessFile
@@ -274,8 +272,9 @@ internal suspend fun withAudio(
     reverse: (Int) -> Boolean = { false },
     onProgress: (Float) -> Unit = {},
     block: suspend (VideoEncoder.Audio?) -> Unit
-) = withContext(Dispatchers.IO) {
-    if (input == null) return@withContext block(null)
+) {
+    currentCoroutineContext().ensureActive()
+    if (input == null) return block(null)
     withPcmFile(
         block = { pcm ->
             var rate = 0

@@ -318,17 +318,15 @@ class DrawComponent @AssistedInject internal constructor(
         }
     }
 
-    private suspend fun getDrawingBitmap(): Bitmap? = withContext(defaultDispatcher) {
-        imageDrawApplier.applyDrawToImage(
-            drawBehavior = drawBehavior.let {
-                if (it is DrawBehavior.Background) {
-                    it.copy(color = backgroundColor.toArgb(), gradient = backgroundGradient)
-                } else it
-            },
-            pathPaints = appliedPaths,
-            imageUri = _uri.value.toString()
-        )
-    }
+    private suspend fun getDrawingBitmap(): Bitmap? = imageDrawApplier.applyDrawToImage(
+        drawBehavior = drawBehavior.let {
+            if (it is DrawBehavior.Background) {
+                it.copy(color = backgroundColor.toArgb(), gradient = backgroundGradient)
+            } else it
+        },
+        pathPaints = appliedPaths,
+        imageUri = _uri.value.toString()
+    )
 
     fun openColorPicker() {
         componentScope.launch {

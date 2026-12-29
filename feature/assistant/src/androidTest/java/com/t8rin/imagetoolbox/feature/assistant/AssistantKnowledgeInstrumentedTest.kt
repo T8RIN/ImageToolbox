@@ -17,6 +17,7 @@
 
 package com.t8rin.imagetoolbox.feature.assistant
 
+import androidx.core.net.toUri
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.t8rin.imagetoolbox.core.di.entryPoint
@@ -1390,6 +1391,17 @@ class AssistantKnowledgeInstrumentedTest {
                 prompt.contains(services.resources.getStringLocalized(R.string.opacity, language))
             )
         }
+    }
+
+    @Test
+    fun resolvingAFilterKeepsTheSelectionAndFilterKey() = runBlocking {
+        val tool = AssistantTool("Filter", "Opacity", "", filterKey = "opacity")
+        val uris = listOf("file:///first.png", "file:///second.jpg")
+        assertEquals(
+            Screen.Filter(Screen.Filter.Type.Basic(uris.map { it.toUri() }, tool.filterKey)),
+            knowledge.resolveTool(tool, uris)
+        )
+        assertEquals(knowledge.resolveTool(tool), knowledge.resolveTool(tool, emptyList()))
     }
 
     @Test

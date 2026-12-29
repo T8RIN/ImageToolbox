@@ -133,25 +133,23 @@ class CompareComponent @AssistedInject internal constructor(
                     height = before.height,
                     maxSize = params.maxSize
                 )
-                val uri = withContext(defaultDispatcher) {
-                    shareProvider.cacheDataOrThrow(filename = "before_after.gif") { output ->
-                        val renderer = CompareAnimationRenderer(
-                            before = before,
-                            after = after,
-                            width = width,
-                            height = height,
-                            beforeLabel = getString(R.string.compare_animation_before),
-                            afterLabel = getString(R.string.compare_animation_after)
-                        )
-                        renderer.writeGif(
-                            output = output.outputStream(),
-                            params = params,
-                            onProgress = { done, total ->
-                                _animationProgress.value = done.toFloat() / total
-                                updateProgress(done = done, total = total)
-                            }
-                        )
-                    }
+                val uri = shareProvider.cacheDataOrThrow(filename = "before_after.gif") { output ->
+                    val renderer = CompareAnimationRenderer(
+                        before = before,
+                        after = after,
+                        width = width,
+                        height = height,
+                        beforeLabel = getString(R.string.compare_animation_before),
+                        afterLabel = getString(R.string.compare_animation_after)
+                    )
+                    renderer.writeGif(
+                        output = output.outputStream(),
+                        params = params,
+                        onProgress = { done, total ->
+                            _animationProgress.value = done.toFloat() / total
+                            updateProgress(done = done, total = total)
+                        }
+                    )
                 }
                 currentCoroutineContext().ensureActive()
                 if (share) {

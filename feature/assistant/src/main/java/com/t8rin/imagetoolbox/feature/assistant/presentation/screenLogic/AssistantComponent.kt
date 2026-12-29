@@ -28,7 +28,6 @@ import com.arkivanov.essenty.lifecycle.doOnStop
 import com.t8rin.imagetoolbox.core.domain.coroutines.AppScope
 import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
 import com.t8rin.imagetoolbox.core.domain.model.AssistantModel
-import com.t8rin.imagetoolbox.core.domain.model.ExtraDataType
 import com.t8rin.imagetoolbox.core.domain.utils.smartJob
 import com.t8rin.imagetoolbox.core.settings.domain.SettingsManager
 import com.t8rin.imagetoolbox.core.settings.presentation.model.SettingsGroup
@@ -37,8 +36,6 @@ import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.helper.ContextUtils.takePersistablePermission
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
-import com.t8rin.imagetoolbox.core.ui.widget.utils.withSelectedUris
-import com.t8rin.imagetoolbox.core.utils.mimeType
 import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantGalleryPhoto
 import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantKnowledge
 import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantMessage
@@ -61,7 +58,6 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.isActive
-import kotlinx.coroutines.withContext
 
 class AssistantComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
@@ -74,24 +70,34 @@ class AssistantComponent @AssistedInject internal constructor(
     private val appScope: AppScope,
     dispatchers: DispatchersHolder
 ) : BaseComponent(dispatchers, componentContext) {
+
     private val _messages = mutableStateOf(repository.messages.value)
     val messages by _messages
+
     private val _isLoading = mutableStateOf(repository.isLoading.value)
     val isLoading by _isLoading
+
     private val _isCheckingModels = mutableStateOf(repository.isCheckingModels.value)
     val isCheckingModels by _isCheckingModels
+
     private val _isGenerating = mutableStateOf(repository.isGenerating.value)
     val isGenerating by _isGenerating
+
     private val _progress = mutableStateOf(repository.progress.value)
     val progress by _progress
+
     private val _enabled = mutableStateOf(settings.settingsState.value.isAiAssistantEnabled)
     val enabled by _enabled
+
     private val _selectedModel = mutableStateOf(settings.settingsState.value.aiAssistantModel)
     val selectedModel by _selectedModel
+
     private val _installations = mutableStateOf(repository.installations.value)
     val installations by _installations
+
     private val _error = mutableStateOf(repository.error.value)
     val error by _error
+
     private val _selectedUris =
         mutableStateOf(route.selectedUris.map { it.toString() }.distinct().take(maxSelectedImages))
     val selectedUris by _selectedUris
@@ -219,7 +225,7 @@ class AssistantComponent @AssistedInject internal constructor(
     }
 
     fun selectModel(model: AssistantModel) {
-        if (!componentScope.isActive || !enabled || isBusy) return
+        if (!componentScope.isActive || isBusy) return
         componentScope.launch {
             settings.setAiAssistantModel(model)
             try {
@@ -241,7 +247,7 @@ class AssistantComponent @AssistedInject internal constructor(
     }
 
     fun downloadModel(variant: AssistantModel) {
-        if (!componentScope.isActive || !enabled || isDownloading(variant)) return
+        if (!componentScope.isActive || isDownloading(variant)) return
         val repository = repository
         val settings = settings
         appScope.launch {
@@ -279,12 +285,10 @@ class AssistantComponent @AssistedInject internal constructor(
         repository.canContinueGallery(message)
 
     fun chooseGalleryPerson(message: AssistantMessage, personId: Long) {
-        if (!componentScope.isActive) return
         repository.chooseGalleryPerson(message, personId)
     }
 
     fun openGalleryPhoto(uri: String, photos: List<AssistantGalleryPhoto>) {
-        if (!enabled || photos.none { it.uri == uri }) return
         _galleryPreviewUris.value = photos.map { it.uri }
         _galleryPreviewUri.value = uri
     }
@@ -294,43 +298,26 @@ class AssistantComponent @AssistedInject internal constructor(
     }
 
     fun openGalleryTool(screen: Screen) {
-        if (!enabled) return
         _galleryPreviewUri.value = null
         onNavigate(screen)
     }
 
     fun openTool(tool: AssistantTool, messageContext: AssistantScreenContext) {
-        if (!enabled) return
-        val screen = knowledge.resolveTool(tool) ?: return
         componentScope.launch {
-            val destination = withContext(ioDispatcher) {
-                runCatching {
-                    val uris = messageContext.selectedUris.map { it.toUri() }
-                    val mime = uris.firstOrNull()?.mimeType()
-                    val type = when {
-                        mime == "application/pdf" -> ExtraDataType.Pdf
-                        mime == "image/gif" -> ExtraDataType.Gif
-                        mime?.startsWith("video/") == true -> ExtraDataType.Video
-                        mime?.startsWith("audio/") == true -> ExtraDataType.Audio
-                        mime?.startsWith("image/") == true -> null
-                        else -> ExtraDataType.File
-                    }
-                    screen.withSelectedUris(uris, type)
-                }.getOrDefault(screen)
-            }
-            onNavigate(destination)
+            knowledge.resolveTool(
+                tool = tool,
+                selectedUris = messageContext.selectedUris
+            )?.let(onNavigate)
         }
     }
 
     fun openSetting(setting: AssistantSetting) {
-        if (!enabled) return
         val target = SettingsGroup.entries.flatMap { it.settingsList }
             .firstOrNull { it.key() == setting.key } ?: return
         onNavigate(Screen.Settings(targetSetting = target))
     }
 
     fun openReference(reference: AssistantReference) {
-        if (!enabled) return
         onNavigate(Screen.Help(categoryName = reference.categoryKey, tipId = reference.tipId))
     }
 

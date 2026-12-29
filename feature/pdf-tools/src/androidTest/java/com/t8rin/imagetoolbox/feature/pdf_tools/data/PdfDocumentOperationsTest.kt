@@ -98,7 +98,9 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.filterIsInstance
 import kotlinx.coroutines.flow.single
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withContext
 import org.junit.After
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
@@ -137,18 +139,19 @@ class PdfDocumentOperationsTest {
         }
         file.toUri().toString()
     }
+    private val helper = AndroidPdfHelper(
+        context = context,
+        appScope = scope,
+        shareProvider = shareProvider,
+        imageGetter = dependency(),
+        imageScaler = dependency(),
+        dispatchersHolder = dispatchers
+    )
     private val manager = AndroidPdfManager(
         context = context,
         shareProvider = shareProvider,
         imageGetter = dependency(),
-        helper = AndroidPdfHelper(
-            context = context,
-            appScope = scope,
-            shareProvider = shareProvider,
-            imageGetter = dependency(),
-            imageScaler = dependency(),
-            dispatchersHolder = dispatchers
-        ),
+        helper = helper,
         dispatchersHolder = dispatchers
     )
 
@@ -1088,6 +1091,28 @@ class PdfDocumentOperationsTest {
         safeOpenPdf(unlocked, null).use {
             assertFalse(it.isEncrypted)
         }
+    }
+
+    @Test
+    fun cancellationBeforeReturningPdfDeletesOnlyTheSavedCopy() = runBlocking {
+        val copy = input.copyTo(File(directory, "copy.pdf"))
+        val contentUri = FileProvider.getUriForFile(
+            context,
+            context.getString(R.string.file_provider),
+            copy
+        )
+        val job = launch {
+            helper.withPdfOutput { onSaved ->
+                withContext(Dispatchers.Default) {
+                    onSaved(contentUri.toString())
+                    cancel()
+                }
+            }
+        }
+        job.join()
+        assertTrue(job.isCancelled)
+        assertFalse(copy.exists())
+        assertTrue(input.exists())
     }
 
     @Test

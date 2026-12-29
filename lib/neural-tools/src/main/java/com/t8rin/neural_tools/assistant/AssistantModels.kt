@@ -54,7 +54,6 @@ import com.t8rin.neural_tools.modelSha256
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
@@ -746,7 +745,7 @@ class AssistantModels : NeuralTool() {
 
     suspend fun release() {
         cancel()
-        withContext(NonCancellable + Dispatchers.Default) {
+        withContext(Dispatchers.Default) {
             runtimeLock.withLock { closeModel() }
         }
     }

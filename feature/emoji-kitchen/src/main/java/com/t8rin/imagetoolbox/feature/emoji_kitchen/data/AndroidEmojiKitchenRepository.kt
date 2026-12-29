@@ -44,7 +44,6 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -255,24 +254,22 @@ internal class AndroidEmojiKitchenRepository @Inject constructor(
                     var committed = false
                     try {
                         val collection = next.collection()
-                        currentCoroutineContext().ensureActive()
                         mutex.withLock {
-                            withContext(NonCancellable) {
-                                dataStore.edit { preferences ->
-                                    preferences[CURRENT_COLLECTION] = nextDirectory.name
-                                }
-                                index?.close()
-                                index = next
-                                installedDirectory = nextDirectory
-                                committed = true
-                                selectedImage = null
-                                staging = null
-                                _state.update { it.copy(collection = collection) }
-                                directory.listFiles()
-                                    ?.filter { it.isDirectory && it != nextDirectory }
-                                    ?.forEach { it.deleteRecursively() }
-                                trimCache()
+                            beginCommit()
+                            dataStore.edit { preferences ->
+                                preferences[CURRENT_COLLECTION] = nextDirectory.name
                             }
+                            index?.close()
+                            index = next
+                            installedDirectory = nextDirectory
+                            committed = true
+                            selectedImage = null
+                            staging = null
+                            _state.update { it.copy(collection = collection) }
+                            directory.listFiles()
+                                ?.filter { it.isDirectory && it != nextDirectory }
+                                ?.forEach { it.deleteRecursively() }
+                            trimCache()
                         }
                     } finally {
                         if (!committed) next.close()
@@ -300,7 +297,7 @@ internal class AndroidEmojiKitchenRepository @Inject constructor(
                 delete = if (current.progress == null) {
                     {
                         deleteCollection()
-                        operation?.join()
+                        state.first { it.progress == null }
                     }
                 } else null
             )
@@ -321,17 +318,16 @@ internal class AndroidEmojiKitchenRepository @Inject constructor(
         ) {
             try {
                 mutex.withLock {
-                    withContext(NonCancellable) {
-                        dataStore.edit { it.remove(CURRENT_COLLECTION) }
-                        index?.close()
-                        index = null
-                        directory.listFiles()?.filter(File::isDirectory)
-                            ?.forEach { it.deleteRecursively() }
-                        installedDirectory = null
-                        selectedImage = null
-                        cache.deleteRecursively()
-                        _state.update { it.copy(collection = null) }
-                    }
+                    beginCommit()
+                    dataStore.edit { it.remove(CURRENT_COLLECTION) }
+                    index?.close()
+                    index = null
+                    directory.listFiles()?.filter(File::isDirectory)
+                        ?.forEach { it.deleteRecursively() }
+                    installedDirectory = null
+                    selectedImage = null
+                    cache.deleteRecursively()
+                    _state.update { it.copy(collection = null) }
                 }
             } catch (error: Exception) {
                 if (error is CancellationException) throw error
@@ -344,6 +340,13 @@ internal class AndroidEmojiKitchenRepository @Inject constructor(
         operation?.start()
     }
 
+    @Synchronized
+    private fun beginCommit() {
+        operation?.ensureActive()
+        operation = null
+    }
+
+    @Synchronized
     override fun cancel() {
         operation?.cancel()
     }

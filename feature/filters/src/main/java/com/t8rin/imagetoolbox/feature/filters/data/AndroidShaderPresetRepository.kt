@@ -21,12 +21,12 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringSetPreferencesKey
+import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
 import com.t8rin.imagetoolbox.core.domain.json.JsonParser
 import com.t8rin.imagetoolbox.core.filters.domain.ShaderPresetRepository
 import com.t8rin.imagetoolbox.core.filters.domain.model.shader.ShaderParser
 import com.t8rin.imagetoolbox.core.filters.domain.model.shader.ShaderPreset
 import com.t8rin.imagetoolbox.core.filters.domain.model.shader.toItShaderJson
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOn
@@ -36,8 +36,9 @@ import javax.inject.Inject
 
 internal class AndroidShaderPresetRepository @Inject constructor(
     private val dataStore: DataStore<Preferences>,
-    jsonParser: JsonParser
-) : ShaderPresetRepository {
+    jsonParser: JsonParser,
+    dispatchersHolder: DispatchersHolder
+) : DispatchersHolder by dispatchersHolder, ShaderPresetRepository {
 
     private val parser = ShaderParser(jsonParser)
 
@@ -64,7 +65,7 @@ internal class AndroidShaderPresetRepository @Inject constructor(
         }
     }.map { result ->
         result.presets.distinctBy { it.name }.sortedBy { it.name.lowercase() }
-    }.flowOn(Dispatchers.Default)
+    }.flowOn(defaultDispatcher)
 
     override suspend fun savePreset(
         preset: ShaderPreset,
