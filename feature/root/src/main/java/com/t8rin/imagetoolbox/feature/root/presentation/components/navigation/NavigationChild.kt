@@ -225,7 +225,6 @@ import com.t8rin.imagetoolbox.feature.video_tools.presentation.audio_to_video.Au
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.audio_to_video.screenLogic.AudioToVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.collage.CollageVideoToolContent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.collage.screenLogic.CollageVideoToolComponent
-import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.BaseVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.compress.CompressVideoToolContent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.compress.screenLogic.CompressVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.contact_sheet.ContactSheetVideoToolContent
@@ -264,6 +263,8 @@ import com.t8rin.imagetoolbox.feature.video_tools.presentation.mute.MuteVideoToo
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.mute.screenLogic.MuteVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.overlay.OverlayVideoToolContent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.overlay.screenLogic.OverlayVideoToolComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.preview.PreviewVideoToolContent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.preview.screenLogic.PreviewVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.repair.RepairVideoToolContent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.repair.screenLogic.RepairVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.replace_audio.ReplaceAudioVideoToolContent
@@ -786,270 +787,212 @@ internal sealed interface NavigationChild {
         override fun Content() = RootVideoToolsContent(component)
     }
 
-    sealed class VideoTool<T : BaseVideoToolComponent<*>>(
-        protected val component: T
-    ) : NavigationChild {
-        override fun assistantScreen(source: Screen?) = source.assistantScreen(
-            component.uris,
-            "haveChanges" to component.haveChanges
-        )
+    class PreviewVideoTool(private val component: PreviewVideoToolComponent) : NavigationChild {
+        @Composable
+        override fun Content() = PreviewVideoToolContent(component)
     }
 
-    class TrimVideoTool(
-        component: TrimVideoToolComponent
-    ) : VideoTool<TrimVideoToolComponent>(component) {
+    class TrimVideoTool(private val component: TrimVideoToolComponent) : NavigationChild {
         @Composable
         override fun Content() = TrimVideoToolContent(component)
     }
 
-    class CropVideoTool(
-        component: CropVideoToolComponent
-    ) : VideoTool<CropVideoToolComponent>(component) {
+    class CropVideoTool(private val component: CropVideoToolComponent) : NavigationChild {
         @Composable
         override fun Content() = CropVideoToolContent(component)
     }
 
-    class SpeedVideoTool(
-        component: SpeedVideoToolComponent
-    ) : VideoTool<SpeedVideoToolComponent>(component) {
+    class SpeedVideoTool(private val component: SpeedVideoToolComponent) : NavigationChild {
         @Composable
         override fun Content() = SpeedVideoToolContent(component)
     }
 
-    class MergeVideoTool(
-        component: MergeVideoToolComponent
-    ) : VideoTool<MergeVideoToolComponent>(component) {
+    class MergeVideoTool(private val component: MergeVideoToolComponent) : NavigationChild {
         @Composable
         override fun Content() = MergeVideoToolContent(component)
     }
 
-    class SplitVideoTool(
-        component: SplitVideoToolComponent
-    ) : VideoTool<SplitVideoToolComponent>(component) {
+    class SplitVideoTool(private val component: SplitVideoToolComponent) : NavigationChild {
         @Composable
         override fun Content() = SplitVideoToolContent(component)
     }
 
-    class CompressVideoTool(
-        component: CompressVideoToolComponent
-    ) : VideoTool<CompressVideoToolComponent>(component) {
+    class CompressVideoTool(private val component: CompressVideoToolComponent) : NavigationChild {
         @Composable
         override fun Content() = CompressVideoToolContent(component)
     }
 
-    class ResizeVideoTool(
-        component: ResizeVideoToolComponent
-    ) : VideoTool<ResizeVideoToolComponent>(component) {
+    class ResizeVideoTool(private val component: ResizeVideoToolComponent) : NavigationChild {
         @Composable
         override fun Content() = ResizeVideoToolContent(component)
     }
 
-    class RotateVideoTool(
-        component: RotateVideoToolComponent
-    ) : VideoTool<RotateVideoToolComponent>(component) {
+    class RotateVideoTool(private val component: RotateVideoToolComponent) : NavigationChild {
         @Composable
         override fun Content() = RotateVideoToolContent(component)
     }
 
-    class ReverseVideoTool(
-        component: ReverseVideoToolComponent
-    ) : VideoTool<ReverseVideoToolComponent>(component) {
+    class ReverseVideoTool(private val component: ReverseVideoToolComponent) : NavigationChild {
         @Composable
         override fun Content() = ReverseVideoToolContent(component)
     }
 
-    class MuteVideoTool(
-        component: MuteVideoToolComponent
-    ) : VideoTool<MuteVideoToolComponent>(component) {
+    class MuteVideoTool(private val component: MuteVideoToolComponent) : NavigationChild {
         @Composable
         override fun Content() = MuteVideoToolContent(component)
     }
 
     class ExtractAudioVideoTool(
-        component: ExtractAudioVideoToolComponent
-    ) : VideoTool<ExtractAudioVideoToolComponent>(component) {
+        private val component: ExtractAudioVideoToolComponent
+    ) : NavigationChild {
         @Composable
         override fun Content() = ExtractAudioVideoToolContent(component)
     }
 
     class ReplaceAudioVideoTool(
-        component: ReplaceAudioVideoToolComponent
-    ) : VideoTool<ReplaceAudioVideoToolComponent>(component) {
+        private val component: ReplaceAudioVideoToolComponent
+    ) : NavigationChild {
         @Composable
         override fun Content() = ReplaceAudioVideoToolContent(component)
     }
 
-    class WatermarkVideoTool(
-        component: WatermarkVideoToolComponent
-    ) : VideoTool<WatermarkVideoToolComponent>(component) {
+    class WatermarkVideoTool(private val component: WatermarkVideoToolComponent) : NavigationChild {
         @Composable
         override fun Content() = WatermarkVideoToolContent(component)
     }
 
-    class RepairVideoTool(
-        component: RepairVideoToolComponent
-    ) : VideoTool<RepairVideoToolComponent>(component) {
+    class RepairVideoTool(private val component: RepairVideoToolComponent) : NavigationChild {
         @Composable
         override fun Content() = RepairVideoToolContent(component)
     }
 
-    class MetadataVideoTool(
-        component: MetadataVideoToolComponent
-    ) : VideoTool<MetadataVideoToolComponent>(component) {
+    class MetadataVideoTool(private val component: MetadataVideoToolComponent) : NavigationChild {
         @Composable
         override fun Content() = MetadataVideoToolContent(component)
     }
 
-    class ImagesVideoTool(
-        component: ImagesVideoToolComponent
-    ) : VideoTool<ImagesVideoToolComponent>(component) {
+    class ImagesVideoTool(private val component: ImagesVideoToolComponent) : NavigationChild {
         @Composable
         override fun Content() = ImagesVideoToolContent(component)
     }
 
     class ContactSheetVideoTool(
-        component: ContactSheetVideoToolComponent
-    ) : VideoTool<ContactSheetVideoToolComponent>(component) {
+        private val component: ContactSheetVideoToolComponent
+    ) : NavigationChild {
         @Composable
         override fun Content() = ContactSheetVideoToolContent(component)
     }
 
-    class SubtitlesVideoTool(
-        component: SubtitlesVideoToolComponent
-    ) : VideoTool<SubtitlesVideoToolComponent>(component) {
+    class SubtitlesVideoTool(private val component: SubtitlesVideoToolComponent) : NavigationChild {
         @Composable
         override fun Content() = SubtitlesVideoToolContent(component)
     }
 
-    class ConvertVideoTool(
-        component: ConvertVideoToolComponent
-    ) : VideoTool<ConvertVideoToolComponent>(component) {
+    class ConvertVideoTool(private val component: ConvertVideoToolComponent) : NavigationChild {
         @Composable
         override fun Content() = ConvertVideoToolContent(component)
     }
 
     class ToAnimationVideoTool(
-        component: ToAnimationVideoToolComponent
-    ) : VideoTool<ToAnimationVideoToolComponent>(component) {
+        private val component: ToAnimationVideoToolComponent
+    ) : NavigationChild {
         @Composable
         override fun Content() = ToAnimationVideoToolContent(component)
     }
 
     class FromAnimationVideoTool(
-        component: FromAnimationVideoToolComponent
-    ) : VideoTool<FromAnimationVideoToolComponent>(component) {
+        private val component: FromAnimationVideoToolComponent
+    ) : NavigationChild {
         @Composable
         override fun Content() = FromAnimationVideoToolContent(component)
     }
 
-    class AdjustVideoTool(
-        component: AdjustVideoToolComponent
-    ) : VideoTool<AdjustVideoToolComponent>(component) {
+    class AdjustVideoTool(private val component: AdjustVideoToolComponent) : NavigationChild {
         @Composable
         override fun Content() = AdjustVideoToolContent(component)
     }
 
-    class FiltersVideoTool(
-        component: FiltersVideoToolComponent
-    ) : VideoTool<FiltersVideoToolComponent>(component) {
+    class FiltersVideoTool(private val component: FiltersVideoToolComponent) : NavigationChild {
         @Composable
         override fun Content() = FiltersVideoToolContent(component)
     }
 
-    class FramingVideoTool(
-        component: FramingVideoToolComponent
-    ) : VideoTool<FramingVideoToolComponent>(component) {
+    class FramingVideoTool(private val component: FramingVideoToolComponent) : NavigationChild {
         @Composable
         override fun Content() = FramingVideoToolContent(component)
     }
 
-    class SilenceVideoTool(
-        component: SilenceVideoToolComponent
-    ) : VideoTool<SilenceVideoToolComponent>(component) {
+    class SilenceVideoTool(private val component: SilenceVideoToolComponent) : NavigationChild {
         @Composable
         override fun Content() = SilenceVideoToolContent(component)
     }
 
     class VisualizerVideoTool(
-        component: VisualizerVideoToolComponent
-    ) : VideoTool<VisualizerVideoToolComponent>(component) {
+        private val component: VisualizerVideoToolComponent
+    ) : NavigationChild {
         @Composable
         override fun Content() = VisualizerVideoToolContent(component)
     }
 
     class MotionPhotoCreatorVideoTool(
-        component: MotionPhotoCreatorVideoToolComponent
-    ) : VideoTool<MotionPhotoCreatorVideoToolComponent>(component) {
+        private val component: MotionPhotoCreatorVideoToolComponent
+    ) : NavigationChild {
         @Composable
         override fun Content() = MotionPhotoCreatorVideoToolContent(component)
     }
 
     class StabilizerVideoTool(
-        component: StabilizerVideoToolComponent
-    ) : VideoTool<StabilizerVideoToolComponent>(component) {
+        private val component: StabilizerVideoToolComponent
+    ) : NavigationChild {
         @Composable
         override fun Content() = StabilizerVideoToolContent(component)
     }
 
-    class FadeVideoTool(
-        component: FadeVideoToolComponent
-    ) : VideoTool<FadeVideoToolComponent>(component) {
+    class FadeVideoTool(private val component: FadeVideoToolComponent) : NavigationChild {
         @Composable
         override fun Content() = FadeVideoToolContent(component)
     }
 
-    class VolumeVideoTool(
-        component: VolumeVideoToolComponent
-    ) : VideoTool<VolumeVideoToolComponent>(component) {
+    class VolumeVideoTool(private val component: VolumeVideoToolComponent) : NavigationChild {
         @Composable
         override fun Content() = VolumeVideoToolContent(component)
     }
 
-    class AudioToVideoTool(
-        component: AudioToVideoToolComponent
-    ) : VideoTool<AudioToVideoToolComponent>(component) {
+    class AudioToVideoTool(private val component: AudioToVideoToolComponent) : NavigationChild {
         @Composable
         override fun Content() = AudioToVideoToolContent(component)
     }
 
-    class OverlayVideoTool(
-        component: OverlayVideoToolComponent
-    ) : VideoTool<OverlayVideoToolComponent>(component) {
+    class OverlayVideoTool(private val component: OverlayVideoToolComponent) : NavigationChild {
         @Composable
         override fun Content() = OverlayVideoToolContent(component)
     }
 
-    class DualCropVideoTool(
-        component: DualCropVideoToolComponent
-    ) : VideoTool<DualCropVideoToolComponent>(component) {
+    class DualCropVideoTool(private val component: DualCropVideoToolComponent) : NavigationChild {
         @Composable
         override fun Content() = DualCropVideoToolContent(component)
     }
 
-    class CollageVideoTool(
-        component: CollageVideoToolComponent
-    ) : VideoTool<CollageVideoToolComponent>(component) {
+    class CollageVideoTool(private val component: CollageVideoToolComponent) : NavigationChild {
         @Composable
         override fun Content() = CollageVideoToolContent(component)
     }
 
     class MotionPhotoVideoTool(
-        component: MotionPhotoVideoToolComponent
-    ) : VideoTool<MotionPhotoVideoToolComponent>(component) {
+        private val component: MotionPhotoVideoToolComponent
+    ) : NavigationChild {
         @Composable
         override fun Content() = MotionPhotoVideoToolContent(component)
     }
 
-    class FreezeVideoTool(
-        component: FreezeVideoToolComponent
-    ) : VideoTool<FreezeVideoToolComponent>(component) {
+    class FreezeVideoTool(private val component: FreezeVideoToolComponent) : NavigationChild {
         @Composable
         override fun Content() = FreezeVideoToolContent(component)
     }
 
     class ExtractSubtitlesVideoTool(
-        component: ExtractSubtitlesVideoToolComponent
-    ) : VideoTool<ExtractSubtitlesVideoToolComponent>(component) {
+        private val component: ExtractSubtitlesVideoToolComponent
+    ) : NavigationChild {
         @Composable
         override fun Content() = ExtractSubtitlesVideoToolContent(component)
     }

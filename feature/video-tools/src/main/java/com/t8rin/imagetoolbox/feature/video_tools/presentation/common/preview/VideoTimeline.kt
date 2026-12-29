@@ -45,6 +45,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -90,18 +91,20 @@ import com.t8rin.imagetoolbox.feature.video_tools.domain.model.videoTime
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.BaseVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.controls.AnimatedVideoControls
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
 import kotlin.math.abs
 import kotlin.math.roundToLong
 
 @Composable
 internal fun VideoTimeline(
     component: BaseVideoToolComponent<*>,
-    playback: VideoPlayback?
+    playback: VideoPlayback?,
+    showPlayback: Boolean
 ) {
     val info = component.info ?: return
     val params = component.params
     val editRange = params.range != null
-    if (playback == null && !editRange) return
+    if (!showPlayback && !editRange) return
     val duration = playback?.durationMs ?: info.durationMs
     val range = params.range ?: (params as? VideoParams.Images)?.range?.resolve(info)
     val minimum = info.frameDurationMs.toLong().coerceAtMost(duration)
@@ -128,7 +131,7 @@ internal fun VideoTimeline(
             resultPadding = 12.dp
         )
     ) {
-        if (playback != null) {
+        if (showPlayback) {
             PlaybackControls(
                 component = component,
                 playback = playback
@@ -177,9 +180,10 @@ internal fun VideoTimeline(
 @Composable
 internal fun PlaybackControls(
     component: BaseVideoToolComponent<*>,
-    playback: VideoPlayback
+    playback: VideoPlayback?
 ) {
     val params = component.params
+    val duration = playback?.durationMs ?: component.info?.durationMs ?: return
 
     fun playbackTime(timeMs: Long): String {
         if (params !is VideoParams.Speed || params.variable) return timeMs.videoTime()
@@ -194,12 +198,12 @@ internal fun PlaybackControls(
         verticalAlignment = Alignment.CenterVertically
     ) {
         EnhancedIconButton(
-            onClick = playback::toggle,
-            enabled = params !is VideoParams.Trim || component.canSave,
+            onClick = { playback?.toggle() },
+            enabled = playback != null && (params !is VideoParams.Trim || component.canSave),
             containerColor = MaterialTheme.colorScheme.tertiaryContainer,
             forceMinimumInteractiveComponentSize = false
         ) {
-            Icon(if (playback.playing) Icons.Rounded.Pause else Icons.Rounded.PlayArrow, null)
+            Icon(if (playback?.playing == true) Icons.Rounded.Pause else Icons.Rounded.PlayArrow, null)
         }
         val timeModifier = Modifier
             .weight(1f)
@@ -210,13 +214,13 @@ internal fun PlaybackControls(
             )
             .wrapContentHeight()
         Text(
-            text = playbackTime(playback.positionMs),
+            text = playbackTime(playback?.positionMs ?: 0L),
             style = MaterialTheme.typography.labelLarge,
             textAlign = TextAlign.Center,
             modifier = timeModifier
         )
         Text(
-            text = playbackTime(playback.durationMs),
+            text = playbackTime(duration),
             style = MaterialTheme.typography.labelLarge,
             textAlign = TextAlign.Center,
             modifier = timeModifier
@@ -254,11 +258,20 @@ private fun VideoTimeValue(
 @Composable
 private fun VideoFramesStrip(
     component: BaseVideoToolComponent<*>,
-    playback: VideoPlayback,
+    playback: VideoPlayback?,
     start: Long,
     end: Long,
     onBoundaryChange: ((Boolean, Long) -> Unit)?
 ) {
+    val stripModifier = Modifier
+        .height(56.dp)
+        .fillMaxWidth()
+        .clip(ShapeDefaults.extraSmall)
+    if (playback == null) {
+        Box(stripModifier.shimmer(true))
+        return
+    }
+
     val info = component.info ?: return
     val params = component.params
     val playlist = playback.playlist
@@ -274,8 +287,11 @@ private fun VideoFramesStrip(
     val analysis = (params as? VideoParams.AudioTimeline)?.analysis
     val frames = remember(inputs) { mutableStateMapOf<Int, ImageBitmap?>() }
     val count = 10
-    LaunchedEffect(inputs, duration, starts, freeze?.positionMs, component.isImageLoading) {
-        if (component.isImageLoading || params is VideoParams.AudioTimeline) return@LaunchedEffect
+    LaunchedEffect(playback, inputs, duration, starts, freeze?.positionMs) {
+        if (params is VideoParams.AudioTimeline) return@LaunchedEffect
+        if (playback.loading) {
+            snapshotFlow { !playback.loading || (playback.ready && playback.surface == null) }.first { it }
+        }
         if (frames.isNotEmpty() && sequence != null) delay(150)
         val samples = List(count) { index ->
             val time = duration * index / count
@@ -326,10 +342,7 @@ private fun VideoFramesStrip(
     }
 
     Box(
-        modifier = Modifier
-            .height(56.dp)
-            .fillMaxWidth()
-            .clip(ShapeDefaults.extraSmall)
+        modifier = stripModifier
             .pointerInput(playback, duration, handles) {
                 detectTapGestures {
                     val inset = handleWidth.toPx()
@@ -548,6 +561,10 @@ private fun VideoFramesStrip(
                         }
                     }
             )
+            return@Box
+        }
+        if (frames.isEmpty()) {
+            Box(Modifier.matchParentSize().shimmer(true))
             return@Box
         }
         Row(

@@ -192,6 +192,7 @@ import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.Na
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.Photomosaic
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.PickColorFromImage
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.PreviewPdfTool
+import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.PreviewVideoTool
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.PrintPdfTool
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.ProtectPdfTool
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.RearrangePdfTool
@@ -279,6 +280,7 @@ import com.t8rin.imagetoolbox.feature.video_tools.presentation.motion_photo.scre
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.motion_photo_creator.screenLogic.MotionPhotoCreatorVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.mute.screenLogic.MuteVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.overlay.screenLogic.OverlayVideoToolComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.preview.screenLogic.PreviewVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.repair.screenLogic.RepairVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.replace_audio.screenLogic.ReplaceAudioVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.resize.screenLogic.ResizeVideoToolComponent
@@ -342,6 +344,7 @@ internal class ChildProvider @Inject constructor(
     private val noiseGenerationComponentFactory: NoiseGenerationComponent.Factory,
     private val textureGenerationComponentFactory: TextureGenerationComponent.Factory,
     private val rootVideoToolsComponentFactory: RootVideoToolsComponent.Factory,
+    private val previewVideoToolComponentFactory: PreviewVideoToolComponent.Factory,
     private val trimVideoToolComponentFactory: TrimVideoToolComponent.Factory,
     private val cropVideoToolComponentFactory: CropVideoToolComponent.Factory,
     private val speedVideoToolComponentFactory: SpeedVideoToolComponent.Factory,
@@ -805,6 +808,15 @@ internal class ChildProvider @Inject constructor(
 
         is Screen.VideoTools -> RootVideoTools(
             rootVideoToolsComponentFactory(
+                componentContext = componentContext,
+                onGoBack = ::navigateBack,
+                onNavigate = ::navigateTo
+            )
+        )
+
+        is Screen.VideoTools.Preview -> PreviewVideoTool(
+            previewVideoToolComponentFactory(
+                screen = config,
                 componentContext = componentContext,
                 onGoBack = ::navigateBack,
                 onNavigate = ::navigateTo

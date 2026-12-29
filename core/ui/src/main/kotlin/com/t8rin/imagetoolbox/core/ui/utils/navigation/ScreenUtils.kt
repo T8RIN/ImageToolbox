@@ -251,6 +251,7 @@ internal fun Screen.simpleName(): String = when (this) {
     is LoadNetImage -> "Load_Net_Image"
     is Main -> "Main"
     is VideoTools -> "Video_Tools"
+    is VideoTools.Preview -> "VideoTools_Preview"
     is VideoTools.Trim -> "VideoTools_Trim"
     is VideoTools.Crop -> "VideoTools_Crop"
     is VideoTools.Speed -> "VideoTools_Speed"
@@ -413,6 +414,7 @@ internal fun Screen.icon(): ImageVector? = when (this) {
     is LimitResize -> Icons.Outlined.ImageResize
     is LoadNetImage -> Icons.Outlined.ImageDownload
     is VideoTools -> Icons.Outlined.VideoLibrary
+    is VideoTools.Preview -> Icons.Outlined.Preview
     is VideoTools.Trim -> Icons.Rounded.Scissors
     is VideoTools.Crop -> Icons.Rounded.CropSmall
     is VideoTools.Speed -> Icons.Outlined.Speed
@@ -563,6 +565,7 @@ internal fun Screen.twoToneIcon(): ImageVector? = when (this) {
     is LimitResize -> Icons.TwoTone.ImageResize
     is LoadNetImage -> Icons.TwoTone.ImageDownload
     is VideoTools -> Icons.TwoTone.VideoLibrary
+    is VideoTools.Preview -> Icons.TwoTone.Preview
     is VideoTools.Trim -> Icons.TwoTone.Scissors
     is VideoTools.Crop -> Icons.TwoTone.CropSmall
     is VideoTools.Speed -> Icons.TwoTone.Speed

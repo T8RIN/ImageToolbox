@@ -86,15 +86,18 @@ class HelpResourcesInstrumentedTest {
                 it.readText().split('\u0000')
             }
             assertEquals(language, indices.size, strings.size)
+            assertTrue(language, strings.none { it.isBlank() })
             listOf(
                 R.string.help_tip_choose_tool_title,
                 R.string.help_tip_choose_tool_description,
                 R.string.help_tip_choose_tool_step_1,
+                R.string.help_tip_video_preview_step_1,
+                R.string.help_tip_pdf_markup_step_2,
+                R.string.help_tip_setting_use_gpu_step,
                 R.string.filter_help_aces_filmic_tone_mapping
             ).forEach { id ->
                 val index = resources.getText(id)[1] - '\uE000'
                 assertEquals(language, strings[index], localizedContext.getString(id))
-                assertTrue(language, localizedContext.getString(id).isNotBlank())
             }
             assertEquals(
                 resources.getText(R.string.close).toString(),

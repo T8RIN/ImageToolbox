@@ -250,6 +250,7 @@ private fun Screen.searchKeywordsRes(): Int? = when (this) {
     is PdfTools.ExtractPages -> R.string.search_keywords_pdf_extract_pages
     is PdfTools.RemoveAnnotations -> R.string.search_keywords_pdf_remove_annotations
     is Screen.VideoTools,
+    is Screen.VideoTools.Preview,
     is Screen.VideoTools.Trim,
     is Screen.VideoTools.Crop,
     is Screen.VideoTools.Speed,

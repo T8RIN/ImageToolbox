@@ -168,7 +168,9 @@ fun MetadataPreviewButton(
                 )
             }
         }
-        val metadata = if (showExif || fileInfo.data.isEmpty()) {
+        val isVideo = fileInfo.mimeType?.startsWith("video/") == true
+        val title = stringResource(if (isVideo) R.string.metadata else R.string.image_info)
+        val metadata = if (!isVideo && (showExif || fileInfo.data.isEmpty())) {
             rememberImageMetadataAsState(uri).value
         } else null
         val tagMap = remember(metadata) {
@@ -220,7 +222,7 @@ fun MetadataPreviewButton(
                 ) {
                     Icon(
                         imageVector = Icons.Outlined.Info,
-                        contentDescription = stringResource(R.string.image_info),
+                        contentDescription = title,
                         modifier = Modifier.size(20.dp)
                     )
                 }
@@ -304,7 +306,7 @@ fun MetadataPreviewButton(
                 onDismiss = { showExif = false },
                 title = {
                     TitleItem(
-                        text = stringResource(R.string.image_info),
+                        text = title,
                         icon = Icons.Rounded.Info
                     )
                 },

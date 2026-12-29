@@ -21,6 +21,8 @@ package com.t8rin.imagetoolbox.feature.video_tools.presentation.common.preview
 
 import android.media.MediaCodecInfo.CodecCapabilities.COLOR_FormatYUV420Flexible
 import android.media.MediaFormat
+import android.os.Looper
+import androidx.annotation.MainThread
 import androidx.annotation.OptIn
 import androidx.compose.foundation.AndroidEmbeddedExternalSurface
 import androidx.compose.foundation.layout.Box
@@ -80,11 +82,38 @@ import com.t8rin.imagetoolbox.core.utils.appContext
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoPreviewFrame
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.BaseVideoToolComponent
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.isActive
+import kotlinx.coroutines.withContext
 import kotlin.math.roundToInt
+
+@MainThread
+private suspend fun <P : Player> buildPlayer(create: () -> P): P {
+    var player: P? = null
+    try {
+        return withContext(Dispatchers.Default) {
+            create().also { player = it }
+        }
+    } catch (throwable: Throwable) {
+        player?.release()
+        throw throwable
+    }
+}
+
+@MainThread
+internal suspend fun createVideoPlayer(): ExoPlayer = buildPlayer {
+    ExoPlayer.Builder(appContext, videoRenderers())
+        .setLooper(Looper.getMainLooper())
+        .setScrubbingModeParameters(
+            ScrubbingModeParameters.Builder()
+                .setDisabledTrackTypes(setOf(C.TRACK_TYPE_METADATA))
+                .build()
+        )
+        .build()
+}
 
 private fun videoRenderers(): DefaultRenderersFactory {
     if (!Util.isRunningOnEmulator()) return DefaultRenderersFactory(appContext)
@@ -109,6 +138,7 @@ private fun videoRenderers(): DefaultRenderersFactory {
 
 internal fun VideoParams.createCompositionPlayer(): CompositionPlayer =
     CompositionPlayer.Builder(appContext)
+        .setLooper(Looper.getMainLooper())
         .apply {
             if (multiVideo) setVideoGraphFactory(MultipleInputVideoGraph.Factory())
         }
@@ -143,16 +173,6 @@ internal fun rememberVideoPlayback(
         mutableStateOf<Result<VideoPlayback>?>(null)
     }
     DisposableEffect(state) {
-        if (!params.useComposition) {
-            val player = ExoPlayer.Builder(appContext, videoRenderers())
-                .setScrubbingModeParameters(
-                    ScrubbingModeParameters.Builder()
-                        .setDisabledTrackTypes(setOf(C.TRACK_TYPE_METADATA))
-                        .build()
-                )
-                .build()
-            state.value = Result.success(attach(player))
-        }
         onDispose { state.value?.getOrNull()?.release() }
     }
 
@@ -177,8 +197,9 @@ internal fun rememberVideoPlayback(
                 snapshotFlow { frame }.drop(1).collectLatest { active.redraw() }
             }
         }
-        LaunchedEffect(state, multiVideo, params.compositionKey, component.isImageLoading) {
-            if (component.isImageLoading) return@LaunchedEffect
+        val loading = (clips != null || component.uris.size == 1) && component.isImageLoading
+        LaunchedEffect(state, multiVideo, params.compositionKey, loading) {
+            if (loading) return@LaunchedEffect
             if (active == null) state.value = null
             else if (active.player.playbackState != Player.STATE_IDLE) delay(150)
             runSuspendCatching {
@@ -187,7 +208,9 @@ internal fun rememberVideoPlayback(
                     info = info,
                     frame = { frame }
                 )
-                val playback = active ?: attach(params.createCompositionPlayer()).also {
+                val playback = active ?: attach(
+                    buildPlayer(params::createCompositionPlayer)
+                ).also {
                     state.value = Result.success(it)
                 }
                 playback.setComposition(composition)
@@ -198,6 +221,12 @@ internal fun rememberVideoPlayback(
                     AppToastHost.showFailureToast(error)
                 } else playback.onError(error)
             }
+        }
+    } else {
+        LaunchedEffect(state) {
+            state.value = runSuspendCatching {
+                attach(createVideoPlayer())
+            }.onFailure(AppToastHost::showFailureToast)
         }
     }
 

@@ -374,6 +374,7 @@ sealed class Screen(
             if (single) add(Crop(uri))
             add(Filters(uris))
             add(Adjust(uris))
+            add(Preview(uris))
             add(Compress(uris))
             add(Convert(uris))
             add(Resize(uris))
@@ -408,6 +409,15 @@ sealed class Screen(
             if (single) add(Repair(uri))
             add(Metadata(uris))
         }
+
+        @Serializable
+        data class Preview(
+            val uris: List<Uri>? = null
+        ) : Screen(
+            id = 136,
+            title = R.string.video_preview,
+            subtitle = R.string.video_preview_sub
+        )
 
         @Serializable
         data class Trim(

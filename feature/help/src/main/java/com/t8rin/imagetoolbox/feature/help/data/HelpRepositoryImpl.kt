@@ -74,6 +74,7 @@ import com.t8rin.imagetoolbox.core.resources.icons.DeleteSweep
 import com.t8rin.imagetoolbox.core.resources.icons.Description
 import com.t8rin.imagetoolbox.core.resources.icons.Difference
 import com.t8rin.imagetoolbox.core.resources.icons.DocumentScanner
+import com.t8rin.imagetoolbox.core.resources.icons.DonutLarge
 import com.t8rin.imagetoolbox.core.resources.icons.DoorBack
 import com.t8rin.imagetoolbox.core.resources.icons.DownloadFile
 import com.t8rin.imagetoolbox.core.resources.icons.DragHandle
@@ -87,6 +88,7 @@ import com.t8rin.imagetoolbox.core.resources.icons.EvShadow
 import com.t8rin.imagetoolbox.core.resources.icons.Exercise
 import com.t8rin.imagetoolbox.core.resources.icons.Exif
 import com.t8rin.imagetoolbox.core.resources.icons.ExifEdit
+import com.t8rin.imagetoolbox.core.resources.icons.ExpansionCard
 import com.t8rin.imagetoolbox.core.resources.icons.Eyedropper
 import com.t8rin.imagetoolbox.core.resources.icons.FabCorner
 import com.t8rin.imagetoolbox.core.resources.icons.FamilyStar
@@ -121,6 +123,7 @@ import com.t8rin.imagetoolbox.core.resources.icons.HdrOn
 import com.t8rin.imagetoolbox.core.resources.icons.Help
 import com.t8rin.imagetoolbox.core.resources.icons.Highlight
 import com.t8rin.imagetoolbox.core.resources.icons.History
+import com.t8rin.imagetoolbox.core.resources.icons.HomeAndGarden
 import com.t8rin.imagetoolbox.core.resources.icons.HorizontalSplit
 import com.t8rin.imagetoolbox.core.resources.icons.HouseholdSupplies
 import com.t8rin.imagetoolbox.core.resources.icons.Hub
@@ -208,6 +211,7 @@ import com.t8rin.imagetoolbox.core.resources.icons.Slider
 import com.t8rin.imagetoolbox.core.resources.icons.Snowflake
 import com.t8rin.imagetoolbox.core.resources.icons.Speed
 import com.t8rin.imagetoolbox.core.resources.icons.SplitAlt
+import com.t8rin.imagetoolbox.core.resources.icons.StackGroup
 import com.t8rin.imagetoolbox.core.resources.icons.Stacks
 import com.t8rin.imagetoolbox.core.resources.icons.StadiaController
 import com.t8rin.imagetoolbox.core.resources.icons.Stylus
@@ -244,6 +248,7 @@ import com.t8rin.imagetoolbox.core.resources.icons.ViewComfy
 import com.t8rin.imagetoolbox.core.resources.icons.ViewQuilt
 import com.t8rin.imagetoolbox.core.resources.icons.Visibility
 import com.t8rin.imagetoolbox.core.resources.icons.VolunteerActivism
+import com.t8rin.imagetoolbox.core.resources.icons.VotingChip
 import com.t8rin.imagetoolbox.core.resources.icons.WallArt
 import com.t8rin.imagetoolbox.core.resources.icons.WallpaperAlt
 import com.t8rin.imagetoolbox.core.resources.icons.WaterDrop
@@ -652,6 +657,15 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
                 R.string.help_tip_settings_navigation_step_2,
                 R.string.help_tip_settings_navigation_step_3
             )
+        ),
+        tip(
+            id = "setting-compact-settings",
+            title = R.string.compact_settings,
+            subtitle = R.string.compact_settings_sub,
+            icon = Icons.Outlined.StackGroup,
+            category = customization,
+            deepLink = Screen.Settings(targetSetting = Setting.UseCompactSettings),
+            steps = listOf(R.string.help_tip_setting_compact_settings_step)
         ),
         tip(
             id = TipIds.SettingsPanels,
@@ -4126,6 +4140,18 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             )
         ),
         tip(
+            id = "pdf-markup",
+            title = R.string.pdf_markup,
+            subtitle = R.string.pdf_markup_sub,
+            icon = Icons.Outlined.Draw,
+            category = pdfAndDocuments,
+            deepLink = Screen.PdfTools.Markup(),
+            steps = listOf(
+                R.string.help_tip_pdf_markup_step_1,
+                R.string.help_tip_pdf_markup_step_2
+            )
+        ),
+        tip(
             id = "pdf-visible-signature",
             title = R.string.signature,
             subtitle = R.string.signature_sub,
@@ -4841,6 +4867,18 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             )
         ),
         tip(
+            id = "setting-app-icon",
+            title = R.string.app_icon,
+            subtitle = R.string.help_tip_setting_app_icon_description,
+            icon = Icons.Outlined.HomeAndGarden,
+            category = customization,
+            deepLink = Screen.Settings(targetSetting = Setting.AppIcon),
+            steps = listOf(
+                R.string.help_tip_setting_app_icon_step_1,
+                R.string.help_tip_setting_app_icon_step_2
+            )
+        ),
+        tip(
             id = "setting-allow-image-monet",
             title = R.string.allow_image_monet,
             subtitle = R.string.allow_image_monet_sub,
@@ -4960,6 +4998,15 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
                 R.string.help_tip_setting_overscroll_type_step_1,
                 R.string.help_tip_setting_overscroll_type_step_2
             )
+        ),
+        tip(
+            id = "setting-floating-navigation-bar",
+            title = R.string.floating_navigation_bar,
+            subtitle = R.string.floating_navigation_bar_sub,
+            icon = Icons.Outlined.VotingChip,
+            category = customization,
+            deepLink = Screen.Settings(targetSetting = Setting.FloatingNavigationBar),
+            steps = listOf(R.string.help_tip_setting_floating_navigation_bar_step)
         ),
         tip(
             id = "setting-drag-handle-width",
@@ -5532,6 +5579,18 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             )
         ),
         tip(
+            id = "setting-storage-usage",
+            title = R.string.storage_usage,
+            subtitle = R.string.help_tip_setting_storage_usage_description,
+            icon = Icons.Outlined.DonutLarge,
+            category = troubleshooting,
+            deepLink = Screen.Settings(targetSetting = Setting.StorageUsage),
+            steps = listOf(
+                R.string.help_tip_setting_storage_usage_step_1,
+                R.string.help_tip_setting_storage_usage_step_2
+            )
+        ),
+        tip(
             id = "setting-clear-cache",
             title = R.string.cache,
             subtitle = R.string.cache_size,
@@ -6073,6 +6132,15 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             )
         ),
         tip(
+            id = "setting-use-gpu",
+            title = R.string.use_gpu,
+            subtitle = R.string.use_gpu_sub,
+            icon = Icons.Outlined.ExpansionCard,
+            category = aiTools,
+            deepLink = Screen.Settings(targetSetting = Setting.UseGpu),
+            steps = listOf(R.string.help_tip_setting_use_gpu_step)
+        ),
+        tip(
             id = "setting-ai-assistant",
             title = R.string.ai_assistant,
             subtitle = R.string.ai_assistant_subtitle,
@@ -6382,6 +6450,13 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             R.string.help_tip_video_hub_description,
             R.string.help_tip_video_hub_step_1,
             R.string.help_tip_video_hub_step_2
+        )
+        video(
+            "preview",
+            Screen.VideoTools.Preview(),
+            R.string.video_preview_sub,
+            R.string.help_tip_video_preview_step_1,
+            R.string.help_tip_video_preview_step_2
         )
         video(
             "trim",

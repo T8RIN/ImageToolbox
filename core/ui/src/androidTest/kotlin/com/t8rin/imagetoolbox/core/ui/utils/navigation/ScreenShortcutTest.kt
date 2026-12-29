@@ -47,6 +47,7 @@ class ScreenShortcutTest {
         assertEquals(Screen.PdfTools.Markup(), screenFor(44))
         assertEquals(Screen.PdfTools.Merge(), screenFor(45))
         assertEquals(Screen.PdfTools.ComicToPdf(), screenFor(135))
+        assertEquals(Screen.VideoTools.Preview(), screenFor(136))
         assertEquals(Screen.Photomosaic(), screenFor(73))
         assertEquals(Screen.CodePreview, screenFor(80))
         assertEquals(Screen.SvgTools.ImagesToSvg(), screenFor(24))
