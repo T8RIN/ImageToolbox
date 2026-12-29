@@ -30,7 +30,10 @@ import com.t8rin.opencv_tools.color_map.model.ColorMapType
 @FilterDefinition(group = FilterGroups.SIMPLE)
 internal class DeepGreenFilter(
     override val value: Value
-) : ColorMapTransformation(ColorMapType.DEEPGREEN), VideoFilter.DeepGreen {
+) : ColorMapTransformation(
+    map = ColorMapType.DEEPGREEN,
+    strength = value.strength
+), VideoFilter.DeepGreen {
 
     companion object : Filter.Schema.Structured<Value> {
         override val info = FilterInfo(

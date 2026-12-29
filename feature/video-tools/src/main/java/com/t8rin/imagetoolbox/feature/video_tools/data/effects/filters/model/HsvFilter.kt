@@ -30,7 +30,10 @@ import com.t8rin.opencv_tools.color_map.model.ColorMapType
 @FilterDefinition(group = FilterGroups.SIMPLE)
 internal class HsvFilter(
     override val value: Value
-) : ColorMapTransformation(ColorMapType.HSV), VideoFilter.Hsv {
+) : ColorMapTransformation(
+    map = ColorMapType.HSV,
+    strength = value.strength
+), VideoFilter.Hsv {
 
     companion object : Filter.Schema.Structured<Value> {
         override val info = FilterInfo(

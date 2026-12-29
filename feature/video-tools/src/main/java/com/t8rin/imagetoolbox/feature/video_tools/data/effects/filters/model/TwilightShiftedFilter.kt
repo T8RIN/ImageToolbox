@@ -30,7 +30,10 @@ import com.t8rin.opencv_tools.color_map.model.ColorMapType
 @FilterDefinition(group = FilterGroups.SIMPLE)
 internal class TwilightShiftedFilter(
     override val value: Value
-) : ColorMapTransformation(ColorMapType.TWILIGHT_SHIFTED), VideoFilter.TwilightShifted {
+) : ColorMapTransformation(
+    map = ColorMapType.TWILIGHT_SHIFTED,
+    strength = value.strength
+), VideoFilter.TwilightShifted {
 
     companion object : Filter.Schema.Structured<Value> {
         override val info = FilterInfo(

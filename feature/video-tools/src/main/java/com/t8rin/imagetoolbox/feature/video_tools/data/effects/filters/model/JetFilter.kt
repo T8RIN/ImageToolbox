@@ -30,7 +30,10 @@ import com.t8rin.opencv_tools.color_map.model.ColorMapType
 @FilterDefinition(group = FilterGroups.SIMPLE)
 internal class JetFilter(
     override val value: Value
-) : ColorMapTransformation(ColorMapType.JET), VideoFilter.Jet {
+) : ColorMapTransformation(
+    map = ColorMapType.JET,
+    strength = value.strength
+), VideoFilter.Jet {
 
     companion object : Filter.Schema.Structured<Value> {
         override val info = FilterInfo(

@@ -30,7 +30,10 @@ import com.t8rin.opencv_tools.color_map.model.ColorMapType
 @FilterDefinition(group = FilterGroups.SIMPLE)
 internal class BoneFilter(
     override val value: Value
-) : ColorMapTransformation(ColorMapType.BONE), VideoFilter.Bone {
+) : ColorMapTransformation(
+    map = ColorMapType.BONE,
+    strength = value.strength
+), VideoFilter.Bone {
 
     companion object : Filter.Schema.Structured<Value> {
         override val info = FilterInfo(

@@ -26,7 +26,7 @@ import com.t8rin.imagetoolbox.core.ksp.annotations.FilterDefinition
 import com.t8rin.imagetoolbox.core.ksp.annotations.FilterGroups
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.feature.filters.data.model.structuredParameters
-import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.MatrixFilter
+import com.t8rin.imagetoolbox.feature.video_tools.domain.model.MatrixFilter
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter.Negative.Value
 
@@ -34,7 +34,7 @@ import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter.Negat
 @FilterDefinition(group = FilterGroups.SIMPLE)
 internal class NegativeFilter(
     override val value: Value
-) : MatrixFilter(), VideoFilter.Negative {
+) : MatrixFilter(strength = value.strength), VideoFilter.Negative {
 
     override fun colorMatrix() = RgbFilter.createInvertedFilter().getMatrix(0, false)
 

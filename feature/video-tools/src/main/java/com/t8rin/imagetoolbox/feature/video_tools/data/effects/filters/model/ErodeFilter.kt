@@ -29,7 +29,11 @@ import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter.Erode
 @FilterDefinition(group = FilterGroups.EFFECTS)
 internal class ErodeFilter(
     override val value: Value
-) : MorphologyTransformation(erode = true), VideoFilter.Erode {
+) : MorphologyTransformation(
+    justSize = value.justSize,
+    useCircleKernel = value.useCircleKernel,
+    erode = true
+), VideoFilter.Erode {
 
     companion object : Filter.Schema.Structured<Value> {
         override val info = FilterInfo(R.string.erode, R.string.filter_help_erode)

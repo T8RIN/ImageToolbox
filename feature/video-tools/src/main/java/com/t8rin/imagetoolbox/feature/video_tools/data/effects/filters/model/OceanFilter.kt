@@ -30,7 +30,10 @@ import com.t8rin.opencv_tools.color_map.model.ColorMapType
 @FilterDefinition(group = FilterGroups.SIMPLE)
 internal class OceanFilter(
     override val value: Value
-) : ColorMapTransformation(ColorMapType.OCEAN), VideoFilter.Ocean {
+) : ColorMapTransformation(
+    map = ColorMapType.OCEAN,
+    strength = value.strength
+), VideoFilter.Ocean {
 
     companion object : Filter.Schema.Structured<Value> {
         override val info = FilterInfo(

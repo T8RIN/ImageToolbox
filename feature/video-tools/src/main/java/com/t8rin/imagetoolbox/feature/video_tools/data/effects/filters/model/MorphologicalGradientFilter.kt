@@ -30,10 +30,14 @@ import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter.Morph
 @FilterDefinition(group = FilterGroups.EFFECTS)
 internal class MorphologicalGradientFilter(
     override val value: Value
-) : MorphologyTransformation(gradient = true), VideoFilter.MorphologicalGradient {
+) : MorphologyTransformation(
+    justSize = value.justSize,
+    useCircleKernel = value.useCircleKernel,
+    gradient = true
+), VideoFilter.MorphologicalGradient {
 
     override fun createPasses(isThumbnail: Boolean) = buildList<VideoGpuImageFilter> {
-        addPair(isThumbnail, MorphologyTransformation(erode = true))
+        addPair(isThumbnail, pass(erode = true))
         addPair(isThumbnail, source = first())
     }
 

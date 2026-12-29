@@ -24,14 +24,14 @@ import com.t8rin.imagetoolbox.core.ksp.annotations.FilterDefinition
 import com.t8rin.imagetoolbox.core.ksp.annotations.FilterGroups
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.feature.filters.data.model.structuredParameters
-import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.MatrixFilter
+import com.t8rin.imagetoolbox.feature.video_tools.domain.model.MatrixFilter
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter.Pastel.Value
 
 @FilterDefinition(group = FilterGroups.SIMPLE)
 internal class PastelFilter(
     override val value: Value
-) : MatrixFilter(), VideoFilter.Pastel {
+) : MatrixFilter(strength = value.strength), VideoFilter.Pastel {
 
     override fun colorMatrix() = rgbMatrix(ColorMatrices.PASTEL)
 

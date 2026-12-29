@@ -30,7 +30,10 @@ import com.t8rin.opencv_tools.color_map.model.ColorMapType
 @FilterDefinition(group = FilterGroups.SIMPLE)
 internal class ViridisFilter(
     override val value: Value
-) : ColorMapTransformation(ColorMapType.VIRIDIS), VideoFilter.Viridis {
+) : ColorMapTransformation(
+    map = ColorMapType.VIRIDIS,
+    strength = value.strength
+), VideoFilter.Viridis {
 
     companion object : Filter.Schema.Structured<Value> {
         override val info = FilterInfo(

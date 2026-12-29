@@ -30,7 +30,10 @@ import com.t8rin.opencv_tools.color_map.model.ColorMapType
 @FilterDefinition(group = FilterGroups.SIMPLE)
 internal class TurboFilter(
     override val value: Value
-) : ColorMapTransformation(ColorMapType.TURBO), VideoFilter.Turbo {
+) : ColorMapTransformation(
+    map = ColorMapType.TURBO,
+    strength = value.strength
+), VideoFilter.Turbo {
 
     companion object : Filter.Schema.Structured<Value> {
         override val info = FilterInfo(

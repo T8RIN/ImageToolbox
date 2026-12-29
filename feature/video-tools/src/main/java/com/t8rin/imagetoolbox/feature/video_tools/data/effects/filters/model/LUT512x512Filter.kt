@@ -25,8 +25,10 @@ import com.t8rin.imagetoolbox.core.ksp.annotations.FilterGroups
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.feature.filters.data.model.structuredParameters
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.LookupFilter
+import com.t8rin.imagetoolbox.feature.video_tools.domain.model.LutFilter
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter.LUT512x512.Value
+import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams.Filters.Lut
 
 @FilterDefinition(group = FilterGroups.LUT)
 internal class LUT512x512Filter(
@@ -34,7 +36,10 @@ internal class LUT512x512Filter(
 ) : LookupFilter(
     resource = R.drawable.lookup,
     intensity = value.intensity
-), VideoFilter.LUT512x512 {
+), VideoFilter.LUT512x512, LutFilter {
+
+    override val path get() = value.image.data as? String
+    override var lut: Lut? = null
 
     companion object : Filter.Schema.Structured<Value> {
         override val info = FilterInfo(R.string.lut512x512, R.string.filter_help_lut512x512)
@@ -42,7 +47,6 @@ internal class LUT512x512Filter(
         override val parameters = structuredParameters {
             Value::intensity.float(R.string.strength, 1f, 0f..1f)
             Value::image.image(R.string.target_lut_image) { ImageModel(R.drawable.lookup) }
-            Value::lut.transient()
         }
     }
 }

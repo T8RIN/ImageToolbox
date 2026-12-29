@@ -30,7 +30,11 @@ import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter.Black
 @FilterDefinition(group = FilterGroups.EFFECTS)
 internal class BlackHatFilter(
     override val value: Value
-) : MorphologicalDifferenceTransformation(direction = -1f), VideoFilter.BlackHat {
+) : MorphologicalDifferenceTransformation(
+    justSize = value.justSize,
+    useCircleKernel = value.useCircleKernel,
+    direction = -1f
+), VideoFilter.BlackHat {
 
     override fun createPasses(isThumbnail: Boolean) = buildList<VideoGpuImageFilter> {
         addClosing(isThumbnail)

@@ -30,7 +30,10 @@ import com.t8rin.opencv_tools.color_map.model.ColorMapType
 @FilterDefinition(group = FilterGroups.SIMPLE)
 internal class WinterFilter(
     override val value: Value
-) : ColorMapTransformation(ColorMapType.WINTER), VideoFilter.Winter {
+) : ColorMapTransformation(
+    map = ColorMapType.WINTER,
+    strength = value.strength
+), VideoFilter.Winter {
 
     companion object : Filter.Schema.Structured<Value> {
         override val info = FilterInfo(

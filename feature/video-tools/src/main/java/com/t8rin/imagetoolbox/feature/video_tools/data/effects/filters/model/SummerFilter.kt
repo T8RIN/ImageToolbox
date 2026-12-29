@@ -30,7 +30,10 @@ import com.t8rin.opencv_tools.color_map.model.ColorMapType
 @FilterDefinition(group = FilterGroups.SIMPLE)
 internal class SummerFilter(
     override val value: Value
-) : ColorMapTransformation(ColorMapType.SUMMER), VideoFilter.Summer {
+) : ColorMapTransformation(
+    map = ColorMapType.SUMMER,
+    strength = value.strength
+), VideoFilter.Summer {
 
     companion object : Filter.Schema.Structured<Value> {
         override val info = FilterInfo(

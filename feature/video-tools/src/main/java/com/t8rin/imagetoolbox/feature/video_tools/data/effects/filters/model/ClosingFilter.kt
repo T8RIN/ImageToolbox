@@ -30,7 +30,10 @@ import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter.Closi
 @FilterDefinition(group = FilterGroups.EFFECTS)
 internal class ClosingFilter(
     override val value: Value
-) : MorphologyTransformation(), VideoFilter.Closing {
+) : MorphologyTransformation(
+    justSize = value.justSize,
+    useCircleKernel = value.useCircleKernel
+), VideoFilter.Closing {
 
     override fun createPasses(isThumbnail: Boolean) = buildList<VideoGpuImageFilter> {
         addClosing(isThumbnail)

@@ -30,7 +30,10 @@ import com.t8rin.opencv_tools.color_map.model.ColorMapType
 @FilterDefinition(group = FilterGroups.SIMPLE)
 internal class MagmaFilter(
     override val value: Value
-) : ColorMapTransformation(ColorMapType.MAGMA), VideoFilter.Magma {
+) : ColorMapTransformation(
+    map = ColorMapType.MAGMA,
+    strength = value.strength
+), VideoFilter.Magma {
 
     companion object : Filter.Schema.Structured<Value> {
         override val info = FilterInfo(

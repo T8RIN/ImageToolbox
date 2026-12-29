@@ -30,7 +30,10 @@ import com.t8rin.opencv_tools.color_map.model.ColorMapType
 @FilterDefinition(group = FilterGroups.SIMPLE)
 internal class PlasmaFilter(
     override val value: Value
-) : ColorMapTransformation(ColorMapType.PLASMA), VideoFilter.Plasma {
+) : ColorMapTransformation(
+    map = ColorMapType.PLASMA,
+    strength = value.strength
+), VideoFilter.Plasma {
 
     companion object : Filter.Schema.Structured<Value> {
         override val info = FilterInfo(

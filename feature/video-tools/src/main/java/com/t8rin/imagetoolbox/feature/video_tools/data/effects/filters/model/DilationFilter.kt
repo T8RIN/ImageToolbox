@@ -29,7 +29,10 @@ import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter.Dilat
 @FilterDefinition(group = FilterGroups.EFFECTS)
 internal class DilationFilter(
     override val value: Value
-) : MorphologyTransformation(), VideoFilter.Dilation {
+) : MorphologyTransformation(
+    justSize = value.justSize,
+    useCircleKernel = value.useCircleKernel
+), VideoFilter.Dilation {
 
     companion object : Filter.Schema.Structured<Value> {
         override val info = FilterInfo(R.string.dilation, R.string.filter_help_dilation)

@@ -30,7 +30,10 @@ import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter.Openi
 @FilterDefinition(group = FilterGroups.EFFECTS)
 internal class OpeningFilter(
     override val value: Value
-) : MorphologyTransformation(), VideoFilter.Opening {
+) : MorphologyTransformation(
+    justSize = value.justSize,
+    useCircleKernel = value.useCircleKernel
+), VideoFilter.Opening {
 
     override fun createPasses(isThumbnail: Boolean) = buildList<VideoGpuImageFilter> {
         addOpening(isThumbnail)

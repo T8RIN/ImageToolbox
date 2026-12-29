@@ -30,7 +30,10 @@ import com.t8rin.opencv_tools.color_map.model.ColorMapType
 @FilterDefinition(group = FilterGroups.SIMPLE)
 internal class ParulaFilter(
     override val value: Value
-) : ColorMapTransformation(ColorMapType.PARULA), VideoFilter.Parula {
+) : ColorMapTransformation(
+    map = ColorMapType.PARULA,
+    strength = value.strength
+), VideoFilter.Parula {
 
     companion object : Filter.Schema.Structured<Value> {
         override val info = FilterInfo(

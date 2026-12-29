@@ -20,23 +20,26 @@ package com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model
 import android.opengl.GLES20
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.GPUFilterTransformation
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.VideoGpuImageFilter
-import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter
 
 internal open class MorphologyTransformation(
+    private val justSize: Float,
+    private val useCircleKernel: Boolean,
     private val erode: Boolean = false,
     private val gradient: Boolean = false
 ) : GPUFilterTransformation() {
 
     override val multiPass get() = true
 
+    protected fun pass(erode: Boolean) = MorphologyTransformation(justSize, useCircleKernel, erode)
+
     protected fun MutableList<VideoGpuImageFilter>.addOpening(isThumbnail: Boolean) {
-        addPair(isThumbnail, MorphologyTransformation(erode = true))
-        addPair(isThumbnail, MorphologyTransformation())
+        addPair(isThumbnail, pass(erode = true))
+        addPair(isThumbnail, pass(erode = false))
     }
 
     protected fun MutableList<VideoGpuImageFilter>.addClosing(isThumbnail: Boolean) {
-        addPair(isThumbnail, MorphologyTransformation())
-        addPair(isThumbnail, MorphologyTransformation(erode = true))
+        addPair(isThumbnail, pass(erode = false))
+        addPair(isThumbnail, pass(erode = true))
     }
 
     override fun fragmentShader(firstPass: VideoGpuImageFilter?) = morphologyShader(
@@ -47,18 +50,20 @@ internal open class MorphologyTransformation(
     )
 
     override fun VideoGpuImageFilter.configure() {
-        val value = currentFilter?.value as VideoFilter.KernelValue
+        val filter = currentFilter as MorphologyTransformation
         set(
             name = "kernelSize",
-            value = value.justSize.toInt().toFloat()
+            value = filter.justSize.toInt().toFloat()
         )
-        GLES20.glUniform1i(uniform("circle"), if (value.useCircleKernel) 1 else 0)
+        GLES20.glUniform1i(uniform("circle"), if (filter.useCircleKernel) 1 else 0)
     }
 }
 
 internal abstract class MorphologicalDifferenceTransformation(
+    justSize: Float,
+    useCircleKernel: Boolean,
     private val direction: Float
-) : MorphologyTransformation() {
+) : MorphologyTransformation(justSize, useCircleKernel) {
 
     override fun fragmentShader(firstPass: VideoGpuImageFilter?) = """
         precision highp float;

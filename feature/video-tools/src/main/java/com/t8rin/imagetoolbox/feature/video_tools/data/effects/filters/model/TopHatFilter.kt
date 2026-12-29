@@ -30,7 +30,11 @@ import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter.TopHa
 @FilterDefinition(group = FilterGroups.EFFECTS)
 internal class TopHatFilter(
     override val value: Value
-) : MorphologicalDifferenceTransformation(direction = 1f), VideoFilter.TopHat {
+) : MorphologicalDifferenceTransformation(
+    justSize = value.justSize,
+    useCircleKernel = value.useCircleKernel,
+    direction = 1f
+), VideoFilter.TopHat {
 
     override fun createPasses(isThumbnail: Boolean) = buildList<VideoGpuImageFilter> {
         addOpening(isThumbnail)

@@ -19,14 +19,12 @@ package com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model
 
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.GPUFilterTransformation
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.VideoGpuImageFilter
-import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter
 import com.t8rin.opencv_tools.color_map.model.ColorMapType
 
 internal abstract class ColorMapTransformation(
-    private val map: ColorMapType
+    private val map: ColorMapType,
+    private val strength: Int
 ) : GPUFilterTransformation() {
-
-    abstract val value: VideoFilter.ColorMapValue
 
     override fun fragmentShader(firstPass: VideoGpuImageFilter?) = FRAGMENT_SHADER
 
@@ -34,7 +32,7 @@ internal abstract class ColorMapTransformation(
         bindColorMap(map)
         set(
             name = "filterOpacity",
-            value = value.strength / 100f
+            value = strength / 100f
         )
     }
 

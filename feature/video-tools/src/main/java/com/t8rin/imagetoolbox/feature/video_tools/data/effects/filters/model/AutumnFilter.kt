@@ -30,7 +30,10 @@ import com.t8rin.opencv_tools.color_map.model.ColorMapType
 @FilterDefinition(group = FilterGroups.SIMPLE)
 internal class AutumnFilter(
     override val value: Value
-) : ColorMapTransformation(ColorMapType.AUTUMN), VideoFilter.Autumn {
+) : ColorMapTransformation(
+    map = ColorMapType.AUTUMN,
+    strength = value.strength
+), VideoFilter.Autumn {
 
     companion object : Filter.Schema.Structured<Value> {
         override val info = FilterInfo(

@@ -30,7 +30,10 @@ import com.t8rin.opencv_tools.color_map.model.ColorMapType
 @FilterDefinition(group = FilterGroups.SIMPLE)
 internal class RainbowFilter(
     override val value: Value
-) : ColorMapTransformation(ColorMapType.RAINBOW), VideoFilter.Rainbow {
+) : ColorMapTransformation(
+    map = ColorMapType.RAINBOW,
+    strength = value.strength
+), VideoFilter.Rainbow {
 
     companion object : Filter.Schema.Structured<Value> {
         override val info = FilterInfo(

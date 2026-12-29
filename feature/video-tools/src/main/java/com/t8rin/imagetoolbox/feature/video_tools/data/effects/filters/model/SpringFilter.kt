@@ -30,7 +30,10 @@ import com.t8rin.opencv_tools.color_map.model.ColorMapType
 @FilterDefinition(group = FilterGroups.SIMPLE)
 internal class SpringFilter(
     override val value: Value
-) : ColorMapTransformation(ColorMapType.SPRING), VideoFilter.Spring {
+) : ColorMapTransformation(
+    map = ColorMapType.SPRING,
+    strength = value.strength
+), VideoFilter.Spring {
 
     companion object : Filter.Schema.Structured<Value> {
         override val info = FilterInfo(

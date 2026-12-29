@@ -30,7 +30,10 @@ import com.t8rin.opencv_tools.color_map.model.ColorMapType
 @FilterDefinition(group = FilterGroups.SIMPLE)
 internal class CoolVariantFilter(
     override val value: Value
-) : ColorMapTransformation(ColorMapType.COOL), VideoFilter.CoolVariant {
+) : ColorMapTransformation(
+    map = ColorMapType.COOL,
+    strength = value.strength
+), VideoFilter.CoolVariant {
 
     companion object : Filter.Schema.Structured<Value> {
         override val info = FilterInfo(
