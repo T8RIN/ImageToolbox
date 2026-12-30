@@ -15,19 +15,10 @@
  * along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
  */
 
-package com.t8rin.imagetoolbox.feature.help.domain.model
+package com.t8rin.imagetoolbox.core.ui.utils.help
 
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
-
-data class HelpTip(
-    val id: String,
+data class HelpPage(
     val title: Int,
-    val subtitle: Int,
-    val icon: Any,
-    val category: HelpCategory,
-    val pages: List<HelpPage>,
-    val deepLink: Screen? = null,
-    val isCompleteWorkflow: Boolean = false,
-    val titleOverride: String? = null,
-    val searchKeywords: List<Int> = emptyList()
+    val description: Int,
+    val steps: List<Int>
 )

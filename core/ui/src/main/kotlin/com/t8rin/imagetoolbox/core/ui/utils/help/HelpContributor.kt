@@ -15,10 +15,13 @@
  * along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
  */
 
-package com.t8rin.imagetoolbox.feature.help.domain.model
+package com.t8rin.imagetoolbox.core.ui.utils.help
 
-data class HelpPage(
-    val title: Int,
-    val description: Int,
-    val steps: List<Int>
-)
+/**
+ * Declare a top-level object in the feature's help/ directory. KSP registers it in Hilt.
+ * Each [HelpTip.id] must be unique across the app.
+ * Tips with the same order within a contributor keep their declaration order.
+ */
+interface HelpContributor {
+    fun tips(): List<HelpTip>
+}

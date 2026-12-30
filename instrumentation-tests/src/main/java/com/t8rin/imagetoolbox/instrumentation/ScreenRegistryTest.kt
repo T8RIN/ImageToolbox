@@ -45,6 +45,7 @@ import com.t8rin.imagetoolbox.feature.assistant.presentation.AssistantScreen
 import com.t8rin.imagetoolbox.feature.crop.presentation.CropScreen
 import com.t8rin.imagetoolbox.feature.easter_egg.presentation.EasterEggScreen
 import com.t8rin.imagetoolbox.feature.filters.presentation.FilterScreen
+import com.t8rin.imagetoolbox.feature.gif_tools.presentation.GifToolsScreen
 import com.t8rin.imagetoolbox.feature.help.presentation.HelpScreen
 import com.t8rin.imagetoolbox.feature.libraries_info.presentation.LibrariesInfoScreen
 import com.t8rin.imagetoolbox.feature.main.presentation.MainScreen
@@ -63,6 +64,7 @@ import com.t8rin.imagetoolbox.feature.video_tools.presentation.preview.screenLog
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.trim.screenLogic.TrimVideoToolComponent
 import com.t8rin.imagetoolbox.library_details.presentation.LibraryDetailsScreen
 import com.t8rin.imagetoolbox.presentation.app_logs.AppLogsScreen
+import com.t8rin.imagetoolbox.texture_generation.presentation.TextureGenerationScreen
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.ExperimentalSerializationApi
@@ -112,6 +114,28 @@ class ScreenRegistryTest {
         assertLink("shader-studio", 68, "Shader_Studio")
         assertLink("noise-generation", 32, "Noise_Generation")
         assertLink("wallpaper-export", 40, "Wallpapers_Export")
+    }
+
+    @Test
+    fun helpContributorsKeepTipOrderAndDestinationArguments() {
+        val tips = targetContext.entryPoint<AssistantEntryPoint>().helpRepository.tips
+        assertEquals(tips.size, tips.distinctBy { it.id }.size)
+
+        val expected = mapOf(
+            "gif-workflow" to GifToolsScreen(),
+            "logs-feedback" to AppLogsScreen,
+            "gif-extract-frames" to GifToolsScreen(type = GifToolsScreen.Type.GifToImage()),
+            "format-gif" to GifToolsScreen(),
+            "video-trim" to VideoToolsScreen.Trim(),
+            "filter-hdr" to FilterScreen(FilterScreen.Type.Basic(filterKey = "hdr")),
+            "texture-Maze" to TextureGenerationScreen(preset = "Maze"),
+            "model-RIFE" to GifToolsScreen(type = GifToolsScreen.Type.ImageToGif())
+        )
+        val selected = tips.filter { it.id in expected }
+        assertEquals(expected.toList(), selected.map { it.id to it.deepLink })
+
+        val links = tips.mapNotNull { it.deepLink }
+        assertEquals(links, roundTrip(links))
     }
 
     @Test

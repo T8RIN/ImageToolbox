@@ -49,8 +49,9 @@ open class ImageToolboxLibraryFeaturePlugin : Plugin<Project> {
                     add("ksp", project(":core:ksp"))
                 }
             }
-            if (!sharedRoutes) {
-                extensions.getByType<LibraryExtension>().sourceSets.named("main") {
+            extensions.getByType<LibraryExtension>().sourceSets.named("main") {
+                kotlin.directories.add(target.file("help").path)
+                if (!sharedRoutes) {
                     kotlin.directories.add(target.file("routes").path)
                 }
             }

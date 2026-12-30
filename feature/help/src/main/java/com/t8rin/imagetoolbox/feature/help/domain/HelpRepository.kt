@@ -17,8 +17,8 @@
 
 package com.t8rin.imagetoolbox.feature.help.domain
 
-import com.t8rin.imagetoolbox.feature.help.domain.model.HelpCategory
-import com.t8rin.imagetoolbox.feature.help.domain.model.HelpTip
+import com.t8rin.imagetoolbox.core.ui.utils.help.HelpCategory
+import com.t8rin.imagetoolbox.core.ui.utils.help.HelpTip
 
 interface HelpRepository {
 

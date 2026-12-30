@@ -100,6 +100,8 @@ internal class KspFixture(
                 errors += e.stackTraceToString()
             }
         }
+        // Match KspAAWorkerAction so only unchanged outputs are restored from the incremental cache.
+        generated.deleteRecursively()
         return KotlinSymbolProcessing(
             config,
             listOf(processor),

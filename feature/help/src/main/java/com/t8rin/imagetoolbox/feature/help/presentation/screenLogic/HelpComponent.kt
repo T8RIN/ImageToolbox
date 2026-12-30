@@ -27,12 +27,12 @@ import com.t8rin.imagetoolbox.core.domain.resource.ResourceManager
 import com.t8rin.imagetoolbox.core.settings.domain.SettingsInteractor
 import com.t8rin.imagetoolbox.core.settings.presentation.model.SettingsGroup
 import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
+import com.t8rin.imagetoolbox.core.ui.utils.help.HelpCategory
+import com.t8rin.imagetoolbox.core.ui.utils.help.HelpTip
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.searchText
 import com.t8rin.imagetoolbox.feature.help.domain.HelpRepository
-import com.t8rin.imagetoolbox.feature.help.domain.model.HelpCategory
-import com.t8rin.imagetoolbox.feature.help.domain.model.HelpTip
 import com.t8rin.imagetoolbox.feature.help.presentation.HelpContent
 import com.t8rin.imagetoolbox.feature.help.presentation.HelpScreen
 import com.t8rin.imagetoolbox.feature.help.presentation.components.HelpState

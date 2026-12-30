@@ -17,8 +17,8 @@
 
 package com.t8rin.imagetoolbox.feature.help.presentation.components
 
-import com.t8rin.imagetoolbox.feature.help.domain.model.HelpCategory
-import com.t8rin.imagetoolbox.feature.help.domain.model.HelpTip
+import com.t8rin.imagetoolbox.core.ui.utils.help.HelpCategory
+import com.t8rin.imagetoolbox.core.ui.utils.help.HelpTip
 
 sealed interface HelpState {
     data class Categories(val categories: List<HelpCategory>) : HelpState

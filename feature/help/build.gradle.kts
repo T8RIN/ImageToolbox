@@ -22,15 +22,4 @@ plugins {
     alias(libs.plugins.image.toolbox.compose)
 }
 
-android {
-    namespace = "com.t8rin.imagetoolbox.feature.help"
-
-    // The app compiles data and di because the help catalog links to feature-local screens.
-    sourceSets.named("main") {
-        val help = "src/main/java/com/t8rin/imagetoolbox/feature/help"
-        java.directories.remove("src/main/java")
-        kotlin.directories.remove("src/main/java")
-        kotlin.directories.add("$help/domain")
-        kotlin.directories.add("$help/presentation")
-    }
-}
+android.namespace = "com.t8rin.imagetoolbox.feature.help"
