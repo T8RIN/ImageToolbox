@@ -33,7 +33,6 @@ internal class WavesFilter(
     override val value: Value
 ) : ShaderEffectFilter(
     uniforms = parameters.uniforms(value),
-    animated = true,
     shader = """
         float phase = 6.283185 * (uv.y * frequency - seconds);
         color = sampleAt(uv + vec2(sin(phase) * amplitude * pixel.x, 0.0));

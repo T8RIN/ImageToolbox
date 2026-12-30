@@ -33,7 +33,6 @@ internal class FilmGrainFilter(
     override val value: Value
 ) : ShaderEffectFilter(
     uniforms = parameters.uniforms(value),
-    animated = true,
     shader = """
         vec2 point = gl_FragCoord.xy / size;
         float frame = floor(seconds * 24.0) + seed;

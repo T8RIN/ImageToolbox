@@ -33,7 +33,6 @@ internal class FilmScratchesFilter(
     override val value: Value
 ) : ShaderEffectFilter(
     uniforms = parameters.uniforms(value),
-    animated = true,
     shader = """
         float frame = floor(seconds * 18.0);
         float x = screenUV.x * (2.0 + density * 0.12);

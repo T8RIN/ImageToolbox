@@ -69,7 +69,7 @@ internal fun VideoFilterTemplateEditor(
     onAddFilter: () -> Unit,
     onReorder: (() -> Unit)?
 ) {
-    val templates by component.templatesFlow.collectAsStateWithLifecycle()
+    val templates by component.addFiltersSheetComponent.templatesFlow.collectAsStateWithLifecycle()
     val creating = component.creatingTemplate
     val originalName = component.editingTemplateName
     val filters = component.templateFilters

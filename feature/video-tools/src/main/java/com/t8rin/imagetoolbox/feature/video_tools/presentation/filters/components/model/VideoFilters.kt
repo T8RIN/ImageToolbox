@@ -17,9 +17,25 @@
 
 package com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model
 
+import com.t8rin.imagetoolbox.core.filters.domain.model.Filter
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter
+import kotlin.reflect.KClass
 
-internal fun VideoFilter<*>.toUiFilter(): UiVideoFilter<*> = when (this) {
+internal fun createUiVideoFilter(
+    type: KClass<out VideoFilter<*>>,
+    value: Filter.ParameterValue? = null
+): UiVideoFilter<*> = requireNotNull(GeneratedVideoFilterCatalog.create(type, value)) {
+    "No UiVideoFilter registered for ${type.qualifiedName}"
+}
+
+internal fun VideoFilter<*>.toUiFilter(
+    preserveVisibility: Boolean = true
+): UiVideoFilter<*> = when (this) {
     is UiVideoFilter<*> -> copy(value)
-    else -> GeneratedVideoFilterCatalog.toUiFilter(this)
+    else -> requireNotNull(GeneratedVideoFilterCatalog.toUiFilter(this)) {
+        "No UiVideoFilter mapping for ${this::class.qualifiedName}"
+    }
+}.also { uiFilter ->
+    uiFilter.isVisible = !preserveVisibility || isVisible
+    uiFilter.pushError(error)
 }

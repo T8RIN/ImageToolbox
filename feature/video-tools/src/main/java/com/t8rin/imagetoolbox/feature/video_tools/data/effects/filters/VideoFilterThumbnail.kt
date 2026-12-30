@@ -34,13 +34,12 @@ import coil3.toBitmap
 import com.t8rin.curves.GPUImageToneCurveFilter
 import com.t8rin.imagetoolbox.core.domain.model.IntegerSize
 import com.t8rin.imagetoolbox.core.domain.transformation.Transformation
-import com.t8rin.imagetoolbox.core.filters.domain.model.Filter
 import com.t8rin.imagetoolbox.core.utils.appContext
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.GeneratedVideoFilterRegistry
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.transformation
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.MatrixFilter
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter
-import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.UiVideoFilter
-import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.toUiFilter
+import com.t8rin.imagetoolbox.feature.video_tools.domain.model.isAnimatedFilter
 import jp.co.cyberagent.android.gpuimage.GPUImage
 import jp.co.cyberagent.android.gpuimage.filter.GPUImageColorMatrixFilter
 import jp.co.cyberagent.android.gpuimage.filter.GPUImageFilterGroup
@@ -51,10 +50,7 @@ internal class VideoFilterThumbnail(
 ) : Transformation<Bitmap> {
     private val filter = source.transformation
 
-    override val cacheKey = when (source) {
-        is UiVideoFilter<*> -> source.thumbnailKey()
-        else -> source.toUiFilter().thumbnailKey()
-    }
+    override val cacheKey = GeneratedVideoFilterRegistry.cacheKey(filter)
 
     private val needsPrevious = filter.needsHistory && filter.isAnimatedFilter
 
@@ -117,22 +113,22 @@ internal class VideoFilterThumbnail(
     internal fun render(input: Bitmap, previous: Bitmap?): Bitmap {
         if (needsPrevious && previous == null) return input
 
-        val gpuFilter = when {
-            filter is MatrixFilter -> {
+        val gpuFilter = when (filter) {
+            is MatrixFilter -> {
                 val matrix = filter.matrix()
                 GPUImageColorMatrixFilter(1f, FloatArray(16) { matrix[it / 4 + it % 4 * 4] })
             }
 
-            filter is GPUFilterTransformation && filter.multiPass -> GPUImageFilterGroup(
+            is GPUFilterTransformation if filter.multiPass -> GPUImageFilterGroup(
                 filter.createPasses(isThumbnail = true).onEach { it.currentFilter = filter }
             )
 
-            filter is VideoFilter.MotionHeatmap -> MotionHeatmapThumbnail(
+            is VideoFilter.MotionHeatmap -> MotionHeatmapThumbnail(
                 params = filter.value,
                 previous = requireNotNull(previous)
             )
 
-            filter is VideoFilter.ToneCurves -> GPUImageToneCurveFilter(filter.value.controlPoints)
+            is VideoFilter.ToneCurves -> GPUImageToneCurveFilter(filter.value.controlPoints)
             else -> VideoGpuImageFilter(
                 filter = filter,
                 previousFrame = previous,
@@ -145,6 +141,3 @@ internal class VideoFilterThumbnail(
         }.bitmapWithFilterApplied
     }
 }
-
-private fun <T : Filter.ParameterValue> UiVideoFilter<T>.thumbnailKey() =
-    "$serializationKey:${parameters.cacheKey(value)}"

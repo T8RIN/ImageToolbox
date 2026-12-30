@@ -33,6 +33,7 @@ import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.t8rin.imagetoolbox.core.domain.utils.runSuspendCatching
+import com.t8rin.imagetoolbox.core.filters.presentation.model.parameterInfo
 import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.AutoFixHigh
@@ -42,21 +43,21 @@ import com.t8rin.imagetoolbox.core.resources.icons.Gradient
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.widget.controls.selection.ColorRowSelector
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedIconButton
-import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedSliderItem
 import com.t8rin.imagetoolbox.feature.pick_color.presentation.components.PickColorFromImageSheet
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter
+import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter.ChromaKey.Value
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.copy
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.preview.VideoPlayback
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.screenLogic.FiltersVideoToolComponent
-import kotlin.math.roundToInt
 
 @Composable
 internal fun ChromaKeyParamsItem(
     component: FiltersVideoToolComponent,
     playback: VideoPlayback?,
-    params: VideoFilter.ChromaKey.Value,
-    onChange: (VideoFilter.ChromaKey.Value) -> Unit
+    filter: VideoFilter.ChromaKey,
+    onChange: (Value) -> Unit
 ) {
+    val params = filter.value
     val onKeyChange = { color: Color -> onChange(params.copy(key = color.toArgb())) }
     Column(modifier = Modifier.padding(8.dp)) {
         ColorRowSelector(
@@ -75,35 +76,23 @@ internal fun ChromaKeyParamsItem(
                 }
             }
         )
-        EnhancedSliderItem(
+        VideoFilterParamSlider(
             value = params.tolerance,
-            title = stringResource(R.string.tolerance),
-            valueRange = 0f..100f,
-            internalStateTransformation = Float::roundToInt,
-            valueSuffix = "%",
+            info = filter.parameterInfo(Value::tolerance),
             icon = Icons.Outlined.Gradient,
-            behaveAsContainer = false,
-            onValueChange = { onChange(params.copy(tolerance = it.roundToInt())) }
+            onValueChange = { onChange(params.copy(tolerance = it)) }
         )
-        EnhancedSliderItem(
+        VideoFilterParamSlider(
             value = params.softness,
-            title = stringResource(R.string.softness),
-            valueRange = 0f..100f,
-            internalStateTransformation = Float::roundToInt,
-            valueSuffix = "%",
+            info = filter.parameterInfo(Value::softness),
             icon = Icons.Outlined.BlurLinear,
-            behaveAsContainer = false,
-            onValueChange = { onChange(params.copy(softness = it.roundToInt())) }
+            onValueChange = { onChange(params.copy(softness = it)) }
         )
-        EnhancedSliderItem(
+        VideoFilterParamSlider(
             value = params.spill,
-            title = stringResource(R.string.video_chroma_spill),
-            valueRange = 0f..100f,
-            internalStateTransformation = Float::roundToInt,
-            valueSuffix = "%",
+            info = filter.parameterInfo(Value::spill),
             icon = Icons.Outlined.AutoFixHigh,
-            behaveAsContainer = false,
-            onValueChange = { onChange(params.copy(spill = it.roundToInt())) }
+            onValueChange = { onChange(params.copy(spill = it)) }
         )
         ChromaBackground(
             params = params,

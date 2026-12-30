@@ -21,7 +21,7 @@ import androidx.compose.runtime.Composable
 import com.t8rin.imagetoolbox.core.domain.model.MimeType
 import com.t8rin.imagetoolbox.core.filters.domain.model.TemplateFilter
 import com.t8rin.imagetoolbox.core.filters.presentation.widget.FilterTemplateInfoSheetContent
-import com.t8rin.imagetoolbox.feature.video_tools.data.canExportTemplate
+import com.t8rin.imagetoolbox.feature.video_tools.domain.canExportTemplate
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.screenLogic.FiltersVideoToolComponent
 
 @Composable
@@ -32,23 +32,24 @@ internal fun VideoFilterTemplateInfoSheet(
     onEdit: () -> Unit = {},
     onDismiss: () -> Unit
 ) {
+    val sheet = component.addFiltersSheetComponent
     FilterTemplateInfoSheetContent(
         visible = visible,
         onDismiss = { if (!it) onDismiss() },
         templateFilter = template,
-        onShareImage = component.addFiltersSheetComponent::shareImage,
-        onSaveImage = component.addFiltersSheetComponent::saveImage,
+        onShareImage = sheet.picker::shareImage,
+        onSaveImage = sheet.picker::saveImage,
         onSaveFile = { uri, _ ->
-            component.exportTemplates(
+            sheet.exportTemplateFilters(
                 templates = listOf(template),
                 uri = uri
             )
         },
-        onConvertTemplateFilterToString = component::templateString,
-        onRemoveTemplateFilter = component::removeTemplateFilter,
-        onShareFile = { component.shareTemplates(listOf(template)) },
-        onRequestTemplateFilename = component::templateFilename,
-        onRequestFilterMapping = component::filterToTransformation,
+        onConvertTemplateFilterToString = sheet::convertTemplateFilterToString,
+        onRemoveTemplateFilter = sheet::removeTemplateFilter,
+        onShareFile = { sheet.shareTemplateFilters(listOf(template)) },
+        onRequestTemplateFilename = sheet::templateFilename,
+        onRequestFilterMapping = sheet::filterToTransformation,
         onEdit = {
             onDismiss()
             onEdit()

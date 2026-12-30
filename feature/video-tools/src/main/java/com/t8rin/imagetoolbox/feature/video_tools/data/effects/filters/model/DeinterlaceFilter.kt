@@ -35,7 +35,6 @@ internal class DeinterlaceFilter(
 ) : ShaderEffectFilter(
     uniforms = parameters.uniforms(value),
     history = History.Source,
-    animated = false,
     shader = """
         float row = floor(screenUV.y / pixel.y);
         if (mod(row, 2.0) != field) {

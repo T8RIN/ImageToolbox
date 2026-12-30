@@ -19,15 +19,20 @@ package com.t8rin.imagetoolbox.feature.video_tools.domain.model
 
 import com.t8rin.imagetoolbox.core.domain.model.FileModel
 import com.t8rin.imagetoolbox.core.domain.model.GradientPalette
+import com.t8rin.imagetoolbox.core.filters.domain.model.Filter
 import com.t8rin.imagetoolbox.core.filters.domain.model.TemplateFilter
 import com.t8rin.imagetoolbox.core.filters.domain.model.enums.BlurEdgeMode
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.ChromaKeyFilter
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.ChromaKeyFilterCodec
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.DenoiseFilter
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.GeneratedVideoFilterRegistry
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.GlowFilter
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.MotionBlurFilter
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.MotionHeatmapFilter
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.ToneCurvesFilter
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.needsHistory
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.transformation
+import com.t8rin.imagetoolbox.feature.video_tools.data.utils.serialization.VideoFilterSerialization
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.GeneratedVideoFilterCatalog
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.UiCubeLutFilter
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.UiGaussianBlurFilter
@@ -89,6 +94,21 @@ class VideoFilterTest {
         assertTrue(original.isVisible)
         assertFalse(updated.isVisible)
         assertEquals(original.value, updated.value)
+    }
+
+    @Test
+    fun previewCopiesRestoreVisibilityWithoutChangingTheSourceOrLosingErrors() {
+        val filter = GlowFilter(VideoFilterValues.glow(0.8f)).toUiFilter()
+        filter.isVisible = false
+        filter.pushError("preview")
+
+        val copy = filter.toUiFilter()
+        val selected = filter.toUiFilter(preserveVisibility = false)
+        assertFalse(filter.isVisible)
+        assertFalse(copy.isVisible)
+        assertTrue(selected.isVisible)
+        assertEquals(filter.value, selected.value)
+        assertEquals(filter.error, selected.error)
     }
 
     @Test
@@ -154,9 +174,10 @@ class VideoFilterTest {
             DenoiseFilter(VideoFilterValues.denoise(strength = 0.8f, radius = 4))
         )
         val templates = listOf(TemplateFilter("film", filters))
-        val encoded = GeneratedVideoFilterCatalog.encodeTemplates(templates)
+        val serialization = VideoFilterSerialization(GeneratedVideoFilterCatalog)
+        val encoded = serialization.encodeTemplates(templates)
         assertTrue("v1|" in encoded)
-        val restored = GeneratedVideoFilterCatalog.decodeTemplates(encoded).single()
+        val restored = serialization.decodeTemplates(encoded).single()
         assertEquals("film", restored.name)
         val chain = restored.filters.map { it as VideoFilter<*> }
         assertEquals(
@@ -209,13 +230,52 @@ class VideoFilterTest {
     }
 
     @Test
+    fun videoCatalogIgnoresPhotoFilters() {
+        assertNull(GeneratedVideoFilterCatalog.create(Filter.CubeLut::class, null))
+    }
+
+    @Test
+    fun catalogAndRegistryAgreeOnEveryFilterAndItsPlaybackBehavior() {
+        val registrations = GeneratedVideoFilterRegistry.registrations
+        val byType = registrations.associateBy { it.type }
+        val catalog = GeneratedVideoFilterCatalog.registrations
+        assertEquals(registrations.size, byType.size)
+        assertEquals(registrations.size, catalog.size)
+        assertEquals(byType.keys, catalog.map { it.type }.toSet())
+
+        for (entry in catalog) {
+            val registration = byType.getValue(entry.type)
+            val filter = entry.create(null)
+            val effect = filter.transformation
+            assertEquals(entry.key, registration.storedKey)
+            assertEquals(entry.key, registration.implementation, effect::class)
+            assertEquals(entry.key, filter.value, effect.value)
+            assertSame(entry.key, effect, effect.transformation)
+            assertEquals(
+                entry.key,
+                GeneratedVideoFilterRegistry.cacheKey(filter),
+                GeneratedVideoFilterRegistry.cacheKey(effect)
+            )
+            assertEquals(entry.key, effect is MatrixFilter, filter is VideoFilter.Matrix<*>)
+            assertEquals(entry.key, effect.isAnimatedFilter, filter.isAnimatedFilter)
+            if (effect.needsHistory) {
+                assertEquals(
+                    entry.key,
+                    effect !is VideoFilter.Deinterlace,
+                    filter.isAnimatedFilter
+                )
+            }
+        }
+    }
+
+    @Test
     fun slidersAndIntervalsKeepTheCompositionAndChangingStructureRebuildsIt() {
         for (registration in GeneratedVideoFilterCatalog.registrations) {
             val filter = registration.create(null)
             val params = VideoParams.Filters(listOf(filter))
             val number = filter.singleNumber
             val value = if (number != null) {
-                val range = filter.parameters.controls.single().valueRange
+                val range = requireNotNull(filter.schema.parameters).controls.single().valueRange
                 assertTrue(registration.key, number in range)
                 val target = if (number == range.start) range.endInclusive else range.start
                 filter.withSingleNumber(target)

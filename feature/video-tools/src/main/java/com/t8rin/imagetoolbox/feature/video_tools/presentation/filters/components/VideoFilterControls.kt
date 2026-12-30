@@ -32,11 +32,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.t8rin.imagetoolbox.core.filters.domain.model.FilterParam
 import com.t8rin.imagetoolbox.core.filters.presentation.widget.AddFilterButton
 import com.t8rin.imagetoolbox.core.filters.presentation.widget.FilterItem
 import com.t8rin.imagetoolbox.core.resources.R
+import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedSliderItem
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.animateContentSizeNoClip
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.container
 import com.t8rin.imagetoolbox.core.ui.widget.text.TitleItem
@@ -44,6 +47,7 @@ import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.preview.VideoPlayback
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.UiVideoFilter
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.screenLogic.FiltersVideoToolComponent
+import kotlin.math.roundToInt
 
 @Composable
 internal fun FilterControls(
@@ -171,9 +175,31 @@ internal fun VideoFilterItem(
             ChromaKeyParamsItem(
                 component = component,
                 playback = playback,
-                params = filter.value,
+                filter = filter,
                 onChange = { component.updateFilter(it, index) }
             )
         }
     }
+}
+
+@Composable
+internal fun VideoFilterParamSlider(
+    value: Int,
+    info: FilterParam,
+    icon: ImageVector? = null,
+    valueSuffix: String = "%",
+    previewOnly: Boolean = false,
+    onValueChange: (Int) -> Unit
+) {
+    EnhancedSliderItem(
+        value = value,
+        title = stringResource(requireNotNull(info.title)),
+        valueRange = info.valueRange,
+        valueSuffix = valueSuffix,
+        icon = icon,
+        enabled = !previewOnly,
+        behaveAsContainer = false,
+        internalStateTransformation = Float::roundToInt,
+        onValueChange = { onValueChange(it.roundToInt()) }
+    )
 }

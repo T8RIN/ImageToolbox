@@ -25,17 +25,21 @@ import com.t8rin.imagetoolbox.core.ksp.annotations.GenerateFilterValues
 @GenerateFilterValues
 interface VideoFilter<Value : Filter.ParameterValue> : Filter<Value> {
 
+    interface Matrix<Value : Filter.ParameterValue> : VideoFilter<Value>
+
+    interface Animated<Value : Filter.ParameterValue> : VideoFilter<Value>
+
     interface AcesHillToneMapping : VideoFilter<AcesHillToneMapping.Value> {
         interface Value : Filter.AcesHillToneMapping.Value
     }
 
-    interface Achromatomaly : VideoFilter<Achromatomaly.Value> {
+    interface Achromatomaly : Matrix<Achromatomaly.Value> {
         interface Value : Filter.ParameterValue {
             val strength: Float
         }
     }
 
-    interface Achromatopsia : VideoFilter<Achromatopsia.Value> {
+    interface Achromatopsia : Matrix<Achromatopsia.Value> {
         interface Value : Filter.ParameterValue {
             val strength: Float
         }
@@ -75,7 +79,7 @@ interface VideoFilter<Value : Filter.ParameterValue> : Filter<Value> {
         }
     }
 
-    interface AutumnTones : VideoFilter<AutumnTones.Value> {
+    interface AutumnTones : Matrix<AutumnTones.Value> {
         interface Value : Filter.ParameterValue {
             val strength: Float
         }
@@ -161,7 +165,7 @@ interface VideoFilter<Value : Filter.ParameterValue> : Filter<Value> {
         interface Value : Filter.BrokenGlass.Value
     }
 
-    interface Browni : VideoFilter<Browni.Value> {
+    interface Browni : Matrix<Browni.Value> {
         interface Value : Filter.ParameterValue {
             val strength: Float
         }
@@ -175,7 +179,7 @@ interface VideoFilter<Value : Filter.ParameterValue> : Filter<Value> {
         interface Value : Filter.Candlelight.Value
     }
 
-    interface CaramelDarkness : VideoFilter<CaramelDarkness.Value> {
+    interface CaramelDarkness : Matrix<CaramelDarkness.Value> {
         interface Value : Filter.ParameterValue {
             val strength: Float
         }
@@ -191,7 +195,7 @@ interface VideoFilter<Value : Filter.ParameterValue> : Filter<Value> {
         }
     }
 
-    interface ChannelDelay : VideoFilter<ChannelDelay.Value> {
+    interface ChannelDelay : Animated<ChannelDelay.Value> {
         interface Value : Filter.ParameterValue {
             val trailPersistence: Int
             val balance: Int
@@ -284,7 +288,7 @@ interface VideoFilter<Value : Filter.ParameterValue> : Filter<Value> {
         interface Value : Filter.CmykPress.Value
     }
 
-    interface CodaChrome : VideoFilter<CodaChrome.Value> {
+    interface CodaChrome : Matrix<CodaChrome.Value> {
         interface Value : Filter.ParameterValue {
             val strength: Float
         }
@@ -298,7 +302,7 @@ interface VideoFilter<Value : Filter.ParameterValue> : Filter<Value> {
         interface Value : Filter.ColorBalance.Value
     }
 
-    interface ColorExplosion : VideoFilter<ColorExplosion.Value> {
+    interface ColorExplosion : Matrix<ColorExplosion.Value> {
         interface Value : Filter.ParameterValue {
             val strength: Float
         }
@@ -324,7 +328,7 @@ interface VideoFilter<Value : Filter.ParameterValue> : Filter<Value> {
         interface Value : Filter.ColorSpillSuppression.Value
     }
 
-    interface ColorfulSwirl : VideoFilter<ColorfulSwirl.Value> {
+    interface ColorfulSwirl : Matrix<ColorfulSwirl.Value> {
         interface Value : Filter.ParameterValue {
             val strength: Float
         }
@@ -354,7 +358,7 @@ interface VideoFilter<Value : Filter.ParameterValue> : Filter<Value> {
         interface Value : Filter.Convolution3x3.Value
     }
 
-    interface Cool : VideoFilter<Cool.Value> {
+    interface Cool : Matrix<Cool.Value> {
         interface Value : Filter.ParameterValue {
             val strength: Float
         }
@@ -404,7 +408,7 @@ interface VideoFilter<Value : Filter.ParameterValue> : Filter<Value> {
         }
     }
 
-    interface Cyberpunk : VideoFilter<Cyberpunk.Value> {
+    interface Cyberpunk : Matrix<Cyberpunk.Value> {
         interface Value : Filter.ParameterValue {
             val strength: Float
         }
@@ -423,7 +427,7 @@ interface VideoFilter<Value : Filter.ParameterValue> : Filter<Value> {
         }
     }
 
-    interface DeepPurple : VideoFilter<DeepPurple.Value> {
+    interface DeepPurple : Matrix<DeepPurple.Value> {
         interface Value : Filter.ParameterValue {
             val strength: Float
         }
@@ -457,13 +461,13 @@ interface VideoFilter<Value : Filter.ParameterValue> : Filter<Value> {
         interface Value : Filter.Desqueeze.Value
     }
 
-    interface Deutaromaly : VideoFilter<Deutaromaly.Value> {
+    interface Deutaromaly : Matrix<Deutaromaly.Value> {
         interface Value : Filter.ParameterValue {
             val strength: Float
         }
     }
 
-    interface Deuteranopia : VideoFilter<Deuteranopia.Value> {
+    interface Deuteranopia : Matrix<Deuteranopia.Value> {
         interface Value : Filter.ParameterValue {
             val strength: Float
         }
@@ -485,7 +489,7 @@ interface VideoFilter<Value : Filter.ParameterValue> : Filter<Value> {
         interface Value : Filter.Diffuse.Value
     }
 
-    interface DigitalCode : VideoFilter<DigitalCode.Value> {
+    interface DigitalCode : Matrix<DigitalCode.Value> {
         interface Value : Filter.ParameterValue {
             val strength: Float
         }
@@ -514,7 +518,7 @@ interface VideoFilter<Value : Filter.ParameterValue> : Filter<Value> {
         }
     }
 
-    interface Echo : VideoFilter<Echo.Value> {
+    interface Echo : Animated<Echo.Value> {
         interface Value : Filter.ParameterValue {
             val strength: Int
         }
@@ -524,7 +528,7 @@ interface VideoFilter<Value : Filter.ParameterValue> : Filter<Value> {
         interface Value : Filter.EdgyAmber.Value
     }
 
-    interface ElectricGradient : VideoFilter<ElectricGradient.Value> {
+    interface ElectricGradient : Matrix<ElectricGradient.Value> {
         interface Value : Filter.ParameterValue {
             val strength: Float
         }
@@ -587,7 +591,7 @@ interface VideoFilter<Value : Filter.ParameterValue> : Filter<Value> {
         interface Value : Filter.FalseColor.Value
     }
 
-    interface FantasyLandscape : VideoFilter<FantasyLandscape.Value> {
+    interface FantasyLandscape : Matrix<FantasyLandscape.Value> {
         interface Value : Filter.ParameterValue {
             val strength: Float
         }
@@ -597,14 +601,14 @@ interface VideoFilter<Value : Filter.ParameterValue> : Filter<Value> {
         interface Value : Filter.Feedback.Value
     }
 
-    interface FilmBurn : VideoFilter<FilmBurn.Value> {
+    interface FilmBurn : Animated<FilmBurn.Value> {
         interface Value : Filter.ParameterValue {
             val intensity: Int
             val width: Int
         }
     }
 
-    interface FilmGrain : VideoFilter<FilmGrain.Value> {
+    interface FilmGrain : Animated<FilmGrain.Value> {
         interface Value : Filter.FilmGrain.Value
     }
 
@@ -623,7 +627,7 @@ interface VideoFilter<Value : Filter.ParameterValue> : Filter<Value> {
         }
     }
 
-    interface FilmScratches : VideoFilter<FilmScratches.Value> {
+    interface FilmScratches : Animated<FilmScratches.Value> {
         interface Value : Filter.ParameterValue {
             val opacity: Int
             val density: Int
@@ -653,7 +657,7 @@ interface VideoFilter<Value : Filter.ParameterValue> : Filter<Value> {
         interface Value : Filter.FractalGlass.Value
     }
 
-    interface FuturisticGradient : VideoFilter<FuturisticGradient.Value> {
+    interface FuturisticGradient : Matrix<FuturisticGradient.Value> {
         interface Value : Filter.ParameterValue {
             val strength: Float
         }
@@ -667,7 +671,7 @@ interface VideoFilter<Value : Filter.ParameterValue> : Filter<Value> {
         interface Value : Filter.Gamma.Value
     }
 
-    interface GateWeave : VideoFilter<GateWeave.Value> {
+    interface GateWeave : Animated<GateWeave.Value> {
         interface Value : Filter.ParameterValue {
             val amplitude: Int
             val frequency: Int
@@ -694,7 +698,7 @@ interface VideoFilter<Value : Filter.ParameterValue> : Filter<Value> {
         interface Value : Filter.GlassTriangleTiles.Value
     }
 
-    interface Glitch : VideoFilter<Glitch.Value> {
+    interface Glitch : Animated<Glitch.Value> {
         interface Value : Filter.Glitch.Value
     }
 
@@ -706,7 +710,7 @@ interface VideoFilter<Value : Filter.ParameterValue> : Filter<Value> {
         interface Value : Filter.GoldenForest.Value
     }
 
-    interface GoldenHour : VideoFilter<GoldenHour.Value> {
+    interface GoldenHour : Matrix<GoldenHour.Value> {
         interface Value : Filter.ParameterValue {
             val strength: Float
         }
@@ -723,11 +727,11 @@ interface VideoFilter<Value : Filter.ParameterValue> : Filter<Value> {
         }
     }
 
-    interface Grayscale : VideoFilter<Grayscale.Value> {
+    interface Grayscale : Matrix<Grayscale.Value> {
         interface Value : Filter.Grayscale.Value
     }
 
-    interface GreenSun : VideoFilter<GreenSun.Value> {
+    interface GreenSun : Matrix<GreenSun.Value> {
         interface Value : Filter.ParameterValue {
             val strength: Float
         }
@@ -798,7 +802,7 @@ interface VideoFilter<Value : Filter.ParameterValue> : Filter<Value> {
         }
     }
 
-    interface HotSummer : VideoFilter<HotSummer.Value> {
+    interface HotSummer : Matrix<HotSummer.Value> {
         interface Value : Filter.ParameterValue {
             val strength: Float
         }
@@ -913,13 +917,13 @@ interface VideoFilter<Value : Filter.ParameterValue> : Filter<Value> {
         }
     }
 
-    interface LavenderDream : VideoFilter<LavenderDream.Value> {
+    interface LavenderDream : Matrix<LavenderDream.Value> {
         interface Value : Filter.ParameterValue {
             val strength: Float
         }
     }
 
-    interface LemonadeLight : VideoFilter<LemonadeLight.Value> {
+    interface LemonadeLight : Matrix<LemonadeLight.Value> {
         interface Value : Filter.ParameterValue {
             val strength: Float
         }
@@ -1029,20 +1033,20 @@ interface VideoFilter<Value : Filter.ParameterValue> : Filter<Value> {
         interface Value : Filter.MotionBlur.Value
     }
 
-    interface MotionContour : VideoFilter<MotionContour.Value> {
+    interface MotionContour : Animated<MotionContour.Value> {
         interface Value : Filter.ParameterValue {
             val intensity: Int
             val sensitivity: Int
         }
     }
 
-    interface MotionDifference : VideoFilter<MotionDifference.Value> {
+    interface MotionDifference : Animated<MotionDifference.Value> {
         interface Value : Filter.ParameterValue {
             val strength: Int
         }
     }
 
-    interface MotionHeatmap : VideoFilter<MotionHeatmap.Value> {
+    interface MotionHeatmap : Animated<MotionHeatmap.Value> {
         interface Value : Filter.ParameterValue {
             val sensitivity: Int
             val trailMs: Int
@@ -1051,14 +1055,14 @@ interface VideoFilter<Value : Filter.ParameterValue> : Filter<Value> {
         }
     }
 
-    interface MotionSmear : VideoFilter<MotionSmear.Value> {
+    interface MotionSmear : Animated<MotionSmear.Value> {
         interface Value : Filter.ParameterValue {
             val strength: Int
             val distance: Int
         }
     }
 
-    interface MotionTrails : VideoFilter<MotionTrails.Value> {
+    interface MotionTrails : Animated<MotionTrails.Value> {
         interface Value : Filter.ParameterValue {
             val strength: Int
         }
@@ -1074,19 +1078,19 @@ interface VideoFilter<Value : Filter.ParameterValue> : Filter<Value> {
         interface Value : Filter.NativeStackBlur.Value
     }
 
-    interface Negative : VideoFilter<Negative.Value> {
+    interface Negative : Matrix<Negative.Value> {
         interface Value : Filter.ParameterValue {
             val strength: Float
         }
     }
 
-    interface NightMagic : VideoFilter<NightMagic.Value> {
+    interface NightMagic : Matrix<NightMagic.Value> {
         interface Value : Filter.ParameterValue {
             val strength: Float
         }
     }
 
-    interface NightVision : VideoFilter<NightVision.Value> {
+    interface NightVision : Matrix<NightVision.Value> {
         interface Value : Filter.ParameterValue {
             val strength: Float
         }
@@ -1124,7 +1128,7 @@ interface VideoFilter<Value : Filter.ParameterValue> : Filter<Value> {
         interface Value : Filter.Opening.Value
     }
 
-    interface OrangeHaze : VideoFilter<OrangeHaze.Value> {
+    interface OrangeHaze : Matrix<OrangeHaze.Value> {
         interface Value : Filter.ParameterValue {
             val strength: Float
         }
@@ -1140,7 +1144,7 @@ interface VideoFilter<Value : Filter.ParameterValue> : Filter<Value> {
         }
     }
 
-    interface Pastel : VideoFilter<Pastel.Value> {
+    interface Pastel : Matrix<Pastel.Value> {
         interface Value : Filter.ParameterValue {
             val strength: Float
         }
@@ -1167,7 +1171,7 @@ interface VideoFilter<Value : Filter.ParameterValue> : Filter<Value> {
         }
     }
 
-    interface PinkDream : VideoFilter<PinkDream.Value> {
+    interface PinkDream : Matrix<PinkDream.Value> {
         interface Value : Filter.ParameterValue {
             val strength: Float
         }
@@ -1195,7 +1199,7 @@ interface VideoFilter<Value : Filter.ParameterValue> : Filter<Value> {
         interface Value : Filter.PolarCoordinates.Value
     }
 
-    interface Polaroid : VideoFilter<Polaroid.Value> {
+    interface Polaroid : Matrix<Polaroid.Value> {
         interface Value : Filter.ParameterValue {
             val strength: Float
         }
@@ -1223,13 +1227,13 @@ interface VideoFilter<Value : Filter.ParameterValue> : Filter<Value> {
         interface Value : Filter.ProgressiveScaling.Value
     }
 
-    interface Protanopia : VideoFilter<Protanopia.Value> {
+    interface Protanopia : Matrix<Protanopia.Value> {
         interface Value : Filter.ParameterValue {
             val strength: Float
         }
     }
 
-    interface Protonomaly : VideoFilter<Protonomaly.Value> {
+    interface Protonomaly : Matrix<Protonomaly.Value> {
         interface Value : Filter.ParameterValue {
             val strength: Float
         }
@@ -1239,7 +1243,7 @@ interface VideoFilter<Value : Filter.ParameterValue> : Filter<Value> {
         interface Value : Filter.PulseGridPixelation.Value
     }
 
-    interface PurpleMist : VideoFilter<PurpleMist.Value> {
+    interface PurpleMist : Matrix<PurpleMist.Value> {
         interface Value : Filter.ParameterValue {
             val strength: Float
         }
@@ -1275,7 +1279,7 @@ interface VideoFilter<Value : Filter.ParameterValue> : Filter<Value> {
         }
     }
 
-    interface RainbowWorld : VideoFilter<RainbowWorld.Value> {
+    interface RainbowWorld : Matrix<RainbowWorld.Value> {
         interface Value : Filter.ParameterValue {
             val strength: Float
         }
@@ -1293,7 +1297,7 @@ interface VideoFilter<Value : Filter.ParameterValue> : Filter<Value> {
         interface Value : Filter.RandomKaleidoscopeGrid.Value
     }
 
-    interface RedSwirl : VideoFilter<RedSwirl.Value> {
+    interface RedSwirl : Matrix<RedSwirl.Value> {
         interface Value : Filter.ParameterValue {
             val strength: Float
         }
@@ -1329,7 +1333,7 @@ interface VideoFilter<Value : Filter.ParameterValue> : Filter<Value> {
         interface Value : Filter.Risograph.Value
     }
 
-    interface RollingShutter : VideoFilter<RollingShutter.Value> {
+    interface RollingShutter : Animated<RollingShutter.Value> {
         interface Value : Filter.ParameterValue {
             val strength: Int
             val angle: Int
@@ -1348,20 +1352,20 @@ interface VideoFilter<Value : Filter.ParameterValue> : Filter<Value> {
         interface Value : Filter.Saturation.Value
     }
 
-    interface Scanlines : VideoFilter<Scanlines.Value> {
+    interface Scanlines : Animated<Scanlines.Value> {
         interface Value : Filter.ParameterValue {
             val strength: Float
             val spacing: Int
         }
     }
 
-    interface Sepia : VideoFilter<Sepia.Value> {
+    interface Sepia : Matrix<Sepia.Value> {
         interface Value : Filter.ParameterValue {
             val strength: Float
         }
     }
 
-    interface ShadowTrails : VideoFilter<ShadowTrails.Value> {
+    interface ShadowTrails : Animated<ShadowTrails.Value> {
         interface Value : Filter.ParameterValue {
             val trailPersistence: Int
             val threshold: Int
@@ -1415,7 +1419,7 @@ interface VideoFilter<Value : Filter.ParameterValue> : Filter<Value> {
         interface Value : Filter.Sketch.Value
     }
 
-    interface SlitScan : VideoFilter<SlitScan.Value> {
+    interface SlitScan : Animated<SlitScan.Value> {
         interface Value : Filter.ParameterValue {
             val speed: Int
             val size: Int
@@ -1450,7 +1454,7 @@ interface VideoFilter<Value : Filter.ParameterValue> : Filter<Value> {
         interface Value : Filter.SoftEleganceVariant.Value
     }
 
-    interface SoftSpringLight : VideoFilter<SoftSpringLight.Value> {
+    interface SoftSpringLight : Matrix<SoftSpringLight.Value> {
         interface Value : Filter.ParameterValue {
             val strength: Float
         }
@@ -1460,13 +1464,13 @@ interface VideoFilter<Value : Filter.ParameterValue> : Filter<Value> {
         interface Value : Filter.Solarize.Value
     }
 
-    interface SpacePortal : VideoFilter<SpacePortal.Value> {
+    interface SpacePortal : Matrix<SpacePortal.Value> {
         interface Value : Filter.ParameterValue {
             val strength: Float
         }
     }
 
-    interface SpectralFire : VideoFilter<SpectralFire.Value> {
+    interface SpectralFire : Matrix<SpectralFire.Value> {
         interface Value : Filter.ParameterValue {
             val strength: Float
         }
@@ -1480,7 +1484,7 @@ interface VideoFilter<Value : Filter.ParameterValue> : Filter<Value> {
         interface Value : Filter.SphereLensDistortion.Value
     }
 
-    interface SpinFeedback : VideoFilter<SpinFeedback.Value> {
+    interface SpinFeedback : Animated<SpinFeedback.Value> {
         interface Value : Filter.ParameterValue {
             val trailPersistence: Int
             val angle: Int
@@ -1554,7 +1558,7 @@ interface VideoFilter<Value : Filter.ParameterValue> : Filter<Value> {
         interface Value : Filter.StreakExpand.Value
     }
 
-    interface Strobe : VideoFilter<Strobe.Value> {
+    interface Strobe : Animated<Strobe.Value> {
         interface Value : Filter.ParameterValue {
             val fps: Int
         }
@@ -1566,7 +1570,7 @@ interface VideoFilter<Value : Filter.ParameterValue> : Filter<Value> {
         }
     }
 
-    interface Sunrise : VideoFilter<Sunrise.Value> {
+    interface Sunrise : Matrix<Sunrise.Value> {
         interface Value : Filter.ParameterValue {
             val strength: Float
         }
@@ -1582,7 +1586,7 @@ interface VideoFilter<Value : Filter.ParameterValue> : Filter<Value> {
         }
     }
 
-    interface TemporalDenoise : VideoFilter<TemporalDenoise.Value> {
+    interface TemporalDenoise : Animated<TemporalDenoise.Value> {
         interface Value : Filter.ParameterValue {
             val strength: Float
             val sensitivity: Int
@@ -1617,13 +1621,13 @@ interface VideoFilter<Value : Filter.ParameterValue> : Filter<Value> {
         interface Value : Filter.TriTone.Value
     }
 
-    interface Tritanopia : VideoFilter<Tritanopia.Value> {
+    interface Tritanopia : Matrix<Tritanopia.Value> {
         interface Value : Filter.ParameterValue {
             val strength: Float
         }
     }
 
-    interface Tritonomaly : VideoFilter<Tritonomaly.Value> {
+    interface Tritonomaly : Matrix<Tritonomaly.Value> {
         interface Value : Filter.ParameterValue {
             val strength: Float
         }
@@ -1681,7 +1685,7 @@ interface VideoFilter<Value : Filter.ParameterValue> : Filter<Value> {
         interface Value : Filter.VerticalLinesDithering.Value
     }
 
-    interface Vhs : VideoFilter<Vhs.Value> {
+    interface Vhs : Animated<Vhs.Value> {
         interface Value : Filter.VHS.Value
     }
 
@@ -1693,7 +1697,7 @@ interface VideoFilter<Value : Filter.ParameterValue> : Filter<Value> {
         interface Value : Filter.Vignette.Value
     }
 
-    interface Vintage : VideoFilter<Vintage.Value> {
+    interface Vintage : Matrix<Vintage.Value> {
         interface Value : Filter.ParameterValue {
             val strength: Float
         }
@@ -1709,7 +1713,7 @@ interface VideoFilter<Value : Filter.ParameterValue> : Filter<Value> {
         interface Value : Filter.VortexPixelation.Value
     }
 
-    interface Warm : VideoFilter<Warm.Value> {
+    interface Warm : Matrix<Warm.Value> {
         interface Value : Filter.ParameterValue {
             val strength: Float
         }
@@ -1722,11 +1726,11 @@ interface VideoFilter<Value : Filter.ParameterValue> : Filter<Value> {
         }
     }
 
-    interface WaterDrop : VideoFilter<WaterDrop.Value> {
+    interface WaterDrop : Animated<WaterDrop.Value> {
         interface Value : Filter.WaterDrop.Value
     }
 
-    interface WaterReflection : VideoFilter<WaterReflection.Value> {
+    interface WaterReflection : Animated<WaterReflection.Value> {
         interface Value : Filter.ParameterValue {
             val height: Int
             val amplitude: Int
@@ -1741,7 +1745,7 @@ interface VideoFilter<Value : Filter.ParameterValue> : Filter<Value> {
         interface Value : Filter.WaveletDenoise.Value
     }
 
-    interface Waves : VideoFilter<Waves.Value> {
+    interface Waves : Animated<Waves.Value> {
         interface Value : Filter.ParameterValue {
             val amplitude: Int
             val frequency: Int
@@ -1772,10 +1776,12 @@ interface VideoFilter<Value : Filter.ParameterValue> : Filter<Value> {
         interface Value : Filter.ZoomBlur.Value
     }
 
-    interface ZoomFeedback : VideoFilter<ZoomFeedback.Value> {
+    interface ZoomFeedback : Animated<ZoomFeedback.Value> {
         interface Value : Filter.ParameterValue {
             val trailPersistence: Int
             val zoom: Int
         }
     }
 }
+
+internal val VideoFilter<*>.isAnimatedFilter: Boolean get() = this is VideoFilter.Animated<*>

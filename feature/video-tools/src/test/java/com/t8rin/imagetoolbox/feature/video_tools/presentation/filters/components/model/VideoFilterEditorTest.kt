@@ -59,7 +59,7 @@ class VideoFilterEditorTest {
             roundTo: Int = 2
         ) {
             val name = editor.serializationKey
-            val control = editor.parameters.controls.single()
+            val control = requireNotNull(editor.schema.parameters).controls.single()
             assertEquals(name, minimum..maximum, control.valueRange)
             assertEquals(name, roundTo, control.roundTo)
             assertEquals(name, default, requireNotNull(editor.singleNumber), 0f)

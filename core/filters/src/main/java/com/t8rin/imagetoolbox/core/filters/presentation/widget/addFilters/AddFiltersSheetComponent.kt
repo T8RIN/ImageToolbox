@@ -313,7 +313,7 @@ class AddFiltersSheetComponent @AssistedInject internal constructor(
     val shaderPresets = shaderPresetRepository.getPresets()
         .stateIn(
             scope = componentScope,
-            started = SharingStarted.Eagerly,
+            started = SharingStarted.Lazily,
             initialValue = emptyList()
         )
 

@@ -24,9 +24,11 @@ import com.t8rin.imagetoolbox.core.domain.model.IntegerSize
 import com.t8rin.imagetoolbox.core.filters.domain.model.TemplateFilter
 import com.t8rin.imagetoolbox.core.filters.presentation.model.UiFilter
 import com.t8rin.imagetoolbox.feature.filters.data.AndroidFilterProvider
+import com.t8rin.imagetoolbox.feature.video_tools.data.utils.serialization.VideoFilterSerialization
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilterValues
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.GeneratedVideoFilterCatalog
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.createUiVideoFilter
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
@@ -34,6 +36,8 @@ import org.junit.Test
 import kotlin.math.abs
 
 class VideoMorphologyTest {
+
+    private val serialization = VideoFilterSerialization(GeneratedVideoFilterCatalog)
 
     @Test
     fun smallKernelsKeepTheirShapeAfterTemplateRestore() = runBlocking(Dispatchers.Default) {
@@ -55,11 +59,11 @@ class VideoMorphologyTest {
 
         suspend fun checkKernel(width: Int, circle: Boolean) {
             val filters = kernels.map { [type, parameters] ->
-                GeneratedVideoFilterCatalog.create(type, parameters(width.toFloat(), circle))
+                createUiVideoFilter(type, parameters(width.toFloat(), circle))
             }
             val template = TemplateFilter("Small", filters)
-            val encoded = GeneratedVideoFilterCatalog.encodeTemplates(listOf(template))
-            val restored = GeneratedVideoFilterCatalog.decodeTemplates(encoded)
+            val encoded = serialization.encodeTemplates(listOf(template))
+            val restored = serialization.decodeTemplates(encoded)
             assertEquals(template.name, restored.single().name)
             val saved = restored.single().filters
             assertEquals(filters.size, saved.size)

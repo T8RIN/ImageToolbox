@@ -332,25 +332,21 @@ internal class FilterDefinitionGenerator(
         val dependencies = Dependencies(true, *sources.distinct().toTypedArray())
         val presentationPackage = if (isVideo) VIDEO_UI_PACKAGE else PRESENTATION_PACKAGE
         val registration = if (isVideo) "UiVideoFilterRegistration" else "UiFilterRegistration"
-        if (!isVideo) {
-            write(dependencies, MODEL_PACKAGE, "FilterRegistrations") {
-                appendLine("import $FILTER")
-                appendLine()
-                appendMappings(specs, "FilterRegistration", "FilterRegistration<*>") {
-                    appendRegistration(it)
-                }
+        val dataRegistration = if (isVideo) "VideoFilterRegistration" else "FilterRegistration"
+        val contract = if (isVideo) VIDEO_FILTER else FILTER
+        write(dependencies, specs.first().modelPackage, "${dataRegistration}s") {
+            appendLine("import $contract")
+            appendLine()
+            appendMappings(specs, dataRegistration, "$dataRegistration<*>") {
+                appendRegistration(it, dataRegistration)
             }
         }
         write(dependencies, presentationPackage, "${registration}s") {
+            appendLine("import $contract")
             if (isVideo) {
-                appendLine("import $VIDEO_FILTER")
-                appendLine("import $UI_PACKAGE.UiFilter.Group")
                 appendLine()
                 appendLine("internal const val VIDEO_FILTER_COUNT = ${specs.size}")
-            } else {
-                appendLine("import $FILTER")
-                appendLine("import $UI_PACKAGE.*")
-            }
+            } else appendLine("import $UI_PACKAGE.*")
             appendLine()
             appendMappings(specs.filter { it.uiName != null }, registration) {
                 appendUiRegistration(it, registration)
@@ -502,6 +498,7 @@ internal class FilterDefinitionGenerator(
             appendLine("import $PACKAGE.core.domain.model.ImageModel")
         }
         if (spec.hasGeneratedEditor) {
+            if (spec.isVideo) appendLine("import $UI_PACKAGE.FilterParameterEditor")
             appendLine("import androidx.compose.foundation.layout.Column")
             appendLine("import androidx.compose.foundation.layout.padding")
             appendLine("import androidx.compose.runtime.Composable")
@@ -521,15 +518,11 @@ internal class FilterDefinitionGenerator(
         }
         appendLine(" : $base<${spec.domainValueType}>(")
         appendLine("    schema = ${spec.name},")
-        if (spec.isVideo) {
-            val fields = if (spec.empty) "$MODEL_PACKAGE.structuredParameters {}"
-            else "${spec.name}.parameters"
-            appendLine("    parameters = $fields,")
-        }
         appendLine("""    serializationKey = "${spec.uiKey}",""")
         appendLine(if (spec.empty) "    value = ${spec.defaultValue}" else "    value = value")
         append("), ${spec.domain}")
-        if (spec.hasGeneratedEditor && !spec.isVideo) append(", FilterParameterEditor")
+        if (spec.hasGeneratedEditor) append(", FilterParameterEditor")
+        if (spec.isVideo && spec.customEditor) append(", VideoFilterParameterEditor")
         appendLine(" {")
         if (spec.hasGeneratedEditor) {
             appendLine("    init {")
@@ -539,10 +532,6 @@ internal class FilterDefinitionGenerator(
             appendLine()
         }
         appendLine("    override fun recreate(value: Any?): $name = ${spec.createUiFilter}")
-        if (spec.isVideo) {
-            appendLine()
-            appendLine("    override val transformation by lazy { ${spec.name}(value = value) }")
-        }
         if (spec.domain == "Filter.RawGmic") {
             appendLine()
             appendLine("    override var auxiliaryImages: List<ImageModel> by mutableStateOf(emptyList())")
@@ -600,25 +589,32 @@ internal class FilterDefinitionGenerator(
         }
     }
 
-    private fun Appendable.appendRegistration(spec: FilterSpec) {
-        appendLine("    FilterRegistration<${spec.name}>(")
+    private fun Appendable.appendRegistration(spec: FilterSpec, type: String) {
+        appendLine("    $type<${spec.name}>(")
         appendLine("        type = ${spec.domain}::class,")
         appendLine("        implementation = ${spec.name}::class,")
-        appendLine("""        transformationKey = "$MODEL_PACKAGE.${spec.name}",""")
+        appendLine("""        transformationKey = "${spec.modelPackage}.${spec.name}",""")
         if (spec.uiName != null) appendLine("""        storedKey = "${spec.uiKey}",""")
         if (spec.model != null) {
             appendLine("""        paramsKey = "${spec.model.name}",""")
             appendLine("        decodeParams = ${spec.codecType}::decode,")
-            appendLine("        readStoredParams = ${spec.codecType}::readStoredValue,")
-            appendLine("        encodeParams = { ${spec.typedValue("it")}?.let(${spec.name}.parameters::encode) },")
-            appendLine("        normalizeParams = { ${spec.typedValue("it")} },")
+            if (!spec.isVideo) {
+                appendLine("        readStoredParams = ${spec.codecType}::readStoredValue,")
+                appendLine("        normalizeParams = { ${spec.typedValue("it")} },")
+            }
+            val validate = if (spec.isVideo) "?.takeIf(${spec.name}.parameters::isValid)" else ""
+            appendLine("        encodeParams = { ${spec.typedValue("it")}$validate?.let(${spec.name}.parameters::encode) },")
             appendLine("        cacheParams = { ${spec.typedValue("it")}?.let(${spec.name}.parameters::cacheKey) },")
         }
         val callback = "onError = { error -> owner?.pushError(error) }"
         val args = if (spec.onError) ", $callback" else ""
-        val owner = if (spec.onError) "owner" else "_"
+        val owner = when {
+            spec.isVideo -> ""
+            spec.onError -> ", owner"
+            else -> ", _"
+        }
         val value = if (spec.empty) "_" else "value"
-        appendLine("        createTransformation = { $value, $owner ->")
+        appendLine("        createTransformation = { $value$owner ->")
         if (!spec.empty) appendLine("            val typed = ${spec.typedValue("value")}")
         if (spec.empty) {
             appendLine("            ${spec.name}(value = ${spec.defaultValue}$args)")
@@ -635,17 +631,7 @@ internal class FilterDefinitionGenerator(
         appendLine("    $type(")
         appendLine("        type = ${spec.domain}::class,")
         appendLine("""        key = "${spec.uiKey}",""")
-        if (spec.isVideo) {
-            val group = if (spec.group in customGroups) spec.group else "Group.${spec.group}"
-            appendLine("        group = $group,")
-            appendLine("        implementation = ${spec.modelPackage}.${spec.name}::class,")
-            if (spec.model != null) {
-                val parameters = "${spec.modelPackage}.${spec.name}.parameters"
-                appendLine("""        paramsKey = "${spec.model.name}",""")
-                appendLine("        decodeParams = ${spec.codecType}::decode,")
-                appendLine("        encodeParams = { ${spec.typedValue("it")}?.takeIf($parameters::isValid)?.let($parameters::encode) },")
-            }
-        } else appendLine("""        group = "${spec.group}",""")
+        appendLine("""        group = "${spec.group}",""")
         val parameter = if (spec.empty) "_" else "value"
         appendLine("        create = { $parameter -> ${spec.createUiFilter} }")
         appendLine("    ),")

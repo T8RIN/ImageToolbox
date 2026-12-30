@@ -24,7 +24,7 @@ import com.t8rin.imagetoolbox.core.filters.presentation.model.UiFilter
 import com.t8rin.imagetoolbox.feature.filters.data.AndroidFilterProvider
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.VideoFilterThumbnail
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter
-import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.GeneratedVideoFilterCatalog
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.createUiVideoFilter
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertTrue
@@ -78,7 +78,7 @@ class VideoDitheringTest {
             VideoFilter.BlueNoiseDithering::class
         )
         for (type in filters) {
-            val filter = GeneratedVideoFilterCatalog.create(type)
+            val filter = createUiVideoFilter(type)
             val photo = UiFilter.Group.Dithering.filters(canAddTemplates = true)
                 .single { it.title == filter.title }
                 .copy(filter.value)
@@ -86,7 +86,7 @@ class VideoDitheringTest {
                 input = source(),
                 size = size
             )
-            val actual = VideoFilterThumbnail(filter.transformation).transform(
+            val actual = VideoFilterThumbnail(filter).transform(
                 input = source(),
                 size = size
             )

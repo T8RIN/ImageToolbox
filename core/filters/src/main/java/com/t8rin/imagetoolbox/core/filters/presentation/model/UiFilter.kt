@@ -85,7 +85,7 @@ abstract class UiFilter<T : Any> protected constructor(
         }
     }
 
-    fun newInstance(): UiFilter<T> = recreate(null).also {
+    open fun newInstance(): UiFilter<T> = recreate(null).also {
         if (value is Filter.EmptyValue) it.isVisible = isVisible
     }
 
@@ -93,17 +93,14 @@ abstract class UiFilter<T : Any> protected constructor(
         val icon: ImageVector,
         val title: Int,
         data: List<UiFilter<*>> = emptyList(),
-        group: String? = null
+        val group: String? = null
     ) {
         operator fun component1() = icon
         operator fun component2() = title
 
         internal val filters: List<UiFilter<*>> by lazy {
             val generated = group?.let(filterCatalog::filters).orEmpty()
-            (data + generated)
-                .map { it to getString(it.title) }
-                .sortedBy { it.second }
-                .map { it.first }
+            (data + generated).sortedByTitle()
         }
 
         private val filtersForTemplateCreation: List<UiFilter<*>> by lazy {
@@ -115,8 +112,9 @@ abstract class UiFilter<T : Any> protected constructor(
 
         abstract class Custom(
             icon: ImageVector,
-            title: Int
-        ) : Group(icon = icon, title = title)
+            title: Int,
+            group: String
+        ) : Group(icon = icon, title = title, group = group)
 
         data object Template : Group(
             icon = Icons.Rounded.Extension,
@@ -286,3 +284,8 @@ fun Filter<*>.toUiFilter(
         uiFilter.auxiliaryImages = auxiliaryImages
     }
 }
+
+fun <T : UiFilter<*>> List<T>.sortedByTitle(): List<T> =
+    map { it to getString(it.title) }
+        .sortedBy { it.second }
+        .map { it.first }

@@ -54,6 +54,7 @@ import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.Sat
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.ThresholdFilter
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.VibranceFilter
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.previewEffects
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.transformation
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.visualEffects
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.MatrixFilter
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter
@@ -114,7 +115,8 @@ class VideoFilterShaderInstrumentedTest {
                             assertEquals(168.0, red().toDouble(), 1.0)
                         }
                         if (editor.singleNumber != null) {
-                            val range = editor.parameters.controls.single().valueRange
+                            val range = requireNotNull(editor.schema.parameters)
+                                .controls.single().valueRange
                             filter = editor.copy(
                                 editor.withSingleNumber(range.endInclusive)
                             ).transformation

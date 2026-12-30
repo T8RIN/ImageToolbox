@@ -43,6 +43,7 @@ import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.t8rin.imagetoolbox.core.domain.model.ImageModel
+import com.t8rin.imagetoolbox.core.filters.domain.model.Filter
 import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.Close
@@ -63,7 +64,7 @@ import com.t8rin.imagetoolbox.core.ui.widget.image.imageStickyHeader
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.container
 import com.t8rin.imagetoolbox.core.ui.widget.text.marquee
 import com.t8rin.imagetoolbox.core.ui.widget.utils.rememberAvailableHeight
-import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.isAnimatedFilter
+import com.t8rin.imagetoolbox.feature.video_tools.domain.model.isAnimatedFilter
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.preview.PlaybackControls
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.preview.VideoPlayback
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.preview.VideoPreview
@@ -105,7 +106,7 @@ internal fun VideoFilterPreviewSheet(
     }
     val compositionKey = component.params.compositionKey
     val previousKey = rememberPrevious(compositionKey)
-    val temporal = filters.any { it.isVisible && it.transformation.isAnimatedFilter }
+    val temporal = filters.any { it.isVisible && it.isAnimatedFilter }
     DisposableEffect(visible, playback, temporal) {
         if (playback != null && position != null) {
             val range = component.params.range
@@ -169,6 +170,8 @@ internal fun VideoFilterPreviewSheet(
                 .navigationBarsPadding()
                 .padding(bottom = 16.dp)
         ) {
+            val single = filters.singleOrNull()
+            if (single?.value is Filter.EmptyValue && single.isVisible) return@VideoFilterPreviewContent
             filters.forEachIndexed { index, filter ->
                 key(index, filter::class) {
                     VideoFilterItem(

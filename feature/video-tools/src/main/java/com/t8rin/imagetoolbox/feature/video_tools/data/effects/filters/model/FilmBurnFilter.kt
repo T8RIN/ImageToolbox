@@ -33,7 +33,6 @@ internal class FilmBurnFilter(
     override val value: Value
 ) : ShaderEffectFilter(
     uniforms = parameters.uniforms(value),
-    animated = true,
     shader = """
         float t = seconds * 1.4;
         float y = screenUV.y;

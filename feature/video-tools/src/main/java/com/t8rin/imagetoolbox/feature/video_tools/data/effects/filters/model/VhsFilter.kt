@@ -34,7 +34,6 @@ internal class VhsFilter(
     override val value: Value
 ) : ShaderEffectFilter(
     uniforms = parameters.uniforms(value),
-    animated = true,
     shader = """
         float t = seconds + seed;
         float line = floor(gl_FragCoord.y * 0.5);

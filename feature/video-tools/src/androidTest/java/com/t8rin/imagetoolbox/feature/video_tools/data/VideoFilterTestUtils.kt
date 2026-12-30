@@ -35,8 +35,16 @@ import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams.Filte
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoPreviewFrame
 import org.junit.Assert.assertArrayEquals
 import java.nio.ByteBuffer
+import java.util.concurrent.FutureTask
+import kotlin.concurrent.thread
 
 internal fun render(block: (Int) -> Unit) {
+    val frame = FutureTask { runCatching { renderFrame(block) } }
+    thread(block = frame::run)
+    frame.get().getOrThrow()
+}
+
+private fun renderFrame(block: (Int) -> Unit) {
     val display = GlUtil.getDefaultEglDisplay()
     val context = GlUtil.createEglContext(display)
     val surface = GlUtil.createFocusedPlaceholderEglSurface(context, display)
@@ -50,6 +58,7 @@ internal fun render(block: (Int) -> Unit) {
         GlUtil.deleteFbo(target)
         GlUtil.deleteTexture(output)
         GlUtil.deleteTexture(input)
+        GlUtil.checkGlError()
     } finally {
         GlUtil.destroyEglSurface(display, surface)
         GlUtil.destroyEglContext(display, context)

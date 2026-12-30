@@ -21,12 +21,17 @@ import android.graphics.Bitmap
 import androidx.annotation.OptIn
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.transformer.Composition
+import com.t8rin.imagetoolbox.feature.video_tools.data.AndroidVideoFilterParamsInteractor
 import com.t8rin.imagetoolbox.feature.video_tools.data.AndroidVideoFilterProvider
 import com.t8rin.imagetoolbox.feature.video_tools.data.AndroidVideoManager
+import com.t8rin.imagetoolbox.feature.video_tools.domain.VideoFilterFactory
+import com.t8rin.imagetoolbox.feature.video_tools.domain.VideoFilterParamsInteractor
 import com.t8rin.imagetoolbox.feature.video_tools.domain.VideoFilterProvider
 import com.t8rin.imagetoolbox.feature.video_tools.domain.VideoManager
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.GeneratedVideoFilterCatalog
 import dagger.Binds
 import dagger.Module
+import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import java.io.File
@@ -37,6 +42,13 @@ import javax.inject.Singleton
 @InstallIn(SingletonComponent::class)
 internal interface VideoToolsModule {
 
+    @Singleton
+    @Binds
+    fun provideVideoFilterParamsInteractor(
+        interactor: AndroidVideoFilterParamsInteractor
+    ): VideoFilterParamsInteractor
+
+    @Singleton
     @Binds
     fun provideVideoFilterProvider(
         provider: AndroidVideoFilterProvider
@@ -48,4 +60,9 @@ internal interface VideoToolsModule {
         manager: AndroidVideoManager
     ): VideoManager<Bitmap, Composition, File>
 
+    companion object {
+        @Singleton
+        @Provides
+        fun videoFilterFactory(): VideoFilterFactory = GeneratedVideoFilterCatalog
+    }
 }

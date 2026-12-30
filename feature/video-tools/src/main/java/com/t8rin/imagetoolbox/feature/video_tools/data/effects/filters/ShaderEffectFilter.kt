@@ -36,15 +36,11 @@ internal val VideoFilter<*>.history: History
 
 internal val VideoFilter<*>.needsHistory: Boolean get() = history != History.None
 
-internal val VideoFilter<*>.isAnimatedFilter: Boolean
-    get() = this is VideoFilter.MotionHeatmap || this is ShaderEffectFilter && animated
-
 internal abstract class ShaderEffectFilter(
     private val uniforms: List<ShaderUniform>,
     private val shader: String,
     private val functions: String = "",
     val history: History = History.None,
-    val animated: Boolean = history != History.None,
     val pattern: (() -> Bitmap)? = null
 ) : GPUFilterTransformation() {
 

@@ -33,7 +33,6 @@ internal class WaterDropFilter(
     override val value: Value
 ) : ShaderEffectFilter(
     uniforms = parameters.uniforms(value),
-    animated = true,
     shader = """
         vec2 center = vec2(centreX, centreY);
         vec2 p = screenUV - center;

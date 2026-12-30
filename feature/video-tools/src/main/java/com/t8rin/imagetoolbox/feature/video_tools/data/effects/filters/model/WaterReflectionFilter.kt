@@ -33,7 +33,6 @@ internal class WaterReflectionFilter(
     override val value: Value
 ) : ShaderEffectFilter(
     uniforms = parameters.uniforms(value),
-    animated = true,
     shader = """
         float waterline = 1.0 - height * 0.01;
         if (screenUV.y > waterline) {

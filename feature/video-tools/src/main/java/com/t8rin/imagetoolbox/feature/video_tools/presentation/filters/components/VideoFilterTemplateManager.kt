@@ -25,30 +25,31 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.t8rin.imagetoolbox.core.filters.domain.model.TemplateFilter
 import com.t8rin.imagetoolbox.core.filters.presentation.widget.FilterTemplateManagerContent
-import com.t8rin.imagetoolbox.feature.video_tools.data.canExportTemplate
+import com.t8rin.imagetoolbox.feature.video_tools.domain.canExportTemplate
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.screenLogic.FiltersVideoToolComponent
 
 @Composable
 internal fun VideoFilterTemplateManager(
     component: FiltersVideoToolComponent
 ) {
-    val templates by component.templatesFlow.collectAsStateWithLifecycle()
+    val sheet = component.addFiltersSheetComponent
+    val templates by sheet.templatesFlow.collectAsStateWithLifecycle()
     var infoName by rememberSaveable { mutableStateOf<String?>(null) }
 
     FilterTemplateManagerContent(
         templates = templates,
-        isLoading = component.isImageLoading && !component.creatingTemplate,
+        isLoading = sheet.isTemplatesLoading || component.isImageLoading && !component.creatingTemplate,
         onGoBack = component::hideTemplateManager,
         onCreate = { component.createTemplate() },
         onInfo = { infoName = it.name },
-        onDuplicate = component::duplicateTemplateFilter,
-        onImport = component::importTemplates,
-        onExport = component::exportTemplates,
-        onShare = component::shareTemplates,
-        onDelete = component::removeTemplateFilters,
-        onRequestFilterMapping = component::filterToTransformation,
+        onDuplicate = sheet::duplicateTemplateFilter,
+        onImport = sheet::importTemplateFilters,
+        onExport = sheet::exportTemplateFilters,
+        onShare = sheet::shareTemplateFilters,
+        onDelete = sheet::removeTemplateFilters,
+        onRequestFilterMapping = sheet::filterToTransformation,
         canExport = { it.canExportTemplate },
-        exportFilename = component::templateFilename
+        exportFilename = sheet::templateFilename
     )
 
     val info = infoName?.let { name -> templates.find { it.name == name } }

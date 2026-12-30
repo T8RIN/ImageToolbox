@@ -33,7 +33,6 @@ internal class GateWeaveFilter(
     override val value: Value
 ) : ShaderEffectFilter(
     uniforms = parameters.uniforms(value),
-    animated = true,
     shader = """
         float t = floor(seconds * frequency) + 1.0;
         vec3 jitter = fract(sin(t * vec3(12.9898, 72.19, 96.31)) * 43758.5453) - 0.5;

@@ -80,7 +80,7 @@ import com.t8rin.imagetoolbox.core.ui.widget.utils.rememberRetainedLazyListState
 internal fun <T : UiFilter<*>> OtherContent(
     component: AddFiltersSheetComponent,
     currentGroup: UiFilter.Group,
-    isVideo: Boolean,
+    listStateKey: String,
     filters: List<T>,
     filterItem: @Composable (T, Shape, Modifier) -> Unit
 ) {
@@ -92,19 +92,17 @@ internal fun <T : UiFilter<*>> OtherContent(
     }
 
     LazyColumn(
-        state = rememberRetainedLazyListState(
-            key = if (isVideo) "videoFilters$currentGroup" else "sheet$currentGroup"
-        ),
+        state = rememberRetainedLazyListState("$listStateKey$currentGroup"),
         verticalArrangement = Arrangement.spacedBy(4.dp),
         contentPadding = PaddingValues(16.dp),
         flingBehavior = enhancedFlingBehavior()
     ) {
         if (currentGroup is UiFilter.Group.Simple) simpleAdditionalSection(component)
-        if (!isVideo && currentGroup is UiFilter.Group.LUT) lutAdditionalSection(component)
+        if (currentGroup is UiFilter.Group.LUT) lutAdditionalSection(component)
 
         itemsIndexed(
             items = filters,
-            key = { _, filter -> if (isVideo) filter.serializationKey else filter.hashCode() }
+            key = { _, filter -> filter.serializationKey }
         ) { index, filter ->
             filterItem(
                 filter,

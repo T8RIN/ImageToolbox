@@ -33,7 +33,6 @@ internal class ScanlinesFilter(
     override val value: Value
 ) : ShaderEffectFilter(
     uniforms = parameters.uniforms(value),
-    animated = true,
     shader = """
         float phase = 6.283185 * (gl_FragCoord.y / spacing - seconds);
         color *= 1.0 - (0.5 + 0.5 * sin(phase)) * strength;

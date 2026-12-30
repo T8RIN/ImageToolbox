@@ -30,7 +30,7 @@ import com.t8rin.imagetoolbox.core.domain.model.ImageModel
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.GPUFilterTransformation
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.VideoFilterBatchProgram
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.gpuEffect
-import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.isAnimatedFilter
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.GeneratedVideoFilterRegistry
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.LUT512x512Filter
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.needsHistory
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.MatrixFilter
@@ -40,8 +40,8 @@ import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoPreviewFrame
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.contains
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.copy
+import com.t8rin.imagetoolbox.feature.video_tools.domain.model.isAnimatedFilter
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.resolve
-import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.UiVideoFilter
 import kotlin.math.roundToInt
 
 internal fun VideoParams.Filters.filterEffects(
@@ -127,7 +127,7 @@ internal fun VideoParams.Filters.filterEffects(
 }
 
 internal val VideoFilter<*>.transformation: VideoFilter<*>
-    get() = if (this is UiVideoFilter<*>) transformation else this
+    get() = GeneratedVideoFilterRegistry.transform(this)
 
 private fun VideoParams.Filters.transformation(filter: VideoFilter<*>): VideoFilter<*> {
     if (filter !is VideoFilter.LUT512x512) return filter.transformation

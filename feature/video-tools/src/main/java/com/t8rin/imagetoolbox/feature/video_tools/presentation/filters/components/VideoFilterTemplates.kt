@@ -35,14 +35,15 @@ internal fun VideoFilterTemplates(
     showImages: Boolean,
     onDismiss: () -> Unit
 ) {
-    val templateFilters by component.templatesFlow.collectAsStateWithLifecycle()
+    val sheet = component.addFiltersSheetComponent
+    val templateFilters by sheet.templatesFlow.collectAsStateWithLifecycle()
 
     FilterTemplatesList(
         templateFilters = templateFilters,
         addingGroup = {
             FilterTemplateAddingGroup(
-                onAddTemplateFilterFromString = component::importTemplate,
-                onAddTemplateFilterFromUri = component::importTemplateFile,
+                onAddTemplateFilterFromString = sheet::addTemplateFilterFromString,
+                onAddTemplateFilterFromUri = sheet::addTemplateFilterFromUri,
                 onCreate = {
                     onDismiss()
                     component.createTemplate(emptyList())
@@ -59,7 +60,7 @@ internal fun VideoFilterTemplates(
             },
             onLongClick = { component.previewTemplate(template) },
             onInfoClick = { showInfo = true },
-            onRequestFilterMapping = component::filterToTransformation,
+            onRequestFilterMapping = sheet::filterToTransformation,
             showPreviewImage = showImages,
             shape = shape,
             modifier = Modifier.animateItem()

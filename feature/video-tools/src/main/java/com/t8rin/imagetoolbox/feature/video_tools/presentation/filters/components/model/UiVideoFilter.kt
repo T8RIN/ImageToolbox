@@ -17,80 +17,51 @@
 
 package com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model
 
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import com.t8rin.imagetoolbox.core.filters.domain.model.Filter
-import com.t8rin.imagetoolbox.core.filters.presentation.model.FilterParameterEditor
 import com.t8rin.imagetoolbox.core.filters.presentation.model.UiFilter
-import com.t8rin.imagetoolbox.core.filters.presentation.model.createUiFilter
-import com.t8rin.imagetoolbox.core.filters.presentation.widget.filterItem.DistortPerspectiveParamsItem
-import com.t8rin.imagetoolbox.core.filters.presentation.widget.filterItem.ToneCurvesParamsItem
-import com.t8rin.imagetoolbox.core.utils.getString
-import com.t8rin.imagetoolbox.feature.filters.data.model.StructuredParameters
+import com.t8rin.imagetoolbox.core.filters.presentation.model.sortedByTitle
+import com.t8rin.imagetoolbox.core.ksp.annotations.FilterGroups
+import com.t8rin.imagetoolbox.core.resources.Icons
+import com.t8rin.imagetoolbox.core.resources.R
+import com.t8rin.imagetoolbox.core.resources.icons.MotionPhotosAuto
+import com.t8rin.imagetoolbox.core.resources.icons.Movie
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter
-import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.HeatmapParamsItem
 
 internal abstract class UiVideoFilter<T : Filter.ParameterValue>(
     schema: Filter.Schema<T>,
-    val parameters: StructuredParameters<T>,
     serializationKey: String,
     value: T
 ) : UiFilter<T>(
     schema = schema,
     serializationKey = serializationKey,
     value = value
-), VideoFilter<T>, FilterParameterEditor {
-
-    abstract val transformation: VideoFilter<T>
+), VideoFilter<T> {
 
     abstract override fun recreate(value: Any?): UiVideoFilter<T>
 
-    override fun copy(value: Any): UiVideoFilter<T> = recreate(value).also {
-        it.isVisible = isVisible
-    }
+    override fun copy(value: Any): UiVideoFilter<T> = super.copy(value) as UiVideoFilter<T>
 
-    @Composable
-    override fun ParamsItem(
-        onFilterChange: (Any) -> Unit,
-        previewOnly: Boolean
-    ) {
-        when (val params = value) {
-            is VideoFilter.MotionHeatmap.Value -> HeatmapParamsItem(
-                params = params,
-                onValueChange = onFilterChange,
-                previewOnly = previewOnly
-            )
+    override fun newInstance(): UiVideoFilter<T> = super.newInstance() as UiVideoFilter<T>
 
-            is VideoFilter.ToneCurves.Value -> ToneCurvesParamsItem(
-                value = params,
-                onFilterChange = onFilterChange,
-                previewOnly = previewOnly
-            )
+    data object Cinema : Group.Custom(
+        icon = Icons.Rounded.Movie,
+        title = R.string.video_filter_cinema,
+        group = FilterGroups.CINEMA
+    )
 
-            is VideoFilter.DistortPerspective.Value -> DistortPerspectiveParamsItem(
-                value = params,
-                filter = remember {
-                    createUiFilter(Filter.DistortPerspective::class)
-                },
-                onFilterChange = onFilterChange,
-                previewOnly = previewOnly
-            )
-        }
-    }
+    data object Temporal : Group.Custom(
+        icon = Icons.Rounded.MotionPhotosAuto,
+        title = R.string.video_filter_temporal,
+        group = FilterGroups.TEMPORAL
+    )
 
     companion object {
         val groups by lazy {
-            val grouped = GeneratedVideoFilterCatalog.registrations
-                .groupBy({ it.group }) { it.create(null) }
-
             (UiFilter.groups + Cinema + Temporal)
-                .filter(grouped::containsKey)
                 .associateWith { group ->
-                    grouped.getValue(group)
-                        .map { it to getString(it.title) }
-                        .sortedBy { it.second }
-                        .map { it.first }
+                    GeneratedVideoFilterCatalog.filters(requireNotNull(group.group)).sortedByTitle()
                 }
+                .filterValues { it.isNotEmpty() }
         }
     }
 }

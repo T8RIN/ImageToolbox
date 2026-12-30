@@ -33,7 +33,6 @@ internal class GlitchFilter(
     override val value: Value
 ) : ShaderEffectFilter(
     uniforms = parameters.uniforms(value),
-    animated = true,
     shader = """
         float t = floor(seconds * 10.0) + seed;
         float row = floor(screenUV.y * (4.0 + repeatCount * 2.0));

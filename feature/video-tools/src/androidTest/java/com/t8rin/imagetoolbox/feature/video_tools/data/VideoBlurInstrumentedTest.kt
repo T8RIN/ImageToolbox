@@ -41,7 +41,7 @@ import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoInfo
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams.Filters
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoPreviewFrame
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoRange
-import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.GeneratedVideoFilterCatalog
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.createUiVideoFilter
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertArrayEquals
@@ -314,7 +314,7 @@ class VideoBlurInstrumentedTest {
                     val dot = if (type == VideoFilter.Dilation::class) 255 else 0
                     val pattern = IntArray(32 * 32) { 255 - dot }
                     pattern[16 * 32 + 16] = dot
-                    var params = Filters(listOf(GeneratedVideoFilterCatalog.create(type)))
+                    var params = Filters(listOf(createUiVideoFilter(type)))
                     val preview = params.previewEffects(
                         info = info,
                         frame = { VideoPreviewFrame(params) }
@@ -334,7 +334,7 @@ class VideoBlurInstrumentedTest {
                                             useCircleKernel = circle
                                         )
                                     }
-                                    params = Filters(listOf(GeneratedVideoFilterCatalog.create(type, kernel)))
+                                    params = Filters(listOf(createUiVideoFilter(type, kernel)))
                                     val output = drawPattern(
                                         input = input,
                                         frame = pattern,

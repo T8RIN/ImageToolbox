@@ -24,8 +24,9 @@ import com.t8rin.imagetoolbox.core.utils.createZip
 import com.t8rin.imagetoolbox.core.utils.getString
 import com.t8rin.imagetoolbox.core.utils.putEntry
 import com.t8rin.imagetoolbox.feature.filters.data.utils.serialization.archiveEntryName
-import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter
-import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.GeneratedVideoFilterCatalog
+import com.t8rin.imagetoolbox.feature.video_tools.data.utils.serialization.VideoFilterSerialization
+import com.t8rin.imagetoolbox.feature.video_tools.domain.canExportTemplate
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import java.io.ByteArrayOutputStream
@@ -35,10 +36,7 @@ import java.util.zip.ZipInputStream
 
 private const val MAX_TEMPLATES_SIZE = 2 * 1024 * 1024
 
-internal val TemplateFilter.canExportTemplate: Boolean
-    get() = filters.none { it is VideoFilter.ChromaKey && it.value.background.uri.isNotEmpty() }
-
-internal fun writeVideoFilterTemplates(
+internal fun VideoFilterSerialization.writeVideoFilterTemplates(
     templates: List<TemplateFilter>,
     output: OutputStream
 ) {
@@ -46,8 +44,7 @@ internal fun writeVideoFilterTemplates(
     output.createZip { zip ->
         var size = 0
         templates.forEachIndexed { index, template ->
-            val content =
-                GeneratedVideoFilterCatalog.encodeTemplateFilter(template).encodeToByteArray()
+            val content = encodeTemplateFilter(template).encodeToByteArray()
             size += content.size
             require(size <= MAX_TEMPLATES_SIZE) { getString(R.string.file_is_too_large) }
             zip.putEntry(
@@ -58,7 +55,7 @@ internal fun writeVideoFilterTemplates(
     }
 }
 
-internal suspend fun readVideoFilterTemplates(
+internal suspend fun VideoFilterSerialization.readVideoFilterTemplates(
     input: InputStream
 ): List<TemplateFilter> = ZipInputStream(input.buffered()).use { zip ->
     val templates = mutableListOf<TemplateFilter>()
@@ -69,7 +66,7 @@ internal suspend fun readVideoFilterTemplates(
         require(entry.name.endsWith(".$TEMPLATE_EXT"))
         val content = zip.readTemplateContent(remaining)
         remaining -= content.size
-        templates.add(GeneratedVideoFilterCatalog.decodeTemplateFilter(content.decodeToString()))
+        templates.add(decodeTemplateFilter(content.decodeToString()))
     }
     require(templates.isNotEmpty())
     templates
@@ -77,7 +74,7 @@ internal suspend fun readVideoFilterTemplates(
 
 internal suspend fun InputStream.readTemplateContent(
     limit: Int = MAX_TEMPLATES_SIZE
-): ByteArray {
+): ByteArray = coroutineScope {
     val output = ByteArrayOutputStream()
     val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
     val context = currentCoroutineContext()
@@ -88,5 +85,5 @@ internal suspend fun InputStream.readTemplateContent(
         require(output.size() + count <= limit) { getString(R.string.file_is_too_large) }
         output.write(buffer, 0, count)
     }
-    return output.toByteArray()
+    return@coroutineScope output.toByteArray()
 }

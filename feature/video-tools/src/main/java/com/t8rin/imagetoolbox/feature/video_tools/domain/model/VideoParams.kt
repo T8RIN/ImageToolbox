@@ -20,7 +20,6 @@ package com.t8rin.imagetoolbox.feature.video_tools.domain.model
 import com.t8rin.imagetoolbox.core.domain.model.DomainAspectRatio
 import com.t8rin.imagetoolbox.core.settings.domain.model.FontType
 import com.t8rin.imagetoolbox.core.settings.domain.model.MarkupLayerOutline
-import com.t8rin.imagetoolbox.feature.video_tools.data.effects.transformation
 import com.t8rin.imagetoolbox.feature.watermarking.domain.WatermarkParams
 import kotlin.math.ceil
 import kotlin.math.roundToInt
@@ -96,10 +95,10 @@ sealed class VideoParams(
         override val multiVideo get() = backgroundIndex >= 0
         override val usesPlaybackPosition get() = true
         override val compositionKey = filters.mapIndexed { index, filter ->
-            when {
-                filter.transformation is MatrixFilter -> MatrixFilter::class
-                filter is VideoFilter.CubeLut -> luts[filter.value.file.uri]
-                filter is VideoFilter.ChromaKey && index == backgroundIndex -> background to filter.value.crop
+            when (filter) {
+                is VideoFilter.Matrix<*> -> VideoFilter.Matrix::class
+                is VideoFilter.CubeLut -> luts[filter.value.file.uri]
+                is VideoFilter.ChromaKey if index == backgroundIndex -> background to filter.value.crop
                 else -> filter::class
             }
         }

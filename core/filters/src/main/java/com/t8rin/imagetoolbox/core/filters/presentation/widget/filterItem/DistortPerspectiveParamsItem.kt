@@ -53,6 +53,27 @@ fun DistortPerspectiveParamsItem(
     filter: Filter<Value>,
     onFilterChange: (value: Value) -> Unit,
     previewOnly: Boolean
+) = DistortPerspectiveParamsItem(
+    value = value,
+    topLeft = filter.parameterInfo(Value::topLeft),
+    topRight = filter.parameterInfo(Value::topRight),
+    bottomLeft = filter.parameterInfo(Value::bottomLeft),
+    bottomRight = filter.parameterInfo(Value::bottomRight),
+    clip = filter.parameterInfo(Value::clip),
+    onFilterChange = onFilterChange,
+    previewOnly = previewOnly
+)
+
+@Composable
+fun DistortPerspectiveParamsItem(
+    value: Value,
+    topLeft: FilterParam,
+    topRight: FilterParam,
+    bottomLeft: FilterParam,
+    bottomRight: FilterParam,
+    clip: FilterParam,
+    onFilterChange: (value: Value) -> Unit,
+    previewOnly: Boolean
 ) {
     Column(
         modifier = Modifier.padding(8.dp),
@@ -60,30 +81,30 @@ fun DistortPerspectiveParamsItem(
     ) {
         PerspectivePointFields(
             value = value.topLeft,
-            info = filter.parameterInfo(Value::topLeft),
+            info = topLeft,
             enabled = !previewOnly,
             onValueChange = { onFilterChange(value.copy(topLeft = it)) }
         )
         PerspectivePointFields(
             value = value.topRight,
-            info = filter.parameterInfo(Value::topRight),
+            info = topRight,
             enabled = !previewOnly,
             onValueChange = { onFilterChange(value.copy(topRight = it)) }
         )
         PerspectivePointFields(
             value = value.bottomLeft,
-            info = filter.parameterInfo(Value::bottomLeft),
+            info = bottomLeft,
             enabled = !previewOnly,
             onValueChange = { onFilterChange(value.copy(bottomLeft = it)) }
         )
         PerspectivePointFields(
             value = value.bottomRight,
-            info = filter.parameterInfo(Value::bottomRight),
+            info = bottomRight,
             enabled = !previewOnly,
             onValueChange = { onFilterChange(value.copy(bottomRight = it)) }
         )
         PreferenceRowSwitch(
-            title = stringResource(filter.parameterInfo(Value::clip).title!!),
+            title = stringResource(clip.title!!),
             checked = value.clip,
             onClick = { onFilterChange(value.copy(clip = it)) },
             modifier = Modifier.padding(

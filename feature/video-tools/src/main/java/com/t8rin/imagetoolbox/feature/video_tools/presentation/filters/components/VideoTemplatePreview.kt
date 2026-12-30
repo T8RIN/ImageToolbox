@@ -50,7 +50,6 @@ import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.only
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.shimmer
 import com.t8rin.imagetoolbox.core.utils.appContext
-import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.toUiFilter
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.screenLogic.FiltersVideoToolComponent
 
 @Composable
@@ -68,7 +67,7 @@ internal fun VideoTemplatePreview(
         scale = Scale.FIT,
         transformations = {
             filters.filter { it.isVisible }
-                .map { component.filterToTransformation(it.toUiFilter()) }
+                .map(component.addFiltersSheetComponent::filterToTransformation)
         }
     )
     var loading by remember(request) { mutableStateOf(true) }

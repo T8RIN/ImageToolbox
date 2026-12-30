@@ -189,8 +189,7 @@ fun <T : UiFilter<*>> FilterPickerSheet(
     onRequestFilterMapping: (UiFilter<*>) -> Transformation,
     onFilterPicked: (T) -> Unit,
     onCubeLutPicked: (UiFilter<Filter.CubeLut.Value>) -> Unit,
-    isVideo: Boolean = false,
-    isCubeLut: (T) -> Boolean = { it is Filter.CubeLut },
+    listStateKey: String = "sheet",
     templates: @Composable (showPreviewImages: Boolean) -> Unit
 ) {
     val favoriteFilterKeys = remember(favoriteFilters) {
@@ -267,7 +266,7 @@ fun <T : UiFilter<*>> FilterPickerSheet(
             canOpenPreview = canOpenPreview,
             showPreviewImage = showImages,
             isInFavorite = filter.serializationKey in favoriteFilterKeys,
-            isCubeLut = (isVideo || !isSearching) && isCubeLut(filter),
+            isCubeLut = !isSearching && filter.value is Filter.CubeLut.Value,
             onOpenPreview = {
                 if (isSearching) focusManager.clearFocus()
                 onOpenPreview(filter)
@@ -373,9 +372,7 @@ fun <T : UiFilter<*>> FilterPickerSheet(
                     ) { isNotEmpty ->
                         if (isNotEmpty) {
                             LazyColumn(
-                                state = rememberRetainedLazyListState(
-                                    key = if (isVideo) "videoFilters" else "sheet"
-                                ),
+                                state = rememberRetainedLazyListState(listStateKey),
                                 verticalArrangement = Arrangement.spacedBy(4.dp),
                                 modifier = Modifier.animateContentSizeNoClip(),
                                 contentPadding = PaddingValues(16.dp),
@@ -383,7 +380,7 @@ fun <T : UiFilter<*>> FilterPickerSheet(
                             ) {
                                 itemsIndexed(
                                     items = filtersForSearch,
-                                    key = { _, f -> f.hashCode() }
+                                    key = { _, filter -> filter.serializationKey }
                                 ) { index, filter ->
                                     FilterEntry(
                                         filter = filter,
@@ -453,7 +450,7 @@ fun <T : UiFilter<*>> FilterPickerSheet(
                             else -> OtherContent(
                                 component = component,
                                 currentGroup = group,
-                                isVideo = isVideo,
+                                listStateKey = listStateKey,
                                 filters = if (group is UiFilter.Group.Recent) recentFilters
                                 else groups.getValue(group)
                             ) { filter, shape, modifier ->

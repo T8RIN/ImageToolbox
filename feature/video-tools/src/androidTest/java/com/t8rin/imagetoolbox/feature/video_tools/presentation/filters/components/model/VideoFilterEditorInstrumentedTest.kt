@@ -18,6 +18,7 @@
 package com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model
 
 import com.t8rin.imagetoolbox.core.filters.presentation.model.UiFilter
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.transformation
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -26,20 +27,28 @@ class VideoFilterEditorInstrumentedTest {
 
     @Test
     fun eachCategoryHasAtLeastFifteenDistinctFilters() {
-        val groups = GeneratedVideoFilterCatalog.registrations.groupBy { it.group }
+        val groups = UiVideoFilter.groups
+        val registrations = GeneratedVideoFilterCatalog.registrations.groupBy { it.group }
         assertEquals(15, groups.size)
-        groups.forEach { [category, types] ->
-            val titles = types.map { it.create(null).title }.toSet()
-            assertTrue(category.toString(), titles.size >= 15)
-            assertEquals(category.toString(), types.size, titles.size)
+        assertEquals(registrations.keys, groups.keys.map { it.group }.toSet())
+        groups.forEach { [category, filters] ->
+            val group = requireNotNull(category.group)
+            val titles = filters.map { it.title }.toSet()
+            assertTrue(group, titles.size >= 15)
+            assertEquals(group, filters.size, titles.size)
+            assertEquals(
+                group,
+                registrations.getValue(group).map { it.key }.toSet(),
+                filters.map { it.serializationKey }.toSet()
+            )
         }
     }
 
     @Test
     fun videoLutsMatchThePhotoCollection() {
-        val group = UiFilter.Group.LUT
-        val photo = group.filters(canAddTemplates = true).map { it.title }.toSet()
-        val video = GeneratedVideoFilterCatalog.registrations.filter { it.group == group }
+        val lut = UiFilter.Group.LUT
+        val photo = lut.filters(canAddTemplates = true).map { it.title }.toSet()
+        val video = GeneratedVideoFilterCatalog.registrations.filter { it.group == lut.group }
         assertEquals(photo, video.map { it.create(null).title }.toSet())
     }
 
@@ -53,16 +62,17 @@ class VideoFilterEditorInstrumentedTest {
             val filter = registration.create(null).transformation
             val video = filter.toUiFilter()
             assertEquals(registration.key, filter.value.javaClass, video.value.javaClass)
-            assertEquals(registration.key, filter::class, video.transformation::class)
-            assertEquals(registration.key, filter.value, video.transformation.value)
+            val restored = video.transformation
+            assertEquals(registration.key, filter::class, restored::class)
+            assertEquals(registration.key, filter.value, restored.value)
             assertEquals(registration.key, filter.isVisible, video.isVisible)
             assertEquals(registration.key, filter.value, video.newInstance().value)
 
-            val [group, photo] = photos[video.title] ?: continue
+            val [category, photo] = photos[video.title] ?: continue
             if (photo.value.javaClass.interfaces.none { it.isInstance(video.value) }) continue
 
             shared++
-            assertEquals(registration.key, group, registration.group)
+            assertEquals(registration.key, category.group, registration.group)
             assertEquals(registration.key, photo.info, video.info)
             assertEquals(
                 registration.key,

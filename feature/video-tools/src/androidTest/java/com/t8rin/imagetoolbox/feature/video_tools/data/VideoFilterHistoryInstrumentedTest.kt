@@ -37,11 +37,13 @@ import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.Gli
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.MotionHeatmapFilter
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.MotionHeatmapFilterCodec
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.needsHistory
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.transformation
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilterValues
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.GeneratedVideoFilterCatalog
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.UiMotionDifferenceFilter
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.UiMotionHeatmapFilter
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.createUiVideoFilter
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertArrayEquals
@@ -66,9 +68,10 @@ class VideoFilterHistoryInstrumentedTest {
                     )
                 })
                 for (registration in GeneratedVideoFilterCatalog.registrations) {
-                    var filter = registration.create(null)
-                    if (!filter.transformation.needsHistory) continue
-                    val effect = filter.transformation.gpuEffect(at = { filter.transformation })
+                    val editor = registration.create(null)
+                    var filter = editor.transformation
+                    if (!filter.needsHistory) continue
+                    val effect = filter.gpuEffect(at = { filter })
                     val program =
                         effect.toGlShaderProgram(videoTestContext, false) as BaseGlShaderProgram
                     try {
@@ -81,28 +84,31 @@ class VideoFilterHistoryInstrumentedTest {
                         when (filter) {
                             is VideoFilter.Echo -> {
                                 assertEquals(88.0, red().toDouble(), 1.0)
-                                filter = filter.copy(VideoFilterValues.echo(strength = 25))
+                                filter =
+                                    editor.copy(VideoFilterValues.echo(strength = 25)).transformation
                                 program.drawFrame(bright, 40_000)
                                 assertEquals(160.0, red().toDouble(), 1.0)
                             }
 
                             is VideoFilter.MotionDifference -> {
                                 assertEquals(255, red())
-                                filter = filter.copy(
+                                filter = editor.copy(
                                     VideoFilterValues.motionDifference(strength = 25)
-                                )
+                                ).transformation
                                 program.drawFrame(bright, 40_000)
                                 assertEquals(40.0, red().toDouble(), 1.0)
                             }
 
                             is VideoFilter.Strobe -> {
                                 assertEquals(40, red())
-                                filter = filter.copy(VideoFilterValues.strobe(fps = 30))
+                                filter =
+                                    editor.copy(VideoFilterValues.strobe(fps = 30)).transformation
                                 program.drawFrame(bright, 40_000)
                                 assertEquals(200, red())
                                 program.drawFrame(input, 40_000)
                                 assertEquals(40, red())
-                                filter = filter.copy(VideoFilterValues.strobe(fps = 8))
+                                filter =
+                                    editor.copy(VideoFilterValues.strobe(fps = 8)).transformation
                                 program.drawFrame(bright, 124_999)
                                 assertEquals(40, red())
                                 program.drawFrame(bright, 125_000)
@@ -115,20 +121,20 @@ class VideoFilterHistoryInstrumentedTest {
                                     opacity = 100,
                                     palette = GradientPalette.Ocean
                                 )
-                                filter = filter.copy(ocean)
+                                filter = editor.copy(ocean).transformation
                                 program.drawFrame(bright, 40_000)
                                 assertNotEquals(displayed, red())
-                                filter = filter.copy(ocean.copy(opacity = 0))
+                                filter = editor.copy(ocean.copy(opacity = 0)).transformation
                                 program.drawFrame(bright, 40_000)
                                 assertEquals(200, red())
-                                filter = filter.copy(ocean)
+                                filter = editor.copy(ocean).transformation
                             }
 
                             is VideoFilter.ChannelDelay -> {
                                 assertEquals(105.0, displayed.toDouble(), 1.0)
-                                filter = filter.copy(
+                                filter = editor.copy(
                                     ChannelDelayFilterCodec.Default.copy(balance = 100)
-                                )
+                                ).transformation
                                 program.drawFrame(bright, 40_000)
                                 assertEquals(200, red())
                             }
@@ -175,7 +181,7 @@ class VideoFilterHistoryInstrumentedTest {
         render(
             block = { input ->
                 for (type in listOf(VideoFilter.MotionContour::class, VideoFilter.MotionSmear::class)) {
-                    val filter = GeneratedVideoFilterCatalog.create(type).transformation
+                    val filter = createUiVideoFilter(type).transformation
                     for (effect in listOf(filter.gpuEffect(), filter.gpuEffect(at = { filter }))) {
                         effect.withProgram(
                             block = {
@@ -220,7 +226,7 @@ class VideoFilterHistoryInstrumentedTest {
         render(
             block = { input ->
                 for (type in listOf(VideoFilter.MotionHeatmap::class, VideoFilter.Echo::class)) {
-                    val editor = GeneratedVideoFilterCatalog.create(type)
+                    val editor = createUiVideoFilter(type)
                     var filter = editor.transformation
                     var showOriginal = false
                     val program = filter.gpuEffect(at = { filter.takeUnless { showOriginal } })

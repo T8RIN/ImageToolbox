@@ -27,11 +27,11 @@ import androidx.media3.effect.TimestampWrapper
 import com.awxkee.aire.ColorMatrices
 import com.t8rin.imagetoolbox.core.domain.model.FileModel
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.alpha
-import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.isAnimatedFilter
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.model.NegativeFilter
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.needsHistory
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.previewEffects
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.readCubeLut
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.transformation
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.visualEffects
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.MatrixFilter
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFade
@@ -41,6 +41,7 @@ import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoInfo
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoPreviewFrame
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoRange
+import com.t8rin.imagetoolbox.feature.video_tools.domain.model.isAnimatedFilter
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.params.CubeLutParams
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.GeneratedVideoFilterCatalog
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.UiBilateralBlurFilter
@@ -217,7 +218,7 @@ class VideoEffectsInstrumentedTest {
             UiErodeFilter(),
             UiBoxBlurFilter()
         ) + GeneratedVideoFilterCatalog.registrations.map { it.create(null) }
-            .filter { it.transformation.needsHistory || it.transformation.isAnimatedFilter }
+            .filter { it.isAnimatedFilter || it.transformation.needsHistory }
         for (boundary in boundaries) {
             val params = VideoParams.Filters(
                 filters = simple + boundary + simple,

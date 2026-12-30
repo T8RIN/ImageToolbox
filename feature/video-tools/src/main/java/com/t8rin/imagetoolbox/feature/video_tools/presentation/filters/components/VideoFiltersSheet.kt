@@ -23,7 +23,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.t8rin.imagetoolbox.core.filters.presentation.widget.addFilters.FilterPickerSheet
-import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.UiVideoFilter
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.screenLogic.FiltersVideoToolComponent
 
@@ -33,12 +32,13 @@ internal fun VideoFiltersSheet(
     visible: Boolean,
     onVisibleChange: (Boolean) -> Unit
 ) {
+    val sheet = component.addFiltersSheetComponent
     LaunchedEffect(visible) {
         if (!visible) component.cancelTemplatePreview()
     }
 
-    val favoriteFilters by component.favoritesFlow.collectAsStateWithLifecycle()
-    val recentFilters by component.recentFiltersFlow.collectAsStateWithLifecycle()
+    val favoriteFilters by sheet.favoritesFlow.collectAsStateWithLifecycle()
+    val recentFilters by sheet.recentFiltersFlow.collectAsStateWithLifecycle()
     val canAddTemplates = !component.creatingTemplate
 
     fun List<UiVideoFilter<*>>.availableFilters() =
@@ -48,7 +48,7 @@ internal fun VideoFiltersSheet(
         UiVideoFilter.groups.mapValues { [_, filters] -> filters.availableFilters() }
     }
     FilterPickerSheet(
-        component = component.addFiltersSheetComponent,
+        component = sheet.picker,
         visible = visible,
         onVisibleChange = onVisibleChange,
         groups = groups,
@@ -61,13 +61,12 @@ internal fun VideoFiltersSheet(
         },
         canOpenPreview = true,
         onOpenPreview = component::setPreviewData,
-        onToggleFavorite = component::toggleFavorite,
-        onReorderFavorites = component::reorderFavoriteFilters,
-        onRequestFilterMapping = component::filterToTransformation,
-        onFilterPicked = component::addFilter,
+        onToggleFavorite = sheet::toggleFavorite,
+        onReorderFavorites = sheet::reorderFavoriteFilters,
+        onRequestFilterMapping = sheet::filterToTransformation,
+        onFilterPicked = component::addFilterNewInstance,
         onCubeLutPicked = component::addCubeLut,
-        isVideo = true,
-        isCubeLut = { it is VideoFilter.CubeLut }
+        listStateKey = "videoFilters"
     ) { showImages ->
         VideoFilterTemplates(
             component = component,
