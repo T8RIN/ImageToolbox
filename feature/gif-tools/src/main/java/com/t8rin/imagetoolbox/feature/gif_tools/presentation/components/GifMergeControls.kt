@@ -66,7 +66,6 @@ import com.t8rin.imagetoolbox.core.resources.icons.RotateLeft
 import com.t8rin.imagetoolbox.core.resources.icons.Timelapse
 import com.t8rin.imagetoolbox.core.ui.utils.content_pickers.rememberFilePicker
 import com.t8rin.imagetoolbox.core.ui.utils.helper.ContextUtils.rememberFilename
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.widget.controls.AnimationInterpolationSwitch
 import com.t8rin.imagetoolbox.core.ui.widget.controls.ImageReorderCarousel
 import com.t8rin.imagetoolbox.core.ui.widget.controls.selection.QualitySelector
@@ -79,6 +78,7 @@ import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceRowSwitch
 import com.t8rin.imagetoolbox.core.ui.widget.text.TitleItem
 import com.t8rin.imagetoolbox.core.utils.appContext
 import com.t8rin.imagetoolbox.core.utils.isGif
+import com.t8rin.imagetoolbox.feature.gif_tools.presentation.GifToolsScreen
 import com.t8rin.imagetoolbox.feature.gif_tools.presentation.screenLogic.GifToolsComponent
 import kotlinx.collections.immutable.persistentMapOf
 import kotlin.math.roundToInt
@@ -86,7 +86,7 @@ import kotlin.math.roundToInt
 @Composable
 internal fun GifMergeControls(
     component: GifToolsComponent,
-    type: Screen.GifTools.Type.MergeGif
+    type: GifToolsScreen.Type.MergeGif
 ) {
     val addPicker = rememberFilePicker(
         mimeType = MimeType.Gif,

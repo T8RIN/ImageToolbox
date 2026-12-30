@@ -72,7 +72,6 @@ import com.t8rin.imagetoolbox.core.ui.utils.content_pickers.rememberFileCreator
 import com.t8rin.imagetoolbox.core.ui.utils.content_pickers.rememberFilePicker
 import com.t8rin.imagetoolbox.core.ui.utils.content_pickers.rememberImagePicker
 import com.t8rin.imagetoolbox.core.ui.utils.helper.isPortraitOrientationAsState
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.widget.AdaptiveLayoutScreen
 import com.t8rin.imagetoolbox.core.ui.widget.buttons.BottomButtonsBlock
 import com.t8rin.imagetoolbox.core.ui.widget.buttons.ShareButton
@@ -141,7 +140,7 @@ fun TiffToolsContent(
                     component.imageFrames.getFramePositions(component.pages.size).size
                 }
             }
-            val isTiffToImage = component.type is Screen.TiffTools.Type.TiffToImage
+            val isTiffToImage = component.type is TiffToolsScreen.Type.TiffToImage
             AnimatedVisibility(
                 visible = isTiffToImage && pagesSize != component.pages.size,
                 enter = fadeIn() + scaleIn() + expandHorizontally(),
@@ -220,7 +219,7 @@ fun TiffToolsContent(
                         EnhancedLoadingIndicator()
                     } else {
                         when (type) {
-                            is Screen.TiffTools.Type.TiffToImage -> {
+                            is TiffToolsScreen.Type.TiffToImage -> {
                                 ImagesPreviewWithSelection(
                                     imageUris = component.pages,
                                     imageFrames = component.imageFrames,
@@ -230,18 +229,18 @@ fun TiffToolsContent(
                                 )
                             }
 
-                            is Screen.TiffTools.Type.ImageToTiff -> Unit
+                            is TiffToolsScreen.Type.ImageToTiff -> Unit
                         }
                     }
                 }
             }
         },
-        placeImagePreview = component.type !is Screen.TiffTools.Type.ImageToTiff,
+        placeImagePreview = component.type !is TiffToolsScreen.Type.ImageToTiff,
         showImagePreviewAsStickyHeader = false,
         autoClearFocus = false,
         controls = {
             when (val type = component.type) {
-                is Screen.TiffTools.Type.TiffToImage -> {
+                is TiffToolsScreen.Type.TiffToImage -> {
                     Spacer(modifier = Modifier.height(16.dp))
                     ImageFormatSelector(
                         value = component.imageFormat,
@@ -257,7 +256,7 @@ fun TiffToolsContent(
                     Spacer(modifier = Modifier.height(16.dp))
                 }
 
-                is Screen.TiffTools.Type.ImageToTiff -> {
+                is TiffToolsScreen.Type.ImageToTiff -> {
                     val addImagesPicker =
                         rememberImagePicker(onSuccess = component::addImageToUris)
 
@@ -297,7 +296,7 @@ fun TiffToolsContent(
                 component.getFilenameSelectionData()
             }
             val saveBitmaps: (oneTimeSaveLocationUri: String?) -> Unit = {
-                if (component.type is Screen.TiffTools.Type.ImageToTiff) {
+                if (component.type is TiffToolsScreen.Type.ImageToTiff) {
                     saveTiffLauncher.make("TIFF_${timestamp()}.tiff")
                 } else component.saveBitmaps(it)
             }
@@ -311,7 +310,7 @@ fun TiffToolsContent(
                 isNoData = component.type == null,
                 onSecondaryButtonClick = {
                     when (component.type) {
-                        is Screen.TiffTools.Type.TiffToImage -> pickSingleTiffLauncher.pickFile()
+                        is TiffToolsScreen.Type.TiffToImage -> pickSingleTiffLauncher.pickFile()
                         else -> imagePicker.pickImage()
                     }
                 },
@@ -320,7 +319,7 @@ fun TiffToolsContent(
                     saveBitmaps(null)
                 },
                 onPrimaryButtonLongClick = {
-                    if (component.type is Screen.TiffTools.Type.ImageToTiff) {
+                    if (component.type is TiffToolsScreen.Type.ImageToTiff) {
                         saveBitmaps(null)
                     } else showFolderSelectionDialog = true
                 },
@@ -328,7 +327,7 @@ fun TiffToolsContent(
                     if (isPortrait) actions()
                 },
                 showNullDataButtonAsContainer = true,
-                onSecondaryButtonLongClick = if (component.type is Screen.TiffTools.Type.ImageToTiff || component.type == null) {
+                onSecondaryButtonLongClick = if (component.type is TiffToolsScreen.Type.ImageToTiff || component.type == null) {
                     {
                         showOneTimeImagePickingDialog = true
                     }
@@ -350,7 +349,7 @@ fun TiffToolsContent(
         insetsForNoData = WindowInsets(0),
         noDataControls = {
             val types = remember {
-                Screen.TiffTools.Type.entries
+                TiffToolsScreen.Type.entries
             }
             val preference1 = @Composable {
                 PreferenceItem(

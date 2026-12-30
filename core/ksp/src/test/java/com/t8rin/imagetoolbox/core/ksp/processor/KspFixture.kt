@@ -52,21 +52,29 @@ internal class KspFixture(
         sources.resolve(name).writeText(text.trimIndent())
     }
 
-    fun processSuccessfully() {
-        val result = process()
+    fun removeSource(name: String) {
+        assertTrue(sources.resolve(name).delete())
+    }
+
+    fun processSuccessfully(vararg changed: String) {
+        val result = process(changed)
         assertEquals(errors.joinToString("\n"), KotlinSymbolProcessing.ExitCode.OK, result)
         assertTrue(errors.joinToString("\n"), errors.isEmpty())
     }
 
-    fun assertError(message: String) {
-        assertEquals(KotlinSymbolProcessing.ExitCode.PROCESSING_ERROR, process())
+    fun assertError(message: String, vararg changed: String) {
+        assertEquals(KotlinSymbolProcessing.ExitCode.PROCESSING_ERROR, process(changed))
         assertTrue(errors.joinToString("\n"), errors.any { message in it })
     }
 
-    private fun process(): KotlinSymbolProcessing.ExitCode {
+    private fun process(changed: Array<out String>): KotlinSymbolProcessing.ExitCode {
+        val files = changed.map { sources.resolve(it) }
         val config = KSPJvmConfig.Builder().apply {
             moduleName = "ksp-fixture"
             sourceRoots = listOf(sources)
+            incremental = files.isNotEmpty()
+            modifiedSources = files.filter(File::isFile)
+            removedSources = files.filterNot(File::isFile)
             libraries = this@KspFixture.libraries
             projectBaseDir = root
             outputBaseDir = generated

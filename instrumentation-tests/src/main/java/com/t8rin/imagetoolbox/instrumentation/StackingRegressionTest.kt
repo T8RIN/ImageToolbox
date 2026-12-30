@@ -30,11 +30,11 @@ import com.t8rin.imagetoolbox.core.domain.image.model.ImageInfo
 import com.t8rin.imagetoolbox.core.domain.image.model.Quality
 import com.t8rin.imagetoolbox.core.domain.model.IntegerSize
 import com.t8rin.imagetoolbox.core.settings.domain.model.SettingsState
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.feature.image_stacking.data.AndroidImageStacker
 import com.t8rin.imagetoolbox.feature.image_stacking.domain.ImageStacker
 import com.t8rin.imagetoolbox.feature.image_stacking.domain.StackingParams
 import com.t8rin.imagetoolbox.feature.image_stacking.domain.toStackImage
+import com.t8rin.imagetoolbox.feature.image_stacking.presentation.ImageStackingScreen
 import com.t8rin.imagetoolbox.feature.image_stacking.presentation.screenLogic.ImageStackingComponent
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
@@ -194,7 +194,7 @@ class StackingRegressionTest {
     private suspend fun component() = withContext(Dispatchers.Main) {
         ImageStackingComponent(
             componentContext = DefaultComponentContext(lifecycle),
-            screen = Screen.ImageStacking(), onGoBack = {}, onNavigate = {},
+            screen = ImageStackingScreen(), onGoBack = {}, onNavigate = {},
             shareProvider = testProxy { _, _ -> error("Unexpected share") },
             fileController = testProxy { _, _ -> error("Unexpected save") },
             imageCompressor = testProxy { _, _ -> error("Unexpected export") },

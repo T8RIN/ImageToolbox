@@ -28,6 +28,7 @@ import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.AudioFormat
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.originalAudioOutput
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.VideoToolsScreen
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.BaseVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.VideoToolManager
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.extract_audio.ExtractAudioVideoToolContent
@@ -35,7 +36,7 @@ import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 
 class ExtractAudioVideoToolComponent @AssistedInject internal constructor(
-    @Assisted screen: Screen.VideoTools.ExtractAudio,
+    @Assisted screen: VideoToolsScreen.ExtractAudio,
     @Assisted componentContext: ComponentContext,
     @Assisted onGoBack: () -> Unit,
     @Assisted onNavigate: (Screen) -> Unit,

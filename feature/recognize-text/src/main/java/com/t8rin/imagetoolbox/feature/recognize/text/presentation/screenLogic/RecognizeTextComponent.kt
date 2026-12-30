@@ -68,9 +68,8 @@ import com.t8rin.imagetoolbox.core.resources.icons.Language
 import com.t8rin.imagetoolbox.core.settings.domain.SettingsManager
 import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantScreen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantContext
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.core.utils.appContext
 import com.t8rin.imagetoolbox.core.utils.imageSize
@@ -88,6 +87,7 @@ import com.t8rin.imagetoolbox.feature.recognize.text.domain.SegmentationMode
 import com.t8rin.imagetoolbox.feature.recognize.text.domain.TessParams
 import com.t8rin.imagetoolbox.feature.recognize.text.domain.TextRecognitionResult
 import com.t8rin.imagetoolbox.feature.recognize.text.presentation.RecognizeTextContent
+import com.t8rin.imagetoolbox.feature.recognize.text.presentation.RecognizeTextScreen
 import com.t8rin.imagetoolbox.feature.recognize.text.presentation.components.UiDownloadData
 import com.t8rin.imagetoolbox.feature.recognize.text.presentation.components.toUi
 import dagger.assisted.Assisted
@@ -101,7 +101,7 @@ import coil3.transform.Transformation as CoilTransformation
 
 class RecognizeTextComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted override val screen: Screen.RecognizeText,
+    @Assisted override val screen: RecognizeTextScreen,
     @Assisted onGoBack: () -> Unit,
     private val imageGetter: ImageGetter<Bitmap>,
     private val imageTextReader: ImageTextReader,
@@ -159,21 +159,21 @@ class RecognizeTextComponent @AssistedInject internal constructor(
     private val _recognitionType = mutableStateOf(RecognitionType.Standard)
     val recognitionType by _recognitionType
 
-    private val _type = mutableStateOf<Screen.RecognizeText.Type?>(null)
+    private val _type = mutableStateOf<RecognizeTextScreen.Type?>(null)
     val type by _type
 
     val uris: List<Uri>
         get() = when (val target = type) {
-            is Screen.RecognizeText.Type.WriteToFile -> target.uris ?: emptyList()
-            is Screen.RecognizeText.Type.WriteToMetadata -> target.uris ?: emptyList()
-            is Screen.RecognizeText.Type.WriteToSearchablePdf -> target.uris ?: emptyList()
+            is RecognizeTextScreen.Type.WriteToFile -> target.uris ?: emptyList()
+            is RecognizeTextScreen.Type.WriteToMetadata -> target.uris ?: emptyList()
+            is RecognizeTextScreen.Type.WriteToSearchablePdf -> target.uris ?: emptyList()
             else -> emptyList()
         }
 
     val onGoBack: () -> Unit = {
         if (type == null) onGoBack()
         else {
-            if (type is Screen.RecognizeText.Type.Extraction) {
+            if (type is RecognizeTextScreen.Type.Extraction) {
                 clearExtraction()
             } else {
                 _recognitionData.update { null }
@@ -227,7 +227,7 @@ class RecognizeTextComponent @AssistedInject internal constructor(
     private var imageLoadingJob: Job? by smartJob()
 
     val currentImageUri: Uri?
-        get() = (type as? Screen.RecognizeText.Type.Extraction)?.uri
+        get() = (type as? RecognizeTextScreen.Type.Extraction)?.uri
 
     private val _rotation: MutableState<Float> = mutableFloatStateOf(0f)
 
@@ -369,16 +369,16 @@ class RecognizeTextComponent @AssistedInject internal constructor(
     }
 
     fun updateType(
-        type: Screen.RecognizeText.Type?
+        type: RecognizeTextScreen.Type?
     ) {
         if (type == null) return
-        if (this.type is Screen.RecognizeText.Type.Extraction ||
-            type is Screen.RecognizeText.Type.Extraction
+        if (this.type is RecognizeTextScreen.Type.Extraction ||
+            type is RecognizeTextScreen.Type.Extraction
         ) {
             clearExtraction()
         }
         _type.update { type }
-        val uri = (type as? Screen.RecognizeText.Type.Extraction)?.uri ?: return
+        val uri = (type as? RecognizeTextScreen.Type.Extraction)?.uri ?: return
 
         loadExtractionImage(uri) { bitmap ->
             val size = uri.imageSize() ?: IntegerSize(bitmap.width, bitmap.height)
@@ -415,7 +415,7 @@ class RecognizeTextComponent @AssistedInject internal constructor(
             _isSaving.update { true }
             _done.update { 0 }
             when (type) {
-                is Screen.RecognizeText.Type.WriteToFile -> {
+                is RecognizeTextScreen.Type.WriteToFile -> {
                     val txtString = StringBuilder()
 
                     _left.update { uris.size }
@@ -445,7 +445,7 @@ class RecognizeTextComponent @AssistedInject internal constructor(
                     )
                 }
 
-                is Screen.RecognizeText.Type.WriteToMetadata -> {
+                is RecognizeTextScreen.Type.WriteToMetadata -> {
                     val results = mutableListOf<SaveResult>()
 
                     _left.update { uris.size }
@@ -513,7 +513,7 @@ class RecognizeTextComponent @AssistedInject internal constructor(
     fun getFilenameSelectionData(): FilenameSelectionData? = FilenameSelectionData(
         mimeType = MimeType.Txt,
         extension = "txt"
-    ).takeIf { type is Screen.RecognizeText.Type.WriteToFile }
+    ).takeIf { type is RecognizeTextScreen.Type.WriteToFile }
 
     private fun TxtSaveTarget(
         txtBytes: ByteArray
@@ -538,21 +538,21 @@ class RecognizeTextComponent @AssistedInject internal constructor(
 
     fun removeUri(uri: Uri) {
         when (type) {
-            is Screen.RecognizeText.Type.WriteToFile -> {
+            is RecognizeTextScreen.Type.WriteToFile -> {
                 updateType(
-                    type = Screen.RecognizeText.Type.WriteToFile(uris - uri)
+                    type = RecognizeTextScreen.Type.WriteToFile(uris - uri)
                 )
             }
 
-            is Screen.RecognizeText.Type.WriteToMetadata -> {
+            is RecognizeTextScreen.Type.WriteToMetadata -> {
                 updateType(
-                    type = Screen.RecognizeText.Type.WriteToMetadata(uris - uri),
+                    type = RecognizeTextScreen.Type.WriteToMetadata(uris - uri),
                 )
             }
 
-            is Screen.RecognizeText.Type.WriteToSearchablePdf -> {
+            is RecognizeTextScreen.Type.WriteToSearchablePdf -> {
                 updateType(
-                    type = Screen.RecognizeText.Type.WriteToSearchablePdf(uris - uri),
+                    type = RecognizeTextScreen.Type.WriteToSearchablePdf(uris - uri),
                 )
             }
 
@@ -586,7 +586,7 @@ class RecognizeTextComponent @AssistedInject internal constructor(
         if (originalImage == null) return
         loadExtractionImage(uri) {
             clearRecognition()
-            _type.update { Screen.RecognizeText.Type.Extraction(uri) }
+            _type.update { RecognizeTextScreen.Type.Extraction(uri) }
         }
     }
 
@@ -596,7 +596,7 @@ class RecognizeTextComponent @AssistedInject internal constructor(
     }
 
     fun startRecognition() {
-        val type = type as? Screen.RecognizeText.Type.Extraction ?: return
+        val type = type as? RecognizeTextScreen.Type.Extraction ?: return
         _imageTextPreview.update { null }
         recognitionJob = componentScope.launch {
             delay(400L)
@@ -906,7 +906,7 @@ class RecognizeTextComponent @AssistedInject internal constructor(
             _isSaving.update { true }
             _done.update { 0 }
             when (type) {
-                is Screen.RecognizeText.Type.WriteToFile -> {
+                is RecognizeTextScreen.Type.WriteToFile -> {
                     val txtString = StringBuilder()
 
                     _left.update { uris.size }
@@ -936,7 +936,7 @@ class RecognizeTextComponent @AssistedInject internal constructor(
                     )
                 }
 
-                is Screen.RecognizeText.Type.WriteToMetadata -> {
+                is RecognizeTextScreen.Type.WriteToMetadata -> {
                     val cachedUris = mutableListOf<String>()
                     val errors = mutableListOf<SaveResult.Error>()
 
@@ -1008,7 +1008,7 @@ class RecognizeTextComponent @AssistedInject internal constructor(
                     shareProvider.shareUris(cachedUris)
                 }
 
-                is Screen.RecognizeText.Type.WriteToSearchablePdf -> {
+                is RecognizeTextScreen.Type.WriteToSearchablePdf -> {
                     val pdfUri = createSearchablePdfUri(
                         onRequestDownload = { data ->
                             _downloadDialogData.update { data.map(DownloadData::toUi) }
@@ -1240,8 +1240,8 @@ class RecognizeTextComponent @AssistedInject internal constructor(
         val size: IntegerSize
     )
 
-    override fun assistantScreen() =
-        Screen.RecognizeText(type).assistantScreen(
+    override fun assistantContext() =
+        RecognizeTextScreen(type).assistantContext(
             uris.ifEmpty { listOfNotNull(currentImageUri) },
             "mode" to type?.title?.let(appContext::getString)
         )

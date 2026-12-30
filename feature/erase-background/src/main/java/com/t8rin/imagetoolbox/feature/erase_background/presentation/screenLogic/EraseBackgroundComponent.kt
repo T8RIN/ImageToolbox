@@ -40,6 +40,7 @@ import com.t8rin.imagetoolbox.core.domain.saving.model.ImageSaveTarget
 import com.t8rin.imagetoolbox.core.domain.utils.update
 import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.AssistantContext
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
 import com.t8rin.imagetoolbox.core.ui.utils.state.savable
@@ -52,6 +53,7 @@ import com.t8rin.imagetoolbox.feature.draw.presentation.components.UiPathPaint
 import com.t8rin.imagetoolbox.feature.erase_background.domain.AutoBackgroundRemover
 import com.t8rin.imagetoolbox.feature.erase_background.domain.model.BgModelType
 import com.t8rin.imagetoolbox.feature.erase_background.presentation.EraseBackgroundContent
+import com.t8rin.imagetoolbox.feature.erase_background.presentation.EraseBackgroundScreen
 import com.t8rin.imagetoolbox.feature.erase_background.presentation.components.AutoEraseBackgroundCardState
 import com.t8rin.imagetoolbox.feature.erase_background.presentation.components.MobileSAMSelectionState
 import dagger.assisted.Assisted
@@ -65,7 +67,7 @@ import kotlin.math.roundToInt
 
 class EraseBackgroundComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted override val screen: Screen.EraseBackground,
+    @Assisted override val screen: EraseBackgroundScreen,
     @Assisted val onGoBack: () -> Unit,
     @Assisted val onNavigate: (Screen) -> Unit,
     private val imageScaler: ImageScaler<Bitmap>,
@@ -458,8 +460,8 @@ class EraseBackgroundComponent @AssistedInject internal constructor(
         _transparencyCheckerMode.update { mode }
     }
 
-    override fun assistantScreen() = Screen.Assistant(
-        source = Screen.EraseBackground(uri.takeUnless { it == Uri.EMPTY }),
+    override fun assistantContext() = AssistantContext(
+        source = EraseBackgroundScreen(uri.takeUnless { it == Uri.EMPTY }),
         parameters = mapOf(
             "imageFormat" to imageFormat.title,
             "restoreMode" to isRecoveryOn.toString(),

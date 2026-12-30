@@ -34,13 +34,13 @@ import com.t8rin.imagetoolbox.core.resources.icons.Eyedropper
 import com.t8rin.imagetoolbox.core.resources.icons.Texture
 import com.t8rin.imagetoolbox.core.ui.theme.mixedContainer
 import com.t8rin.imagetoolbox.core.ui.utils.helper.isPortraitOrientationAsState
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.widget.buttons.ZoomButton
 import com.t8rin.imagetoolbox.core.ui.widget.controls.UndoRedoButtons
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedIconButton
 import com.t8rin.imagetoolbox.core.ui.widget.other.TopAppBarEmoji
 import com.t8rin.imagetoolbox.core.ui.widget.saver.ColorSaver
 import com.t8rin.imagetoolbox.core.ui.widget.sheets.ZoomModalSheet
+import com.t8rin.imagetoolbox.feature.filters.presentation.FilterScreen
 import com.t8rin.imagetoolbox.feature.filters.presentation.screenLogic.FiltersComponent
 import com.t8rin.imagetoolbox.feature.pick_color.presentation.components.PickColorFromImageSheet
 
@@ -106,7 +106,7 @@ internal fun RowScope.FiltersContentTopAppBarActions(
     } else {
         if (isPortrait) {
             when (component.filterType) {
-                is Screen.Filter.Type.Basic -> {
+                is FilterScreen.Type.Basic -> {
                     EnhancedIconButton(
                         containerColor = MaterialTheme.colorScheme.mixedContainer,
                         onClick = component::showAddFiltersSheet
@@ -118,7 +118,7 @@ internal fun RowScope.FiltersContentTopAppBarActions(
                     }
                 }
 
-                is Screen.Filter.Type.Masking -> {
+                is FilterScreen.Type.Masking -> {
                     EnhancedIconButton(
                         containerColor = MaterialTheme.colorScheme.mixedContainer,
                         onClick = component::showAddFiltersSheet

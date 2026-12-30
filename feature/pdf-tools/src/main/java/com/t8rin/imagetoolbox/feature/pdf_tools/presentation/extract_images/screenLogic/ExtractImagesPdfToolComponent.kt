@@ -31,13 +31,14 @@ import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.utils.filename
 import com.t8rin.imagetoolbox.core.utils.getString
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.PdfManager
+import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.PdfToolsScreen
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.common.BatchPdfToolComponent
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.extract_images.ExtractImagesPdfToolContent
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 
 class ExtractImagesPdfToolComponent @AssistedInject internal constructor(
-    @Assisted override val screen: Screen.PdfTools.ExtractImages,
+    @Assisted override val screen: PdfToolsScreen.ExtractImages,
     @Assisted componentContext: ComponentContext,
     @Assisted onGoBack: () -> Unit,
     @Assisted onNavigate: (Screen) -> Unit,

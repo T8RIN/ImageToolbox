@@ -34,13 +34,14 @@ import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.PdfManager
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfDarkModeParams
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfDarkModeTheme
+import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.PdfToolsScreen
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.common.BatchPdfToolComponent
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.dark_mode.PdfDarkModeToolContent
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 
 class PdfDarkModeToolComponent @AssistedInject internal constructor(
-    @Assisted override val screen: Screen.PdfTools.DarkMode,
+    @Assisted override val screen: PdfToolsScreen.DarkMode,
     @Assisted componentContext: ComponentContext,
     @Assisted onGoBack: () -> Unit,
     @Assisted onNavigate: (Screen) -> Unit,

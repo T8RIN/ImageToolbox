@@ -34,6 +34,7 @@ import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.utils.filename
 import com.t8rin.imagetoolbox.core.utils.getString
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.VideoToolsScreen
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.BaseVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.VideoToolManager
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.subtitles.SubtitlesVideoToolContent
@@ -42,7 +43,7 @@ import dagger.assisted.AssistedInject
 import kotlinx.coroutines.Job
 
 class SubtitlesVideoToolComponent @AssistedInject internal constructor(
-    @Assisted screen: Screen.VideoTools.Subtitles,
+    @Assisted screen: VideoToolsScreen.Subtitles,
     @Assisted componentContext: ComponentContext,
     @Assisted onGoBack: () -> Unit,
     @Assisted onNavigate: (Screen) -> Unit,

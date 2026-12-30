@@ -57,7 +57,6 @@ import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.Texture
 import com.t8rin.imagetoolbox.core.ui.theme.mixedContainer
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.widget.controls.SaveExifWidget
 import com.t8rin.imagetoolbox.core.ui.widget.controls.selection.ImageFormatSelector
 import com.t8rin.imagetoolbox.core.ui.widget.controls.selection.QualitySelector
@@ -70,6 +69,7 @@ import com.t8rin.imagetoolbox.core.ui.widget.modifier.container
 import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceItemOverload
 import com.t8rin.imagetoolbox.core.ui.widget.text.TitleItem
 import com.t8rin.imagetoolbox.core.utils.getString
+import com.t8rin.imagetoolbox.feature.filters.presentation.FilterScreen
 import com.t8rin.imagetoolbox.feature.filters.presentation.screenLogic.FiltersComponent
 
 @Composable
@@ -114,7 +114,7 @@ internal fun FiltersContentControls(
     }
 
     when (filterType) {
-        is Screen.Filter.Type.Basic -> {
+        is FilterScreen.Type.Basic -> {
             val filterList = component.basicFilterState.filters
             if (component.bitmap != null) {
                 ImageCounter(
@@ -258,7 +258,7 @@ internal fun FiltersContentControls(
             Spacer(Modifier.height(8.dp))
         }
 
-        is Screen.Filter.Type.Masking -> {
+        is FilterScreen.Type.Masking -> {
             val maskList = component.maskingFilterState.masks
             if (component.bitmap != null) {
                 if (maskList.isNotEmpty()) histogramItem()

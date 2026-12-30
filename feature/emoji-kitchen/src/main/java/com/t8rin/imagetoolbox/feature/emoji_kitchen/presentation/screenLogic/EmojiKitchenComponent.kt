@@ -48,6 +48,7 @@ import com.t8rin.imagetoolbox.feature.emoji_kitchen.domain.EmojiKitchenRepositor
 import com.t8rin.imagetoolbox.feature.emoji_kitchen.domain.EmojiKitchenState
 import com.t8rin.imagetoolbox.feature.emoji_kitchen.domain.EmojiKitchenVariant
 import com.t8rin.imagetoolbox.feature.emoji_kitchen.presentation.EmojiKitchenContent
+import com.t8rin.imagetoolbox.feature.emoji_kitchen.presentation.EmojiKitchenScreen
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.Job
@@ -69,7 +70,7 @@ class EmojiKitchenComponent @AssistedInject internal constructor(
     componentContext
 ), ScreenComponent {
 
-    override val screen get() = Screen.EmojiKitchen
+    override val screen get() = EmojiKitchenScreen
 
     private val _collectionState = mutableStateOf(repository.state.value)
     val collectionState: EmojiKitchenState by _collectionState

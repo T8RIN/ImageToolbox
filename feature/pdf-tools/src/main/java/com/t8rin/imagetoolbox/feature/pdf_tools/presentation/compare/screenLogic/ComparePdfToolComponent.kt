@@ -31,13 +31,14 @@ import com.t8rin.imagetoolbox.core.domain.saving.FileController
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.PdfManager
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfCompareParams
+import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.PdfToolsScreen
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.common.MultiPdfToolComponent
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.compare.ComparePdfToolContent
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 
 class ComparePdfToolComponent @AssistedInject internal constructor(
-    @Assisted override val screen: Screen.PdfTools.ComparePdf,
+    @Assisted override val screen: PdfToolsScreen.ComparePdf,
     @Assisted componentContext: ComponentContext,
     @Assisted onGoBack: () -> Unit,
     @Assisted onNavigate: (Screen) -> Unit,

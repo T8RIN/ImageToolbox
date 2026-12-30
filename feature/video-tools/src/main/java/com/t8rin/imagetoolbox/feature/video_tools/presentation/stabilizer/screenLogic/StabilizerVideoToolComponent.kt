@@ -27,6 +27,7 @@ import com.t8rin.imagetoolbox.core.domain.saving.FileController
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.CameraPath
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.VideoToolsScreen
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.VideoAnalysisComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.VideoToolManager
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.stabilizer.StabilizerVideoToolContent
@@ -34,7 +35,7 @@ import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 
 class StabilizerVideoToolComponent @AssistedInject internal constructor(
-    @Assisted screen: Screen.VideoTools.Stabilizer,
+    @Assisted screen: VideoToolsScreen.Stabilizer,
     @Assisted componentContext: ComponentContext,
     @Assisted onGoBack: () -> Unit,
     @Assisted onNavigate: (Screen) -> Unit,

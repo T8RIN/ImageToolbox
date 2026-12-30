@@ -58,12 +58,13 @@ import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantScreen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantContext
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.core.utils.appContext
 import com.t8rin.imagetoolbox.feature.jxl_tools.domain.AnimatedJxlParams
 import com.t8rin.imagetoolbox.feature.jxl_tools.domain.JxlConverter
 import com.t8rin.imagetoolbox.feature.jxl_tools.presentation.JxlToolsContent
+import com.t8rin.imagetoolbox.feature.jxl_tools.presentation.JxlToolsScreen
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.Job
@@ -71,7 +72,7 @@ import kotlinx.coroutines.flow.onCompletion
 
 class JxlToolsComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted override val screen: Screen.JxlTools,
+    @Assisted override val screen: JxlToolsScreen,
     @Assisted val onGoBack: () -> Unit,
     @Assisted val onNavigate: (Screen) -> Unit,
     private val jxlConverter: JxlConverter,
@@ -92,7 +93,7 @@ class JxlToolsComponent @AssistedInject internal constructor(
 
     private val filenameBehavior get() = settingsProvider.settingsState.value.filenameBehavior
 
-    private val _type: MutableState<Screen.JxlTools.Type?> = mutableStateOf(null)
+    private val _type: MutableState<JxlToolsScreen.Type?> = mutableStateOf(null)
     val type by _type
 
     private val _isLoading: MutableState<Boolean> = mutableStateOf(false)
@@ -136,39 +137,39 @@ class JxlToolsComponent @AssistedInject internal constructor(
     val convertedImageUris by _convertedImageUris
 
     fun setType(
-        type: Screen.JxlTools.Type?
+        type: JxlToolsScreen.Type?
     ) {
         when (type) {
-            is Screen.JxlTools.Type.JpegToJxl -> {
+            is JxlToolsScreen.Type.JpegToJxl -> {
                 if (!type.jpegImageUris.isNullOrEmpty()) _type.update { type }
                 else _type.update { null }
             }
 
-            is Screen.JxlTools.Type.JxlToJpeg -> {
+            is JxlToolsScreen.Type.JxlToJpeg -> {
                 if (!type.jxlImageUris.isNullOrEmpty()) _type.update { type }
                 else _type.update { null }
             }
 
-            is Screen.JxlTools.Type.JxlToImage -> {
+            is JxlToolsScreen.Type.JxlToImage -> {
                 type.jxlUri?.let(::setJxlUri) ?: _type.update { null }
             }
 
-            is Screen.JxlTools.Type.JxlToGif -> {
+            is JxlToolsScreen.Type.JxlToGif -> {
                 if (!type.jxlUris.isNullOrEmpty()) _type.update { type }
                 else _type.update { null }
             }
 
-            is Screen.JxlTools.Type.JxlToApng -> {
+            is JxlToolsScreen.Type.JxlToApng -> {
                 if (!type.jxlUris.isNullOrEmpty()) _type.update { type }
                 else _type.update { null }
             }
 
-            is Screen.JxlTools.Type.JxlToWebp -> {
+            is JxlToolsScreen.Type.JxlToWebp -> {
                 if (!type.jxlUris.isNullOrEmpty()) _type.update { type }
                 else _type.update { null }
             }
 
-            is Screen.JxlTools.Type.MergeJxl -> {
+            is JxlToolsScreen.Type.MergeJxl -> {
                 if (!type.jxlUris.isNullOrEmpty()) {
                     _type.update { type }
                     _mergeItems.update { current ->
@@ -197,7 +198,7 @@ class JxlToolsComponent @AssistedInject internal constructor(
     private fun setJxlUri(uri: Uri) {
         clearAll()
         _type.update {
-            Screen.JxlTools.Type.JxlToImage(uri)
+            JxlToolsScreen.Type.JxlToImage(uri)
         }
         updateJxlFrames(ImageFrames.All)
         collectionJob = componentScope.launch {
@@ -241,7 +242,7 @@ class JxlToolsComponent @AssistedInject internal constructor(
             _left.value = 1
             _done.value = 0
             when (val type = _type.value) {
-                is Screen.JxlTools.Type.JpegToJxl -> {
+                is JxlToolsScreen.Type.JpegToJxl -> {
                     val results = mutableListOf<SaveResult>()
                     val jpegUris = type.jpegImageUris?.map {
                         it.toString()
@@ -271,7 +272,7 @@ class JxlToolsComponent @AssistedInject internal constructor(
                     parseSaveResults(results.onSuccess(::registerSave))
                 }
 
-                is Screen.JxlTools.Type.JxlToJpeg -> {
+                is JxlToolsScreen.Type.JxlToJpeg -> {
                     val results = mutableListOf<SaveResult>()
                     val jxlUris = type.jxlImageUris?.map {
                         it.toString()
@@ -301,7 +302,7 @@ class JxlToolsComponent @AssistedInject internal constructor(
                     parseSaveResults(results.onSuccess(::registerSave))
                 }
 
-                is Screen.JxlTools.Type.JxlToImage -> {
+                is JxlToolsScreen.Type.JxlToImage -> {
                     val results = mutableListOf<SaveResult>()
                     type.jxlUri?.toString()?.also { jxlUri ->
                         _left.value = 0
@@ -373,7 +374,7 @@ class JxlToolsComponent @AssistedInject internal constructor(
                     }
                 }
 
-                is Screen.JxlTools.Type.ImageToJxl -> {
+                is JxlToolsScreen.Type.ImageToJxl -> {
                     _left.value = type.imageUris?.size ?: -1
                     type.imageUris?.map { it.toString() }?.let { list ->
                         jxlConverter.createJxlAnimation(
@@ -405,7 +406,7 @@ class JxlToolsComponent @AssistedInject internal constructor(
                     }
                 }
 
-                is Screen.JxlTools.Type.JxlToGif -> {
+                is JxlToolsScreen.Type.JxlToGif -> {
                     val results = mutableListOf<SaveResult>()
                     val jxlUris = type.jxlUris?.map(Uri::toString).orEmpty()
 
@@ -427,7 +428,7 @@ class JxlToolsComponent @AssistedInject internal constructor(
                     parseSaveResults(results.onSuccess(::registerSave))
                 }
 
-                is Screen.JxlTools.Type.JxlToApng -> {
+                is JxlToolsScreen.Type.JxlToApng -> {
                     val results = mutableListOf<SaveResult>()
                     val jxlUris = type.jxlUris?.map(Uri::toString).orEmpty()
 
@@ -450,7 +451,7 @@ class JxlToolsComponent @AssistedInject internal constructor(
                     parseSaveResults(results.onSuccess(::registerSave))
                 }
 
-                is Screen.JxlTools.Type.JxlToWebp -> {
+                is JxlToolsScreen.Type.JxlToWebp -> {
                     val results = mutableListOf<SaveResult>()
                     val jxlUris = type.jxlUris?.map(Uri::toString).orEmpty()
 
@@ -476,7 +477,7 @@ class JxlToolsComponent @AssistedInject internal constructor(
                     parseSaveResults(results.onSuccess(::registerSave))
                 }
 
-                is Screen.JxlTools.Type.MergeJxl -> {
+                is JxlToolsScreen.Type.MergeJxl -> {
                     _left.value = type.jxlUris.orEmpty().size
                     val results = mutableListOf<SaveResult>()
                     jxlConverter.mergeJxls(
@@ -585,7 +586,7 @@ class JxlToolsComponent @AssistedInject internal constructor(
             _left.value = 1
             _done.value = 0
             when (val type = _type.value) {
-                is Screen.JxlTools.Type.JpegToJxl -> {
+                is JxlToolsScreen.Type.JpegToJxl -> {
                     val results = mutableListOf<String?>()
                     val jpegUris = type.jpegImageUris?.map {
                         it.toString()
@@ -612,7 +613,7 @@ class JxlToolsComponent @AssistedInject internal constructor(
                     shareResults(results)
                 }
 
-                is Screen.JxlTools.Type.JxlToJpeg -> {
+                is JxlToolsScreen.Type.JxlToJpeg -> {
                     val results = mutableListOf<String?>()
                     val jxlUris = type.jxlImageUris?.map {
                         it.toString()
@@ -639,7 +640,7 @@ class JxlToolsComponent @AssistedInject internal constructor(
                     shareResults(results)
                 }
 
-                is Screen.JxlTools.Type.JxlToImage -> {
+                is JxlToolsScreen.Type.JxlToImage -> {
                     _left.value = -1
                     val uris = selectedImageUris
                     if (uris.isNotEmpty()) {
@@ -648,7 +649,7 @@ class JxlToolsComponent @AssistedInject internal constructor(
                     }
                 }
 
-                is Screen.JxlTools.Type.ImageToJxl -> {
+                is JxlToolsScreen.Type.ImageToJxl -> {
                     _left.value = type.imageUris?.size ?: -1
                     type.imageUris?.map { it.toString() }?.let { list ->
                         jxlConverter.createJxlAnimation(
@@ -676,7 +677,7 @@ class JxlToolsComponent @AssistedInject internal constructor(
                     }
                 }
 
-                is Screen.JxlTools.Type.JxlToGif -> {
+                is JxlToolsScreen.Type.JxlToGif -> {
                     val results = mutableListOf<String?>()
                     val jxlUris = type.jxlUris?.map(Uri::toString).orEmpty()
 
@@ -697,7 +698,7 @@ class JxlToolsComponent @AssistedInject internal constructor(
                     shareResults(results)
                 }
 
-                is Screen.JxlTools.Type.JxlToApng -> {
+                is JxlToolsScreen.Type.JxlToApng -> {
                     val results = mutableListOf<String?>()
                     val jxlUris = type.jxlUris?.map(Uri::toString).orEmpty()
 
@@ -715,7 +716,7 @@ class JxlToolsComponent @AssistedInject internal constructor(
                     shareResults(results)
                 }
 
-                is Screen.JxlTools.Type.JxlToWebp -> {
+                is JxlToolsScreen.Type.JxlToWebp -> {
                     val results = mutableListOf<String?>()
                     val jxlUris = type.jxlUris?.map(Uri::toString).orEmpty()
 
@@ -736,7 +737,7 @@ class JxlToolsComponent @AssistedInject internal constructor(
                     shareResults(results)
                 }
 
-                is Screen.JxlTools.Type.MergeJxl -> {
+                is JxlToolsScreen.Type.MergeJxl -> {
                     _left.value = type.jxlUris.orEmpty().size
                     jxlConverter.mergeJxls(
                         items = type.mergeItems(),
@@ -778,32 +779,32 @@ class JxlToolsComponent @AssistedInject internal constructor(
     fun removeUri(uri: Uri) {
         setType(
             when (val type = _type.value) {
-                is Screen.JxlTools.Type.JpegToJxl -> type.copy(
+                is JxlToolsScreen.Type.JpegToJxl -> type.copy(
                     jpegImageUris = type.jpegImageUris?.minus(uri)
                 )
 
-                is Screen.JxlTools.Type.JxlToJpeg -> type.copy(
+                is JxlToolsScreen.Type.JxlToJpeg -> type.copy(
                     jxlImageUris = type.jxlImageUris?.minus(uri)
                 )
 
-                is Screen.JxlTools.Type.ImageToJxl -> type.copy(
+                is JxlToolsScreen.Type.ImageToJxl -> type.copy(
                     imageUris = type.imageUris?.minus(uri)
                 )
 
-                is Screen.JxlTools.Type.JxlToImage -> type
-                is Screen.JxlTools.Type.JxlToGif -> type.copy(
+                is JxlToolsScreen.Type.JxlToImage -> type
+                is JxlToolsScreen.Type.JxlToGif -> type.copy(
                     jxlUris = type.jxlUris?.minus(uri)
                 )
 
-                is Screen.JxlTools.Type.JxlToApng -> type.copy(
+                is JxlToolsScreen.Type.JxlToApng -> type.copy(
                     jxlUris = type.jxlUris?.minus(uri)
                 )
 
-                is Screen.JxlTools.Type.JxlToWebp -> type.copy(
+                is JxlToolsScreen.Type.JxlToWebp -> type.copy(
                     jxlUris = type.jxlUris?.minus(uri)
                 )
 
-                is Screen.JxlTools.Type.MergeJxl -> type.copy(
+                is JxlToolsScreen.Type.MergeJxl -> type.copy(
                     jxlUris = type.jxlUris?.minus(uri)
                 )
                 null -> null
@@ -817,37 +818,37 @@ class JxlToolsComponent @AssistedInject internal constructor(
     }
 
     fun getFilenameSelectionData(): FilenameSelectionData? = when (val type = type) {
-        is Screen.JxlTools.Type.ImageToJxl -> FilenameSelectionData(
+        is JxlToolsScreen.Type.ImageToJxl -> FilenameSelectionData(
             mimeType = MimeType.Jxl,
             extension = "jxl"
         )
 
-        is Screen.JxlTools.Type.JpegToJxl -> FilenameSelectionData(
+        is JxlToolsScreen.Type.JpegToJxl -> FilenameSelectionData(
             mimeType = MimeType.Jxl,
             extension = "jxl"
         ).takeIf { type.jpegImageUris?.size == 1 }
 
-        is Screen.JxlTools.Type.JxlToJpeg -> FilenameSelectionData(
+        is JxlToolsScreen.Type.JxlToJpeg -> FilenameSelectionData(
             mimeType = MimeType.Jpeg,
             extension = "jpg"
         ).takeIf { type.jxlImageUris?.size == 1 }
 
-        is Screen.JxlTools.Type.JxlToGif -> FilenameSelectionData(
+        is JxlToolsScreen.Type.JxlToGif -> FilenameSelectionData(
             mimeType = MimeType.Gif,
             extension = "gif"
         ).takeIf { type.jxlUris?.size == 1 }
 
-        is Screen.JxlTools.Type.JxlToApng -> FilenameSelectionData(
+        is JxlToolsScreen.Type.JxlToApng -> FilenameSelectionData(
             mimeType = MimeType.Apng,
             extension = "png"
         ).takeIf { type.jxlUris?.size == 1 }
 
-        is Screen.JxlTools.Type.JxlToWebp -> FilenameSelectionData(
+        is JxlToolsScreen.Type.JxlToWebp -> FilenameSelectionData(
             mimeType = MimeType.Webp,
             extension = "webp"
         ).takeIf { type.jxlUris?.size == 1 }
 
-        is Screen.JxlTools.Type.MergeJxl -> FilenameSelectionData(
+        is JxlToolsScreen.Type.MergeJxl -> FilenameSelectionData(
             mimeType = MimeType.Jxl,
             extension = "jxl"
         )
@@ -876,18 +877,18 @@ class JxlToolsComponent @AssistedInject internal constructor(
     }
 
     fun reorderMergeUris(uris: List<Uri>) {
-        _type.update { Screen.JxlTools.Type.MergeJxl(uris) }
+        _type.update { JxlToolsScreen.Type.MergeJxl(uris) }
         registerChanges()
     }
 
     fun addMergeUris(uris: List<Uri>) {
-        val current = (type as? Screen.JxlTools.Type.MergeJxl)?.jxlUris.orEmpty()
-        setType(Screen.JxlTools.Type.MergeJxl((current + uris).distinct()))
+        val current = (type as? JxlToolsScreen.Type.MergeJxl)?.jxlUris.orEmpty()
+        setType(JxlToolsScreen.Type.MergeJxl((current + uris).distinct()))
     }
 
     fun removeMergeUriAt(index: Int) {
-        val current = (type as? Screen.JxlTools.Type.MergeJxl)?.jxlUris.orEmpty()
-        setType(Screen.JxlTools.Type.MergeJxl(current.toMutableList().apply { removeAt(index) }))
+        val current = (type as? JxlToolsScreen.Type.MergeJxl)?.jxlUris.orEmpty()
+        setType(JxlToolsScreen.Type.MergeJxl(current.toMutableList().apply { removeAt(index) }))
     }
 
     fun mergeItem(uri: Uri): AnimationMergeItem =
@@ -915,33 +916,33 @@ class JxlToolsComponent @AssistedInject internal constructor(
 
     val canSave: Boolean
         get() = when (val type = type) {
-            is Screen.JxlTools.Type.JxlToImage -> imageFrames.isNotEmpty()
-            is Screen.JxlTools.Type.JpegToJxl -> type.jpegImageUris.orEmpty().isNotEmpty()
-            is Screen.JxlTools.Type.JxlToJpeg -> type.jxlImageUris.orEmpty().isNotEmpty()
-            is Screen.JxlTools.Type.ImageToJxl -> type.imageUris.orEmpty().isNotEmpty()
-            is Screen.JxlTools.Type.JxlToGif -> type.jxlUris.orEmpty().isNotEmpty()
-            is Screen.JxlTools.Type.JxlToApng -> type.jxlUris.orEmpty().isNotEmpty()
-            is Screen.JxlTools.Type.JxlToWebp -> type.jxlUris.orEmpty().isNotEmpty()
-            is Screen.JxlTools.Type.MergeJxl -> type.jxlUris.orEmpty().size >= 2
+            is JxlToolsScreen.Type.JxlToImage -> imageFrames.isNotEmpty()
+            is JxlToolsScreen.Type.JpegToJxl -> type.jpegImageUris.orEmpty().isNotEmpty()
+            is JxlToolsScreen.Type.JxlToJpeg -> type.jxlImageUris.orEmpty().isNotEmpty()
+            is JxlToolsScreen.Type.ImageToJxl -> type.imageUris.orEmpty().isNotEmpty()
+            is JxlToolsScreen.Type.JxlToGif -> type.jxlUris.orEmpty().isNotEmpty()
+            is JxlToolsScreen.Type.JxlToApng -> type.jxlUris.orEmpty().isNotEmpty()
+            is JxlToolsScreen.Type.JxlToWebp -> type.jxlUris.orEmpty().isNotEmpty()
+            is JxlToolsScreen.Type.MergeJxl -> type.jxlUris.orEmpty().size >= 2
             null -> false
         }
 
-    private fun Screen.JxlTools.Type.MergeJxl.mergeItems(): List<AnimationMergeItem> =
+    private fun JxlToolsScreen.Type.MergeJxl.mergeItems(): List<AnimationMergeItem> =
         jxlUris.orEmpty().map(::mergeItem)
 
     private fun mergedJxlFilename(): String = "Merged_JXL_${timestamp()}.jxl"
 
-    override fun assistantScreen() =
-        Screen.JxlTools(type).assistantScreen(
+    override fun assistantContext() =
+        JxlToolsScreen(type).assistantContext(
             when (val type = type) {
-                is Screen.JxlTools.Type.JxlToJpeg -> type.jxlImageUris.orEmpty()
-                is Screen.JxlTools.Type.JpegToJxl -> type.jpegImageUris.orEmpty()
-                is Screen.JxlTools.Type.JxlToImage -> listOfNotNull(type.jxlUri)
-                is Screen.JxlTools.Type.ImageToJxl -> type.imageUris.orEmpty()
-                is Screen.JxlTools.Type.JxlToGif -> type.jxlUris.orEmpty()
-                is Screen.JxlTools.Type.JxlToApng -> type.jxlUris.orEmpty()
-                is Screen.JxlTools.Type.JxlToWebp -> type.jxlUris.orEmpty()
-                is Screen.JxlTools.Type.MergeJxl -> type.jxlUris.orEmpty()
+                is JxlToolsScreen.Type.JxlToJpeg -> type.jxlImageUris.orEmpty()
+                is JxlToolsScreen.Type.JpegToJxl -> type.jpegImageUris.orEmpty()
+                is JxlToolsScreen.Type.JxlToImage -> listOfNotNull(type.jxlUri)
+                is JxlToolsScreen.Type.ImageToJxl -> type.imageUris.orEmpty()
+                is JxlToolsScreen.Type.JxlToGif -> type.jxlUris.orEmpty()
+                is JxlToolsScreen.Type.JxlToApng -> type.jxlUris.orEmpty()
+                is JxlToolsScreen.Type.JxlToWebp -> type.jxlUris.orEmpty()
+                is JxlToolsScreen.Type.MergeJxl -> type.jxlUris.orEmpty()
                 null -> emptyList()
             },
             "mode" to type?.title?.let(appContext::getString),

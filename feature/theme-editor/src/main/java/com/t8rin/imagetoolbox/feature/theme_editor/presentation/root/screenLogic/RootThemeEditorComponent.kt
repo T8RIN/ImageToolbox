@@ -32,9 +32,9 @@ import com.t8rin.imagetoolbox.core.domain.utils.runSuspendCatching
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
 import com.t8rin.imagetoolbox.feature.settings.domain.AppThemeRepository
+import com.t8rin.imagetoolbox.feature.theme_editor.presentation.ThemeEditorScreen
 import com.t8rin.imagetoolbox.feature.theme_editor.presentation.editor.screenLogic.ThemeEditorComponent
 import com.t8rin.imagetoolbox.feature.theme_editor.presentation.root.RootThemeEditorContent
 import dagger.assisted.Assisted
@@ -44,7 +44,7 @@ import kotlinx.serialization.builtins.serializer
 
 class RootThemeEditorComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted override val screen: Screen.ThemeEditor,
+    @Assisted override val screen: ThemeEditorScreen,
     @Assisted val onGoBack: () -> Unit,
     private val appThemes: AppThemeRepository,
     private val editorFactory: ThemeEditorComponent.Factory,

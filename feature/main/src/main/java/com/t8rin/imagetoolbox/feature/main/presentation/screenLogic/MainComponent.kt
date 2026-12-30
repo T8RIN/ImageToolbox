@@ -31,6 +31,7 @@ import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenHost
 import com.t8rin.imagetoolbox.feature.main.presentation.MainContent
+import com.t8rin.imagetoolbox.feature.main.presentation.MainScreen
 import com.t8rin.imagetoolbox.feature.main.presentation.components.UiLastUsedTool
 import com.t8rin.imagetoolbox.feature.settings.presentation.screenLogic.SettingsComponent
 import dagger.assisted.Assisted
@@ -51,7 +52,7 @@ class MainComponent @AssistedInject internal constructor(
     settingsComponentFactory: SettingsComponent.Factory
 ) : BaseComponent(dispatchersHolder, componentContext), ScreenComponent {
 
-    override val screen get() = Screen.Main
+    override val screen get() = MainScreen
 
     val onNavigate: (Screen) -> Unit = host::navigateToNew
     val isUpdateAvailable get() = host.isUpdateAvailable

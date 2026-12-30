@@ -25,6 +25,7 @@ import com.t8rin.imagetoolbox.core.domain.image.ImageShareProvider
 import com.t8rin.imagetoolbox.core.domain.saving.FileController
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.VideoToolsScreen
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.collage.CollageVideoToolContent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.VideoSequenceComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.VideoToolManager
@@ -32,7 +33,7 @@ import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 
 class CollageVideoToolComponent @AssistedInject internal constructor(
-    @Assisted screen: Screen.VideoTools.Collage,
+    @Assisted screen: VideoToolsScreen.Collage,
     @Assisted componentContext: ComponentContext,
     @Assisted onGoBack: () -> Unit,
     @Assisted onNavigate: (Screen) -> Unit,

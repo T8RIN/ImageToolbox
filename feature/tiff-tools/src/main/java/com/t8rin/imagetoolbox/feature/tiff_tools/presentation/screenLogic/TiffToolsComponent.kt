@@ -50,11 +50,12 @@ import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantScreen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantContext
 import com.t8rin.imagetoolbox.core.ui.widget.image.TiffDocument
 import com.t8rin.imagetoolbox.core.utils.appContext
 import com.t8rin.imagetoolbox.feature.tiff_tools.data.writeTiff
 import com.t8rin.imagetoolbox.feature.tiff_tools.presentation.TiffToolsContent
+import com.t8rin.imagetoolbox.feature.tiff_tools.presentation.TiffToolsScreen
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 import java.io.File
@@ -64,7 +65,7 @@ import kotlinx.coroutines.withContext
 
 class TiffToolsComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted override val screen: Screen.TiffTools,
+    @Assisted override val screen: TiffToolsScreen,
     @Assisted val onGoBack: () -> Unit,
     @Assisted val onNavigate: (Screen) -> Unit,
     private val imageCompressor: ImageCompressor<Bitmap>,
@@ -74,7 +75,7 @@ class TiffToolsComponent @AssistedInject internal constructor(
     defaultDispatchersHolder: DispatchersHolder
 ) : BaseComponent(defaultDispatchersHolder, componentContext), ScreenComponent {
 
-    private val _type = mutableStateOf<Screen.TiffTools.Type?>(null)
+    private val _type = mutableStateOf<TiffToolsScreen.Type?>(null)
     val type by _type
 
     private val _pages = mutableStateOf<List<ImageRequest>>(emptyList())
@@ -106,8 +107,8 @@ class TiffToolsComponent @AssistedInject internal constructor(
         doOnDestroy { document?.close() }
         debounce {
             when (val initialType = screen.type) {
-                is Screen.TiffTools.Type.ImageToTiff -> initialType.imageUris?.let(::setImageUris)
-                is Screen.TiffTools.Type.TiffToImage -> initialType.tiffUri?.let(::setTiffUri)
+                is TiffToolsScreen.Type.ImageToTiff -> initialType.imageUris?.let(::setImageUris)
+                is TiffToolsScreen.Type.TiffToImage -> initialType.tiffUri?.let(::setTiffUri)
                 null -> Unit
             }
         }
@@ -115,14 +116,14 @@ class TiffToolsComponent @AssistedInject internal constructor(
 
     fun setImageUris(uris: List<Uri>) {
         clearAll()
-        _type.value = Screen.TiffTools.Type.ImageToTiff(uris)
+        _type.value = TiffToolsScreen.Type.ImageToTiff(uris)
         _quality.value = Quality.Tiff()
         registerChanges()
     }
 
     fun setTiffUri(uri: Uri) {
         clearAll()
-        _type.value = Screen.TiffTools.Type.TiffToImage(uri)
+        _type.value = TiffToolsScreen.Type.TiffToImage(uri)
         _isImageLoading.value = true
         loadingJob = componentScope.launch {
             try {
@@ -175,10 +176,10 @@ class TiffToolsComponent @AssistedInject internal constructor(
         get() = imageFrames.getFramePositions(pages.size).sorted()
 
     private val imageUris: List<Uri>
-        get() = (type as? Screen.TiffTools.Type.ImageToTiff)?.imageUris.orEmpty()
+        get() = (type as? TiffToolsScreen.Type.ImageToTiff)?.imageUris.orEmpty()
 
     fun reorderImageUris(uris: List<Uri>?) {
-        _type.value = Screen.TiffTools.Type.ImageToTiff(uris)
+        _type.value = TiffToolsScreen.Type.ImageToTiff(uris)
         registerChanges()
     }
 
@@ -200,8 +201,8 @@ class TiffToolsComponent @AssistedInject internal constructor(
 
     val canSave: Boolean
         get() = when (type) {
-            is Screen.TiffTools.Type.ImageToTiff -> imageUris.isNotEmpty()
-            is Screen.TiffTools.Type.TiffToImage -> pages.isNotEmpty() && imageFrames.isNotEmpty()
+            is TiffToolsScreen.Type.ImageToTiff -> imageUris.isNotEmpty()
+            is TiffToolsScreen.Type.TiffToImage -> pages.isNotEmpty() && imageFrames.isNotEmpty()
             null -> false
         }
 
@@ -277,7 +278,7 @@ class TiffToolsComponent @AssistedInject internal constructor(
     }
 
     fun cacheImages(onComplete: (List<Uri>) -> Unit) {
-        if (type is Screen.TiffTools.Type.ImageToTiff) {
+        if (type is TiffToolsScreen.Type.ImageToTiff) {
             createTiff { file ->
                 val uri = shareProvider.cacheDataOrThrow("TIFF_${timestamp()}.tiff") { output ->
                     FileReadable(file).use { it.copyTo(output) }
@@ -330,15 +331,15 @@ class TiffToolsComponent @AssistedInject internal constructor(
         savingJob = null
     }
 
-    override fun assistantScreen() =
-        Screen.TiffTools(type).assistantScreen(
+    override fun assistantContext() =
+        TiffToolsScreen(type).assistantContext(
             when (val type = type) {
-                is Screen.TiffTools.Type.TiffToImage -> listOfNotNull(type.tiffUri)
-                is Screen.TiffTools.Type.ImageToTiff -> type.imageUris.orEmpty()
+                is TiffToolsScreen.Type.TiffToImage -> listOfNotNull(type.tiffUri)
+                is TiffToolsScreen.Type.ImageToTiff -> type.imageUris.orEmpty()
                 null -> emptyList()
             },
             "mode" to type?.title?.let(appContext::getString),
-            "imageFormat" to if (type is Screen.TiffTools.Type.ImageToTiff) "TIFF"
+            "imageFormat" to if (type is TiffToolsScreen.Type.ImageToTiff) "TIFF"
             else imageFormat.title,
             "isSaving" to isSaving
         )

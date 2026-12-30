@@ -44,6 +44,7 @@ import com.t8rin.imagetoolbox.collage_maker.domain.CollageStyle
 import com.t8rin.imagetoolbox.collage_maker.domain.SavedCollageStyle
 import com.t8rin.imagetoolbox.collage_maker.domain.applyTo
 import com.t8rin.imagetoolbox.collage_maker.presentation.CollageMakerContent
+import com.t8rin.imagetoolbox.collage_maker.presentation.CollageMakerScreen
 import com.t8rin.imagetoolbox.core.domain.COLLAGE_PROJECT_EXT
 import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
 import com.t8rin.imagetoolbox.core.domain.history.ProjectHistoryRepository
@@ -66,7 +67,7 @@ import com.t8rin.imagetoolbox.core.ui.utils.ProjectHistory
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantScreen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantContext
 import com.t8rin.imagetoolbox.core.ui.utils.state.savable
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.core.utils.getString
@@ -76,7 +77,7 @@ import kotlinx.coroutines.Job
 
 class CollageMakerComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted override val screen: Screen.CollageMaker,
+    @Assisted override val screen: CollageMakerScreen,
     @Assisted val onGoBack: () -> Unit,
     @Assisted val onNavigate: (Screen) -> Unit,
     private val fileController: FileController,
@@ -796,7 +797,7 @@ class CollageMakerComponent @AssistedInject internal constructor(
         val quality: Quality = Quality.Base()
     )
 
-    override fun assistantScreen() = screen.assistantScreen(
+    override fun assistantContext() = screen.assistantContext(
         uris,
         "imageFormat" to imageFormat.title,
         "quality" to quality.qualityValue,

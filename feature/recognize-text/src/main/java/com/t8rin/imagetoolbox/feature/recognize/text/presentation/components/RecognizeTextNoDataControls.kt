@@ -50,13 +50,13 @@ import com.t8rin.imagetoolbox.core.ui.utils.content_pickers.Picker
 import com.t8rin.imagetoolbox.core.ui.utils.content_pickers.localImagePickerMode
 import com.t8rin.imagetoolbox.core.ui.utils.content_pickers.rememberImagePicker
 import com.t8rin.imagetoolbox.core.ui.utils.helper.isPortraitOrientationAsState
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedButton
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedModalBottomSheet
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.enhancedFlingBehavior
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.withModifier
 import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceItem
 import com.t8rin.imagetoolbox.core.ui.widget.text.TitleItem
+import com.t8rin.imagetoolbox.feature.recognize.text.presentation.RecognizeTextScreen
 import com.t8rin.imagetoolbox.feature.recognize.text.presentation.screenLogic.RecognizeTextComponent
 
 @Composable
@@ -67,30 +67,30 @@ internal fun RecognizeTextNoDataControls(component: RecognizeTextComponent) {
 
     val imagePicker = rememberImagePicker(imagePickerMode) { list ->
         component.updateType(
-            type = Screen.RecognizeText.Type.Extraction(list.firstOrNull())
+            type = RecognizeTextScreen.Type.Extraction(list.firstOrNull())
         )
     }
 
     val writeToFilePicker = rememberImagePicker { uris: List<Uri> ->
         component.updateType(
-            type = Screen.RecognizeText.Type.WriteToFile(uris)
+            type = RecognizeTextScreen.Type.WriteToFile(uris)
         )
     }
 
     val writeToMetadataPicker = rememberImagePicker { uris: List<Uri> ->
         component.updateType(
-            type = Screen.RecognizeText.Type.WriteToMetadata(uris)
+            type = RecognizeTextScreen.Type.WriteToMetadata(uris)
         )
     }
 
     val writeToSearchablePdfPicker = rememberImagePicker { uris: List<Uri> ->
         component.updateType(
-            type = Screen.RecognizeText.Type.WriteToSearchablePdf(uris)
+            type = RecognizeTextScreen.Type.WriteToSearchablePdf(uris)
         )
     }
 
     val types = remember {
-        Screen.RecognizeText.Type.entries
+        RecognizeTextScreen.Type.entries
     }
     val preference1 = @Composable {
         PreferenceItem(
@@ -110,7 +110,7 @@ internal fun RecognizeTextNoDataControls(component: RecognizeTextComponent) {
             onClick = {
                 if (component.selectionSheetData.isNotEmpty()) {
                     component.updateType(
-                        type = Screen.RecognizeText.Type.WriteToFile(component.selectionSheetData)
+                        type = RecognizeTextScreen.Type.WriteToFile(component.selectionSheetData)
                     )
                     component.hideSelectionTypeSheet()
                 } else {
@@ -128,7 +128,7 @@ internal fun RecognizeTextNoDataControls(component: RecognizeTextComponent) {
             onClick = {
                 if (component.selectionSheetData.isNotEmpty()) {
                     component.updateType(
-                        type = Screen.RecognizeText.Type.WriteToMetadata(component.selectionSheetData)
+                        type = RecognizeTextScreen.Type.WriteToMetadata(component.selectionSheetData)
                     )
                     component.hideSelectionTypeSheet()
                 } else {
@@ -146,7 +146,7 @@ internal fun RecognizeTextNoDataControls(component: RecognizeTextComponent) {
             onClick = {
                 if (component.selectionSheetData.isNotEmpty()) {
                     component.updateType(
-                        type = Screen.RecognizeText.Type.WriteToSearchablePdf(component.selectionSheetData)
+                        type = RecognizeTextScreen.Type.WriteToSearchablePdf(component.selectionSheetData)
                     )
                     component.hideSelectionTypeSheet()
                 } else {

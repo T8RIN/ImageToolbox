@@ -46,13 +46,13 @@ import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.ui.utils.BaseHistoryComponent
 import com.t8rin.imagetoolbox.core.ui.utils.DownloadableModelHolder
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantScreen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantContext
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.core.utils.getString
 import com.t8rin.imagetoolbox.feature.svg_tools.domain.SvgManager
 import com.t8rin.imagetoolbox.feature.svg_tools.domain.SvgParams
+import com.t8rin.imagetoolbox.feature.svg_tools.presentation.SvgToolsScreen
 import com.t8rin.imagetoolbox.feature.svg_tools.presentation.images_to_svg.SvgMakerContent
 import com.t8rin.imagetoolbox.feature.svg_tools.presentation.images_to_svg.screenLogic.SvgMakerComponent.HistorySnapshot
 import com.t8rin.neural_tools.svg.UnlimitedSvg
@@ -62,7 +62,7 @@ import kotlinx.coroutines.Job
 
 class SvgMakerComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted override val screen: Screen.SvgTools.ImagesToSvg,
+    @Assisted override val screen: SvgToolsScreen.ImagesToSvg,
     @Assisted val onGoBack: () -> Unit,
     private val svgManager: SvgManager,
     private val shareProvider: ShareProvider,
@@ -289,7 +289,7 @@ class SvgMakerComponent @AssistedInject internal constructor(
         val params: SvgParams = SvgParams.Default
     )
 
-    override fun assistantScreen() = screen.assistantScreen(
+    override fun assistantContext() = screen.assistantContext(
         uris,
         "isSaving" to isSaving
     )

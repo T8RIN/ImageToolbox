@@ -32,21 +32,21 @@ import com.t8rin.imagetoolbox.core.domain.utils.smartJob
 import com.t8rin.imagetoolbox.core.domain.utils.update
 import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantScreen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantContext
 import com.t8rin.imagetoolbox.core.ui.utils.state.savable
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.core.utils.isEncrypted
 import com.t8rin.imagetoolbox.feature.cipher.domain.CryptographyManager
 import com.t8rin.imagetoolbox.feature.cipher.presentation.CipherContent
+import com.t8rin.imagetoolbox.feature.cipher.presentation.CipherScreen
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.Job
 
 class CipherComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted override val screen: Screen.Cipher,
+    @Assisted override val screen: CipherScreen,
     @Assisted val onGoBack: () -> Unit,
     private val cryptographyManager: CryptographyManager,
     private val shareProvider: ShareProvider,
@@ -203,7 +203,7 @@ class CipherComponent @AssistedInject internal constructor(
         _isSaving.value = false
     }
 
-    override fun assistantScreen() = screen.assistantScreen(
+    override fun assistantContext() = screen.assistantContext(
         listOfNotNull(uri),
         "mode" to if (isEncrypt) "encrypt" else "decrypt",
         "cipher" to cipherType

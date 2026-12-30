@@ -55,15 +55,18 @@ import com.t8rin.imagetoolbox.core.settings.domain.model.BackupProgress
 import com.t8rin.imagetoolbox.core.settings.domain.model.SettingsState
 import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
-import com.t8rin.imagetoolbox.core.ui.utils.helper.handleDeeplinks
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenHost
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenRegistry
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.core.utils.parseChangelog
 import com.t8rin.imagetoolbox.core.utils.toImageModel
-import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.ChildProvider
+import com.t8rin.imagetoolbox.feature.main.presentation.MainScreen
 import com.t8rin.imagetoolbox.feature.root.presentation.components.utils.BackEventObserver
+import com.t8rin.imagetoolbox.feature.root.presentation.handleDeeplinks
+import com.t8rin.imagetoolbox.feature.settings.presentation.SettingsCategoryScreen
+import com.t8rin.imagetoolbox.feature.settings.presentation.SettingsScreen
 import com.t8rin.imagetoolbox.feature.settings.presentation.model.description
 import com.t8rin.imagetoolbox.feature.settings.presentation.screenLogic.SettingsComponent
 import com.t8rin.logger.makeLog
@@ -87,7 +90,7 @@ class RootComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
     @Assisted initialSettingsState: SettingsState,
     private val settingsManager: SettingsManager,
-    private val childProvider: ChildProvider,
+    private val screenRegistry: ScreenRegistry,
     private val analyticsManager: AnalyticsManager,
     private val client: HttpClient,
     private val filterParamsInteractor: FilterParamsInteractor,
@@ -141,13 +144,14 @@ class RootComponent @AssistedInject internal constructor(
     internal val childStack: Value<ChildStack<Screen, ScreenComponent>> by lazy {
         childStack(
             source = navController,
-            initialConfiguration = Screen.Main,
-            serializer = Screen.serializer(),
+            initialStack = { listOf(MainScreen) },
+            saveStack = screenRegistry::saveStack,
+            restoreStack = screenRegistry::restoreStack,
             handleBackButton = true,
             childFactory = { screen, context ->
-                childProvider.createChild(
+                screenRegistry.createChild(
                     host = this,
-                    config = screen,
+                    screen = screen,
                     componentContext = context
                 )
             }
@@ -207,11 +211,11 @@ class RootComponent @AssistedInject internal constructor(
             }
             .launchIn(componentScope)
 
-        if (settingsState.screenList.size != Screen.entries.size) {
+        if (settingsState.screenList.size != screenRegistry.entries.size) {
             componentScope.launch {
                 settingsManager.reorderScreens(
                     screenIds = emptyList(),
-                    defaultOrder = Screen.entries.map { it.id }
+                    defaultOrder = screenRegistry.entries.map { it.id }
                 )
             }
         }
@@ -454,9 +458,7 @@ class RootComponent @AssistedInject internal constructor(
             registerScreenOpen(screen)
             navController.navigate(
                 transformer = { stack ->
-                    stack.dropLastWhile {
-                        it !is Screen.PdfTools && it !is Screen.VideoTools && it !is Screen.Main
-                    } + screen
+                    stack.dropLastWhile { !it.isStackRoot } + screen
                 }
             )
             hideSelectDialog()
@@ -465,7 +467,7 @@ class RootComponent @AssistedInject internal constructor(
 
     override fun navigateToNew(screen: Screen) {
         val currentScreen = childStack.items.lastOrNull()?.configuration
-        if (currentScreen != Screen.Main && currentScreen !is Screen.Settings && currentScreen !is Screen.SettingsCategory) {
+        if (currentScreen != MainScreen && currentScreen !is SettingsScreen && currentScreen !is SettingsCategoryScreen) {
             navigateBack()
         }
         registerScreenOpen(screen)

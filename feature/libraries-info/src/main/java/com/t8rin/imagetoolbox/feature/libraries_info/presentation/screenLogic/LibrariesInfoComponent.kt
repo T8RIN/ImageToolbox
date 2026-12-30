@@ -26,7 +26,9 @@ import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
 import com.t8rin.imagetoolbox.feature.libraries_info.presentation.LibrariesInfoContent
+import com.t8rin.imagetoolbox.feature.libraries_info.presentation.LibrariesInfoScreen
 import com.t8rin.imagetoolbox.feature.libraries_info.presentation.components.link
+import com.t8rin.imagetoolbox.library_details.presentation.LibraryDetailsScreen
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 
@@ -37,11 +39,11 @@ class LibrariesInfoComponent @AssistedInject constructor(
     dispatchersHolder: DispatchersHolder
 ) : BaseComponent(dispatchersHolder, componentContext), ScreenComponent {
 
-    override val screen get() = Screen.LibrariesInfo
+    override val screen get() = LibrariesInfoScreen
 
     fun selectLibrary(library: Library) {
         onNavigate(
-            Screen.LibraryDetails(
+            LibraryDetailsScreen(
                 name = library.name,
                 htmlDescription = library.licenses.joinToString("\n\n") {
                     it.htmlReadyLicenseContent

@@ -27,6 +27,7 @@ import com.t8rin.imagetoolbox.core.domain.saving.FileController
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.AudioAnalysis
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.VideoToolsScreen
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.VideoAnalysisComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.VideoToolManager
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.silence.SilenceVideoToolContent
@@ -34,7 +35,7 @@ import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 
 class SilenceVideoToolComponent @AssistedInject internal constructor(
-    @Assisted screen: Screen.VideoTools.Silence,
+    @Assisted screen: VideoToolsScreen.Silence,
     @Assisted componentContext: ComponentContext,
     @Assisted onGoBack: () -> Unit,
     @Assisted onNavigate: (Screen) -> Unit,

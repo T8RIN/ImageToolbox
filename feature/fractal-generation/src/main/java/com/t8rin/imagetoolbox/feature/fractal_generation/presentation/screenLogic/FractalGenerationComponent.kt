@@ -47,7 +47,7 @@ import com.t8rin.imagetoolbox.core.ui.utils.helper.Clipboard
 import com.t8rin.imagetoolbox.core.ui.utils.helper.toCoil
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantScreen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantContext
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.feature.fractal_generation.domain.FractalRenderer
 import com.t8rin.imagetoolbox.feature.fractal_generation.domain.model.FractalCamera
@@ -57,6 +57,7 @@ import com.t8rin.imagetoolbox.feature.fractal_generation.domain.model.FractalPar
 import com.t8rin.imagetoolbox.feature.fractal_generation.domain.model.FractalRenderRequest
 import com.t8rin.imagetoolbox.feature.fractal_generation.domain.model.FractalViewport
 import com.t8rin.imagetoolbox.feature.fractal_generation.presentation.FractalGenerationContent
+import com.t8rin.imagetoolbox.feature.fractal_generation.presentation.FractalGenerationScreen
 import com.t8rin.imagetoolbox.feature.fractal_generation.presentation.model.FractalPreviewFrame
 import com.t8rin.imagetoolbox.feature.fractal_generation.presentation.screenLogic.FractalGenerationComponent.HistorySnapshot
 import dagger.assisted.Assisted
@@ -87,7 +88,7 @@ class FractalGenerationComponent @AssistedInject internal constructor(
     componentContext = componentContext
 ), ScreenComponent {
 
-    override val screen get() = Screen.FractalGeneration
+    override val screen get() = FractalGenerationScreen
 
     private val _previewFrame: MutableState<FractalPreviewFrame?> = mutableStateOf(null)
     val previewFrame: FractalPreviewFrame? by _previewFrame
@@ -656,7 +657,7 @@ class FractalGenerationComponent @AssistedInject internal constructor(
         val quality: Quality
     )
 
-    override fun assistantScreen() = screen.assistantScreen(
+    override fun assistantContext() = screen.assistantContext(
         null,
         "imageFormat" to imageFormat.title,
         "quality" to quality.qualityValue,

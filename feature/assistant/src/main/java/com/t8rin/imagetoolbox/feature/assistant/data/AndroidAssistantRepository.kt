@@ -28,7 +28,6 @@ import com.t8rin.imagetoolbox.core.domain.saving.KeepAliveService
 import com.t8rin.imagetoolbox.core.domain.saving.StorageItem
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.settings.domain.SettingsManager
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.utils.fileSize
 import com.t8rin.imagetoolbox.core.utils.imageSize
 import com.t8rin.imagetoolbox.core.utils.mimeType
@@ -58,6 +57,7 @@ import com.t8rin.imagetoolbox.feature.assistant.domain.assistantPrompt
 import com.t8rin.imagetoolbox.feature.assistant.domain.assistantReplyPrompt
 import com.t8rin.imagetoolbox.feature.assistant.domain.documentsSubject
 import com.t8rin.imagetoolbox.feature.assistant.domain.preloadInterpretation
+import com.t8rin.imagetoolbox.feature.weight_resize.presentation.WeightResizeScreen
 import com.t8rin.logger.makeLog
 import com.t8rin.neural_tools.assistant.AssistantModels
 import kotlinx.coroutines.CancellationException
@@ -490,7 +490,7 @@ internal class AndroidAssistantRepository @Inject constructor(
         ): AssistantAnswer? {
             if (actualBytes == null && !smallModel) return null
             val sizeTool =
-                retrieved.tools.firstOrNull { knowledge.resolveTool(it) is Screen.WeightResize }
+                retrieved.tools.firstOrNull { knowledge.resolveTool(it) is WeightResizeScreen }
                     ?: return null
             val amounts = AssistantFileSizePlan.amounts(request).takeIf { it.isNotEmpty() }
                 ?: return null

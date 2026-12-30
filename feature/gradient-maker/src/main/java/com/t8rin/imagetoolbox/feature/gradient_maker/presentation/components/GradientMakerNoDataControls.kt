@@ -47,11 +47,12 @@ import com.t8rin.imagetoolbox.core.resources.icons.MeshDownload
 import com.t8rin.imagetoolbox.core.resources.icons.MeshGradient
 import com.t8rin.imagetoolbox.core.ui.utils.content_pickers.rememberImagePicker
 import com.t8rin.imagetoolbox.core.ui.utils.helper.isPortraitOrientationAsState
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.withModifier
 import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceItem
+import com.t8rin.imagetoolbox.feature.gradient_maker.presentation.GradientMakerScreen
 import com.t8rin.imagetoolbox.feature.gradient_maker.presentation.components.model.GradientMakerType
 import com.t8rin.imagetoolbox.feature.gradient_maker.presentation.screenLogic.GradientMakerComponent
+import com.t8rin.imagetoolbox.feature.mesh_gradients.presentation.MeshGradientsScreen
 
 @Composable
 internal fun GradientMakerNoDataControls(
@@ -70,7 +71,7 @@ internal fun GradientMakerNoDataControls(
 
     val preference1 = @Composable {
         val screen = remember {
-            Screen.GradientMaker()
+            GradientMakerScreen()
         }
         PreferenceItem(
             title = stringResource(screen.title),
@@ -124,7 +125,7 @@ internal fun GradientMakerNoDataControls(
             startIcon = Icons.Outlined.MeshDownload,
             modifier = Modifier.fillMaxWidth(),
             onClick = {
-                component.onNavigate(Screen.MeshGradients)
+                component.onNavigate(MeshGradientsScreen)
             }
         )
     }

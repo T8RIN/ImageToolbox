@@ -34,6 +34,7 @@ import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
 import com.t8rin.imagetoolbox.core.utils.listFilesInDirectoryProgressive
 import com.t8rin.imagetoolbox.core.utils.mimeType
 import com.t8rin.imagetoolbox.core.utils.sortedByType
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.VideoToolsScreen
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.preview.PreviewVideoToolContent
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
@@ -43,7 +44,7 @@ import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.withContext
 
 class PreviewVideoToolComponent @AssistedInject internal constructor(
-    @Assisted override val screen: Screen.VideoTools.Preview,
+    @Assisted override val screen: VideoToolsScreen.Preview,
     @Assisted componentContext: ComponentContext,
     @Assisted val onGoBack: () -> Unit,
     @Assisted val onNavigate: (Screen) -> Unit,

@@ -47,13 +47,14 @@ import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.feature.load_net_image.domain.HtmlImageParser
 import com.t8rin.imagetoolbox.feature.load_net_image.presentation.LoadNetImageContent
+import com.t8rin.imagetoolbox.feature.load_net_image.presentation.LoadNetImageScreen
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.Job
 
 class LoadNetImageComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted override val screen: Screen.LoadNetImage,
+    @Assisted override val screen: LoadNetImageScreen,
     @Assisted val onGoBack: () -> Unit,
     @Assisted val onNavigate: (Screen) -> Unit,
     private val fileController: FileController,

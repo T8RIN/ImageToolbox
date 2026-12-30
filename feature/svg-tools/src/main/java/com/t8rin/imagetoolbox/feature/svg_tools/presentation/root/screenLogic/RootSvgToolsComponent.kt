@@ -23,6 +23,7 @@ import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
 import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
+import com.t8rin.imagetoolbox.feature.svg_tools.presentation.SvgToolsScreen
 import com.t8rin.imagetoolbox.feature.svg_tools.presentation.root.RootSvgToolsContent
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
@@ -34,7 +35,7 @@ class RootSvgToolsComponent @AssistedInject internal constructor(
     dispatchersHolder: DispatchersHolder
 ) : BaseComponent(dispatchersHolder, componentContext), ScreenComponent {
 
-    override val screen get() = Screen.SvgTools
+    override val screen get() = SvgToolsScreen
 
     @Composable
     override fun Content() = RootSvgToolsContent(this)

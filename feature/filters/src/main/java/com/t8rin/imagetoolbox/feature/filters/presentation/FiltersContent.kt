@@ -55,7 +55,6 @@ import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.helper.Clipboard
 import com.t8rin.imagetoolbox.core.ui.utils.helper.ProvideFilterPreview
 import com.t8rin.imagetoolbox.core.ui.utils.helper.isPortraitOrientationAsState
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.widget.AdaptiveLayoutScreen
 import com.t8rin.imagetoolbox.core.ui.widget.buttons.CompareButton
 import com.t8rin.imagetoolbox.core.ui.widget.buttons.ShareButton
@@ -322,11 +321,11 @@ private fun FiltersMainContent(component: FiltersComponent) {
         insetsForNoData = WindowInsets(0),
         noDataControls = {
             when (component.initialType?.let { component.filterType }) {
-                is Screen.Filter.Type.Basic -> ImageNotPickedWidget(
+                is FilterScreen.Type.Basic -> ImageNotPickedWidget(
                     onPickImage = imagePicker::pickImage
                 )
 
-                is Screen.Filter.Type.Masking -> ImageNotPickedWidget(
+                is FilterScreen.Type.Masking -> ImageNotPickedWidget(
                     onPickImage = pickSingleImagePicker::pickImage
                 )
 

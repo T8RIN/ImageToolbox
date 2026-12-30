@@ -26,11 +26,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.t8rin.imagetoolbox.core.ui.utils.helper.isPortraitOrientationAsState
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedLoadingIndicator
 import com.t8rin.imagetoolbox.core.ui.widget.image.ImagesPreviewWithSelection
 import com.t8rin.imagetoolbox.core.ui.widget.image.UrisPreview
 import com.t8rin.imagetoolbox.core.ui.widget.image.urisPreview
+import com.t8rin.imagetoolbox.feature.gif_tools.presentation.GifToolsScreen
 import com.t8rin.imagetoolbox.feature.gif_tools.presentation.screenLogic.GifToolsComponent
 
 @Composable
@@ -55,9 +55,9 @@ internal fun GifToolsImagePreview(
                 EnhancedLoadingIndicator()
             } else {
                 when (type) {
-                    is Screen.GifTools.Type.MergeGif -> Unit
+                    is GifToolsScreen.Type.MergeGif -> Unit
 
-                    is Screen.GifTools.Type.GifToImage -> {
+                    is GifToolsScreen.Type.GifToImage -> {
                         ImagesPreviewWithSelection(
                             imageUris = component.convertedImageUris,
                             imageFrames = component.gifFrames,
@@ -67,49 +67,49 @@ internal fun GifToolsImagePreview(
                         )
                     }
 
-                    is Screen.GifTools.Type.GifToApng -> {
+                    is GifToolsScreen.Type.GifToApng -> {
                         UrisPreview(
                             modifier = Modifier.urisPreview(isPortrait = isPortrait),
                             uris = type.gifUris ?: emptyList(),
                             isPortrait = true,
                             onRemoveUri = {
                                 component.setType(
-                                    Screen.GifTools.Type.GifToApng(type.gifUris?.minus(it))
+                                    GifToolsScreen.Type.GifToApng(type.gifUris?.minus(it))
                                 )
                             },
                             onAddUris = onAddGifsToApng
                         )
                     }
 
-                    is Screen.GifTools.Type.GifToJxl -> {
+                    is GifToolsScreen.Type.GifToJxl -> {
                         UrisPreview(
                             modifier = Modifier.urisPreview(isPortrait = isPortrait),
                             uris = type.gifUris ?: emptyList(),
                             isPortrait = true,
                             onRemoveUri = {
                                 component.setType(
-                                    Screen.GifTools.Type.GifToJxl(type.gifUris?.minus(it))
+                                    GifToolsScreen.Type.GifToJxl(type.gifUris?.minus(it))
                                 )
                             },
                             onAddUris = onAddGifsToJxl
                         )
                     }
 
-                    is Screen.GifTools.Type.GifToWebp -> {
+                    is GifToolsScreen.Type.GifToWebp -> {
                         UrisPreview(
                             modifier = Modifier.urisPreview(isPortrait = isPortrait),
                             uris = type.gifUris ?: emptyList(),
                             isPortrait = true,
                             onRemoveUri = {
                                 component.setType(
-                                    Screen.GifTools.Type.GifToWebp(type.gifUris?.minus(it))
+                                    GifToolsScreen.Type.GifToWebp(type.gifUris?.minus(it))
                                 )
                             },
                             onAddUris = onAddGifsToWebp
                         )
                     }
 
-                    is Screen.GifTools.Type.ImageToGif -> Unit
+                    is GifToolsScreen.Type.ImageToGif -> Unit
                 }
             }
         }

@@ -43,7 +43,7 @@ plugins {
 android.namespace = "com.t8rin.imagetoolbox.core.ui"
 
 dependencies {
-    ksp(projects.core.ksp)
+    api(projects.core.navigation)
     api(projects.core.resources)
     api(projects.core.domain)
     api(projects.core.utils)
@@ -55,7 +55,6 @@ dependencies {
     implementation(libs.compose.highlight)
 
     // Navigation
-    api(libs.decompose.core)
     api(libs.decompose.compose)
 
     //AndroidX

@@ -17,8 +17,6 @@
 
 package com.t8rin.imagetoolbox.feature.settings.di
 
-import androidx.datastore.core.DataMigration
-import androidx.datastore.preferences.core.Preferences
 import com.t8rin.imagetoolbox.core.domain.saving.StorageProvider
 import com.t8rin.imagetoolbox.core.settings.domain.AutoCacheCleanupUseCase
 import com.t8rin.imagetoolbox.core.settings.domain.SettingsInteractor
@@ -28,7 +26,6 @@ import com.t8rin.imagetoolbox.feature.settings.data.AndroidSettingsManager
 import com.t8rin.imagetoolbox.feature.settings.data.AppBackgroundPhotoImporterImpl
 import com.t8rin.imagetoolbox.feature.settings.data.AppThemeRepositoryImpl
 import com.t8rin.imagetoolbox.feature.settings.data.AutoCacheCleanupUseCaseImpl
-import com.t8rin.imagetoolbox.feature.settings.data.SvgToolsMigration
 import com.t8rin.imagetoolbox.feature.settings.data.keys.AppBackgroundPreferencesImpl
 import com.t8rin.imagetoolbox.feature.settings.domain.AppBackgroundPhotoImporter
 import com.t8rin.imagetoolbox.feature.settings.domain.AppBackgroundPreferences
@@ -44,12 +41,6 @@ import javax.inject.Singleton
 @Module
 @InstallIn(SingletonComponent::class)
 internal interface SettingsModule {
-
-    @Binds
-    @IntoSet
-    fun bindSvgToolsMigration(
-        migration: SvgToolsMigration
-    ): DataMigration<Preferences>
 
     @Singleton
     @Binds

@@ -54,7 +54,7 @@ import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.helper.ContextUtils.takePersistablePermission
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantScreen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantContext
 import com.t8rin.imagetoolbox.core.ui.utils.state.savable
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.core.utils.filename
@@ -63,6 +63,7 @@ import com.t8rin.imagetoolbox.feature.watermarking.domain.WatermarkApplier
 import com.t8rin.imagetoolbox.feature.watermarking.domain.WatermarkParams
 import com.t8rin.imagetoolbox.feature.watermarking.domain.resolveFilenamePlaceholder
 import com.t8rin.imagetoolbox.feature.watermarking.presentation.WatermarkingContent
+import com.t8rin.imagetoolbox.feature.watermarking.presentation.WatermarkingScreen
 import com.t8rin.imagetoolbox.feature.watermarking.presentation.model.WatermarkStyle
 import com.t8rin.imagetoolbox.feature.watermarking.presentation.model.WatermarkStyles
 import com.t8rin.imagetoolbox.feature.watermarking.presentation.model.toStyle
@@ -74,7 +75,7 @@ import kotlinx.coroutines.withContext
 
 class WatermarkingComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted override val screen: Screen.Watermarking,
+    @Assisted override val screen: WatermarkingScreen,
     @Assisted val onGoBack: () -> Unit,
     @Assisted val onNavigate: (Screen) -> Unit,
     private val fileController: FileController,
@@ -551,7 +552,7 @@ class WatermarkingComponent @AssistedInject internal constructor(
         val backgroundColorForNoAlphaFormats: ColorModel = ColorModel(-0x1000000)
     )
 
-    override fun assistantScreen() = screen.assistantScreen(
+    override fun assistantContext() = screen.assistantContext(
         uris,
         "imageFormat" to imageFormat.title,
         "quality" to quality.qualityValue,

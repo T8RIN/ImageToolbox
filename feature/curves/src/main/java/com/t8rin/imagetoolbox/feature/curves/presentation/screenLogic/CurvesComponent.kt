@@ -58,10 +58,11 @@ import com.t8rin.imagetoolbox.core.ui.utils.BaseHistoryComponent
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantScreen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantContext
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.core.utils.appContext
 import com.t8rin.imagetoolbox.feature.curves.presentation.CurvesContent
+import com.t8rin.imagetoolbox.feature.curves.presentation.CurvesScreen
 import com.t8rin.imagetoolbox.feature.curves.presentation.screenLogic.CurvesComponent.HistorySnapshot
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
@@ -71,7 +72,7 @@ import kotlinx.coroutines.withContext
 
 class CurvesComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted override val screen: Screen.Curves,
+    @Assisted override val screen: CurvesScreen,
     @Assisted val onGoBack: () -> Unit,
     @Assisted val onNavigate: (Screen) -> Unit,
     private val fileController: FileController,
@@ -502,7 +503,7 @@ class CurvesComponent @AssistedInject internal constructor(
         const val MaxPresetSizeBytes = 20 * 1024 * 1024
     }
 
-    override fun assistantScreen() = screen.assistantScreen(
+    override fun assistantContext() = screen.assistantContext(
         uris,
         "imageFormat" to imageInfo.imageFormat.title,
         "keepExif" to keepExif

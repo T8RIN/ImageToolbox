@@ -72,7 +72,6 @@ import com.t8rin.imagetoolbox.core.ui.utils.content_pickers.rememberFilePicker
 import com.t8rin.imagetoolbox.core.ui.utils.content_pickers.rememberImagePicker
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.helper.isPortraitOrientationAsState
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.widget.AdaptiveLayoutScreen
 import com.t8rin.imagetoolbox.core.ui.widget.buttons.BottomButtonsBlock
 import com.t8rin.imagetoolbox.core.ui.widget.buttons.ShareButton
@@ -134,7 +133,7 @@ fun ApngToolsContent(
                     )
                 } else {
                     component.setType(
-                        Screen.ApngTools.Type.ApngToJxl(uris)
+                        ApngToolsScreen.Type.ApngToJxl(uris)
                     )
                 }
             }
@@ -154,8 +153,8 @@ fun ApngToolsContent(
                     )
                 } else {
                     component.setType(
-                        Screen.ApngTools.Type.ApngToJxl(
-                            (component.type as? Screen.ApngTools.Type.ApngToJxl)?.apngUris?.plus(
+                        ApngToolsScreen.Type.ApngToJxl(
+                            (component.type as? ApngToolsScreen.Type.ApngToJxl)?.apngUris?.plus(
                                 uris
                             )?.distinct()
                         )
@@ -175,7 +174,7 @@ fun ApngToolsContent(
                         icon = Icons.Rounded.Apng
                     )
                 } else {
-                    component.setType(Screen.ApngTools.Type.ApngToGif(uris.distinct()))
+                    component.setType(ApngToolsScreen.Type.ApngToGif(uris.distinct()))
                 }
             }
         }
@@ -192,8 +191,8 @@ fun ApngToolsContent(
                     )
                 } else {
                     component.setType(
-                        Screen.ApngTools.Type.ApngToGif(
-                            (component.type as? Screen.ApngTools.Type.ApngToGif)
+                        ApngToolsScreen.Type.ApngToGif(
+                            (component.type as? ApngToolsScreen.Type.ApngToGif)
                                 ?.apngUris
                                 ?.plus(uris)
                                 ?.distinct()
@@ -214,7 +213,7 @@ fun ApngToolsContent(
                         icon = Icons.Rounded.Apng
                     )
                 } else {
-                    component.setType(Screen.ApngTools.Type.ApngToWebp(uris.distinct()))
+                    component.setType(ApngToolsScreen.Type.ApngToWebp(uris.distinct()))
                 }
             }
         }
@@ -225,7 +224,7 @@ fun ApngToolsContent(
         onSuccess = { list: List<Uri> ->
             list.filter(Uri::isApng).let { uris ->
                 if (uris.isNotEmpty()) {
-                    component.setType(Screen.ApngTools.Type.MergeApng(uris.distinct()))
+                    component.setType(ApngToolsScreen.Type.MergeApng(uris.distinct()))
                 }
             }
         }
@@ -242,8 +241,8 @@ fun ApngToolsContent(
                     )
                 } else {
                     component.setType(
-                        Screen.ApngTools.Type.ApngToWebp(
-                            (component.type as? Screen.ApngTools.Type.ApngToWebp)
+                        ApngToolsScreen.Type.ApngToWebp(
+                            (component.type as? ApngToolsScreen.Type.ApngToWebp)
                                 ?.apngUris
                                 ?.plus(uris)
                                 ?.distinct()
@@ -289,7 +288,7 @@ fun ApngToolsContent(
                     component.imageFrames.getFramePositions(component.convertedImageUris.size).size
                 }
             }
-            val isApngToImage = component.type is Screen.ApngTools.Type.ApngToImage
+            val isApngToImage = component.type is ApngToolsScreen.Type.ApngToImage
             AnimatedVisibility(
                 visible = isApngToImage && pagesSize != component.convertedImageUris.size,
                 enter = fadeIn() + scaleIn() + expandHorizontally(),
@@ -374,7 +373,7 @@ fun ApngToolsContent(
                         EnhancedLoadingIndicator()
                     } else {
                         when (type) {
-                            is Screen.ApngTools.Type.ApngToImage -> {
+                            is ApngToolsScreen.Type.ApngToImage -> {
                                 ImagesPreviewWithSelection(
                                     imageUris = component.convertedImageUris,
                                     imageFrames = component.imageFrames,
@@ -384,28 +383,28 @@ fun ApngToolsContent(
                                 )
                             }
 
-                            is Screen.ApngTools.Type.ApngToJxl -> {
+                            is ApngToolsScreen.Type.ApngToJxl -> {
                                 UrisPreview(
                                     modifier = Modifier.urisPreview(isPortrait = isPortrait),
                                     uris = type.apngUris ?: emptyList(),
                                     isPortrait = true,
                                     onRemoveUri = {
                                         component.setType(
-                                            Screen.ApngTools.Type.ApngToJxl(type.apngUris?.minus(it))
+                                            ApngToolsScreen.Type.ApngToJxl(type.apngUris?.minus(it))
                                         )
                                     },
                                     onAddUris = addApngLauncher::pickFile
                                 )
                             }
 
-                            is Screen.ApngTools.Type.ApngToGif -> {
+                            is ApngToolsScreen.Type.ApngToGif -> {
                                 UrisPreview(
                                     modifier = Modifier.urisPreview(isPortrait = isPortrait),
                                     uris = type.apngUris.orEmpty(),
                                     isPortrait = true,
                                     onRemoveUri = {
                                         component.setType(
-                                            Screen.ApngTools.Type.ApngToGif(
+                                            ApngToolsScreen.Type.ApngToGif(
                                                 type.apngUris?.minus(it)
                                             )
                                         )
@@ -414,14 +413,14 @@ fun ApngToolsContent(
                                 )
                             }
 
-                            is Screen.ApngTools.Type.ApngToWebp -> {
+                            is ApngToolsScreen.Type.ApngToWebp -> {
                                 UrisPreview(
                                     modifier = Modifier.urisPreview(isPortrait = isPortrait),
                                     uris = type.apngUris.orEmpty(),
                                     isPortrait = true,
                                     onRemoveUri = {
                                         component.setType(
-                                            Screen.ApngTools.Type.ApngToWebp(
+                                            ApngToolsScreen.Type.ApngToWebp(
                                                 type.apngUris?.minus(it)
                                             )
                                         )
@@ -430,24 +429,24 @@ fun ApngToolsContent(
                                 )
                             }
 
-                            is Screen.ApngTools.Type.ImageToApng -> Unit
-                            is Screen.ApngTools.Type.MergeApng -> Unit
+                            is ApngToolsScreen.Type.ImageToApng -> Unit
+                            is ApngToolsScreen.Type.MergeApng -> Unit
                         }
                     }
                 }
             }
         },
-        placeImagePreview = component.type !is Screen.ApngTools.Type.ImageToApng &&
-                component.type !is Screen.ApngTools.Type.MergeApng,
+        placeImagePreview = component.type !is ApngToolsScreen.Type.ImageToApng &&
+                component.type !is ApngToolsScreen.Type.MergeApng,
         showImagePreviewAsStickyHeader = false,
         autoClearFocus = false,
         controls = {
             when (val type = component.type) {
-                is Screen.ApngTools.Type.ApngToImage -> {
+                is ApngToolsScreen.Type.ApngToImage -> {
                     Spacer(modifier = Modifier.height(16.dp))
                     ImageFormatSelector(
                         value = component.imageFormat,
-                        quality = if (component.type is Screen.ApngTools.Type.ApngToJxl) {
+                        quality = if (component.type is ApngToolsScreen.Type.ApngToJxl) {
                             component.jxlQuality
                         } else {
                             component.params.quality
@@ -464,7 +463,7 @@ fun ApngToolsContent(
                     Spacer(modifier = Modifier.height(16.dp))
                 }
 
-                is Screen.ApngTools.Type.ImageToApng -> {
+                is ApngToolsScreen.Type.ImageToApng -> {
                     val addImagesToPdfPicker =
                         rememberImagePicker(onSuccess = component::addImageToUris)
 
@@ -484,7 +483,7 @@ fun ApngToolsContent(
                     Spacer(modifier = Modifier.height(16.dp))
                 }
 
-                is Screen.ApngTools.Type.ApngToJxl -> {
+                is ApngToolsScreen.Type.ApngToJxl -> {
                     QualitySelector(
                         imageFormat = ImageFormat.Jxl.Lossy,
                         quality = component.jxlQuality,
@@ -492,7 +491,7 @@ fun ApngToolsContent(
                     )
                 }
 
-                is Screen.ApngTools.Type.ApngToGif -> {
+                is ApngToolsScreen.Type.ApngToGif -> {
                     QualitySelector(
                         imageFormat = ImageFormat.Gif,
                         quality = component.gifQuality,
@@ -500,7 +499,7 @@ fun ApngToolsContent(
                     )
                 }
 
-                is Screen.ApngTools.Type.ApngToWebp -> {
+                is ApngToolsScreen.Type.ApngToWebp -> {
                     QualitySelector(
                         imageFormat = ImageFormat.Webp.Lossy,
                         quality = component.webpQuality,
@@ -508,7 +507,7 @@ fun ApngToolsContent(
                     )
                 }
 
-                is Screen.ApngTools.Type.MergeApng -> {
+                is ApngToolsScreen.Type.MergeApng -> {
                     AnimationMergeControls(
                         uris = type.apngUris.orEmpty(),
                         mimeType = MimeType.Png,
@@ -559,11 +558,11 @@ fun ApngToolsContent(
                 isNoData = component.type == null,
                 onSecondaryButtonClick = {
                     when (component.type) {
-                        is Screen.ApngTools.Type.ApngToImage -> pickSingleApngLauncher.pickFile()
-                        is Screen.ApngTools.Type.ApngToGif -> pickMultipleApngToGifLauncher.pickFile()
-                        is Screen.ApngTools.Type.ApngToWebp -> pickMultipleApngToWebpLauncher.pickFile()
-                        is Screen.ApngTools.Type.ApngToJxl -> pickMultipleApngLauncher.pickFile()
-                        is Screen.ApngTools.Type.MergeApng -> pickMultipleApngToMergeLauncher.pickFile()
+                        is ApngToolsScreen.Type.ApngToImage -> pickSingleApngLauncher.pickFile()
+                        is ApngToolsScreen.Type.ApngToGif -> pickMultipleApngToGifLauncher.pickFile()
+                        is ApngToolsScreen.Type.ApngToWebp -> pickMultipleApngToWebpLauncher.pickFile()
+                        is ApngToolsScreen.Type.ApngToJxl -> pickMultipleApngLauncher.pickFile()
+                        is ApngToolsScreen.Type.MergeApng -> pickMultipleApngToMergeLauncher.pickFile()
                         else -> imagePicker.pickImage()
                     }
                 },
@@ -572,7 +571,7 @@ fun ApngToolsContent(
                     saveBitmaps(null)
                 },
                 onPrimaryButtonLongClick = {
-                    if (component.type is Screen.ApngTools.Type.ImageToApng) {
+                    if (component.type is ApngToolsScreen.Type.ImageToApng) {
                         saveBitmaps(null)
                     } else showFolderSelectionDialog = true
                 },
@@ -580,7 +579,7 @@ fun ApngToolsContent(
                     if (isPortrait) actions()
                 },
                 showNullDataButtonAsContainer = true,
-                onSecondaryButtonLongClick = if (component.type is Screen.ApngTools.Type.ImageToApng || component.type == null) {
+                onSecondaryButtonLongClick = if (component.type is ApngToolsScreen.Type.ImageToApng || component.type == null) {
                     {
                         showOneTimeImagePickingDialog = true
                     }
@@ -602,7 +601,7 @@ fun ApngToolsContent(
         insetsForNoData = WindowInsets(0),
         noDataControls = {
             val types = remember {
-                Screen.ApngTools.Type.entries
+                ApngToolsScreen.Type.entries
             }
             val preference1 = @Composable {
                 PreferenceItem(

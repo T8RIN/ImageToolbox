@@ -34,13 +34,15 @@ import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.utils.filename
 import com.t8rin.imagetoolbox.core.utils.getString
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.PdfManager
+import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.PdfToolsScreen
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.common.BatchPdfToolComponent
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.ocr.OCRPdfToolContent
+import com.t8rin.imagetoolbox.feature.recognize.text.presentation.RecognizeTextScreen
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 
 class OCRPdfToolComponent @AssistedInject internal constructor(
-    @Assisted override val screen: Screen.PdfTools.OCR,
+    @Assisted override val screen: PdfToolsScreen.OCR,
     @Assisted componentContext: ComponentContext,
     @Assisted onGoBack: () -> Unit,
     @Assisted onNavigate: (Screen) -> Unit,
@@ -71,7 +73,7 @@ class OCRPdfToolComponent @AssistedInject internal constructor(
             onSuccess = { results ->
                 val pages = results.flatten().map(String::toUri)
                 onNavigate(
-                    Screen.RecognizeText(Screen.RecognizeText.Type.WriteToFile(pages))
+                    RecognizeTextScreen(RecognizeTextScreen.Type.WriteToFile(pages))
                 )
             },
             onFailure = {

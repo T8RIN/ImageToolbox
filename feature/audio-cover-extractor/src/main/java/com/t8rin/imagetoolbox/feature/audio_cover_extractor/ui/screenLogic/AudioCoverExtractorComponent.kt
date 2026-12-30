@@ -43,11 +43,12 @@ import com.t8rin.imagetoolbox.core.domain.utils.smartJob
 import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantScreen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantContext
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.feature.audio_cover_extractor.domain.AudioCoverRetriever
 import com.t8rin.imagetoolbox.feature.audio_cover_extractor.domain.model.AudioCoverResult
 import com.t8rin.imagetoolbox.feature.audio_cover_extractor.ui.AudioCoverExtractorContent
+import com.t8rin.imagetoolbox.feature.audio_cover_extractor.ui.AudioCoverExtractorScreen
 import com.t8rin.imagetoolbox.feature.audio_cover_extractor.ui.components.AudioWithCover
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
@@ -59,7 +60,7 @@ import kotlinx.coroutines.sync.withPermit
 
 class AudioCoverExtractorComponent @AssistedInject constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted override val screen: Screen.AudioCoverExtractor,
+    @Assisted override val screen: AudioCoverExtractorScreen,
     @Assisted val onGoBack: () -> Unit,
     @Assisted val onNavigate: (Screen) -> Unit,
     private val fileController: FileController,
@@ -269,7 +270,7 @@ class AudioCoverExtractorComponent @AssistedInject constructor(
         covers.size == 1
     }
 
-    override fun assistantScreen() = screen.assistantScreen(
+    override fun assistantContext() = screen.assistantContext(
         covers.map { it.audioUri },
         "imageFormat" to imageFormat.title,
         "quality" to quality.qualityValue,

@@ -48,11 +48,11 @@ import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.helper.toCoil
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.core.utils.toImageModel
 import com.t8rin.imagetoolbox.feature.shader_studio.presentation.ShaderStudioContent
+import com.t8rin.imagetoolbox.feature.shader_studio.presentation.ShaderStudioScreen
 import dagger.Lazy
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
@@ -71,7 +71,7 @@ class ShaderStudioComponent @AssistedInject internal constructor(
     dispatchersHolder: DispatchersHolder
 ) : BaseComponent(dispatchersHolder, componentContext), ScreenComponent {
 
-    override val screen get() = Screen.ShaderStudio
+    override val screen get() = ShaderStudioScreen
 
     val presets: StateFlow<List<ShaderPreset>> = shaderPresetRepository.getPresets()
         .stateIn(

@@ -38,6 +38,7 @@ import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedButton
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.enhancedFlingBehavior
 import com.t8rin.imagetoolbox.feature.help.domain.model.HelpTip
+import com.t8rin.imagetoolbox.feature.settings.presentation.SettingsScreen
 
 @Composable
 internal fun TutorialDetailContent(
@@ -82,7 +83,7 @@ internal fun TutorialDetailContent(
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
                             text = stringResource(
-                                if (screen is Screen.Settings) R.string.settings else R.string.open_tool
+                                if (screen is SettingsScreen) R.string.settings else R.string.open_tool
                             )
                         )
                     }

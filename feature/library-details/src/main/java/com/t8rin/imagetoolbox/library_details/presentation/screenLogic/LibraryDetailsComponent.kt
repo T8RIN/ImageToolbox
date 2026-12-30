@@ -21,16 +21,16 @@ import androidx.compose.runtime.Composable
 import com.arkivanov.decompose.ComponentContext
 import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
 import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
 import com.t8rin.imagetoolbox.library_details.presentation.LibraryDetailsContent
+import com.t8rin.imagetoolbox.library_details.presentation.LibraryDetailsScreen
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 
 class LibraryDetailsComponent @AssistedInject constructor(
     @Assisted componentContext: ComponentContext,
     @Assisted val onGoBack: () -> Unit,
-    @Assisted override val screen: Screen.LibraryDetails,
+    @Assisted override val screen: LibraryDetailsScreen,
     dispatchersHolder: DispatchersHolder
 ) : BaseComponent(dispatchersHolder, componentContext), ScreenComponent {
 

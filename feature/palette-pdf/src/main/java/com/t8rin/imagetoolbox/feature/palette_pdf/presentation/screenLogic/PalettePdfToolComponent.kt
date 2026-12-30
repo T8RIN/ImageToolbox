@@ -35,20 +35,21 @@ import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantScreen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantContext
 import com.t8rin.imagetoolbox.core.utils.appContext
 import com.t8rin.imagetoolbox.core.utils.filename
 import com.t8rin.imagetoolbox.feature.palette_pdf.domain.PalettePdfExporter
 import com.t8rin.imagetoolbox.feature.palette_pdf.domain.model.PalettePdfParams
 import com.t8rin.imagetoolbox.feature.palette_pdf.domain.model.PalettePdfSourceType
 import com.t8rin.imagetoolbox.feature.palette_pdf.presentation.PalettePdfToolContent
+import com.t8rin.imagetoolbox.feature.palette_pdf.presentation.PalettePdfToolScreen
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.Job
 
 class PalettePdfToolComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted override val screen: Screen.PalettePdfTool,
+    @Assisted override val screen: PalettePdfToolScreen,
     @Assisted val onGoBack: () -> Unit,
     @Assisted val onNavigate: (Screen) -> Unit,
     private val fileController: FileController,
@@ -224,7 +225,7 @@ class PalettePdfToolComponent @AssistedInject internal constructor(
         )
     }
 
-    override fun assistantScreen() = screen.assistantScreen(
+    override fun assistantContext() = screen.assistantContext(
         listOfNotNull(sourceUri),
         "sourceType" to sourceType,
         "maximumColorCount" to params.maximumColorCount

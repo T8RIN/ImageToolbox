@@ -27,12 +27,15 @@ import com.t8rin.imagetoolbox.core.domain.model.AssistantModel
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.settings.presentation.model.Setting
 import com.t8rin.imagetoolbox.core.settings.presentation.model.key
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.feature.assistant.di.AssistantEntryPoint
 import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantAnswer
 import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantRequest
 import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantScreenContext
 import com.t8rin.imagetoolbox.feature.assistant.domain.assistantPrompt
+import com.t8rin.imagetoolbox.feature.filters.presentation.FilterScreen
+import com.t8rin.imagetoolbox.feature.gif_tools.presentation.GifToolsScreen
+import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.PdfToolsScreen
+import com.t8rin.imagetoolbox.feature.weight_resize.presentation.WeightResizeScreen
 import com.t8rin.neural_tools.assistant.AssistantModels
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
@@ -117,10 +120,10 @@ class AssistantGenerationInstrumentedTest {
             "current_tool" to AssistantRequest(
                 "Как лучше настроить этот инструмент?",
                 AssistantScreenContext(
-                    toolId = Screen.WeightResize().id,
+                    toolId = WeightResizeScreen().id,
                     selectedUris = listOf("content://assistant-test/photo"),
                     parameters = mapOf(
-                        "toolKey" to Screen.WeightResize().simpleName,
+                        "toolKey" to WeightResizeScreen().simpleName,
                         "maxBytes" to "512000", "imageFormat" to "PNG", "keepExif" to "true"
                     )
                 )
@@ -146,7 +149,7 @@ class AssistantGenerationInstrumentedTest {
                             answer.tools.isNotEmpty()
                         )
 
-                        "current_tool" -> assertTrue(answer.tools.any { it.key == Screen.WeightResize().simpleName })
+                        "current_tool" -> assertTrue(answer.tools.any { it.key == WeightResizeScreen().simpleName })
                         "setting" -> assertTrue(answer.settings.any { it.key == Setting.DeleteOriginalsAfterSave.key() })
                     }
                     assertFalse(
@@ -202,9 +205,9 @@ class AssistantGenerationInstrumentedTest {
             "selected_filter" to AssistantRequest(
                 "Что делает этот фильтр?",
                 AssistantScreenContext(
-                    toolId = Screen.Filter().id,
+                    toolId = FilterScreen().id,
                     parameters = mapOf(
-                        "toolKey" to Screen.Filter().simpleName,
+                        "toolKey" to FilterScreen().simpleName,
                         "filterKey" to "white_balance"
                     )
                 )
@@ -232,11 +235,11 @@ class AssistantGenerationInstrumentedTest {
                     )
                     when (fixture.first) {
                         "gif_frames" -> assertTrue(answer.tools.any {
-                            (knowledge.resolveTool(it) as? Screen.GifTools)?.type is Screen.GifTools.Type.ImageToGif
+                            (knowledge.resolveTool(it) as? GifToolsScreen)?.type is GifToolsScreen.Type.ImageToGif
                         })
 
                         "flatten_pdf" -> assertTrue(answer.tools.any {
-                            knowledge.resolveTool(it) is Screen.PdfTools.Flatten
+                            knowledge.resolveTool(it) is PdfToolsScreen.Flatten
                         })
 
                         "exif_date" -> assertTrue(answer.settings.any {
@@ -249,7 +252,7 @@ class AssistantGenerationInstrumentedTest {
 
                         "photo_opacity" -> {
                             assertTrue(answer.tools.any {
-                                knowledge.resolveTool(it) is Screen.Filter
+                                knowledge.resolveTool(it) is FilterScreen
                             })
                             assertTrue(answer.settings.isEmpty())
                         }
@@ -264,8 +267,8 @@ class AssistantGenerationInstrumentedTest {
                                 else -> fixture.first
                             }
                             assertTrue(answer.tools.any {
-                                ((knowledge.resolveTool(it) as? Screen.Filter)?.type
-                                        as? Screen.Filter.Type.Basic)?.filterKey == key
+                                ((knowledge.resolveTool(it) as? FilterScreen)?.type
+                                        as? FilterScreen.Type.Basic)?.filterKey == key
                             })
                             assertTrue(answer.settings.isEmpty())
                         }
@@ -1174,7 +1177,7 @@ class AssistantGenerationInstrumentedTest {
         if (name.endsWith("compress_question")) {
             assertTrue(
                 "Compression tool link is missing",
-                reply.tools.any { it.key == Screen.WeightResize().simpleName })
+                reply.tools.any { it.key == WeightResizeScreen().simpleName })
             val title = services.resources.getStringLocalized(
                 R.string.by_bytes_resize,
                 if (name.startsWith("ru_")) "ru" else "en"

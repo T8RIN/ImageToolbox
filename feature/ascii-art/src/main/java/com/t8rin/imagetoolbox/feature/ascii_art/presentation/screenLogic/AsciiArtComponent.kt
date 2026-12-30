@@ -35,12 +35,12 @@ import com.t8rin.imagetoolbox.core.settings.domain.SettingsProvider
 import com.t8rin.imagetoolbox.core.settings.presentation.model.asFontType
 import com.t8rin.imagetoolbox.core.ui.utils.BaseHistoryComponent
 import com.t8rin.imagetoolbox.core.ui.utils.helper.toCoil
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantScreen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantContext
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.feature.ascii_art.domain.AsciiConverter
 import com.t8rin.imagetoolbox.feature.ascii_art.presentation.AsciiArtContent
+import com.t8rin.imagetoolbox.feature.ascii_art.presentation.AsciiArtScreen
 import com.t8rin.imagetoolbox.feature.ascii_art.presentation.screenLogic.AsciiArtComponent.HistorySnapshot
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
@@ -49,7 +49,7 @@ import kotlinx.coroutines.flow.onEach
 
 class AsciiArtComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted override val screen: Screen.AsciiArt,
+    @Assisted override val screen: AsciiArtScreen,
     @Assisted val onGoBack: () -> Unit,
     private val imageGetter: ImageGetter<Bitmap>,
     private val asciiConverter: AsciiConverter<Bitmap>,
@@ -166,7 +166,7 @@ class AsciiArtComponent @AssistedInject internal constructor(
         val isInvertImage: Boolean = false
     )
 
-    override fun assistantScreen() = screen.assistantScreen(
+    override fun assistantContext() = screen.assistantContext(
         listOf(uri),
         "fontSize" to fontSize,
         "invertImage" to isInvertImage

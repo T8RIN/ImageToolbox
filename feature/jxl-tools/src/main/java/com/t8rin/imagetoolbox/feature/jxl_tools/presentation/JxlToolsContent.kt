@@ -36,7 +36,6 @@ import com.t8rin.imagetoolbox.core.resources.icons.Jxl
 import com.t8rin.imagetoolbox.core.ui.utils.content_pickers.rememberFilePicker
 import com.t8rin.imagetoolbox.core.ui.utils.content_pickers.rememberImagePicker
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.widget.AdaptiveLayoutScreen
 import com.t8rin.imagetoolbox.core.ui.widget.buttons.ShareButton
 import com.t8rin.imagetoolbox.core.ui.widget.dialogs.ExitWithoutSavingDialog
@@ -57,14 +56,14 @@ fun JxlToolsContent(
     component: JxlToolsComponent
 ) {
     var pendingJxlType by remember {
-        mutableStateOf<Screen.JxlTools.Type?>(null)
+        mutableStateOf<JxlToolsScreen.Type?>(null)
     }
     val pickJpegsLauncher = rememberFilePicker(
         mimeType = MimeType.JpgAll,
         onSuccess = { list: List<Uri> ->
             list.let { uris ->
                 component.setType(
-                    type = Screen.JxlTools.Type.JpegToJxl(uris)
+                    type = JxlToolsScreen.Type.JpegToJxl(uris)
                 )
             }
         }
@@ -82,11 +81,11 @@ fun JxlToolsContent(
             } else {
                 component.setType(
                     type = when (pendingJxlType ?: component.type) {
-                        is Screen.JxlTools.Type.JxlToGif -> Screen.JxlTools.Type.JxlToGif(uris)
-                        is Screen.JxlTools.Type.JxlToApng -> Screen.JxlTools.Type.JxlToApng(uris)
-                        is Screen.JxlTools.Type.JxlToWebp -> Screen.JxlTools.Type.JxlToWebp(uris)
-                        is Screen.JxlTools.Type.MergeJxl -> Screen.JxlTools.Type.MergeJxl(uris)
-                        else -> Screen.JxlTools.Type.JxlToJpeg(uris)
+                        is JxlToolsScreen.Type.JxlToGif -> JxlToolsScreen.Type.JxlToGif(uris)
+                        is JxlToolsScreen.Type.JxlToApng -> JxlToolsScreen.Type.JxlToApng(uris)
+                        is JxlToolsScreen.Type.JxlToWebp -> JxlToolsScreen.Type.JxlToWebp(uris)
+                        is JxlToolsScreen.Type.MergeJxl -> JxlToolsScreen.Type.MergeJxl(uris)
+                        else -> JxlToolsScreen.Type.JxlToJpeg(uris)
                     }
                 )
                 pendingJxlType = null
@@ -97,7 +96,7 @@ fun JxlToolsContent(
     val pickSingleJxlLauncher = rememberFilePicker { uri: Uri ->
         if (uri.isJxl()) {
             component.setType(
-                type = Screen.JxlTools.Type.JxlToImage(uri)
+                type = JxlToolsScreen.Type.JxlToImage(uri)
             )
         } else {
             AppToastHost.showToast(
@@ -109,14 +108,14 @@ fun JxlToolsContent(
 
     val imagePicker = rememberImagePicker { uris: List<Uri> ->
         component.setType(
-            type = Screen.JxlTools.Type.ImageToJxl(uris)
+            type = JxlToolsScreen.Type.ImageToJxl(uris)
         )
     }
 
     val addImagesImagePicker = rememberImagePicker { uris: List<Uri> ->
         component.setType(
-            type = Screen.JxlTools.Type.ImageToJxl(
-                (component.type as? Screen.JxlTools.Type.ImageToJxl)?.imageUris?.plus(uris)
+            type = JxlToolsScreen.Type.ImageToJxl(
+                (component.type as? JxlToolsScreen.Type.ImageToJxl)?.imageUris?.plus(uris)
                     ?.distinct()
             )
         )
@@ -126,7 +125,7 @@ fun JxlToolsContent(
         mimeType = MimeType.JpgAll,
         onSuccess = { list: List<Uri> ->
             component.setType(
-                type = (component.type as? Screen.JxlTools.Type.JpegToJxl)?.let {
+                type = (component.type as? JxlToolsScreen.Type.JpegToJxl)?.let {
                     it.copy(jpegImageUris = it.jpegImageUris?.plus(list)?.distinct())
                 }
             )
@@ -145,23 +144,23 @@ fun JxlToolsContent(
             } else {
                 component.setType(
                     type = when (val type = component.type) {
-                        is Screen.JxlTools.Type.JxlToJpeg -> type.copy(
+                        is JxlToolsScreen.Type.JxlToJpeg -> type.copy(
                             jxlImageUris = type.jxlImageUris?.plus(uris)?.distinct()
                         )
 
-                        is Screen.JxlTools.Type.JxlToGif -> type.copy(
+                        is JxlToolsScreen.Type.JxlToGif -> type.copy(
                             jxlUris = type.jxlUris?.plus(uris)?.distinct()
                         )
 
-                        is Screen.JxlTools.Type.JxlToApng -> type.copy(
+                        is JxlToolsScreen.Type.JxlToApng -> type.copy(
                             jxlUris = type.jxlUris?.plus(uris)?.distinct()
                         )
 
-                        is Screen.JxlTools.Type.JxlToWebp -> type.copy(
+                        is JxlToolsScreen.Type.JxlToWebp -> type.copy(
                             jxlUris = type.jxlUris?.plus(uris)?.distinct()
                         )
 
-                        is Screen.JxlTools.Type.MergeJxl -> type.copy(
+                        is JxlToolsScreen.Type.MergeJxl -> type.copy(
                             jxlUris = type.jxlUris?.plus(uris)?.distinct()
                         )
 
@@ -172,32 +171,32 @@ fun JxlToolsContent(
         }
     }
 
-    fun pickImage(type: Screen.JxlTools.Type? = null) {
+    fun pickImage(type: JxlToolsScreen.Type? = null) {
         when (type ?: component.type) {
-            is Screen.JxlTools.Type.ImageToJxl -> imagePicker.pickImage()
-            is Screen.JxlTools.Type.JpegToJxl -> pickJpegsLauncher.pickFile()
-            is Screen.JxlTools.Type.JxlToImage -> pickSingleJxlLauncher.pickFile()
-            is Screen.JxlTools.Type.JxlToJpeg -> {
+            is JxlToolsScreen.Type.ImageToJxl -> imagePicker.pickImage()
+            is JxlToolsScreen.Type.JpegToJxl -> pickJpegsLauncher.pickFile()
+            is JxlToolsScreen.Type.JxlToImage -> pickSingleJxlLauncher.pickFile()
+            is JxlToolsScreen.Type.JxlToJpeg -> {
                 pendingJxlType = type
                 pickJxlsLauncher.pickFile()
             }
 
-            is Screen.JxlTools.Type.JxlToGif -> {
+            is JxlToolsScreen.Type.JxlToGif -> {
                 pendingJxlType = type
                 pickJxlsLauncher.pickFile()
             }
 
-            is Screen.JxlTools.Type.JxlToApng -> {
+            is JxlToolsScreen.Type.JxlToApng -> {
                 pendingJxlType = type
                 pickJxlsLauncher.pickFile()
             }
 
-            is Screen.JxlTools.Type.JxlToWebp -> {
+            is JxlToolsScreen.Type.JxlToWebp -> {
                 pendingJxlType = type
                 pickJxlsLauncher.pickFile()
             }
 
-            is Screen.JxlTools.Type.MergeJxl -> {
+            is JxlToolsScreen.Type.MergeJxl -> {
                 pendingJxlType = type
                 pickJxlsLauncher.pickFile()
             }
@@ -208,8 +207,8 @@ fun JxlToolsContent(
 
     val addImages: () -> Unit = {
         when (component.type) {
-            is Screen.JxlTools.Type.ImageToJxl -> addImagesImagePicker.pickImage()
-            is Screen.JxlTools.Type.JpegToJxl -> addJpegsLauncher.pickFile()
+            is JxlToolsScreen.Type.ImageToJxl -> addImagesImagePicker.pickImage()
+            is JxlToolsScreen.Type.JpegToJxl -> addJpegsLauncher.pickFile()
             else -> addJxlsLauncher.pickFile()
         }
     }
@@ -239,7 +238,7 @@ fun JxlToolsContent(
             JxlToolsTopAppBarActions(component = component)
         },
         actions = {
-            if (component.type is Screen.JxlTools.Type.JxlToImage) {
+            if (component.type is JxlToolsScreen.Type.JxlToImage) {
                 var editSheetData by remember {
                     mutableStateOf(listOf<Uri>())
                 }
@@ -263,8 +262,8 @@ fun JxlToolsContent(
             )
         },
         placeImagePreview = component.type == null
-                || component.type is Screen.JxlTools.Type.JxlToImage
-                || component.type is Screen.JxlTools.Type.ImageToJxl,
+                || component.type is JxlToolsScreen.Type.JxlToImage
+                || component.type is JxlToolsScreen.Type.ImageToJxl,
         showImagePreviewAsStickyHeader = false,
         autoClearFocus = false,
         controls = {

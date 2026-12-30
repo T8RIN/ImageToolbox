@@ -24,23 +24,23 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.t8rin.imagetoolbox.core.domain.image.model.ImageFormat
 import com.t8rin.imagetoolbox.core.ui.utils.content_pickers.rememberImagePicker
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.widget.controls.ImageReorderCarousel
 import com.t8rin.imagetoolbox.core.ui.widget.controls.selection.ImageFormatSelector
 import com.t8rin.imagetoolbox.core.ui.widget.controls.selection.QualitySelector
+import com.t8rin.imagetoolbox.feature.gif_tools.presentation.GifToolsScreen
 import com.t8rin.imagetoolbox.feature.gif_tools.presentation.screenLogic.GifToolsComponent
 
 @Composable
 internal fun GifToolsControls(component: GifToolsComponent) {
     when (val type = component.type) {
-        is Screen.GifTools.Type.MergeGif -> {
+        is GifToolsScreen.Type.MergeGif -> {
             GifMergeControls(
                 component = component,
                 type = type
             )
         }
 
-        is Screen.GifTools.Type.GifToImage -> {
+        is GifToolsScreen.Type.GifToImage -> {
             Spacer(modifier = Modifier.height(16.dp))
             ImageFormatSelector(
                 value = component.imageFormat,
@@ -55,7 +55,7 @@ internal fun GifToolsControls(component: GifToolsComponent) {
             )
         }
 
-        is Screen.GifTools.Type.ImageToGif -> {
+        is GifToolsScreen.Type.ImageToGif -> {
             val addImagesToGifPicker =
                 rememberImagePicker(onSuccess = component::addImageToUris)
             Spacer(modifier = Modifier.height(16.dp))
@@ -74,9 +74,9 @@ internal fun GifToolsControls(component: GifToolsComponent) {
             )
         }
 
-        is Screen.GifTools.Type.GifToApng -> Unit
+        is GifToolsScreen.Type.GifToApng -> Unit
 
-        is Screen.GifTools.Type.GifToJxl -> {
+        is GifToolsScreen.Type.GifToJxl -> {
             QualitySelector(
                 imageFormat = ImageFormat.Jxl.Lossy,
                 quality = component.jxlQuality,
@@ -84,7 +84,7 @@ internal fun GifToolsControls(component: GifToolsComponent) {
             )
         }
 
-        is Screen.GifTools.Type.GifToWebp -> {
+        is GifToolsScreen.Type.GifToWebp -> {
             QualitySelector(
                 imageFormat = ImageFormat.Jpg,
                 quality = component.webpQuality,

@@ -35,7 +35,7 @@ import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantScreen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantContext
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.PdfManager
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfCheckResult
@@ -128,7 +128,7 @@ abstract class BasePdfToolComponent(
 
     protected open fun getKey(): Pair<String, Uri?>? = null
 
-    protected fun assistantScreen(uris: List<Uri>?) = screen.assistantScreen(
+    protected fun assistantContext(uris: List<Uri>?) = screen.assistantContext(
         uris,
         "haveChanges" to haveChanges
     )

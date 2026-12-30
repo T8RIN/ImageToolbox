@@ -24,7 +24,6 @@ import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.settings.domain.SettingsProvider
 import com.t8rin.imagetoolbox.core.settings.presentation.model.Setting
 import com.t8rin.imagetoolbox.core.settings.presentation.model.key
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantAnswer
 import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantGalleryCatalog
 import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantGalleryPerson
@@ -46,6 +45,7 @@ import com.t8rin.imagetoolbox.feature.media_picker.domain.GalleryIndexScheduler
 import com.t8rin.imagetoolbox.feature.media_picker.domain.model.AllowedMedia
 import com.t8rin.imagetoolbox.feature.media_picker.domain.model.Media
 import com.t8rin.imagetoolbox.feature.media_picker.domain.model.SemanticSearchCategory
+import com.t8rin.imagetoolbox.feature.media_picker.presentation.GalleryScreen
 import com.t8rin.logger.makeLog
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CancellationException
@@ -401,7 +401,7 @@ class AndroidAssistantGallerySearch @Inject constructor(
             ) else emptyList(),
             tools = if (setting != null) emptyList() else listOf(
                 AssistantTool(
-                    key = Screen.Gallery.simpleName,
+                    key = GalleryScreen.simpleName,
                     title = text(R.string.assistant_gallery_open),
                     subtitle = text(R.string.custom_gallery_sub)
                 )

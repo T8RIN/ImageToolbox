@@ -33,6 +33,7 @@ import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.utils.filename
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.VideoToolsScreen
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.BaseVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.VideoToolManager
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.repair.RepairVideoToolContent
@@ -41,7 +42,7 @@ import dagger.assisted.AssistedInject
 import kotlinx.coroutines.isActive
 
 class RepairVideoToolComponent @AssistedInject internal constructor(
-    @Assisted screen: Screen.VideoTools.Repair,
+    @Assisted screen: VideoToolsScreen.Repair,
     @Assisted componentContext: ComponentContext,
     @Assisted onGoBack: () -> Unit,
     @Assisted onNavigate: (Screen) -> Unit,

@@ -33,10 +33,10 @@ import com.t8rin.imagetoolbox.core.ui.utils.content_pickers.Picker
 import com.t8rin.imagetoolbox.core.ui.utils.content_pickers.rememberFileCreator
 import com.t8rin.imagetoolbox.core.ui.utils.helper.Clipboard
 import com.t8rin.imagetoolbox.core.ui.utils.helper.isPortraitOrientationAsState
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.widget.buttons.BottomButtonsBlock
 import com.t8rin.imagetoolbox.core.ui.widget.dialogs.OneTimeImagePickingDialog
 import com.t8rin.imagetoolbox.core.ui.widget.dialogs.OneTimeSaveLocationSelectionDialog
+import com.t8rin.imagetoolbox.feature.recognize.text.presentation.RecognizeTextScreen
 import com.t8rin.imagetoolbox.feature.recognize.text.presentation.screenLogic.RecognizeTextComponent
 
 @Composable
@@ -50,7 +50,7 @@ internal fun RecognizeTextButtons(
     val filenameSelectionData = remember(type) {
         component.getFilenameSelectionData()
     }
-    val isExtraction = type is Screen.RecognizeText.Type.Extraction
+    val isExtraction = type is RecognizeTextScreen.Type.Extraction
 
     val isHaveText = component.editedText.orEmpty().isNotEmpty()
 
@@ -82,7 +82,7 @@ internal fun RecognizeTextButtons(
         onPrimaryButtonClick = {
             if (isExtraction) {
                 copyText()
-            } else if (type is Screen.RecognizeText.Type.WriteToSearchablePdf) {
+            } else if (type is RecognizeTextScreen.Type.WriteToSearchablePdf) {
                 saveSearchablePdfLauncher.make(component.generateSearchablePdfFilename())
             } else {
                 save(null)
@@ -111,7 +111,7 @@ internal fun RecognizeTextButtons(
         onDismiss = { showFolderSelectionDialog = false },
         onSaveRequest = save,
         filenameSelectionData = filenameSelectionData,
-        hasOriginalUri = type is Screen.RecognizeText.Type.WriteToMetadata
+        hasOriginalUri = type is RecognizeTextScreen.Type.WriteToMetadata
     )
     OneTimeImagePickingDialog(
         onDismiss = { showOneTimeImagePickingDialog = false },

@@ -44,13 +44,14 @@ import com.t8rin.imagetoolbox.core.ui.utils.BaseHistoryComponent
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantScreen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantContext
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.feature.image_stacking.domain.ImageStacker
 import com.t8rin.imagetoolbox.feature.image_stacking.domain.StackImage
 import com.t8rin.imagetoolbox.feature.image_stacking.domain.StackingParams
 import com.t8rin.imagetoolbox.feature.image_stacking.domain.toStackImage
 import com.t8rin.imagetoolbox.feature.image_stacking.presentation.ImageStackingContent
+import com.t8rin.imagetoolbox.feature.image_stacking.presentation.ImageStackingScreen
 import com.t8rin.imagetoolbox.feature.image_stacking.presentation.screenLogic.ImageStackingComponent.HistorySnapshot
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
@@ -61,7 +62,7 @@ import java.lang.ref.WeakReference
 
 class ImageStackingComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted override val screen: Screen.ImageStacking,
+    @Assisted override val screen: ImageStackingScreen,
     @Assisted val onGoBack: () -> Unit,
     @Assisted val onNavigate: (Screen) -> Unit,
     private val shareProvider: ImageShareProvider<Bitmap>,
@@ -430,7 +431,7 @@ class ImageStackingComponent @AssistedInject internal constructor(
         val backgroundColorForNoAlphaFormats: ColorModel = ColorModel(-0x1000000)
     )
 
-    override fun assistantScreen() = screen.assistantScreen(
+    override fun assistantContext() = screen.assistantContext(
         stackImages.map { it.uri.toUri() },
         "imageFormat" to imageInfo.imageFormat.title
     )

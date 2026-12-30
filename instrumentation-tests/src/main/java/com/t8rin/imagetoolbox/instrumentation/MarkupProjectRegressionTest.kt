@@ -48,7 +48,6 @@ import com.t8rin.imagetoolbox.core.domain.model.IntegerSize
 import com.t8rin.imagetoolbox.core.domain.saving.io.use
 import com.t8rin.imagetoolbox.core.settings.domain.SettingsManager
 import com.t8rin.imagetoolbox.core.settings.presentation.model.UiFontFamily
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.utils.createZip
 import com.t8rin.imagetoolbox.core.utils.putEntry
 import com.t8rin.imagetoolbox.feature.markup_layers.data.AndroidMarkupLayersApplier
@@ -64,6 +63,7 @@ import com.t8rin.imagetoolbox.feature.markup_layers.domain.MarkupProject
 import com.t8rin.imagetoolbox.feature.markup_layers.domain.MarkupProjectHistorySnapshot
 import com.t8rin.imagetoolbox.feature.markup_layers.domain.MarkupProjectResult
 import com.t8rin.imagetoolbox.feature.markup_layers.domain.ProjectBackground
+import com.t8rin.imagetoolbox.feature.markup_layers.presentation.MarkupLayersScreen
 import com.t8rin.imagetoolbox.feature.markup_layers.presentation.components.model.UiMarkupLayer
 import com.t8rin.imagetoolbox.feature.markup_layers.presentation.screenLogic.MarkupLayersComponent
 import kotlinx.coroutines.Dispatchers
@@ -110,7 +110,7 @@ class MarkupProjectRegressionTest {
             try {
                 val editor = MarkupLayersComponent(
                     componentContext = DefaultComponentContext(lifecycle),
-                    screen = Screen.MarkupLayers(),
+                    screen = MarkupLayersScreen(),
                     onGoBack = {},
                     onNavigate = {},
                     dispatchersHolder = TestDispatchers,

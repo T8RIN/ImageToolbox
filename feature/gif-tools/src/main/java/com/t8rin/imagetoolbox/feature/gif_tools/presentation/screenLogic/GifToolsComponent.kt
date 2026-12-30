@@ -52,7 +52,7 @@ import com.t8rin.imagetoolbox.core.ui.utils.DownloadableModelHolder
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantScreen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantContext
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.core.utils.appContext
 import com.t8rin.imagetoolbox.feature.gif_tools.domain.GifConverter
@@ -60,6 +60,7 @@ import com.t8rin.imagetoolbox.feature.gif_tools.domain.GifMergeItem
 import com.t8rin.imagetoolbox.feature.gif_tools.domain.GifMergeParams
 import com.t8rin.imagetoolbox.feature.gif_tools.domain.GifParams
 import com.t8rin.imagetoolbox.feature.gif_tools.presentation.GifToolsContent
+import com.t8rin.imagetoolbox.feature.gif_tools.presentation.GifToolsScreen
 import com.t8rin.neural_tools.animation.Rife
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
@@ -68,7 +69,7 @@ import kotlinx.coroutines.flow.onCompletion
 
 class GifToolsComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted override val screen: Screen.GifTools,
+    @Assisted override val screen: GifToolsScreen,
     @Assisted val onGoBack: () -> Unit,
     @Assisted val onNavigate: (Screen) -> Unit,
     private val imageCompressor: ImageCompressor<Bitmap>,
@@ -82,7 +83,7 @@ class GifToolsComponent @AssistedInject internal constructor(
 
     val rifeModel = DownloadableModelHolder(componentScope, Rife.model)
 
-    private val _type: MutableState<Screen.GifTools.Type?> = mutableStateOf(null)
+    private val _type: MutableState<GifToolsScreen.Type?> = mutableStateOf(null)
     val type by _type
 
     private val _isLoading: MutableState<Boolean> = mutableStateOf(false)
@@ -140,9 +141,9 @@ class GifToolsComponent @AssistedInject internal constructor(
         }
     }
 
-    fun setType(type: Screen.GifTools.Type) {
+    fun setType(type: GifToolsScreen.Type) {
         when (type) {
-            is Screen.GifTools.Type.MergeGif -> {
+            is GifToolsScreen.Type.MergeGif -> {
                 _type.update { type }
                 _mergeItems.update { current ->
                     type.gifUris.orEmpty().associate { uri ->
@@ -151,23 +152,23 @@ class GifToolsComponent @AssistedInject internal constructor(
                 }
             }
 
-            is Screen.GifTools.Type.GifToImage -> {
+            is GifToolsScreen.Type.GifToImage -> {
                 type.gifUri?.let { setGifUri(it) } ?: _type.update { null }
             }
 
-            is Screen.GifTools.Type.ImageToGif -> {
+            is GifToolsScreen.Type.ImageToGif -> {
                 _type.update { type }
             }
 
-            is Screen.GifTools.Type.GifToApng -> {
+            is GifToolsScreen.Type.GifToApng -> {
                 _type.update { type }
             }
 
-            is Screen.GifTools.Type.GifToJxl -> {
+            is GifToolsScreen.Type.GifToJxl -> {
                 _type.update { type }
             }
 
-            is Screen.GifTools.Type.GifToWebp -> {
+            is GifToolsScreen.Type.GifToWebp -> {
                 _type.update { type }
             }
         }
@@ -176,7 +177,7 @@ class GifToolsComponent @AssistedInject internal constructor(
     fun setImageUris(uris: List<Uri>) {
         resetState()
         _type.update {
-            Screen.GifTools.Type.ImageToGif(uris)
+            GifToolsScreen.Type.ImageToGif(uris)
         }
     }
 
@@ -187,7 +188,7 @@ class GifToolsComponent @AssistedInject internal constructor(
     fun setGifUri(uri: Uri) {
         resetState()
         _type.update {
-            Screen.GifTools.Type.GifToImage(uri)
+            GifToolsScreen.Type.GifToImage(uri)
         }
         updateGifFrames(ImageFrames.All)
 
@@ -251,7 +252,7 @@ class GifToolsComponent @AssistedInject internal constructor(
                 parseSaveResults(listOf(SaveResult.Error.Exception(it)))
             }
             val gifUri = when (val type = type) {
-                is Screen.GifTools.Type.ImageToGif -> {
+                is GifToolsScreen.Type.ImageToGif -> {
                     val imageUris = type.imageUris.orEmpty().map(Uri::toString)
                     _left.value = imageUris.size
                     gifConverter.createGifFromImageUris(
@@ -262,7 +263,7 @@ class GifToolsComponent @AssistedInject internal constructor(
                     )
                 }
 
-                is Screen.GifTools.Type.MergeGif -> {
+                is GifToolsScreen.Type.MergeGif -> {
                     val items = type.mergeItems()
                     _left.value = items.size
                     gifConverter.mergeGifs(
@@ -293,9 +294,9 @@ class GifToolsComponent @AssistedInject internal constructor(
             _left.value = 1
             _done.value = 0
             when (val type = _type.value) {
-                is Screen.GifTools.Type.MergeGif -> Unit
+                is GifToolsScreen.Type.MergeGif -> Unit
 
-                is Screen.GifTools.Type.GifToImage -> {
+                is GifToolsScreen.Type.GifToImage -> {
                     val results = mutableListOf<SaveResult>()
                     type.gifUri?.toString()?.also { gifUri ->
                         gifConverter.extractFramesFromGif(
@@ -361,9 +362,9 @@ class GifToolsComponent @AssistedInject internal constructor(
                     }
                 }
 
-                is Screen.GifTools.Type.ImageToGif -> Unit
+                is GifToolsScreen.Type.ImageToGif -> Unit
 
-                is Screen.GifTools.Type.GifToApng -> {
+                is GifToolsScreen.Type.GifToApng -> {
                     val results = mutableListOf<SaveResult>()
                     val gifUris = type.gifUris?.map {
                         it.toString()
@@ -390,7 +391,7 @@ class GifToolsComponent @AssistedInject internal constructor(
                     parseSaveResults(results.onSuccess(::registerSave))
                 }
 
-                is Screen.GifTools.Type.GifToJxl -> {
+                is GifToolsScreen.Type.GifToJxl -> {
                     val results = mutableListOf<SaveResult>()
                     val gifUris = type.gifUris?.map {
                         it.toString()
@@ -418,7 +419,7 @@ class GifToolsComponent @AssistedInject internal constructor(
                     parseSaveResults(results.onSuccess(::registerSave))
                 }
 
-                is Screen.GifTools.Type.GifToWebp -> {
+                is GifToolsScreen.Type.GifToWebp -> {
                     val results = mutableListOf<SaveResult>()
                     val gifUris = type.gifUris?.map {
                         it.toString()
@@ -537,25 +538,25 @@ class GifToolsComponent @AssistedInject internal constructor(
     }
 
     fun reorderImageUris(uris: List<Uri>?) {
-        if (type is Screen.GifTools.Type.ImageToGif) {
+        if (type is GifToolsScreen.Type.ImageToGif) {
             _type.update {
-                Screen.GifTools.Type.ImageToGif(uris)
+                GifToolsScreen.Type.ImageToGif(uris)
             }
             registerChanges()
         }
     }
 
     fun reorderMergeUris(uris: List<Uri>) {
-        if (type is Screen.GifTools.Type.MergeGif) {
-            _type.update { Screen.GifTools.Type.MergeGif(uris) }
+        if (type is GifToolsScreen.Type.MergeGif) {
+            _type.update { GifToolsScreen.Type.MergeGif(uris) }
             registerChanges()
         }
     }
 
     fun addMergeUris(uris: List<Uri>) {
-        val type = type as? Screen.GifTools.Type.MergeGif ?: return
+        val type = type as? GifToolsScreen.Type.MergeGif ?: return
         setType(
-            Screen.GifTools.Type.MergeGif(
+            GifToolsScreen.Type.MergeGif(
                 type.gifUris.orEmpty().plus(uris).distinct()
             )
         )
@@ -563,9 +564,9 @@ class GifToolsComponent @AssistedInject internal constructor(
     }
 
     fun removeMergeUriAt(index: Int) {
-        val type = type as? Screen.GifTools.Type.MergeGif ?: return
+        val type = type as? GifToolsScreen.Type.MergeGif ?: return
         setType(
-            Screen.GifTools.Type.MergeGif(
+            GifToolsScreen.Type.MergeGif(
                 type.gifUris.orEmpty().toMutableList().apply { removeAt(index) }
             )
         )
@@ -594,11 +595,11 @@ class GifToolsComponent @AssistedInject internal constructor(
 
     fun addImageToUris(uris: List<Uri>) {
         val type = _type.value
-        if (type is Screen.GifTools.Type.ImageToGif) {
+        if (type is GifToolsScreen.Type.ImageToGif) {
             _type.update {
                 val newUris = type.imageUris?.plus(uris)?.toSet()?.toList()
 
-                Screen.GifTools.Type.ImageToGif(newUris)
+                GifToolsScreen.Type.ImageToGif(newUris)
             }
             registerChanges()
         }
@@ -606,13 +607,13 @@ class GifToolsComponent @AssistedInject internal constructor(
 
     fun removeImageAt(index: Int) {
         val type = _type.value
-        if (type is Screen.GifTools.Type.ImageToGif) {
+        if (type is GifToolsScreen.Type.ImageToGif) {
             _type.update {
                 val newUris = type.imageUris?.toMutableList()?.apply {
                     removeAt(index)
                 }
 
-                Screen.GifTools.Type.ImageToGif(newUris)
+                GifToolsScreen.Type.ImageToGif(newUris)
             }
             registerChanges()
         }
@@ -624,7 +625,7 @@ class GifToolsComponent @AssistedInject internal constructor(
     }
 
     fun getFilenameSelectionData(): FilenameSelectionData? = when (val type = type) {
-        is Screen.GifTools.Type.GifToImage -> imageFormat
+        is GifToolsScreen.Type.GifToImage -> imageFormat
             .takeIf {
                 gifFrames.getFramePositions(convertedImageUris.size).size == 1
             }
@@ -635,17 +636,17 @@ class GifToolsComponent @AssistedInject internal constructor(
                 )
             }
 
-        is Screen.GifTools.Type.GifToJxl -> FilenameSelectionData(
+        is GifToolsScreen.Type.GifToJxl -> FilenameSelectionData(
             mimeType = MimeType.Jxl,
             extension = "jxl"
         ).takeIf { type.gifUris?.size == 1 }
 
-        is Screen.GifTools.Type.GifToApng -> FilenameSelectionData(
+        is GifToolsScreen.Type.GifToApng -> FilenameSelectionData(
             mimeType = MimeType.Apng,
             extension = "png"
         ).takeIf { type.gifUris?.size == 1 }
 
-        is Screen.GifTools.Type.GifToWebp -> FilenameSelectionData(
+        is GifToolsScreen.Type.GifToWebp -> FilenameSelectionData(
             mimeType = MimeType.Webp,
             extension = "webp"
         ).takeIf { type.gifUris?.size == 1 }
@@ -671,7 +672,7 @@ class GifToolsComponent @AssistedInject internal constructor(
             _left.value = 1
             _done.value = 0
             when (val type = _type.value) {
-                is Screen.GifTools.Type.MergeGif -> {
+                is GifToolsScreen.Type.MergeGif -> {
                     val items = type.mergeItems()
                     _left.value = items.size
                     gifConverter.mergeGifs(
@@ -691,7 +692,7 @@ class GifToolsComponent @AssistedInject internal constructor(
                     }
                 }
 
-                is Screen.GifTools.Type.GifToImage -> {
+                is GifToolsScreen.Type.GifToImage -> {
                     _left.value = -1
                     val uris = selectedImageUris
                     if (uris.isNotEmpty()) {
@@ -700,7 +701,7 @@ class GifToolsComponent @AssistedInject internal constructor(
                     }
                 }
 
-                is Screen.GifTools.Type.ImageToGif -> {
+                is GifToolsScreen.Type.ImageToGif -> {
                     _left.value = type.imageUris?.size ?: -1
                     type.imageUris?.map { it.toString() }?.let { list ->
                         gifConverter.createGifFromImageUris(
@@ -724,7 +725,7 @@ class GifToolsComponent @AssistedInject internal constructor(
                     }
                 }
 
-                is Screen.GifTools.Type.GifToApng -> {
+                is GifToolsScreen.Type.GifToApng -> {
                     val results = mutableListOf<String?>()
                     val gifUris = type.gifUris?.map {
                         it.toString()
@@ -750,7 +751,7 @@ class GifToolsComponent @AssistedInject internal constructor(
                     shareProvider.shareUris(results.filterNotNull())
                 }
 
-                is Screen.GifTools.Type.GifToJxl -> {
+                is GifToolsScreen.Type.GifToJxl -> {
                     val results = mutableListOf<String?>()
                     val gifUris = type.gifUris?.map {
                         it.toString()
@@ -777,7 +778,7 @@ class GifToolsComponent @AssistedInject internal constructor(
                     shareProvider.shareUris(results.filterNotNull())
                 }
 
-                is Screen.GifTools.Type.GifToWebp -> {
+                is GifToolsScreen.Type.GifToWebp -> {
                     val results = mutableListOf<String?>()
                     val gifUris = type.gifUris?.map {
                         it.toString()
@@ -824,18 +825,18 @@ class GifToolsComponent @AssistedInject internal constructor(
         registerChanges()
     }
 
-    private fun Screen.GifTools.Type.MergeGif.mergeItems(): List<GifMergeItem> =
+    private fun GifToolsScreen.Type.MergeGif.mergeItems(): List<GifMergeItem> =
         gifUris.orEmpty().map { mergeItem(it) }
 
-    override fun assistantScreen() =
-        Screen.GifTools(type).assistantScreen(
+    override fun assistantContext() =
+        GifToolsScreen(type).assistantContext(
             when (val type = type) {
-                is Screen.GifTools.Type.GifToImage -> listOfNotNull(type.gifUri)
-                is Screen.GifTools.Type.MergeGif -> type.gifUris.orEmpty()
-                is Screen.GifTools.Type.ImageToGif -> type.imageUris.orEmpty()
-                is Screen.GifTools.Type.GifToJxl -> type.gifUris.orEmpty()
-                is Screen.GifTools.Type.GifToApng -> type.gifUris.orEmpty()
-                is Screen.GifTools.Type.GifToWebp -> type.gifUris.orEmpty()
+                is GifToolsScreen.Type.GifToImage -> listOfNotNull(type.gifUri)
+                is GifToolsScreen.Type.MergeGif -> type.gifUris.orEmpty()
+                is GifToolsScreen.Type.ImageToGif -> type.imageUris.orEmpty()
+                is GifToolsScreen.Type.GifToJxl -> type.gifUris.orEmpty()
+                is GifToolsScreen.Type.GifToApng -> type.gifUris.orEmpty()
+                is GifToolsScreen.Type.GifToWebp -> type.gifUris.orEmpty()
                 null -> emptyList()
             },
             "mode" to type?.title?.let(appContext::getString),

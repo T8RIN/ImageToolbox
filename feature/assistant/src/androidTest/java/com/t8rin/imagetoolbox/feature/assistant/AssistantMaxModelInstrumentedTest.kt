@@ -22,10 +22,10 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.t8rin.imagetoolbox.core.di.entryPoint
 import com.t8rin.imagetoolbox.core.domain.model.AssistantModel
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.feature.assistant.di.AssistantEntryPoint
 import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantRequest
 import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantScreenContext
+import com.t8rin.imagetoolbox.feature.weight_resize.presentation.WeightResizeScreen
 import com.t8rin.neural_tools.assistant.AssistantModels
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
@@ -120,7 +120,7 @@ class AssistantMaxModelInstrumentedTest {
             val retrievalStart = System.nanoTime()
             val answer = knowledge.retrieve(request)
             report.put("retrievalSeconds", (System.nanoTime() - retrievalStart) / 1e9)
-            assertTrue(answer.tools.any { it.key == Screen.WeightResize().simpleName })
+            assertTrue(answer.tools.any { it.key == WeightResizeScreen().simpleName })
             val groundedPrompt = AssistantApplicationFixtures.prompt(
                 knowledge.grounding(request, answer, variant), knowledge.userPrompt(request, answer)
             )

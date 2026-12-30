@@ -49,6 +49,9 @@ import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantSetting
 import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantTool
 import com.t8rin.imagetoolbox.feature.assistant.domain.preloadInterpretation
 import com.t8rin.imagetoolbox.feature.assistant.presentation.AssistantContent
+import com.t8rin.imagetoolbox.feature.assistant.presentation.AssistantScreen
+import com.t8rin.imagetoolbox.feature.help.presentation.HelpScreen
+import com.t8rin.imagetoolbox.feature.settings.presentation.SettingsScreen
 import com.t8rin.logger.makeLog
 import com.t8rin.neural_tools.assistant.AssistantModels
 import dagger.assisted.Assisted
@@ -63,7 +66,7 @@ import kotlinx.coroutines.isActive
 
 class AssistantComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted override val screen: Screen.Assistant,
+    @Assisted override val screen: AssistantScreen,
     @Assisted val onGoBack: () -> Unit,
     @Assisted private val onNavigate: (Screen) -> Unit,
     private val knowledge: AssistantKnowledge,
@@ -101,7 +104,7 @@ class AssistantComponent @AssistedInject internal constructor(
     val error by _error
 
     private val _selectedUris =
-        mutableStateOf(screen.selectedUris.map { it.toString() }.distinct().take(maxSelectedImages))
+        mutableStateOf(screen.context.selectedUris.map { it.toString() }.distinct().take(maxSelectedImages))
     val selectedUris by _selectedUris
 
     private val _galleryPreviewUris = mutableStateOf<List<String>>(emptyList())
@@ -118,11 +121,11 @@ class AssistantComponent @AssistedInject internal constructor(
 
     val context: AssistantScreenContext
         get() = AssistantScreenContext(
-            toolId = screen.source?.id?.takeIf { it >= 0 },
-            settingKey = screen.settingKey ?: (screen.source as? Screen.Settings)
+            toolId = screen.context.source?.id?.takeIf { it >= 0 },
+            settingKey = screen.context.settingKey ?: (screen.context.source as? SettingsScreen)
                 ?.targetSetting?.key(),
             selectedUris = selectedUris,
-            parameters = screen.parameters
+            parameters = screen.context.parameters
         )
 
     private var preparation: Job? by smartJob()
@@ -316,11 +319,11 @@ class AssistantComponent @AssistedInject internal constructor(
     fun openSetting(setting: AssistantSetting) {
         val target = SettingsGroup.entries.flatMap { it.settingsList }
             .firstOrNull { it.key() == setting.key } ?: return
-        onNavigate(Screen.Settings(targetSetting = target))
+        onNavigate(SettingsScreen(targetSetting = target))
     }
 
     fun openReference(reference: AssistantReference) {
-        onNavigate(Screen.Help(categoryName = reference.categoryKey, tipId = reference.tipId))
+        onNavigate(HelpScreen(categoryName = reference.categoryKey, tipId = reference.tipId))
     }
 
     @Composable

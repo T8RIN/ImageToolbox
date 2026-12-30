@@ -22,9 +22,14 @@ import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.ImageConvert
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
+import com.t8rin.imagetoolbox.feature.apng_tools.presentation.ApngToolsScreen
+import com.t8rin.imagetoolbox.feature.format_conversion.presentation.FormatConversionScreen
+import com.t8rin.imagetoolbox.feature.gif_tools.presentation.GifToolsScreen
 import com.t8rin.imagetoolbox.feature.help.domain.model.HelpCategory
 import com.t8rin.imagetoolbox.feature.help.domain.model.HelpPage
 import com.t8rin.imagetoolbox.feature.help.domain.model.HelpTip
+import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.PdfToolsScreen
+import com.t8rin.imagetoolbox.feature.svg_tools.presentation.SvgToolsScreen
 
 internal fun imageFormatTips(category: HelpCategory): List<HelpTip> = listOf(
     formatTip(
@@ -38,7 +43,7 @@ internal fun imageFormatTips(category: HelpCategory): List<HelpTip> = listOf(
             R.string.help_tip_format_jpeg_step_2,
             R.string.help_tip_format_jpeg_step_3
         ),
-        deepLink = Screen.FormatConversion()
+        deepLink = FormatConversionScreen()
     ),
     formatTip(
         id = "format-mozjpeg",
@@ -51,7 +56,7 @@ internal fun imageFormatTips(category: HelpCategory): List<HelpTip> = listOf(
             R.string.help_tip_format_mozjpeg_step_2,
             R.string.help_tip_format_mozjpeg_step_3
         ),
-        deepLink = Screen.FormatConversion()
+        deepLink = FormatConversionScreen()
     ),
     formatTip(
         id = "format-jpegli",
@@ -64,7 +69,7 @@ internal fun imageFormatTips(category: HelpCategory): List<HelpTip> = listOf(
             R.string.help_tip_format_jpegli_step_2,
             R.string.help_tip_format_jpegli_step_3
         ),
-        deepLink = Screen.FormatConversion()
+        deepLink = FormatConversionScreen()
     ),
     formatTip(
         id = "format-jhm17",
@@ -76,7 +81,7 @@ internal fun imageFormatTips(category: HelpCategory): List<HelpTip> = listOf(
             R.string.help_tip_format_jhm17_step_1,
             R.string.help_tip_format_jhm17_step_2
         ),
-        deepLink = Screen.FormatConversion()
+        deepLink = FormatConversionScreen()
     ),
     formatTip(
         id = "format-png",
@@ -89,7 +94,7 @@ internal fun imageFormatTips(category: HelpCategory): List<HelpTip> = listOf(
             R.string.help_tip_format_png_step_2,
             R.string.help_tip_format_png_step_3
         ),
-        deepLink = Screen.FormatConversion()
+        deepLink = FormatConversionScreen()
     ),
     formatTip(
         id = "format-png-lossy",
@@ -102,7 +107,7 @@ internal fun imageFormatTips(category: HelpCategory): List<HelpTip> = listOf(
             R.string.help_tip_format_png_lossy_step_2,
             R.string.help_tip_format_png_lossy_step_3
         ),
-        deepLink = Screen.FormatConversion()
+        deepLink = FormatConversionScreen()
     ),
     formatTip(
         id = "format-oxipng",
@@ -115,7 +120,7 @@ internal fun imageFormatTips(category: HelpCategory): List<HelpTip> = listOf(
             R.string.help_tip_format_oxipng_step_2,
             R.string.help_tip_format_oxipng_step_3
         ),
-        deepLink = Screen.FormatConversion()
+        deepLink = FormatConversionScreen()
     ),
     formatTip(
         id = "format-imagequant",
@@ -128,7 +133,7 @@ internal fun imageFormatTips(category: HelpCategory): List<HelpTip> = listOf(
             R.string.help_tip_format_imagequant_step_2,
             R.string.help_tip_format_imagequant_step_3
         ),
-        deepLink = Screen.FormatConversion()
+        deepLink = FormatConversionScreen()
     ),
     formatTip(
         id = "format-webp",
@@ -141,7 +146,7 @@ internal fun imageFormatTips(category: HelpCategory): List<HelpTip> = listOf(
             R.string.help_tip_format_webp_step_2,
             R.string.help_tip_format_webp_step_3
         ),
-        deepLink = Screen.FormatConversion()
+        deepLink = FormatConversionScreen()
     ),
     formatTip(
         id = "format-avif",
@@ -154,7 +159,7 @@ internal fun imageFormatTips(category: HelpCategory): List<HelpTip> = listOf(
             R.string.help_tip_format_avif_step_2,
             R.string.help_tip_format_avif_step_3
         ),
-        deepLink = Screen.FormatConversion()
+        deepLink = FormatConversionScreen()
     ),
     formatTip(
         id = "format-av2",
@@ -167,7 +172,7 @@ internal fun imageFormatTips(category: HelpCategory): List<HelpTip> = listOf(
             R.string.help_tip_format_av2_step_2,
             R.string.help_tip_format_av2_step_3
         ),
-        deepLink = Screen.FormatConversion()
+        deepLink = FormatConversionScreen()
     ),
     formatTip(
         id = "format-heic",
@@ -180,7 +185,7 @@ internal fun imageFormatTips(category: HelpCategory): List<HelpTip> = listOf(
             R.string.help_tip_format_heic_step_2,
             R.string.help_tip_format_heic_step_3
         ),
-        deepLink = Screen.FormatConversion()
+        deepLink = FormatConversionScreen()
     ),
     formatTip(
         id = "format-vvc",
@@ -193,7 +198,7 @@ internal fun imageFormatTips(category: HelpCategory): List<HelpTip> = listOf(
             R.string.help_tip_format_vvc_step_2,
             R.string.help_tip_format_vvc_step_3
         ),
-        deepLink = Screen.FormatConversion()
+        deepLink = FormatConversionScreen()
     ),
     formatTip(
         id = "format-jxl",
@@ -206,7 +211,7 @@ internal fun imageFormatTips(category: HelpCategory): List<HelpTip> = listOf(
             R.string.help_tip_format_jxl_step_2,
             R.string.help_tip_format_jxl_step_3
         ),
-        deepLink = Screen.FormatConversion()
+        deepLink = FormatConversionScreen()
     ),
     formatTip(
         id = "format-jixel",
@@ -219,7 +224,7 @@ internal fun imageFormatTips(category: HelpCategory): List<HelpTip> = listOf(
             R.string.help_tip_format_jixel_step_2,
             R.string.help_tip_format_jixel_step_3
         ),
-        deepLink = Screen.FormatConversion()
+        deepLink = FormatConversionScreen()
     ),
     formatTip(
         id = "format-jp2",
@@ -232,7 +237,7 @@ internal fun imageFormatTips(category: HelpCategory): List<HelpTip> = listOf(
             R.string.help_tip_format_jp2_step_2,
             R.string.help_tip_format_jp2_step_3
         ),
-        deepLink = Screen.FormatConversion()
+        deepLink = FormatConversionScreen()
     ),
     formatTip(
         id = "format-j2k",
@@ -245,7 +250,7 @@ internal fun imageFormatTips(category: HelpCategory): List<HelpTip> = listOf(
             R.string.help_tip_format_j2k_step_2,
             R.string.help_tip_format_j2k_step_3
         ),
-        deepLink = Screen.FormatConversion()
+        deepLink = FormatConversionScreen()
     ),
     formatTip(
         id = "format-tiff",
@@ -258,7 +263,7 @@ internal fun imageFormatTips(category: HelpCategory): List<HelpTip> = listOf(
             R.string.help_tip_format_tiff_step_2,
             R.string.help_tip_format_tiff_step_3
         ),
-        deepLink = Screen.FormatConversion()
+        deepLink = FormatConversionScreen()
     ),
     formatTip(
         id = "format-bmp",
@@ -271,7 +276,7 @@ internal fun imageFormatTips(category: HelpCategory): List<HelpTip> = listOf(
             R.string.help_tip_format_bmp_step_2,
             R.string.help_tip_format_bmp_step_3
         ),
-        deepLink = Screen.FormatConversion()
+        deepLink = FormatConversionScreen()
     ),
     formatTip(
         id = "format-qoi",
@@ -284,7 +289,7 @@ internal fun imageFormatTips(category: HelpCategory): List<HelpTip> = listOf(
             R.string.help_tip_format_qoi_step_2,
             R.string.help_tip_format_qoi_step_3
         ),
-        deepLink = Screen.FormatConversion()
+        deepLink = FormatConversionScreen()
     ),
     formatTip(
         id = "format-ico",
@@ -297,7 +302,7 @@ internal fun imageFormatTips(category: HelpCategory): List<HelpTip> = listOf(
             R.string.help_tip_format_ico_step_2,
             R.string.help_tip_format_ico_step_3
         ),
-        deepLink = Screen.FormatConversion()
+        deepLink = FormatConversionScreen()
     ),
     formatTip(
         id = "format-gif",
@@ -310,7 +315,7 @@ internal fun imageFormatTips(category: HelpCategory): List<HelpTip> = listOf(
             R.string.help_tip_format_gif_step_2,
             R.string.help_tip_format_gif_step_3
         ),
-        deepLink = Screen.GifTools()
+        deepLink = GifToolsScreen()
     ),
     formatTip(
         id = "format-apng",
@@ -323,7 +328,7 @@ internal fun imageFormatTips(category: HelpCategory): List<HelpTip> = listOf(
             R.string.help_tip_format_apng_step_2,
             R.string.help_tip_format_apng_step_3
         ),
-        deepLink = Screen.ApngTools()
+        deepLink = ApngToolsScreen()
     ),
     formatTip(
         id = "format-svg",
@@ -336,7 +341,7 @@ internal fun imageFormatTips(category: HelpCategory): List<HelpTip> = listOf(
             R.string.help_tip_format_svg_step_2,
             R.string.help_tip_format_svg_step_3
         ),
-        deepLink = Screen.SvgTools
+        deepLink = SvgToolsScreen
     ),
     formatTip(
         id = "format-pdf",
@@ -349,7 +354,7 @@ internal fun imageFormatTips(category: HelpCategory): List<HelpTip> = listOf(
             R.string.help_tip_format_pdf_step_2,
             R.string.help_tip_format_pdf_step_3
         ),
-        deepLink = Screen.PdfTools
+        deepLink = PdfToolsScreen
     ),
     formatTip(
         id = "format-raw",
@@ -362,7 +367,7 @@ internal fun imageFormatTips(category: HelpCategory): List<HelpTip> = listOf(
             R.string.help_tip_format_raw_step_2,
             R.string.help_tip_format_raw_step_3
         ),
-        deepLink = Screen.FormatConversion()
+        deepLink = FormatConversionScreen()
     ),
     formatTip(
         id = "format-psd",
@@ -375,7 +380,7 @@ internal fun imageFormatTips(category: HelpCategory): List<HelpTip> = listOf(
             R.string.help_tip_format_psd_step_2,
             R.string.help_tip_format_psd_step_3
         ),
-        deepLink = Screen.FormatConversion()
+        deepLink = FormatConversionScreen()
     ),
     formatTip(
         id = "format-djvu",
@@ -388,7 +393,7 @@ internal fun imageFormatTips(category: HelpCategory): List<HelpTip> = listOf(
             R.string.help_tip_format_djvu_step_2,
             R.string.help_tip_format_djvu_step_3
         ),
-        deepLink = Screen.FormatConversion()
+        deepLink = FormatConversionScreen()
     )
 )
 

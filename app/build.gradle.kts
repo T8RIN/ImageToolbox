@@ -155,9 +155,9 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     baselineProfile(project(":benchmark"))
 
-    implementation(projects.feature.root)
-    implementation(projects.feature.mediaPicker)
-    implementation(projects.feature.quickTiles)
+    rootProject.project(":feature").childProjects.keys
+        .sorted()
+        .forEach { implementation(project(":feature:$it")) }
 
     implementation(projects.lib.opencvTools)
     implementation(projects.lib.neuralTools)

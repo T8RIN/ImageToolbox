@@ -23,14 +23,15 @@ import com.arkivanov.essenty.lifecycle.LifecycleRegistry
 import com.arkivanov.essenty.lifecycle.destroy
 import com.t8rin.imagetoolbox.core.settings.domain.SettingsProvider
 import com.t8rin.imagetoolbox.core.settings.domain.model.SettingsState
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.feature.audio_cover_extractor.domain.AudioCoverRetriever
 import com.t8rin.imagetoolbox.feature.audio_cover_extractor.domain.model.AudioCoverResult
+import com.t8rin.imagetoolbox.feature.audio_cover_extractor.ui.AudioCoverExtractorScreen
 import com.t8rin.imagetoolbox.feature.audio_cover_extractor.ui.screenLogic.AudioCoverExtractorComponent
 import com.t8rin.imagetoolbox.feature.batchrename.domain.RenameManager
 import com.t8rin.imagetoolbox.feature.batchrename.domain.model.RenameFile
 import com.t8rin.imagetoolbox.feature.batchrename.domain.model.RenameResult
 import com.t8rin.imagetoolbox.feature.batchrename.domain.model.RenameTarget
+import com.t8rin.imagetoolbox.feature.batchrename.presentation.BatchRenameScreen
 import com.t8rin.imagetoolbox.feature.batchrename.presentation.screenLogic.BatchRenameComponent
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
@@ -236,7 +237,7 @@ class BatchLoadingRegressionTest {
     private suspend fun renameComponent() = withContext(Dispatchers.Main) {
         BatchRenameComponent(
             DefaultComponentContext(lifecycle),
-            Screen.BatchRename(),
+            BatchRenameScreen(),
             {},
             manager,
             settings,
@@ -247,7 +248,7 @@ class BatchLoadingRegressionTest {
     private suspend fun audioComponent(retriever: AudioCoverRetriever) =
         withContext(Dispatchers.Main) {
             AudioCoverExtractorComponent(
-                DefaultComponentContext(lifecycle), Screen.AudioCoverExtractor(), {}, {},
+                DefaultComponentContext(lifecycle), AudioCoverExtractorScreen(), {}, {},
                 testProxy { _, _ -> error("Unexpected file access") },
                 testProxy { _, _ -> error("Unexpected compression") },
                 testProxy { _, _ -> error("Unexpected decode") },

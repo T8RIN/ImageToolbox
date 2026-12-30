@@ -31,11 +31,11 @@ import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.FileOpen
 import com.t8rin.imagetoolbox.core.ui.utils.content_pickers.rememberFilePicker
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.widget.AdaptiveLayoutScreen
 import com.t8rin.imagetoolbox.core.ui.widget.buttons.BottomButtonsBlock
 import com.t8rin.imagetoolbox.core.ui.widget.other.TopAppBarEmoji
 import com.t8rin.imagetoolbox.core.ui.widget.text.marquee
+import com.t8rin.imagetoolbox.feature.svg_tools.presentation.SvgToolsScreen
 import com.t8rin.imagetoolbox.feature.svg_tools.presentation.components.SvgToolsGrid
 import com.t8rin.imagetoolbox.feature.svg_tools.presentation.components.svgTools
 import com.t8rin.imagetoolbox.feature.svg_tools.presentation.root.components.SvgToolsSelectionSheet
@@ -49,7 +49,7 @@ fun RootSvgToolsContent(
     val picker = rememberFilePicker(
         mimeType = MimeType.Svg,
         onSuccess = { uris: List<Uri> ->
-            val tool = Screen.SvgTools.options(uris).singleOrNull()
+            val tool = SvgToolsScreen.options(uris).singleOrNull()
             if (tool != null) component.onNavigate(tool)
             else selection = uris
         }
@@ -83,7 +83,7 @@ fun RootSvgToolsContent(
         enableNoDataScroll = false,
         noDataControls = {
             SvgToolsGrid {
-                svgTools(Screen.SvgTools.options, component.onNavigate)
+                svgTools(SvgToolsScreen.options, component.onNavigate)
             }
         },
         canShowScreenData = false

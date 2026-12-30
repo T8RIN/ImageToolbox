@@ -56,7 +56,7 @@ import com.t8rin.imagetoolbox.core.ui.utils.DownloadableModelHolder
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantScreen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantContext
 import com.t8rin.imagetoolbox.core.ui.utils.state.savable
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.core.ui.utils.state.updateNotNull
@@ -72,6 +72,7 @@ import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.NeuralParams
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.SavableNeuralParams
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.withAuxiliaryImage
 import com.t8rin.imagetoolbox.feature.ai_tools.presentation.AiToolsContent
+import com.t8rin.imagetoolbox.feature.ai_tools.presentation.AiToolsScreen
 import com.t8rin.imagetoolbox.feature.ai_tools.presentation.components.AiDetectionPreviewResult
 import com.t8rin.imagetoolbox.feature.ai_tools.presentation.components.AiToolsPreviewResult
 import com.t8rin.imagetoolbox.feature.ai_tools.presentation.components.NeuralSaveProgress
@@ -95,7 +96,7 @@ import kotlin.math.roundToInt
 
 class AiToolsComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted override val screen: Screen.AiTools,
+    @Assisted override val screen: AiToolsScreen,
     @Assisted val onGoBack: () -> Unit,
     @Assisted val onNavigate: (Screen) -> Unit,
     private val aiToolsRepository: AiToolsRepository<Bitmap>,
@@ -784,7 +785,7 @@ class AiToolsComponent @AssistedInject internal constructor(
         previewResults.singleOrNull()?.imageInfo?.imageFormat
     } else imageFormat?.takeIf { uris?.size == 1 }
 
-    override fun assistantScreen() = screen.assistantScreen(
+    override fun assistantContext() = screen.assistantContext(
         uris,
         "model" to selectedModel.value?.title,
         "imageFormat" to imageFormat?.title

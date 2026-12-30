@@ -25,7 +25,9 @@ import com.t8rin.imagetoolbox.core.games.domain.model.ArcadeGame
 import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
+import com.t8rin.imagetoolbox.feature.arcade_games.presentation.ArcadeGamesScreen
 import com.t8rin.imagetoolbox.feature.usage_statistics.presentation.ArcadeStatisticsContent
+import com.t8rin.imagetoolbox.feature.usage_statistics.presentation.ArcadeStatisticsScreen
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.flow.SharingStarted
@@ -39,7 +41,7 @@ class ArcadeStatisticsComponent @AssistedInject internal constructor(
     dispatchersHolder: DispatchersHolder
 ) : BaseComponent(dispatchersHolder, componentContext), ScreenComponent {
 
-    override val screen get() = Screen.ArcadeStatistics
+    override val screen get() = ArcadeStatisticsScreen
 
     val statistics = repository.statistics.stateIn(
         scope = componentScope,
@@ -47,7 +49,7 @@ class ArcadeStatisticsComponent @AssistedInject internal constructor(
         initialValue = emptyList()
     )
 
-    fun openGame(game: ArcadeGame) = onNavigate(Screen.ArcadeGames(game.name))
+    fun openGame(game: ArcadeGame) = onNavigate(ArcadeGamesScreen(game.name))
 
     fun resetStatistics() {
         componentScope.launch { repository.resetStatistics() }

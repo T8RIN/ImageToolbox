@@ -22,10 +22,10 @@ import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.FileReplace
 import com.t8rin.imagetoolbox.core.settings.domain.model.FilenameBehavior
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.utils.getString
+import com.t8rin.imagetoolbox.feature.jxl_tools.presentation.JxlToolsScreen
 
-internal fun Screen.JxlTools.Type.isAvailableWith(
+internal fun JxlToolsScreen.Type.isAvailableWith(
     filenameBehavior: FilenameBehavior
 ): Boolean = filenameBehavior !is FilenameBehavior.Overwrite || !isOverwriteBlocked
 

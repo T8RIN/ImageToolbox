@@ -44,11 +44,12 @@ import com.t8rin.imagetoolbox.core.ui.utils.BaseHistoryComponent
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantScreen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantContext
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.noise_generation.domain.NoiseGenerator
 import com.t8rin.imagetoolbox.noise_generation.domain.model.NoiseParams
 import com.t8rin.imagetoolbox.noise_generation.presentation.NoiseGenerationContent
+import com.t8rin.imagetoolbox.noise_generation.presentation.NoiseGenerationScreen
 import com.t8rin.imagetoolbox.noise_generation.presentation.screenLogic.NoiseGenerationComponent.HistorySnapshot
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
@@ -70,7 +71,7 @@ class NoiseGenerationComponent @AssistedInject internal constructor(
     componentContext = componentContext
 ), ScreenComponent {
 
-    override val screen get() = Screen.NoiseGeneration
+    override val screen get() = NoiseGenerationScreen
 
     private val _previewBitmap: MutableState<Bitmap?> = mutableStateOf(null)
     val previewBitmap: Bitmap? by _previewBitmap
@@ -290,7 +291,7 @@ class NoiseGenerationComponent @AssistedInject internal constructor(
         val backgroundColorForNoAlphaFormats: ColorModel = ColorModel(-0x1000000)
     )
 
-    override fun assistantScreen() = screen.assistantScreen(
+    override fun assistantContext() = screen.assistantContext(
         null,
         "imageFormat" to imageFormat.title,
         "quality" to quality.qualityValue,

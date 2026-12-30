@@ -88,6 +88,7 @@ import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsS
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.helper.clipList
 import com.t8rin.imagetoolbox.core.ui.utils.helper.rememberClipboardData
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.AssistantContext
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.widget.controls.ReorderableScreenGrid
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedBadge
@@ -99,6 +100,8 @@ import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.other.BoxAnimatedVisibility
 import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceItemOverload
 import com.t8rin.imagetoolbox.core.utils.getString
+import com.t8rin.imagetoolbox.feature.assistant.presentation.AssistantScreen
+import com.t8rin.imagetoolbox.feature.main.presentation.MainScreen
 
 @Composable
 internal fun RowScope.ScreenPreferenceSelection(
@@ -452,7 +455,11 @@ internal fun RowScope.ScreenPreferenceSelection(
                             exit = fadeOut() + scaleOut()
                         ) {
                             EnhancedFloatingActionButton(
-                                onClick = { onNavigateToScreenWithPopUpTo(Screen.Assistant(source = Screen.Main)) },
+                                onClick = {
+                                    onNavigateToScreenWithPopUpTo(
+                                        AssistantScreen(AssistantContext(source = MainScreen))
+                                    )
+                                },
                                 type = if (showClipButton) {
                                     EnhancedFloatingActionButtonType.SecondaryHorizontal
                                 } else EnhancedFloatingActionButtonType.Primary,

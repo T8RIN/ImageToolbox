@@ -28,6 +28,7 @@ import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.gaps
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.selection
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.VideoToolsScreen
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.BaseVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.VideoToolManager
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.trim.TrimVideoToolContent
@@ -35,7 +36,7 @@ import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 
 class TrimVideoToolComponent @AssistedInject internal constructor(
-    @Assisted screen: Screen.VideoTools.Trim,
+    @Assisted screen: VideoToolsScreen.Trim,
     @Assisted componentContext: ComponentContext,
     @Assisted onGoBack: () -> Unit,
     @Assisted onNavigate: (Screen) -> Unit,

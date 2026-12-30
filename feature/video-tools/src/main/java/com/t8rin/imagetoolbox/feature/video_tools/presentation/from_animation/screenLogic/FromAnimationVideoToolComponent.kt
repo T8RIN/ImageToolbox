@@ -29,6 +29,7 @@ import com.t8rin.imagetoolbox.core.domain.saving.FileController
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoInfo
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.VideoToolsScreen
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.BaseVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.VideoToolManager
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.audio.loadAudio
@@ -38,7 +39,7 @@ import dagger.assisted.AssistedInject
 import kotlin.math.roundToLong
 
 class FromAnimationVideoToolComponent @AssistedInject internal constructor(
-    @Assisted screen: Screen.VideoTools.FromAnimation,
+    @Assisted screen: VideoToolsScreen.FromAnimation,
     @Assisted componentContext: ComponentContext,
     @Assisted onGoBack: () -> Unit,
     @Assisted onNavigate: (Screen) -> Unit,

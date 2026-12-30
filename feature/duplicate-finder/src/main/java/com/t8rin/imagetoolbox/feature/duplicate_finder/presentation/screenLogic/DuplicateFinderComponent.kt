@@ -36,7 +36,7 @@ import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantScreen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantContext
 import com.t8rin.imagetoolbox.core.ui.utils.state.savable
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.core.utils.distinctUris
@@ -49,6 +49,7 @@ import com.t8rin.imagetoolbox.feature.duplicate_finder.domain.model.DuplicateKee
 import com.t8rin.imagetoolbox.feature.duplicate_finder.domain.model.DuplicateScanMode
 import com.t8rin.imagetoolbox.feature.duplicate_finder.domain.model.DuplicateType
 import com.t8rin.imagetoolbox.feature.duplicate_finder.presentation.DuplicateFinderContent
+import com.t8rin.imagetoolbox.feature.duplicate_finder.presentation.DuplicateFinderScreen
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.CancellationException
@@ -57,7 +58,7 @@ import kotlinx.coroutines.withContext
 
 class DuplicateFinderComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted override val screen: Screen.DuplicateFinder,
+    @Assisted override val screen: DuplicateFinderScreen,
     @Assisted val onGoBack: () -> Unit,
     @Assisted val onNavigate: (Screen) -> Unit,
     private val duplicateFinder: DuplicateFinder,
@@ -343,7 +344,7 @@ class DuplicateFinderComponent @AssistedInject internal constructor(
         _selectedUris.update { it.intersect(availableUris) }
     }
 
-    override fun assistantScreen() = screen.assistantScreen(
+    override fun assistantContext() = screen.assistantContext(
         sourceUris,
         "sensitivity" to sensitivity,
         "scanMode" to scanMode,

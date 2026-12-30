@@ -41,6 +41,7 @@ import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfMarkup
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfMarkupMode
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfMarkupPage
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfPageEdits
+import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.PdfToolsScreen
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.common.BasePdfToolComponent
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.markup.MarkupPdfToolContent
 import dagger.assisted.Assisted
@@ -51,7 +52,7 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.isActive
 
 class MarkupPdfToolComponent @AssistedInject internal constructor(
-    @Assisted override val screen: Screen.PdfTools.Markup,
+    @Assisted override val screen: PdfToolsScreen.Markup,
     @Assisted componentContext: ComponentContext,
     @Assisted onGoBack: () -> Unit,
     @Assisted onNavigate: (Screen) -> Unit,
@@ -317,7 +318,7 @@ class MarkupPdfToolComponent @AssistedInject internal constructor(
         val after: PdfPageEdits
     )
 
-    override fun assistantScreen() = assistantScreen(listOfNotNull(uri))
+    override fun assistantContext() = assistantContext(listOfNotNull(uri))
 
     @Composable
     override fun Content() = MarkupPdfToolContent(this)

@@ -24,6 +24,7 @@ import com.t8rin.imagetoolbox.core.settings.domain.SettingsManager
 import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
+import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.PdfToolsScreen
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.root.RootPdfToolsContent
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
@@ -36,7 +37,7 @@ class RootPdfToolsComponent @AssistedInject internal constructor(
     dispatchersHolder: DispatchersHolder
 ) : BaseComponent(dispatchersHolder, componentContext), ScreenComponent {
 
-    override val screen get() = Screen.PdfTools
+    override val screen get() = PdfToolsScreen
 
     internal fun reorderTools(screens: List<Screen>) {
         componentScope.launch {

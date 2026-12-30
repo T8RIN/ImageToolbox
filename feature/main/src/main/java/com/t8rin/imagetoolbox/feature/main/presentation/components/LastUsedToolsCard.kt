@@ -28,6 +28,9 @@ import com.t8rin.imagetoolbox.core.ui.theme.ImageToolboxThemeForPreview
 import com.t8rin.imagetoolbox.core.ui.theme.PreviewFocusFix
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.widget.preferences.RecentToolsCard
+import com.t8rin.imagetoolbox.feature.resize_convert.presentation.ResizeAndConvertScreen
+import com.t8rin.imagetoolbox.feature.single_edit.presentation.SingleEditScreen
+import com.t8rin.imagetoolbox.feature.usage_statistics.presentation.UsageStatisticsScreen
 import kotlin.random.Random
 
 @Composable
@@ -44,7 +47,7 @@ internal fun LastUsedToolsCard(
         tools = screens,
         onNavigate = onNavigate,
         modifier = modifier,
-        onHistoryClick = { onNavigate(Screen.UsageStatistics) }
+        onHistoryClick = { onNavigate(UsageStatisticsScreen) }
     )
 }
 
@@ -58,7 +61,7 @@ private fun PreviewContent() {
         )
     ) {
         LastUsedToolsCard(
-            tools = Screen.entries.take(2).map { screen ->
+            tools = listOf(SingleEditScreen(), ResizeAndConvertScreen()).map { screen ->
                 UiLastUsedTool(
                     screen = screen,
                     openCount = Random.nextInt(1, 100),

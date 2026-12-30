@@ -42,9 +42,8 @@ import com.t8rin.imagetoolbox.core.domain.utils.timestamp
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantScreen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantContext
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.core.utils.filename
 import com.t8rin.imagetoolbox.feature.archive_tools.domain.ArchiveManager
@@ -52,6 +51,7 @@ import com.t8rin.imagetoolbox.feature.archive_tools.domain.model.ArchiveExtracti
 import com.t8rin.imagetoolbox.feature.archive_tools.domain.model.ArchiveMode
 import com.t8rin.imagetoolbox.feature.archive_tools.domain.model.hasSupportedArchiveExtension
 import com.t8rin.imagetoolbox.feature.archive_tools.presentation.ArchiveToolsContent
+import com.t8rin.imagetoolbox.feature.archive_tools.presentation.ArchiveToolsScreen
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.Job
@@ -65,7 +65,7 @@ internal enum class ArchivePassphraseStatus {
 
 class ArchiveToolsComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted override val screen: Screen.ArchiveTools,
+    @Assisted override val screen: ArchiveToolsScreen,
     @Assisted val onGoBack: () -> Unit,
     private val archiveManager: ArchiveManager,
     private val shareProvider: ShareProvider,
@@ -655,7 +655,7 @@ class ArchiveToolsComponent @AssistedInject internal constructor(
         setUris(uris + list)
     }
 
-    override fun assistantScreen() = screen.assistantScreen(
+    override fun assistantContext() = screen.assistantContext(
         uris,
         "mode" to mode,
         "passwordProtection" to protectWithPassword

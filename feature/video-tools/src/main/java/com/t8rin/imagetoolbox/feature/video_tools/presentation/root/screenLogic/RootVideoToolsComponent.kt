@@ -24,6 +24,7 @@ import com.t8rin.imagetoolbox.core.settings.domain.SettingsManager
 import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.VideoToolsScreen
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.root.RootVideoToolsContent
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
@@ -36,7 +37,7 @@ class RootVideoToolsComponent @AssistedInject internal constructor(
     dispatchersHolder: DispatchersHolder
 ) : BaseComponent(dispatchersHolder, componentContext), ScreenComponent {
 
-    override val screen get() = Screen.VideoTools
+    override val screen get() = VideoToolsScreen
 
     internal fun reorderTools(screens: List<Screen>) {
         componentScope.launch {

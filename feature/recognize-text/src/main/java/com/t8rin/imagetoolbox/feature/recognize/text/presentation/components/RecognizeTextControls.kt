@@ -48,7 +48,6 @@ import com.t8rin.imagetoolbox.core.ui.utils.content_pickers.rememberFileCreator
 import com.t8rin.imagetoolbox.core.ui.utils.content_pickers.rememberFilePicker
 import com.t8rin.imagetoolbox.core.ui.utils.content_pickers.rememberImagePicker
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.widget.controls.ImageTransformBar
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedCircularProgressIndicator
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedIconButton
@@ -56,6 +55,7 @@ import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.other.LinkPreviewList
 import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceItemOverload
 import com.t8rin.imagetoolbox.feature.recognize.text.domain.RecognitionEngine
+import com.t8rin.imagetoolbox.feature.recognize.text.presentation.RecognizeTextScreen
 import com.t8rin.imagetoolbox.feature.recognize.text.presentation.screenLogic.RecognizeTextComponent
 
 @Composable
@@ -65,7 +65,7 @@ internal fun RecognizeTextControls(
     onShowImageText: (() -> Unit)?
 ) {
     val type = component.type
-    val isExtraction = type is Screen.RecognizeText.Type.Extraction
+    val isExtraction = type is RecognizeTextScreen.Type.Extraction
     val isLatex = component.recognitionEngine == RecognitionEngine.LaTeX
     val imagePickerMode = localImagePickerMode(Picker.Single)
 
@@ -73,7 +73,7 @@ internal fun RecognizeTextControls(
 
     val captureImageLauncher = rememberImagePicker(ImagePickerMode.CameraCapture) { list ->
         component.updateType(
-            type = Screen.RecognizeText.Type.Extraction(list.firstOrNull())
+            type = RecognizeTextScreen.Type.Extraction(list.firstOrNull())
         )
     }
 

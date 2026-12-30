@@ -18,13 +18,6 @@
 package com.t8rin.imagetoolbox.core.ui.utils.navigation
 
 import com.t8rin.imagetoolbox.core.ui.utils.helper.ContextUtils.getStringEnglish
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.ApngTools
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.Filter
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.GifTools
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.JxlTools
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.RecognizeText
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.TiffTools
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.WebpTools
 import com.t8rin.imagetoolbox.core.utils.appContext
 
 fun Screen.matchesSearchQuery(query: String): Boolean {
@@ -48,16 +41,7 @@ fun Screen.matchesSearchQuery(query: String): Boolean {
 }
 
 fun Screen.searchText(resolveString: (Int) -> String): String {
-    val mode = when (this) {
-        is ApngTools -> type?.let { listOf(it.title, it.subtitle) }
-        is Filter -> type?.let { listOf(it.title, it.subtitle) }
-        is GifTools -> type?.let { listOf(it.title, it.subtitle) }
-        is JxlTools -> type?.let { listOf(it.title, it.subtitle) }
-        is RecognizeText -> type?.let { listOf(it.title, it.subtitle) }
-        is WebpTools -> type?.let { listOf(it.title, it.subtitle) }
-        is TiffTools -> type?.let { listOf(it.title, it.subtitle) }
-        else -> null
-    }
+    val mode = type?.let { listOf(it.title, it.subtitle) }
 
     return (listOf(title, subtitle) + searchKeywordsRes + mode.orEmpty())
         .filter { it != 0 }

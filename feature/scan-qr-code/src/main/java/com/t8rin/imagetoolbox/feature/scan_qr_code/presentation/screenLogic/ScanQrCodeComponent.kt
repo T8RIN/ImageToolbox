@@ -48,13 +48,13 @@ import com.t8rin.imagetoolbox.core.settings.domain.model.SettingsState
 import com.t8rin.imagetoolbox.core.settings.presentation.model.toUiFont
 import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.core.ui.widget.other.renderAsSvg
 import com.t8rin.imagetoolbox.core.utils.getString
 import com.t8rin.imagetoolbox.feature.scan_qr_code.domain.ImageBarcodeReader
 import com.t8rin.imagetoolbox.feature.scan_qr_code.presentation.ScanQrCodeContent
+import com.t8rin.imagetoolbox.feature.scan_qr_code.presentation.ScanQrCodeScreen
 import com.t8rin.imagetoolbox.feature.scan_qr_code.presentation.components.QrPreviewParams
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
@@ -64,7 +64,7 @@ import kotlinx.coroutines.flow.onEach
 
 class ScanQrCodeComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted override val screen: Screen.ScanQrCode,
+    @Assisted override val screen: ScanQrCodeScreen,
     @Assisted val onGoBack: () -> Unit,
     private val fileController: FileController,
     private val filenameCreator: FilenameCreator,

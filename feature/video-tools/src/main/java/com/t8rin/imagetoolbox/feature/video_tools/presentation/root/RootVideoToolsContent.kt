@@ -21,8 +21,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.t8rin.imagetoolbox.core.domain.model.MimeType
 import com.t8rin.imagetoolbox.core.resources.R
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.widget.FileToolsContent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.VideoToolsScreen
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.root.screenLogic.RootVideoToolsComponent
 
 @Composable
@@ -32,8 +32,8 @@ fun RootVideoToolsContent(
     FileToolsContent(
         title = stringResource(R.string.video_tools),
         mimeType = MimeType.Video,
-        options = Screen.VideoTools.options,
-        selectedOptions = { Screen.VideoTools.options(it) },
+        options = VideoToolsScreen.options,
+        selectedOptions = { VideoToolsScreen.options(it) },
         onReorder = component::reorderTools,
         onGoBack = component.onGoBack,
         onNavigate = component.onNavigate

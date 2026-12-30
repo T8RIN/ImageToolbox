@@ -26,10 +26,10 @@ import com.arkivanov.decompose.ComponentContext
 import com.t8rin.colors.parser.ColorNameParser
 import com.t8rin.colors.parser.ColorWithName
 import com.t8rin.imagetoolbox.color_library.presentation.ColorLibraryContent
+import com.t8rin.imagetoolbox.color_library.presentation.ColorLibraryScreen
 import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
 import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
 import com.t8rin.imagetoolbox.core.ui.utils.helper.toHex
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
 import com.t8rin.imagetoolbox.core.ui.widget.color_picker.ColorLibrary
 import com.t8rin.imagetoolbox.core.ui.widget.color_picker.favoriteKey
@@ -47,7 +47,7 @@ class ColorLibraryComponent @AssistedInject internal constructor(
     dispatchersHolder: DispatchersHolder
 ) : BaseComponent(dispatchersHolder, componentContext), ScreenComponent {
 
-    override val screen get() = Screen.ColorLibrary
+    override val screen get() = ColorLibraryScreen
 
     private var baseColors: List<ColorWithName> = emptyList()
 

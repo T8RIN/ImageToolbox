@@ -59,6 +59,13 @@ import com.t8rin.imagetoolbox.core.ui.utils.provider.LocalWindowSizeClass
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.enhancedFlingBehavior
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceItem
+import com.t8rin.imagetoolbox.feature.crop.presentation.CropScreen
+import com.t8rin.imagetoolbox.feature.draw.presentation.DrawScreen
+import com.t8rin.imagetoolbox.feature.filters.presentation.FilterScreen
+import com.t8rin.imagetoolbox.feature.resize_convert.presentation.ResizeAndConvertScreen
+import com.t8rin.imagetoolbox.feature.single_edit.presentation.SingleEditScreen
+import com.t8rin.imagetoolbox.feature.usage_statistics.presentation.ArcadeStatisticsScreen
+import com.t8rin.imagetoolbox.feature.weight_resize.presentation.WeightResizeScreen
 import java.util.Calendar
 import kotlin.random.Random
 import androidx.compose.foundation.lazy.staggeredgrid.itemsIndexed as staggeredItemsIndexed
@@ -140,7 +147,7 @@ internal fun UsageStatisticsContentImpl(
                 modifier = Modifier.fillMaxWidth(),
                 showZero = true,
                 containerColor = MaterialTheme.colorScheme.primaryContainer,
-                onClick = { onNavigate(Screen.ArcadeStatistics) }
+                onClick = { onNavigate(ArcadeStatisticsScreen) }
             )
         }
     }
@@ -236,7 +243,14 @@ private fun Preview() = ImageToolboxThemeForPreview(true, keyColor = Color.Green
                 activityStreak = 12,
                 savedBytes = 128_400_000,
                 topSavedFormat = "JPG",
-                tools = Screen.entries.map { screen ->
+                tools = listOf(
+                    SingleEditScreen(),
+                    ResizeAndConvertScreen(),
+                    WeightResizeScreen(),
+                    CropScreen(),
+                    FilterScreen(),
+                    DrawScreen()
+                ).map { screen ->
                     UiToolUsageStatistic(
                         screen = screen,
                         openCount = Random.nextInt(1, 100),

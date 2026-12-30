@@ -67,12 +67,15 @@ file("feature").listFiles().orEmpty()
     .sortedBy { it.name }
     .forEach { include(":feature:${it.name}") }
 
+include(":navigation:routes")
+
 include(":core:filters")
 include(":core:settings")
 include(":core:resources")
 include(":core:resources:app-icons")
 include(":core:data")
 include(":core:domain")
+include(":core:navigation")
 include(":core:ui")
 include(":core:games")
 include(":core:di")

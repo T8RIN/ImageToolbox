@@ -25,8 +25,7 @@ plugins {
 android.namespace = "com.t8rin.imagetoolbox.feature.root"
 
 dependencies {
-    rootProject.project(":feature").childProjects.keys
-        .filterNot { it == "root" || it == "quick-tiles" }
-        .sorted()
-        .forEach { implementation(project(":feature:$it")) }
+    implementation(projects.core.filters)
+    implementation(projects.feature.aiTools)
+    implementation(projects.feature.settings)
 }

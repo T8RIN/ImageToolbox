@@ -62,11 +62,13 @@ import com.t8rin.imagetoolbox.core.ui.transformation.ImageInfoTransformation
 import com.t8rin.imagetoolbox.core.ui.utils.BaseHistoryComponent
 import com.t8rin.imagetoolbox.core.ui.utils.ImageExportProfilesHolder
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.AssistantContext
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.coroutineScope
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.feature.resize_convert.presentation.ResizeAndConvertContent
+import com.t8rin.imagetoolbox.feature.resize_convert.presentation.ResizeAndConvertScreen
 import com.t8rin.imagetoolbox.feature.resize_convert.presentation.screenLogic.ResizeAndConvertComponent.HistorySnapshot
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
@@ -75,7 +77,7 @@ import kotlin.math.abs
 
 class ResizeAndConvertComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted override val screen: Screen.ResizeAndConvert,
+    @Assisted override val screen: ResizeAndConvertScreen,
     @Assisted val onGoBack: () -> Unit,
     @Assisted val onNavigate: (Screen) -> Unit,
     private val fileController: FileController,
@@ -821,8 +823,8 @@ class ResizeAndConvertComponent @AssistedInject internal constructor(
         val backgroundColorForNoAlphaFormats: ColorModel = ColorModel(-0x1000000)
     )
 
-    override fun assistantScreen() = Screen.Assistant(
-        source = Screen.ResizeAndConvert(uris),
+    override fun assistantContext() = AssistantContext(
+        source = ResizeAndConvertScreen(uris),
         parameters = mapOf(
             "imageFormat" to imageInfo.imageFormat.title,
             "quality" to imageInfo.quality.qualityValue.toString(),

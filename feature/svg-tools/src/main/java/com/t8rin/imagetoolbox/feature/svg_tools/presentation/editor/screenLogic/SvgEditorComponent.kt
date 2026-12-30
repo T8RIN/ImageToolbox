@@ -41,6 +41,7 @@ import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.core.utils.filename
 import com.t8rin.imagetoolbox.core.utils.getString
+import com.t8rin.imagetoolbox.feature.svg_tools.presentation.SvgToolsScreen
 import com.t8rin.imagetoolbox.feature.svg_tools.presentation.common.decodeSvgSource
 import com.t8rin.imagetoolbox.feature.svg_tools.presentation.common.encodeSvgSource
 import com.t8rin.imagetoolbox.feature.svg_tools.presentation.editor.SvgEditorContent
@@ -52,7 +53,7 @@ import kotlinx.coroutines.withContext
 
 class SvgEditorComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted override val screen: Screen.SvgTools.Editor,
+    @Assisted override val screen: SvgToolsScreen.Editor,
     @Assisted val onGoBack: () -> Unit,
     @Assisted val onNavigate: (Screen) -> Unit,
     private val fileController: FileController,

@@ -32,13 +32,14 @@ import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.PdfManager
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfMetadata
+import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.PdfToolsScreen
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.common.BasePdfToolComponent
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.metadata.MetadataPdfToolContent
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 
 class MetadataPdfToolComponent @AssistedInject internal constructor(
-    @Assisted override val screen: Screen.PdfTools.Metadata,
+    @Assisted override val screen: PdfToolsScreen.Metadata,
     @Assisted componentContext: ComponentContext,
     @Assisted onGoBack: () -> Unit,
     @Assisted onNavigate: (Screen) -> Unit,
@@ -172,7 +173,7 @@ class MetadataPdfToolComponent @AssistedInject internal constructor(
         )
     }
 
-    override fun assistantScreen() = assistantScreen(listOfNotNull(uri))
+    override fun assistantContext() = assistantContext(listOfNotNull(uri))
 
     @Composable
     override fun Content() = MetadataPdfToolContent(this)

@@ -24,8 +24,8 @@ import androidx.compose.runtime.remember
 import com.t8rin.imagetoolbox.core.filters.presentation.widget.FilterReorderSheet
 import com.t8rin.imagetoolbox.core.filters.presentation.widget.addFilters.AddFiltersSheet
 import com.t8rin.imagetoolbox.core.ui.utils.helper.isPortraitOrientationAsState
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.widget.sheets.PickImageFromUrisSheet
+import com.t8rin.imagetoolbox.feature.filters.presentation.FilterScreen
 import com.t8rin.imagetoolbox.feature.filters.presentation.components.addEditMaskSheet.AddEditMaskSheet
 import com.t8rin.imagetoolbox.feature.filters.presentation.screenLogic.FiltersComponent
 
@@ -35,7 +35,7 @@ internal fun FiltersContentSheets(
 ) {
     val isPortrait by isPortraitOrientationAsState()
 
-    if (component.filterType is Screen.Filter.Type.Basic) {
+    if (component.filterType is FilterScreen.Type.Basic) {
         val transformations by remember(component.basicFilterState, component.imageInfo) {
             derivedStateOf(component::getFiltersTransformation)
         }
@@ -68,7 +68,7 @@ internal fun FiltersContentSheets(
             onDismiss = component::hideReorderSheet,
             onReorder = component::updateFiltersOrder
         )
-    } else if (component.filterType is Screen.Filter.Type.Masking) {
+    } else if (component.filterType is FilterScreen.Type.Masking) {
         AddEditMaskSheet(
             visible = component.isAddFiltersSheetVisible,
             targetBitmapUri = component.maskingFilterState.uri,

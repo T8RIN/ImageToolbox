@@ -31,12 +31,14 @@ import com.t8rin.imagetoolbox.core.filters.presentation.model.UiFilter
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.settings.presentation.model.SettingsGroup
 import com.t8rin.imagetoolbox.core.settings.presentation.model.key
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.Group
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.searchText
 import com.t8rin.imagetoolbox.core.ui.widget.utils.screensFor
 import com.t8rin.imagetoolbox.core.ui.widget.utils.withSelectedUris
 import com.t8rin.imagetoolbox.core.utils.appContext
 import com.t8rin.imagetoolbox.core.utils.mimeType
+import com.t8rin.imagetoolbox.feature.archive_tools.presentation.ArchiveToolsScreen
 import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantAnswer
 import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantKnowledge
 import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantReference
@@ -45,7 +47,16 @@ import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantScreenContext
 import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantSearchIndex
 import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantSetting
 import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantTool
+import com.t8rin.imagetoolbox.feature.assistant.presentation.AssistantScreen
+import com.t8rin.imagetoolbox.feature.audio_cover_extractor.ui.AudioCoverExtractorScreen
+import com.t8rin.imagetoolbox.feature.crop.presentation.CropScreen
+import com.t8rin.imagetoolbox.feature.filters.presentation.FilterScreen
 import com.t8rin.imagetoolbox.feature.help.domain.HelpRepository
+import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.PdfToolsScreen
+import com.t8rin.imagetoolbox.feature.settings.presentation.SettingsScreen
+import com.t8rin.imagetoolbox.feature.single_edit.presentation.SingleEditScreen
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.VideoToolsScreen
+import com.t8rin.imagetoolbox.feature.weight_resize.presentation.WeightResizeScreen
 import com.t8rin.logger.makeLog
 import kotlinx.coroutines.withContext
 import java.util.Locale
@@ -83,12 +94,8 @@ internal class AndroidAssistantKnowledge @Inject constructor(
         }
     }
 
-    private val catalog = buildList {
-        Screen.typedEntries.forEach { addAll(it.entries) }
-        addAll(Screen.PdfTools.options)
-        addAll(Screen.VideoTools.options)
-        addAll(Screen.SvgTools.options)
-    }.distinctBy { it.simpleName }
+    private val catalog = Group.entries.flatMap { Screen.inGroup(it) }.distinctBy { it.simpleName }
+
     private val settings by lazy {
         SettingsGroup.entries.flatMap { it.settingsList }.distinct().associateBy { it.key() }
     }
@@ -153,7 +160,7 @@ internal class AndroidAssistantKnowledge @Inject constructor(
         val contextReference = if (contextTool == null && contextSetting == null) null
         else index.references.values.firstOrNull {
             val destination = helpRepository.getTip(it.tipId)?.deepLink
-            if (contextSetting != null) (destination as? Screen.Settings)?.targetSetting == contextSetting
+            if (contextSetting != null) (destination as? SettingsScreen)?.targetSetting == contextSetting
             else destination == contextTool
         }
         val references = mutableListOf<AssistantReference>()
@@ -194,7 +201,7 @@ internal class AndroidAssistantKnowledge @Inject constructor(
             val exactCatalog = catalog.filter {
                 normalized == AssistantSearchIndex.normalize(string(it.title, queryLanguage))
             }
-            val namedFilters = if (matchesTitle(normalized, Screen.Filter().title, queryLanguage)) {
+            val namedFilters = if (matchesTitle(normalized, FilterScreen().title, queryLanguage)) {
                 filters.filterValues { matchesTitle(normalized, it.title, queryLanguage) }
             } else emptyMap()
             val exactTools = when {
@@ -205,11 +212,11 @@ internal class AndroidAssistantKnowledge @Inject constructor(
                     R.string.video,
                     queryLanguage
                 ) ->
-                    listOf(Screen.VideoTools.Filters())
+                    listOf(VideoToolsScreen.Filters())
 
                 namedFilters.isNotEmpty() -> namedFilters.keys.map {
-                    Screen.Filter(
-                        Screen.Filter.Type.Basic(
+                    FilterScreen(
+                        FilterScreen.Type.Basic(
                             filterKey = it
                         )
                     )
@@ -222,7 +229,7 @@ internal class AndroidAssistantKnowledge @Inject constructor(
             if (exactTools.isNotEmpty() || exactSettings.isNotEmpty()) {
                 val exact = queryIndex.help.candidates(query, MAX_REFERENCES) {
                     val destination = helpRepository.getTip(it.tipId)?.deepLink
-                    destination in exactTools || (destination as? Screen.Settings)?.targetSetting in exactSettings
+                    destination in exactTools || (destination as? SettingsScreen)?.targetSetting in exactSettings
                 }.map { it.value }.distinctBy { helpRepository.getTip(it.tipId)?.deepLink }
                 references.addAll(exact)
                 namedReferences.addAll(exact.map { it.tipId })
@@ -230,7 +237,7 @@ internal class AndroidAssistantKnowledge @Inject constructor(
             }
             val allowed: (AssistantReference) -> Boolean = { reference ->
                 val destination = helpRepository.getTip(reference.tipId)?.deepLink
-                val assistantSubject = destination !is Screen.Assistant ||
+                val assistantSubject = destination !is AssistantScreen ||
                         AssistantSearchIndex.tokens(searchText(destination.title, language))
                             .any { title ->
                                 query.split(' ', '\n', '\t').any { word ->
@@ -239,10 +246,10 @@ internal class AndroidAssistantKnowledge @Inject constructor(
                                     )
                                 }
                             }
-                assistantSubject && (compatible == null || destination == null || destination is Screen.Settings ||
+                assistantSubject && (compatible == null || destination == null || destination is SettingsScreen ||
                         destination.simpleName in compatible || destination.simpleName in exactTools.map { it.simpleName }) &&
                         (exactSettings.isEmpty() && exactTools.isEmpty() ||
-                                (destination as? Screen.Settings)?.targetSetting in exactSettings || destination in exactTools)
+                                (destination as? SettingsScreen)?.targetSetting in exactSettings || destination in exactTools)
             }
             val lexical = queryIndex.help.search(
                 query,
@@ -258,7 +265,7 @@ internal class AndroidAssistantKnowledge @Inject constructor(
             val selected = lexical.firstOrNull()
             val destination = selected?.let { helpRepository.getTip(it.value.tipId)?.deepLink }
             val targetTitle = listOfNotNull(
-                (destination as? Screen.Settings)?.targetSetting?.let {
+                (destination as? SettingsScreen)?.targetSetting?.let {
                     string(
                         it.title,
                         queryLanguage
@@ -331,7 +338,7 @@ internal class AndroidAssistantKnowledge @Inject constructor(
         val groups = references.distinctBy { it.tipId }.groupBy {
             helpRepository.getTip(it.tipId)?.deepLink ?: it.tipId
         }.values.sortedWith(compareByDescending<List<AssistantReference>> { group -> group.any { it.tipId in namedReferences } }
-            .thenBy { group -> definition && group.all { helpRepository.getTip(it.tipId)?.deepLink is Screen.Settings } }
+            .thenBy { group -> definition && group.all { helpRepository.getTip(it.tipId)?.deepLink is SettingsScreen } }
             .thenByDescending { group -> group.sumOf { scores[it.tipId] ?: 0.0 } })
         val candidates = if (candidateLimit == null) groups else {
             val first = groups.firstOrNull().orEmpty()
@@ -383,7 +390,7 @@ internal class AndroidAssistantKnowledge @Inject constructor(
             }
             val language = locale(request)
             val documentation = answer(references, language)
-            val relatedSettings = if (workflow && tip?.deepLink is Screen.Settings) {
+            val relatedSettings = if (workflow && tip?.deepLink is SettingsScreen) {
                 settings.values.filter { setting ->
                     val title = string(setting.title, language)
                     AssistantSearchIndex.tokens(title).size > 1 && documentation.references.any {
@@ -453,7 +460,7 @@ internal class AndroidAssistantKnowledge @Inject constructor(
         discoveredSettings: List<String> = emptyList()
     ): AssistantAnswer {
         val settingKeys = discoveredSettings + references.mapNotNull {
-            (helpRepository.getTip(it.tipId)?.deepLink as? Screen.Settings)?.targetSetting?.key()
+            (helpRepository.getTip(it.tipId)?.deepLink as? SettingsScreen)?.targetSetting?.key()
         }
         val documentedTools = references.mapNotNull { reference ->
             val screen =
@@ -464,7 +471,7 @@ internal class AndroidAssistantKnowledge @Inject constructor(
                 toolTitle(screen, language),
                 string(screen.subtitle, language),
                 reference.tipId,
-                ((screen as? Screen.Filter)?.type as? Screen.Filter.Type.Basic)?.filterKey
+                ((screen as? FilterScreen)?.type as? FilterScreen.Type.Basic)?.filterKey
             )
         }
         val documentedKeys =
@@ -472,14 +479,14 @@ internal class AndroidAssistantKnowledge @Inject constructor(
                 .toSet()
         val filterTools = discoveredFilters.distinct().map { key ->
             AssistantTool(
-                key = Screen.Filter().simpleName,
+                key = FilterScreen().simpleName,
                 title = string(filters.getValue(key).title, language),
                 subtitle = string(R.string.full_filter, language),
                 filterKey = key
             )
         }
         val tools =
-            (filterTools + documentedTools.filter { filterTools.isEmpty() || it.key != Screen.Filter().simpleName } + discoveredTools.filter { it.simpleName !in documentedKeys }
+            (filterTools + documentedTools.filter { filterTools.isEmpty() || it.key != FilterScreen().simpleName } + discoveredTools.filter { it.simpleName !in documentedKeys }
                 .mapNotNull { screen ->
                     catalog.firstOrNull { it.simpleName == screen.simpleName }?.let {
                         val tip =
@@ -537,8 +544,8 @@ internal class AndroidAssistantKnowledge @Inject constructor(
 
     override fun resolveTool(tool: AssistantTool): Screen? {
         tool.filterKey?.let { key ->
-            return if (tool.key == Screen.Filter().simpleName && key in filters) {
-                Screen.Filter(Screen.Filter.Type.Basic(filterKey = key))
+            return if (tool.key == FilterScreen().simpleName && key in filters) {
+                FilterScreen(FilterScreen.Type.Basic(filterKey = key))
             } else null
         }
         return tool.helpTipId?.let(helpRepository::getTip)
@@ -662,7 +669,7 @@ internal class AndroidAssistantKnowledge @Inject constructor(
         val tool = catalog.firstOrNull { it.simpleName == context.parameters["toolKey"] }
             ?: catalog.firstOrNull { it.id == context.toolId } ?: return null
         context.parameters["filterKey"]?.takeIf { it in filters }?.let { key ->
-            if (tool is Screen.Filter) return Screen.Filter(Screen.Filter.Type.Basic(filterKey = key))
+            if (tool is FilterScreen) return FilterScreen(FilterScreen.Type.Basic(filterKey = key))
         }
         val mode = context.parameters["mode"] ?: return tool
         return helpRepository.tips.mapNotNull { it.deepLink }.firstOrNull {
@@ -677,19 +684,19 @@ internal class AndroidAssistantKnowledge @Inject constructor(
         return mimeTypes.flatMap { mime ->
             when {
                 mime.startsWith("image/") -> listOf(
-                    Screen.SingleEdit(),
-                    Screen.Crop(),
-                    Screen.WeightResize()
+                    SingleEditScreen(),
+                    CropScreen(),
+                    WeightResizeScreen()
                 )
 
                 mime == "application/pdf" -> listOf(
-                    Screen.PdfTools.Compress(),
-                    Screen.PdfTools.ExtractPages(),
-                    Screen.PdfTools.Metadata()
+                    PdfToolsScreen.Compress(),
+                    PdfToolsScreen.ExtractPages(),
+                    PdfToolsScreen.Metadata()
                 )
 
-                mime.startsWith("audio/") -> listOf(Screen.AudioCoverExtractor())
-                else -> listOf(Screen.ArchiveTools())
+                mime.startsWith("audio/") -> listOf(AudioCoverExtractorScreen())
+                else -> listOf(ArchiveToolsScreen())
             }
         }.distinctBy { it.simpleName }.take(MAX_TOOLS)
     }
@@ -716,7 +723,7 @@ internal class AndroidAssistantKnowledge @Inject constructor(
                 val pageResources =
                     tip.pages.flatMap { listOf(it.title, it.description) + it.steps }
                 val destination = tip.deepLink
-                val setting = (destination as? Screen.Settings)?.targetSetting
+                val setting = (destination as? SettingsScreen)?.targetSetting
                 val destinationResources =
                     if (setting != null) listOfNotNull(setting.title, setting.subtitle)
                     else listOfNotNull(
@@ -764,18 +771,9 @@ internal class AndroidAssistantKnowledge @Inject constructor(
     }
 
     private fun toolTitle(screen: Screen, language: String): String {
-        val title = when (screen) {
-            is Screen.RecognizeText -> screen.type?.title ?: screen.title
-            is Screen.Filter -> filters[(screen.type as? Screen.Filter.Type.Basic)?.filterKey]?.title
-                ?: screen.type?.title ?: screen.title
-
-            is Screen.GifTools -> screen.type?.title ?: screen.title
-            is Screen.ApngTools -> screen.type?.title ?: screen.title
-            is Screen.WebpTools -> screen.type?.title ?: screen.title
-            is Screen.TiffTools -> screen.type?.title ?: screen.title
-            is Screen.JxlTools -> screen.type?.title ?: screen.title
-            else -> screen.title
-        }
+        val mode = screen.type
+        val filterKey = (mode as? FilterScreen.Type.Basic)?.filterKey
+        val title = filterKey?.let { filters[it]?.title } ?: mode?.title ?: screen.title
         return if (title == 0) "" else string(title, language)
     }
 

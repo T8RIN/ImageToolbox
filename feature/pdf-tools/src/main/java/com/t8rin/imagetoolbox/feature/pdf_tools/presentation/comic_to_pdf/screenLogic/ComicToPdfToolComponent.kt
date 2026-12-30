@@ -39,13 +39,14 @@ import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.core.utils.filename
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.PdfManager
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.ComicToPdfParams
+import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.PdfToolsScreen
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.comic_to_pdf.ComicToPdfToolContent
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.common.BasePdfToolComponent
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 
 class ComicToPdfToolComponent @AssistedInject internal constructor(
-    @Assisted override val screen: Screen.PdfTools.ComicToPdf,
+    @Assisted override val screen: PdfToolsScreen.ComicToPdf,
     @Assisted componentContext: ComponentContext,
     @Assisted onGoBack: () -> Unit,
     @Assisted onNavigate: (Screen) -> Unit,
@@ -154,7 +155,7 @@ class ComicToPdfToolComponent @AssistedInject internal constructor(
         )
     }
 
-    override fun assistantScreen() = assistantScreen(listOfNotNull(uri))
+    override fun assistantContext() = assistantContext(listOfNotNull(uri))
 
     @Composable
     override fun Content() = ComicToPdfToolContent(this)

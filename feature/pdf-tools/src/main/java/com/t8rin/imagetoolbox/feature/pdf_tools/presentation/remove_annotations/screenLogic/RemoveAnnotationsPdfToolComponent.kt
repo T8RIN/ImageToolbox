@@ -33,6 +33,7 @@ import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.PdfManager
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfRemoveAnnotationParams
+import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.PdfToolsScreen
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.common.BasePdfToolComponent
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.remove_annotations.RemoveAnnotationsPdfToolContent
 import dagger.assisted.Assisted
@@ -40,7 +41,7 @@ import dagger.assisted.AssistedInject
 import kotlinx.coroutines.flow.distinctUntilChanged
 
 class RemoveAnnotationsPdfToolComponent @AssistedInject internal constructor(
-    @Assisted override val screen: Screen.PdfTools.RemoveAnnotations,
+    @Assisted override val screen: PdfToolsScreen.RemoveAnnotations,
     @Assisted componentContext: ComponentContext,
     @Assisted onGoBack: () -> Unit,
     @Assisted onNavigate: (Screen) -> Unit,
@@ -153,7 +154,7 @@ class RemoveAnnotationsPdfToolComponent @AssistedInject internal constructor(
         )
     }
 
-    override fun assistantScreen() = assistantScreen(listOfNotNull(uri))
+    override fun assistantContext() = assistantContext(listOfNotNull(uri))
 
     @Composable
     override fun Content() = RemoveAnnotationsPdfToolContent(this)

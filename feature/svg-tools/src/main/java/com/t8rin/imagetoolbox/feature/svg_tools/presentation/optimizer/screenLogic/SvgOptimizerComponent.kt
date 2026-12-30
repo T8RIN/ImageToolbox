@@ -43,6 +43,7 @@ import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
+import com.t8rin.imagetoolbox.feature.svg_tools.presentation.SvgToolsScreen
 import com.t8rin.imagetoolbox.feature.svg_tools.presentation.common.decodeSvgSource
 import com.t8rin.imagetoolbox.feature.svg_tools.presentation.optimizer.SvgOptimizerContent
 import com.t8rin.imagetoolbox.feature.svg_tools.presentation.optimizer.SvgOptimizerParams
@@ -54,7 +55,7 @@ import kotlinx.coroutines.withContext
 
 class SvgOptimizerComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted override val screen: Screen.SvgTools.Optimizer,
+    @Assisted override val screen: SvgToolsScreen.Optimizer,
     @Assisted val onGoBack: () -> Unit,
     @Assisted val onNavigate: (Screen) -> Unit,
     private val fileController: FileController,

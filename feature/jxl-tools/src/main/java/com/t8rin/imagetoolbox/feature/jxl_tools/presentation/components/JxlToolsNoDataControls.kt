@@ -36,20 +36,20 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
 import com.t8rin.imagetoolbox.core.ui.utils.helper.isPortraitOrientationAsState
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceItem
+import com.t8rin.imagetoolbox.feature.jxl_tools.presentation.JxlToolsScreen
 
 
 @Composable
 internal fun JxlToolsNoDataControls(
-    onPickImage: (Screen.JxlTools.Type) -> Unit
+    onPickImage: (JxlToolsScreen.Type) -> Unit
 ) {
     val isPortrait by isPortraitOrientationAsState()
     val settingsState = LocalSettingsState.current
     val types = remember {
-        Screen.JxlTools.Type.entries
+        JxlToolsScreen.Type.entries
     }
-    val preference: @Composable (Screen.JxlTools.Type, Modifier) -> Unit = { type, modifier ->
+    val preference: @Composable (JxlToolsScreen.Type, Modifier) -> Unit = { type, modifier ->
         PreferenceItem(
             title = stringResource(type.title),
             subtitle = stringResource(type.subtitle),

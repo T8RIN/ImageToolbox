@@ -26,12 +26,12 @@ import androidx.compose.ui.graphics.Color
 import com.arkivanov.decompose.ComponentContext
 import com.t8rin.colors.parser.ColorNameParser
 import com.t8rin.imagetoolbox.color_tools.presentation.ColorToolsContent
+import com.t8rin.imagetoolbox.color_tools.presentation.ColorToolsScreen
 import com.t8rin.imagetoolbox.core.data.utils.outputStream
 import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
 import com.t8rin.imagetoolbox.core.domain.saving.FileController
 import com.t8rin.imagetoolbox.core.domain.utils.update
 import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
 import com.t8rin.imagetoolbox.core.ui.utils.state.savable
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
@@ -50,7 +50,7 @@ class ColorToolsComponent @AssistedInject internal constructor(
     dispatchersHolder: DispatchersHolder
 ) : BaseComponent(dispatchersHolder, componentContext), ScreenComponent {
 
-    override val screen get() = Screen.ColorTools
+    override val screen get() = ColorToolsScreen
 
     private val _selectedColor: MutableState<Color> = mutableStateOf(Color.Unspecified)
     val selectedColor: Color by _selectedColor

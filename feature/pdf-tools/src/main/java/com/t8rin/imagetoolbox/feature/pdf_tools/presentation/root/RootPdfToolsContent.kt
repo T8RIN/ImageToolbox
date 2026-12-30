@@ -21,8 +21,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.t8rin.imagetoolbox.core.domain.model.MimeType
 import com.t8rin.imagetoolbox.core.resources.R
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.widget.FileToolsContent
+import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.PdfToolsScreen
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.root.screenLogic.RootPdfToolsComponent
 
 @Composable
@@ -32,8 +32,8 @@ fun RootPdfToolsContent(
     FileToolsContent(
         title = stringResource(R.string.pdf_tools),
         mimeType = MimeType.Pdf,
-        options = Screen.PdfTools.options,
-        selectedOptions = { Screen.PdfTools.options(it) },
+        options = PdfToolsScreen.options,
+        selectedOptions = { PdfToolsScreen.options(it) },
         onReorder = component::reorderTools,
         onGoBack = component.onGoBack,
         onNavigate = component.onNavigate

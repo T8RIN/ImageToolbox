@@ -30,6 +30,7 @@ import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedButton
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedModalBottomSheet
 import com.t8rin.imagetoolbox.core.ui.widget.text.TitleItem
+import com.t8rin.imagetoolbox.feature.svg_tools.presentation.SvgToolsScreen
 import com.t8rin.imagetoolbox.feature.svg_tools.presentation.components.SvgToolsGrid
 import com.t8rin.imagetoolbox.feature.svg_tools.presentation.components.svgTools
 
@@ -57,7 +58,7 @@ internal fun SvgToolsSelectionSheet(
             }
         }
     ) {
-        val tools = remember(uris) { Screen.SvgTools.options(uris) }
+        val tools = remember(uris) { SvgToolsScreen.options(uris) }
         SvgToolsGrid(isSheet = true) {
             svgTools(tools) {
                 onDismiss()

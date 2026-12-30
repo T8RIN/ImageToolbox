@@ -25,6 +25,7 @@ import com.t8rin.imagetoolbox.core.domain.image.ImageShareProvider
 import com.t8rin.imagetoolbox.core.domain.saving.FileController
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.VideoToolsScreen
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.BaseVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.VideoToolManager
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.volume.VolumeVideoToolContent
@@ -32,7 +33,7 @@ import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 
 class VolumeVideoToolComponent @AssistedInject internal constructor(
-    @Assisted screen: Screen.VideoTools.Volume,
+    @Assisted screen: VideoToolsScreen.Volume,
     @Assisted componentContext: ComponentContext,
     @Assisted onGoBack: () -> Unit,
     @Assisted onNavigate: (Screen) -> Unit,

@@ -23,10 +23,18 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.t8rin.imagetoolbox.core.domain.model.ExtraDataType
 import com.t8rin.imagetoolbox.core.resources.R
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.widget.utils.screensFor
 import com.t8rin.imagetoolbox.core.ui.widget.utils.withSelectedUris
 import com.t8rin.imagetoolbox.core.utils.filename
+import com.t8rin.imagetoolbox.feature.code_preview.presentation.CodePreviewScreen
+import com.t8rin.imagetoolbox.feature.crop.presentation.CropScreen
+import com.t8rin.imagetoolbox.feature.delete_exif.presentation.DeleteExifScreen
+import com.t8rin.imagetoolbox.feature.filters.presentation.FilterScreen
+import com.t8rin.imagetoolbox.feature.palette_pdf.presentation.PalettePdfToolScreen
+import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.PdfToolsScreen
+import com.t8rin.imagetoolbox.feature.recognize.text.presentation.RecognizeTextScreen
+import com.t8rin.imagetoolbox.feature.resize_convert.presentation.ResizeAndConvertScreen
+import com.t8rin.imagetoolbox.feature.svg_tools.presentation.SvgToolsScreen
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -41,44 +49,44 @@ class AssistantNavigationInstrumentedTest {
 
     @Test
     fun passesSelectedPhotosToSingleAndBatchTools() {
-        assertEquals(Screen.Crop(images.first()), Screen.Crop().withSelectedUris(images, null))
+        assertEquals(CropScreen(images.first()), CropScreen().withSelectedUris(images, null))
         assertEquals(
-            Screen.ResizeAndConvert(images),
-            Screen.ResizeAndConvert().withSelectedUris(images, null)
+            ResizeAndConvertScreen(images),
+            ResizeAndConvertScreen().withSelectedUris(images, null)
         )
         assertEquals(
-            Screen.PdfTools.ImagesToPdf(images),
-            Screen.PdfTools.ImagesToPdf().withSelectedUris(images, null)
+            PdfToolsScreen.ImagesToPdf(images),
+            PdfToolsScreen.ImagesToPdf().withSelectedUris(images, null)
         )
-        assertEquals(Screen.DeleteExif(images), Screen.DeleteExif().withSelectedUris(images, null))
+        assertEquals(DeleteExifScreen(images), DeleteExifScreen().withSelectedUris(images, null))
         assertEquals(
-            Screen.PalettePdfTool(images.first()),
-            Screen.PalettePdfTool().withSelectedUris(images, null)
+            PalettePdfToolScreen(images.first()),
+            PalettePdfToolScreen().withSelectedUris(images, null)
         )
     }
 
     @Test
     fun preservesExplicitModesWithoutChangingPickerChoices() {
         val single = images.take(1)
-        val searchablePdf = Screen.RecognizeText(Screen.RecognizeText.Type.WriteToSearchablePdf())
+        val searchablePdf = RecognizeTextScreen(RecognizeTextScreen.Type.WriteToSearchablePdf())
         assertEquals(
-            Screen.RecognizeText(Screen.RecognizeText.Type.WriteToSearchablePdf(single)),
+            RecognizeTextScreen(RecognizeTextScreen.Type.WriteToSearchablePdf(single)),
             searchablePdf.withSelectedUris(single, null)
         )
         assertEquals(
-            Screen.Filter(Screen.Filter.Type.Masking(images.first())),
-            Screen.Filter(Screen.Filter.Type.Masking()).withSelectedUris(images, null)
+            FilterScreen(FilterScreen.Type.Masking(images.first())),
+            FilterScreen(FilterScreen.Type.Masking()).withSelectedUris(images, null)
         )
-        val opacity = Screen.Filter(Screen.Filter.Type.Basic(filterKey = "opacity"))
+        val opacity = FilterScreen(FilterScreen.Type.Basic(filterKey = "opacity"))
         assertEquals(
-            Screen.Filter(Screen.Filter.Type.Basic(images, filterKey = "opacity")),
+            FilterScreen(FilterScreen.Type.Basic(images, filterKey = "opacity")),
             opacity.withSelectedUris(images, null)
         )
         assertEquals(opacity, opacity.withSelectedUris(emptyList(), null))
         assertFalse(single.screensFor(null).any {
-            it is Screen.RecognizeText && it.type is Screen.RecognizeText.Type.WriteToSearchablePdf
+            it is RecognizeTextScreen && it.type is RecognizeTextScreen.Type.WriteToSearchablePdf
         })
-        assertFalse(single.screensFor(null).any { it is Screen.PalettePdfTool })
+        assertFalse(single.screensFor(null).any { it is PalettePdfToolScreen })
     }
 
     @Test
@@ -90,12 +98,12 @@ class AssistantNavigationInstrumentedTest {
                 context, context.getString(R.string.file_provider), file, "Drawing"
             )
             assertEquals("Drawing", uri.filename())
-            val tools = listOf(Screen.SvgTools.Editor(uri), Screen.SvgTools.Optimizer(listOf(uri)))
+            val tools = listOf(SvgToolsScreen.Editor(uri), SvgToolsScreen.Optimizer(listOf(uri)))
             assertTrue(listOf(uri).screensFor(null).containsAll(tools))
             assertTrue(listOf(uri).screensFor(ExtraDataType.File).containsAll(tools))
             listOf(images + uri, images.take(1)).forEach { uris ->
                 assertFalse(uris.screensFor(null).any {
-                    it is Screen.SvgTools.Editor || it is Screen.SvgTools.Optimizer
+                    it is SvgToolsScreen.Editor || it is SvgToolsScreen.Optimizer
                 })
             }
         } finally {
@@ -106,77 +114,74 @@ class AssistantNavigationInstrumentedTest {
     @Test
     fun multipleSvgsAreOfferedToTheOptimizerOnly() {
         val svgs = listOf("file:///first.svg".toUri(), "file:///second.SVG".toUri())
-        val optimizer = Screen.SvgTools.Optimizer(svgs)
-        assertEquals(listOf(optimizer), Screen.SvgTools.options(svgs))
-        assertEquals(optimizer, Screen.SvgTools.Optimizer().withSelectedUris(svgs, null))
+        val optimizer = SvgToolsScreen.Optimizer(svgs)
+        assertEquals(listOf(optimizer), SvgToolsScreen.options(svgs))
+        assertEquals(optimizer, SvgToolsScreen.Optimizer().withSelectedUris(svgs, null))
         assertTrue(optimizer in svgs.screensFor(ExtraDataType.File))
-        assertFalse(svgs.screensFor(null).any { it is Screen.SvgTools.Editor })
+        assertFalse(svgs.screensFor(null).any { it is SvgToolsScreen.Editor })
     }
 
     @Test
     fun passesPdfInputsToPdfTools() {
         assertEquals(
-            Screen.PdfTools.ComparePdf(pdfs),
-            Screen.PdfTools.ComparePdf().withSelectedUris(pdfs, ExtraDataType.Pdf)
+            PdfToolsScreen.ComparePdf(pdfs),
+            PdfToolsScreen.ComparePdf().withSelectedUris(pdfs, ExtraDataType.Pdf)
         )
         assertEquals(
-            Screen.PdfTools.Split(pdfs.first()),
-            Screen.PdfTools.Split().withSelectedUris(pdfs, ExtraDataType.Pdf)
+            PdfToolsScreen.Split(pdfs.first()),
+            PdfToolsScreen.Split().withSelectedUris(pdfs, ExtraDataType.Pdf)
         )
         assertEquals(
-            Screen.PdfTools.DarkMode(pdfs),
-            Screen.PdfTools.DarkMode().withSelectedUris(pdfs, ExtraDataType.Pdf)
+            PdfToolsScreen.DarkMode(pdfs),
+            PdfToolsScreen.DarkMode().withSelectedUris(pdfs, ExtraDataType.Pdf)
         )
-        assertEquals(
-            Screen.CodePreview,
-            Screen.CodePreview.withSelectedUris(pdfs, ExtraDataType.Pdf)
-        )
+        assertEquals(CodePreviewScreen, CodePreviewScreen.withSelectedUris(pdfs, ExtraDataType.Pdf))
     }
 
     @Test
     fun pdfPickerOffersToolsForTheEntireSelection() {
         val single = pdfs.take(1)
-        assertTrue(Screen.PdfTools.Compress(single) in single.screensFor(ExtraDataType.Pdf))
+        assertTrue(PdfToolsScreen.Compress(single) in single.screensFor(ExtraDataType.Pdf))
 
-        val singleOptions = Screen.PdfTools.options(single)
-        assertEquals(Screen.PdfTools.options.map { it.id }, singleOptions.map { it.id })
-        assertEquals(Screen.PdfTools.Markup(single.first()), singleOptions[3])
+        val singleOptions = PdfToolsScreen.options(single)
+        assertEquals(PdfToolsScreen.options.map { it.id }, singleOptions.map { it.id })
+        assertEquals(PdfToolsScreen.Markup(single.first()), singleOptions[3])
         assertEquals(singleOptions[3], single.screensFor(ExtraDataType.Pdf)[3])
-        assertTrue(Screen.PdfTools.Split(single.first()) in singleOptions)
-        assertTrue(Screen.PdfTools.Compress(single) in singleOptions)
-        assertTrue(Screen.PdfTools.ImagesToPdf() in singleOptions)
+        assertTrue(PdfToolsScreen.Split(single.first()) in singleOptions)
+        assertTrue(PdfToolsScreen.Compress(single) in singleOptions)
+        assertTrue(PdfToolsScreen.ImagesToPdf() in singleOptions)
 
-        val pair = Screen.PdfTools.options(pdfs)
+        val pair = PdfToolsScreen.options(pdfs)
         assertEquals(pair, pdfs.screensFor(ExtraDataType.Pdf).take(pair.size))
-        assertFalse(pair.any { it is Screen.PdfTools.Split || it is Screen.PdfTools.ImagesToPdf })
-        assertFalse(pair.any { it is Screen.PdfTools.Markup })
-        assertTrue(Screen.PdfTools.ComparePdf(pdfs) in pair)
+        assertFalse(pair.any { it is PdfToolsScreen.Split || it is PdfToolsScreen.ImagesToPdf })
+        assertFalse(pair.any { it is PdfToolsScreen.Markup })
+        assertTrue(PdfToolsScreen.ComparePdf(pdfs) in pair)
 
         val three = pdfs + "file:///third.pdf".toUri()
         val tools = three.screensFor(ExtraDataType.Pdf)
-        assertFalse(tools.any { it is Screen.PdfTools.ComparePdf })
-        assertTrue(Screen.PdfTools.Compress(three) in tools)
+        assertFalse(tools.any { it is PdfToolsScreen.ComparePdf })
+        assertTrue(PdfToolsScreen.Compress(three) in tools)
         assertEquals(
-            Screen.PdfTools.ComparePdf(three),
-            Screen.PdfTools.ComparePdf().withSelectedUris(three, ExtraDataType.Pdf)
+            PdfToolsScreen.ComparePdf(three),
+            PdfToolsScreen.ComparePdf().withSelectedUris(three, ExtraDataType.Pdf)
         )
     }
 
     @Test
     fun leavesIncompatibleOrEmptySelectionsForTheToolPicker() {
-        val crop = Screen.Crop()
+        val crop = CropScreen()
         assertEquals(crop, crop.withSelectedUris(pdfs, ExtraDataType.Pdf))
         assertEquals(crop, crop.withSelectedUris(emptyList(), null))
-        val mode = Screen.RecognizeText(Screen.RecognizeText.Type.WriteToSearchablePdf())
+        val mode = RecognizeTextScreen(RecognizeTextScreen.Type.WriteToSearchablePdf())
         assertEquals(mode, mode.withSelectedUris(emptyList(), null))
         val palette = "file:///colors.gpl".toUri()
         assertEquals(
-            Screen.PalettePdfTool(palette),
-            Screen.PalettePdfTool().withSelectedUris(listOf(palette), ExtraDataType.File)
+            PalettePdfToolScreen(palette),
+            PalettePdfToolScreen().withSelectedUris(listOf(palette), ExtraDataType.File)
         )
         assertEquals(
-            Screen.PalettePdfTool(),
-            Screen.PalettePdfTool().withSelectedUris(pdfs, ExtraDataType.Pdf)
+            PalettePdfToolScreen(),
+            PalettePdfToolScreen().withSelectedUris(pdfs, ExtraDataType.Pdf)
         )
     }
 }

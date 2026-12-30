@@ -65,7 +65,7 @@ import com.t8rin.imagetoolbox.core.ui.utils.ProjectHistory
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantScreen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantContext
 import com.t8rin.imagetoolbox.core.ui.utils.state.savable
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.HelperGridParams
@@ -87,6 +87,7 @@ import com.t8rin.imagetoolbox.feature.markup_layers.domain.MarkupProjectResult
 import com.t8rin.imagetoolbox.feature.markup_layers.domain.ProjectBackground
 import com.t8rin.imagetoolbox.feature.markup_layers.domain.asLayer
 import com.t8rin.imagetoolbox.feature.markup_layers.presentation.MarkupLayersContent
+import com.t8rin.imagetoolbox.feature.markup_layers.presentation.MarkupLayersScreen
 import com.t8rin.imagetoolbox.feature.markup_layers.presentation.components.EditBoxState
 import com.t8rin.imagetoolbox.feature.markup_layers.presentation.components.ImageLayerTool
 import com.t8rin.imagetoolbox.feature.markup_layers.presentation.components.model.BackgroundBehavior
@@ -118,7 +119,7 @@ import kotlin.time.Duration.Companion.seconds
 
 class MarkupLayersComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted override val screen: Screen.MarkupLayers,
+    @Assisted override val screen: MarkupLayersScreen,
     @Assisted val onGoBack: () -> Unit,
     @Assisted val onNavigate: (Screen) -> Unit,
     dispatchersHolder: DispatchersHolder,
@@ -1309,7 +1310,7 @@ class MarkupLayersComponent @AssistedInject internal constructor(
         const val MAX_HISTORY_SIZE = 50
     }
 
-    override fun assistantScreen() = screen.assistantScreen(
+    override fun assistantContext() = screen.assistantContext(
         null,
         "imageFormat" to imageFormat.title,
         "layerCount" to layers.size,

@@ -47,6 +47,7 @@ import com.t8rin.imagetoolbox.core.domain.utils.smartJob
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.AssistantContext
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
 import com.t8rin.imagetoolbox.core.ui.utils.state.savable
@@ -58,6 +59,7 @@ import com.t8rin.imagetoolbox.feature.delete_exif.domain.model.ExifRemovalPreset
 import com.t8rin.imagetoolbox.feature.delete_exif.domain.model.ExifReplacementPreset
 import com.t8rin.imagetoolbox.feature.delete_exif.domain.model.ExifReplacementSettings
 import com.t8rin.imagetoolbox.feature.delete_exif.presentation.DeleteExifContent
+import com.t8rin.imagetoolbox.feature.delete_exif.presentation.DeleteExifScreen
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.Job
@@ -69,7 +71,7 @@ import kotlin.random.Random
 
 class DeleteExifComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted override val screen: Screen.DeleteExif,
+    @Assisted override val screen: DeleteExifScreen,
     @Assisted val onGoBack: () -> Unit,
     @Assisted val onNavigate: (Screen) -> Unit,
     private val fileController: FileController,
@@ -453,8 +455,8 @@ class DeleteExifComponent @AssistedInject internal constructor(
             ?.let(::updateSelectedUri)
     }
 
-    override fun assistantScreen() = Screen.Assistant(
-        source = Screen.DeleteExif(uris),
+    override fun assistantContext() = AssistantContext(
+        source = DeleteExifScreen(uris),
         parameters = mapOf("removalPreset" to removalPreset.name),
         selectedUris = uris.orEmpty()
     )

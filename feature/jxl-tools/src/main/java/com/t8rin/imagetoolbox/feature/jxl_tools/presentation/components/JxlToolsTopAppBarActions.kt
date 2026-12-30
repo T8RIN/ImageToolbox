@@ -47,19 +47,19 @@ import androidx.compose.ui.unit.sp
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.Close
 import com.t8rin.imagetoolbox.core.resources.icons.SelectAll
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.widget.buttons.ShareButton
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedIconButton
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.container
 import com.t8rin.imagetoolbox.core.ui.widget.other.TopAppBarEmoji
+import com.t8rin.imagetoolbox.feature.jxl_tools.presentation.JxlToolsScreen
 import com.t8rin.imagetoolbox.feature.jxl_tools.presentation.screenLogic.JxlToolsComponent
 
 @Composable
 internal fun RowScope.JxlToolsTopAppBarActions(
     component: JxlToolsComponent
 ) {
-    val isJxlToImage = component.type is Screen.JxlTools.Type.JxlToImage
+    val isJxlToImage = component.type is JxlToolsScreen.Type.JxlToImage
     if (component.type == null) TopAppBarEmoji()
     else if (!isJxlToImage) {
         ShareButton(

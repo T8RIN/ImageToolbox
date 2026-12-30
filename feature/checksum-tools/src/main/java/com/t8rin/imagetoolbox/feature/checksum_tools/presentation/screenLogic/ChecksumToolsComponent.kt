@@ -31,14 +31,14 @@ import com.t8rin.imagetoolbox.core.domain.saving.FileController
 import com.t8rin.imagetoolbox.core.domain.utils.smartJob
 import com.t8rin.imagetoolbox.core.domain.utils.update
 import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantScreen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantContext
 import com.t8rin.imagetoolbox.core.ui.utils.state.savable
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.feature.checksum_tools.domain.ChecksumManager
 import com.t8rin.imagetoolbox.feature.checksum_tools.domain.ChecksumSource
 import com.t8rin.imagetoolbox.feature.checksum_tools.presentation.ChecksumToolsContent
+import com.t8rin.imagetoolbox.feature.checksum_tools.presentation.ChecksumToolsScreen
 import com.t8rin.imagetoolbox.feature.checksum_tools.presentation.components.ChecksumPage
 import com.t8rin.imagetoolbox.feature.checksum_tools.presentation.components.UriWithHash
 import dagger.assisted.Assisted
@@ -48,7 +48,7 @@ import kotlinx.coroutines.delay
 
 class ChecksumToolsComponent @AssistedInject constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted override val screen: Screen.ChecksumTools,
+    @Assisted override val screen: ChecksumToolsScreen,
     @Assisted val onGoBack: () -> Unit,
     private val checksumManager: ChecksumManager,
     private val fileController: FileController,
@@ -204,7 +204,7 @@ class ChecksumToolsComponent @AssistedInject constructor(
         }
     }
 
-    override fun assistantScreen() = screen.assistantScreen(
+    override fun assistantContext() = screen.assistantContext(
         listOfNotNull(calculateFromUriPage.uri, compareWithUriPage.uri) +
                 compareWithUrisPage.uris.map { it.uri },
         "hashingType" to hashingType

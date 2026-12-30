@@ -60,13 +60,14 @@ import com.t8rin.imagetoolbox.core.ui.utils.helper.toColor
 import com.t8rin.imagetoolbox.core.ui.utils.helper.toModel
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantScreen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantContext
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.core.utils.appContext
 import com.t8rin.imagetoolbox.core.utils.filename
 import com.t8rin.imagetoolbox.feature.gradient_maker.domain.GradientMaker
 import com.t8rin.imagetoolbox.feature.gradient_maker.domain.GradientType
 import com.t8rin.imagetoolbox.feature.gradient_maker.presentation.GradientMakerContent
+import com.t8rin.imagetoolbox.feature.gradient_maker.presentation.GradientMakerScreen
 import com.t8rin.imagetoolbox.feature.gradient_maker.presentation.components.UiGradientState
 import com.t8rin.imagetoolbox.feature.gradient_maker.presentation.components.UiMeshGradientState
 import com.t8rin.imagetoolbox.feature.gradient_maker.presentation.components.generateMesh
@@ -85,7 +86,7 @@ import kotlin.math.roundToInt
 
 class GradientMakerComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted override val screen: Screen.GradientMaker,
+    @Assisted override val screen: GradientMakerScreen,
     @Assisted val onGoBack: () -> Unit,
     @Assisted val onNavigate: (Screen) -> Unit,
     private val fileController: FileController,
@@ -894,7 +895,7 @@ class GradientMakerComponent @AssistedInject internal constructor(
         val meshResolutionY: Int
     )
 
-    override fun assistantScreen() = screen.assistantScreen(
+    override fun assistantContext() = screen.assistantContext(
         uris,
         "imageFormat" to imageFormat.title,
         "gradientType" to gradientType,

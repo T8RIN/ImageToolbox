@@ -56,9 +56,8 @@ import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.helper.Clipboard
 import com.t8rin.imagetoolbox.core.ui.utils.helper.ImageUtils.createScaledBitmap
 import com.t8rin.imagetoolbox.core.ui.utils.helper.toCoil
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantScreen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantContext
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.core.utils.getString
 import com.t8rin.imagetoolbox.core.utils.imageSize
@@ -66,6 +65,7 @@ import com.t8rin.imagetoolbox.feature.compare.data.CompareAnimationRenderer
 import com.t8rin.imagetoolbox.feature.compare.data.writeGif
 import com.t8rin.imagetoolbox.feature.compare.domain.CompareAnimationParams
 import com.t8rin.imagetoolbox.feature.compare.presentation.CompareContent
+import com.t8rin.imagetoolbox.feature.compare.presentation.CompareScreen
 import com.t8rin.imagetoolbox.feature.compare.presentation.components.CompareType
 import com.t8rin.imagetoolbox.feature.compare.presentation.components.PixelByPixelCompareState
 import com.t8rin.imagetoolbox.feature.compare.presentation.components.model.CompareData
@@ -87,7 +87,7 @@ import kotlin.math.roundToInt
 
 class CompareComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted override val screen: Screen.Compare,
+    @Assisted override val screen: CompareScreen,
     @Assisted val onGoBack: () -> Unit,
     private val imageCompressor: ImageCompressor<Bitmap>,
     private val imageTransformer: ImageTransformer<Bitmap>,
@@ -497,7 +497,7 @@ class CompareComponent @AssistedInject internal constructor(
             }.highlightedBitmap
         }.toCoil()
 
-    override fun assistantScreen() = screen.assistantScreen(
+    override fun assistantContext() = screen.assistantContext(
         listOfNotNull(bitmapData?.first?.uri, bitmapData?.second?.uri)
     )
 

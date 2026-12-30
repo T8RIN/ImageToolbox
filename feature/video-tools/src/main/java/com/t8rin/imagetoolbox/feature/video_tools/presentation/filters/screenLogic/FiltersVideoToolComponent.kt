@@ -54,6 +54,7 @@ import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoClip
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoRange
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.VideoToolsScreen
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.BaseVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.VideoToolManager
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.FiltersVideoToolContent
@@ -67,7 +68,7 @@ import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 
 class FiltersVideoToolComponent @AssistedInject internal constructor(
-    @Assisted screen: Screen.VideoTools.Filters,
+    @Assisted screen: VideoToolsScreen.Filters,
     @Assisted componentContext: ComponentContext,
     @Assisted onGoBack: () -> Unit,
     @Assisted onNavigate: (Screen) -> Unit,

@@ -51,12 +51,14 @@ import com.t8rin.imagetoolbox.core.domain.utils.update
 import com.t8rin.imagetoolbox.core.settings.domain.SettingsManager
 import com.t8rin.imagetoolbox.core.ui.utils.BaseHistoryComponent
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.AssistantContext
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
 import com.t8rin.imagetoolbox.core.ui.utils.state.savable
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.feature.weight_resize.domain.WeightImageScaler
 import com.t8rin.imagetoolbox.feature.weight_resize.presentation.WeightResizeContent
+import com.t8rin.imagetoolbox.feature.weight_resize.presentation.WeightResizeScreen
 import com.t8rin.imagetoolbox.feature.weight_resize.presentation.screenLogic.WeightResizeComponent.HistorySnapshot
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
@@ -65,7 +67,7 @@ import kotlinx.coroutines.Job
 
 class WeightResizeComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted override val screen: Screen.WeightResize,
+    @Assisted override val screen: WeightResizeScreen,
     @Assisted val onGoBack: () -> Unit,
     @Assisted val onNavigate: (Screen) -> Unit,
     private val fileController: FileController,
@@ -604,8 +606,8 @@ class WeightResizeComponent @AssistedInject internal constructor(
         val backgroundColorForNoAlphaFormats: ColorModel = ColorModel(-0x1000000)
     )
 
-    override fun assistantScreen() = Screen.Assistant(
-        source = Screen.WeightResize(uris = uris),
+    override fun assistantContext() = AssistantContext(
+        source = WeightResizeScreen(uris = uris),
         parameters = mapOf(
             "maxBytes" to maxBytes.toString(),
             "imageFormat" to imageFormat.title,

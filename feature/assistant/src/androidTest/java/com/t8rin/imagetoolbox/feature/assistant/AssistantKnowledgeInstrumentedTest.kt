@@ -31,13 +31,46 @@ import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.matchesSearchQuery
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.searchText
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.NeuralModel
+import com.t8rin.imagetoolbox.feature.ai_tools.presentation.AiToolsScreen
+import com.t8rin.imagetoolbox.feature.apng_tools.presentation.ApngToolsScreen
+import com.t8rin.imagetoolbox.feature.archive_tools.presentation.ArchiveToolsScreen
 import com.t8rin.imagetoolbox.feature.assistant.di.AssistantEntryPoint
 import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantAnswer
 import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantReference
 import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantRequest
 import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantScreenContext
 import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantTool
+import com.t8rin.imagetoolbox.feature.assistant.presentation.AssistantScreen
+import com.t8rin.imagetoolbox.feature.audio_cover_extractor.ui.AudioCoverExtractorScreen
+import com.t8rin.imagetoolbox.feature.checksum_tools.presentation.ChecksumToolsScreen
+import com.t8rin.imagetoolbox.feature.compare.presentation.CompareScreen
+import com.t8rin.imagetoolbox.feature.compression_lab.presentation.CompressionLabScreen
+import com.t8rin.imagetoolbox.feature.crop.presentation.CropScreen
+import com.t8rin.imagetoolbox.feature.delete_exif.presentation.DeleteExifScreen
+import com.t8rin.imagetoolbox.feature.draw.presentation.DrawScreen
+import com.t8rin.imagetoolbox.feature.edit_exif.presentation.EditExifScreen
+import com.t8rin.imagetoolbox.feature.erase_background.presentation.EraseBackgroundScreen
+import com.t8rin.imagetoolbox.feature.filters.presentation.FilterScreen
+import com.t8rin.imagetoolbox.feature.format_conversion.presentation.FormatConversionScreen
+import com.t8rin.imagetoolbox.feature.gif_tools.presentation.GifToolsScreen
+import com.t8rin.imagetoolbox.feature.image_stitch.presentation.ImageStitchingScreen
+import com.t8rin.imagetoolbox.feature.jxl_tools.presentation.JxlToolsScreen
+import com.t8rin.imagetoolbox.feature.libraries_info.presentation.LibrariesInfoScreen
+import com.t8rin.imagetoolbox.feature.main.presentation.MainScreen
+import com.t8rin.imagetoolbox.feature.media_picker.presentation.GalleryScreen
+import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.PdfToolsScreen
+import com.t8rin.imagetoolbox.feature.recognize.text.presentation.RecognizeTextScreen
+import com.t8rin.imagetoolbox.feature.settings.presentation.SettingsScreen
+import com.t8rin.imagetoolbox.feature.single_edit.presentation.SingleEditScreen
+import com.t8rin.imagetoolbox.feature.svg_tools.presentation.SvgToolsScreen
+import com.t8rin.imagetoolbox.feature.tiff_tools.presentation.TiffToolsScreen
+import com.t8rin.imagetoolbox.feature.usage_statistics.presentation.UsageStatisticsScreen
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.VideoToolsScreen
+import com.t8rin.imagetoolbox.feature.webp_tools.presentation.WebpToolsScreen
+import com.t8rin.imagetoolbox.feature.weight_resize.presentation.WeightResizeScreen
+import com.t8rin.imagetoolbox.presentation.app_logs.AppLogsScreen
 import com.t8rin.imagetoolbox.texture_generation.domain.model.TextureFilterType
+import com.t8rin.imagetoolbox.texture_generation.presentation.TextureGenerationScreen
 import com.t8rin.imagetoolbox.texture_generation.presentation.components.parameterTitles
 import com.t8rin.imagetoolbox.texture_generation.presentation.components.titleRes
 import com.t8rin.neural_tools.ocr.PaddleOCR
@@ -66,7 +99,7 @@ class AssistantKnowledgeInstrumentedTest {
                 queries = listOf("hide facial details in a photo")
             )
             assertEquals(listOf("face-privacy"), answer.references.map { it.tipId })
-            assertTrue(answer.tools.any { knowledge.resolveTool(it) is Screen.Draw })
+            assertTrue(answer.tools.any { knowledge.resolveTool(it) is DrawScreen })
         }
 
     @Test
@@ -94,7 +127,7 @@ class AssistantKnowledgeInstrumentedTest {
             queries = listOf(query),
             minimumCoverage = coverage
         )
-        if (answer.tools.none { knowledge.resolveTool(it) is Screen.WeightResize }) failures.add("$query: $answer")
+        if (answer.tools.none { knowledge.resolveTool(it) is WeightResizeScreen }) failures.add("$query: $answer")
         assertTrue(failures.joinToString("\n"), failures.isEmpty())
     }
 
@@ -142,7 +175,7 @@ class AssistantKnowledgeInstrumentedTest {
         val request = AssistantRequest("Как уменьшить фото до 700 КБ?", language = "ru")
         listOf("How to reduce a photo to 700 KB?", request.query).forEach { query ->
             val answer = knowledge.retrieve(request, queries = listOf(query))
-            assertTrue(query, answer.tools.any { knowledge.resolveTool(it) is Screen.WeightResize })
+            assertTrue(query, answer.tools.any { knowledge.resolveTool(it) is WeightResizeScreen })
         }
         val french = knowledge.retrieve(
             AssistantRequest("Combien font 17 fois 6 ?"),
@@ -157,11 +190,11 @@ class AssistantKnowledgeInstrumentedTest {
     @Test
     fun translatedWorkflowQueriesKeepTheirRequestedDestination() = runBlocking {
         listOf(
-            Triple("كيف أحول الصورة إلى PNG؟", "convert image to PNG", Screen.FormatConversion()),
+            Triple("كيف أحول الصورة إلى PNG؟", "convert image to PNG", FormatConversionScreen()),
             Triple(
                 "画像の背景を透明にするには？",
                 "make image background transparent",
-                Screen.EraseBackground()
+                EraseBackgroundScreen()
             )
         ).forEach { [question, query, destination] ->
             val answer = knowledge.retrieve(AssistantRequest(question), queries = listOf(query))
@@ -243,9 +276,9 @@ class AssistantKnowledgeInstrumentedTest {
                     .put("references", JSONArray(answer.references.map { it.tipId }))
             )
             if (answer.tools.none {
-                    knowledge.resolveTool(it) is Screen.EditExif || knowledge.resolveTool(
+                    knowledge.resolveTool(it) is EditExifScreen || knowledge.resolveTool(
                         it
-                    ) is Screen.DeleteExif
+                    ) is DeleteExifScreen
                 }) failures.add(query)
         }
         File(app.cacheDir, "assistant-gps-retrieval.json").writeText(report.toString(2))
@@ -264,17 +297,17 @@ class AssistantKnowledgeInstrumentedTest {
         val answer = knowledge.retrieve(request)
         assertTrue(
             answer.toString(),
-            answer.tools.any { knowledge.resolveTool(it) == Screen.WeightResize() })
+            answer.tools.any { knowledge.resolveTool(it) == WeightResizeScreen() })
     }
 
     @Test
     fun definitionsRetrieveTheDocumentedConcepts() = runBlocking {
         listOf(
             "EXIF" to setOf(
-                Screen.DeleteExif().simpleName,
-                Screen.EditExif().simpleName
+                DeleteExifScreen().simpleName,
+                EditExifScreen().simpleName
             ),
-            "checksums" to setOf(Screen.ChecksumTools().simpleName)
+            "checksums" to setOf(ChecksumToolsScreen().simpleName)
         ).forEach { [question, tools] ->
             val answer = knowledge.retrieve(AssistantRequest(question))
             assertTrue("$question: $answer", answer.tools.any { it.key in tools })
@@ -292,7 +325,7 @@ class AssistantKnowledgeInstrumentedTest {
             assertTrue(
                 answer.references.toString(),
                 answer.references.any { "background" in it.tipId })
-            assertTrue(answer.tools.any { it.key == Screen.EraseBackground().simpleName })
+            assertTrue(answer.tools.any { it.key == EraseBackgroundScreen().simpleName })
             if (query.first() == 'К') {
                 assertTrue(
                     answer.references.first().text,
@@ -324,7 +357,7 @@ class AssistantKnowledgeInstrumentedTest {
             val answer = knowledge.retrieve(request, listOf("hide faces privacy blur pixelation"))
             assertEquals(query, "face-privacy", answer.references.firstOrNull()?.tipId)
             assertTrue("$query: $answer", answer.tools.any {
-                knowledge.resolveTool(it) == Screen.Draw()
+                knowledge.resolveTool(it) == DrawScreen()
             })
             assertTrue("$query: $answer", answer.settings.isEmpty())
             AssistantModel.entries.forEach { model ->
@@ -383,7 +416,7 @@ class AssistantKnowledgeInstrumentedTest {
         val answer = knowledge.retrieve(request, listOf("batch edit photos with EXIF removal"))
         assertEquals("exif-removal", answer.references.first().tipId)
         val source = knowledge.documentation(request, answer.references.first(), workflow = true)
-        assertTrue(source.tools.any { knowledge.resolveTool(it) is Screen.DeleteExif })
+        assertTrue(source.tools.any { knowledge.resolveTool(it) is DeleteExifScreen })
         assertTrue(
             source.text.contains(
                 services.resources.getStringLocalized(
@@ -409,7 +442,7 @@ class AssistantKnowledgeInstrumentedTest {
                 )
             )
         )
-        assertTrue(documented.tools.any { knowledge.resolveTool(it) is Screen.Draw })
+        assertTrue(documented.tools.any { knowledge.resolveTool(it) is DrawScreen })
     }
 
     @Test
@@ -442,7 +475,7 @@ class AssistantKnowledgeInstrumentedTest {
             assertEquals(query, listOf("resize-by-file-size"), answer.references.map { it.tipId })
             assertEquals(
                 query,
-                listOf(Screen.WeightResize().simpleName),
+                listOf(WeightResizeScreen().simpleName),
                 answer.tools.map { it.key })
             val language = if (query.startsWith("How")) "en" else "ru"
             val grounding = knowledge.grounding(request, answer)
@@ -461,11 +494,11 @@ class AssistantKnowledgeInstrumentedTest {
     @Test
     fun specificCompressionToolsKeepTheirDocumentedDestination() = runBlocking {
         val lab = knowledge.retrieve(AssistantRequest("Compression Lab"))
-        assertTrue(lab.tools.any { it.key == Screen.CompressionLab().simpleName })
+        assertTrue(lab.tools.any { it.key == CompressionLabScreen().simpleName })
         listOf("Compression Lab", "Compress PDF", "Сжать PDF").forEach { query ->
             val answer = knowledge.retrieve(AssistantRequest(query))
             assertFalse(query, answer.references.any { it.tipId == "resize-by-file-size" })
-            assertFalse(query, answer.tools.any { it.key == Screen.WeightResize().simpleName })
+            assertFalse(query, answer.tools.any { it.key == WeightResizeScreen().simpleName })
         }
     }
 
@@ -476,7 +509,7 @@ class AssistantKnowledgeInstrumentedTest {
         val request = AssistantRequest(
             "Где находится эта настройка?",
             AssistantScreenContext(
-                toolId = Screen.WeightResize().id,
+                toolId = WeightResizeScreen().id,
                 settingKey = setting.key(),
                 selectedUris = listOf(uri),
                 parameters = mapOf("maxBytes" to "512000", "privateMetadata" to "PRIVATE_DATA")
@@ -514,7 +547,7 @@ class AssistantKnowledgeInstrumentedTest {
     @Test
     fun missingDocumentationDoesNotDiscardCurrentEditingOrSettingContext() {
         listOf(
-            AssistantScreenContext(toolId = Screen.WeightResize().id),
+            AssistantScreenContext(toolId = WeightResizeScreen().id),
             AssistantScreenContext(settingKey = Setting.DeleteOriginalsAfterSave.key()),
             AssistantScreenContext(selectedUris = listOf("content://assistant-test/photo"))
         ).forEach { context ->
@@ -605,13 +638,13 @@ class AssistantKnowledgeInstrumentedTest {
         val retrieved = knowledge.retrieve(request, listOf("remove restore background"))
         val grounding = knowledge.grounding(request, retrieved)
         assertEquals(listOf("background-remover"), retrieved.references.map { it.tipId })
-        assertEquals(listOf(Screen.EraseBackground().simpleName), retrieved.tools.map { it.key })
+        assertEquals(listOf(EraseBackgroundScreen().simpleName), retrieved.tools.map { it.key })
         assertTrue(grounding, grounding.length < 2500)
         assertTrue(
             grounding,
             grounding.contains(
                 services.resources.getStringLocalized(
-                    Screen.EraseBackground().title,
+                    EraseBackgroundScreen().title,
                     "ru"
                 )
             )
@@ -642,9 +675,9 @@ class AssistantKnowledgeInstrumentedTest {
     @Test
     fun everyCatalogToolIsDiscoverableInBothLanguagesIncludingCollidingIds() = runBlocking {
         val catalog = Screen.typedEntries.flatMap { it.entries }
-            .plus(Screen.PdfTools.options)
-            .plus(Screen.VideoTools.options)
-            .plus(Screen.SvgTools.options)
+            .plus(PdfToolsScreen.options)
+            .plus(VideoToolsScreen.options)
+            .plus(SvgToolsScreen.options)
             .distinctBy { it.simpleName }
         val failures = mutableListOf<String>()
         listOf("en", "ru").forEach { language ->
@@ -662,7 +695,7 @@ class AssistantKnowledgeInstrumentedTest {
 
     @Test
     fun videoGuidesOpenTheirOwnToolFromLocalizedTitles() = runBlocking {
-        val screens = Screen.VideoTools.options + Screen.VideoTools
+        val screens = VideoToolsScreen.options + VideoToolsScreen
         val tips = services.helpRepository.tips.filter { it.id.startsWith("video-") }
         assertEquals(screens.size, tips.size)
         for (screen in screens) {
@@ -686,15 +719,15 @@ class AssistantKnowledgeInstrumentedTest {
 
     @Test
     fun videoSearchMatchesLocalizedControls() {
-        val filters = Screen.VideoTools.Filters()
+        val filters = VideoToolsScreen.Filters()
         val controls = listOf(
-            Screen.VideoTools.Trim() to R.string.video_fast_trim,
-            Screen.VideoTools.Merge() to R.string.video_transition_duration,
-            Screen.VideoTools.DualCrop() to R.string.vertical,
-            Screen.VideoTools.DualCrop() to R.string.horizontal,
-            Screen.VideoTools.Repair() to R.string.video_repair_reference,
-            Screen.VideoTools.Overlay() to R.string.video_sticker,
-            Screen.VideoTools.Visualizer() to R.string.video_radial_spectrum,
+            VideoToolsScreen.Trim() to R.string.video_fast_trim,
+            VideoToolsScreen.Merge() to R.string.video_transition_duration,
+            VideoToolsScreen.DualCrop() to R.string.vertical,
+            VideoToolsScreen.DualCrop() to R.string.horizontal,
+            VideoToolsScreen.Repair() to R.string.video_repair_reference,
+            VideoToolsScreen.Overlay() to R.string.video_sticker,
+            VideoToolsScreen.Visualizer() to R.string.video_radial_spectrum,
             filters to R.string.video_chroma_key,
             filters to R.string.video_filter_deinterlace,
             filters to R.string.video_filter_temporal_denoise,
@@ -712,13 +745,13 @@ class AssistantKnowledgeInstrumentedTest {
             }
         }
         assertTrue(filters.matchesSearchQuery("denoise VIDEO"))
-        assertFalse(Screen.Filter().matchesSearchQuery("temporal denoise video"))
+        assertFalse(FilterScreen().matchesSearchQuery("temporal denoise video"))
     }
 
     @Test
     fun namedFiltersKeepVideoAndPhotoDestinationsSeparate() = runBlocking {
-        val video = Screen.VideoTools.Filters()
-        val photo = Screen.Filter(type = Screen.Filter.Type.Basic(filterKey = "contrast"))
+        val video = VideoToolsScreen.Filters()
+        val photo = FilterScreen(type = FilterScreen.Type.Basic(filterKey = "contrast"))
         val queries = listOf(
             Triple("en", "How do I add a contrast filter to my video?", video),
             Triple("ru", "Как добавить фильтр «Контраст» на видео?", video),
@@ -819,10 +852,10 @@ class AssistantKnowledgeInstrumentedTest {
     fun documentedModesRetainTheirActualDestinationAndTitle() = runBlocking {
         val request = AssistantRequest("Create a searchable PDF with OCR")
         val answer = knowledge.retrieve(request, sources = listOf("searchable-pdf"))
-        val tool = answer.tools.first { it.key == Screen.RecognizeText().simpleName }
+        val tool = answer.tools.first { it.key == RecognizeTextScreen().simpleName }
         val destination =
-            services.helpRepository.getTip(checkNotNull(tool.helpTipId))?.deepLink as Screen.RecognizeText
-        assertTrue(destination.type is Screen.RecognizeText.Type.WriteToSearchablePdf)
+            services.helpRepository.getTip(checkNotNull(tool.helpTipId))?.deepLink as RecognizeTextScreen
+        assertTrue(destination.type is RecognizeTextScreen.Type.WriteToSearchablePdf)
         assertEquals(
             services.resources.getStringLocalized(
                 checkNotNull(destination.type).title,
@@ -834,8 +867,8 @@ class AssistantKnowledgeInstrumentedTest {
     @Test
     fun helpForServiceScreensUsesTheDocumentTitleInGrounding() {
         listOf(
-            "choose-tool" to Screen.Main,
-            "logs-feedback" to Screen.AppLogs
+            "choose-tool" to MainScreen,
+            "logs-feedback" to AppLogsScreen
         ).forEach { [id, screen] ->
             val tip = checkNotNull(services.helpRepository.getTip(id))
             assertEquals(screen, tip.deepLink)
@@ -872,10 +905,10 @@ class AssistantKnowledgeInstrumentedTest {
             )
         )
         val answer = knowledge.retrieve(request)
-        assertTrue(answer.tools.toString(), answer.tools.any { it.key == Screen.Crop().simpleName })
+        assertTrue(answer.tools.toString(), answer.tools.any { it.key == CropScreen().simpleName })
         assertTrue(
             answer.tools.toString(),
-            answer.tools.any { it.key == Screen.WeightResize().simpleName })
+            answer.tools.any { it.key == WeightResizeScreen().simpleName })
         AssistantModel.entries.forEach { model ->
             val prompt = knowledge.grounding(request, answer, model)
             assertTrue(prompt, prompt.contains("4000×3000px"))
@@ -918,8 +951,8 @@ class AssistantKnowledgeInstrumentedTest {
                 language = language
             )
             val answer = knowledge.retrieve(request)
-            assertTrue(answer.tools.any { it.key == Screen.Crop().simpleName })
-            assertTrue(answer.tools.any { it.key == Screen.SingleEdit().simpleName })
+            assertTrue(answer.tools.any { it.key == CropScreen().simpleName })
+            assertTrue(answer.tools.any { it.key == SingleEditScreen().simpleName })
             assertEquals(request.query, knowledge.userPrompt(request, answer))
         }
     }
@@ -928,12 +961,12 @@ class AssistantKnowledgeInstrumentedTest {
     fun fileOnlyRequestsSuggestToolsForTheMeasuredMimeType() = runBlocking {
         listOf(
             "application/pdf" to listOf(
-                Screen.PdfTools.Compress(),
-                Screen.PdfTools.ExtractPages(),
-                Screen.PdfTools.Metadata()
+                PdfToolsScreen.Compress(),
+                PdfToolsScreen.ExtractPages(),
+                PdfToolsScreen.Metadata()
             ),
-            "audio/mpeg" to listOf(Screen.AudioCoverExtractor()),
-            "application/zip" to listOf(Screen.ArchiveTools())
+            "audio/mpeg" to listOf(AudioCoverExtractorScreen()),
+            "application/zip" to listOf(ArchiveToolsScreen())
         ).forEach { [mime, expected] ->
             listOf("en", "ru").forEach { language ->
                 val request = AssistantRequest(
@@ -984,8 +1017,8 @@ class AssistantKnowledgeInstrumentedTest {
                 "detailedTips",
                 services.helpRepository.tips.count { tip -> tip.pages.any { it.steps.isNotEmpty() } })
             .put("newDetailedTips", 5)
-            .put("catalogToolSummaries", summaries.count { it.deepLink !is Screen.Settings })
-            .put("catalogSettingSummaries", summaries.count { it.deepLink is Screen.Settings })
+            .put("catalogToolSummaries", summaries.count { it.deepLink !is SettingsScreen })
+            .put("catalogSettingSummaries", summaries.count { it.deepLink is SettingsScreen })
         File(
             InstrumentationRegistry.getInstrumentation().targetContext.cacheDir,
             "assistant-knowledge-coverage.json"
@@ -1079,18 +1112,18 @@ class AssistantKnowledgeInstrumentedTest {
     @Test
     fun everyToolModeAndSettingHasSubstantiveLinkedHelp() {
         val catalog = Screen.typedEntries.flatMap { it.entries }
-            .plus(Screen.PdfTools.options)
-            .plus(Screen.VideoTools.options)
-            .plus(Screen.SvgTools.options)
-            .plus(listOf(Screen.Assistant(), Screen.UsageStatistics, Screen.LibrariesInfo))
+            .plus(PdfToolsScreen.options)
+            .plus(VideoToolsScreen.options)
+            .plus(SvgToolsScreen.options)
+            .plus(listOf(AssistantScreen(), UsageStatisticsScreen, LibrariesInfoScreen))
             .distinctBy { it.simpleName }
-        val modes = Screen.Filter.Type.entries.map { Screen.Filter(it) } +
-                Screen.RecognizeText.Type.entries.map { Screen.RecognizeText(it) } +
-                Screen.GifTools.Type.entries.map { Screen.GifTools(it) } +
-                Screen.ApngTools.Type.entries.map { Screen.ApngTools(it) } +
-                Screen.WebpTools.Type.entries.map { Screen.WebpTools(it) } +
-                Screen.TiffTools.Type.entries.map { Screen.TiffTools(it) } +
-                Screen.JxlTools.Type.entries.map { Screen.JxlTools(it) }
+        val modes = FilterScreen.Type.entries.map { FilterScreen(it) } +
+                RecognizeTextScreen.Type.entries.map { RecognizeTextScreen(it) } +
+                GifToolsScreen.Type.entries.map { GifToolsScreen(it) } +
+                ApngToolsScreen.Type.entries.map { ApngToolsScreen(it) } +
+                WebpToolsScreen.Type.entries.map { WebpToolsScreen(it) } +
+                TiffToolsScreen.Type.entries.map { TiffToolsScreen(it) } +
+                JxlToolsScreen.Type.entries.map { JxlToolsScreen(it) }
         val settings = SettingsGroup.entries.flatMap { it.settingsList }.distinct()
         val tips = services.helpRepository.tips.filter { tip ->
             tip.pages.any { page ->
@@ -1108,7 +1141,7 @@ class AssistantKnowledgeInstrumentedTest {
         val missingModes = modes.filter { screen -> tips.none { it.deepLink == screen } }
             .map { it.toString() }
         val missingSettings = settings.filter { setting ->
-            tips.none { (it.deepLink as? Screen.Settings)?.targetSetting == setting }
+            tips.none { (it.deepLink as? SettingsScreen)?.targetSetting == setting }
         }.map { it.key() }
         val report = JSONObject()
             .put("detailedTips", tips.size)
@@ -1131,23 +1164,23 @@ class AssistantKnowledgeInstrumentedTest {
     @Test
     fun practicalQuestionsRetrieveDocumentedToolsAndSettings() = runBlocking {
         val toolQuestions = listOf(
-            Triple("Как сделать GIF из фото?", "images to GIF animation", Screen.GifTools()),
+            Triple("Как сделать GIF из фото?", "images to GIF animation", GifToolsScreen()),
             Triple(
                 "How do I make a GIF from photos?",
                 "images to GIF animation",
-                Screen.GifTools()
+                GifToolsScreen()
             ),
-            Triple("Зачем Flatten PDF?", "Flatten PDF", Screen.PdfTools.Flatten()),
-            Triple("Why should I flatten a PDF?", "Flatten PDF", Screen.PdfTools.Flatten()),
+            Triple("Зачем Flatten PDF?", "Flatten PDF", PdfToolsScreen.Flatten()),
+            Triple("Why should I flatten a PDF?", "Flatten PDF", PdfToolsScreen.Flatten()),
             Triple(
                 "Как рассчитать контрольную сумму файла?",
                 "calculate file checksum",
-                Screen.ChecksumTools()
+                ChecksumToolsScreen()
             ),
             Triple(
                 "How do I compare file checksums?",
                 "compare file checksums",
-                Screen.ChecksumTools()
+                ChecksumToolsScreen()
             )
         )
         val settingQuestions = listOf(
@@ -1168,11 +1201,11 @@ class AssistantKnowledgeInstrumentedTest {
         settingQuestions.forEach { [query, setting] ->
             val request = AssistantRequest(query)
             val sources = services.helpRepository.tips.filter {
-                (it.deepLink as? Screen.Settings)?.targetSetting == setting
+                (it.deepLink as? SettingsScreen)?.targetSetting == setting
             }.take(1).map { it.id }
             val answer = knowledge.retrieve(request, sources = sources)
             if (answer.settings.none { it.key == setting.key() } || answer.references.none {
-                    (services.helpRepository.getTip(it.tipId)?.deepLink as? Screen.Settings)?.targetSetting == setting
+                    (services.helpRepository.getTip(it.tipId)?.deepLink as? SettingsScreen)?.targetSetting == setting
                 }) {
                 failures.add("$query: ${answer.settings}, ${answer.references.map { it.tipId }}")
             }
@@ -1217,13 +1250,13 @@ class AssistantKnowledgeInstrumentedTest {
         listOf("ru", "en").forEach { language ->
             listOf(
                 Triple(
-                    Screen.GifTools(Screen.GifTools.Type.ImageToGif()),
-                    Screen.GifTools.Type.ImageToGif().title,
+                    GifToolsScreen(GifToolsScreen.Type.ImageToGif()),
+                    GifToolsScreen.Type.ImageToGif().title,
                     if (language == "ru") "Как поменять задержку между кадрами?" else "How do I change the delay between frames?"
                 ),
                 Triple(
-                    Screen.RecognizeText(Screen.RecognizeText.Type.WriteToSearchablePdf()),
-                    Screen.RecognizeText.Type.WriteToSearchablePdf().title,
+                    RecognizeTextScreen(RecognizeTextScreen.Type.WriteToSearchablePdf()),
+                    RecognizeTextScreen.Type.WriteToSearchablePdf().title,
                     if (language == "ru") "Как выбрать язык распознавания?" else "How do I choose the recognition language?"
                 )
             ).forEach { [screen, modeTitle, query] ->
@@ -1249,13 +1282,13 @@ class AssistantKnowledgeInstrumentedTest {
 
     @Test
     fun aCurrentToolDoesNotHideExplicitApplicationSettings() = runBlocking {
-        val screen = Screen.GifTools(Screen.GifTools.Type.ImageToGif())
+        val screen = GifToolsScreen(GifToolsScreen.Type.ImageToGif())
         val context = AssistantScreenContext(
             toolId = screen.id,
             parameters = mapOf(
                 "toolKey" to screen.simpleName,
                 "mode" to services.resources.getStringLocalized(
-                    Screen.GifTools.Type.ImageToGif().title,
+                    GifToolsScreen.Type.ImageToGif().title,
                     "en"
                 )
             )
@@ -1291,7 +1324,7 @@ class AssistantKnowledgeInstrumentedTest {
                 corpus.put(language, JSONArray().apply {
                     services.helpRepository.tips.forEach { tip ->
                         val screen = tip.deepLink
-                        val setting = (screen as? Screen.Settings)?.targetSetting
+                        val setting = (screen as? SettingsScreen)?.targetSetting
                         val destinationResources =
                             if (setting != null) listOfNotNull(setting.title, setting.subtitle)
                             else listOfNotNull(
@@ -1380,10 +1413,10 @@ class AssistantKnowledgeInstrumentedTest {
             assertTrue("$query: $answer", answer.settings.isEmpty())
             assertTrue("$query: $answer", answer.references.any {
                 services.helpRepository.getTip(it.tipId)?.deepLink ==
-                        Screen.Filter(Screen.Filter.Type.Basic(filterKey = "opacity"))
+                        FilterScreen(FilterScreen.Type.Basic(filterKey = "opacity"))
             })
             assertTrue("$query: $answer", answer.tools.any {
-                knowledge.resolveTool(it) == Screen.Filter(Screen.Filter.Type.Basic(filterKey = "opacity"))
+                knowledge.resolveTool(it) == FilterScreen(FilterScreen.Type.Basic(filterKey = "opacity"))
             })
             val prompt = knowledge.grounding(request, answer)
             assertTrue(
@@ -1398,7 +1431,7 @@ class AssistantKnowledgeInstrumentedTest {
         val tool = AssistantTool("Filter", "Opacity", "", filterKey = "opacity")
         val uris = listOf("file:///first.png", "file:///second.jpg")
         assertEquals(
-            Screen.Filter(Screen.Filter.Type.Basic(uris.map { it.toUri() }, tool.filterKey)),
+            FilterScreen(FilterScreen.Type.Basic(uris.map { it.toUri() }, tool.filterKey)),
             knowledge.resolveTool(tool, uris)
         )
         assertEquals(knowledge.resolveTool(tool), knowledge.resolveTool(tool, emptyList()))
@@ -1426,13 +1459,13 @@ class AssistantKnowledgeInstrumentedTest {
                 val tool = answer.tools.firstOrNull { it.filterKey == key }
                 assertTrue("$query: $answer", tool != null)
                 assertEquals(
-                    Screen.Filter(Screen.Filter.Type.Basic(filterKey = key)),
+                    FilterScreen(FilterScreen.Type.Basic(filterKey = key)),
                     knowledge.resolveTool(checkNotNull(tool))
                 )
                 assertTrue("$query: $answer", answer.references.isNotEmpty())
                 assertTrue("$query: $answer", answer.references.all {
                     services.helpRepository.getTip(it.tipId)?.deepLink ==
-                            Screen.Filter(Screen.Filter.Type.Basic(filterKey = key))
+                            FilterScreen(FilterScreen.Type.Basic(filterKey = key))
                 })
                 assertTrue(
                     query,
@@ -1465,7 +1498,7 @@ class AssistantKnowledgeInstrumentedTest {
             val card = checkNotNull(repository.getTip("texture-${type.name}"))
             assertEquals(category, card.category)
             assertEquals(type.titleRes(), card.title)
-            assertEquals(Screen.TextureGeneration(preset = type.name), card.deepLink)
+            assertEquals(TextureGenerationScreen(preset = type.name), card.deepLink)
             val controls = card.searchKeywords
             assertEquals(type.parameterTitles(), controls)
             assertTrue(type.name, controls.isNotEmpty())
@@ -1498,7 +1531,7 @@ class AssistantKnowledgeInstrumentedTest {
             assertEquals(category, tip.category)
             assertEquals(model.title, tip.titleOverride)
             assertEquals(model.description, tip.pages.single().description)
-            assertEquals(Screen.AiTools(), tip.deepLink)
+            assertEquals(AiToolsScreen(), tip.deepLink)
         }
     }
 
@@ -1507,25 +1540,25 @@ class AssistantKnowledgeInstrumentedTest {
         val repository = services.helpRepository
         val category = checkNotNull(repository.getCategory("ai-models"))
         val tips = repository.getTipsForCategory(category)
-        val ocr = Screen.RecognizeText(type = Screen.RecognizeText.Type.Extraction())
+        val ocr = RecognizeTextScreen(type = RecognizeTextScreen.Type.Extraction())
         val models = buildMap {
-            put("LaMa", Screen.Draw())
-            put("ALIKED", Screen.ImageStitching())
-            put("LightGlue", Screen.ImageStitching())
-            put("MobileSAM", Screen.EraseBackground())
-            put("ViTMatte", Screen.EraseBackground())
-            put("LPIPS", Screen.Compare())
-            put("RIFE", Screen.GifTools(type = Screen.GifTools.Type.ImageToGif()))
-            put("UltraFace", Screen.Draw())
-            put("YuNet", Screen.Draw())
-            put("ArcFace", Screen.Gallery)
-            put("CLIP", Screen.Gallery)
-            put("DistilBERT", Screen.Gallery)
-            put("PP-OCRv5", Screen.Gallery)
-            put("script-line", Screen.Gallery)
+            put("LaMa", DrawScreen())
+            put("ALIKED", ImageStitchingScreen())
+            put("LightGlue", ImageStitchingScreen())
+            put("MobileSAM", EraseBackgroundScreen())
+            put("ViTMatte", EraseBackgroundScreen())
+            put("LPIPS", CompareScreen())
+            put("RIFE", GifToolsScreen(type = GifToolsScreen.Type.ImageToGif()))
+            put("UltraFace", DrawScreen())
+            put("YuNet", DrawScreen())
+            put("ArcFace", GalleryScreen)
+            put("CLIP", GalleryScreen)
+            put("DistilBERT", GalleryScreen)
+            put("PP-OCRv5", GalleryScreen)
+            put("script-line", GalleryScreen)
             put("Pix2Text", ocr)
             put("Tesseract", ocr)
-            AssistantModel.entries.forEach { put(it.displayName, Screen.Assistant()) }
+            AssistantModel.entries.forEach { put(it.displayName, AssistantScreen()) }
         }
         models.forEach { [name, screen] ->
             val tip = tips.single { it.titleOverride?.contains(name, ignoreCase = true) == true }
@@ -1548,7 +1581,7 @@ class AssistantKnowledgeInstrumentedTest {
             assertTrue("Missing filter help: $key", tip != null)
             assertEquals(
                 key,
-                Screen.Filter(Screen.Filter.Type.Basic(filterKey = key)),
+                FilterScreen(FilterScreen.Type.Basic(filterKey = key)),
                 checkNotNull(tip).deepLink
             )
             filter.schema.parameters?.controls?.forEach { control ->
@@ -1570,12 +1603,12 @@ class AssistantKnowledgeInstrumentedTest {
     fun exactToolAndSettingTitlesDoNotSelectAFilter() = runBlocking {
         listOf("ru", "en").forEach { language ->
             val filterToolTitle =
-                services.resources.getStringLocalized(Screen.Filter().title, language)
+                services.resources.getStringLocalized(FilterScreen().title, language)
             val toolAnswer =
                 knowledge.retrieve(AssistantRequest(filterToolTitle, language = language))
             assertTrue(
                 toolAnswer.toString(),
-                toolAnswer.tools.any { it.key == Screen.Filter().simpleName })
+                toolAnswer.tools.any { it.key == FilterScreen().simpleName })
             assertTrue(toolAnswer.toString(), toolAnswer.tools.all { it.filterKey == null })
             listOf(Setting.ContainerShadows, Setting.ColorBlindScheme).forEach { setting ->
                 val title = services.resources.getStringLocalized(setting.title, language)
@@ -1595,9 +1628,9 @@ class AssistantKnowledgeInstrumentedTest {
             val request = AssistantRequest(
                 query,
                 AssistantScreenContext(
-                    toolId = Screen.Filter().id,
+                    toolId = FilterScreen().id,
                     parameters = mapOf(
-                        "toolKey" to Screen.Filter().simpleName,
+                        "toolKey" to FilterScreen().simpleName,
                         "mode" to services.resources.getStringLocalized(
                             R.string.full_filter,
                             language
@@ -1612,7 +1645,7 @@ class AssistantKnowledgeInstrumentedTest {
             assertTrue("$query: $answer", answer.references.isNotEmpty())
             assertTrue("$query: $answer", answer.references.all {
                 services.helpRepository.getTip(it.tipId)?.deepLink ==
-                        Screen.Filter(Screen.Filter.Type.Basic(filterKey = "contrast"))
+                        FilterScreen(FilterScreen.Type.Basic(filterKey = "contrast"))
             })
             assertTrue("$query: $answer", answer.settings.isEmpty())
         }
@@ -1641,7 +1674,7 @@ class AssistantKnowledgeInstrumentedTest {
             val destination = knowledge.resolveTool(checkNotNull(tool))
             assertEquals(
                 query,
-                Screen.Filter(Screen.Filter.Type.Basic(filterKey = tool.filterKey)),
+                FilterScreen(FilterScreen.Type.Basic(filterKey = tool.filterKey)),
                 destination
             )
             assertTrue("$query: $answer", answer.settings.isEmpty())
@@ -1660,11 +1693,11 @@ class AssistantKnowledgeInstrumentedTest {
     fun practicalGenerationQuestionsRetrieveTheExactDocumentedModeAndFilters() = runBlocking {
         listOf(
             "Как собрать GIF из нескольких фотографий и настроить задержку кадров?" to
-                    Screen.GifTools(Screen.GifTools.Type.ImageToGif()),
+                    GifToolsScreen(GifToolsScreen.Type.ImageToGif()),
             "Как затемнить края фото и оставить центр светлым?" to
-                    Screen.Filter(Screen.Filter.Type.Basic(filterKey = "vignette")),
+                    FilterScreen(FilterScreen.Type.Basic(filterKey = "vignette")),
             "What do radius and sigma do in Gaussian blur?" to
-                    Screen.Filter(Screen.Filter.Type.Basic(filterKey = "gaussian_blur"))
+                    FilterScreen(FilterScreen.Type.Basic(filterKey = "gaussian_blur"))
         ).forEach { [query, destination] ->
             val request = AssistantRequest(query)
             val answer = knowledge.retrieve(request)
@@ -1675,7 +1708,7 @@ class AssistantKnowledgeInstrumentedTest {
                 services.helpRepository.getTip(it.tipId)?.deepLink == destination
             })
             assertTrue("$query: $answer", answer.settings.isEmpty())
-            if (destination is Screen.GifTools) {
+            if (destination is GifToolsScreen) {
                 assertTrue(query, knowledge.grounding(request, answer).contains("FPS"))
             }
         }

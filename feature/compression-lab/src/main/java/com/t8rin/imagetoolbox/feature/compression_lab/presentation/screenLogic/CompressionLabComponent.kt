@@ -46,9 +46,10 @@ import com.t8rin.imagetoolbox.core.ui.utils.DownloadableModelHolder
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantScreen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantContext
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.feature.compression_lab.presentation.CompressionLabContent
+import com.t8rin.imagetoolbox.feature.compression_lab.presentation.CompressionLabScreen
 import com.t8rin.neural_tools.compare.Lpips
 import com.t8rin.opencv_tools.image_comparison.ImageDiffTool
 import com.t8rin.opencv_tools.image_comparison.model.ComparisonType
@@ -60,7 +61,7 @@ import kotlin.time.TimeSource
 
 class CompressionLabComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted override val screen: Screen.CompressionLab,
+    @Assisted override val screen: CompressionLabScreen,
     @Assisted val onGoBack: () -> Unit,
     @Assisted val onNavigate: (Screen) -> Unit,
     private val imageGetter: ImageGetter<Bitmap>,
@@ -716,7 +717,7 @@ class CompressionLabComponent @AssistedInject internal constructor(
         registerChangesCleared()
     }
 
-    override fun assistantScreen() = screen.assistantScreen(
+    override fun assistantContext() = screen.assistantContext(
         uris,
         "mode" to searchMode,
         "quality" to manualQuality,

@@ -51,6 +51,8 @@ import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantPhotoPlan
 import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantScreenContext
 import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantSetting
 import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantTool
+import com.t8rin.imagetoolbox.feature.assistant.presentation.AssistantScreen
+import com.t8rin.imagetoolbox.feature.crop.presentation.CropScreen
 import com.t8rin.imagetoolbox.feature.media_picker.domain.GalleryIndexScheduler
 import com.t8rin.imagetoolbox.feature.media_picker.domain.GalleryOcrRepository
 import com.t8rin.imagetoolbox.feature.media_picker.domain.MediaRetriever
@@ -62,6 +64,8 @@ import com.t8rin.imagetoolbox.feature.media_picker.domain.model.Media
 import com.t8rin.imagetoolbox.feature.media_picker.domain.model.SemanticSearchCategory
 import com.t8rin.imagetoolbox.feature.media_picker.domain.model.SemanticSearchCategoryResult
 import com.t8rin.imagetoolbox.feature.media_picker.domain.model.SemanticSearchState
+import com.t8rin.imagetoolbox.feature.media_picker.presentation.GalleryScreen
+import com.t8rin.imagetoolbox.feature.settings.presentation.SettingsScreen
 import com.t8rin.neural_tools.assistant.AssistantModels
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.awaitCancellation
@@ -272,7 +276,7 @@ class AssistantGalleryInstrumentedTest {
             resources.getString(R.string.assistant_gallery_people_disabled),
             peopleDisabled.text
         )
-        assertEquals(Screen.Gallery.simpleName, peopleDisabled.tools.single().key)
+        assertEquals(GalleryScreen.simpleName, peopleDisabled.tools.single().key)
         assertEquals(0, searches)
         enablePeople()
         groups = listOf(person(1, "Саша", photos.take(2)))
@@ -541,7 +545,7 @@ class AssistantGalleryInstrumentedTest {
             val component = withContext(Dispatchers.Main) {
                 services.assistantFactory(
                     componentContext = DefaultComponentContext(lifecycle),
-                    screen = Screen.Assistant(),
+                    screen = AssistantScreen(),
                     onGoBack = {},
                     onNavigate = { destinations.trySend(it) }
                 )
@@ -563,22 +567,22 @@ class AssistantGalleryInstrumentedTest {
             assertEquals(previews.last().uri, component.galleryPreviewUri)
             withContext(Dispatchers.Main) { component.updateGalleryPreviewUri(null) }
             assertEquals(null, component.galleryPreviewUri)
-            withContext(Dispatchers.Main) { component.openGalleryTool(Screen.Crop(uri.toUri())) }
-            assertEquals(Screen.Crop(uri.toUri()), destinations.receive())
+            withContext(Dispatchers.Main) { component.openGalleryTool(CropScreen(uri.toUri())) }
+            assertEquals(CropScreen(uri.toUri()), destinations.receive())
             withContext(Dispatchers.Main) {
                 component.openSetting(AssistantSetting(Setting.SemanticSearch.key(), "", ""))
             }
             assertEquals(
-                Screen.Settings(targetSetting = Setting.SemanticSearch),
+                SettingsScreen(targetSetting = Setting.SemanticSearch),
                 destinations.receive()
             )
             withContext(Dispatchers.Main) {
                 component.openTool(
-                    AssistantTool(Screen.Gallery.simpleName, "", ""),
+                    AssistantTool(GalleryScreen.simpleName, "", ""),
                     AssistantScreenContext()
                 )
             }
-            assertEquals(Screen.Gallery, withTimeout(5_000) { destinations.receive() })
+            assertEquals(GalleryScreen, withTimeout(5_000) { destinations.receive() })
         } finally {
             withContext(Dispatchers.Main) { lifecycle.destroy() }
             appSettings.setAiAssistantEnabled(wasEnabled)
@@ -625,7 +629,7 @@ class AssistantGalleryInstrumentedTest {
             assertTrue(catalog.toString(), "AssistantGalleryTest" in catalog.albums)
             var component = withContext(Dispatchers.Main) {
                 services.assistantFactory(
-                    DefaultComponentContext(lifecycle), Screen.Assistant(), {},
+                    DefaultComponentContext(lifecycle), AssistantScreen(), {},
                     { destinations.trySend(it) })
             }
             withContext(Dispatchers.Main) {
@@ -636,7 +640,7 @@ class AssistantGalleryInstrumentedTest {
                 lifecycle.destroy()
                 lifecycle = LifecycleRegistry()
                 component = services.assistantFactory(
-                    DefaultComponentContext(lifecycle), Screen.Assistant(), {},
+                    DefaultComponentContext(lifecycle), AssistantScreen(), {},
                     { destinations.trySend(it) })
                 assertTrue(component.isGenerating)
                 withTimeout(60_000) { snapshotFlow { component.isGenerating }.first { !it } }

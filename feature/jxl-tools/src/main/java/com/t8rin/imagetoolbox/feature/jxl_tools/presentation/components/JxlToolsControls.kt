@@ -30,12 +30,12 @@ import com.t8rin.imagetoolbox.core.domain.image.model.ImageFormat
 import com.t8rin.imagetoolbox.core.domain.model.MimeType
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.ui.utils.helper.isPortraitOrientationAsState
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.widget.controls.AnimationMergeControls
 import com.t8rin.imagetoolbox.core.ui.widget.controls.selection.ImageFormatSelector
 import com.t8rin.imagetoolbox.core.ui.widget.controls.selection.QualitySelector
 import com.t8rin.imagetoolbox.core.ui.widget.image.UrisPreview
 import com.t8rin.imagetoolbox.core.utils.isJxl
+import com.t8rin.imagetoolbox.feature.jxl_tools.presentation.JxlToolsScreen
 import com.t8rin.imagetoolbox.feature.jxl_tools.presentation.screenLogic.JxlToolsComponent
 
 @Composable
@@ -46,7 +46,7 @@ internal fun JxlToolsControls(
     val isPortrait by isPortraitOrientationAsState()
 
     when (component.type) {
-        is Screen.JxlTools.Type.JxlToImage -> {
+        is JxlToolsScreen.Type.JxlToImage -> {
             Spacer(modifier = Modifier.height(16.dp))
             ImageFormatSelector(
                 value = component.imageFormat,
@@ -68,20 +68,20 @@ internal fun JxlToolsControls(
             Spacer(modifier = Modifier.height(16.dp))
         }
 
-        is Screen.JxlTools.Type.JpegToJxl,
-        is Screen.JxlTools.Type.JxlToJpeg,
-        is Screen.JxlTools.Type.JxlToGif,
-        is Screen.JxlTools.Type.JxlToApng,
-        is Screen.JxlTools.Type.JxlToWebp -> {
+        is JxlToolsScreen.Type.JpegToJxl,
+        is JxlToolsScreen.Type.JxlToJpeg,
+        is JxlToolsScreen.Type.JxlToGif,
+        is JxlToolsScreen.Type.JxlToApng,
+        is JxlToolsScreen.Type.JxlToWebp -> {
             val uris = when (val type = component.type) {
-                is Screen.JxlTools.Type.JpegToJxl -> type.jpegImageUris
-                is Screen.JxlTools.Type.JxlToJpeg -> type.jxlImageUris
-                is Screen.JxlTools.Type.ImageToJxl -> type.imageUris
-                is Screen.JxlTools.Type.JxlToImage -> listOfNotNull(type.jxlUri)
-                is Screen.JxlTools.Type.JxlToGif -> type.jxlUris
-                is Screen.JxlTools.Type.JxlToApng -> type.jxlUris
-                is Screen.JxlTools.Type.JxlToWebp -> type.jxlUris
-                is Screen.JxlTools.Type.MergeJxl -> type.jxlUris
+                is JxlToolsScreen.Type.JpegToJxl -> type.jpegImageUris
+                is JxlToolsScreen.Type.JxlToJpeg -> type.jxlImageUris
+                is JxlToolsScreen.Type.ImageToJxl -> type.imageUris
+                is JxlToolsScreen.Type.JxlToImage -> listOfNotNull(type.jxlUri)
+                is JxlToolsScreen.Type.JxlToGif -> type.jxlUris
+                is JxlToolsScreen.Type.JxlToApng -> type.jxlUris
+                is JxlToolsScreen.Type.JxlToWebp -> type.jxlUris
+                is JxlToolsScreen.Type.MergeJxl -> type.jxlUris
                 null -> null
             } ?: emptyList()
 
@@ -96,13 +96,13 @@ internal fun JxlToolsControls(
                 onAddUris = onAddImages
             )
             when (component.type) {
-                is Screen.JxlTools.Type.JxlToGif -> QualitySelector(
+                is JxlToolsScreen.Type.JxlToGif -> QualitySelector(
                     imageFormat = ImageFormat.Gif,
                     quality = component.gifQuality,
                     onQualityChange = component::setGifQuality
                 )
 
-                is Screen.JxlTools.Type.JxlToWebp -> QualitySelector(
+                is JxlToolsScreen.Type.JxlToWebp -> QualitySelector(
                     imageFormat = ImageFormat.Webp.Lossy,
                     quality = component.webpQuality,
                     onQualityChange = component::setWebpQuality
@@ -112,15 +112,15 @@ internal fun JxlToolsControls(
             }
         }
 
-        is Screen.JxlTools.Type.ImageToJxl -> {
+        is JxlToolsScreen.Type.ImageToJxl -> {
             AnimatedJxlParamsSelector(
                 value = component.params,
                 onValueChange = component::updateParams
             )
         }
 
-        is Screen.JxlTools.Type.MergeJxl -> {
-            val type = component.type as Screen.JxlTools.Type.MergeJxl
+        is JxlToolsScreen.Type.MergeJxl -> {
+            val type = component.type as JxlToolsScreen.Type.MergeJxl
             AnimationMergeControls(
                 uris = type.jxlUris.orEmpty(),
                 mimeType = MimeType.Jxl,

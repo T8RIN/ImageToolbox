@@ -31,9 +31,9 @@ import com.t8rin.imagetoolbox.core.domain.utils.runSuspendCatching
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
 import com.t8rin.imagetoolbox.feature.usage_statistics.presentation.StorageUsageContent
+import com.t8rin.imagetoolbox.feature.usage_statistics.presentation.StorageUsageScreen
 import dagger.Lazy
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
@@ -47,7 +47,7 @@ class StorageUsageComponent @AssistedInject internal constructor(
     dispatchersHolder: DispatchersHolder
 ) : BaseComponent(dispatchersHolder, componentContext), ResourceManager by resourceManager, ScreenComponent {
 
-    override val screen get() = Screen.StorageUsage
+    override val screen get() = StorageUsageScreen
 
     class Usage(
         val size: StorageSize,

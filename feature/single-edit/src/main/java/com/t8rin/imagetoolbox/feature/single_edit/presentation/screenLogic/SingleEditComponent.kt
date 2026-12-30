@@ -72,6 +72,7 @@ import com.t8rin.imagetoolbox.core.ui.utils.BaseHistoryComponent
 import com.t8rin.imagetoolbox.core.ui.utils.ImageExportProfilesHolder
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.helper.ImageUtils.safeAspectRatio
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.AssistantContext
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.coroutineScope
@@ -89,6 +90,7 @@ import com.t8rin.imagetoolbox.feature.draw.presentation.components.utils.applySp
 import com.t8rin.imagetoolbox.feature.draw.presentation.components.utils.detectFaceRegions
 import com.t8rin.imagetoolbox.feature.erase_background.domain.AutoBackgroundRemover
 import com.t8rin.imagetoolbox.feature.single_edit.presentation.SingleEditContent
+import com.t8rin.imagetoolbox.feature.single_edit.presentation.SingleEditScreen
 import com.t8rin.imagetoolbox.feature.single_edit.presentation.screenLogic.SingleEditComponent.HistorySnapshot
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
@@ -103,7 +105,7 @@ import kotlin.math.roundToInt
 
 class SingleEditComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted override val screen: Screen.SingleEdit,
+    @Assisted override val screen: SingleEditScreen,
     @Assisted val onGoBack: () -> Unit,
     @Assisted val onNavigate: (Screen) -> Unit,
     private val fileController: FileController,
@@ -1175,8 +1177,8 @@ class SingleEditComponent @AssistedInject internal constructor(
         const val PREVIEW_MAX_BYTES = 3096L * 3096L * 3L
     }
 
-    override fun assistantScreen() = Screen.Assistant(
-        source = Screen.SingleEdit(uri.takeUnless { it == Uri.EMPTY }),
+    override fun assistantContext() = AssistantContext(
+        source = SingleEditScreen(uri.takeUnless { it == Uri.EMPTY }),
         parameters = mapOf(
             "imageFormat" to imageInfo.imageFormat.title,
             "quality" to imageInfo.quality.qualityValue.toString(),

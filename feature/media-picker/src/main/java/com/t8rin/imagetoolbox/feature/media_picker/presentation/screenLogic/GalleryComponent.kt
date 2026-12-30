@@ -19,9 +19,9 @@ package com.t8rin.imagetoolbox.feature.media_picker.presentation.screenLogic
 
 import androidx.compose.runtime.Composable
 import com.arkivanov.decompose.ComponentContext
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenHost
+import com.t8rin.imagetoolbox.feature.media_picker.presentation.GalleryScreen
 import com.t8rin.imagetoolbox.feature.media_picker.presentation.components.MediaPickerRootContentEmbeddable
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
@@ -32,7 +32,7 @@ class GalleryComponent @AssistedInject internal constructor(
     mediaPickerComponentFactory: MediaPickerComponent.Factory
 ) : ScreenComponent {
 
-    override val screen get() = Screen.Gallery
+    override val screen get() = GalleryScreen
 
     private val component = mediaPickerComponentFactory(
         componentContext = componentContext,

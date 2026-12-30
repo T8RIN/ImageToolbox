@@ -73,7 +73,6 @@ import com.t8rin.imagetoolbox.core.ui.utils.content_pickers.rememberFilePicker
 import com.t8rin.imagetoolbox.core.ui.utils.content_pickers.rememberImagePicker
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.helper.isPortraitOrientationAsState
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.widget.AdaptiveLayoutScreen
 import com.t8rin.imagetoolbox.core.ui.widget.buttons.BottomButtonsBlock
 import com.t8rin.imagetoolbox.core.ui.widget.buttons.ShareButton
@@ -132,7 +131,7 @@ fun WebpToolsContent(
                         icon = Icons.Rounded.Webp
                     )
                 } else {
-                    component.setType(Screen.WebpTools.Type.WebpToGif(uris.distinct()))
+                    component.setType(WebpToolsScreen.Type.WebpToGif(uris.distinct()))
                 }
             }
         }
@@ -149,8 +148,8 @@ fun WebpToolsContent(
                     )
                 } else {
                     component.setType(
-                        Screen.WebpTools.Type.WebpToGif(
-                            (component.type as? Screen.WebpTools.Type.WebpToGif)
+                        WebpToolsScreen.Type.WebpToGif(
+                            (component.type as? WebpToolsScreen.Type.WebpToGif)
                                 ?.webpUris
                                 ?.plus(uris)
                                 ?.distinct()
@@ -171,7 +170,7 @@ fun WebpToolsContent(
                         icon = Icons.Rounded.Webp
                     )
                 } else {
-                    component.setType(Screen.WebpTools.Type.WebpToApng(uris.distinct()))
+                    component.setType(WebpToolsScreen.Type.WebpToApng(uris.distinct()))
                 }
             }
         }
@@ -188,8 +187,8 @@ fun WebpToolsContent(
                     )
                 } else {
                     component.setType(
-                        Screen.WebpTools.Type.WebpToApng(
-                            (component.type as? Screen.WebpTools.Type.WebpToApng)
+                        WebpToolsScreen.Type.WebpToApng(
+                            (component.type as? WebpToolsScreen.Type.WebpToApng)
                                 ?.webpUris
                                 ?.plus(uris)
                                 ?.distinct()
@@ -210,7 +209,7 @@ fun WebpToolsContent(
                         icon = Icons.Rounded.Webp
                     )
                 } else {
-                    component.setType(Screen.WebpTools.Type.WebpToJxl(uris.distinct()))
+                    component.setType(WebpToolsScreen.Type.WebpToJxl(uris.distinct()))
                 }
             }
         }
@@ -227,8 +226,8 @@ fun WebpToolsContent(
                     )
                 } else {
                     component.setType(
-                        Screen.WebpTools.Type.WebpToJxl(
-                            (component.type as? Screen.WebpTools.Type.WebpToJxl)
+                        WebpToolsScreen.Type.WebpToJxl(
+                            (component.type as? WebpToolsScreen.Type.WebpToJxl)
                                 ?.webpUris
                                 ?.plus(uris)
                                 ?.distinct()
@@ -244,7 +243,7 @@ fun WebpToolsContent(
         onSuccess = { list: List<Uri> ->
             list.filter(Uri::isWebp).let { uris ->
                 if (uris.isNotEmpty()) {
-                    component.setType(Screen.WebpTools.Type.MergeWebp(uris.distinct()))
+                    component.setType(WebpToolsScreen.Type.MergeWebp(uris.distinct()))
                 }
             }
         }
@@ -285,7 +284,7 @@ fun WebpToolsContent(
                     component.imageFrames.getFramePositions(component.convertedImageUris.size).size
                 }
             }
-            val isWebpToImage = component.type is Screen.WebpTools.Type.WebpToImage
+            val isWebpToImage = component.type is WebpToolsScreen.Type.WebpToImage
             AnimatedVisibility(
                 visible = isWebpToImage && pagesSize != component.convertedImageUris.size,
                 enter = fadeIn() + scaleIn() + expandHorizontally(),
@@ -370,7 +369,7 @@ fun WebpToolsContent(
                         EnhancedLoadingIndicator()
                     } else {
                         when (type) {
-                            is Screen.WebpTools.Type.WebpToImage -> {
+                            is WebpToolsScreen.Type.WebpToImage -> {
                                 ImagesPreviewWithSelection(
                                     imageUris = component.convertedImageUris,
                                     imageFrames = component.imageFrames,
@@ -380,14 +379,14 @@ fun WebpToolsContent(
                                 )
                             }
 
-                            is Screen.WebpTools.Type.WebpToGif -> {
+                            is WebpToolsScreen.Type.WebpToGif -> {
                                 UrisPreview(
                                     modifier = Modifier.urisPreview(isPortrait = isPortrait),
                                     uris = type.webpUris.orEmpty(),
                                     isPortrait = true,
                                     onRemoveUri = {
                                         component.setType(
-                                            Screen.WebpTools.Type.WebpToGif(
+                                            WebpToolsScreen.Type.WebpToGif(
                                                 type.webpUris?.minus(it)
                                             )
                                         )
@@ -396,14 +395,14 @@ fun WebpToolsContent(
                                 )
                             }
 
-                            is Screen.WebpTools.Type.WebpToApng -> {
+                            is WebpToolsScreen.Type.WebpToApng -> {
                                 UrisPreview(
                                     modifier = Modifier.urisPreview(isPortrait = isPortrait),
                                     uris = type.webpUris.orEmpty(),
                                     isPortrait = true,
                                     onRemoveUri = {
                                         component.setType(
-                                            Screen.WebpTools.Type.WebpToApng(
+                                            WebpToolsScreen.Type.WebpToApng(
                                                 type.webpUris?.minus(it)
                                             )
                                         )
@@ -412,14 +411,14 @@ fun WebpToolsContent(
                                 )
                             }
 
-                            is Screen.WebpTools.Type.WebpToJxl -> {
+                            is WebpToolsScreen.Type.WebpToJxl -> {
                                 UrisPreview(
                                     modifier = Modifier.urisPreview(isPortrait = isPortrait),
                                     uris = type.webpUris.orEmpty(),
                                     isPortrait = true,
                                     onRemoveUri = {
                                         component.setType(
-                                            Screen.WebpTools.Type.WebpToJxl(
+                                            WebpToolsScreen.Type.WebpToJxl(
                                                 type.webpUris?.minus(it)
                                             )
                                         )
@@ -428,20 +427,20 @@ fun WebpToolsContent(
                                 )
                             }
 
-                            is Screen.WebpTools.Type.ImageToWebp -> Unit
-                            is Screen.WebpTools.Type.MergeWebp -> Unit
+                            is WebpToolsScreen.Type.ImageToWebp -> Unit
+                            is WebpToolsScreen.Type.MergeWebp -> Unit
                         }
                     }
                 }
             }
         },
-        placeImagePreview = component.type !is Screen.WebpTools.Type.ImageToWebp &&
-                component.type !is Screen.WebpTools.Type.MergeWebp,
+        placeImagePreview = component.type !is WebpToolsScreen.Type.ImageToWebp &&
+                component.type !is WebpToolsScreen.Type.MergeWebp,
         showImagePreviewAsStickyHeader = false,
         autoClearFocus = false,
         controls = {
             when (val type = component.type) {
-                is Screen.WebpTools.Type.WebpToImage -> {
+                is WebpToolsScreen.Type.WebpToImage -> {
                     Spacer(modifier = Modifier.height(16.dp))
                     ImageFormatSelector(
                         value = component.imageFormat,
@@ -457,7 +456,7 @@ fun WebpToolsContent(
                     Spacer(modifier = Modifier.height(16.dp))
                 }
 
-                is Screen.WebpTools.Type.ImageToWebp -> {
+                is WebpToolsScreen.Type.ImageToWebp -> {
                     val addImagesToPdfPicker =
                         rememberImagePicker(onSuccess = component::addImageToUris)
 
@@ -477,7 +476,7 @@ fun WebpToolsContent(
                     Spacer(modifier = Modifier.height(16.dp))
                 }
 
-                is Screen.WebpTools.Type.WebpToGif -> {
+                is WebpToolsScreen.Type.WebpToGif -> {
                     QualitySelector(
                         imageFormat = ImageFormat.Gif,
                         quality = component.gifQuality,
@@ -485,9 +484,9 @@ fun WebpToolsContent(
                     )
                 }
 
-                is Screen.WebpTools.Type.WebpToApng -> Unit
+                is WebpToolsScreen.Type.WebpToApng -> Unit
 
-                is Screen.WebpTools.Type.WebpToJxl -> {
+                is WebpToolsScreen.Type.WebpToJxl -> {
                     QualitySelector(
                         imageFormat = ImageFormat.Jxl.Lossy,
                         quality = component.jxlQuality,
@@ -495,7 +494,7 @@ fun WebpToolsContent(
                     )
                 }
 
-                is Screen.WebpTools.Type.MergeWebp -> {
+                is WebpToolsScreen.Type.MergeWebp -> {
                     AnimationMergeControls(
                         uris = type.webpUris.orEmpty(),
                         mimeType = MimeType.Webp,
@@ -546,11 +545,11 @@ fun WebpToolsContent(
                 isNoData = component.type == null,
                 onSecondaryButtonClick = {
                     when (component.type) {
-                        is Screen.WebpTools.Type.WebpToImage -> pickSingleWebpLauncher.pickFile()
-                        is Screen.WebpTools.Type.WebpToGif -> pickMultipleWebpToGifLauncher.pickFile()
-                        is Screen.WebpTools.Type.WebpToApng -> pickMultipleWebpToApngLauncher.pickFile()
-                        is Screen.WebpTools.Type.WebpToJxl -> pickMultipleWebpToJxlLauncher.pickFile()
-                        is Screen.WebpTools.Type.MergeWebp -> pickMultipleWebpToMergeLauncher.pickFile()
+                        is WebpToolsScreen.Type.WebpToImage -> pickSingleWebpLauncher.pickFile()
+                        is WebpToolsScreen.Type.WebpToGif -> pickMultipleWebpToGifLauncher.pickFile()
+                        is WebpToolsScreen.Type.WebpToApng -> pickMultipleWebpToApngLauncher.pickFile()
+                        is WebpToolsScreen.Type.WebpToJxl -> pickMultipleWebpToJxlLauncher.pickFile()
+                        is WebpToolsScreen.Type.MergeWebp -> pickMultipleWebpToMergeLauncher.pickFile()
                         else -> imagePicker.pickImage()
                     }
                 },
@@ -559,7 +558,7 @@ fun WebpToolsContent(
                     saveBitmaps(null)
                 },
                 onPrimaryButtonLongClick = {
-                    if (component.type is Screen.WebpTools.Type.ImageToWebp) {
+                    if (component.type is WebpToolsScreen.Type.ImageToWebp) {
                         saveBitmaps(null)
                     } else showFolderSelectionDialog = true
                 },
@@ -567,7 +566,7 @@ fun WebpToolsContent(
                     if (isPortrait) actions()
                 },
                 showNullDataButtonAsContainer = true,
-                onSecondaryButtonLongClick = if (component.type is Screen.WebpTools.Type.ImageToWebp || component.type == null) {
+                onSecondaryButtonLongClick = if (component.type is WebpToolsScreen.Type.ImageToWebp || component.type == null) {
                     {
                         showOneTimeImagePickingDialog = true
                     }
@@ -589,7 +588,7 @@ fun WebpToolsContent(
         insetsForNoData = WindowInsets(0),
         noDataControls = {
             val types = remember {
-                Screen.WebpTools.Type.entries
+                WebpToolsScreen.Type.entries
             }
             val preference1 = @Composable {
                 PreferenceItem(

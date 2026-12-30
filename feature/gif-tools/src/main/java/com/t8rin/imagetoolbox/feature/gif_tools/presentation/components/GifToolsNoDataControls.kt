@@ -36,18 +36,18 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.t8rin.imagetoolbox.core.ui.utils.helper.isPortraitOrientationAsState
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.withModifier
 import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceItem
+import com.t8rin.imagetoolbox.feature.gif_tools.presentation.GifToolsScreen
 
 @Composable
 internal fun GifToolsNoDataControls(
-    onClickType: (Screen.GifTools.Type) -> Unit
+    onClickType: (GifToolsScreen.Type) -> Unit
 ) {
     val isPortrait by isPortraitOrientationAsState()
 
     val types = remember {
-        Screen.GifTools.Type.entries
+        GifToolsScreen.Type.entries
     }
     val preference1 = @Composable {
         PreferenceItem(

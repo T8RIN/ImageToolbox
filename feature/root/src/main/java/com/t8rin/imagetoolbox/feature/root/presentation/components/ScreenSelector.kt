@@ -26,6 +26,7 @@ import com.arkivanov.decompose.extensions.compose.stack.Children
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import com.t8rin.imagetoolbox.core.ui.utils.animation.toolboxPredictiveBackAnimation
 import com.t8rin.imagetoolbox.core.ui.utils.provider.LocalCurrentScreen
+import com.t8rin.imagetoolbox.feature.assistant.presentation.AssistantScreen
 import com.t8rin.imagetoolbox.feature.root.presentation.components.utils.ResetThemeOnGoBack
 import com.t8rin.imagetoolbox.feature.root.presentation.components.utils.ScreenBasedMaxBrightnessEnforcement
 import com.t8rin.imagetoolbox.feature.root.presentation.screenLogic.RootComponent
@@ -44,7 +45,7 @@ internal fun ScreenSelector(
         concealBackdropFlow = component.concealBackdropFlow,
         settingsComponent = component.settingsComponent,
         onOpenAssistant = {
-            component.navigateTo(childStack.active.instance.assistantScreen())
+            component.navigateTo(AssistantScreen(childStack.active.instance.assistantContext()))
         },
         children = {
             Children(

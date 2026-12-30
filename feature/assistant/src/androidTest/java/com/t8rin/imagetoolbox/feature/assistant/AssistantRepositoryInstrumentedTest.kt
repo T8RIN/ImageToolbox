@@ -38,7 +38,7 @@ import com.t8rin.imagetoolbox.core.settings.di.SettingsStateEntryPoint
 import com.t8rin.imagetoolbox.core.settings.domain.SettingsManager
 import com.t8rin.imagetoolbox.core.settings.presentation.model.Setting
 import com.t8rin.imagetoolbox.core.settings.presentation.model.key
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
+import com.t8rin.imagetoolbox.feature.apng_tools.presentation.ApngToolsScreen
 import com.t8rin.imagetoolbox.feature.assistant.data.AndroidAssistantRepository
 import com.t8rin.imagetoolbox.feature.assistant.di.AssistantEntryPoint
 import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantAnswer
@@ -52,7 +52,18 @@ import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantRepository
 import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantRequest
 import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantScreenContext
 import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantSearchIndex
+import com.t8rin.imagetoolbox.feature.assistant.presentation.AssistantScreen
 import com.t8rin.imagetoolbox.feature.assistant.presentation.screenLogic.AssistantComponent
+import com.t8rin.imagetoolbox.feature.checksum_tools.presentation.ChecksumToolsScreen
+import com.t8rin.imagetoolbox.feature.compression_lab.presentation.CompressionLabScreen
+import com.t8rin.imagetoolbox.feature.delete_exif.presentation.DeleteExifScreen
+import com.t8rin.imagetoolbox.feature.draw.presentation.DrawScreen
+import com.t8rin.imagetoolbox.feature.edit_exif.presentation.EditExifScreen
+import com.t8rin.imagetoolbox.feature.erase_background.presentation.EraseBackgroundScreen
+import com.t8rin.imagetoolbox.feature.gif_tools.presentation.GifToolsScreen
+import com.t8rin.imagetoolbox.feature.recognize.text.presentation.RecognizeTextScreen
+import com.t8rin.imagetoolbox.feature.webp_tools.presentation.WebpToolsScreen
+import com.t8rin.imagetoolbox.feature.weight_resize.presentation.WeightResizeScreen
 import com.t8rin.neural_tools.assistant.AssistantModels
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
@@ -206,7 +217,7 @@ class AssistantRepositoryInstrumentedTest {
         withContext(Dispatchers.Main) {
             val lifecycle = LifecycleRegistry().also(lifecycles::add)
             AssistantComponent(
-                DefaultComponentContext(lifecycle), Screen.Assistant(), {}, {},
+                DefaultComponentContext(lifecycle), AssistantScreen(), {}, {},
                 services.knowledge, repository, settings, scope, dispatchers
             )
         }
@@ -475,26 +486,26 @@ class AssistantRepositoryInstrumentedTest {
             }
         assumeTrue("Install a text model before testing help replies", installed.isNotEmpty())
         val requests = listOf(
-            "Хочу скрыть лица на снимке" to setOf(Screen.Draw().simpleName),
+            "Хочу скрыть лица на снимке" to setOf(DrawScreen().simpleName),
             "Подскажи, фотка слишком тяжёлая для отправки, что сделать?" to setOf(
-                Screen.WeightResize().simpleName, Screen.CompressionLab().simpleName
+                WeightResizeScreen().simpleName, CompressionLabScreen().simpleName
             ),
-            "Нужно скопировать текст со скана в заметки" to setOf(Screen.RecognizeText().simpleName),
+            "Нужно скопировать текст со скана в заметки" to setOf(RecognizeTextScreen().simpleName),
             "Как сделать PDF с поиском по тексту из сканов?" to setOf("searchable-pdf"),
-            "Хочу чтобы фон стал прозрачным" to setOf(Screen.EraseBackground().simpleName),
+            "Хочу чтобы фон стал прозрачным" to setOf(EraseBackgroundScreen().simpleName),
             "Из фоток сделать анимашку" to setOf(
-                Screen.GifTools().simpleName,
-                Screen.ApngTools().simpleName,
-                Screen.WebpTools().simpleName
+                GifToolsScreen().simpleName,
+                ApngToolsScreen().simpleName,
+                WebpToolsScreen().simpleName
             ),
             "Как настроить автоматическую очистку кэша?" to setOf(Setting.AutoCacheClear.key()),
             "Надо стереть из фотки данные о месте съёмки" to setOf(
-                Screen.DeleteExif().simpleName,
-                Screen.EditExif().simpleName
+                DeleteExifScreen().simpleName,
+                EditExifScreen().simpleName
             ),
             "А это можно сделать с несколькими файлами сразу?" to setOf(
-                Screen.DeleteExif().simpleName,
-                Screen.EditExif().simpleName
+                DeleteExifScreen().simpleName,
+                EditExifScreen().simpleName
             )
         )
         val brief = InstrumentationRegistry.getArguments().getString("helpBrief") == "true"
@@ -535,8 +546,8 @@ class AssistantRepositoryInstrumentedTest {
                     ).writeText(report.toString(2))
                     val plainTextRecognition = index != 2 ||
                             message.answer.tools.mapNotNull(services.knowledge::resolveTool).any {
-                                it is Screen.RecognizeText && it.type !is Screen.RecognizeText.Type.WriteToSearchablePdf &&
-                                        it.type !is Screen.RecognizeText.Type.WriteToMetadata
+                                it is RecognizeTextScreen && it.type !is RecognizeTextScreen.Type.WriteToSearchablePdf &&
+                                        it.type !is RecognizeTextScreen.Type.WriteToMetadata
                             } && Regex("OCR|распозн", RegexOption.IGNORE_CASE).containsMatchIn(
                         message.answer.text
                     )
@@ -798,7 +809,7 @@ class AssistantRepositoryInstrumentedTest {
                     } else when (index) {
                         0 -> "face-privacy" in ids
                         1 -> "resize-by-file-size" in ids && "500" in text
-                        2 -> message.answer.tools.any { services.knowledge.resolveTool(it) is Screen.EraseBackground } && text.any {
+                        2 -> message.answer.tools.any { services.knowledge.resolveTool(it) is EraseBackgroundScreen } && text.any {
                             Character.UnicodeScript.of(it.code) in setOf(
                                 Character.UnicodeScript.HIRAGANA,
                                 Character.UnicodeScript.KATAKANA,
@@ -819,9 +830,9 @@ class AssistantRepositoryInstrumentedTest {
                         8, 9, 10, 11 -> ids.isEmpty() && message.answer.tools.isEmpty() &&
                                 message.answer.settings.isEmpty()
 
-                        12 -> message.answer.tools.any { it.key == Screen.EditExif().simpleName }
-                        13 -> message.answer.tools.any { it.key == Screen.ChecksumTools().simpleName }
-                        14 -> message.answer.tools.any { it.key == Screen.GifTools().simpleName }
+                        12 -> message.answer.tools.any { it.key == EditExifScreen().simpleName }
+                        13 -> message.answer.tools.any { it.key == ChecksumToolsScreen().simpleName }
+                        14 -> message.answer.tools.any { it.key == GifToolsScreen().simpleName }
                         else -> text.contains("PNG", true) && text.any {
                             Character.UnicodeScript.of(
                                 it.code

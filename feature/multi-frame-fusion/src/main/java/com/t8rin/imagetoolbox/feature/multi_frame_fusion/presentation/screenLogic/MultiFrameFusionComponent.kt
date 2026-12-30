@@ -43,11 +43,12 @@ import com.t8rin.imagetoolbox.core.ui.utils.BaseHistoryComponent
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantScreen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantContext
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.feature.multi_frame_fusion.domain.FusionParams
 import com.t8rin.imagetoolbox.feature.multi_frame_fusion.domain.MultiFrameFusionProcessor
 import com.t8rin.imagetoolbox.feature.multi_frame_fusion.presentation.MultiFrameFusionContent
+import com.t8rin.imagetoolbox.feature.multi_frame_fusion.presentation.MultiFrameFusionScreen
 import com.t8rin.imagetoolbox.feature.multi_frame_fusion.presentation.screenLogic.MultiFrameFusionComponent.HistorySnapshot
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
@@ -55,7 +56,7 @@ import kotlinx.coroutines.Job
 
 class MultiFrameFusionComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted override val screen: Screen.MultiFrameFusion,
+    @Assisted override val screen: MultiFrameFusionScreen,
     @Assisted val onGoBack: () -> Unit,
     @Assisted val onNavigate: (Screen) -> Unit,
     private val processor: MultiFrameFusionProcessor<Bitmap>,
@@ -298,7 +299,7 @@ class MultiFrameFusionComponent @AssistedInject internal constructor(
         originalUri = uris.firstOrNull()?.toString()
     )
 
-    override fun assistantScreen() = screen.assistantScreen(
+    override fun assistantContext() = screen.assistantContext(
         uris,
         "imageFormat" to imageFormat.title,
         "quality" to quality.qualityValue,

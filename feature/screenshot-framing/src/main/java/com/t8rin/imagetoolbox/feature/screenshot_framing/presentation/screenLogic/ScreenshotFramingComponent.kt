@@ -53,12 +53,13 @@ import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.helper.toColor
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantScreen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantContext
 import com.t8rin.imagetoolbox.core.ui.utils.state.savable
 import com.t8rin.imagetoolbox.core.ui.widget.palette_selection.GradientBackgroundPreset
 import com.t8rin.imagetoolbox.core.utils.getString
 import com.t8rin.imagetoolbox.feature.screenshot_framing.data.getScreenshotFramingImage
 import com.t8rin.imagetoolbox.feature.screenshot_framing.presentation.ScreenshotFramingContent
+import com.t8rin.imagetoolbox.feature.screenshot_framing.presentation.ScreenshotFramingScreen
 import com.t8rin.imagetoolbox.feature.screenshot_framing.presentation.components.renderScreenshotFramingBitmap
 import com.t8rin.imagetoolbox.feature.screenshot_framing.presentation.model.ScreenshotFramingParams
 import com.t8rin.imagetoolbox.feature.screenshot_framing.presentation.model.ScreenshotFramingStyle
@@ -73,7 +74,7 @@ import kotlinx.coroutines.withContext
 
 class ScreenshotFramingComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted override val screen: Screen.ScreenshotFraming,
+    @Assisted override val screen: ScreenshotFramingScreen,
     @Assisted val onGoBack: () -> Unit,
     @Assisted val onNavigate: (Screen) -> Unit,
     private val imageGetter: ImageGetter<Bitmap>,
@@ -459,7 +460,7 @@ class ScreenshotFramingComponent @AssistedInject internal constructor(
         imageFormat = format
     )
 
-    override fun assistantScreen() = screen.assistantScreen(
+    override fun assistantContext() = screen.assistantContext(
         uris,
         "isPreviewLoading" to isPreviewLoading
     )

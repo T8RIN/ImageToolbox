@@ -30,12 +30,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.t8rin.imagetoolbox.core.ui.utils.helper.isPortraitOrientationAsState
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.widget.controls.ImageReorderCarousel
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedLoadingIndicator
 import com.t8rin.imagetoolbox.core.ui.widget.image.ImagesPreviewWithSelection
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.container
+import com.t8rin.imagetoolbox.feature.jxl_tools.presentation.JxlToolsScreen
 import com.t8rin.imagetoolbox.feature.jxl_tools.presentation.screenLogic.JxlToolsComponent
 
 @Composable
@@ -44,14 +44,14 @@ internal fun JxlToolsBitmapPreview(
     onAddImages: () -> Unit
 ) {
     val uris = when (val type = component.type) {
-        is Screen.JxlTools.Type.JpegToJxl -> type.jpegImageUris
-        is Screen.JxlTools.Type.JxlToJpeg -> type.jxlImageUris
-        is Screen.JxlTools.Type.ImageToJxl -> type.imageUris
-        is Screen.JxlTools.Type.JxlToImage -> listOfNotNull(type.jxlUri)
-        is Screen.JxlTools.Type.JxlToGif -> type.jxlUris
-        is Screen.JxlTools.Type.JxlToApng -> type.jxlUris
-        is Screen.JxlTools.Type.JxlToWebp -> type.jxlUris
-        is Screen.JxlTools.Type.MergeJxl -> type.jxlUris
+        is JxlToolsScreen.Type.JpegToJxl -> type.jpegImageUris
+        is JxlToolsScreen.Type.JxlToJpeg -> type.jxlImageUris
+        is JxlToolsScreen.Type.ImageToJxl -> type.imageUris
+        is JxlToolsScreen.Type.JxlToImage -> listOfNotNull(type.jxlUri)
+        is JxlToolsScreen.Type.JxlToGif -> type.jxlUris
+        is JxlToolsScreen.Type.JxlToApng -> type.jxlUris
+        is JxlToolsScreen.Type.JxlToWebp -> type.jxlUris
+        is JxlToolsScreen.Type.MergeJxl -> type.jxlUris
         null -> null
     } ?: emptyList()
 
@@ -70,7 +70,7 @@ internal fun JxlToolsBitmapPreview(
                 EnhancedLoadingIndicator()
             } else {
                 when (type) {
-                    is Screen.JxlTools.Type.JxlToImage -> {
+                    is JxlToolsScreen.Type.JxlToImage -> {
                         ImagesPreviewWithSelection(
                             imageUris = component.convertedImageUris,
                             imageFrames = component.imageFrames,
@@ -80,7 +80,7 @@ internal fun JxlToolsBitmapPreview(
                         )
                     }
 
-                    is Screen.JxlTools.Type.ImageToJxl -> {
+                    is JxlToolsScreen.Type.ImageToJxl -> {
                         ImageReorderCarousel(
                             images = uris,
                             modifier = Modifier
@@ -93,14 +93,14 @@ internal fun JxlToolsBitmapPreview(
                                 ),
                             onReorder = {
                                 component.setType(
-                                    Screen.JxlTools.Type.ImageToJxl(it)
+                                    JxlToolsScreen.Type.ImageToJxl(it)
                                 )
                             },
                             onNeedToAddImage = onAddImages,
                             onNeedToRemoveImageAt = {
                                 component.setType(
-                                    Screen.JxlTools.Type.ImageToJxl(
-                                        (component.type as Screen.JxlTools.Type.ImageToJxl)
+                                    JxlToolsScreen.Type.ImageToJxl(
+                                        (component.type as JxlToolsScreen.Type.ImageToJxl)
                                             .imageUris?.toMutableList()
                                             ?.apply {
                                                 removeAt(it)

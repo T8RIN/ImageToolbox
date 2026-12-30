@@ -25,9 +25,9 @@ import com.arkivanov.essenty.lifecycle.destroy
 import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
 import com.t8rin.imagetoolbox.core.domain.model.HashingType
 import com.t8rin.imagetoolbox.core.domain.saving.FileController
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.feature.checksum_tools.domain.ChecksumManager
 import com.t8rin.imagetoolbox.feature.checksum_tools.domain.ChecksumSource
+import com.t8rin.imagetoolbox.feature.checksum_tools.presentation.ChecksumToolsScreen
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
@@ -142,7 +142,7 @@ class ChecksumToolsComponentTest {
         } as FileController
         ChecksumToolsComponent(
             DefaultComponentContext(lifecycle),
-            Screen.ChecksumTools(),
+            ChecksumToolsScreen(),
             {},
             manager,
             files,

@@ -38,14 +38,21 @@ import com.t8rin.imagetoolbox.core.resources.icons.Save
 import com.t8rin.imagetoolbox.core.settings.presentation.model.Setting
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.helper.ContextUtils.isInstalledFromPlayStore
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.provider.LocalContainerShape
 import com.t8rin.imagetoolbox.core.ui.utils.provider.ProvideContainerDefaults
 import com.t8rin.imagetoolbox.core.ui.utils.provider.rememberCurrentLifecycleEvent
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
 import com.t8rin.imagetoolbox.core.utils.appContext
 import com.t8rin.imagetoolbox.core.utils.getString
+import com.t8rin.imagetoolbox.feature.easter_egg.presentation.EasterEggScreen
+import com.t8rin.imagetoolbox.feature.help.presentation.HelpScreen
+import com.t8rin.imagetoolbox.feature.libraries_info.presentation.LibrariesInfoScreen
+import com.t8rin.imagetoolbox.feature.settings.presentation.SettingsScreen
 import com.t8rin.imagetoolbox.feature.settings.presentation.screenLogic.SettingsComponent
+import com.t8rin.imagetoolbox.feature.theme_editor.presentation.ThemeEditorScreen
+import com.t8rin.imagetoolbox.feature.usage_statistics.presentation.StorageUsageScreen
+import com.t8rin.imagetoolbox.feature.usage_statistics.presentation.UsageStatisticsScreen
+import com.t8rin.imagetoolbox.presentation.app_logs.AppLogsScreen
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -113,7 +120,7 @@ internal fun SettingItem(
                     onThemeSelected = component::applyTheme,
                     onThemeReorder = component::reorderThemes,
                     onClick = {
-                        component.onNavigate(Screen.ThemeEditor())
+                        component.onNavigate(ThemeEditorScreen())
                     }
                 )
             }
@@ -136,7 +143,7 @@ internal fun SettingItem(
             Setting.AppLogs -> {
                 AppLogsSettingItem(
                     onClick = {
-                        component.onNavigate(Screen.AppLogs)
+                        component.onNavigate(AppLogsScreen)
                     }
                 )
             }
@@ -144,7 +151,7 @@ internal fun SettingItem(
             Setting.AppUsageStatistics -> {
                 AppUsageStatisticsSettingItem(
                     onClick = {
-                        component.onNavigate(Screen.UsageStatistics)
+                        component.onNavigate(UsageStatisticsScreen)
                     }
                 )
             }
@@ -188,7 +195,7 @@ internal fun SettingItem(
                 }
                 StorageUsageSettingItem(
                     size = component.storageSize,
-                    onClick = { component.onNavigate(Screen.StorageUsage) }
+                    onClick = { component.onNavigate(StorageUsageScreen) }
                 )
             }
 
@@ -223,7 +230,7 @@ internal fun SettingItem(
                 }
                 LaunchedEffect(clicks) {
                     if (clicks >= 3) {
-                        component.onNavigate(Screen.EasterEgg)
+                        component.onNavigate(EasterEggScreen)
                         clicks = 0
                     }
 
@@ -304,7 +311,7 @@ internal fun SettingItem(
             Setting.HelpTips -> {
                 HelpTipsSettingItem(
                     onClick = {
-                        component.onNavigate(Screen.Help())
+                        component.onNavigate(HelpScreen())
                     }
                 )
             }
@@ -654,7 +661,7 @@ internal fun SettingItem(
                 UseFullscreenSettingsSettingItem(
                     onClick = component::toggleUseFullscreenSettings,
                     onNavigateToSettings = {
-                        component.onNavigate(Screen.Settings())
+                        component.onNavigate(SettingsScreen())
                     }
                 )
             }
@@ -775,7 +782,7 @@ internal fun SettingItem(
             Setting.OpenSourceLicenses -> {
                 OpenSourceLicensesSettingItem(
                     onClick = {
-                        component.onNavigate(Screen.LibrariesInfo)
+                        component.onNavigate(LibrariesInfoScreen)
                     }
                 )
             }

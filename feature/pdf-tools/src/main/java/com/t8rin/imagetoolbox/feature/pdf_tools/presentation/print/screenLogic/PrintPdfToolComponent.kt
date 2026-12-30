@@ -31,6 +31,7 @@ import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.PdfManager
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PrintPdfParams
+import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.PdfToolsScreen
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.common.BatchPdfToolComponent
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.print.PrintPdfToolContent
 import dagger.assisted.Assisted
@@ -38,7 +39,7 @@ import dagger.assisted.AssistedInject
 import kotlinx.coroutines.withContext
 
 class PrintPdfToolComponent @AssistedInject internal constructor(
-    @Assisted override val screen: Screen.PdfTools.Print,
+    @Assisted override val screen: PdfToolsScreen.Print,
     @Assisted componentContext: ComponentContext,
     @Assisted onGoBack: () -> Unit,
     @Assisted onNavigate: (Screen) -> Unit,

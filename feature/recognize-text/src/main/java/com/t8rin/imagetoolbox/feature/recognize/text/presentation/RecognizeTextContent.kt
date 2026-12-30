@@ -47,7 +47,6 @@ import com.t8rin.imagetoolbox.core.ui.utils.content_pickers.rememberFileCreator
 import com.t8rin.imagetoolbox.core.ui.utils.content_pickers.rememberImagePicker
 import com.t8rin.imagetoolbox.core.ui.utils.helper.ImageUtils.safeAspectRatio
 import com.t8rin.imagetoolbox.core.ui.utils.helper.isPortraitOrientationAsState
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.widget.AdaptiveLayoutScreen
 import com.t8rin.imagetoolbox.core.ui.widget.buttons.ShareButton
 import com.t8rin.imagetoolbox.core.ui.widget.buttons.ZoomButton
@@ -77,12 +76,12 @@ fun RecognizeTextContent(
     component: RecognizeTextComponent
 ) {
     val type = component.type
-    val isExtraction = type is Screen.RecognizeText.Type.Extraction
+    val isExtraction = type is RecognizeTextScreen.Type.Extraction
 
     val isHaveText = component.editedText.orEmpty().isNotEmpty()
 
     AutoContentBasedColors(
-        model = (type as? Screen.RecognizeText.Type.Extraction)?.uri
+        model = (type as? RecognizeTextScreen.Type.Extraction)?.uri
     )
 
     LaunchedEffect(component.previewBitmap, component.filtersAdded) {
@@ -93,25 +92,25 @@ fun RecognizeTextContent(
         when {
             isExtraction || (uris.size == 1) -> {
                 component.updateType(
-                    type = Screen.RecognizeText.Type.Extraction(uris.firstOrNull())
+                    type = RecognizeTextScreen.Type.Extraction(uris.firstOrNull())
                 )
             }
 
-            type is Screen.RecognizeText.Type.WriteToFile -> {
+            type is RecognizeTextScreen.Type.WriteToFile -> {
                 component.updateType(
-                    type = Screen.RecognizeText.Type.WriteToFile(uris)
+                    type = RecognizeTextScreen.Type.WriteToFile(uris)
                 )
             }
 
-            type is Screen.RecognizeText.Type.WriteToMetadata -> {
+            type is RecognizeTextScreen.Type.WriteToMetadata -> {
                 component.updateType(
-                    type = Screen.RecognizeText.Type.WriteToMetadata(uris)
+                    type = RecognizeTextScreen.Type.WriteToMetadata(uris)
                 )
             }
 
-            type is Screen.RecognizeText.Type.WriteToSearchablePdf -> {
+            type is RecognizeTextScreen.Type.WriteToSearchablePdf -> {
                 component.updateType(
-                    type = Screen.RecognizeText.Type.WriteToSearchablePdf(uris)
+                    type = RecognizeTextScreen.Type.WriteToSearchablePdf(uris)
                 )
             }
 
@@ -123,25 +122,25 @@ fun RecognizeTextContent(
 
     val addImagesImagePicker = rememberImagePicker { uris: List<Uri> ->
         when (type) {
-            is Screen.RecognizeText.Type.WriteToFile -> {
+            is RecognizeTextScreen.Type.WriteToFile -> {
                 component.updateType(
-                    type = Screen.RecognizeText.Type.WriteToFile(
+                    type = RecognizeTextScreen.Type.WriteToFile(
                         type.uris?.plus(uris)?.distinct()
                     )
                 )
             }
 
-            is Screen.RecognizeText.Type.WriteToMetadata -> {
+            is RecognizeTextScreen.Type.WriteToMetadata -> {
                 component.updateType(
-                    type = Screen.RecognizeText.Type.WriteToMetadata(
+                    type = RecognizeTextScreen.Type.WriteToMetadata(
                         type.uris?.plus(uris)?.distinct()
                     )
                 )
             }
 
-            is Screen.RecognizeText.Type.WriteToSearchablePdf -> {
+            is RecognizeTextScreen.Type.WriteToSearchablePdf -> {
                 component.updateType(
-                    type = Screen.RecognizeText.Type.WriteToSearchablePdf(
+                    type = RecognizeTextScreen.Type.WriteToSearchablePdf(
                         type.uris?.plus(uris)?.distinct()
                     )
                 )
@@ -197,7 +196,7 @@ fun RecognizeTextContent(
         topAppBarPersistentActions = {
             if (type == null) TopAppBarEmoji()
 
-            if (type is Screen.RecognizeText.Type.Extraction) {
+            if (type is RecognizeTextScreen.Type.Extraction) {
                 var showZoomSheet by rememberSaveable { mutableStateOf(false) }
 
                 ZoomButton(

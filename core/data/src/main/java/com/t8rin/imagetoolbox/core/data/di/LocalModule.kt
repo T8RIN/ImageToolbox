@@ -18,7 +18,6 @@
 package com.t8rin.imagetoolbox.core.data.di
 
 import android.content.Context
-import androidx.datastore.core.DataMigration
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
@@ -38,10 +37,8 @@ internal object LocalModule {
     @Provides
     @Singleton
     fun dataStore(
-        @ApplicationContext context: Context,
-        migrations: Set<@JvmSuppressWildcards DataMigration<Preferences>>
+        @ApplicationContext context: Context
     ): DataStore<Preferences> = PreferenceDataStoreFactory.create(
-        migrations = migrations.toList(),
         produceFile = { context.preferencesDataStoreFile(GLOBAL_STORAGE_NAME) }
     )
 

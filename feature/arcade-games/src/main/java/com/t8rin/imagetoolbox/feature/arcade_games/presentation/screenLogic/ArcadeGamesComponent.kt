@@ -30,12 +30,14 @@ import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.feature.arcade_games.presentation.ArcadeGamesContent
+import com.t8rin.imagetoolbox.feature.arcade_games.presentation.ArcadeGamesScreen
+import com.t8rin.imagetoolbox.feature.usage_statistics.presentation.ArcadeStatisticsScreen
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 
 class ArcadeGamesComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted override val screen: Screen.ArcadeGames,
+    @Assisted override val screen: ArcadeGamesScreen,
     @Assisted val onGoBack: () -> Unit,
     @Assisted private val onNavigate: (Screen) -> Unit,
     private val settingsManager: SettingsManager,
@@ -88,7 +90,7 @@ class ArcadeGamesComponent @AssistedInject internal constructor(
         _searchQuery.update { "" }
     }
 
-    fun openStatistics() = onNavigate(Screen.ArcadeStatistics)
+    fun openStatistics() = onNavigate(ArcadeStatisticsScreen)
 
     fun toggleFavorite(game: ArcadeGame) {
         componentScope.launch { settingsManager.toggleFavoriteArcadeGame(game.name) }

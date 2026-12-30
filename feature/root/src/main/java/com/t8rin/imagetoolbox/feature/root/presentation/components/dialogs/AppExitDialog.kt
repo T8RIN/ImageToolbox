@@ -32,11 +32,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.DoorBack
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.provider.LocalComponentActivity
 import com.t8rin.imagetoolbox.core.ui.utils.provider.LocalCurrentScreen
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedAlertDialog
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedButton
+import com.t8rin.imagetoolbox.feature.main.presentation.MainScreen
 import com.t8rin.imagetoolbox.feature.root.presentation.screenLogic.RootComponent
 
 
@@ -44,7 +44,7 @@ import com.t8rin.imagetoolbox.feature.root.presentation.screenLogic.RootComponen
 internal fun AppExitDialog(component: RootComponent) {
     val currentScreen = LocalCurrentScreen.current
 
-    if (currentScreen is Screen.Main) {
+    if (currentScreen is MainScreen) {
         val context = LocalComponentActivity.current
 
         var showExitDialog by rememberSaveable { mutableStateOf(false) }

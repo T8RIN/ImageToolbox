@@ -36,6 +36,7 @@ import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.core.utils.filename
 import com.t8rin.imagetoolbox.feature.pdf_tools.data.utils.canUseNewPdf
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.PdfManager
+import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.PdfToolsScreen
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.common.BasePdfToolComponent
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.preview.PreviewPdfToolContent
 import dagger.assisted.Assisted
@@ -44,7 +45,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.isActive
 
 class PreviewPdfToolComponent @AssistedInject internal constructor(
-    @Assisted override val screen: Screen.PdfTools.Preview,
+    @Assisted override val screen: PdfToolsScreen.Preview,
     @Assisted componentContext: ComponentContext,
     @Assisted onGoBack: () -> Unit,
     @Assisted onNavigate: (Screen) -> Unit,
@@ -165,7 +166,7 @@ class PreviewPdfToolComponent @AssistedInject internal constructor(
         )
     }
 
-    override fun assistantScreen() = assistantScreen(listOfNotNull(uri))
+    override fun assistantContext() = assistantContext(listOfNotNull(uri))
 
     @Composable
     override fun Content() = PreviewPdfToolContent(this)

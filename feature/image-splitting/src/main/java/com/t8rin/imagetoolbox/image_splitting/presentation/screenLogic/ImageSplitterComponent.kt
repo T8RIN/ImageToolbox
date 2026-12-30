@@ -41,13 +41,14 @@ import com.t8rin.imagetoolbox.core.ui.utils.BaseHistoryComponent
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantScreen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantContext
 import com.t8rin.imagetoolbox.core.ui.utils.state.savable
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.image_splitting.domain.ImageSplitter
 import com.t8rin.imagetoolbox.image_splitting.domain.SavableSplitParams
 import com.t8rin.imagetoolbox.image_splitting.domain.SplitParams
 import com.t8rin.imagetoolbox.image_splitting.presentation.ImageSplitterContent
+import com.t8rin.imagetoolbox.image_splitting.presentation.ImageSplittingScreen
 import com.t8rin.imagetoolbox.image_splitting.presentation.screenLogic.ImageSplitterComponent.HistorySnapshot
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
@@ -55,7 +56,7 @@ import kotlinx.coroutines.Job
 
 class ImageSplitterComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted override val screen: Screen.ImageSplitting,
+    @Assisted override val screen: ImageSplittingScreen,
     @Assisted val onGoBack: () -> Unit,
     @Assisted val onNavigate: (Screen) -> Unit,
     private val fileController: FileController,
@@ -247,7 +248,7 @@ class ImageSplitterComponent @AssistedInject internal constructor(
         val backgroundColorForNoAlphaFormats: ColorModel = ColorModel(-0x1000000)
     )
 
-    override fun assistantScreen() = screen.assistantScreen(
+    override fun assistantContext() = screen.assistantContext(
         listOfNotNull(uri)
     )
 

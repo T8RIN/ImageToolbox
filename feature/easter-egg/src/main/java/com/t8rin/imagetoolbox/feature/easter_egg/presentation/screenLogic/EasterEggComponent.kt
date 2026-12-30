@@ -21,9 +21,9 @@ import androidx.compose.runtime.Composable
 import com.arkivanov.decompose.ComponentContext
 import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
 import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
 import com.t8rin.imagetoolbox.feature.easter_egg.presentation.EasterEggContent
+import com.t8rin.imagetoolbox.feature.easter_egg.presentation.EasterEggScreen
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 
@@ -33,7 +33,7 @@ class EasterEggComponent @AssistedInject internal constructor(
     dispatchersHolder: DispatchersHolder
 ) : BaseComponent(dispatchersHolder, componentContext), ScreenComponent {
 
-    override val screen get() = Screen.EasterEgg
+    override val screen get() = EasterEggScreen
 
     @Composable
     override fun Content() = EasterEggContent(this)

@@ -32,6 +32,7 @@ import com.t8rin.imagetoolbox.core.domain.saving.FileController
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.PdfManager
+import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.PdfToolsScreen
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.common.BasePdfToolComponent
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.split.SplitPdfToolContent
 import dagger.assisted.Assisted
@@ -39,7 +40,7 @@ import dagger.assisted.AssistedInject
 import kotlinx.coroutines.flow.distinctUntilChanged
 
 class SplitPdfToolComponent @AssistedInject internal constructor(
-    @Assisted override val screen: Screen.PdfTools.Split,
+    @Assisted override val screen: PdfToolsScreen.Split,
     @Assisted componentContext: ComponentContext,
     @Assisted onGoBack: () -> Unit,
     @Assisted onNavigate: (Screen) -> Unit,
@@ -152,7 +153,7 @@ class SplitPdfToolComponent @AssistedInject internal constructor(
         )
     }
 
-    override fun assistantScreen() = assistantScreen(listOfNotNull(uri))
+    override fun assistantContext() = assistantContext(listOfNotNull(uri))
 
     @Composable
     override fun Content() = SplitPdfToolContent(this)

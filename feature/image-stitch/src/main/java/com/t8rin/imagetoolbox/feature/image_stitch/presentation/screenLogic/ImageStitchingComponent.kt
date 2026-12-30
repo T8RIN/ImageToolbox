@@ -49,7 +49,7 @@ import com.t8rin.imagetoolbox.core.ui.utils.DownloadableModelHolder
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantScreen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantContext
 import com.t8rin.imagetoolbox.core.ui.utils.state.savable
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.feature.image_stitch.domain.CombiningParams
@@ -60,6 +60,7 @@ import com.t8rin.imagetoolbox.feature.image_stitch.domain.StitchMode
 import com.t8rin.imagetoolbox.feature.image_stitch.domain.toParams
 import com.t8rin.imagetoolbox.feature.image_stitch.domain.toSavable
 import com.t8rin.imagetoolbox.feature.image_stitch.presentation.ImageStitchingContent
+import com.t8rin.imagetoolbox.feature.image_stitch.presentation.ImageStitchingScreen
 import com.t8rin.imagetoolbox.feature.image_stitch.presentation.screenLogic.ImageStitchingComponent.HistorySnapshot
 import com.t8rin.neural_tools.stitch.LightGlue
 import dagger.assisted.Assisted
@@ -70,7 +71,7 @@ import kotlinx.coroutines.flow.merge
 
 class ImageStitchingComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted override val screen: Screen.ImageStitching,
+    @Assisted override val screen: ImageStitchingScreen,
     @Assisted val onGoBack: () -> Unit,
     @Assisted val onNavigate: (Screen) -> Unit,
     private val fileController: FileController,
@@ -495,7 +496,7 @@ class ImageStitchingComponent @AssistedInject internal constructor(
         val backgroundColorForNoAlphaFormats: ColorModel = ColorModel(-0x1000000)
     )
 
-    override fun assistantScreen() = screen.assistantScreen(
+    override fun assistantContext() = screen.assistantContext(
         uris,
         "imageFormat" to imageInfo.imageFormat.title,
         "quality" to imageInfo.quality.qualityValue

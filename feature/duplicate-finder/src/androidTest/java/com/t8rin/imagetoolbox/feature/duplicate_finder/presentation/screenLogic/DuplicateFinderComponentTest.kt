@@ -26,7 +26,6 @@ import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
 import com.t8rin.imagetoolbox.core.domain.saving.FileController
 import com.t8rin.imagetoolbox.core.domain.saving.FileControllerEventEmitter
 import com.t8rin.imagetoolbox.core.domain.saving.model.FileDeletionResult
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.feature.duplicate_finder.domain.DuplicateFinder
 import com.t8rin.imagetoolbox.feature.duplicate_finder.domain.helper.DuplicateGrouping
 import com.t8rin.imagetoolbox.feature.duplicate_finder.domain.model.DuplicateAnalysisProgress
@@ -34,6 +33,7 @@ import com.t8rin.imagetoolbox.feature.duplicate_finder.domain.model.DuplicateAna
 import com.t8rin.imagetoolbox.feature.duplicate_finder.domain.model.DuplicateItem
 import com.t8rin.imagetoolbox.feature.duplicate_finder.domain.model.DuplicateKeepStrategy
 import com.t8rin.imagetoolbox.feature.duplicate_finder.domain.model.DuplicateScanMode
+import com.t8rin.imagetoolbox.feature.duplicate_finder.presentation.DuplicateFinderScreen
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -178,7 +178,7 @@ class DuplicateFinderComponentTest {
         }
         val component = withContext(Dispatchers.Main) {
             DuplicateFinderComponent(
-                DefaultComponentContext(lifecycle), Screen.DuplicateFinder(), {}, {},
+                DefaultComponentContext(lifecycle), DuplicateFinderScreen(), {}, {},
                 finder, files, events, dispatchers
             ).also { it.setUris(items.map { item -> Uri.parse(item.uri) }) }
         }

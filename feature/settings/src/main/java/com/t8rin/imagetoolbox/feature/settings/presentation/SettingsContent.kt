@@ -105,7 +105,6 @@ import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSimpleSet
 import com.t8rin.imagetoolbox.core.ui.theme.blend
 import com.t8rin.imagetoolbox.core.ui.theme.takeColorFromScheme
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.provider.LocalScreenSize
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedIconButton
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedLoadingIndicator
@@ -445,7 +444,7 @@ fun SettingsContent(
                         selectedGroup = selectedGroup,
                         onSelectGroup = {
                             if (isStandaloneScreen) {
-                                component.onNavigate(Screen.SettingsCategory(it.id))
+                                component.onNavigate(SettingsCategoryScreen(it.id))
                             } else {
                                 selectedGroupId = it.id
                             }

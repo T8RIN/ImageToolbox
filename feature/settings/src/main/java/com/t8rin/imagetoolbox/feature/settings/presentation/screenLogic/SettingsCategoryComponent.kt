@@ -20,16 +20,18 @@ package com.t8rin.imagetoolbox.feature.settings.presentation.screenLogic
 import androidx.compose.runtime.Composable
 import com.arkivanov.decompose.ComponentContext
 import com.t8rin.imagetoolbox.core.settings.presentation.model.key
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.AssistantContext
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenHost
 import com.t8rin.imagetoolbox.feature.settings.presentation.SettingsCategoryContent
+import com.t8rin.imagetoolbox.feature.settings.presentation.SettingsCategoryScreen
+import com.t8rin.imagetoolbox.feature.settings.presentation.SettingsScreen
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 
 class SettingsCategoryComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted override val screen: Screen.SettingsCategory,
+    @Assisted override val screen: SettingsCategoryScreen,
     @Assisted host: ScreenHost,
     settingsComponentFactory: SettingsComponent.Factory
 ) : ScreenComponent {
@@ -44,8 +46,8 @@ class SettingsCategoryComponent @AssistedInject internal constructor(
         categoryId = screen.categoryId
     )
 
-    override fun assistantScreen() = Screen.Assistant(
-        source = Screen.Settings(component.searchKeyword, component.targetSetting),
+    override fun assistantContext() = AssistantContext(
+        source = SettingsScreen(component.searchKeyword, component.targetSetting),
         settingKey = (component.filteredSettings?.singleOrNull()?.second
             ?: component.targetSetting)?.key()
     )

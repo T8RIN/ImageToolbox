@@ -79,13 +79,15 @@ import com.t8rin.imagetoolbox.core.ui.transformation.ImageInfoTransformation
 import com.t8rin.imagetoolbox.core.ui.utils.BaseHistoryComponent
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.helper.scaleToFitCanvas
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.AssistantContext
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantScreen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantContext
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.core.utils.appContext
 import com.t8rin.imagetoolbox.feature.draw.presentation.components.UiPathPaint
 import com.t8rin.imagetoolbox.feature.filters.domain.FilterMaskApplier
+import com.t8rin.imagetoolbox.feature.filters.presentation.FilterScreen
 import com.t8rin.imagetoolbox.feature.filters.presentation.FiltersContent
 import com.t8rin.imagetoolbox.feature.filters.presentation.components.BasicFilterState
 import com.t8rin.imagetoolbox.feature.filters.presentation.components.BasicPreviewState
@@ -107,7 +109,7 @@ import android.graphics.Paint as NativePaint
 
 class FiltersComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted override val screen: Screen.Filter,
+    @Assisted override val screen: FilterScreen,
     @Assisted val onGoBack: () -> Unit,
     @Assisted val onNavigate: (Screen) -> Unit,
     private val fileController: FileController,
@@ -134,7 +136,7 @@ class FiltersComponent @AssistedInject internal constructor(
     init {
         debounce {
             initialType?.let(::setType)
-            (initialType as? Screen.Filter.Type.Basic)?.filterKey?.let { key ->
+            (initialType as? FilterScreen.Type.Basic)?.filterKey?.let { key ->
                 UiFilter.groups.asSequence()
                     .flatMap { it.filters(canAddTemplates = true).asSequence() }
                     .firstOrNull { appContext.resources.getResourceEntryName(it.title) == key }
@@ -267,8 +269,8 @@ class FiltersComponent @AssistedInject internal constructor(
     private val _imageInfo = mutableStateOf(ImageInfo())
     val imageInfo by _imageInfo
 
-    private val _filterType: MutableState<Screen.Filter.Type?> = mutableStateOf(null)
-    val filterType: Screen.Filter.Type? by _filterType
+    private val _filterType: MutableState<FilterScreen.Type?> = mutableStateOf(null)
+    val filterType: FilterScreen.Type? by _filterType
 
     fun setImageFormat(imageFormat: ImageFormat) {
         if (_imageInfo.value.imageFormat == imageFormat) return
@@ -285,7 +287,7 @@ class FiltersComponent @AssistedInject internal constructor(
         clearHistory()
         registerChangesCleared()
         _filterType.update {
-            it as? Screen.Filter.Type.Basic ?: Screen.Filter.Type.Basic(uris)
+            it as? FilterScreen.Type.Basic ?: FilterScreen.Type.Basic(uris)
         }
         val selectedUri = uris?.firstOrNull()
         _basicFilterState.update {
@@ -449,9 +451,9 @@ class FiltersComponent @AssistedInject internal constructor(
     private fun calculateCanSave(): Boolean =
         _bitmap.value != null &&
                 (
-                        _filterType.value is Screen.Filter.Type.Basic &&
+                        _filterType.value is FilterScreen.Type.Basic &&
                                 _basicFilterState.value.filters.isNotEmpty() ||
-                                _filterType.value is Screen.Filter.Type.Masking &&
+                                _filterType.value is FilterScreen.Type.Masking &&
                                 _maskingFilterState.value.masks.isNotEmpty()
                         )
 
@@ -689,7 +691,7 @@ class FiltersComponent @AssistedInject internal constructor(
             _isSaving.value = true
             _done.value = 0
             when (filterType) {
-                is Screen.Filter.Type.Basic -> {
+                is FilterScreen.Type.Basic -> {
                     _left.value = _basicFilterState.value.uris?.size ?: 1
                     shareProvider.shareImages(
                         uris = _basicFilterState.value.uris?.map { it.toString() } ?: emptyList(),
@@ -723,7 +725,7 @@ class FiltersComponent @AssistedInject internal constructor(
                     )
                 }
 
-                is Screen.Filter.Type.Masking -> {
+                is FilterScreen.Type.Masking -> {
                     _left.value = maskingFilterState.masks.size
                     maskingFilterState.uri?.toString()?.let {
                         imageGetter.getImage(uri = it)
@@ -784,7 +786,7 @@ class FiltersComponent @AssistedInject internal constructor(
                 delay(200L)
                 _isImageLoading.value = true
                 when (filterType) {
-                    is Screen.Filter.Type.Basic -> {
+                    is FilterScreen.Type.Basic -> {
                         imagePreviewCreator.createPreview(
                             image = bitmap,
                             imageInfo = imageInfo,
@@ -801,7 +803,7 @@ class FiltersComponent @AssistedInject internal constructor(
                         )
                     }
 
-                    is Screen.Filter.Type.Masking -> {
+                    is FilterScreen.Type.Masking -> {
                         val filtered = filterMaskApplier.filterByMasks(
                             filterMasks = _maskingFilterState.value.masks,
                             image = bitmap
@@ -836,10 +838,10 @@ class FiltersComponent @AssistedInject internal constructor(
         _isSaving.value = false
     }
 
-    fun setType(type: Screen.Filter.Type) {
+    fun setType(type: FilterScreen.Type) {
         when (type) {
-            is Screen.Filter.Type.Basic -> setBasicFilter(type.uris)
-            is Screen.Filter.Type.Masking -> setMaskFilter(type.uri)
+            is FilterScreen.Type.Basic -> setBasicFilter(type.uris)
+            is FilterScreen.Type.Masking -> setMaskFilter(type.uri)
         }
     }
 
@@ -847,7 +849,7 @@ class FiltersComponent @AssistedInject internal constructor(
         clearHistory()
         registerChangesCleared()
         _filterType.update {
-            it as? Screen.Filter.Type.Masking ?: Screen.Filter.Type.Masking(uri)
+            it as? FilterScreen.Type.Masking ?: FilterScreen.Type.Masking(uri)
         }
         uri?.let {
             updateSelectedUriInternal(
@@ -990,7 +992,7 @@ class FiltersComponent @AssistedInject internal constructor(
         savingJob = trackProgress {
             _isSaving.value = true
             when (filterType) {
-                is Screen.Filter.Type.Basic -> {
+                is FilterScreen.Type.Basic -> {
                     imageGetter.getImageWithTransformations(
                         uri = _basicFilterState.value.selectedUri.toString(),
                         transformations = _basicFilterState.value.filters.map {
@@ -1009,7 +1011,7 @@ class FiltersComponent @AssistedInject internal constructor(
                     }
                 }
 
-                is Screen.Filter.Type.Masking -> {
+                is FilterScreen.Type.Masking -> {
                     _left.value = maskingFilterState.masks.size
                     maskingFilterState.uri?.toString()?.let {
                         imageGetter.getImage(uri = it)
@@ -1057,7 +1059,7 @@ class FiltersComponent @AssistedInject internal constructor(
             _isSaving.value = true
             val list = mutableListOf<Uri>()
             when (filterType) {
-                is Screen.Filter.Type.Basic -> {
+                is FilterScreen.Type.Basic -> {
                     _done.value = 0
                     _left.value = basicFilterState.uris?.size ?: 0
                     basicFilterState.uris?.forEach { uri ->
@@ -1085,7 +1087,7 @@ class FiltersComponent @AssistedInject internal constructor(
                     }
                 }
 
-                is Screen.Filter.Type.Masking -> {
+                is FilterScreen.Type.Masking -> {
                     _done.value = 0
                     _left.value = maskingFilterState.masks.size
                     maskingFilterState.uri?.toString()?.let {
@@ -1161,7 +1163,7 @@ class FiltersComponent @AssistedInject internal constructor(
         bitmapId = System.identityHashCode(bitmap),
         imageInfo = imageInfo.copy(sizeInBytes = 0),
         filterType = filterType?.let { it::class.simpleName },
-        basicState = (filterType as? Screen.Filter.Type.Basic)?.let {
+        basicState = (filterType as? FilterScreen.Type.Basic)?.let {
             BasicPreviewState(
                 uris = basicFilterState.uris,
                 selectedUri = basicFilterState.selectedUri,
@@ -1170,7 +1172,7 @@ class FiltersComponent @AssistedInject internal constructor(
                 }
             )
         },
-        maskingState = (filterType as? Screen.Filter.Type.Masking)?.let {
+        maskingState = (filterType as? FilterScreen.Type.Masking)?.let {
             MaskingPreviewState(
                 uri = maskingFilterState.uri,
                 masks = maskingFilterState.masks.map { mask ->
@@ -1244,19 +1246,19 @@ class FiltersComponent @AssistedInject internal constructor(
     data class HistorySnapshot(
         val imageInfo: ImageInfo = ImageInfo(),
         val keepExif: Boolean = false,
-        val filterType: Screen.Filter.Type? = null,
+        val filterType: FilterScreen.Type? = null,
         val basicFilterState: BasicFilterState = BasicFilterState(),
         val maskingFilterState: MaskingFilterState = MaskingFilterState(),
         val backgroundColorForNoAlphaFormats: ColorModel = ColorModel(-0x1000000)
     )
 
-    override fun assistantScreen() = when (val type = filterType) {
-        is Screen.Filter.Type.Basic -> {
+    override fun assistantContext() = when (val type = filterType) {
+        is FilterScreen.Type.Basic -> {
             val state = basicFilterState
             val filterKey = state.filters.singleOrNull()?.let {
                 appContext.resources.getResourceEntryName(it.title)
             }
-            Screen.Filter(Screen.Filter.Type.Basic(state.uris, filterKey)).assistantScreen(
+            FilterScreen(FilterScreen.Type.Basic(state.uris, filterKey)).assistantContext(
                 state.uris,
                 "mode" to appContext.getString(type.title),
                 "filterCount" to state.filters.size,
@@ -1266,8 +1268,8 @@ class FiltersComponent @AssistedInject internal constructor(
             )
         }
 
-        is Screen.Filter.Type.Masking -> Screen.Assistant(
-            source = Screen.Filter(Screen.Filter.Type.Masking(maskingFilterState.uri)),
+        is FilterScreen.Type.Masking -> AssistantContext(
+            source = FilterScreen(FilterScreen.Type.Masking(maskingFilterState.uri)),
             parameters = mapOf(
                 "mode" to appContext.getString(type.title),
                 "filterCount" to maskingFilterState.masks.size.toString()
@@ -1275,7 +1277,7 @@ class FiltersComponent @AssistedInject internal constructor(
             selectedUris = listOfNotNull(maskingFilterState.uri)
         )
 
-        null -> Screen.Assistant(source = screen)
+        null -> AssistantContext(source = screen)
     }
 
     @Composable

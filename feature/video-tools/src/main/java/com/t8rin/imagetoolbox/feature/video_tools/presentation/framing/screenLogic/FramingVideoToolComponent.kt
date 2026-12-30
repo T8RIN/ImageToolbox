@@ -28,6 +28,7 @@ import com.t8rin.imagetoolbox.core.domain.saving.FileController
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.state.savable
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.VideoToolsScreen
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.framing.FramingVideoToolContent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.framing.model.VideoFrameStyle
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.framing.model.VideoFrameStyles
@@ -38,7 +39,7 @@ import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 
 class FramingVideoToolComponent @AssistedInject internal constructor(
-    @Assisted screen: Screen.VideoTools.Framing,
+    @Assisted screen: VideoToolsScreen.Framing,
     @Assisted componentContext: ComponentContext,
     @Assisted onGoBack: () -> Unit,
     @Assisted onNavigate: (Screen) -> Unit,

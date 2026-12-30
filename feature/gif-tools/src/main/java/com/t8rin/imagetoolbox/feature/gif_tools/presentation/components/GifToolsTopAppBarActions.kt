@@ -47,11 +47,11 @@ import androidx.compose.ui.unit.sp
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.Close
 import com.t8rin.imagetoolbox.core.resources.icons.SelectAll
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedIconButton
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.container
 import com.t8rin.imagetoolbox.core.ui.widget.other.TopAppBarEmoji
+import com.t8rin.imagetoolbox.feature.gif_tools.presentation.GifToolsScreen
 import com.t8rin.imagetoolbox.feature.gif_tools.presentation.screenLogic.GifToolsComponent
 
 @Composable
@@ -62,7 +62,7 @@ internal fun RowScope.GifToolsTopAppBarActions(component: GifToolsComponent) {
             component.gifFrames.getFramePositions(component.convertedImageUris.size).size
         }
     }
-    val isGifToImage = component.type is Screen.GifTools.Type.GifToImage
+    val isGifToImage = component.type is GifToolsScreen.Type.GifToImage
     AnimatedVisibility(
         visible = isGifToImage && pagesSize != component.convertedImageUris.size,
         enter = fadeIn() + scaleIn() + expandHorizontally(),

@@ -34,7 +34,9 @@ import com.t8rin.imagetoolbox.feature.help.domain.HelpRepository
 import com.t8rin.imagetoolbox.feature.help.domain.model.HelpCategory
 import com.t8rin.imagetoolbox.feature.help.domain.model.HelpTip
 import com.t8rin.imagetoolbox.feature.help.presentation.HelpContent
+import com.t8rin.imagetoolbox.feature.help.presentation.HelpScreen
 import com.t8rin.imagetoolbox.feature.help.presentation.components.HelpState
+import com.t8rin.imagetoolbox.feature.settings.presentation.SettingsScreen
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.currentCoroutineContext
@@ -43,7 +45,7 @@ import java.util.Locale
 
 class HelpComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted override val screen: Screen.Help,
+    @Assisted override val screen: HelpScreen,
     @Assisted val onGoBack: () -> Unit,
     @Assisted val onNavigate: (Screen) -> Unit,
     helpRepository: HelpRepository,
@@ -82,7 +84,7 @@ class HelpComponent @AssistedInject internal constructor(
 
     fun openCategory(category: HelpCategory) {
         onNavigate(
-            Screen.Help(
+            HelpScreen(
                 categoryName = category.key
             )
         )
@@ -90,7 +92,7 @@ class HelpComponent @AssistedInject internal constructor(
 
     fun openTip(tip: HelpTip) {
         onNavigate(
-            Screen.Help(
+            HelpScreen(
                 categoryName = tip.category.key,
                 tipId = tip.id
             )
@@ -139,7 +141,7 @@ class HelpComponent @AssistedInject internal constructor(
                 add(page.description)
                 addAll(page.steps)
             }
-            (deepLink as? Screen.Settings)?.targetSetting?.let { setting ->
+            (deepLink as? SettingsScreen)?.targetSetting?.let { setting ->
                 add(setting.title)
                 setting.subtitle?.let(::add)
                 SettingsGroup.entries.firstOrNull { setting in it.settingsList }?.let {

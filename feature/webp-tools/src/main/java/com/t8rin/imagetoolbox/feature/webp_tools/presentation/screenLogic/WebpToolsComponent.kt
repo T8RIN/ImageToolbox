@@ -53,12 +53,13 @@ import com.t8rin.imagetoolbox.core.ui.utils.DownloadableModelHolder
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantScreen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantContext
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.core.utils.appContext
 import com.t8rin.imagetoolbox.feature.webp_tools.domain.WebpConverter
 import com.t8rin.imagetoolbox.feature.webp_tools.domain.WebpParams
 import com.t8rin.imagetoolbox.feature.webp_tools.presentation.WebpToolsContent
+import com.t8rin.imagetoolbox.feature.webp_tools.presentation.WebpToolsScreen
 import com.t8rin.neural_tools.animation.Rife
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
@@ -67,7 +68,7 @@ import kotlinx.coroutines.flow.onCompletion
 
 class WebpToolsComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted override val screen: Screen.WebpTools,
+    @Assisted override val screen: WebpToolsScreen,
     @Assisted val onGoBack: () -> Unit,
     @Assisted val onNavigate: (Screen) -> Unit,
     private val imageCompressor: ImageCompressor<Bitmap>,
@@ -81,7 +82,7 @@ class WebpToolsComponent @AssistedInject internal constructor(
 
     val rifeModel = DownloadableModelHolder(componentScope, Rife.model)
 
-    private val _type: MutableState<Screen.WebpTools.Type?> = mutableStateOf(null)
+    private val _type: MutableState<WebpToolsScreen.Type?> = mutableStateOf(null)
     val type by _type
 
     private val _isLoading: MutableState<Boolean> = mutableStateOf(false)
@@ -139,29 +140,29 @@ class WebpToolsComponent @AssistedInject internal constructor(
         }
     }
 
-    fun setType(type: Screen.WebpTools.Type) {
+    fun setType(type: WebpToolsScreen.Type) {
         when (type) {
-            is Screen.WebpTools.Type.WebpToImage -> {
+            is WebpToolsScreen.Type.WebpToImage -> {
                 type.webpUri?.let { setWebpUri(it) } ?: _type.update { null }
             }
 
-            is Screen.WebpTools.Type.ImageToWebp -> {
+            is WebpToolsScreen.Type.ImageToWebp -> {
                 _type.update { type }
             }
 
-            is Screen.WebpTools.Type.WebpToGif -> {
+            is WebpToolsScreen.Type.WebpToGif -> {
                 _type.update { type }
             }
 
-            is Screen.WebpTools.Type.WebpToApng -> {
+            is WebpToolsScreen.Type.WebpToApng -> {
                 _type.update { type }
             }
 
-            is Screen.WebpTools.Type.WebpToJxl -> {
+            is WebpToolsScreen.Type.WebpToJxl -> {
                 _type.update { type }
             }
 
-            is Screen.WebpTools.Type.MergeWebp -> {
+            is WebpToolsScreen.Type.MergeWebp -> {
                 _type.update { type }
                 _mergeItems.update { current ->
                     type.webpUris.orEmpty().associate { uri ->
@@ -176,7 +177,7 @@ class WebpToolsComponent @AssistedInject internal constructor(
     fun setImageUris(uris: List<Uri>) {
         clearAll()
         _type.update {
-            Screen.WebpTools.Type.ImageToWebp(uris)
+            WebpToolsScreen.Type.ImageToWebp(uris)
         }
     }
 
@@ -187,7 +188,7 @@ class WebpToolsComponent @AssistedInject internal constructor(
     fun setWebpUri(uri: Uri) {
         clearAll()
         _type.update {
-            Screen.WebpTools.Type.WebpToImage(uri)
+            WebpToolsScreen.Type.WebpToImage(uri)
         }
         updateWebpFrames(ImageFrames.All)
         collectionJob = componentScope.launch {
@@ -259,7 +260,7 @@ class WebpToolsComponent @AssistedInject internal constructor(
             _left.value = 1
             _done.value = 0
             when (val type = _type.value) {
-                is Screen.WebpTools.Type.WebpToImage -> {
+                is WebpToolsScreen.Type.WebpToImage -> {
                     val selected = (imageFrames as? ImageFrames.ManualSelection)
                         ?.framePositions?.toHashSet()
                     val results = mutableListOf<SaveResult>()
@@ -312,7 +313,7 @@ class WebpToolsComponent @AssistedInject internal constructor(
                     }
                 }
 
-                is Screen.WebpTools.Type.ImageToWebp -> {
+                is WebpToolsScreen.Type.ImageToWebp -> {
                     _left.value = type.imageUris?.size ?: -1
                     webpData = type.imageUris?.map { it.toString() }?.let { list ->
                         webpConverter.createWebpFromImageUris(
@@ -335,7 +336,7 @@ class WebpToolsComponent @AssistedInject internal constructor(
                     }
                 }
 
-                is Screen.WebpTools.Type.WebpToGif -> {
+                is WebpToolsScreen.Type.WebpToGif -> {
                     val results = mutableListOf<SaveResult>()
                     val webpUris = type.webpUris?.map(Uri::toString).orEmpty()
 
@@ -358,7 +359,7 @@ class WebpToolsComponent @AssistedInject internal constructor(
                     parseSaveResults(results.onSuccess(::registerSave))
                 }
 
-                is Screen.WebpTools.Type.WebpToApng -> {
+                is WebpToolsScreen.Type.WebpToApng -> {
                     val results = mutableListOf<SaveResult>()
                     val webpUris = type.webpUris?.map(Uri::toString).orEmpty()
 
@@ -380,7 +381,7 @@ class WebpToolsComponent @AssistedInject internal constructor(
                     parseSaveResults(results.onSuccess(::registerSave))
                 }
 
-                is Screen.WebpTools.Type.WebpToJxl -> {
+                is WebpToolsScreen.Type.WebpToJxl -> {
                     val results = mutableListOf<SaveResult>()
                     val webpUris = type.webpUris?.map(Uri::toString).orEmpty()
 
@@ -403,7 +404,7 @@ class WebpToolsComponent @AssistedInject internal constructor(
                     parseSaveResults(results.onSuccess(::registerSave))
                 }
 
-                is Screen.WebpTools.Type.MergeWebp -> {
+                is WebpToolsScreen.Type.MergeWebp -> {
                     _left.value = type.webpUris.orEmpty().size
                     val results = mutableListOf<SaveResult>()
                     webpConverter.mergeWebps(
@@ -514,9 +515,9 @@ class WebpToolsComponent @AssistedInject internal constructor(
     }
 
     fun reorderImageUris(uris: List<Uri>?) {
-        if (type is Screen.WebpTools.Type.ImageToWebp) {
+        if (type is WebpToolsScreen.Type.ImageToWebp) {
             _type.update {
-                Screen.WebpTools.Type.ImageToWebp(uris)
+                WebpToolsScreen.Type.ImageToWebp(uris)
             }
         }
         registerChanges()
@@ -524,11 +525,11 @@ class WebpToolsComponent @AssistedInject internal constructor(
 
     fun addImageToUris(uris: List<Uri>) {
         val type = _type.value
-        if (type is Screen.WebpTools.Type.ImageToWebp) {
+        if (type is WebpToolsScreen.Type.ImageToWebp) {
             _type.update {
                 val newUris = type.imageUris?.plus(uris)?.toSet()?.toList()
 
-                Screen.WebpTools.Type.ImageToWebp(newUris)
+                WebpToolsScreen.Type.ImageToWebp(newUris)
             }
         }
         registerChanges()
@@ -536,32 +537,32 @@ class WebpToolsComponent @AssistedInject internal constructor(
 
     fun removeImageAt(index: Int) {
         val type = _type.value
-        if (type is Screen.WebpTools.Type.ImageToWebp) {
+        if (type is WebpToolsScreen.Type.ImageToWebp) {
             _type.update {
                 val newUris = type.imageUris?.toMutableList()?.apply {
                     removeAt(index)
                 }
 
-                Screen.WebpTools.Type.ImageToWebp(newUris)
+                WebpToolsScreen.Type.ImageToWebp(newUris)
             }
         }
         registerChanges()
     }
 
     fun reorderMergeUris(uris: List<Uri>) {
-        _type.update { Screen.WebpTools.Type.MergeWebp(uris) }
+        _type.update { WebpToolsScreen.Type.MergeWebp(uris) }
         registerChanges()
     }
 
     fun addMergeUris(uris: List<Uri>) {
-        val current = (type as? Screen.WebpTools.Type.MergeWebp)?.webpUris.orEmpty()
-        setType(Screen.WebpTools.Type.MergeWebp((current + uris).distinct()))
+        val current = (type as? WebpToolsScreen.Type.MergeWebp)?.webpUris.orEmpty()
+        setType(WebpToolsScreen.Type.MergeWebp((current + uris).distinct()))
         registerChanges()
     }
 
     fun removeMergeUriAt(index: Int) {
-        val current = (type as? Screen.WebpTools.Type.MergeWebp)?.webpUris.orEmpty()
-        setType(Screen.WebpTools.Type.MergeWebp(current.toMutableList().apply { removeAt(index) }))
+        val current = (type as? WebpToolsScreen.Type.MergeWebp)?.webpUris.orEmpty()
+        setType(WebpToolsScreen.Type.MergeWebp(current.toMutableList().apply { removeAt(index) }))
         registerChanges()
     }
 
@@ -590,7 +591,7 @@ class WebpToolsComponent @AssistedInject internal constructor(
     }
 
     fun getFilenameSelectionData(): FilenameSelectionData? = when (val type = type) {
-        is Screen.WebpTools.Type.WebpToImage -> imageFormat
+        is WebpToolsScreen.Type.WebpToImage -> imageFormat
             .takeIf {
                 imageFrames.getFramePositions(convertedImageUris.size).size == 1
             }
@@ -601,22 +602,22 @@ class WebpToolsComponent @AssistedInject internal constructor(
                 )
             }
 
-        is Screen.WebpTools.Type.WebpToGif -> FilenameSelectionData(
+        is WebpToolsScreen.Type.WebpToGif -> FilenameSelectionData(
             mimeType = MimeType.Gif,
             extension = "gif"
         ).takeIf { type.webpUris?.size == 1 }
 
-        is Screen.WebpTools.Type.WebpToApng -> FilenameSelectionData(
+        is WebpToolsScreen.Type.WebpToApng -> FilenameSelectionData(
             mimeType = MimeType.Apng,
             extension = "png"
         ).takeIf { type.webpUris?.size == 1 }
 
-        is Screen.WebpTools.Type.WebpToJxl -> FilenameSelectionData(
+        is WebpToolsScreen.Type.WebpToJxl -> FilenameSelectionData(
             mimeType = MimeType.Jxl,
             extension = "jxl"
         ).takeIf { type.webpUris?.size == 1 }
 
-        is Screen.WebpTools.Type.MergeWebp -> FilenameSelectionData(
+        is WebpToolsScreen.Type.MergeWebp -> FilenameSelectionData(
             mimeType = MimeType.Webp,
             extension = "webp"
         )
@@ -667,13 +668,13 @@ class WebpToolsComponent @AssistedInject internal constructor(
             _left.value = 1
             _done.value = 0
             when (val type = _type.value) {
-                is Screen.WebpTools.Type.WebpToImage -> {
+                is WebpToolsScreen.Type.WebpToImage -> {
                     _left.value = -1
                     val uris = imageFrames.selectFrom(convertedImageUris)
                     onComplete(uris.map { it.toUri() })
                 }
 
-                is Screen.WebpTools.Type.ImageToWebp -> {
+                is WebpToolsScreen.Type.ImageToWebp -> {
                     _left.value = type.imageUris?.size ?: -1
                     type.imageUris?.map { it.toString() }?.let { list ->
                         webpConverter.createWebpFromImageUris(
@@ -698,7 +699,7 @@ class WebpToolsComponent @AssistedInject internal constructor(
                     }
                 }
 
-                is Screen.WebpTools.Type.WebpToGif -> {
+                is WebpToolsScreen.Type.WebpToGif -> {
                     val results = mutableListOf<String?>()
                     val webpUris = type.webpUris?.map(Uri::toString).orEmpty()
 
@@ -720,7 +721,7 @@ class WebpToolsComponent @AssistedInject internal constructor(
                     onComplete(results.mapNotNull { it?.toUri() })
                 }
 
-                is Screen.WebpTools.Type.WebpToApng -> {
+                is WebpToolsScreen.Type.WebpToApng -> {
                     val results = mutableListOf<String?>()
                     val webpUris = type.webpUris?.map(Uri::toString).orEmpty()
 
@@ -741,7 +742,7 @@ class WebpToolsComponent @AssistedInject internal constructor(
                     onComplete(results.mapNotNull { it?.toUri() })
                 }
 
-                is Screen.WebpTools.Type.WebpToJxl -> {
+                is WebpToolsScreen.Type.WebpToJxl -> {
                     val results = mutableListOf<String?>()
                     val webpUris = type.webpUris?.map(Uri::toString).orEmpty()
 
@@ -763,7 +764,7 @@ class WebpToolsComponent @AssistedInject internal constructor(
                     onComplete(results.mapNotNull { it?.toUri() })
                 }
 
-                is Screen.WebpTools.Type.MergeWebp -> {
+                is WebpToolsScreen.Type.MergeWebp -> {
                     _left.value = type.webpUris.orEmpty().size
                     webpConverter.mergeWebps(
                         items = type.mergeItems(),
@@ -789,31 +790,31 @@ class WebpToolsComponent @AssistedInject internal constructor(
 
     val canSave: Boolean
         get() = when (val type = type) {
-            is Screen.WebpTools.Type.WebpToGif -> type.webpUris.orEmpty().isNotEmpty()
-            is Screen.WebpTools.Type.WebpToApng -> type.webpUris.orEmpty().isNotEmpty()
-            is Screen.WebpTools.Type.WebpToJxl -> type.webpUris.orEmpty().isNotEmpty()
-            is Screen.WebpTools.Type.MergeWebp -> type.webpUris.orEmpty().size >= mergeParams.minClipCount
-            is Screen.WebpTools.Type.ImageToWebp -> type.imageUris.orEmpty().isNotEmpty()
-            is Screen.WebpTools.Type.WebpToImage -> (imageFrames == ImageFrames.All)
+            is WebpToolsScreen.Type.WebpToGif -> type.webpUris.orEmpty().isNotEmpty()
+            is WebpToolsScreen.Type.WebpToApng -> type.webpUris.orEmpty().isNotEmpty()
+            is WebpToolsScreen.Type.WebpToJxl -> type.webpUris.orEmpty().isNotEmpty()
+            is WebpToolsScreen.Type.MergeWebp -> type.webpUris.orEmpty().size >= mergeParams.minClipCount
+            is WebpToolsScreen.Type.ImageToWebp -> type.imageUris.orEmpty().isNotEmpty()
+            is WebpToolsScreen.Type.WebpToImage -> (imageFrames == ImageFrames.All)
                 .or((imageFrames as? ImageFrames.ManualSelection)?.framePositions?.isNotEmpty() == true)
 
             null -> false
         }
 
-    private fun Screen.WebpTools.Type.MergeWebp.mergeItems(): List<AnimationMergeItem> =
+    private fun WebpToolsScreen.Type.MergeWebp.mergeItems(): List<AnimationMergeItem> =
         webpUris.orEmpty().map(::mergeItem)
 
     private fun mergedWebpFilename(): String = "Merged_WEBP_${timestamp()}.webp"
 
-    override fun assistantScreen() =
-        Screen.WebpTools(type).assistantScreen(
+    override fun assistantContext() =
+        WebpToolsScreen(type).assistantContext(
             when (val type = type) {
-                is Screen.WebpTools.Type.WebpToImage -> listOfNotNull(type.webpUri)
-                is Screen.WebpTools.Type.ImageToWebp -> type.imageUris.orEmpty()
-                is Screen.WebpTools.Type.WebpToGif -> type.webpUris.orEmpty()
-                is Screen.WebpTools.Type.WebpToApng -> type.webpUris.orEmpty()
-                is Screen.WebpTools.Type.WebpToJxl -> type.webpUris.orEmpty()
-                is Screen.WebpTools.Type.MergeWebp -> type.webpUris.orEmpty()
+                is WebpToolsScreen.Type.WebpToImage -> listOfNotNull(type.webpUri)
+                is WebpToolsScreen.Type.ImageToWebp -> type.imageUris.orEmpty()
+                is WebpToolsScreen.Type.WebpToGif -> type.webpUris.orEmpty()
+                is WebpToolsScreen.Type.WebpToApng -> type.webpUris.orEmpty()
+                is WebpToolsScreen.Type.WebpToJxl -> type.webpUris.orEmpty()
+                is WebpToolsScreen.Type.MergeWebp -> type.webpUris.orEmpty()
                 null -> emptyList()
             },
             "mode" to type?.title?.let(appContext::getString),

@@ -38,11 +38,13 @@ import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantScreen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantContext
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.core.utils.appContext
 import com.t8rin.imagetoolbox.core.utils.filename
+import com.t8rin.imagetoolbox.feature.palette_pdf.presentation.PalettePdfToolScreen
 import com.t8rin.imagetoolbox.feature.palette_tools.presentation.PaletteToolsContent
+import com.t8rin.imagetoolbox.feature.palette_tools.presentation.PaletteToolsScreen
 import com.t8rin.imagetoolbox.feature.palette_tools.presentation.components.PaletteType
 import com.t8rin.imagetoolbox.feature.palette_tools.presentation.components.model.NamedPalette
 import com.t8rin.imagetoolbox.feature.palette_tools.presentation.components.model.PaletteFormatHelper
@@ -58,7 +60,7 @@ import kotlinx.coroutines.withContext
 
 class PaletteToolsComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted override val screen: Screen.PaletteTools,
+    @Assisted override val screen: PaletteToolsScreen,
     @Assisted val onGoBack: () -> Unit,
     @Assisted val onNavigate: (Screen) -> Unit,
     private val imageScaler: ImageScaler<Bitmap>,
@@ -219,7 +221,7 @@ class PaletteToolsComponent @AssistedInject internal constructor(
         if (paletteType != PaletteType.Edit) {
             val uri = _uri.value ?: return
             onNavigate(
-                Screen.PalettePdfTool(
+                PalettePdfToolScreen(
                     uri = uri,
                     isPaletteFile = false
                 )
@@ -243,7 +245,7 @@ class PaletteToolsComponent @AssistedInject internal constructor(
 
             if (uri != null) {
                 onNavigate(
-                    Screen.PalettePdfTool(
+                    PalettePdfToolScreen(
                         uri = uri.toUri(),
                         isPaletteFile = true,
                         paletteFormat = format.name
@@ -265,7 +267,7 @@ class PaletteToolsComponent @AssistedInject internal constructor(
         return "${name}_${timestamp()}.$extension"
     }
 
-    override fun assistantScreen() = screen.assistantScreen(
+    override fun assistantContext() = screen.assistantContext(
         null,
         "paletteType" to paletteType
     )

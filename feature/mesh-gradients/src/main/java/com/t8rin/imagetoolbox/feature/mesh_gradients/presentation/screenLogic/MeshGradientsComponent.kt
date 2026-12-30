@@ -36,6 +36,7 @@ import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
 import com.t8rin.imagetoolbox.feature.mesh_gradients.presentation.MeshGradientsContent
+import com.t8rin.imagetoolbox.feature.mesh_gradients.presentation.MeshGradientsScreen
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.delay
@@ -50,7 +51,7 @@ class MeshGradientsComponent @AssistedInject constructor(
     remoteResourcesStore: RemoteResourcesStore
 ) : BaseComponent(dispatchersHolder, componentContext), ScreenComponent {
 
-    override val screen get() = Screen.MeshGradients
+    override val screen get() = MeshGradientsScreen
 
     private val _meshGradientUris = mutableStateOf(emptyList<Uri>())
     val meshGradientUris by _meshGradientUris

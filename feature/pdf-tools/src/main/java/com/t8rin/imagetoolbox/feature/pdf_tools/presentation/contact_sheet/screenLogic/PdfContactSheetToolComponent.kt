@@ -43,6 +43,7 @@ import com.t8rin.imagetoolbox.core.utils.tryExtractOriginal
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.PdfManager
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfContactSheetCaptionField
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfContactSheetParams
+import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.PdfToolsScreen
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.common.BasePdfToolComponent
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.contact_sheet.PdfContactSheetToolContent
 import dagger.assisted.Assisted
@@ -51,7 +52,7 @@ import java.util.Locale
 import kotlin.math.roundToInt
 
 class PdfContactSheetToolComponent @AssistedInject internal constructor(
-    @Assisted override val screen: Screen.PdfTools.PdfContactSheet,
+    @Assisted override val screen: PdfToolsScreen.PdfContactSheet,
     @Assisted componentContext: ComponentContext,
     @Assisted onGoBack: () -> Unit,
     @Assisted onNavigate: (Screen) -> Unit,
@@ -229,7 +230,7 @@ class PdfContactSheetToolComponent @AssistedInject internal constructor(
         )
     }
 
-    override fun assistantScreen() = assistantScreen(uris)
+    override fun assistantContext() = assistantContext(uris)
 
     @Composable
     override fun Content() = PdfContactSheetToolContent(this)

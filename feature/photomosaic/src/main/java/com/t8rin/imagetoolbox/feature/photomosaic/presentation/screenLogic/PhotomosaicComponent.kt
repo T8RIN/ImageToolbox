@@ -52,11 +52,12 @@ import com.t8rin.imagetoolbox.core.ui.utils.BaseHistoryComponent
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantScreen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantContext
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.feature.photomosaic.domain.PhotomosaicMaker
 import com.t8rin.imagetoolbox.feature.photomosaic.domain.PhotomosaicParams
 import com.t8rin.imagetoolbox.feature.photomosaic.presentation.PhotomosaicContent
+import com.t8rin.imagetoolbox.feature.photomosaic.presentation.PhotomosaicScreen
 import com.t8rin.imagetoolbox.feature.photomosaic.presentation.screenLogic.PhotomosaicComponent.HistorySnapshot
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
@@ -64,7 +65,7 @@ import kotlinx.coroutines.Job
 
 class PhotomosaicComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted override val screen: Screen.Photomosaic,
+    @Assisted override val screen: PhotomosaicScreen,
     @Assisted val onGoBack: () -> Unit,
     @Assisted val onNavigate: (Screen) -> Unit,
     private val photomosaicMaker: PhotomosaicMaker<Bitmap>,
@@ -427,7 +428,7 @@ class PhotomosaicComponent @AssistedInject internal constructor(
         originalUri = uri.toString()
     )
 
-    override fun assistantScreen() = screen.assistantScreen(
+    override fun assistantContext() = screen.assistantContext(
         uris,
         "imageFormat" to imageFormat.title,
         "quality" to quality.qualityValue,

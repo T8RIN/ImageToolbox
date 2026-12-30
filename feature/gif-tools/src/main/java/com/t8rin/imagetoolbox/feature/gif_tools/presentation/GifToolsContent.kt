@@ -39,7 +39,6 @@ import com.t8rin.imagetoolbox.core.ui.utils.content_pickers.rememberFilePicker
 import com.t8rin.imagetoolbox.core.ui.utils.content_pickers.rememberImagePicker
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.helper.isPortraitOrientationAsState
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.widget.AdaptiveLayoutScreen
 import com.t8rin.imagetoolbox.core.ui.widget.buttons.BottomButtonsBlock
 import com.t8rin.imagetoolbox.core.ui.widget.buttons.ShareButton
@@ -87,7 +86,7 @@ fun GifToolsContent(
                         icon = Icons.Rounded.Gif
                     )
                 } else {
-                    component.setType(Screen.GifTools.Type.MergeGif(uris.distinct()))
+                    component.setType(GifToolsScreen.Type.MergeGif(uris.distinct()))
                 }
             }
         }
@@ -106,7 +105,7 @@ fun GifToolsContent(
                     )
                 } else {
                     component.setType(
-                        Screen.GifTools.Type.GifToJxl(uris)
+                        GifToolsScreen.Type.GifToJxl(uris)
                     )
                 }
             }
@@ -126,7 +125,7 @@ fun GifToolsContent(
                     )
                 } else {
                     component.setType(
-                        Screen.GifTools.Type.GifToApng(uris)
+                        GifToolsScreen.Type.GifToApng(uris)
                     )
                 }
             }
@@ -146,7 +145,7 @@ fun GifToolsContent(
                     )
                 } else {
                     component.setType(
-                        Screen.GifTools.Type.GifToWebp(uris)
+                        GifToolsScreen.Type.GifToWebp(uris)
                     )
                 }
             }
@@ -166,8 +165,8 @@ fun GifToolsContent(
                     )
                 } else {
                     component.setType(
-                        Screen.GifTools.Type.GifToJxl(
-                            (component.type as? Screen.GifTools.Type.GifToJxl)?.gifUris?.plus(uris)
+                        GifToolsScreen.Type.GifToJxl(
+                            (component.type as? GifToolsScreen.Type.GifToJxl)?.gifUris?.plus(uris)
                                 ?.distinct()
                         )
                     )
@@ -189,8 +188,8 @@ fun GifToolsContent(
                     )
                 } else {
                     component.setType(
-                        Screen.GifTools.Type.GifToApng(
-                            (component.type as? Screen.GifTools.Type.GifToApng)?.gifUris?.plus(uris)
+                        GifToolsScreen.Type.GifToApng(
+                            (component.type as? GifToolsScreen.Type.GifToApng)?.gifUris?.plus(uris)
                                 ?.distinct()
                         )
                     )
@@ -212,8 +211,8 @@ fun GifToolsContent(
                     )
                 } else {
                     component.setType(
-                        Screen.GifTools.Type.GifToWebp(
-                            (component.type as? Screen.GifTools.Type.GifToWebp)?.gifUris?.plus(uris)
+                        GifToolsScreen.Type.GifToWebp(
+                            (component.type as? GifToolsScreen.Type.GifToWebp)?.gifUris?.plus(uris)
                                 ?.distinct()
                         )
                     )
@@ -260,7 +259,7 @@ fun GifToolsContent(
             ShareButton(
                 enabled = !component.isLoading && component.canSave,
                 onShare = component::performSharing,
-                onEdit = if (component.type is Screen.GifTools.Type.GifToImage) {
+                onEdit = if (component.type is GifToolsScreen.Type.GifToImage) {
                     { editSheetData = component.selectedImageUris.map { it.toUri() } }
                 } else null
             )
@@ -279,8 +278,8 @@ fun GifToolsContent(
                 onAddGifsToWebp = addGifsToWebpLauncher::pickFile
             )
         },
-        placeImagePreview = component.type !is Screen.GifTools.Type.ImageToGif &&
-                component.type !is Screen.GifTools.Type.MergeGif,
+        placeImagePreview = component.type !is GifToolsScreen.Type.ImageToGif &&
+                component.type !is GifToolsScreen.Type.MergeGif,
         showImagePreviewAsStickyHeader = false,
         autoClearFocus = false,
         controls = {
@@ -300,8 +299,8 @@ fun GifToolsContent(
                 component.getFilenameSelectionData()
             }
             val saveBitmaps: (oneTimeSaveLocationUri: String?) -> Unit = {
-                if (component.type is Screen.GifTools.Type.ImageToGif ||
-                    component.type is Screen.GifTools.Type.MergeGif
+                if (component.type is GifToolsScreen.Type.ImageToGif ||
+                    component.type is GifToolsScreen.Type.MergeGif
                 ) {
                     saveGifLauncher.make(component.createTargetFilename())
                 } else {
@@ -319,11 +318,11 @@ fun GifToolsContent(
                 isNoData = component.type == null,
                 onSecondaryButtonClick = {
                     when (component.type) {
-                        is Screen.GifTools.Type.MergeGif -> pickMultipleGifToMergeLauncher.pickFile()
-                        is Screen.GifTools.Type.GifToImage -> pickSingleGifLauncher.pickFile()
-                        is Screen.GifTools.Type.GifToApng -> pickMultipleGifToApngLauncher.pickFile()
-                        is Screen.GifTools.Type.GifToJxl -> pickMultipleGifToJxlLauncher.pickFile()
-                        is Screen.GifTools.Type.GifToWebp -> pickMultipleGifToWebpLauncher.pickFile()
+                        is GifToolsScreen.Type.MergeGif -> pickMultipleGifToMergeLauncher.pickFile()
+                        is GifToolsScreen.Type.GifToImage -> pickSingleGifLauncher.pickFile()
+                        is GifToolsScreen.Type.GifToApng -> pickMultipleGifToApngLauncher.pickFile()
+                        is GifToolsScreen.Type.GifToJxl -> pickMultipleGifToJxlLauncher.pickFile()
+                        is GifToolsScreen.Type.GifToWebp -> pickMultipleGifToWebpLauncher.pickFile()
                         else -> imagePicker.pickImage()
                     }
                 },
@@ -332,8 +331,8 @@ fun GifToolsContent(
                     saveBitmaps(null)
                 },
                 onPrimaryButtonLongClick = {
-                    if (component.type is Screen.GifTools.Type.ImageToGif ||
-                        component.type is Screen.GifTools.Type.MergeGif
+                    if (component.type is GifToolsScreen.Type.ImageToGif ||
+                        component.type is GifToolsScreen.Type.MergeGif
                     ) {
                         saveBitmaps(null)
                     } else showFolderSelectionDialog = true
@@ -342,7 +341,7 @@ fun GifToolsContent(
                     if (isPortrait) actions()
                 },
                 showNullDataButtonAsContainer = true,
-                onSecondaryButtonLongClick = if (component.type is Screen.GifTools.Type.ImageToGif || component.type == null) {
+                onSecondaryButtonLongClick = if (component.type is GifToolsScreen.Type.ImageToGif || component.type == null) {
                     {
                         showOneTimeImagePickingDialog = true
                     }
@@ -367,12 +366,12 @@ fun GifToolsContent(
             GifToolsNoDataControls(
                 onClickType = { type ->
                     when (type) {
-                        is Screen.GifTools.Type.MergeGif -> pickMultipleGifToMergeLauncher.pickFile()
-                        is Screen.GifTools.Type.GifToImage -> pickSingleGifLauncher.pickFile()
-                        is Screen.GifTools.Type.GifToApng -> pickMultipleGifToApngLauncher.pickFile()
-                        is Screen.GifTools.Type.GifToJxl -> pickMultipleGifToJxlLauncher.pickFile()
-                        is Screen.GifTools.Type.GifToWebp -> pickMultipleGifToWebpLauncher.pickFile()
-                        is Screen.GifTools.Type.ImageToGif -> imagePicker.pickImage()
+                        is GifToolsScreen.Type.MergeGif -> pickMultipleGifToMergeLauncher.pickFile()
+                        is GifToolsScreen.Type.GifToImage -> pickSingleGifLauncher.pickFile()
+                        is GifToolsScreen.Type.GifToApng -> pickMultipleGifToApngLauncher.pickFile()
+                        is GifToolsScreen.Type.GifToJxl -> pickMultipleGifToJxlLauncher.pickFile()
+                        is GifToolsScreen.Type.GifToWebp -> pickMultipleGifToWebpLauncher.pickFile()
+                        is GifToolsScreen.Type.ImageToGif -> imagePicker.pickImage()
                     }
                 }
             )
@@ -396,9 +395,9 @@ fun GifToolsContent(
 
 private val GifToolsComponent.canSave: Boolean
     get() = when (val type = type) {
-        is Screen.GifTools.Type.MergeGif -> type.gifUris.orEmpty().size >= mergeParams.minClipCount
-        is Screen.GifTools.Type.GifToApng -> type.gifUris.orEmpty().isNotEmpty()
-        is Screen.GifTools.Type.GifToImage -> gifFrames.isNotEmpty()
+        is GifToolsScreen.Type.MergeGif -> type.gifUris.orEmpty().size >= mergeParams.minClipCount
+        is GifToolsScreen.Type.GifToApng -> type.gifUris.orEmpty().isNotEmpty()
+        is GifToolsScreen.Type.GifToImage -> gifFrames.isNotEmpty()
         null -> false
         else -> true
     }

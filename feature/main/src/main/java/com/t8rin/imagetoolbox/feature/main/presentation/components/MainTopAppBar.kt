@@ -106,6 +106,8 @@ import com.t8rin.imagetoolbox.core.ui.widget.saver.ColorSaver
 import com.t8rin.imagetoolbox.core.ui.widget.sheets.ProcessImagesPreferenceSheet
 import com.t8rin.imagetoolbox.core.ui.widget.text.TitleItem
 import com.t8rin.imagetoolbox.core.ui.widget.text.marquee
+import com.t8rin.imagetoolbox.feature.help.presentation.HelpScreen
+import com.t8rin.imagetoolbox.feature.settings.presentation.SettingsScreen
 import kotlinx.coroutines.launch
 
 @Composable
@@ -150,7 +152,7 @@ private fun HelpTipsButton(onNavigate: (Screen) -> Unit) {
     AnimatedVisibility(LocalSettingsState.current.showHelpTipsButton) {
         HelpTipsGradient(scaleToSize = true) { contentColor ->
             EnhancedIconButton(
-                onClick = { onNavigate(Screen.Help(showButtonHint = true)) },
+                onClick = { onNavigate(HelpScreen(showButtonHint = true)) },
                 contentColor = contentColor
             ) {
                 Icon(
@@ -404,7 +406,7 @@ private fun SettingsButton(
         EnhancedIconButton(
             onClick = {
                 if (settingsState.useFullscreenSettings) {
-                    onNavigate(Screen.Settings())
+                    onNavigate(SettingsScreen())
                 } else {
                     scope.launch {
                         sideSheetState.open()

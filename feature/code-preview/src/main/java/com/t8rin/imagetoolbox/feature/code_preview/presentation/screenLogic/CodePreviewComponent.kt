@@ -46,6 +46,7 @@ import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.core.ui.widget.palette_selection.GradientBackgroundPreset
 import com.t8rin.imagetoolbox.core.utils.appContext
 import com.t8rin.imagetoolbox.feature.code_preview.presentation.CodePreviewContent
+import com.t8rin.imagetoolbox.feature.code_preview.presentation.CodePreviewScreen
 import com.t8rin.imagetoolbox.feature.code_preview.presentation.components.renderCodePreviewBitmap
 import com.t8rin.imagetoolbox.feature.code_preview.presentation.model.CodeLanguage
 import com.t8rin.imagetoolbox.feature.code_preview.presentation.model.CodePreviewParams
@@ -73,7 +74,7 @@ class CodePreviewComponent @AssistedInject internal constructor(
     dispatchersHolder: DispatchersHolder
 ) : BaseHistoryComponent<CodePreviewParams>(dispatchersHolder, componentContext), ScreenComponent {
 
-    override val screen get() = Screen.CodePreview
+    override val screen get() = CodePreviewScreen
 
     private val _params = mutableStateOf(CodePreviewParams.Default)
     val params: CodePreviewParams by _params

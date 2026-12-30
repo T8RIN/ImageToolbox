@@ -43,6 +43,7 @@ class ImageToolboxLibraryFeaturePlugin : Plugin<Project> {
                 }
             }
             dependencies {
+                add("api", project(":navigation:routes"))
                 implementation(projects.core.data)
                 implementation(projects.core.ui)
                 implementation(projects.core.domain)

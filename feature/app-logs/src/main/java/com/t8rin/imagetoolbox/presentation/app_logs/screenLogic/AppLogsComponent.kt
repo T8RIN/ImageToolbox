@@ -27,10 +27,10 @@ import com.t8rin.imagetoolbox.core.domain.utils.runSuspendCatching
 import com.t8rin.imagetoolbox.core.domain.utils.smartJob
 import com.t8rin.imagetoolbox.core.settings.domain.SettingsManager
 import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.presentation.app_logs.AppLogsContent
+import com.t8rin.imagetoolbox.presentation.app_logs.AppLogsScreen
 import com.t8rin.logger.LogLineReference
 import com.t8rin.logger.LogLinesSnapshot
 import com.t8rin.logger.Logger
@@ -49,7 +49,7 @@ class AppLogsComponent @AssistedInject constructor(
     private val settingsManager: SettingsManager
 ) : BaseComponent(dispatchersHolder, componentContext), ScreenComponent {
 
-    override val screen get() = Screen.AppLogs
+    override val screen get() = AppLogsScreen
 
     private val snapshot = mutableStateOf(LogLinesSnapshot.Empty)
     private val readMutex = Mutex()

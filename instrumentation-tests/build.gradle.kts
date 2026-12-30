@@ -195,6 +195,7 @@ dependencies {
     implementation(libs.moshi.kotlin)
     implementation(libs.bouncycastle.provider)
     compileOnly(libs.kotlinx.serialization.json)
+    compileOnly(projects.feature.root)
 
     implementation(testFixtures(projects.core.data))
 }

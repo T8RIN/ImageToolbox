@@ -55,12 +55,13 @@ import com.t8rin.imagetoolbox.core.ui.utils.DownloadableModelHolder
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantScreen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantContext
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.core.utils.appContext
 import com.t8rin.imagetoolbox.feature.apng_tools.domain.ApngConverter
 import com.t8rin.imagetoolbox.feature.apng_tools.domain.ApngParams
 import com.t8rin.imagetoolbox.feature.apng_tools.presentation.ApngToolsContent
+import com.t8rin.imagetoolbox.feature.apng_tools.presentation.ApngToolsScreen
 import com.t8rin.neural_tools.animation.Rife
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
@@ -69,7 +70,7 @@ import kotlinx.coroutines.flow.onCompletion
 
 class ApngToolsComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted override val screen: Screen.ApngTools,
+    @Assisted override val screen: ApngToolsScreen,
     @Assisted val onGoBack: () -> Unit,
     @Assisted val onNavigate: (Screen) -> Unit,
     private val imageCompressor: ImageCompressor<Bitmap>,
@@ -83,7 +84,7 @@ class ApngToolsComponent @AssistedInject internal constructor(
 
     val rifeModel = DownloadableModelHolder(componentScope, Rife.model)
 
-    private val _type: MutableState<Screen.ApngTools.Type?> = mutableStateOf(null)
+    private val _type: MutableState<ApngToolsScreen.Type?> = mutableStateOf(null)
     val type by _type
 
     private val _isLoading: MutableState<Boolean> = mutableStateOf(false)
@@ -142,29 +143,29 @@ class ApngToolsComponent @AssistedInject internal constructor(
         }
     }
 
-    fun setType(type: Screen.ApngTools.Type) {
+    fun setType(type: ApngToolsScreen.Type) {
         when (type) {
-            is Screen.ApngTools.Type.ApngToImage -> {
+            is ApngToolsScreen.Type.ApngToImage -> {
                 type.apngUri?.let { setApngUri(it) } ?: _type.update { null }
             }
 
-            is Screen.ApngTools.Type.ImageToApng -> {
+            is ApngToolsScreen.Type.ImageToApng -> {
                 _type.update { type }
             }
 
-            is Screen.ApngTools.Type.ApngToJxl -> {
+            is ApngToolsScreen.Type.ApngToJxl -> {
                 _type.update { type }
             }
 
-            is Screen.ApngTools.Type.ApngToGif -> {
+            is ApngToolsScreen.Type.ApngToGif -> {
                 _type.update { type }
             }
 
-            is Screen.ApngTools.Type.ApngToWebp -> {
+            is ApngToolsScreen.Type.ApngToWebp -> {
                 _type.update { type }
             }
 
-            is Screen.ApngTools.Type.MergeApng -> {
+            is ApngToolsScreen.Type.MergeApng -> {
                 _type.update { type }
                 _mergeItems.update { current ->
                     type.apngUris.orEmpty().associate { uri ->
@@ -179,7 +180,7 @@ class ApngToolsComponent @AssistedInject internal constructor(
     fun setImageUris(uris: List<Uri>) {
         clearAll()
         _type.update {
-            Screen.ApngTools.Type.ImageToApng(uris)
+            ApngToolsScreen.Type.ImageToApng(uris)
         }
     }
 
@@ -190,7 +191,7 @@ class ApngToolsComponent @AssistedInject internal constructor(
     fun setApngUri(uri: Uri) {
         clearAll()
         _type.update {
-            Screen.ApngTools.Type.ApngToImage(uri)
+            ApngToolsScreen.Type.ApngToImage(uri)
         }
         updateApngFrames(ImageFrames.All)
         collectionJob = componentScope.launch {
@@ -261,7 +262,7 @@ class ApngToolsComponent @AssistedInject internal constructor(
             _left.value = 1
             _done.value = 0
             when (val type = _type.value) {
-                is Screen.ApngTools.Type.ApngToImage -> {
+                is ApngToolsScreen.Type.ApngToImage -> {
                     val selected = (imageFrames as? ImageFrames.ManualSelection)
                         ?.framePositions?.toHashSet()
                     val results = mutableListOf<SaveResult>()
@@ -310,7 +311,7 @@ class ApngToolsComponent @AssistedInject internal constructor(
                     }
                 }
 
-                is Screen.ApngTools.Type.ImageToApng -> {
+                is ApngToolsScreen.Type.ImageToApng -> {
                     _left.value = type.imageUris?.size ?: -1
                     _outputApngUri = type.imageUris?.map { it.toString() }?.let { list ->
                         apngConverter.createApngFromImageUris(
@@ -329,7 +330,7 @@ class ApngToolsComponent @AssistedInject internal constructor(
                     }
                 }
 
-                is Screen.ApngTools.Type.ApngToJxl -> {
+                is ApngToolsScreen.Type.ApngToJxl -> {
                     val results = mutableListOf<SaveResult>()
                     val apngUris = type.apngUris?.map {
                         it.toString()
@@ -353,7 +354,7 @@ class ApngToolsComponent @AssistedInject internal constructor(
                     parseSaveResults(results.onSuccess(::registerSave))
                 }
 
-                is Screen.ApngTools.Type.ApngToGif -> {
+                is ApngToolsScreen.Type.ApngToGif -> {
                     val results = mutableListOf<SaveResult>()
                     val apngUris = type.apngUris?.map(Uri::toString).orEmpty()
 
@@ -376,7 +377,7 @@ class ApngToolsComponent @AssistedInject internal constructor(
                     parseSaveResults(results.onSuccess(::registerSave))
                 }
 
-                is Screen.ApngTools.Type.ApngToWebp -> {
+                is ApngToolsScreen.Type.ApngToWebp -> {
                     val results = mutableListOf<SaveResult>()
                     val apngUris = type.apngUris?.map(Uri::toString).orEmpty()
 
@@ -399,7 +400,7 @@ class ApngToolsComponent @AssistedInject internal constructor(
                     parseSaveResults(results.onSuccess(::registerSave))
                 }
 
-                is Screen.ApngTools.Type.MergeApng -> {
+                is ApngToolsScreen.Type.MergeApng -> {
                     _left.value = type.apngUris.orEmpty().size
                     val results = mutableListOf<SaveResult>()
                     apngConverter.mergeApngs(
@@ -513,9 +514,9 @@ class ApngToolsComponent @AssistedInject internal constructor(
     }
 
     fun reorderImageUris(uris: List<Uri>?) {
-        if (type is Screen.ApngTools.Type.ImageToApng) {
+        if (type is ApngToolsScreen.Type.ImageToApng) {
             _type.update {
-                Screen.ApngTools.Type.ImageToApng(uris)
+                ApngToolsScreen.Type.ImageToApng(uris)
             }
         }
         registerChanges()
@@ -523,11 +524,11 @@ class ApngToolsComponent @AssistedInject internal constructor(
 
     fun addImageToUris(uris: List<Uri>) {
         val type = _type.value
-        if (type is Screen.ApngTools.Type.ImageToApng) {
+        if (type is ApngToolsScreen.Type.ImageToApng) {
             _type.update {
                 val newUris = type.imageUris?.plus(uris)?.toSet()?.toList()
 
-                Screen.ApngTools.Type.ImageToApng(newUris)
+                ApngToolsScreen.Type.ImageToApng(newUris)
             }
         }
         registerChanges()
@@ -535,32 +536,32 @@ class ApngToolsComponent @AssistedInject internal constructor(
 
     fun removeImageAt(index: Int) {
         val type = _type.value
-        if (type is Screen.ApngTools.Type.ImageToApng) {
+        if (type is ApngToolsScreen.Type.ImageToApng) {
             _type.update {
                 val newUris = type.imageUris?.toMutableList()?.apply {
                     removeAt(index)
                 }
 
-                Screen.ApngTools.Type.ImageToApng(newUris)
+                ApngToolsScreen.Type.ImageToApng(newUris)
             }
         }
         registerChanges()
     }
 
     fun reorderMergeUris(uris: List<Uri>) {
-        _type.update { Screen.ApngTools.Type.MergeApng(uris) }
+        _type.update { ApngToolsScreen.Type.MergeApng(uris) }
         registerChanges()
     }
 
     fun addMergeUris(uris: List<Uri>) {
-        val current = (type as? Screen.ApngTools.Type.MergeApng)?.apngUris.orEmpty()
-        setType(Screen.ApngTools.Type.MergeApng((current + uris).distinct()))
+        val current = (type as? ApngToolsScreen.Type.MergeApng)?.apngUris.orEmpty()
+        setType(ApngToolsScreen.Type.MergeApng((current + uris).distinct()))
         registerChanges()
     }
 
     fun removeMergeUriAt(index: Int) {
-        val current = (type as? Screen.ApngTools.Type.MergeApng)?.apngUris.orEmpty()
-        setType(Screen.ApngTools.Type.MergeApng(current.toMutableList().apply { removeAt(index) }))
+        val current = (type as? ApngToolsScreen.Type.MergeApng)?.apngUris.orEmpty()
+        setType(ApngToolsScreen.Type.MergeApng(current.toMutableList().apply { removeAt(index) }))
         registerChanges()
     }
 
@@ -589,7 +590,7 @@ class ApngToolsComponent @AssistedInject internal constructor(
     }
 
     fun getFilenameSelectionData(): FilenameSelectionData? = when (val type = type) {
-        is Screen.ApngTools.Type.ApngToImage -> imageFormat
+        is ApngToolsScreen.Type.ApngToImage -> imageFormat
             .takeIf {
                 imageFrames.getFramePositions(convertedImageUris.size).size == 1
             }
@@ -600,22 +601,22 @@ class ApngToolsComponent @AssistedInject internal constructor(
                 )
             }
 
-        is Screen.ApngTools.Type.ApngToJxl -> FilenameSelectionData(
+        is ApngToolsScreen.Type.ApngToJxl -> FilenameSelectionData(
             mimeType = MimeType.Jxl,
             extension = "jxl"
         ).takeIf { type.apngUris?.size == 1 }
 
-        is Screen.ApngTools.Type.ApngToGif -> FilenameSelectionData(
+        is ApngToolsScreen.Type.ApngToGif -> FilenameSelectionData(
             mimeType = MimeType.Gif,
             extension = "gif"
         ).takeIf { type.apngUris?.size == 1 }
 
-        is Screen.ApngTools.Type.ApngToWebp -> FilenameSelectionData(
+        is ApngToolsScreen.Type.ApngToWebp -> FilenameSelectionData(
             mimeType = MimeType.Webp,
             extension = "webp"
         ).takeIf { type.apngUris?.size == 1 }
 
-        is Screen.ApngTools.Type.MergeApng -> FilenameSelectionData(
+        is ApngToolsScreen.Type.MergeApng -> FilenameSelectionData(
             mimeType = MimeType.Apng,
             extension = "png"
         )
@@ -673,13 +674,13 @@ class ApngToolsComponent @AssistedInject internal constructor(
             _left.value = 1
             _done.value = 0
             when (val type = _type.value) {
-                is Screen.ApngTools.Type.ApngToImage -> {
+                is ApngToolsScreen.Type.ApngToImage -> {
                     _left.value = -1
                     val uris = imageFrames.selectFrom(convertedImageUris)
                     onComplete(uris.map { it.toUri() })
                 }
 
-                is Screen.ApngTools.Type.ImageToApng -> {
+                is ApngToolsScreen.Type.ImageToApng -> {
                     _left.value = type.imageUris?.size ?: -1
                     type.imageUris?.map { it.toString() }?.let { list ->
                         apngConverter.createApngFromImageUris(
@@ -699,7 +700,7 @@ class ApngToolsComponent @AssistedInject internal constructor(
                     }
                 }
 
-                is Screen.ApngTools.Type.ApngToJxl -> {
+                is ApngToolsScreen.Type.ApngToJxl -> {
                     val results = mutableListOf<String?>()
                     val apngUris = type.apngUris?.map {
                         it.toString()
@@ -726,7 +727,7 @@ class ApngToolsComponent @AssistedInject internal constructor(
                     onComplete(results.mapNotNull { it?.toUri() })
                 }
 
-                is Screen.ApngTools.Type.ApngToGif -> {
+                is ApngToolsScreen.Type.ApngToGif -> {
                     val results = mutableListOf<String?>()
                     val apngUris = type.apngUris?.map(Uri::toString).orEmpty()
 
@@ -748,7 +749,7 @@ class ApngToolsComponent @AssistedInject internal constructor(
                     onComplete(results.mapNotNull { it?.toUri() })
                 }
 
-                is Screen.ApngTools.Type.ApngToWebp -> {
+                is ApngToolsScreen.Type.ApngToWebp -> {
                     val results = mutableListOf<String?>()
                     val apngUris = type.apngUris?.map(Uri::toString).orEmpty()
 
@@ -770,7 +771,7 @@ class ApngToolsComponent @AssistedInject internal constructor(
                     onComplete(results.mapNotNull { it?.toUri() })
                 }
 
-                is Screen.ApngTools.Type.MergeApng -> {
+                is ApngToolsScreen.Type.MergeApng -> {
                     _left.value = type.apngUris.orEmpty().size
                     apngConverter.mergeApngs(
                         items = type.mergeItems(),
@@ -796,31 +797,31 @@ class ApngToolsComponent @AssistedInject internal constructor(
 
     val canSave: Boolean
         get() = when (val type = type) {
-            is Screen.ApngTools.Type.ApngToGif -> type.apngUris.orEmpty().isNotEmpty()
-            is Screen.ApngTools.Type.ApngToJxl -> type.apngUris.orEmpty().isNotEmpty()
-            is Screen.ApngTools.Type.ApngToWebp -> type.apngUris.orEmpty().isNotEmpty()
-            is Screen.ApngTools.Type.MergeApng -> type.apngUris.orEmpty().size >= mergeParams.minClipCount
-            is Screen.ApngTools.Type.ImageToApng -> type.imageUris.orEmpty().isNotEmpty()
-            is Screen.ApngTools.Type.ApngToImage -> (imageFrames == ImageFrames.All)
+            is ApngToolsScreen.Type.ApngToGif -> type.apngUris.orEmpty().isNotEmpty()
+            is ApngToolsScreen.Type.ApngToJxl -> type.apngUris.orEmpty().isNotEmpty()
+            is ApngToolsScreen.Type.ApngToWebp -> type.apngUris.orEmpty().isNotEmpty()
+            is ApngToolsScreen.Type.MergeApng -> type.apngUris.orEmpty().size >= mergeParams.minClipCount
+            is ApngToolsScreen.Type.ImageToApng -> type.imageUris.orEmpty().isNotEmpty()
+            is ApngToolsScreen.Type.ApngToImage -> (imageFrames == ImageFrames.All)
                 .or((imageFrames as? ImageFrames.ManualSelection)?.framePositions?.isNotEmpty() == true)
 
             null -> false
         }
 
-    private fun Screen.ApngTools.Type.MergeApng.mergeItems(): List<AnimationMergeItem> =
+    private fun ApngToolsScreen.Type.MergeApng.mergeItems(): List<AnimationMergeItem> =
         apngUris.orEmpty().map(::mergeItem)
 
     private fun mergedApngFilename(): String = "Merged_APNG_${timestamp()}.png"
 
-    override fun assistantScreen() =
-        Screen.ApngTools(type).assistantScreen(
+    override fun assistantContext() =
+        ApngToolsScreen(type).assistantContext(
             when (val type = type) {
-                is Screen.ApngTools.Type.ApngToImage -> listOfNotNull(type.apngUri)
-                is Screen.ApngTools.Type.ImageToApng -> type.imageUris.orEmpty()
-                is Screen.ApngTools.Type.ApngToJxl -> type.apngUris.orEmpty()
-                is Screen.ApngTools.Type.ApngToGif -> type.apngUris.orEmpty()
-                is Screen.ApngTools.Type.ApngToWebp -> type.apngUris.orEmpty()
-                is Screen.ApngTools.Type.MergeApng -> type.apngUris.orEmpty()
+                is ApngToolsScreen.Type.ApngToImage -> listOfNotNull(type.apngUri)
+                is ApngToolsScreen.Type.ImageToApng -> type.imageUris.orEmpty()
+                is ApngToolsScreen.Type.ApngToJxl -> type.apngUris.orEmpty()
+                is ApngToolsScreen.Type.ApngToGif -> type.apngUris.orEmpty()
+                is ApngToolsScreen.Type.ApngToWebp -> type.apngUris.orEmpty()
+                is ApngToolsScreen.Type.MergeApng -> type.apngUris.orEmpty()
                 null -> emptyList()
             },
             "mode" to type?.title?.let(appContext::getString),

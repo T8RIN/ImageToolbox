@@ -48,6 +48,7 @@ import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.feature.wallpapers_export.domain.WallpapersProvider
 import com.t8rin.imagetoolbox.feature.wallpapers_export.domain.model.WallpapersResult
 import com.t8rin.imagetoolbox.feature.wallpapers_export.presentation.WallpapersExportContent
+import com.t8rin.imagetoolbox.feature.wallpapers_export.presentation.WallpapersExportScreen
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.Job
@@ -64,7 +65,7 @@ class WallpapersExportComponent @AssistedInject internal constructor(
     dispatchersHolder: DispatchersHolder
 ) : BaseComponent(dispatchersHolder, componentContext), ScreenComponent {
 
-    override val screen get() = Screen.WallpapersExport
+    override val screen get() = WallpapersExportScreen
 
     private val _imageFormat = mutableStateOf<ImageFormat>(ImageFormat.Png.Lossless)
     val imageFormat by _imageFormat

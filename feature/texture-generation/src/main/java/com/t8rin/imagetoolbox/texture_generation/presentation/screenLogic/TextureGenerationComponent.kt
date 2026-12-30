@@ -48,7 +48,7 @@ import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.helper.toCoil
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantScreen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantContext
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.texture_generation.domain.TextureFavoritesRepository
 import com.t8rin.imagetoolbox.texture_generation.domain.TextureGenerator
@@ -56,6 +56,7 @@ import com.t8rin.imagetoolbox.texture_generation.domain.model.TextureFilterType
 import com.t8rin.imagetoolbox.texture_generation.domain.model.TextureParams
 import com.t8rin.imagetoolbox.texture_generation.domain.model.withDefaultsFor
 import com.t8rin.imagetoolbox.texture_generation.presentation.TextureGenerationContent
+import com.t8rin.imagetoolbox.texture_generation.presentation.TextureGenerationScreen
 import com.t8rin.imagetoolbox.texture_generation.presentation.screenLogic.TextureGenerationComponent.HistorySnapshot
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
@@ -64,7 +65,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.stateIn
 
 class TextureGenerationComponent @AssistedInject internal constructor(
-    @Assisted override val screen: Screen.TextureGeneration,
+    @Assisted override val screen: TextureGenerationScreen,
     @Assisted componentContext: ComponentContext,
     @Assisted val onGoBack: () -> Unit,
     @Assisted val onNavigate: (Screen) -> Unit,
@@ -335,7 +336,7 @@ class TextureGenerationComponent @AssistedInject internal constructor(
         val backgroundColorForNoAlphaFormats: ColorModel = ColorModel(-0x1000000)
     )
 
-    override fun assistantScreen() = screen.assistantScreen(
+    override fun assistantContext() = screen.assistantContext(
         null,
         "imageFormat" to imageFormat.title,
         "quality" to quality.qualityValue,

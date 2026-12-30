@@ -31,15 +31,15 @@ import com.t8rin.imagetoolbox.core.domain.image.ImageGetter
 import com.t8rin.imagetoolbox.core.domain.utils.runSuspendCatching
 import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
 import com.t8rin.imagetoolbox.feature.pick_color.presentation.PickColorFromImageContent
+import com.t8rin.imagetoolbox.feature.pick_color.presentation.PickColorFromImageScreen
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 
 class PickColorFromImageComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted override val screen: Screen.PickColorFromImage,
+    @Assisted override val screen: PickColorFromImageScreen,
     @Assisted val onGoBack: () -> Unit,
     private val imageGetter: ImageGetter<Bitmap>,
     dispatchersHolder: DispatchersHolder

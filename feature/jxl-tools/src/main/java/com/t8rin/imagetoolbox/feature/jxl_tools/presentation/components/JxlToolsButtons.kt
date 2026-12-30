@@ -32,11 +32,11 @@ import androidx.compose.ui.unit.dp
 import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
 import com.t8rin.imagetoolbox.core.ui.utils.content_pickers.ImagePicker
 import com.t8rin.imagetoolbox.core.ui.utils.content_pickers.Picker
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.widget.buttons.BottomButtonsBlock
 import com.t8rin.imagetoolbox.core.ui.widget.dialogs.OneTimeImagePickingDialog
 import com.t8rin.imagetoolbox.core.ui.widget.dialogs.OneTimeSaveLocationSelectionDialog
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedChip
+import com.t8rin.imagetoolbox.feature.jxl_tools.presentation.JxlToolsScreen
 import com.t8rin.imagetoolbox.feature.jxl_tools.presentation.screenLogic.JxlToolsComponent
 
 @Composable
@@ -48,14 +48,14 @@ internal fun JxlToolsButtons(
 ) {
     val settingsState = LocalSettingsState.current
     val uris = when (val type = component.type) {
-        is Screen.JxlTools.Type.JpegToJxl -> type.jpegImageUris
-        is Screen.JxlTools.Type.JxlToJpeg -> type.jxlImageUris
-        is Screen.JxlTools.Type.ImageToJxl -> type.imageUris
-        is Screen.JxlTools.Type.JxlToImage -> listOfNotNull(type.jxlUri)
-        is Screen.JxlTools.Type.JxlToGif -> type.jxlUris
-        is Screen.JxlTools.Type.JxlToApng -> type.jxlUris
-        is Screen.JxlTools.Type.JxlToWebp -> type.jxlUris
-        is Screen.JxlTools.Type.MergeJxl -> type.jxlUris
+        is JxlToolsScreen.Type.JpegToJxl -> type.jpegImageUris
+        is JxlToolsScreen.Type.JxlToJpeg -> type.jxlImageUris
+        is JxlToolsScreen.Type.ImageToJxl -> type.imageUris
+        is JxlToolsScreen.Type.JxlToImage -> listOfNotNull(type.jxlUri)
+        is JxlToolsScreen.Type.JxlToGif -> type.jxlUris
+        is JxlToolsScreen.Type.JxlToApng -> type.jxlUris
+        is JxlToolsScreen.Type.JxlToWebp -> type.jxlUris
+        is JxlToolsScreen.Type.MergeJxl -> type.jxlUris
         null -> null
     } ?: emptyList()
     val filenameSelectionData = remember(component.type) {
@@ -89,7 +89,7 @@ internal fun JxlToolsButtons(
         isPrimaryButtonEnabled = !isOverwriteBlocked,
         onDisabledPrimaryButtonClick = ::showOverwriteFormatWarning,
         actions = {
-            if (component.type is Screen.JxlTools.Type.JxlToImage) {
+            if (component.type is JxlToolsScreen.Type.JxlToImage) {
                 actions()
             } else {
                 EnhancedChip(
@@ -103,7 +103,7 @@ internal fun JxlToolsButtons(
             }
         },
         showNullDataButtonAsContainer = true,
-        onSecondaryButtonLongClick = if (component.type is Screen.JxlTools.Type.ImageToJxl || component.type == null) {
+        onSecondaryButtonLongClick = if (component.type is JxlToolsScreen.Type.ImageToJxl || component.type == null) {
             {
                 showOneTimeImagePickingDialog = true
             }
@@ -114,7 +114,7 @@ internal fun JxlToolsButtons(
         onDismiss = { showFolderSelectionDialog = false },
         onSaveRequest = save,
         filenameSelectionData = filenameSelectionData,
-        hasOriginalUri = component.type !is Screen.JxlTools.Type.ImageToJxl
+        hasOriginalUri = component.type !is JxlToolsScreen.Type.ImageToJxl
     )
     OneTimeImagePickingDialog(
         onDismiss = { showOneTimeImagePickingDialog = false },

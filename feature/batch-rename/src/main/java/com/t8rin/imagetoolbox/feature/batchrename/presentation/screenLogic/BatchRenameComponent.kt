@@ -35,9 +35,8 @@ import com.t8rin.imagetoolbox.core.resources.icons.Save
 import com.t8rin.imagetoolbox.core.settings.domain.SettingsProvider
 import com.t8rin.imagetoolbox.core.ui.utils.BaseHistoryComponent
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantScreen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantContext
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.feature.batchrename.domain.RenameManager
 import com.t8rin.imagetoolbox.feature.batchrename.domain.helper.FilenamePatternResolver
@@ -49,6 +48,7 @@ import com.t8rin.imagetoolbox.feature.batchrename.domain.model.RenameResult
 import com.t8rin.imagetoolbox.feature.batchrename.domain.model.RenameTarget
 import com.t8rin.imagetoolbox.feature.batchrename.domain.model.RenameValidationError
 import com.t8rin.imagetoolbox.feature.batchrename.presentation.BatchRenameContent
+import com.t8rin.imagetoolbox.feature.batchrename.presentation.BatchRenameScreen
 import com.t8rin.imagetoolbox.feature.batchrename.presentation.components.RenamePreview
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
@@ -62,7 +62,7 @@ import kotlinx.coroutines.isActive
 
 class BatchRenameComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted override val screen: Screen.BatchRename,
+    @Assisted override val screen: BatchRenameScreen,
     @Assisted val onGoBack: () -> Unit,
     private val manager: RenameManager,
     settingsProvider: SettingsProvider,
@@ -322,7 +322,7 @@ class BatchRenameComponent @AssistedInject internal constructor(
         val manualDate: Long
     )
 
-    override fun assistantScreen() = screen.assistantScreen(
+    override fun assistantContext() = screen.assistantContext(
         files.map { it.uri.toUri() },
         "dateSource" to dateSource
     )

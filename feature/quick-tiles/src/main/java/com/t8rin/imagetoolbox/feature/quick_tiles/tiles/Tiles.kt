@@ -17,11 +17,16 @@
 
 package com.t8rin.imagetoolbox.feature.quick_tiles.tiles
 
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
+import com.t8rin.imagetoolbox.feature.document_scanner.presentation.DocumentScannerScreen
+import com.t8rin.imagetoolbox.feature.palette_tools.presentation.PaletteToolsScreen
+import com.t8rin.imagetoolbox.feature.pick_color.presentation.PickColorFromImageScreen
 import com.t8rin.imagetoolbox.feature.quick_tiles.tiles.TileAction.OpenApp
 import com.t8rin.imagetoolbox.feature.quick_tiles.tiles.TileAction.OpenScreen
 import com.t8rin.imagetoolbox.feature.quick_tiles.tiles.TileAction.Screenshot
 import com.t8rin.imagetoolbox.feature.quick_tiles.tiles.TileAction.ScreenshotAndOpenScreen
+import com.t8rin.imagetoolbox.feature.recognize.text.presentation.RecognizeTextScreen
+import com.t8rin.imagetoolbox.feature.resize_convert.presentation.ResizeAndConvertScreen
+import com.t8rin.imagetoolbox.feature.scan_qr_code.presentation.ScanQrCodeScreen
 
 class ImageToolboxTile : QuickTile(
     tileAction = OpenApp
@@ -36,25 +41,25 @@ class EditScreenshotTile : QuickTile(
 )
 
 class GeneratePaletteTile : QuickTile(
-    tileAction = ScreenshotAndOpenScreen(Screen.PaletteTools())
+    tileAction = ScreenshotAndOpenScreen(PaletteToolsScreen())
 )
 
 class ColorPickerTile : QuickTile(
-    tileAction = ScreenshotAndOpenScreen(Screen.PickColorFromImage())
+    tileAction = ScreenshotAndOpenScreen(PickColorFromImageScreen())
 )
 
 class QrTile : QuickTile(
-    tileAction = OpenScreen(Screen.ScanQrCode())
+    tileAction = OpenScreen(ScanQrCodeScreen())
 )
 
 class DocumentScannerTile : QuickTile(
-    tileAction = OpenScreen(Screen.DocumentScanner)
+    tileAction = OpenScreen(DocumentScannerScreen)
 )
 
 class TextRecognitionTile : QuickTile(
-    tileAction = OpenScreen(Screen.RecognizeText())
+    tileAction = OpenScreen(RecognizeTextScreen())
 )
 
 class ResizeAndConvertTile : QuickTile(
-    tileAction = OpenScreen(Screen.ResizeAndConvert())
+    tileAction = OpenScreen(ResizeAndConvertScreen())
 )

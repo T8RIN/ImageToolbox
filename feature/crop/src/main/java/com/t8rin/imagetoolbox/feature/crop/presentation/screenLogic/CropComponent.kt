@@ -51,9 +51,10 @@ import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.helper.ImageUtils.safeAspectRatio
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantScreen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantContext
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.feature.crop.presentation.CropContent
+import com.t8rin.imagetoolbox.feature.crop.presentation.CropScreen
 import com.t8rin.imagetoolbox.feature.crop.presentation.components.CropType
 import com.t8rin.imagetoolbox.feature.crop.presentation.components.CropperState
 import com.t8rin.imagetoolbox.feature.crop.presentation.screenLogic.CropComponent.CropHistorySnapshot
@@ -64,7 +65,7 @@ import kotlinx.coroutines.Job
 
 class CropComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted override val screen: Screen.Crop,
+    @Assisted override val screen: CropScreen,
     @Assisted val onGoBack: () -> Unit,
     @Assisted val onNavigate: (Screen) -> Unit,
     private val fileController: FileController,
@@ -425,7 +426,7 @@ class CropComponent @AssistedInject internal constructor(
         val cropType: CropType
     )
 
-    override fun assistantScreen() = screen.assistantScreen(
+    override fun assistantContext() = screen.assistantContext(
         listOfNotNull(currentUri),
         "imageFormat" to imageFormat.title,
         "rotation" to rotationState.floatValue,
