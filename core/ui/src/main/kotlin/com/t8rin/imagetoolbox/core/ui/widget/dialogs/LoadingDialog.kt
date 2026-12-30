@@ -64,6 +64,8 @@ import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.StadiaController
 import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
 import com.t8rin.imagetoolbox.core.ui.utils.helper.isPortraitOrientationAsState
+import com.t8rin.imagetoolbox.core.ui.utils.helper.rememberPrevious
+import com.t8rin.imagetoolbox.core.ui.widget.enhanced.AnimatedLoadingIndicator
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.BasicEnhancedAlertDialog
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedButton
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedIconButton
@@ -120,33 +122,22 @@ fun LoadingDialog(
     isForSaving: Boolean = true,
     additionalContent: @Composable (Dp) -> Unit = {}
 ) {
-    val progress = progress()
-
     LoadingDialogContent(
         visible = visible,
         onCancelLoading = onCancelLoading,
         canCancel = canCancel,
         isForSaving = isForSaving
     ) {
-        AnimatedContent(
-            targetState = switchToIndicator || progress == 1f && visible && isLayoutSwappable,
-            modifier = Modifier.fillMaxSize()
-        ) { isIndicator ->
-            Box(
-                modifier = Modifier.fillMaxSize(),
-                contentAlignment = Alignment.Center
-            ) {
-                if (isIndicator) {
-                    EnhancedLoadingIndicator(modifier = Modifier.size(108.dp))
-                } else {
-                    EnhancedLoadingIndicator(
-                        progress = progress,
-                        loaderSize = loaderSize,
-                        additionalContent = additionalContent
-                    )
-                }
-            }
-        }
+        val progress = progress()
+        val showIndicator = switchToIndicator || progress == 1f && isLayoutSwappable
+        val previousIndicator = rememberPrevious(showIndicator) { _, _ -> visible }
+
+        AnimatedLoadingIndicator(
+            progress = progress,
+            loaderSize = loaderSize,
+            indeterminate = if (visible) showIndicator else previousIndicator == true,
+            additionalContent = additionalContent
+        )
     }
 }
 
@@ -199,6 +190,7 @@ private fun LoadingDialogContent(
             )
             LoadingGameContent(
                 loading = visible,
+                showReturn = remember(visible) { !visible && showGameAfterLoading },
                 showGame = gameVisible,
                 onShowGameChange = {
                     if (it) showGame = true else closeGame()
@@ -229,6 +221,7 @@ private fun LoadingDialogContent(
 @Composable
 private fun LoadingGameContent(
     loading: Boolean,
+    showReturn: Boolean,
     showGame: Boolean,
     onShowGameChange: (Boolean) -> Unit,
     onPlayingChanged: (Boolean) -> Unit,
@@ -273,7 +266,7 @@ private fun LoadingGameContent(
             maxItemsInEachRow = if (isPortrait) 1 else 2
         ) {
             AnimatedContent(
-                targetState = loading,
+                targetState = !showReturn,
                 modifier = Modifier.width(indicatorSize),
                 contentAlignment = Alignment.Center,
                 transitionSpec = { fadeIn() togetherWith fadeOut() }

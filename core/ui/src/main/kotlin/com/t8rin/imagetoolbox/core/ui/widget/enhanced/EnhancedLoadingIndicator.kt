@@ -19,11 +19,15 @@
 
 package com.t8rin.imagetoolbox.core.ui.widget.enhanced
 
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.BoxScope
@@ -84,28 +88,62 @@ fun BoxScope.EnhancedLoadingIndicator(
     EnhancedLoadingIndicatorContainer(
         modifier = Modifier
             .size(108.dp)
-            .align(Alignment.Center),
-        content = {
-            BoxWithConstraints(
-                modifier = Modifier.size(loaderSize),
-                contentAlignment = Alignment.Center
-            ) {
-                EnhancedCircularProgressIndicator(
-                    modifier = Modifier.size(this.maxWidth),
-                    color = MaterialTheme.colorScheme.secondary.copy(0.3f),
-                    trackColor = MaterialTheme.colorScheme.surfaceContainer
-                )
-                val progressAnimated = animateFloatAsState(targetValue = progress)
-                EnhancedCircularProgressIndicator(
-                    modifier = Modifier.size(maxWidth),
-                    progress = { progressAnimated.value },
-                    color = MaterialTheme.colorScheme.primary,
-                    trackColor = Color.Transparent
-                )
-                additionalContent(maxWidth)
+            .align(Alignment.Center)
+    ) {
+        LoadingProgress(progress, loaderSize, additionalContent)
+    }
+}
+
+@Composable
+internal fun BoxScope.AnimatedLoadingIndicator(
+    progress: Float,
+    loaderSize: Dp,
+    indeterminate: Boolean,
+    additionalContent: @Composable (Dp) -> Unit
+) {
+    EnhancedLoadingIndicatorContainer(
+        modifier = Modifier
+            .size(108.dp)
+            .align(Alignment.Center)
+    ) {
+        AnimatedContent(
+            targetState = indeterminate,
+            contentAlignment = Alignment.Center,
+            transitionSpec = { fadeIn() togetherWith fadeOut() }
+        ) { isIndicator ->
+            if (isIndicator) {
+                LoadingIndicator(modifier = Modifier.size(minHeight / 1.2f))
+            } else {
+                LoadingProgress(progress, loaderSize, additionalContent)
             }
         }
-    )
+    }
+}
+
+@Composable
+private fun LoadingProgress(
+    progress: Float,
+    loaderSize: Dp,
+    additionalContent: @Composable (Dp) -> Unit
+) {
+    BoxWithConstraints(
+        modifier = Modifier.size(loaderSize),
+        contentAlignment = Alignment.Center
+    ) {
+        EnhancedCircularProgressIndicator(
+            modifier = Modifier.size(this.maxWidth),
+            color = MaterialTheme.colorScheme.secondary.copy(0.3f),
+            trackColor = MaterialTheme.colorScheme.surfaceContainer
+        )
+        val progressAnimated = animateFloatAsState(targetValue = progress)
+        EnhancedCircularProgressIndicator(
+            modifier = Modifier.size(maxWidth),
+            progress = { progressAnimated.value },
+            color = MaterialTheme.colorScheme.primary,
+            trackColor = Color.Transparent
+        )
+        additionalContent(maxWidth)
+    }
 }
 
 @Composable
