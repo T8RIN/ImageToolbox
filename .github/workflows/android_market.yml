@@ -28,7 +28,7 @@ jobs:
       - name: Install NDK
         run: |
           ndk=$(awk -F'"' '/^ndk = / {print $2}' gradle/libs.versions.toml)
-          sdkmanager "ndk;$ndk"
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;$ndk"
 
       - name: Install 7-Zip if missing
         run: |
