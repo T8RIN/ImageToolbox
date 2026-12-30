@@ -48,6 +48,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -77,11 +78,9 @@ import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedIconButton
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.enhancedFlingBehavior
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.hapticsClickable
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.longPress
-import com.t8rin.imagetoolbox.core.ui.widget.enhanced.press
 import com.t8rin.imagetoolbox.core.ui.widget.image.ImagePager
 import com.t8rin.imagetoolbox.core.ui.widget.image.Picture
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
-import com.t8rin.imagetoolbox.core.ui.widget.modifier.animateContentSizeNoClip
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.animateShape
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.container
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.fadingEdges
@@ -91,7 +90,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import sh.calvin.reorderable.ReorderableItem
-import sh.calvin.reorderable.rememberReorderableLazyListState
 
 @Composable
 fun ImageReorderCarousel(
@@ -103,7 +101,8 @@ fun ImageReorderCarousel(
     onNeedToRemoveImageAt: (Int) -> Unit,
     onNavigate: (Screen) -> Unit,
     title: String = stringResource(R.string.images_order),
-    minimumImageCount: Int = 2
+    minimumImageCount: Int = 2,
+    onImageClick: ((Int) -> Unit)? = null
 ) {
     val data = remember { mutableStateOf(images.orEmpty().withReorderKeys()) }
 
@@ -111,20 +110,28 @@ fun ImageReorderCarousel(
     val haptics = LocalHapticFeedback.current
     val listState = rememberLazyListState()
     val scope = rememberCoroutineScope()
-    val state = rememberReorderableLazyListState(
-        lazyListState = listState,
-        onMove = { from, to ->
-            haptics.press()
-            data.value = data.value.toMutableList().apply {
-                add(to.index, removeAt(from.index))
-            }
-        }
+    val reorderScroll = rememberReorderScroll(listState)
+    val state = rememberReorderableRowState(
+        listState = listState,
+        reorderScroll = reorderScroll,
+        order = data,
+        key = ReorderableUri::key
     )
+    val finishReorder by rememberUpdatedState { key: String ->
+        if (reorderScroll.finish(key)) {
+            val updated = data.value.map(ReorderableUri::uri)
+            if (updated != images) onReorder(updated)
+        } else {
+            data.value = images.orEmpty().withReorderKeys(data.value)
+        }
+    }
 
     LaunchedEffect(images) {
-        if (data.value.map(ReorderableUri::uri) != images.orEmpty()) {
-            data.value = images.orEmpty().withReorderKeys(data.value)
-            listState.animateScrollToItem(data.value.lastIndex.coerceAtLeast(0))
+        val updated = images.orEmpty()
+        if (data.value.map(ReorderableUri::uri) != updated) {
+            val added = updated.size > data.value.size
+            data.value = updated.withReorderKeys(data.value)
+            if (added) listState.animateScrollToItem(updated.lastIndex)
         }
     }
 
@@ -184,13 +191,13 @@ fun ImageReorderCarousel(
                 }
             )
         }
-        Box {
-            val showButton = (images?.size ?: 0) > minimumImageCount && !state.isAnyItemDragging
+        Box(Modifier.consumeReorderGestures(state)) {
+            val dragging = state.isAnyItemDragging
+            val showButton = data.value.size > minimumImageCount && !dragging
             LazyRow(
                 state = listState,
-                modifier = Modifier
-                    .fadingEdges(scrollableState = listState)
-                    .animateContentSizeNoClip(),
+                userScrollEnabled = !dragging,
+                modifier = Modifier.fadingEdges(scrollableState = listState),
                 contentPadding = PaddingValues(12.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 flingBehavior = enhancedFlingBehavior()
@@ -216,6 +223,12 @@ fun ImageReorderCarousel(
                             Box(
                                 modifier = Modifier
                                     .size(120.dp)
+                                    .draggableHandle(
+                                        enabled = data.value.size > 1,
+                                        dragGestureDetector = reorderScroll.detector(item.key),
+                                        onDragStarted = { haptics.longPress() },
+                                        onDragStopped = { finishReorder(item.key) }
+                                    )
                                     .scale(
                                         animateFloatAsState(
                                             if (isDragging) 1.05f
@@ -227,15 +240,10 @@ fun ImageReorderCarousel(
                                         color = Color.Transparent,
                                         resultPadding = 0.dp
                                     )
-                                    .hapticsClickable { previewUri = uri }
-                                    .longPressDraggableHandle(
-                                        onDragStarted = {
-                                            haptics.longPress()
-                                        },
-                                        onDragStopped = {
-                                            onReorder(data.value.map(ReorderableUri::uri))
-                                        }
-                                    )
+                                    .hapticsClickable {
+                                        if (onImageClick == null) previewUri = uri
+                                        else onImageClick(index)
+                                    }
                             ) {
                                 Picture(
                                     model = uri,
@@ -263,8 +271,14 @@ fun ImageReorderCarousel(
                             }
                             BoxAnimatedVisibility(
                                 visible = showButton,
-                                enter = expandVertically(tween(300)) + fadeIn(),
-                                exit = shrinkVertically(tween(300)) + fadeOut(),
+                                enter = expandVertically(
+                                    animationSpec = tween(300),
+                                    expandFrom = Alignment.Top
+                                ) + fadeIn(tween(300)),
+                                exit = shrinkVertically(
+                                    animationSpec = tween(300),
+                                    shrinkTowards = Alignment.Top
+                                ) + fadeOut(tween(300)),
                                 modifier = Modifier.width(120.dp)
                             ) {
                                 Row(
@@ -277,6 +291,7 @@ fun ImageReorderCarousel(
                                     EnhancedButton(
                                         contentPadding = PaddingValues(),
                                         onClick = { onNeedToRemoveImageAt(index) },
+                                        enabled = showButton,
                                         containerColor = MaterialTheme.colorScheme.errorContainer.copy(
                                             0.5f
                                         ),
@@ -296,6 +311,7 @@ fun ImageReorderCarousel(
                                             EnhancedButton(
                                                 contentPadding = PaddingValues(),
                                                 onClick = onClick,
+                                                enabled = showButton,
                                                 containerColor = MaterialTheme
                                                     .colorScheme.secondaryContainer.copy(0.4f),
                                                 contentColor = MaterialTheme
@@ -345,7 +361,7 @@ fun ImageReorderCarousel(
         }
     }
 
-    if (!LocalInspectionMode.current) {
+    if (!LocalInspectionMode.current && onImageClick == null) {
         ImagePager(
             visible = previewUri != null,
             selectedUri = previewUri,

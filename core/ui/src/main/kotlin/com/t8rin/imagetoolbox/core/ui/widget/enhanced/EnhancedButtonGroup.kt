@@ -305,7 +305,8 @@ fun EnhancedButtonGroup(
     activeButtonColor: Color = MaterialTheme.colorScheme.secondary,
     isScrollable: Boolean = true,
     contentPadding: PaddingValues = DefaultContentPadding,
-    buttonContentPadding: PaddingValues = ButtonDefaults.contentPaddingFor(ButtonDefaults.MinHeight)
+    buttonContentPadding: PaddingValues = ButtonDefaults.contentPaddingFor(ButtonDefaults.MinHeight),
+    outerCornerSize: CornerSize = CornerFull
 ) {
     val settingsState = LocalSettingsState.current
     val scrollAnchor = rememberScrollAnchor()
@@ -396,8 +397,8 @@ fun EnhancedButtonGroup(
                                 shapes = when (index) {
                                     0 -> ButtonGroupDefaults.connectedLeadingButtonShapes(
                                         shape = AutoCornersShape(
-                                            topStart = CornerFull,
-                                            bottomStart = CornerFull,
+                                            topStart = outerCornerSize,
+                                            bottomStart = outerCornerSize,
                                             topEnd = CornerValueSmall,
                                             bottomEnd = CornerValueSmall,
                                         ),
@@ -407,8 +408,8 @@ fun EnhancedButtonGroup(
 
                                     itemCount - 1 -> ButtonGroupDefaults.connectedTrailingButtonShapes(
                                         shape = AutoCornersShape(
-                                            topEnd = CornerFull,
-                                            bottomEnd = CornerFull,
+                                            topEnd = outerCornerSize,
+                                            bottomEnd = outerCornerSize,
                                             topStart = CornerValueSmall,
                                             bottomStart = CornerValueSmall,
                                         ),

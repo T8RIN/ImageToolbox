@@ -33,6 +33,7 @@ androidxCore = "1.20.0"
 androidxDataStore = "1.3.0"
 androidxDocumentFile = "1.1.0"
 androidxFragmentCompose = "1.9.2"
+androidxGlance = "1.2.0"
 androidxGraphicsPath = "1.1.0"
 androidxLifecycle = "2.11.1"
 androidxPalette = "1.1.0"
@@ -170,6 +171,7 @@ androidx-palette = { module = "androidx.palette:palette", version.ref = "android
 androidx-pdf-viewer-fragment = { module = "androidx.pdf:pdf-viewer-fragment", version.ref = "androidxPdf" }
 androidx-splashscreen = { module = "androidx.core:core-splashscreen", version.ref = "androidxSplashScreen" }
 androidx-vectordrawable-animated = { module = "androidx.vectordrawable:vectordrawable-animated", version.ref = "androidxVectorDrawableAnimated" }
+androidx-glance-appwidget = { module = "androidx.glance:glance-appwidget", version.ref = "androidxGlance" }
 androidx-work-runtime = { module = "androidx.work:work-runtime", version.ref = "androidxWork" }
 
 androidx-compose-animation = { module = "androidx.compose.animation:animation", version.ref = "androidxCompose" }

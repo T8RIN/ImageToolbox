@@ -20,17 +20,71 @@ package com.t8rin.imagetoolbox.core.ui.widget.controls
 import androidx.compose.foundation.MutatePriority
 import androidx.compose.foundation.gestures.ScrollScope
 import androidx.compose.foundation.gestures.ScrollableState
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalHapticFeedback
+import com.t8rin.imagetoolbox.core.ui.widget.enhanced.press
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import sh.calvin.reorderable.DragGestureDetector
+import sh.calvin.reorderable.ReorderableLazyListState
+import sh.calvin.reorderable.rememberReorderableLazyListState
+import sh.calvin.reorderable.rememberScroller
+
+@Composable
+fun <T> rememberReorderableRowState(
+    listState: LazyListState,
+    reorderScroll: ReorderScroll,
+    order: MutableState<List<T>>,
+    key: (T) -> Any
+): ReorderableLazyListState {
+    val haptics = LocalHapticFeedback.current
+    val state = rememberReorderableLazyListState(
+        lazyListState = listState,
+        scroller = rememberScroller(
+            scrollableState = reorderScroll,
+            pixelAmountProvider = { listState.layoutInfo.viewportSize.width * 0.05f }
+        ),
+        onMove = { from, to ->
+            val items = order.value
+            val fromIndex = items.indexOfFirst { key(it) == from.key }
+            val toIndex = items.indexOfFirst { key(it) == to.key }
+            if (fromIndex >= 0 && toIndex >= 0 && fromIndex != toIndex) {
+                order.value = items.toMutableList().apply {
+                    add(toIndex, removeAt(fromIndex))
+                }
+                haptics.press()
+            }
+        }
+    )
+    reorderScroll.LockWhileDragging(state.isAnyItemDragging)
+    return state
+}
+
+fun Modifier.consumeReorderGestures(
+    state: ReorderableLazyListState
+) = pointerInput(state) {
+    awaitEachGesture {
+        awaitFirstDown(requireUnconsumed = false)
+        var reordering = false
+        do {
+            val event = awaitPointerEvent()
+            reordering = reordering || state.isAnyItemDragging
+            if (reordering) event.changes.forEach { it.consume() }
+        } while (event.changes.any { it.pressed })
+    }
+}
 
 @Composable
 fun rememberReorderScroll(

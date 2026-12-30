@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+  ~ ImageToolbox is an image editor for android
+  ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  ~
+  ~ You should have received a copy of the Apache License
+  ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
+  -->
+
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <receiver
+            android:name=".presentation.components.glance.WidgetPinnedReceiver"
+            android:exported="false" />
+        <activity
+            android:name=".presentation.WidgetConfigurationActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
+        <receiver
+            android:name=".presentation.components.glance.receivers.SingleToolWidgetReceiver"
+            android:exported="false"
+            android:label="@string/widget_launcher">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/single_tool_widget" />
+        </receiver>
+        <receiver
+            android:name=".presentation.components.glance.receivers.SmallLauncherWidgetReceiver"
+            android:exported="false"
+            android:label="@string/widget_launcher">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/small_launcher_widget" />
+        </receiver>
+        <receiver
+            android:name=".presentation.components.glance.receivers.LauncherWidgetReceiver"
+            android:exported="false"
+            android:label="@string/widget_launcher">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/launcher_widget" />
+        </receiver>
+        <receiver
+            android:name=".presentation.components.glance.receivers.PhotoWidgetReceiver"
+            android:exported="false"
+            android:label="@string/widget_photo">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/photo_widget" />
+        </receiver>
+        <receiver
+            android:name=".presentation.components.glance.receivers.PhotoToolsWidgetReceiver"
+            android:exported="false"
+            android:label="@string/widget_photo_tools">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/photo_tools_widget" />
+        </receiver>
+        <receiver
+            android:name=".presentation.components.glance.receivers.PhotoGridWidgetReceiver"
+            android:exported="false"
+            android:label="@string/widget_photo_grid">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/photo_grid_widget" />
+        </receiver>
+        <receiver
+            android:name=".presentation.components.glance.receivers.SlideshowWidgetReceiver"
+            android:exported="false"
+            android:label="@string/widget_slideshow">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/slideshow_widget" />
+        </receiver>
+    </application>
+</manifest>

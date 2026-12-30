@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+  ~ ImageToolbox is an image editor for android
+  ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  ~
+  ~ You should have received a copy of the Apache License
+  ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
+  -->
+
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="40dp"
+    android:height="40dp"
+    android:viewportWidth="1000"
+    android:viewportHeight="1000">
+
+    <group
+        android:pivotX="500"
+        android:pivotY="500"
+        android:scaleX="0.88"
+        android:scaleY="0.88">
+        <path
+            android:fillColor="@color/widget_background"
+            android:pathData="M717,873C700,883 684,894 670,908C669,909 669,909 668,909C574,1000 426,1000 332,909C304,882 269,862 232,851C231,851 230,851 230,851C104,814 30,686 62,559C71,521 71,481 62,443C62,442 61,442 61,441C30,314 104,186 230,150C267,139 302,119 330,92C331,91 331,91 332,91C426,0 574,0 668,91C696,118 731,138 768,149C769,149 770,149 770,149C896,186 970,314 938,441C929,479 929,519 938,557C938,558 939,558 939,559C970,686 896,814 770,850C751,856 733,863 717,873Z" />
+        <group
+            android:scaleX="25"
+            android:scaleY="25"
+            android:translateX="200"
+            android:translateY="200">
+            <path
+                android:fillColor="@color/widget_icon"
+                android:pathData="M16.4286,5.5714h-5.7143H9.2128v2h1.5015h5.7143v5.7143v1.5015h2v-1.5015V7.5714C18.4286,6.4669,17.5331,5.5714,16.4286,5.5714Z" />
+            <path
+                android:fillColor="@color/widget_icon"
+                android:pathData="M20,16.4282h-0.5015h-2.8389v0.0004h-3.3743v-0.005H7.5714V5.5714H7.571V4.4164V3.9149c0,-0.5523,-0.4477,-1,-1,-1s-1,0.4477,-1,1v0.5015v1.155h-1.0695H4c-0.5523,0,-1,0.4477,-1,1s0.4477,1,1,1h0.5015h1.0699v0.5715v0.2162v1.7838v0.5664H5.571v5.7143c0,1.1046,0.8954,2,2,2h0.5171c0.0188,0.0004,0.0358,0.0051,0.0548,0.0051h6.9582h0.756h0.5719v0.6154v0.3693v0.1699v0.0764v0.2553c0,0.5523,0.4477,1,1,1s1,-0.4477,1,-1v-0.2553v-0.0764v-0.1699v-0.3693v-0.6154h0.0497v-0.0004h1.0198H20c0.5523,0,1,-0.4477,1,-1S20.5523,16.4282,20,16.4282Z" />
+        </group>
+    </group>
+</vector>

@@ -54,7 +54,8 @@ internal object MainHelp : HelpContributor {
             steps = listOf(
                 R.string.help_tip_tool_shortcuts_step_1,
                 R.string.help_tip_tool_shortcuts_step_2,
-                R.string.help_tip_tool_shortcuts_step_3
+                R.string.help_tip_tool_shortcuts_step_3,
+                R.string.help_tip_tool_shortcuts_step_4
             )
         )
     )

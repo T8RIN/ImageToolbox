@@ -108,6 +108,8 @@ import com.t8rin.imagetoolbox.core.ui.widget.text.TitleItem
 import com.t8rin.imagetoolbox.core.ui.widget.text.marquee
 import com.t8rin.imagetoolbox.feature.help.presentation.HelpScreen
 import com.t8rin.imagetoolbox.feature.settings.presentation.SettingsScreen
+import com.t8rin.imagetoolbox.feature.widgets.presentation.WidgetPickerSheet
+import com.t8rin.imagetoolbox.feature.widgets.presentation.canPinWidgets
 import kotlinx.coroutines.launch
 
 @Composable
@@ -167,34 +169,62 @@ private fun HelpTipsButton(onNavigate: (Screen) -> Unit) {
 @Composable
 private fun PinShortcutButton() {
     val context = LocalContext.current
+    val canPinShortcuts = context.canPinShortcuts()
+    val canPinWidgets = context.canPinWidgets()
 
-    if (context.canPinShortcuts()) {
+    if (!canPinShortcuts && !canPinWidgets) return
+
+    var showHomeScreenDialog by rememberSaveable {
+        mutableStateOf(false)
+    }
+    var activeSheet by rememberSaveable {
+        mutableStateOf<HomeScreenItem?>(null)
+    }
+
+    EnhancedIconButton(
+        onClick = {
+            when {
+                canPinWidgets && canPinShortcuts -> showHomeScreenDialog = true
+                canPinWidgets -> activeSheet = HomeScreenItem.Widget
+                else -> activeSheet = HomeScreenItem.Shortcut
+            }
+        },
+        forceMinimumInteractiveComponentSize = false
+    ) {
+        Icon(
+            imageVector = Icons.Outlined.MobileArrowUpRight,
+            contentDescription = null
+        )
+    }
+
+    if (canPinWidgets && canPinShortcuts) {
+        HomeScreenDialog(
+            visible = showHomeScreenDialog,
+            onDismiss = { showHomeScreenDialog = false },
+            onPick = { activeSheet = it }
+        )
+    }
+
+    if (canPinWidgets) {
+        WidgetPickerSheet(
+            visible = activeSheet == HomeScreenItem.Widget,
+            onDismiss = { activeSheet = if (it) HomeScreenItem.Widget else null }
+        )
+    }
+
+    if (canPinShortcuts) {
         val settingsState = LocalSettingsState.current
 
         val scope = rememberCoroutineScope()
 
-        var showShortcutAddingSheet by rememberSaveable {
-            mutableStateOf(false)
-        }
-        EnhancedIconButton(
-            onClick = {
-                showShortcutAddingSheet = true
-            },
-            forceMinimumInteractiveComponentSize = false
-        ) {
-            Icon(
-                imageVector = Icons.Outlined.MobileArrowUpRight,
-                contentDescription = null
-            )
-        }
         EnhancedModalBottomSheet(
-            visible = showShortcutAddingSheet,
-            onDismiss = { showShortcutAddingSheet = it },
+            visible = activeSheet == HomeScreenItem.Shortcut,
+            onDismiss = { activeSheet = if (it) HomeScreenItem.Shortcut else null },
             confirmButton = {
                 EnhancedButton(
                     containerColor = MaterialTheme.colorScheme.primaryContainer,
                     onClick = {
-                        showShortcutAddingSheet = false
+                        activeSheet = null
                     }
                 ) {
                     Text(stringResource(R.string.close))

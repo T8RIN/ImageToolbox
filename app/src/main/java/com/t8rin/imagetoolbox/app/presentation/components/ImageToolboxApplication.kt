@@ -40,7 +40,9 @@ import com.t8rin.imagetoolbox.core.ui.utils.ComposeApplication
 import com.t8rin.imagetoolbox.core.ui.widget.color_picker.ColorLibrary
 import com.t8rin.imagetoolbox.core.utils.initAppContext
 import com.t8rin.imagetoolbox.feature.media_picker.domain.GalleryIndexScheduler
+import com.t8rin.imagetoolbox.feature.widgets.presentation.components.glance.updateWidgetPreviews
 import dagger.hilt.android.HiltAndroidApp
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 
@@ -94,6 +96,7 @@ class ImageToolboxApplication : ComposeApplication() {
             initCollages()
             observeAppIcon()
             galleryIndexScheduler.start()
+            appScope.launch { updateWidgetPreviews() }
 
             isSetupCompleted = true
         }

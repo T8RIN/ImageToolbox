@@ -124,6 +124,10 @@ abstract class GenerateHelpResourcesTask : DefaultTask() {
                 "pick_color", "edit_screenshot", "screenshot", "qr_code", "document_scanner",
                 "recognize_text", "resize_and_convert", "generate_palette", "image_with_cropper",
                 "media_picker_selection_too_large",
+                "widget_launcher", "widget_photo", "widget_launcher_description", "widget_photo_description",
+                "widget_photo_tools", "widget_photo_tools_description",
+                "widget_photo_grid", "widget_photo_grid_description",
+                "widget_slideshow", "widget_slideshow_description",
                 // The separate benchmark APK looks these up through PackageManager.
                 "app_background", "app_background_photo", "app_theme_colors", "app_themes",
                 "app_theme_add", "app_theme_start_from_scratch", "close", "customization",

@@ -20,6 +20,7 @@ package com.t8rin.imagetoolbox.core.ui.widget.controls.selection
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.gestures.animateScrollBy
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
@@ -203,8 +204,19 @@ fun <T : Any> DataSelector(
                 val targetIndex = entries.indexOfFirst {
                     itemEqualityDelegate(value, it)
                 }.takeIf { it >= 0 } ?: 0
-                if (state.layoutInfo.visibleItemsInfo.all { it.index != targetIndex }) {
+                val layout = state.layoutInfo
+                val item = layout.visibleItemsInfo.find { it.index == targetIndex }
+                if (item == null) {
                     state.scrollToItem(targetIndex)
+                } else if (realSpanCount == 1) {
+                    val start = layout.viewportStartOffset + layout.beforeContentPadding
+                    val end = layout.viewportEndOffset - layout.afterContentPadding
+                    val left = item.offset.x
+                    val right = left + item.size.width
+                    when {
+                        left < start -> state.animateScrollBy((left - start).toFloat())
+                        right > end -> state.animateScrollBy((right - end).toFloat())
+                    }
                 }
             }
 

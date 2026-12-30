@@ -68,7 +68,7 @@ data class IconShape(
             )
         }
 
-        val entriesNoRandom: ImmutableList<IconShape> by lazy {
+        val customShapes: ImmutableList<IconShape> by lazy {
             listOf(
                 IconShape(SquircleShape),
                 IconShape(RoundedCornerShape(15)),
@@ -96,7 +96,11 @@ data class IconShape(
                 IconShape(MapShape, 10.dp, 22.dp),
                 IconShape(HeartShape, 10.dp, 18.dp),
                 IconShape(SimpleHeartShape, 12.dp, 16.dp),
-            ).toMutableList().apply {
+            ).toPersistentList()
+        }
+
+        val entriesNoRandom: ImmutableList<IconShape> by lazy {
+            customShapes.toMutableList().apply {
                 val shapes = listOf(
                     MaterialShapes.Slanted,
                     MaterialShapes.Arch,

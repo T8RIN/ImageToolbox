@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+  ~ ImageToolbox is an image editor for android
+  ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  ~
+  ~ You should have received a copy of the Apache License
+  ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
+  -->
+
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:width="140dp"
+        android:height="94dp"
+        android:drawable="@drawable/filter_preview_source_3"
+        android:gravity="left|top"
+        android:left="8dp"
+        android:top="8dp" />
+    <item>
+        <vector
+            android:width="220dp"
+            android:height="110dp"
+            android:viewportWidth="220"
+            android:viewportHeight="110">
+            <path
+                android:fillColor="@color/widget_background"
+                android:fillType="evenOdd"
+                android:pathData="M16.5,0H203.5a16.5,16.5 0,0 1,16.5,16.5V93.5a16.5,16.5 0,0 1,-16.5,16.5H16.5A16.5,16.5 0,0 1,0,93.5V16.5A16.5,16.5 0,0 1,16.5,0ZM20,9H136a11,11 0,0 1,11,11V90a11,11 0,0 1,-11,11H20A11,11 0,0 1,9,90V20A11,11 0,0 1,20,9Z" />
+        </vector>
+    </item>
+    <item
+        android:width="62dp"
+        android:height="93dp"
+        android:drawable="@drawable/photo_tools_widget_buttons"
+        android:gravity="left|top"
+        android:left="152dp"
+        android:top="8.5dp" />
+</layer-list>
