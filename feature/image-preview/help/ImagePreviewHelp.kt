@@ -28,7 +28,6 @@ internal object ImagePreviewHelp : HelpContributor {
 
     override fun tips() = listOf(
         tip(
-            order = 54,
             id = "preview-before-editing",
             title = R.string.help_tip_preview_before_editing_title,
             subtitle = R.string.help_tip_preview_before_editing_subtitle,

@@ -30,7 +30,6 @@ internal object Base64ToolsHelp : HelpContributor {
 
     override fun tips() = listOf(
         tip(
-            order = 104,
             id = "base64-checksum",
             title = R.string.help_tip_base64_checksum_title,
             subtitle = R.string.help_tip_base64_checksum_subtitle,
@@ -46,7 +45,6 @@ internal object Base64ToolsHelp : HelpContributor {
             )
         ),
         HelpTip(
-            order = 176,
             id = "base64-workflow",
             title = R.string.help_tip_base64_workflow_title,
             subtitle = R.string.help_tip_base64_workflow_subtitle,

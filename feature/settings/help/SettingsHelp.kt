@@ -182,7 +182,6 @@ internal object SettingsHelp : HelpContributor {
 
     override fun tips() = listOf(
         tip(
-            order = 5,
             id = "cache-cleanup",
             title = R.string.cache_auto_clear_limit,
             subtitle = R.string.help_tip_cache_cleanup_subtitle,
@@ -197,7 +196,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 6,
             id = "settings-navigation",
             title = R.string.help_tip_settings_navigation_title,
             subtitle = R.string.help_tip_settings_navigation_subtitle,
@@ -213,7 +211,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 7,
             id = "setting-compact-settings",
             title = R.string.compact_settings,
             subtitle = R.string.compact_settings_sub,
@@ -223,7 +220,6 @@ internal object SettingsHelp : HelpContributor {
             steps = listOf(R.string.help_tip_setting_compact_settings_step)
         ),
         tip(
-            order = 8,
             id = "settings-panels",
             title = R.string.help_tip_settings_panels_title,
             subtitle = R.string.help_tip_settings_panels_subtitle,
@@ -239,7 +235,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 9,
             id = "theme-customization",
             title = R.string.help_tip_theme_customization_title,
             subtitle = R.string.help_tip_theme_customization_subtitle,
@@ -255,7 +250,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 10,
             id = "setting-app-themes",
             title = R.string.app_themes,
             subtitle = R.string.app_themes_sub,
@@ -270,7 +264,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 11,
             id = "setting-app-background",
             title = R.string.app_background,
             subtitle = R.string.app_background_sub,
@@ -284,7 +277,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 12,
             id = "interface-typography",
             title = R.string.help_tip_interface_typography_title,
             subtitle = R.string.help_tip_interface_typography_subtitle,
@@ -300,7 +292,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 13,
             id = "interface-motion",
             title = R.string.help_tip_interface_motion_title,
             subtitle = R.string.help_tip_interface_motion_subtitle,
@@ -316,7 +307,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 14,
             id = "settings-group-visibility",
             title = R.string.help_tip_settings_group_visibility_title,
             subtitle = R.string.help_tip_settings_group_visibility_subtitle,
@@ -332,7 +322,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 21,
             id = "default-values",
             title = R.string.help_tip_default_values_title,
             subtitle = R.string.help_tip_default_values_subtitle,
@@ -348,7 +337,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 22,
             id = "picker-launcher",
             title = R.string.help_tip_picker_launcher_title,
             subtitle = R.string.help_tip_picker_launcher_subtitle,
@@ -364,7 +352,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 23,
             id = "image-source",
             title = R.string.help_tip_image_source_title,
             subtitle = R.string.help_tip_image_source_subtitle,
@@ -380,7 +367,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         HelpTip(
-            order = 24,
             id = "gallery-search",
             title = R.string.help_tip_gallery_search_title,
             subtitle = R.string.help_tip_gallery_search_subtitle,
@@ -475,7 +461,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 25,
             id = "gallery-text-search",
             title = R.string.gallery_ocr,
             subtitle = R.string.gallery_ocr_sub,
@@ -490,7 +475,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 26,
             id = "setting-gallery-style-selection",
             title = R.string.gallery_style_selection,
             subtitle = R.string.gallery_style_selection_sub,
@@ -500,7 +484,6 @@ internal object SettingsHelp : HelpContributor {
             steps = listOf(R.string.help_tip_gallery_style_selection)
         ),
         tip(
-            order = 27,
             id = "setting-remember-gallery-display-settings",
             title = R.string.remember_gallery_display_settings,
             subtitle = R.string.remember_gallery_display_settings_sub,
@@ -514,7 +497,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 28,
             id = "skip-file-picking",
             title = R.string.help_tip_skip_file_picking_title,
             subtitle = R.string.help_tip_skip_file_picking_subtitle,
@@ -530,7 +512,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 30,
             id = "setting-games-while-waiting",
             title = R.string.show_loading_game_button,
             subtitle = R.string.show_loading_game_button_sub,
@@ -543,7 +524,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 31,
             id = "open-edit-directly",
             title = R.string.help_tip_open_edit_directly_title,
             subtitle = R.string.help_tip_open_edit_directly_subtitle,
@@ -559,7 +539,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 32,
             id = "favorites-share-tools",
             title = R.string.help_tip_favorites_share_tools_title,
             subtitle = R.string.help_tip_favorites_share_tools_subtitle,
@@ -576,7 +555,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 33,
             id = "tool-arrangement",
             title = R.string.help_tip_tool_arrangement_title,
             subtitle = R.string.help_tip_tool_arrangement_subtitle,
@@ -592,7 +570,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 34,
             id = "backup-restore-settings",
             title = R.string.help_tip_backup_restore_settings_title,
             subtitle = R.string.help_tip_backup_restore_settings_subtitle,
@@ -608,7 +585,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 35,
             id = "preset-text-entry",
             title = R.string.help_tip_preset_text_entry_title,
             subtitle = R.string.help_tip_preset_text_entry_subtitle,
@@ -624,7 +600,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 40,
             id = "resize-type",
             title = R.string.help_tip_resize_type_title,
             subtitle = R.string.help_tip_resize_type_subtitle,
@@ -642,7 +617,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 41,
             id = "image-scale-mode",
             title = R.string.help_tip_image_scale_mode_title,
             subtitle = R.string.help_tip_image_scale_mode_subtitle,
@@ -658,7 +632,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 42,
             id = "scale-color-space",
             title = R.string.help_tip_scale_color_space_title,
             subtitle = R.string.help_tip_scale_color_space_subtitle,
@@ -674,7 +647,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         HelpTip(
-            order = 53,
             id = "raw-development",
             title = R.string.help_tip_raw_development_title,
             subtitle = R.string.help_tip_raw_development_subtitle,
@@ -713,7 +685,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 61,
             id = "draw-defaults",
             title = R.string.help_tip_draw_defaults_title,
             subtitle = R.string.help_tip_draw_defaults_subtitle,
@@ -729,7 +700,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 72,
             id = "automatic-exif-cleanup",
             title = R.string.help_tip_automatic_exif_cleanup_title,
             subtitle = R.string.help_tip_automatic_exif_cleanup_subtitle,
@@ -745,7 +715,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 74,
             id = "filename-collision-safety",
             title = R.string.help_tip_filename_collision_safety_title,
             subtitle = R.string.help_tip_filename_collision_safety_subtitle,
@@ -761,7 +730,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 75,
             id = "overwrite-files",
             title = R.string.help_tip_overwrite_files_title,
             subtitle = R.string.help_tip_overwrite_files_subtitle,
@@ -777,7 +745,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 76,
             id = "filename-patterns",
             title = R.string.help_tip_filename_patterns_title,
             subtitle = R.string.help_tip_filename_patterns_subtitle,
@@ -793,7 +760,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 77,
             id = "save-location",
             title = R.string.help_tip_save_location_title,
             subtitle = R.string.help_tip_save_location_subtitle,
@@ -809,7 +775,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 79,
             id = "save-original-folder",
             title = R.string.help_tip_save_original_folder_title,
             subtitle = R.string.help_tip_save_original_folder_subtitle,
@@ -826,7 +791,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 80,
             id = "one-time-save-location",
             title = R.string.help_tip_one_time_save_location_title,
             subtitle = R.string.help_tip_one_time_save_location_subtitle,
@@ -842,7 +806,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 81,
             id = "skip-larger-outputs",
             title = R.string.help_tip_skip_larger_outputs_title,
             subtitle = R.string.help_tip_skip_larger_outputs_subtitle,
@@ -858,7 +821,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 108,
             id = "clipboard-and-links",
             title = R.string.help_tip_clipboard_and_links_title,
             subtitle = R.string.help_tip_clipboard_and_links_subtitle,
@@ -874,7 +836,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 109,
             id = "clipboard-privacy",
             title = R.string.help_tip_clipboard_privacy_title,
             subtitle = R.string.help_tip_clipboard_privacy_subtitle,
@@ -890,7 +851,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 116,
             id = "color-accessibility",
             title = R.string.help_tip_color_accessibility_title,
             subtitle = R.string.help_tip_color_accessibility_subtitle,
@@ -906,7 +866,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 117,
             id = "alpha-background-color",
             title = R.string.help_tip_alpha_background_color_title,
             subtitle = R.string.help_tip_alpha_background_color_subtitle,
@@ -922,7 +881,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 119,
             id = "setting-hugging-face-host",
             title = R.string.hugging_face_host,
             subtitle = R.string.help_tip_setting_hugging_face_host_description,
@@ -935,7 +893,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 184,
             id = "cache-and-previews",
             title = R.string.help_tip_cache_and_previews_title,
             subtitle = R.string.help_tip_cache_and_previews_subtitle,
@@ -951,7 +908,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 185,
             id = "screen-behavior",
             title = R.string.help_tip_screen_behavior_title,
             subtitle = R.string.help_tip_screen_behavior_subtitle,
@@ -967,7 +923,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 186,
             id = "compact-controls",
             title = R.string.help_tip_compact_controls_title,
             subtitle = R.string.help_tip_compact_controls_subtitle,
@@ -983,7 +938,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 189,
             id = "exit-confirmation",
             title = R.string.help_tip_exit_confirmation_title,
             subtitle = R.string.help_tip_exit_confirmation_subtitle,
@@ -999,7 +953,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 245,
             id = "setting-author",
             title = R.string.app_developer,
             subtitle = R.string.app_developer_nick,
@@ -1013,7 +966,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 246,
             id = "setting-send-logs",
             title = R.string.send_logs,
             subtitle = R.string.send_logs_sub,
@@ -1027,7 +979,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 247,
             id = "setting-donate",
             title = R.string.donation,
             subtitle = R.string.donation_sub,
@@ -1041,7 +992,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 248,
             id = "setting-dynamic-colors",
             title = R.string.dynamic_colors,
             subtitle = R.string.dynamic_colors_sub,
@@ -1055,7 +1005,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 249,
             id = "setting-amoled-mode",
             title = R.string.amoled_mode,
             subtitle = R.string.amoled_mode_sub,
@@ -1070,7 +1019,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 250,
             id = "setting-icon-shape",
             title = R.string.icon_shape,
             subtitle = R.string.icon_shape_sub,
@@ -1084,7 +1032,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 251,
             id = "setting-app-icon",
             title = R.string.app_icon,
             subtitle = R.string.help_tip_setting_app_icon_description,
@@ -1097,7 +1044,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 252,
             id = "setting-allow-image-monet",
             title = R.string.allow_image_monet,
             subtitle = R.string.allow_image_monet_sub,
@@ -1111,7 +1057,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 253,
             id = "setting-border-thickness",
             title = R.string.border_thickness,
             subtitle = R.string.help_tip_setting_border_thickness_description,
@@ -1124,7 +1069,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 254,
             id = "setting-main-screen-title",
             title = R.string.main_screen_title,
             subtitle = R.string.help_tip_setting_main_screen_title_description,
@@ -1137,7 +1081,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 255,
             id = "setting-switch-type",
             title = R.string.switch_type,
             subtitle = R.string.help_tip_setting_switch_type_description,
@@ -1150,7 +1093,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 256,
             id = "setting-slider-type",
             title = R.string.slider_type,
             subtitle = R.string.help_tip_setting_slider_type_description,
@@ -1163,7 +1105,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 257,
             id = "setting-shape-type",
             title = R.string.shapes_type,
             subtitle = R.string.help_tip_setting_shape_type_description,
@@ -1176,7 +1117,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 258,
             id = "setting-corners-size",
             title = R.string.corners_size,
             subtitle = R.string.help_tip_setting_corners_size_description,
@@ -1189,7 +1129,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 259,
             id = "setting-shape-by-interaction-throttle",
             title = R.string.shape_by_interaction_throttle,
             subtitle = R.string.help_tip_setting_shape_by_interaction_throttle_description,
@@ -1202,7 +1141,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 260,
             id = "setting-fling-type",
             title = R.string.fling_type,
             subtitle = R.string.help_tip_setting_fling_type_description,
@@ -1215,7 +1153,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 261,
             id = "setting-overscroll-type",
             title = R.string.overscroll_type,
             subtitle = R.string.help_tip_setting_overscroll_type_description,
@@ -1228,7 +1165,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 262,
             id = "setting-floating-navigation-bar",
             title = R.string.floating_navigation_bar,
             subtitle = R.string.floating_navigation_bar_sub,
@@ -1238,7 +1174,6 @@ internal object SettingsHelp : HelpContributor {
             steps = listOf(R.string.help_tip_setting_floating_navigation_bar_step)
         ),
         tip(
-            order = 263,
             id = "setting-drag-handle-width",
             title = R.string.drag_handle_width,
             subtitle = R.string.help_tip_setting_drag_handle_width_description,
@@ -1251,7 +1186,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 264,
             id = "setting-dialog-position",
             title = R.string.dialog_position,
             subtitle = R.string.dialog_position_sub,
@@ -1265,7 +1199,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 265,
             id = "setting-center-align-dialog-buttons",
             title = R.string.center_align_dialog_buttons,
             subtitle = R.string.center_align_dialog_buttons_sub,
@@ -1279,7 +1212,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 266,
             id = "setting-fab-alignment",
             title = R.string.fab_alignment,
             subtitle = R.string.help_tip_setting_fab_alignment_description,
@@ -1292,7 +1224,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 267,
             id = "setting-night-mode",
             title = R.string.night_mode,
             subtitle = R.string.help_tip_setting_night_mode_description,
@@ -1305,7 +1236,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 268,
             id = "setting-container-shadows",
             title = R.string.containers_shadow,
             subtitle = R.string.containers_shadow_sub,
@@ -1319,7 +1249,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 269,
             id = "setting-app-bar-shadows",
             title = R.string.app_bars_shadow,
             subtitle = R.string.app_bars_shadow_sub,
@@ -1333,7 +1262,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 270,
             id = "setting-button-shadows",
             title = R.string.buttons_shadow,
             subtitle = R.string.buttons_shadow_sub,
@@ -1347,7 +1275,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 271,
             id = "setting-f-a-b-shadows",
             title = R.string.fabs_shadow,
             subtitle = R.string.fabs_shadow_sub,
@@ -1361,7 +1288,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 272,
             id = "setting-switch-shadows",
             title = R.string.switches_shadow,
             subtitle = R.string.switches_shadow_sub,
@@ -1375,7 +1301,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 273,
             id = "setting-slider-shadows",
             title = R.string.sliders_shadow,
             subtitle = R.string.sliders_shadow_sub,
@@ -1389,7 +1314,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 274,
             id = "setting-change-language",
             title = R.string.language,
             subtitle = R.string.help_tip_setting_change_language_description,
@@ -1402,7 +1326,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 275,
             id = "setting-font-scale",
             title = R.string.font_scale,
             subtitle = R.string.help_tip_setting_font_scale_description,
@@ -1415,7 +1338,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 276,
             id = "setting-show-tools-history",
             title = R.string.show_recent_tools,
             subtitle = R.string.show_recent_tools_sub,
@@ -1429,7 +1351,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 277,
             id = "setting-screen-search",
             title = R.string.search_option,
             subtitle = R.string.search_option_sub,
@@ -1443,7 +1364,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 278,
             id = "setting-show-help-tips-button",
             title = R.string.show_help_tips_button,
             subtitle = R.string.show_help_tips_button_sub,
@@ -1457,7 +1377,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 279,
             id = "setting-group-options",
             title = R.string.group_tools_by_type,
             subtitle = R.string.group_tools_by_type_sub,
@@ -1471,7 +1390,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 280,
             id = "setting-favorite-tools-in-grouped-mode",
             title = R.string.favorite_tools_in_grouped_mode,
             subtitle = R.string.favorite_tools_in_grouped_mode_sub,
@@ -1485,7 +1403,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 281,
             id = "setting-show-favorite-as-last",
             title = R.string.show_favorite_as_last,
             subtitle = R.string.show_favorite_as_last_sub,
@@ -1499,7 +1416,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 282,
             id = "setting-presets",
             title = R.string.presets,
             subtitle = R.string.presets_sub,
@@ -1513,7 +1429,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 283,
             id = "setting-default-quality",
             title = R.string.quality,
             subtitle = R.string.help_tip_setting_default_quality_description,
@@ -1526,7 +1441,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 284,
             id = "setting-markup-layer-text-defaults",
             title = R.string.markup_layers,
             subtitle = R.string.markup_layer_text_defaults_sub,
@@ -1540,7 +1454,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 285,
             id = "setting-lock-draw-orientation",
             title = R.string.lock_draw_orientation,
             subtitle = R.string.lock_draw_orientation_sub,
@@ -1554,7 +1467,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 286,
             id = "setting-default-draw-color",
             title = R.string.default_draw_color,
             subtitle = R.string.help_tip_setting_default_draw_color_description,
@@ -1567,7 +1479,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 287,
             id = "setting-default-draw-alpha",
             title = R.string.default_paint_alpha,
             subtitle = R.string.help_tip_setting_default_draw_alpha_description,
@@ -1577,7 +1488,6 @@ internal object SettingsHelp : HelpContributor {
             steps = listOf(R.string.help_tip_setting_default_draw_alpha_step)
         ),
         tip(
-            order = 288,
             id = "setting-default-draw-path-mode",
             title = R.string.default_draw_path_mode,
             subtitle = R.string.help_tip_setting_default_draw_path_mode_description,
@@ -1590,7 +1500,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 289,
             id = "setting-magnifier",
             title = R.string.magnifier,
             subtitle = R.string.magnifier_sub,
@@ -1604,7 +1513,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 290,
             id = "setting-magnifier-dot",
             title = R.string.magnifier_dot,
             subtitle = R.string.magnifier_dot_sub,
@@ -1618,7 +1526,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 291,
             id = "setting-opaque-image-viewer-background",
             title = R.string.opaque_image_viewer_background,
             subtitle = R.string.opaque_image_viewer_background_sub,
@@ -1631,7 +1538,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 292,
             id = "setting-draw-bitmap-border",
             title = R.string.draw_bitmap_border,
             subtitle = R.string.draw_bitmap_border_sub,
@@ -1645,7 +1551,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 293,
             id = "setting-exif-widget-initial-state",
             title = R.string.force_exif_widget_initial_value,
             subtitle = R.string.force_exif_widget_initial_value_sub,
@@ -1659,7 +1564,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 294,
             id = "setting-keep-date-time",
             title = R.string.keep_date_time,
             subtitle = R.string.keep_date_time_sub,
@@ -1673,7 +1577,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 295,
             id = "setting-add-image-toolbox-metadata",
             title = R.string.add_imagetoolbox_metadata,
             subtitle = R.string.add_imagetoolbox_metadata_sub,
@@ -1687,7 +1590,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 296,
             id = "setting-delete-originals-after-save",
             title = R.string.delete_originals_after_save,
             subtitle = R.string.delete_originals_after_save_sub,
@@ -1701,7 +1603,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 297,
             id = "setting-filename-prefix",
             title = R.string.prefix,
             subtitle = R.string.help_tip_setting_filename_prefix_description,
@@ -1714,7 +1615,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 298,
             id = "setting-filename-suffix",
             title = R.string.suffix,
             subtitle = R.string.help_tip_setting_filename_suffix_description,
@@ -1727,7 +1627,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 299,
             id = "setting-add-file-size",
             title = R.string.add_file_size,
             subtitle = R.string.add_file_size_sub,
@@ -1741,7 +1640,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 300,
             id = "setting-add-original-filename",
             title = R.string.add_original_filename,
             subtitle = R.string.add_original_filename_sub,
@@ -1755,7 +1653,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 301,
             id = "setting-replace-sequence-number",
             title = R.string.replace_sequence_number,
             subtitle = R.string.replace_sequence_number_sub,
@@ -1769,7 +1666,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 302,
             id = "setting-add-timestamp-to-filename",
             title = R.string.add_timestamp,
             subtitle = R.string.add_timestamp_sub,
@@ -1783,7 +1679,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 303,
             id = "setting-use-formatted-filename-timestamp",
             title = R.string.formatted_timestamp,
             subtitle = R.string.formatted_timestamp_sub,
@@ -1797,7 +1692,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 304,
             id = "setting-add-preset-to-filename",
             title = R.string.add_preset_to_filename,
             subtitle = R.string.add_preset_to_filename_sub,
@@ -1811,7 +1705,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 305,
             id = "setting-add-image-scale-mode-to-filename",
             title = R.string.add_image_scale_mode_to_filename,
             subtitle = R.string.add_image_scale_mode_to_filename_sub,
@@ -1825,7 +1718,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 306,
             id = "setting-checksum-as-filename",
             title = R.string.checksum_as_filename,
             subtitle = R.string.checksum_as_filename_sub,
@@ -1839,7 +1731,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 307,
             id = "setting-randomize-filename",
             title = R.string.randomize_filename,
             subtitle = R.string.randomize_filename_sub,
@@ -1853,7 +1744,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 308,
             id = "setting-storage-usage",
             title = R.string.storage_usage,
             subtitle = R.string.help_tip_setting_storage_usage_description,
@@ -1866,7 +1756,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 309,
             id = "setting-clear-cache",
             title = R.string.cache,
             subtitle = R.string.cache_size,
@@ -1880,7 +1769,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 310,
             id = "setting-auto-cache-clear",
             title = R.string.auto_cache_clearing,
             subtitle = R.string.auto_cache_clearing_sub,
@@ -1894,7 +1782,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 311,
             id = "setting-cache-auto-clear-interval",
             title = R.string.cache_auto_clear_interval,
             subtitle = R.string.cache_auto_clear_interval_sub,
@@ -1908,7 +1795,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 312,
             id = "setting-restore",
             title = R.string.restore,
             subtitle = R.string.restore_sub,
@@ -1922,7 +1808,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 313,
             id = "setting-reset",
             title = R.string.reset,
             subtitle = R.string.reset_settings_sub,
@@ -1936,7 +1821,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 314,
             id = "setting-crashlytics",
             title = R.string.crashlytics,
             subtitle = R.string.crashlytics_sub,
@@ -1950,7 +1834,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 315,
             id = "setting-analytics",
             title = R.string.analytics,
             subtitle = R.string.analytics_sub,
@@ -1964,7 +1847,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 316,
             id = "setting-auto-check-updates",
             title = R.string.check_updates,
             subtitle = R.string.check_updates_sub,
@@ -1978,7 +1860,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 317,
             id = "setting-allow-betas",
             title = R.string.allow_betas,
             subtitle = R.string.allow_betas_sub,
@@ -1992,7 +1873,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 318,
             id = "setting-check-updates-button",
             title = R.string.check_updates,
             subtitle = R.string.check_updates_sub,
@@ -2006,7 +1886,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 319,
             id = "setting-current-version-code",
             title = R.string.app_name,
             subtitle = R.string.version,
@@ -2020,7 +1899,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 320,
             id = "setting-app-usage-statistics",
             title = R.string.usage_statistics,
             subtitle = R.string.usage_statistics_sub,
@@ -2034,7 +1912,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 321,
             id = "setting-app-logs",
             title = R.string.app_logs,
             subtitle = R.string.app_logs_sub,
@@ -2048,7 +1925,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 322,
             id = "setting-open-source-licenses",
             title = R.string.open_source_licenses,
             subtitle = R.string.open_source_licenses_sub,
@@ -2062,7 +1938,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 323,
             id = "setting-help-translate",
             title = R.string.help_translate,
             subtitle = R.string.help_translate_sub,
@@ -2076,7 +1951,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 324,
             id = "setting-issue-tracker",
             title = R.string.issue_tracker,
             subtitle = R.string.issue_tracker_sub,
@@ -2090,7 +1964,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 325,
             id = "setting-free-software-partner",
             title = R.string.free_software_partner,
             subtitle = R.string.free_software_partner_sub,
@@ -2104,7 +1977,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 326,
             id = "setting-telegram-group",
             title = R.string.tg_chat,
             subtitle = R.string.tg_chat_sub,
@@ -2118,7 +1990,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 327,
             id = "setting-telegram-channel",
             title = R.string.ci_channel,
             subtitle = R.string.ci_channel_sub,
@@ -2132,7 +2003,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 328,
             id = "setting-source-code",
             title = R.string.check_source_code,
             subtitle = R.string.check_source_code_sub,
@@ -2146,7 +2016,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 329,
             id = "setting-help-tips",
             title = R.string.help_tips,
             subtitle = R.string.help_tips_settings_sub,
@@ -2160,7 +2029,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 330,
             id = "setting-debug-menu",
             title = R.string.debug_menu,
             subtitle = R.string.debug_menu_sub,
@@ -2174,7 +2042,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 331,
             id = "setting-auto-pin-clipboard-only-clip",
             title = R.string.only_clip,
             subtitle = R.string.only_clip_sub,
@@ -2188,7 +2055,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 332,
             id = "setting-vibration-strength",
             title = R.string.vibration_strength,
             subtitle = R.string.help_tip_setting_vibration_strength_description,
@@ -2201,7 +2067,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 333,
             id = "setting-brightness-enforcement",
             title = R.string.brightness_enforcement,
             subtitle = R.string.help_tip_setting_brightness_enforcement_description,
@@ -2214,7 +2079,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 334,
             id = "setting-system-bars-visibility",
             title = R.string.system_bars_visibility,
             subtitle = R.string.help_tip_setting_system_bars_visibility_description,
@@ -2227,7 +2091,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 335,
             id = "setting-show-system-bars-by-swipe",
             title = R.string.show_system_bars_by_swipe,
             subtitle = R.string.show_system_bars_by_swipe_sub,
@@ -2241,7 +2104,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 336,
             id = "setting-emoji",
             title = R.string.emoji,
             subtitle = R.string.emoji_sub,
@@ -2255,7 +2117,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 337,
             id = "setting-emojis-count",
             title = R.string.emojis_count,
             subtitle = R.string.help_tip_setting_emojis_count_description,
@@ -2268,7 +2129,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 338,
             id = "setting-use-animated-emojis",
             title = R.string.animated_emojis,
             subtitle = R.string.animated_emojis_sub,
@@ -2282,7 +2142,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 339,
             id = "setting-use-random-emojis",
             title = R.string.random_emojis,
             subtitle = R.string.random_emojis_sub,
@@ -2296,7 +2155,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 340,
             id = "setting-confetti",
             title = R.string.confetti,
             subtitle = R.string.confetti_sub,
@@ -2310,7 +2168,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 341,
             id = "setting-confetti-harmonizer",
             title = R.string.harmonization_color,
             subtitle = R.string.help_tip_setting_confetti_harmonizer_description,
@@ -2323,7 +2180,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 342,
             id = "setting-confetti-harmonization-level",
             title = R.string.harmonization_level,
             subtitle = R.string.help_tip_setting_confetti_harmonization_level_description,
@@ -2336,7 +2192,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 343,
             id = "setting-confetti-type",
             title = R.string.confetti_type,
             subtitle = R.string.help_tip_setting_confetti_type_description,
@@ -2349,7 +2204,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 344,
             id = "setting-return-to-external-app-after-save",
             title = R.string.return_to_external_app_after_save,
             subtitle = R.string.return_to_external_app_after_save_sub,
@@ -2363,7 +2217,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 345,
             id = "setting-gallery-columns",
             title = R.string.columns_count,
             subtitle = R.string.help_tip_setting_gallery_columns_description,
@@ -2373,7 +2226,6 @@ internal object SettingsHelp : HelpContributor {
             steps = listOf(R.string.help_tip_setting_gallery_columns_step)
         ),
         tip(
-            order = 346,
             id = "setting-auto-hdr",
             title = R.string.auto_hdr,
             subtitle = R.string.auto_hdr_sub,
@@ -2383,7 +2235,6 @@ internal object SettingsHelp : HelpContributor {
             steps = listOf(R.string.help_tip_setting_auto_hdr_step)
         ),
         tip(
-            order = 347,
             id = "setting-gallery-file-size",
             title = R.string.gallery_show_file_size,
             subtitle = R.string.gallery_show_file_size_sub,
@@ -2393,7 +2244,6 @@ internal object SettingsHelp : HelpContributor {
             steps = listOf(R.string.help_tip_setting_gallery_file_size_step)
         ),
         tip(
-            order = 348,
             id = "setting-gallery-file-extension",
             title = R.string.gallery_show_file_extension,
             subtitle = R.string.gallery_show_file_extension_sub,
@@ -2403,7 +2253,6 @@ internal object SettingsHelp : HelpContributor {
             steps = listOf(R.string.help_tip_setting_gallery_file_extension_step)
         ),
         tip(
-            order = 349,
             id = "setting-image-smoothing",
             title = R.string.image_smoothing,
             subtitle = R.string.image_smoothing_sub,
@@ -2413,7 +2262,6 @@ internal object SettingsHelp : HelpContributor {
             steps = listOf(R.string.help_tip_setting_image_smoothing_step)
         ),
         tip(
-            order = 350,
             id = "setting-remember-preview-layout",
             title = R.string.remember_image_header_state,
             subtitle = R.string.remember_image_header_state_sub,
@@ -2423,7 +2271,6 @@ internal object SettingsHelp : HelpContributor {
             steps = listOf(R.string.help_tip_setting_remember_preview_layout_step)
         ),
         tip(
-            order = 351,
             id = "setting-show-settings-in-landscape",
             title = R.string.show_settings_in_landscape,
             subtitle = R.string.show_settings_in_landscape_sub,
@@ -2437,7 +2284,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 352,
             id = "setting-fast-settings-side",
             title = R.string.fast_settings_side,
             subtitle = R.string.fast_settings_side_sub,
@@ -2451,7 +2297,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 353,
             id = "setting-use-gpu",
             title = R.string.use_gpu,
             subtitle = R.string.use_gpu_sub,
@@ -2461,7 +2306,6 @@ internal object SettingsHelp : HelpContributor {
             steps = listOf(R.string.help_tip_setting_use_gpu_step)
         ),
         tip(
-            order = 354,
             id = "setting-ai-assistant",
             title = R.string.ai_assistant,
             subtitle = R.string.ai_assistant_subtitle,
@@ -2476,7 +2320,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 355,
             id = "setting-snowfall-mode",
             title = R.string.snowfall_mode,
             subtitle = R.string.help_tip_setting_snowfall_mode_description,
@@ -2489,7 +2332,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 356,
             id = "setting-enable-links-preview",
             title = R.string.links_preview,
             subtitle = R.string.links_preview_sub,
@@ -2503,7 +2345,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 357,
             id = "setting-enable-sheet-gestures",
             title = R.string.sheet_gestures,
             subtitle = R.string.sheet_gestures_sub,
@@ -2517,7 +2358,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 358,
             id = "setting-sheet-nested-scroll",
             title = R.string.sheet_nested_scroll,
             subtitle = R.string.sheet_nested_scroll_sub,
@@ -2531,7 +2371,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 359,
             id = "setting-raw-use-embedded-preview",
             title = R.string.raw_use_embedded_preview,
             subtitle = R.string.raw_use_embedded_preview_sub,
@@ -2545,7 +2384,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 360,
             id = "setting-raw-output-color-space",
             title = R.string.raw_output_color_space,
             subtitle = R.string.help_tip_setting_raw_output_color_space_description,
@@ -2558,7 +2396,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 361,
             id = "setting-raw-highlight-recovery",
             title = R.string.raw_highlight_recovery,
             subtitle = R.string.help_tip_setting_raw_highlight_recovery_description,
@@ -2571,7 +2408,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 362,
             id = "setting-raw-exposure-compensation",
             title = R.string.raw_exposure_compensation,
             subtitle = R.string.help_tip_setting_raw_exposure_compensation_description,
@@ -2584,7 +2420,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 363,
             id = "setting-raw-highlight-preservation",
             title = R.string.raw_highlight_preservation,
             subtitle = R.string.help_tip_setting_raw_highlight_preservation_description,
@@ -2597,7 +2432,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 364,
             id = "setting-raw-auto-brightness",
             title = R.string.raw_auto_brightness,
             subtitle = R.string.raw_auto_brightness_sub,
@@ -2611,7 +2445,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 365,
             id = "setting-raw-demosaic-quality",
             title = R.string.raw_demosaic_quality,
             subtitle = R.string.raw_demosaic_quality_sub,
@@ -2625,7 +2458,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 366,
             id = "setting-raw-half-size",
             title = R.string.raw_half_size,
             subtitle = R.string.raw_half_size_sub,
@@ -2639,7 +2471,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 367,
             id = "setting-raw-apply-orientation",
             title = R.string.raw_apply_orientation,
             subtitle = R.string.raw_apply_orientation_sub,
@@ -2653,7 +2484,6 @@ internal object SettingsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 369,
             id = "interface-shadows",
             title = R.string.help_tip_interface_shadows_title,
             subtitle = R.string.help_tip_interface_shadows_subtitle,

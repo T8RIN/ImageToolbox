@@ -29,7 +29,6 @@ internal object ScreenshotFramingHelp : HelpContributor {
 
     override fun tips() = listOf(
         HelpTip(
-            order = 159,
             id = "screenshot-framing",
             title = R.string.help_tip_screenshot_framing_title,
             subtitle = R.string.help_tip_screenshot_framing_subtitle,

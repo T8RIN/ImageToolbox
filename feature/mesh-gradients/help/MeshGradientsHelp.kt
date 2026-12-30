@@ -28,7 +28,6 @@ internal object MeshGradientsHelp : HelpContributor {
 
     override fun tips() = listOf(
         tip(
-            order = 115,
             id = "mesh-gradients-collection",
             title = R.string.help_tip_mesh_gradients_collection_title,
             subtitle = R.string.help_tip_mesh_gradients_collection_subtitle,

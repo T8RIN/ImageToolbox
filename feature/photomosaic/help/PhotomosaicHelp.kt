@@ -29,7 +29,6 @@ internal object PhotomosaicHelp : HelpContributor {
 
     override fun tips() = listOf(
         HelpTip(
-            order = 157,
             id = "photomosaic",
             title = R.string.help_tip_photomosaic_title,
             subtitle = R.string.help_tip_photomosaic_subtitle,

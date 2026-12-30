@@ -28,7 +28,6 @@ internal object EditExifHelp : HelpContributor {
 
     override fun tips() = listOf(
         tip(
-            order = 4,
             id = "metadata-editing",
             title = R.string.edit_exif,
             subtitle = R.string.help_tip_metadata_editing_subtitle,
@@ -43,7 +42,6 @@ internal object EditExifHelp : HelpContributor {
             )
         ),
         tip(
-            order = 70,
             id = "exif-privacy",
             title = R.string.help_tip_exif_privacy_title,
             subtitle = R.string.help_tip_exif_privacy_subtitle,
@@ -59,7 +57,6 @@ internal object EditExifHelp : HelpContributor {
             )
         ),
         tip(
-            order = 71,
             id = "metadata-dates-location",
             title = R.string.help_tip_metadata_dates_location_title,
             subtitle = R.string.help_tip_metadata_dates_location_subtitle,

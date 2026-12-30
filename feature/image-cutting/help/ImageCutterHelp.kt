@@ -28,7 +28,6 @@ internal object ImageCutterHelp : HelpContributor {
 
     override fun tips() = listOf(
         tip(
-            order = 65,
             id = "image-cutting",
             title = R.string.help_tip_image_cutting_title,
             subtitle = R.string.help_tip_image_cutting_subtitle,

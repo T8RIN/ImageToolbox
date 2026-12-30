@@ -28,7 +28,6 @@ internal object UsageStatisticsHelp : HelpContributor {
 
     override fun tips() = listOf(
         tip(
-            order = 141,
             id = "usage-statistics",
             title = R.string.help_tip_usage_statistics_title,
             subtitle = R.string.help_tip_usage_statistics_subtitle,

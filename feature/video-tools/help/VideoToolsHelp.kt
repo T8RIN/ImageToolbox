@@ -38,7 +38,6 @@ internal object VideoToolsHelp : HelpContributor {
         ) {
             add(
                 tip(
-                    order = 398,
                     id = "video-$id",
                     title = screen.title,
                     subtitle = screen.subtitle,

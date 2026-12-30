@@ -33,7 +33,6 @@ internal object AssistantHelp : HelpContributor {
 
     override fun tips() = listOf(
         HelpTip(
-            order = 121,
             id = "assistant-workflow",
             title = R.string.help_tip_assistant_workflow_title,
             subtitle = R.string.help_tip_assistant_workflow_subtitle,
@@ -62,7 +61,6 @@ internal object AssistantHelp : HelpContributor {
             )
         ),
         tip(
-            order = 122,
             id = "assistant-gallery-search",
             title = R.string.help_tip_assistant_gallery_title,
             subtitle = R.string.help_tip_assistant_gallery_description,
@@ -76,7 +74,6 @@ internal object AssistantHelp : HelpContributor {
             )
         ),
         HelpTip(
-            order = 123,
             id = "assistant-models",
             title = R.string.help_tip_assistant_models_title,
             subtitle = R.string.help_tip_assistant_models_subtitle,
@@ -115,7 +112,6 @@ internal object AssistantHelp : HelpContributor {
             )
         ),
         tip(
-            order = 124,
             id = "assistant-images",
             title = R.string.help_tip_assistant_images_title,
             subtitle = R.string.help_tip_assistant_images_subtitle,
@@ -130,7 +126,6 @@ internal object AssistantHelp : HelpContributor {
             )
         ),
         tip(
-            order = 125,
             id = "assistant-downloads",
             title = R.string.help_tip_assistant_downloads_title,
             subtitle = R.string.help_tip_assistant_downloads_subtitle,
@@ -156,7 +151,7 @@ internal object AssistantHelp : HelpContributor {
                 AssistantModel.VisionAdvanced -> R.string.help_tip_assistant_models_page_2_step_2
                 AssistantModel.VisionMax -> R.string.help_tip_assistant_models_page_2_step_3
             }
-            add(modelTip(410, "assistant-${variant.id}", variant.displayName, description, AssistantScreen()))
+            add(modelTip("assistant-${variant.id}", variant.displayName, description, AssistantScreen()))
         }
     }
 

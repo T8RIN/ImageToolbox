@@ -28,7 +28,6 @@ internal object LibrariesInfoHelp : HelpContributor {
 
     override fun tips() = listOf(
         tip(
-            order = 142,
             id = "libraries-licenses",
             title = R.string.help_tip_libraries_licenses_title,
             subtitle = R.string.help_tip_libraries_licenses_subtitle,

@@ -29,7 +29,6 @@ internal object ColorToolsHelp : HelpContributor {
 
     override fun tips() = listOf(
         HelpTip(
-            order = 163,
             id = "color-tools",
             title = R.string.help_tip_color_tools_title,
             subtitle = R.string.help_tip_color_tools_subtitle,

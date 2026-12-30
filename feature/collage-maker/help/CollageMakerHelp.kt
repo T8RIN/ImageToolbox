@@ -28,7 +28,6 @@ internal object CollageMakerHelp : HelpContributor {
 
     override fun tips() = listOf(
         tip(
-            order = 62,
             id = "collage-stitch-stack",
             title = R.string.help_tip_collage_stitch_stack_title,
             subtitle = R.string.help_tip_collage_stitch_stack_subtitle,
@@ -44,7 +43,6 @@ internal object CollageMakerHelp : HelpContributor {
             )
         ),
         tip(
-            order = 63,
             id = "collage-projects",
             title = R.string.help_tip_collage_project_title,
             subtitle = R.string.collage_maker_sub,

@@ -28,7 +28,6 @@ internal object PickColorFromImageHelp : HelpContributor {
 
     override fun tips() = listOf(
         tip(
-            order = 110,
             id = "pick-color",
             title = R.string.help_tip_pick_color_title,
             subtitle = R.string.help_tip_pick_color_subtitle,
@@ -44,7 +43,6 @@ internal object PickColorFromImageHelp : HelpContributor {
             )
         ),
         tip(
-            order = 111,
             id = "color-formats",
             title = R.string.help_tip_color_formats_title,
             subtitle = R.string.help_tip_color_formats_subtitle,

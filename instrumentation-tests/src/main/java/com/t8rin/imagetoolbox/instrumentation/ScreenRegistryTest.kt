@@ -36,6 +36,7 @@ import com.arkivanov.essenty.lifecycle.destroy
 import com.arkivanov.essenty.statekeeper.SerializableContainer
 import com.t8rin.imagetoolbox.core.di.entryPoint
 import com.t8rin.imagetoolbox.core.settings.presentation.model.SettingsGroup
+import com.t8rin.imagetoolbox.core.ui.utils.help.HelpCategory
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenHost
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenRegistryEntryPoint
@@ -117,7 +118,22 @@ class ScreenRegistryTest {
     }
 
     @Test
-    fun helpContributorsKeepTipOrderAndDestinationArguments() {
+    fun helpStartsWithGeneralGuidesAndPrioritizesWorkflows() {
+        val help = targetContext.entryPoint<AssistantEntryPoint>().helpRepository
+        val gettingStarted = help.getTipsForCategory(HelpCategory.GettingStarted)
+        assertEquals(
+            listOf("choose-tool", "tool-shortcuts", "import-save-share"),
+            gettingStarted.take(3).map { it.id }
+        )
+
+        val gif = GifToolsScreen()
+        val imageToGif = GifToolsScreen(type = GifToolsScreen.Type.ImageToGif())
+        assertEquals("gif-workflow", help.tips.first { it.deepLink == gif }.id)
+        assertEquals("gif-from-images", help.tips.first { it.deepLink == imageToGif }.id)
+    }
+
+    @Test
+    fun helpContributorsKeepUniqueIdsAndDestinationArguments() {
         val tips = targetContext.entryPoint<AssistantEntryPoint>().helpRepository.tips
         assertEquals(tips.size, tips.distinctBy { it.id }.size)
 
@@ -132,7 +148,7 @@ class ScreenRegistryTest {
             "model-RIFE" to GifToolsScreen(type = GifToolsScreen.Type.ImageToGif())
         )
         val selected = tips.filter { it.id in expected }
-        assertEquals(expected.toList(), selected.map { it.id to it.deepLink })
+        assertEquals(expected, selected.associate { it.id to it.deepLink })
 
         val links = tips.mapNotNull { it.deepLink }
         assertEquals(links, roundTrip(links))

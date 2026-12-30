@@ -28,7 +28,6 @@ internal object WatermarkingHelp : HelpContributor {
 
     override fun tips() = listOf(
         tip(
-            order = 58,
             id = "draw-watermark",
             title = R.string.help_tip_draw_watermark_title,
             subtitle = R.string.help_tip_draw_watermark_subtitle,
@@ -45,7 +44,6 @@ internal object WatermarkingHelp : HelpContributor {
             )
         ),
         tip(
-            order = 59,
             id = "watermark-readability",
             title = R.string.help_tip_watermark_readability_title,
             subtitle = R.string.help_tip_watermark_readability_subtitle,
@@ -62,7 +60,6 @@ internal object WatermarkingHelp : HelpContributor {
             )
         ),
         tip(
-            order = 60,
             id = "hidden-watermark",
             title = R.string.help_tip_hidden_watermark_title,
             subtitle = R.string.help_tip_hidden_watermark_subtitle,

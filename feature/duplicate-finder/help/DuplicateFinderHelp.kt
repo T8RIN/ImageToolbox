@@ -28,7 +28,6 @@ internal object DuplicateFinderHelp : HelpContributor {
 
     override fun tips() = listOf(
         tip(
-            order = 52,
             id = "duplicate-finder",
             title = R.string.help_tip_duplicate_finder_title,
             subtitle = R.string.help_tip_duplicate_finder_subtitle,

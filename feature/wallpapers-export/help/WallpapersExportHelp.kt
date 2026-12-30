@@ -28,7 +28,6 @@ internal object WallpapersExportHelp : HelpContributor {
 
     override fun tips() = listOf(
         tip(
-            order = 150,
             id = "wallpaper-export",
             title = R.string.help_tip_wallpaper_export_title,
             subtitle = R.string.help_tip_wallpaper_export_subtitle,

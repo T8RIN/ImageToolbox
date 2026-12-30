@@ -32,7 +32,6 @@ internal object RecognizeTextHelp : HelpContributor {
 
     override fun tips() = listOf(
         HelpTip(
-            order = 97,
             id = "ocr",
             title = R.string.help_tip_ocr_title,
             subtitle = R.string.help_tip_ocr_subtitle,
@@ -61,7 +60,6 @@ internal object RecognizeTextHelp : HelpContributor {
             )
         ),
         tip(
-            order = 98,
             id = "ocr-preprocessing",
             title = R.string.help_tip_ocr_preprocessing_title,
             subtitle = R.string.help_tip_ocr_preprocessing_subtitle,
@@ -77,7 +75,6 @@ internal object RecognizeTextHelp : HelpContributor {
             )
         ),
         tip(
-            order = 99,
             id = "ocr-language-data",
             title = R.string.help_tip_ocr_language_data_title,
             subtitle = R.string.help_tip_ocr_language_data_subtitle,
@@ -96,7 +93,6 @@ internal object RecognizeTextHelp : HelpContributor {
             )
         ),
         tip(
-            order = 100,
             id = "searchable-pdf",
             title = R.string.help_tip_searchable_pdf_title,
             subtitle = R.string.help_tip_searchable_pdf_subtitle,
@@ -112,7 +108,6 @@ internal object RecognizeTextHelp : HelpContributor {
             )
         ),
         tip(
-            order = 139,
             id = "ai-ocr",
             title = R.string.help_tip_ai_ocr_title,
             subtitle = R.string.help_tip_ai_ocr_subtitle,
@@ -127,7 +122,6 @@ internal object RecognizeTextHelp : HelpContributor {
             )
         ),
         tip(
-            order = 241,
             id = "ocr-extract-preview",
             title = R.string.recognize_text,
             subtitle = R.string.recognize_text_sub,
@@ -143,7 +137,6 @@ internal object RecognizeTextHelp : HelpContributor {
             )
         ),
         tip(
-            order = 242,
             id = "ocr-latex",
             title = R.string.help_tip_ocr_latex_title,
             subtitle = R.string.help_tip_ocr_latex_description,
@@ -157,7 +150,6 @@ internal object RecognizeTextHelp : HelpContributor {
             )
         ),
         tip(
-            order = 243,
             id = "ocr-batch-text-file",
             title = R.string.ocr_write_to_file,
             subtitle = R.string.ocr_write_to_file_sub,
@@ -172,7 +164,6 @@ internal object RecognizeTextHelp : HelpContributor {
             )
         ),
         tip(
-            order = 244,
             id = "ocr-image-metadata",
             title = R.string.ocr_write_to_metadata,
             subtitle = R.string.ocr_write_to_metadata_sub,
@@ -190,8 +181,8 @@ internal object RecognizeTextHelp : HelpContributor {
 
     private fun modelTips(): List<HelpTip> = buildList {
         val ocr = RecognizeTextScreen(type = RecognizeTextScreen.Type.Extraction())
-        add(modelTip(409, "Tesseract", "Tesseract", R.string.help_tip_ai_ocr_step_1, ocr))
-        add(modelTip(409, "Pix2Text", "Pix2Text INT8", R.string.help_tip_model_pix2text, ocr))
+        add(modelTip("Tesseract", "Tesseract", R.string.help_tip_ai_ocr_step_1, ocr))
+        add(modelTip("Pix2Text", "Pix2Text INT8", R.string.help_tip_model_pix2text, ocr))
         PaddleOCR.Model.entries.forEach { variant ->
             val description = when (variant) {
                 PaddleOCR.Model.CJK -> R.string.help_tip_model_cjk
@@ -213,7 +204,7 @@ internal object RecognizeTextHelp : HelpContributor {
                 PaddleOCR.Model.CJK -> "PaddleOCRv5 · Universal (CJK)"
                 else -> "PaddleOCRv5 · ${variant.title}"
             }
-            add(modelTip(409, "PaddleOCR-${variant.name}", title, description, ocr))
+            add(modelTip("PaddleOCR-${variant.name}", title, description, ocr))
         }
     }
 

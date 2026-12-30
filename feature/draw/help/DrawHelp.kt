@@ -33,7 +33,6 @@ internal object DrawHelp : HelpContributor {
 
     override fun tips() = listOf(
         tip(
-            order = 57,
             id = "partial-blur",
             title = R.string.help_tip_partial_blur_title,
             subtitle = R.string.help_tip_partial_blur_subtitle,
@@ -49,7 +48,6 @@ internal object DrawHelp : HelpContributor {
             )
         ),
         tip(
-            order = 138,
             id = "ai-inpainting",
             title = R.string.help_tip_ai_inpainting_title,
             subtitle = R.string.help_tip_ai_inpainting_subtitle,
@@ -67,7 +65,6 @@ internal object DrawHelp : HelpContributor {
             )
         ),
         tip(
-            order = 170,
             id = "face-privacy",
             title = R.string.help_tip_face_privacy_title,
             subtitle = R.string.help_tip_face_privacy_subtitle,
@@ -84,7 +81,6 @@ internal object DrawHelp : HelpContributor {
             )
         ),
         HelpTip(
-            order = 171,
             id = "drawing-workflow",
             title = R.string.help_tip_drawing_workflow_title,
             subtitle = R.string.help_tip_drawing_workflow_subtitle,
@@ -125,9 +121,9 @@ internal object DrawHelp : HelpContributor {
                 )
             )
         ),
-        modelTip(402, "LaMa", "LaMa", R.string.help_tip_model_lama, DrawScreen()),
-        modelTip(407, "YuNet", "YuNet", R.string.help_tip_model_yunet, DrawScreen()),
-        modelTip(407, "UltraFace", "UltraFace RFB-320", R.string.help_tip_model_ultraface, DrawScreen())
+        modelTip("LaMa", "LaMa", R.string.help_tip_model_lama, DrawScreen()),
+        modelTip("YuNet", "YuNet", R.string.help_tip_model_yunet, DrawScreen()),
+        modelTip("UltraFace", "UltraFace RFB-320", R.string.help_tip_model_ultraface, DrawScreen())
     )
 
 }

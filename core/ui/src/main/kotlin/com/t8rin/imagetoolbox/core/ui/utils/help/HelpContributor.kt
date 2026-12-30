@@ -20,7 +20,8 @@ package com.t8rin.imagetoolbox.core.ui.utils.help
 /**
  * Declare a top-level object in the feature's help/ directory. KSP registers it in Hilt.
  * Each [HelpTip.id] must be unique across the app.
- * Tips with the same order within a contributor keep their declaration order.
+ * The first tip places the feature in the catalog. Put the main guide before
+ * more specific tips for the same destination.
  */
 interface HelpContributor {
     fun tips(): List<HelpTip>

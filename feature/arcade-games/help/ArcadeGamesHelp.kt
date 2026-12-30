@@ -28,7 +28,6 @@ internal object ArcadeGamesHelp : HelpContributor {
 
     override fun tips() = listOf(
         tip(
-            order = 29,
             id = "arcade-games",
             title = R.string.arcade_games,
             subtitle = R.string.arcade_games_sub,

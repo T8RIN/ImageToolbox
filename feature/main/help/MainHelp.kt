@@ -29,7 +29,6 @@ internal object MainHelp : HelpContributor {
 
     override fun tips() = listOf(
         tip(
-            order = 15,
             id = "choose-tool",
             title = R.string.help_tip_choose_tool_title,
             subtitle = R.string.help_tip_choose_tool_subtitle,
@@ -45,7 +44,6 @@ internal object MainHelp : HelpContributor {
             )
         ),
         tip(
-            order = 16,
             id = "tool-shortcuts",
             title = R.string.help_tip_tool_shortcuts_title,
             subtitle = R.string.help_tip_tool_shortcuts_subtitle,

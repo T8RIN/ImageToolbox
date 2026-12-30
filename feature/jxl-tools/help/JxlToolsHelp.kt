@@ -30,7 +30,6 @@ internal object JxlToolsHelp : HelpContributor {
 
     override fun tips() = listOf(
         HelpTip(
-            order = 168,
             id = "jxl-workflow",
             title = R.string.help_tip_jxl_workflow_title,
             subtitle = R.string.help_tip_jxl_workflow_subtitle,
@@ -50,7 +49,6 @@ internal object JxlToolsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 231,
             id = "jxl-extract-frames",
             title = R.string.jxl_type_to_images,
             subtitle = R.string.jxl_type_to_images_sub,
@@ -65,7 +63,6 @@ internal object JxlToolsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 232,
             id = "jxl-from-images",
             title = R.string.jxl_type_to_jxl,
             subtitle = R.string.jxl_type_to_jxl_sub,
@@ -80,7 +77,6 @@ internal object JxlToolsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 233,
             id = "jxl-merge-clips",
             title = R.string.jxl_type_merge,
             subtitle = R.string.jxl_type_merge_sub,
@@ -95,7 +91,6 @@ internal object JxlToolsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 234,
             id = "jxl-to-gif",
             title = R.string.jxl_type_to_gif,
             subtitle = R.string.jxl_type_to_gif_sub,
@@ -110,7 +105,6 @@ internal object JxlToolsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 235,
             id = "jxl-to-apng",
             title = R.string.jxl_type_to_apng,
             subtitle = R.string.jxl_type_to_apng_sub,
@@ -125,7 +119,6 @@ internal object JxlToolsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 236,
             id = "jxl-to-webp",
             title = R.string.jxl_type_to_webp,
             subtitle = R.string.jxl_type_to_webp_sub,
@@ -140,7 +133,6 @@ internal object JxlToolsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 237,
             id = "jpeg-to-jxl-reconstruction",
             title = R.string.jpeg_type_to_jxl,
             subtitle = R.string.jpeg_type_to_jxl_sub,
@@ -155,7 +147,6 @@ internal object JxlToolsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 238,
             id = "jxl-to-jpeg-reconstruction",
             title = R.string.jxl_type_to_jpeg,
             subtitle = R.string.jxl_type_to_jpeg_sub,

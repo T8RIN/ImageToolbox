@@ -28,7 +28,6 @@ internal object AudioCoverExtractorHelp : HelpContributor {
 
     override fun tips() = listOf(
         tip(
-            order = 69,
             id = "audio-cover-extractor",
             title = R.string.help_tip_audio_cover_extractor_title,
             subtitle = R.string.help_tip_audio_cover_extractor_subtitle,

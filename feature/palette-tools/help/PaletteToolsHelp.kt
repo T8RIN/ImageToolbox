@@ -28,7 +28,6 @@ internal object PaletteToolsHelp : HelpContributor {
 
     override fun tips() = listOf(
         tip(
-            order = 112,
             id = "palette-library",
             title = R.string.help_tip_palette_library_title,
             subtitle = R.string.help_tip_palette_library_subtitle,

@@ -28,7 +28,6 @@ internal object NoiseGenerationHelp : HelpContributor {
 
     override fun tips() = listOf(
         tip(
-            order = 148,
             id = "noise-generation",
             title = R.string.help_tip_noise_generation_title,
             subtitle = R.string.help_tip_noise_generation_subtitle,

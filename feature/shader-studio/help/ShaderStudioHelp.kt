@@ -28,7 +28,6 @@ internal object ShaderStudioHelp : HelpContributor {
 
     override fun tips() = listOf(
         tip(
-            order = 144,
             id = "shader-studio",
             title = R.string.help_tip_shader_studio_title,
             subtitle = R.string.help_tip_shader_studio_subtitle,

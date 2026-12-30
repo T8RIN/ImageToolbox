@@ -28,7 +28,6 @@ internal object GradientMakerHelp : HelpContributor {
 
     override fun tips() = listOf(
         tip(
-            order = 114,
             id = "gradients",
             title = R.string.help_tip_gradients_title,
             subtitle = R.string.help_tip_gradients_subtitle,

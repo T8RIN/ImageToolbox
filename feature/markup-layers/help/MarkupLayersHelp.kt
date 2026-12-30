@@ -29,7 +29,6 @@ internal object MarkupLayersHelp : HelpContributor {
 
     override fun tips() = listOf(
         HelpTip(
-            order = 151,
             id = "markup-projects",
             title = R.string.help_tip_markup_projects_title,
             subtitle = R.string.help_tip_markup_projects_subtitle,

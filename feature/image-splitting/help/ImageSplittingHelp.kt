@@ -28,7 +28,6 @@ internal object ImageSplittingHelp : HelpContributor {
 
     override fun tips() = listOf(
         tip(
-            order = 64,
             id = "image-splitting",
             title = R.string.help_tip_image_splitting_title,
             subtitle = R.string.help_tip_image_splitting_subtitle,

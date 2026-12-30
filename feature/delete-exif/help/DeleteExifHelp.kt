@@ -31,7 +31,6 @@ internal object DeleteExifHelp : HelpContributor {
 
     override fun tips() = listOf(
         HelpTip(
-            order = 172,
             id = "exif-removal",
             title = R.string.help_tip_exif_removal_title,
             subtitle = R.string.help_tip_exif_removal_subtitle,
@@ -52,7 +51,6 @@ internal object DeleteExifHelp : HelpContributor {
             )
         ),
         tip(
-            order = 173,
             id = "exif-replacement",
             title = R.string.replace_exif,
             subtitle = R.string.exif_generation_settings,

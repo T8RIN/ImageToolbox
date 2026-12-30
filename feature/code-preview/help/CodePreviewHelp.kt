@@ -29,7 +29,6 @@ internal object CodePreviewHelp : HelpContributor {
 
     override fun tips() = listOf(
         HelpTip(
-            order = 161,
             id = "code-preview",
             title = R.string.help_tip_code_preview_title,
             subtitle = R.string.help_tip_code_preview_subtitle,

@@ -63,7 +63,6 @@ internal object PdfToolsHelp : HelpContributor {
 
     override fun tips() = listOf(
         tip(
-            order = 2,
             id = "pdf-compression",
             title = R.string.compress_pdf,
             subtitle = R.string.help_tip_pdf_compression_subtitle,
@@ -78,7 +77,6 @@ internal object PdfToolsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 3,
             id = "pdf-annotation-cleanup",
             title = R.string.remove_annotations,
             subtitle = R.string.help_tip_pdf_annotation_cleanup_subtitle,
@@ -93,7 +91,6 @@ internal object PdfToolsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 85,
             id = "pdf-hub",
             title = R.string.help_tip_pdf_hub_title,
             subtitle = R.string.help_tip_pdf_hub_subtitle,
@@ -109,7 +106,6 @@ internal object PdfToolsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 86,
             id = "pdf-batch",
             title = R.string.help_tip_pdf_batch_title,
             subtitle = R.string.help_tip_pdf_batch_subtitle,
@@ -124,7 +120,6 @@ internal object PdfToolsHelp : HelpContributor {
             )
         ),
         HelpTip(
-            order = 87,
             id = "images-to-pdf",
             title = R.string.help_tip_images_to_pdf_title,
             subtitle = R.string.help_tip_images_to_pdf_subtitle,
@@ -153,7 +148,6 @@ internal object PdfToolsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 88,
             id = "pdf-page-size-margins",
             title = R.string.help_tip_pdf_page_size_margins_title,
             subtitle = R.string.help_tip_pdf_page_size_margins_subtitle,
@@ -169,7 +163,6 @@ internal object PdfToolsHelp : HelpContributor {
             )
         ),
         HelpTip(
-            order = 91,
             id = "pdf-protection",
             title = R.string.help_tip_pdf_protection_title,
             subtitle = R.string.help_tip_pdf_protection_subtitle,
@@ -198,7 +191,6 @@ internal object PdfToolsHelp : HelpContributor {
             )
         ),
         HelpTip(
-            order = 92,
             id = "pdf-page-organization",
             title = R.string.help_tip_pdf_page_organization_title,
             subtitle = R.string.help_tip_pdf_page_organization_subtitle,
@@ -227,7 +219,6 @@ internal object PdfToolsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 93,
             id = "pdf-annotations",
             title = R.string.help_tip_pdf_annotations_title,
             subtitle = R.string.help_tip_pdf_annotations_subtitle,
@@ -243,7 +234,6 @@ internal object PdfToolsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 94,
             id = "pdf-optimize-repair",
             title = R.string.help_tip_pdf_optimize_repair_title,
             subtitle = R.string.help_tip_pdf_optimize_repair_subtitle,
@@ -259,7 +249,6 @@ internal object PdfToolsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 95,
             id = "pdf-extract-images",
             title = R.string.help_tip_pdf_extract_images_title,
             subtitle = R.string.help_tip_pdf_extract_images_subtitle,
@@ -275,7 +264,6 @@ internal object PdfToolsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 96,
             id = "pdf-metadata-flatten-print",
             title = R.string.help_tip_pdf_metadata_flatten_print_title,
             subtitle = R.string.help_tip_pdf_metadata_flatten_print_subtitle,
@@ -291,7 +279,6 @@ internal object PdfToolsHelp : HelpContributor {
             )
         ),
         HelpTip(
-            order = 177,
             id = "pdf-comparison",
             title = R.string.help_tip_pdf_comparison_title,
             subtitle = R.string.help_tip_pdf_comparison_subtitle,
@@ -311,7 +298,6 @@ internal object PdfToolsHelp : HelpContributor {
             )
         ),
         HelpTip(
-            order = 178,
             id = "pdf-page-resizing",
             title = R.string.help_tip_pdf_page_resizing_title,
             subtitle = R.string.help_tip_pdf_page_resizing_subtitle,
@@ -332,7 +318,6 @@ internal object PdfToolsHelp : HelpContributor {
             )
         ),
         HelpTip(
-            order = 179,
             id = "pdf-sanitizing",
             title = R.string.help_tip_pdf_sanitizing_title,
             subtitle = R.string.help_tip_pdf_sanitizing_subtitle,
@@ -352,7 +337,6 @@ internal object PdfToolsHelp : HelpContributor {
             )
         ),
         HelpTip(
-            order = 180,
             id = "pdf-contact-sheets",
             title = R.string.help_tip_pdf_contact_sheets_title,
             subtitle = R.string.help_tip_pdf_contact_sheets_subtitle,
@@ -373,7 +357,6 @@ internal object PdfToolsHelp : HelpContributor {
             )
         ),
         HelpTip(
-            order = 181,
             id = "pdf-dark-reading",
             title = R.string.help_tip_pdf_dark_reading_title,
             subtitle = R.string.help_tip_pdf_dark_reading_subtitle,
@@ -393,7 +376,6 @@ internal object PdfToolsHelp : HelpContributor {
             )
         ),
         HelpTip(
-            order = 182,
             id = "pdf-image-extraction",
             title = R.string.help_tip_pdf_image_extraction_title,
             subtitle = R.string.help_tip_pdf_image_extraction_subtitle,
@@ -413,7 +395,6 @@ internal object PdfToolsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 191,
             id = "pdf-merge",
             title = R.string.merge_pdf,
             subtitle = R.string.merge_pdf_sub,
@@ -428,7 +409,6 @@ internal object PdfToolsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 192,
             id = "pdf-split-selection",
             title = R.string.split_pdf,
             subtitle = R.string.split_pdf_sub,
@@ -443,7 +423,6 @@ internal object PdfToolsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 193,
             id = "pdf-remove-pages",
             title = R.string.remove_pages_pdf,
             subtitle = R.string.remove_pages_pdf_sub,
@@ -458,7 +437,6 @@ internal object PdfToolsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 194,
             id = "pdf-rearrange",
             title = R.string.rearrange_pdf,
             subtitle = R.string.rearrange_pdf_sub,
@@ -473,7 +451,6 @@ internal object PdfToolsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 195,
             id = "pdf-rotate-pages",
             title = R.string.rotate_pdf,
             subtitle = R.string.rotate_pdf_sub,
@@ -488,7 +465,6 @@ internal object PdfToolsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 196,
             id = "pdf-crop-pages",
             title = R.string.crop_pdf,
             subtitle = R.string.crop_pdf_sub,
@@ -503,7 +479,6 @@ internal object PdfToolsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 197,
             id = "pdf-page-numbers",
             title = R.string.page_numbers,
             subtitle = R.string.page_numbers_sub,
@@ -518,7 +493,6 @@ internal object PdfToolsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 198,
             id = "pdf-text-watermark",
             title = R.string.watermark_pdf,
             subtitle = R.string.watermark_pdf_sub,
@@ -533,7 +507,6 @@ internal object PdfToolsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 199,
             id = "pdf-markup",
             title = R.string.pdf_markup,
             subtitle = R.string.pdf_markup_sub,
@@ -546,7 +519,6 @@ internal object PdfToolsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 200,
             id = "pdf-visible-signature",
             title = R.string.signature,
             subtitle = R.string.signature_sub,
@@ -562,7 +534,6 @@ internal object PdfToolsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 201,
             id = "pdf-password-protection",
             title = R.string.protect_pdf,
             subtitle = R.string.protect_pdf_sub,
@@ -577,7 +548,6 @@ internal object PdfToolsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 202,
             id = "pdf-unlock-password",
             title = R.string.unlock_pdf,
             subtitle = R.string.unlock_pdf_sub,
@@ -592,7 +562,6 @@ internal object PdfToolsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 203,
             id = "pdf-grayscale-images",
             title = R.string.grayscale,
             subtitle = R.string.grayscale_pdf_sub,
@@ -607,7 +576,6 @@ internal object PdfToolsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 204,
             id = "pdf-repair-structure",
             title = R.string.repair_pdf,
             subtitle = R.string.repair_pdf_sub,
@@ -622,7 +590,6 @@ internal object PdfToolsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 205,
             id = "pdf-flatten-pages",
             title = R.string.flatten_pdf,
             subtitle = R.string.flatten_pdf_sub,
@@ -637,7 +604,6 @@ internal object PdfToolsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 206,
             id = "pdf-split-zip",
             title = R.string.zip_pdf,
             subtitle = R.string.zip_pdf_sub,
@@ -652,7 +618,6 @@ internal object PdfToolsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 207,
             id = "pdf-comic-archive",
             title = R.string.comic_to_pdf,
             subtitle = R.string.comic_to_pdf_sub,
@@ -667,7 +632,6 @@ internal object PdfToolsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 208,
             id = "pdf-print-layout",
             title = R.string.print_pdf,
             subtitle = R.string.print_pdf_sub,
@@ -682,7 +646,6 @@ internal object PdfToolsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 209,
             id = "pdf-preview-search",
             title = R.string.preview_pdf,
             subtitle = R.string.preview_pdf_sub,
@@ -697,7 +660,6 @@ internal object PdfToolsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 210,
             id = "pdf-text-extraction",
             title = R.string.pdf_to_text,
             subtitle = R.string.pdf_to_text_sub,
@@ -712,7 +674,6 @@ internal object PdfToolsHelp : HelpContributor {
             )
         ),
         formatTip(
-            order = 394,
             id = "format-pdf",
             title = R.string.help_tip_format_pdf_title,
             subtitle = R.string.help_tip_format_pdf_subtitle,

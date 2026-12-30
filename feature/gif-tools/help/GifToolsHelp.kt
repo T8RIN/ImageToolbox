@@ -32,7 +32,6 @@ internal object GifToolsHelp : HelpContributor {
 
     override fun tips() = listOf(
         HelpTip(
-            order = 165,
             id = "gif-workflow",
             title = R.string.help_tip_gif_workflow_title,
             subtitle = R.string.help_tip_gif_workflow_subtitle,
@@ -52,7 +51,6 @@ internal object GifToolsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 211,
             id = "gif-extract-frames",
             title = R.string.gif_type_to_image,
             subtitle = R.string.gif_type_to_image_sub,
@@ -67,7 +65,6 @@ internal object GifToolsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 212,
             id = "gif-from-images",
             title = R.string.gif_type_to_gif,
             subtitle = R.string.gif_type_to_gif_sub,
@@ -84,7 +81,6 @@ internal object GifToolsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 213,
             id = "gif-merge-clips",
             title = R.string.gif_type_merge,
             subtitle = R.string.gif_type_merge_sub,
@@ -100,7 +96,6 @@ internal object GifToolsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 214,
             id = "gif-to-apng",
             title = R.string.gif_type_to_apng,
             subtitle = R.string.gif_type_to_apng_sub,
@@ -115,7 +110,6 @@ internal object GifToolsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 215,
             id = "gif-to-webp",
             title = R.string.gif_type_to_webp,
             subtitle = R.string.gif_type_to_webp_sub,
@@ -130,7 +124,6 @@ internal object GifToolsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 216,
             id = "gif-to-jxl",
             title = R.string.gif_type_to_jxl,
             subtitle = R.string.gif_type_to_jxl_sub,
@@ -145,7 +138,6 @@ internal object GifToolsHelp : HelpContributor {
             )
         ),
         formatTip(
-            order = 391,
             id = "format-gif",
             title = R.string.help_tip_format_gif_title,
             subtitle = R.string.help_tip_format_gif_subtitle,
@@ -158,7 +150,6 @@ internal object GifToolsHelp : HelpContributor {
             deepLink = GifToolsScreen()
         ),
         modelTip(
-            405,
             "RIFE",
             "RIFE v4.9",
             R.string.help_tip_gif_from_images_rife,

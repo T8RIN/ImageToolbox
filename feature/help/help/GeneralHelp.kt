@@ -35,7 +35,6 @@ internal object GeneralHelp : HelpContributor {
 
     override fun tips() = listOf(
         tip(
-            order = 17,
             id = "import-save-share",
             title = R.string.help_tip_import_save_share_title,
             subtitle = R.string.help_tip_import_save_share_subtitle,
@@ -50,7 +49,6 @@ internal object GeneralHelp : HelpContributor {
             )
         ),
         tip(
-            order = 20,
             id = "presets-settings",
             title = R.string.help_tip_presets_settings_title,
             subtitle = R.string.help_tip_presets_settings_subtitle,
@@ -65,7 +63,6 @@ internal object GeneralHelp : HelpContributor {
             )
         ),
         HelpTip(
-            order = 73,
             id = "filenames",
             title = R.string.help_tip_filenames_title,
             subtitle = R.string.help_tip_filenames_subtitle,
@@ -93,7 +90,6 @@ internal object GeneralHelp : HelpContributor {
             )
         ),
         tip(
-            order = 78,
             id = "save-vs-share",
             title = R.string.help_tip_save_vs_share_title,
             subtitle = R.string.help_tip_save_vs_share_subtitle,
@@ -108,7 +104,6 @@ internal object GeneralHelp : HelpContributor {
             )
         ),
         tip(
-            order = 149,
             id = "generated-asset-resolution",
             title = R.string.help_tip_generated_asset_resolution_title,
             subtitle = R.string.help_tip_generated_asset_resolution_subtitle,
@@ -123,7 +118,6 @@ internal object GeneralHelp : HelpContributor {
             )
         ),
         HelpTip(
-            order = 183,
             id = "large-files",
             title = R.string.help_tip_large_files_title,
             subtitle = R.string.help_tip_large_files_subtitle,
@@ -151,7 +145,6 @@ internal object GeneralHelp : HelpContributor {
             )
         ),
         tip(
-            order = 188,
             id = "sharing-import",
             title = R.string.help_tip_sharing_import_title,
             subtitle = R.string.help_tip_sharing_import_subtitle,

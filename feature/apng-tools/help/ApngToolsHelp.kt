@@ -31,7 +31,6 @@ internal object ApngToolsHelp : HelpContributor {
 
     override fun tips() = listOf(
         HelpTip(
-            order = 166,
             id = "apng-workflow",
             title = R.string.help_tip_apng_workflow_title,
             subtitle = R.string.help_tip_apng_workflow_subtitle,
@@ -51,7 +50,6 @@ internal object ApngToolsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 217,
             id = "apng-extract-frames",
             title = R.string.apng_type_to_image,
             subtitle = R.string.apng_type_to_image_sub,
@@ -66,7 +64,6 @@ internal object ApngToolsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 218,
             id = "apng-from-images",
             title = R.string.apng_type_to_apng,
             subtitle = R.string.apng_type_to_apng_sub,
@@ -81,7 +78,6 @@ internal object ApngToolsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 219,
             id = "apng-merge-clips",
             title = R.string.apng_type_merge,
             subtitle = R.string.apng_type_merge_sub,
@@ -97,7 +93,6 @@ internal object ApngToolsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 220,
             id = "apng-to-gif",
             title = R.string.apng_type_to_gif,
             subtitle = R.string.apng_type_to_gif_sub,
@@ -112,7 +107,6 @@ internal object ApngToolsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 221,
             id = "apng-to-webp",
             title = R.string.apng_type_to_webp,
             subtitle = R.string.apng_type_to_webp_sub,
@@ -127,7 +121,6 @@ internal object ApngToolsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 222,
             id = "apng-to-jxl",
             title = R.string.apng_type_to_jxl,
             subtitle = R.string.apng_type_to_jxl_sub,
@@ -142,7 +135,6 @@ internal object ApngToolsHelp : HelpContributor {
             )
         ),
         formatTip(
-            order = 392,
             id = "format-apng",
             title = R.string.help_tip_format_apng_title,
             subtitle = R.string.help_tip_format_apng_subtitle,

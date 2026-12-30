@@ -34,7 +34,6 @@ internal object AiToolsHelp : HelpContributor {
 
     override fun tips() = listOf(
         HelpTip(
-            order = 1,
             id = "depth-effects",
             title = R.string.help_tip_depth_effects_title,
             subtitle = R.string.help_tip_depth_effects_subtitle,
@@ -73,7 +72,6 @@ internal object AiToolsHelp : HelpContributor {
             )
         ),
         HelpTip(
-            order = 118,
             id = "ai-models",
             title = R.string.help_tip_ai_models_title,
             subtitle = R.string.help_tip_ai_models_subtitle,
@@ -103,7 +101,6 @@ internal object AiToolsHelp : HelpContributor {
             )
         ),
         HelpTip(
-            order = 120,
             id = "ai-parameters",
             title = R.string.help_tip_ai_parameters_title,
             subtitle = R.string.help_tip_ai_parameters_subtitle,
@@ -141,7 +138,6 @@ internal object AiToolsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 126,
             id = "ai-upscaling",
             title = R.string.help_tip_ai_upscaling_title,
             subtitle = R.string.help_tip_ai_upscaling_subtitle,
@@ -156,7 +152,6 @@ internal object AiToolsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 127,
             id = "ai-cleanup",
             title = R.string.help_tip_ai_cleanup_title,
             subtitle = R.string.help_tip_ai_cleanup_subtitle,
@@ -172,7 +167,6 @@ internal object AiToolsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 128,
             id = "ai-scratches",
             title = R.string.help_tip_ai_scratches_title,
             subtitle = R.string.help_tip_ai_scratches_description,
@@ -186,7 +180,6 @@ internal object AiToolsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 129,
             id = "ai-colorization",
             title = R.string.help_tip_ai_colorization_title,
             subtitle = R.string.help_tip_ai_colorization_subtitle,
@@ -201,7 +194,6 @@ internal object AiToolsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 130,
             id = "ai-face-restoration",
             title = R.string.help_tip_ai_face_restoration_title,
             subtitle = R.string.help_tip_ai_face_restoration_subtitle,
@@ -216,7 +208,6 @@ internal object AiToolsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 131,
             id = "ai-dehaze",
             title = R.string.help_tip_ai_dehaze_title,
             subtitle = R.string.help_tip_ai_dehaze_subtitle,
@@ -231,7 +222,6 @@ internal object AiToolsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 132,
             id = "ai-document-cleanup",
             title = R.string.help_tip_ai_document_cleanup_title,
             subtitle = R.string.help_tip_ai_document_cleanup_subtitle,
@@ -246,7 +236,6 @@ internal object AiToolsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 133,
             id = "ai-line-art",
             title = R.string.help_tip_ai_line_art_title,
             subtitle = R.string.help_tip_ai_line_art_description,
@@ -260,7 +249,6 @@ internal object AiToolsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 134,
             id = "ai-style-transfer",
             title = R.string.help_tip_ai_style_transfer_title,
             subtitle = R.string.help_tip_ai_style_transfer_subtitle,
@@ -275,7 +263,6 @@ internal object AiToolsHelp : HelpContributor {
             )
         ),
         HelpTip(
-            order = 135,
             id = "ai-detection",
             title = R.string.help_tip_ai_detection_title,
             subtitle = R.string.help_tip_ai_detection_subtitle,
@@ -304,7 +291,6 @@ internal object AiToolsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 137,
             id = "ai-diffusion",
             title = R.string.help_tip_ai_diffusion_title,
             subtitle = R.string.help_tip_ai_diffusion_subtitle,
@@ -321,7 +307,6 @@ internal object AiToolsHelp : HelpContributor {
             }
         ),
         HelpTip(
-            order = 143,
             id = "ai-stability",
             title = R.string.help_tip_ai_stability_title,
             subtitle = R.string.help_tip_ai_stability_subtitle,
@@ -354,7 +339,6 @@ internal object AiToolsHelp : HelpContributor {
     private fun modelTips() = NeuralModel.entries.map { model ->
         val type = requireNotNull(model.type)
         tip(
-            order = 401,
             id = "model-${model.name}",
             title = type.title(),
             subtitle = type.title(),

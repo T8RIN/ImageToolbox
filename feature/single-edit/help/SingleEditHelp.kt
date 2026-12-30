@@ -28,7 +28,6 @@ internal object SingleEditHelp : HelpContributor {
 
     override fun tips() = listOf(
         tip(
-            order = 19,
             id = "single-edit",
             title = R.string.help_tip_single_edit_title,
             subtitle = R.string.help_tip_single_edit_subtitle,

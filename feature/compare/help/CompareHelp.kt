@@ -29,7 +29,6 @@ internal object CompareHelp : HelpContributor {
 
     override fun tips() = listOf(
         tip(
-            order = 84,
             id = "compare-preview",
             title = R.string.help_tip_compare_preview_title,
             subtitle = R.string.help_tip_compare_preview_subtitle,
@@ -47,7 +46,7 @@ internal object CompareHelp : HelpContributor {
                 R.string.help_tip_compare_animation
             )
         ),
-        modelTip(404, "LPIPS", "LPIPS AlexNet", R.string.help_tip_compare_lpips, CompareScreen())
+        modelTip("LPIPS", "LPIPS AlexNet", R.string.help_tip_compare_lpips, CompareScreen())
     )
 
 }

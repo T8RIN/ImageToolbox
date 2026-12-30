@@ -33,7 +33,6 @@ internal object EraseBackgroundHelp : HelpContributor {
 
     override fun tips() = listOf(
         HelpTip(
-            order = 55,
             id = "background-remover",
             title = R.string.help_tip_background_remover_title,
             subtitle = R.string.help_tip_background_remover_subtitle,
@@ -62,7 +61,6 @@ internal object EraseBackgroundHelp : HelpContributor {
             )
         ),
         tip(
-            order = 56,
             id = "background-edges",
             title = R.string.help_tip_background_edges_title,
             subtitle = R.string.help_tip_background_edges_subtitle,
@@ -80,7 +78,6 @@ internal object EraseBackgroundHelp : HelpContributor {
             )
         ),
         tip(
-            order = 136,
             id = "ai-background-models",
             title = R.string.help_tip_ai_background_models_title,
             subtitle = R.string.help_tip_ai_background_models_subtitle,
@@ -95,7 +92,6 @@ internal object EraseBackgroundHelp : HelpContributor {
             )
         ),
         tip(
-            order = 187,
             id = "transparent-output",
             title = R.string.help_tip_transparent_output_title,
             subtitle = R.string.help_tip_transparent_output_subtitle,
@@ -114,12 +110,11 @@ internal object EraseBackgroundHelp : HelpContributor {
 
     private fun modelTips(): List<HelpTip> = buildList {
         val background = EraseBackgroundScreen()
-        add(modelTip(406, "MobileSAM", "MobileSAM", R.string.help_tip_ai_background_models_step_2, background))
-        add(modelTip(406, "ViTMatte", "ViTMatte Small", R.string.help_tip_background_edges_vitmatte, background))
+        add(modelTip("MobileSAM", "MobileSAM", R.string.help_tip_ai_background_models_step_2, background))
+        add(modelTip("ViTMatte", "ViTMatte Small", R.string.help_tip_background_edges_vitmatte, background))
         if (!Flavor.isFoss()) {
             add(
                 modelTip(
-                    406,
                     "MLKitSubject",
                     "ML Kit Subject Segmentation",
                     R.string.help_tip_model_subject,
@@ -128,7 +123,6 @@ internal object EraseBackgroundHelp : HelpContributor {
             )
             add(
                 modelTip(
-                    406,
                     "MLKitSelfie",
                     "ML Kit Selfie Segmentation",
                     R.string.help_tip_model_selfie,

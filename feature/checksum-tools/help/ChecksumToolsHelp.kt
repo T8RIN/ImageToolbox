@@ -28,7 +28,6 @@ internal object ChecksumToolsHelp : HelpContributor {
 
     override fun tips() = listOf(
         tip(
-            order = 106,
             id = "checksums-for-names",
             title = R.string.help_tip_checksums_for_names_title,
             subtitle = R.string.help_tip_checksums_for_names_subtitle,
@@ -44,7 +43,6 @@ internal object ChecksumToolsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 107,
             id = "checksum-tool-tabs",
             title = R.string.help_tip_checksum_tool_tabs_title,
             subtitle = R.string.help_tip_checksum_tool_tabs_subtitle,

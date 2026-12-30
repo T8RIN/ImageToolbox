@@ -20,6 +20,7 @@ package com.t8rin.imagetoolbox.feature.help.data
 import com.t8rin.imagetoolbox.core.ui.utils.help.HelpCategory
 import com.t8rin.imagetoolbox.core.ui.utils.help.HelpContributor
 import com.t8rin.imagetoolbox.core.ui.utils.help.HelpTip
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.feature.help.domain.HelpRepository
 import javax.inject.Inject
 
@@ -31,9 +32,10 @@ internal class HelpRepositoryImpl @Inject constructor(
 
     override val tips: List<HelpTip> = contributors
         .map { it.tips() }
-        .sortedBy { it.firstOrNull()?.id }
+        .filter { it.isNotEmpty() }
+        .sortedWith(compareBy(firstTipComparator) { it.first() })
         .flatten()
-        .sortedBy { it.order }
+        .sortedBy { it.category in referenceCategories }
 
     private val tipsById = buildMap {
         tips.forEach { tip ->
@@ -51,4 +53,19 @@ internal class HelpRepositoryImpl @Inject constructor(
         it.key == categoryKey
     }
 
+    private companion object {
+        val firstTipComparator = compareBy<HelpTip>(
+            HelpTip::category,
+            { it.deepLink?.isStackRoot != true },
+            { it.deepLink is Screen.Page },
+            { it.deepLink?.id },
+            HelpTip::id
+        )
+
+        val referenceCategories = setOf(
+            HelpCategory.Filters,
+            HelpCategory.Textures,
+            HelpCategory.AiModels
+        )
+    }
 }

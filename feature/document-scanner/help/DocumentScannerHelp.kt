@@ -28,7 +28,6 @@ internal object DocumentScannerHelp : HelpContributor {
 
     override fun tips() = listOf(
         tip(
-            order = 89,
             id = "document-scanner",
             title = R.string.help_tip_document_scanner_title,
             subtitle = R.string.help_tip_document_scanner_subtitle,
@@ -46,7 +45,6 @@ internal object DocumentScannerHelp : HelpContributor {
             )
         ),
         tip(
-            order = 90,
             id = "scan-cleanup",
             title = R.string.help_tip_scan_cleanup_title,
             subtitle = R.string.help_tip_scan_cleanup_subtitle,

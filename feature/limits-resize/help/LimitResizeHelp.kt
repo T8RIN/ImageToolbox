@@ -28,7 +28,6 @@ internal object LimitResizeHelp : HelpContributor {
 
     override fun tips() = listOf(
         tip(
-            order = 39,
             id = "limit-resize",
             title = R.string.help_tip_limit_resize_title,
             subtitle = R.string.help_tip_limit_resize_subtitle,
@@ -44,7 +43,6 @@ internal object LimitResizeHelp : HelpContributor {
             )
         ),
         tip(
-            order = 43,
             id = "limit-resize-modes",
             title = R.string.help_tip_limit_resize_modes_title,
             subtitle = R.string.help_tip_limit_resize_modes_subtitle,

@@ -29,7 +29,6 @@ internal object PalettePdfToolHelp : HelpContributor {
 
     override fun tips() = listOf(
         HelpTip(
-            order = 164,
             id = "palette-pdf",
             title = R.string.help_tip_palette_pdf_title,
             subtitle = R.string.help_tip_palette_pdf_subtitle,

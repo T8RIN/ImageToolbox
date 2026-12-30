@@ -30,7 +30,6 @@ internal object ArchiveToolsHelp : HelpContributor {
 
     override fun tips() = listOf(
         tip(
-            order = 105,
             id = "cipher-zip",
             title = R.string.help_tip_cipher_zip_title,
             subtitle = R.string.help_tip_cipher_zip_subtitle,
@@ -46,7 +45,6 @@ internal object ArchiveToolsHelp : HelpContributor {
             )
         ),
         HelpTip(
-            order = 175,
             id = "archive-workflow",
             title = R.string.help_tip_archive_workflow_title,
             subtitle = R.string.help_tip_archive_workflow_subtitle,

@@ -29,7 +29,6 @@ internal object CropHelp : HelpContributor {
 
     override fun tips() = listOf(
         HelpTip(
-            order = 46,
             id = "crop-straighten",
             title = R.string.help_tip_crop_straighten_title,
             subtitle = R.string.help_tip_crop_straighten_subtitle,

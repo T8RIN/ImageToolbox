@@ -29,7 +29,6 @@ internal object EmojiKitchenHelp : HelpContributor {
 
     override fun tips() = listOf(
         HelpTip(
-            order = 160,
             id = "emoji-kitchen",
             title = R.string.emoji_kitchen,
             subtitle = R.string.emoji_kitchen_description,

@@ -28,7 +28,6 @@ internal object AppLogsHelp : HelpContributor {
 
     override fun tips() = listOf(
         tip(
-            order = 190,
             id = "logs-feedback",
             title = R.string.help_tip_logs_feedback_title,
             subtitle = R.string.help_tip_logs_feedback_subtitle,

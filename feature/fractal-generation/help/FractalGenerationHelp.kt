@@ -29,7 +29,6 @@ internal object FractalGenerationHelp : HelpContributor {
 
     override fun tips() = listOf(
         HelpTip(
-            order = 162,
             id = "fractal-generation",
             title = R.string.help_tip_fractal_generation_title,
             subtitle = R.string.help_tip_fractal_generation_subtitle,

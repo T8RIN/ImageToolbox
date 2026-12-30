@@ -29,7 +29,6 @@ internal object AsciiArtHelp : HelpContributor {
 
     override fun tips() = listOf(
         HelpTip(
-            order = 169,
             id = "ascii-workflow",
             title = R.string.help_tip_ascii_workflow_title,
             subtitle = R.string.help_tip_ascii_workflow_subtitle,

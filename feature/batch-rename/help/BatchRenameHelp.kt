@@ -28,7 +28,6 @@ internal object BatchRenameHelp : HelpContributor {
 
     override fun tips() = listOf(
         tip(
-            order = 51,
             id = "batch-rename",
             title = R.string.help_tip_batch_rename_title,
             subtitle = R.string.help_tip_batch_rename_subtitle,

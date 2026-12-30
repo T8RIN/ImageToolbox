@@ -29,7 +29,6 @@ internal object CurvesHelp : HelpContributor {
 
     override fun tips() = listOf(
         HelpTip(
-            order = 153,
             id = "tone-curves",
             title = R.string.help_tip_tone_curves_title,
             subtitle = R.string.help_tip_tone_curves_subtitle,

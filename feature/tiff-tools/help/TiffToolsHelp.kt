@@ -26,7 +26,6 @@ internal object TiffToolsHelp : HelpContributor {
 
     override fun tips() = listOf(
         tip(
-            order = 223,
             id = "tiff-extract-pages",
             title = R.string.tiff_type_to_image,
             subtitle = R.string.tiff_type_to_image_sub,
@@ -41,7 +40,6 @@ internal object TiffToolsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 224,
             id = "tiff-from-images",
             title = R.string.tiff_type_to_tiff,
             subtitle = R.string.tiff_type_to_tiff_sub,

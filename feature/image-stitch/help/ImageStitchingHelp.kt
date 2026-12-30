@@ -30,7 +30,6 @@ internal object ImageStitchingHelp : HelpContributor {
 
     override fun tips() = listOf(
         HelpTip(
-            order = 154,
             id = "stitching-modes",
             title = R.string.help_tip_stitching_modes_title,
             subtitle = R.string.help_tip_stitching_modes_subtitle,
@@ -60,8 +59,8 @@ internal object ImageStitchingHelp : HelpContributor {
                 )
             )
         ),
-        modelTip(403, "ALIKED", "ALIKED", R.string.help_tip_model_aliked, ImageStitchingScreen()),
-        modelTip(403, "LightGlue", "LightGlue", R.string.help_tip_model_lightglue, ImageStitchingScreen())
+        modelTip("ALIKED", "ALIKED", R.string.help_tip_model_aliked, ImageStitchingScreen()),
+        modelTip("LightGlue", "LightGlue", R.string.help_tip_model_lightglue, ImageStitchingScreen())
     )
 
 }

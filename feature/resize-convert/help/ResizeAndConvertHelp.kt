@@ -30,7 +30,6 @@ internal object ResizeAndConvertHelp : HelpContributor {
 
     override fun tips() = listOf(
         tip(
-            order = 18,
             id = "batch-workflow",
             title = R.string.help_tip_batch_workflow_title,
             subtitle = R.string.help_tip_batch_workflow_subtitle,
@@ -46,7 +45,6 @@ internal object ResizeAndConvertHelp : HelpContributor {
             )
         ),
         HelpTip(
-            order = 37,
             id = "resize-convert",
             title = R.string.help_tip_resize_convert_title,
             subtitle = R.string.help_tip_resize_convert_subtitle,
@@ -75,7 +73,6 @@ internal object ResizeAndConvertHelp : HelpContributor {
             )
         ),
         tip(
-            order = 44,
             id = "aspect-ratio-targets",
             title = R.string.help_tip_aspect_ratio_targets_title,
             subtitle = R.string.help_tip_aspect_ratio_targets_subtitle,
@@ -91,7 +88,6 @@ internal object ResizeAndConvertHelp : HelpContributor {
             )
         ),
         tip(
-            order = 45,
             id = "upscale-vs-resize",
             title = R.string.help_tip_upscale_vs_resize_title,
             subtitle = R.string.help_tip_upscale_vs_resize_subtitle,
@@ -107,7 +103,6 @@ internal object ResizeAndConvertHelp : HelpContributor {
             )
         ),
         tip(
-            order = 82,
             id = "quality-vs-size",
             title = R.string.help_tip_quality_vs_size_title,
             subtitle = R.string.help_tip_quality_vs_size_subtitle,

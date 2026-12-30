@@ -29,7 +29,6 @@ internal object ImageStackingHelp : HelpContributor {
 
     override fun tips() = listOf(
         HelpTip(
-            order = 155,
             id = "stacking-layers",
             title = R.string.help_tip_stacking_layers_title,
             subtitle = R.string.help_tip_stacking_layers_subtitle,

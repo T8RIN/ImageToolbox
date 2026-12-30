@@ -29,7 +29,6 @@ internal object CompressionLabHelp : HelpContributor {
 
     override fun tips() = listOf(
         HelpTip(
-            order = 158,
             id = "compression-lab",
             title = R.string.help_tip_compression_lab_title,
             subtitle = R.string.help_tip_compression_lab_subtitle,

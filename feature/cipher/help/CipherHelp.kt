@@ -28,7 +28,6 @@ internal object CipherHelp : HelpContributor {
 
     override fun tips() = listOf(
         tip(
-            order = 152,
             id = "encryption-workflow",
             title = R.string.help_tip_encryption_workflow_title,
             subtitle = R.string.help_tip_encryption_workflow_subtitle,

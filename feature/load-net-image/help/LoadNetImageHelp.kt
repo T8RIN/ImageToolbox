@@ -28,7 +28,6 @@ internal object LoadNetImageHelp : HelpContributor {
 
     override fun tips() = listOf(
         tip(
-            order = 36,
             id = "load-net-image",
             title = R.string.help_tip_load_net_image_title,
             subtitle = R.string.help_tip_load_net_image_subtitle,

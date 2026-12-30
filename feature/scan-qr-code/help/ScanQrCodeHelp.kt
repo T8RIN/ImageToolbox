@@ -28,7 +28,6 @@ internal object ScanQrCodeHelp : HelpContributor {
 
     override fun tips() = listOf(
         tip(
-            order = 101,
             id = "qr-code",
             title = R.string.help_tip_qr_code_title,
             subtitle = R.string.help_tip_qr_code_subtitle,
@@ -44,7 +43,6 @@ internal object ScanQrCodeHelp : HelpContributor {
             )
         ),
         tip(
-            order = 102,
             id = "qr-content-safety",
             title = R.string.help_tip_qr_content_safety_title,
             subtitle = R.string.help_tip_qr_content_safety_subtitle,
@@ -60,7 +58,6 @@ internal object ScanQrCodeHelp : HelpContributor {
             )
         ),
         tip(
-            order = 103,
             id = "qr-generation",
             title = R.string.help_tip_qr_generation_title,
             subtitle = R.string.help_tip_qr_generation_subtitle,

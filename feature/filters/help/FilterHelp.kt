@@ -32,7 +32,6 @@ internal object FilterHelp : HelpContributor {
 
     override fun tips() = listOf(
         HelpTip(
-            order = 47,
             id = "filters",
             title = R.string.help_tip_filters_title,
             subtitle = R.string.help_tip_filters_subtitle,
@@ -61,7 +60,6 @@ internal object FilterHelp : HelpContributor {
             )
         ),
         tip(
-            order = 48,
             id = "filter-order",
             title = R.string.help_tip_filter_order_title,
             subtitle = R.string.help_tip_filter_order_subtitle,
@@ -77,7 +75,6 @@ internal object FilterHelp : HelpContributor {
             )
         ),
         HelpTip(
-            order = 49,
             id = "gmic-filters",
             title = R.string.help_tip_gmic_filters_title,
             subtitle = R.string.help_tip_gmic_filters_subtitle,
@@ -115,7 +112,6 @@ internal object FilterHelp : HelpContributor {
             )
         ),
         tip(
-            order = 239,
             id = "filters-whole-images",
             title = R.string.full_filter,
             subtitle = R.string.full_filter_sub,
@@ -130,7 +126,6 @@ internal object FilterHelp : HelpContributor {
             )
         ),
         tip(
-            order = 240,
             id = "filters-local-masks",
             title = R.string.mask_filter,
             subtitle = R.string.mask_filter_sub,
@@ -145,7 +140,6 @@ internal object FilterHelp : HelpContributor {
             )
         ),
         tip(
-            order = 368,
             id = "image-opacity",
             title = R.string.help_tip_image_opacity_title,
             subtitle = R.string.help_tip_image_opacity_subtitle,
@@ -165,7 +159,6 @@ internal object FilterHelp : HelpContributor {
         group.filters(canAddTemplates = true).map { filter ->
             val key = appContext.resources.getResourceEntryName(filter.title)
             tip(
-                order = 399,
                 id = "filter-$key",
                 title = filter.title,
                 searchKeywords = buildList {

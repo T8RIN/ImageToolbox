@@ -29,7 +29,6 @@ internal object MultiFrameFusionHelp : HelpContributor {
 
     override fun tips() = listOf(
         HelpTip(
-            order = 156,
             id = "multi-frame-fusion",
             title = R.string.help_tip_multi_frame_fusion_title,
             subtitle = R.string.help_tip_multi_frame_fusion_subtitle,

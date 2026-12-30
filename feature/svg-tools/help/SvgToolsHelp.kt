@@ -33,7 +33,6 @@ internal object SvgToolsHelp : HelpContributor {
 
     override fun tips() = listOf(
         tip(
-            order = 145,
             id = "svg-optimizer",
             title = R.string.svg_optimizer,
             subtitle = R.string.svg_optimizer_sub,
@@ -47,7 +46,6 @@ internal object SvgToolsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 146,
             id = "svg-editor",
             title = R.string.svg_editor,
             subtitle = R.string.svg_editor_sub,
@@ -62,7 +60,6 @@ internal object SvgToolsHelp : HelpContributor {
             )
         ),
         HelpTip(
-            order = 147,
             id = "svg-ascii",
             title = R.string.help_tip_svg_ascii_title,
             subtitle = R.string.help_tip_svg_ascii_subtitle,
@@ -94,7 +91,6 @@ internal object SvgToolsHelp : HelpContributor {
             )
         ),
         formatTip(
-            order = 393,
             id = "format-svg",
             title = R.string.help_tip_format_svg_title,
             subtitle = R.string.help_tip_format_svg_subtitle,

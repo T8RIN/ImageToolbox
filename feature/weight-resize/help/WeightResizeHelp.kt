@@ -29,7 +29,6 @@ internal object WeightResizeHelp : HelpContributor {
 
     override fun tips() = listOf(
         HelpTip(
-            order = 38,
             id = "resize-by-file-size",
             title = R.string.help_tip_resize_by_file_size_title,
             subtitle = R.string.help_tip_resize_by_file_size_subtitle,

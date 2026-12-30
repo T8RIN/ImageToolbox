@@ -30,7 +30,6 @@ internal object WebpToolsHelp : HelpContributor {
 
     override fun tips() = listOf(
         tip(
-            order = 83,
             id = "animated-formats",
             title = R.string.help_tip_animated_formats_title,
             subtitle = R.string.help_tip_animated_formats_subtitle,
@@ -46,7 +45,6 @@ internal object WebpToolsHelp : HelpContributor {
             )
         ),
         HelpTip(
-            order = 167,
             id = "webp-workflow",
             title = R.string.help_tip_webp_workflow_title,
             subtitle = R.string.help_tip_webp_workflow_subtitle,
@@ -66,7 +64,6 @@ internal object WebpToolsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 225,
             id = "webp-extract-frames",
             title = R.string.webp_type_to_image,
             subtitle = R.string.webp_type_to_image_sub,
@@ -81,7 +78,6 @@ internal object WebpToolsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 226,
             id = "webp-from-images",
             title = R.string.webp_type_to_webp,
             subtitle = R.string.webp_type_to_webp_sub,
@@ -96,7 +92,6 @@ internal object WebpToolsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 227,
             id = "webp-merge-clips",
             title = R.string.webp_type_merge,
             subtitle = R.string.webp_type_merge_sub,
@@ -112,7 +107,6 @@ internal object WebpToolsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 228,
             id = "webp-to-gif",
             title = R.string.webp_type_to_gif,
             subtitle = R.string.webp_type_to_gif_sub,
@@ -127,7 +121,6 @@ internal object WebpToolsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 229,
             id = "webp-to-apng",
             title = R.string.webp_type_to_apng,
             subtitle = R.string.webp_type_to_apng_sub,
@@ -142,7 +135,6 @@ internal object WebpToolsHelp : HelpContributor {
             )
         ),
         tip(
-            order = 230,
             id = "webp-to-jxl",
             title = R.string.webp_type_to_jxl,
             subtitle = R.string.webp_type_to_jxl_sub,

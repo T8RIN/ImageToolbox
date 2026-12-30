@@ -32,7 +32,6 @@ internal object GalleryHelp : HelpContributor {
 
     override fun tips() = listOf(
         tip(
-            order = 140,
             id = "ai-gallery",
             title = R.string.help_tip_ai_gallery_title,
             subtitle = R.string.help_tip_ai_gallery_subtitle,
@@ -47,7 +46,6 @@ internal object GalleryHelp : HelpContributor {
             )
         ),
         HelpTip(
-            order = 174,
             id = "gallery-workflow",
             title = R.string.help_tip_gallery_workflow_title,
             subtitle = R.string.help_tip_gallery_workflow_subtitle,
@@ -78,18 +76,16 @@ internal object GalleryHelp : HelpContributor {
                 )
             )
         ),
-        modelTip(408, "ArcFace", "ArcFace", R.string.help_tip_model_arcface, GalleryScreen),
-        modelTip(408, "CLIP", "CLIP ViT-B/32", R.string.help_tip_model_clip, GalleryScreen),
+        modelTip("ArcFace", "ArcFace", R.string.help_tip_model_arcface, GalleryScreen),
+        modelTip("CLIP", "CLIP ViT-B/32", R.string.help_tip_model_clip, GalleryScreen),
         modelTip(
-            408,
             "DistilBERT",
             "Multilingual DistilBERT",
             R.string.help_tip_model_distilbert,
             GalleryScreen
         ),
-        modelTip(408, "PPOCR", "PP-OCRv5 Mobile Det", R.string.help_tip_model_ppocr, GalleryScreen),
+        modelTip("PPOCR", "PP-OCRv5 Mobile Det", R.string.help_tip_model_ppocr, GalleryScreen),
         modelTip(
-            408,
             "ScriptLine",
             "OCR Kit · script-line",
             R.string.help_tip_model_script_line,

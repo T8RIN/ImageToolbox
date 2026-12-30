@@ -33,7 +33,6 @@ internal object TextureGenerationHelp : HelpContributor {
 
     override fun tips() = listOf(
         tip(
-            order = 50,
             id = "texture-generation",
             title = R.string.help_tip_texture_generation_title,
             subtitle = R.string.help_tip_texture_generation_subtitle,
@@ -54,7 +53,6 @@ internal object TextureGenerationHelp : HelpContributor {
 
     private fun textureTips() = TextureFilterType.entries.map { type ->
         tip(
-            order = 400,
             id = "texture-${type.name}",
             title = type.titleRes(),
             subtitle = type.categoryTitle,

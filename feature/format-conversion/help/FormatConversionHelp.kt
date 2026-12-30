@@ -30,7 +30,6 @@ internal object FormatConversionHelp : HelpContributor {
 
     override fun tips() = listOf(
         tip(
-            order = 66,
             id = "format-conversion",
             title = R.string.help_tip_format_conversion_title,
             subtitle = R.string.help_tip_format_conversion_subtitle,
@@ -46,7 +45,6 @@ internal object FormatConversionHelp : HelpContributor {
             )
         ),
         tip(
-            order = 67,
             id = "format-choice",
             title = R.string.help_tip_format_choice_title,
             subtitle = R.string.help_tip_format_choice_subtitle,
@@ -62,7 +60,6 @@ internal object FormatConversionHelp : HelpContributor {
             )
         ),
         tip(
-            order = 68,
             id = "export-icc-hdr",
             title = R.string.help_tip_export_icc_hdr_title,
             subtitle = R.string.help_tip_export_icc_hdr_description,
@@ -77,7 +74,6 @@ internal object FormatConversionHelp : HelpContributor {
             )
         ),
         formatTip(
-            order = 370,
             id = "format-jpeg",
             title = R.string.help_tip_format_jpeg_title,
             subtitle = R.string.help_tip_format_jpeg_subtitle,
@@ -90,7 +86,6 @@ internal object FormatConversionHelp : HelpContributor {
             deepLink = FormatConversionScreen()
         ),
         formatTip(
-            order = 371,
             id = "format-mozjpeg",
             title = R.string.help_tip_format_mozjpeg_title,
             subtitle = R.string.help_tip_format_mozjpeg_subtitle,
@@ -103,7 +98,6 @@ internal object FormatConversionHelp : HelpContributor {
             deepLink = FormatConversionScreen()
         ),
         formatTip(
-            order = 372,
             id = "format-jpegli",
             title = R.string.help_tip_format_jpegli_title,
             subtitle = R.string.help_tip_format_jpegli_subtitle,
@@ -116,7 +110,6 @@ internal object FormatConversionHelp : HelpContributor {
             deepLink = FormatConversionScreen()
         ),
         formatTip(
-            order = 373,
             id = "format-jhm17",
             title = R.string.help_tip_format_jhm17_title,
             subtitle = R.string.help_tip_format_jhm17_subtitle,
@@ -128,7 +121,6 @@ internal object FormatConversionHelp : HelpContributor {
             deepLink = FormatConversionScreen()
         ),
         formatTip(
-            order = 374,
             id = "format-png",
             title = R.string.help_tip_format_png_title,
             subtitle = R.string.help_tip_format_png_subtitle,
@@ -141,7 +133,6 @@ internal object FormatConversionHelp : HelpContributor {
             deepLink = FormatConversionScreen()
         ),
         formatTip(
-            order = 375,
             id = "format-png-lossy",
             title = R.string.help_tip_format_png_lossy_title,
             subtitle = R.string.help_tip_format_png_lossy_subtitle,
@@ -154,7 +145,6 @@ internal object FormatConversionHelp : HelpContributor {
             deepLink = FormatConversionScreen()
         ),
         formatTip(
-            order = 376,
             id = "format-oxipng",
             title = R.string.help_tip_format_oxipng_title,
             subtitle = R.string.help_tip_format_oxipng_subtitle,
@@ -167,7 +157,6 @@ internal object FormatConversionHelp : HelpContributor {
             deepLink = FormatConversionScreen()
         ),
         formatTip(
-            order = 377,
             id = "format-imagequant",
             title = R.string.help_tip_format_imagequant_title,
             subtitle = R.string.help_tip_format_imagequant_subtitle,
@@ -180,7 +169,6 @@ internal object FormatConversionHelp : HelpContributor {
             deepLink = FormatConversionScreen()
         ),
         formatTip(
-            order = 378,
             id = "format-webp",
             title = R.string.help_tip_format_webp_title,
             subtitle = R.string.help_tip_format_webp_subtitle,
@@ -193,7 +181,6 @@ internal object FormatConversionHelp : HelpContributor {
             deepLink = FormatConversionScreen()
         ),
         formatTip(
-            order = 379,
             id = "format-avif",
             title = R.string.help_tip_format_avif_title,
             subtitle = R.string.help_tip_format_avif_subtitle,
@@ -206,7 +193,6 @@ internal object FormatConversionHelp : HelpContributor {
             deepLink = FormatConversionScreen()
         ),
         formatTip(
-            order = 380,
             id = "format-av2",
             title = R.string.help_tip_format_av2_title,
             subtitle = R.string.help_tip_format_av2_subtitle,
@@ -219,7 +205,6 @@ internal object FormatConversionHelp : HelpContributor {
             deepLink = FormatConversionScreen()
         ),
         formatTip(
-            order = 381,
             id = "format-heic",
             title = R.string.help_tip_format_heic_title,
             subtitle = R.string.help_tip_format_heic_subtitle,
@@ -232,7 +217,6 @@ internal object FormatConversionHelp : HelpContributor {
             deepLink = FormatConversionScreen()
         ),
         formatTip(
-            order = 382,
             id = "format-vvc",
             title = R.string.help_tip_format_vvc_title,
             subtitle = R.string.help_tip_format_vvc_subtitle,
@@ -245,7 +229,6 @@ internal object FormatConversionHelp : HelpContributor {
             deepLink = FormatConversionScreen()
         ),
         formatTip(
-            order = 383,
             id = "format-jxl",
             title = R.string.help_tip_format_jxl_title,
             subtitle = R.string.help_tip_format_jxl_subtitle,
@@ -258,7 +241,6 @@ internal object FormatConversionHelp : HelpContributor {
             deepLink = FormatConversionScreen()
         ),
         formatTip(
-            order = 384,
             id = "format-jixel",
             title = R.string.help_tip_format_jixel_title,
             subtitle = R.string.help_tip_format_jixel_subtitle,
@@ -271,7 +253,6 @@ internal object FormatConversionHelp : HelpContributor {
             deepLink = FormatConversionScreen()
         ),
         formatTip(
-            order = 385,
             id = "format-jp2",
             title = R.string.help_tip_format_jp2_title,
             subtitle = R.string.help_tip_format_jp2_subtitle,
@@ -284,7 +265,6 @@ internal object FormatConversionHelp : HelpContributor {
             deepLink = FormatConversionScreen()
         ),
         formatTip(
-            order = 386,
             id = "format-j2k",
             title = R.string.help_tip_format_j2k_title,
             subtitle = R.string.help_tip_format_j2k_subtitle,
@@ -297,7 +277,6 @@ internal object FormatConversionHelp : HelpContributor {
             deepLink = FormatConversionScreen()
         ),
         formatTip(
-            order = 387,
             id = "format-tiff",
             title = R.string.help_tip_format_tiff_title,
             subtitle = R.string.help_tip_format_tiff_subtitle,
@@ -310,7 +289,6 @@ internal object FormatConversionHelp : HelpContributor {
             deepLink = FormatConversionScreen()
         ),
         formatTip(
-            order = 388,
             id = "format-bmp",
             title = R.string.help_tip_format_bmp_title,
             subtitle = R.string.help_tip_format_bmp_subtitle,
@@ -323,7 +301,6 @@ internal object FormatConversionHelp : HelpContributor {
             deepLink = FormatConversionScreen()
         ),
         formatTip(
-            order = 389,
             id = "format-qoi",
             title = R.string.help_tip_format_qoi_title,
             subtitle = R.string.help_tip_format_qoi_subtitle,
@@ -336,7 +313,6 @@ internal object FormatConversionHelp : HelpContributor {
             deepLink = FormatConversionScreen()
         ),
         formatTip(
-            order = 390,
             id = "format-ico",
             title = R.string.help_tip_format_ico_title,
             subtitle = R.string.help_tip_format_ico_subtitle,
@@ -349,7 +325,6 @@ internal object FormatConversionHelp : HelpContributor {
             deepLink = FormatConversionScreen()
         ),
         formatTip(
-            order = 395,
             id = "format-raw",
             title = R.string.help_tip_format_raw_title,
             subtitle = R.string.help_tip_format_raw_subtitle,
@@ -362,7 +337,6 @@ internal object FormatConversionHelp : HelpContributor {
             deepLink = FormatConversionScreen()
         ),
         formatTip(
-            order = 396,
             id = "format-psd",
             title = R.string.help_tip_format_psd_title,
             subtitle = R.string.help_tip_format_psd_subtitle,
@@ -375,7 +349,6 @@ internal object FormatConversionHelp : HelpContributor {
             deepLink = FormatConversionScreen()
         ),
         formatTip(
-            order = 397,
             id = "format-djvu",
             title = R.string.help_tip_format_djvu_title,
             subtitle = R.string.help_tip_format_djvu_subtitle,

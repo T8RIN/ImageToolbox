@@ -34,8 +34,7 @@ data class HelpTip(
     val deepLink: Screen? = null,
     val isCompleteWorkflow: Boolean = false,
     val titleOverride: String? = null,
-    val searchKeywords: List<Int> = emptyList(),
-    val order: Int = Int.MAX_VALUE
+    val searchKeywords: List<Int> = emptyList()
 )
 
 fun tip(
@@ -50,8 +49,7 @@ fun tip(
     deepLink: Screen? = null,
     isCompleteWorkflow: Boolean = false,
     titleOverride: String? = null,
-    searchKeywords: List<Int> = emptyList(),
-    order: Int = Int.MAX_VALUE
+    searchKeywords: List<Int> = emptyList()
 ) = HelpTip(
     id = id,
     title = title,
@@ -68,12 +66,10 @@ fun tip(
     deepLink = deepLink,
     isCompleteWorkflow = isCompleteWorkflow,
     titleOverride = titleOverride,
-    searchKeywords = searchKeywords,
-    order = order
+    searchKeywords = searchKeywords
 )
 
 fun formatTip(
-    order: Int,
     id: String,
     @StringRes title: Int,
     @StringRes subtitle: Int,
@@ -81,7 +77,6 @@ fun formatTip(
     steps: List<Int>,
     deepLink: Screen
 ) = tip(
-    order = order,
     id = id,
     title = title,
     subtitle = subtitle,
@@ -93,13 +88,11 @@ fun formatTip(
 )
 
 fun modelTip(
-    order: Int,
     id: String,
     title: String,
     @StringRes description: Int,
     screen: Screen
 ) = tip(
-    order = order,
     id = "model-$id",
     title = screen.title,
     subtitle = screen.title,
