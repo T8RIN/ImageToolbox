@@ -31,7 +31,9 @@ import com.google.devtools.ksp.symbol.KSClassDeclaration
 import com.google.devtools.ksp.symbol.KSDeclaration
 import com.google.devtools.ksp.symbol.KSDeclarationContainer
 import com.google.devtools.ksp.symbol.KSFunctionDeclaration
+import com.google.devtools.ksp.symbol.KSType
 import com.google.devtools.ksp.symbol.Modifier
+import com.google.devtools.ksp.symbol.Variance
 
 internal class ScreenProcessor : SymbolProcessorProvider {
     override fun create(environment: SymbolProcessorEnvironment): SymbolProcessor =
@@ -51,6 +53,14 @@ private class ScreenProcessorImpl(
 
         val contract = resolver.getClassDeclarationByName("$NAVIGATION.ScreenComponent")
             ?.asStarProjectedType() ?: return emptyList()
+        val screenType = resolver.getClassDeclarationByName(SCREEN)?.asStarProjectedType()
+            ?: return emptyList()
+        val contextType = resolver.getClassDeclarationByName("com.arkivanov.decompose.ComponentContext")
+            ?.asStarProjectedType()
+        val hostType = resolver.getClassDeclarationByName("$NAVIGATION.ScreenHost")?.asStarProjectedType()
+        val backType = resolver.callbackType()
+        val navigateType = resolver.callbackType(screenType)
+
         val routes = mutableSetOf<String>()
         resolver.getSymbolsWithAnnotation("dagger.assisted.AssistedInject")
             .filterIsInstance<KSFunctionDeclaration>()
@@ -62,16 +72,15 @@ private class ScreenProcessorImpl(
                     parameter.annotations.any {
                         it.annotationType.resolve().declaration.qualifiedName?.asString() == "dagger.assisted.Assisted"
                     }
-                }.map { requireNotNull(it.name).asString() }
-
-                val screen = constructor.parameters.firstOrNull { it.name?.asString() == "screen" }
-                    ?.type ?: component.getDeclaredProperties()
+                }
+                val screen = parameters.firstOrNull { screenType.isAssignableFrom(it.type.resolve()) }
+                val routeType = screen?.type ?: component.getDeclaredProperties()
                     .firstOrNull { it.simpleName.asString() == "screen" }?.type
-                val route = screen?.resolve()?.expandedType()?.declaration as? KSClassDeclaration
+                val route = routeType?.resolve()?.expandedType()?.declaration as? KSClassDeclaration
                 val name = route?.qualifiedName?.asString()
                 val base = route?.routeBase()
                 if (route == null || name == null || base == null ||
-                    ("screen" !in parameters && route.classKind != ClassKind.OBJECT)
+                    (screen == null && route.classKind != ClassKind.OBJECT)
                 ) {
                     environment.logger.error("Expected an @Assisted screen of a concrete Screen type or a Screen object getter", component)
                     return@forEach
@@ -80,7 +89,32 @@ private class ScreenProcessorImpl(
                     environment.logger.error("Duplicate component for $name", component)
                     return@forEach
                 }
-                generateRegistration(component, route, parameters, base == TOOL)
+                val routeClass = route.asStarProjectedType()
+                val seen = mutableSetOf<KSType>()
+                val arguments = parameters.map { parameter ->
+                    val key = requireNotNull(parameter.name).asString()
+                    val type = parameter.type.resolve()
+                    if (!seen.add(type)) {
+                        environment.logger.error("Duplicate @Assisted parameter of type $type", parameter)
+                        return@forEach
+                    }
+                    when (type) {
+                        routeClass -> Argument(key, name, "screen as $name")
+                        contextType -> Argument(key, "ComponentContext", "componentContext")
+                        hostType -> Argument(key, "ScreenHost", "host")
+                        backType -> Argument(key, "() -> Unit", "host::navigateBack")
+                        navigateType -> Argument(
+                            key,
+                            "(Screen) -> Unit",
+                            "if (screen.replaceOnNavigate) host::replaceTo else host::navigateTo"
+                        )
+                        else -> {
+                            environment.logger.error("Unsupported @Assisted parameter $key of type $type", parameter)
+                            return@forEach
+                        }
+                    }
+                }
+                generateRegistration(component, route, arguments, base == TOOL)
             }
 
         resolver.getNewFiles().flatMap { it.classes() }
@@ -89,6 +123,15 @@ private class ScreenProcessorImpl(
                 environment.logger.error("Missing ScreenComponent for ${route.qualifiedName?.asString()}", route)
             }
         return emptyList()
+    }
+
+    private fun Resolver.callbackType(vararg parameters: KSType): KSType {
+        val function = requireNotNull(getClassDeclarationByName("kotlin.Function${parameters.size}"))
+        return function.asType(
+            (parameters.toList() + builtIns.unitType).map { type ->
+                getTypeArgument(createKSTypeReferenceFromKSType(type), Variance.INVARIANT)
+            }
+        )
     }
 
     private fun KSDeclarationContainer.classes(): Sequence<KSClassDeclaration> =
@@ -107,7 +150,7 @@ private class ScreenProcessorImpl(
     private fun generateRegistration(
         component: KSClassDeclaration,
         route: KSClassDeclaration,
-        parameters: List<String>,
+        arguments: List<Argument>,
         isTool: Boolean
     ) {
         val serializable = route.annotations.any {
@@ -131,20 +174,6 @@ private class ScreenProcessorImpl(
         val routePackage = route.packageName.asString()
         val prefix = type.removePrefix("$routePackage.").replace('.', '_')
         val factory = "${prefix}Factory"
-        val arguments = parameters.map { parameter ->
-            val argument = when (parameter) {
-                "screen" -> type
-                "host" -> "ScreenHost"
-                "componentContext" -> "ComponentContext"
-                "onGoBack" -> "() -> Unit"
-                "onNavigate" -> "(Screen) -> Unit"
-                else -> {
-                    environment.logger.error("Unsupported assisted parameter $parameter", component)
-                    return
-                }
-            }
-            "$parameter: $argument"
-        }
 
         // Keep the route and its component in the same incremental processing round.
         val sources = listOfNotNull(component.containingFile, route.containingFile).distinct()
@@ -165,7 +194,7 @@ private class ScreenProcessorImpl(
             val visibility = if (component.isPublicApi && route.isPublicApi) "" else "internal "
             writer.appendLine("${visibility}fun interface $factory {")
             writer.appendLine("    operator fun invoke(")
-            arguments.forEach { writer.appendLine("        $it,") }
+            arguments.forEach { writer.appendLine("        `${it.name}`: ${it.type},") }
             writer.appendLine("    ): ${component.qualifiedName!!.asString()}")
             writer.appendLine("}")
             writer.appendLine()
@@ -192,15 +221,7 @@ private class ScreenProcessorImpl(
             writer.appendLine("            host: ScreenHost,")
             writer.appendLine("            componentContext: ComponentContext")
             writer.appendLine("        ): ScreenComponent = factory.get()(")
-            parameters.forEach { parameter ->
-                val value = when (parameter) {
-                    "screen" -> "screen as $type"
-                    "onGoBack" -> "host::navigateBack"
-                    "onNavigate" -> "if (screen.replaceOnNavigate) host::replaceTo else host::navigateTo"
-                    else -> parameter
-                }
-                writer.appendLine("            $parameter = $value,")
-            }
+            arguments.forEach { writer.appendLine("            `${it.name}` = ${it.value},") }
             writer.appendLine("        )")
             writer.appendLine("    }")
             writer.appendLine("}")
@@ -221,6 +242,12 @@ private class ScreenProcessorImpl(
                 else -> null
             }
         }
+
+    private data class Argument(
+        val name: String,
+        val type: String,
+        val value: String
+    )
 
     private companion object {
         const val URI = "android.net.Uri"

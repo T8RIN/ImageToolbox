@@ -25,6 +25,7 @@ plugins {
 android.namespace = "com.t8rin.imagetoolbox.feature.gradient_maker"
 
 dependencies {
+    implementation(projects.navigation.routes)
     implementation(projects.feature.compare)
     implementation(projects.feature.pickColor)
     implementation(projects.lib.palette)

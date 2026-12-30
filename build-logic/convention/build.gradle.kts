@@ -70,6 +70,10 @@ gradlePlugin {
             id = "image.toolbox.feature"
             implementationClass = "ImageToolboxLibraryFeaturePlugin"
         }
+        register("imageToolboxSharedFeature") {
+            id = "image.toolbox.shared.feature"
+            implementationClass = "ImageToolboxSharedFeaturePlugin"
+        }
         register("imageToolboxLibraryComposePlugin") {
             id = "image.toolbox.compose"
             implementationClass = "ImageToolboxLibraryComposePlugin"

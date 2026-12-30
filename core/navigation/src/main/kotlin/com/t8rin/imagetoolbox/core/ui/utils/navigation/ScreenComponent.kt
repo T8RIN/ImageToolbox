@@ -22,10 +22,10 @@ import kotlinx.serialization.Serializable
 import android.net.Uri as AndroidUri
 
 /**
- * KSP binds an `@AssistedInject` component to its concrete `@Assisted screen` type.
- * For an object route, return the object from [screen] instead.
- * Other supported `@Assisted` parameters are `componentContext`, `onGoBack`,
- * `onNavigate` and `host` ([ScreenHost]).
+ * KSP matches the `@Assisted` parameters of an `@AssistedInject` constructor by type.
+ * Pass the concrete route or return an object route from [screen].
+ * Optional parameters are `ComponentContext`, [ScreenHost], `() -> Unit` for Back
+ * and `(Screen) -> Unit` for navigation. Each type can occur once.
  */
 interface ScreenComponent {
 

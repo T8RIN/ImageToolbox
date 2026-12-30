@@ -195,6 +195,9 @@ dependencies {
     implementation(libs.moshi.kotlin)
     implementation(libs.bouncycastle.provider)
     compileOnly(libs.kotlinx.serialization.json)
+    compileOnly(projects.feature.deleteExif)
+    compileOnly(projects.feature.formatConversion)
+    compileOnly(projects.feature.photomosaic)
     compileOnly(projects.feature.root)
 
     implementation(testFixtures(projects.core.data))

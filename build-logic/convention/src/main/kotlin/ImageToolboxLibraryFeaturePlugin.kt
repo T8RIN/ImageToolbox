@@ -15,6 +15,7 @@
  * along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
  */
 
+import com.android.build.api.dsl.LibraryExtension
 import com.t8rin.imagetoolbox.configureDetekt
 import com.t8rin.imagetoolbox.core
 import com.t8rin.imagetoolbox.crash
@@ -32,8 +33,14 @@ import org.gradle.api.Project
 import org.gradle.kotlin.dsl.dependencies
 import org.gradle.kotlin.dsl.getByType
 
-@Suppress("UNUSED")
-class ImageToolboxLibraryFeaturePlugin : Plugin<Project> {
+class ImageToolboxSharedFeaturePlugin : ImageToolboxLibraryFeaturePlugin() {
+    override val sharedRoutes = true
+}
+
+open class ImageToolboxLibraryFeaturePlugin : Plugin<Project> {
+
+    protected open val sharedRoutes = false
+
     override fun apply(target: Project) {
         with(target) {
             configureDetekt(extensions.getByType<DetektExtension>())
@@ -42,8 +49,15 @@ class ImageToolboxLibraryFeaturePlugin : Plugin<Project> {
                     add("ksp", project(":core:ksp"))
                 }
             }
+            if (!sharedRoutes) {
+                extensions.getByType<LibraryExtension>().sourceSets.named("main") {
+                    kotlin.directories.add(target.file("routes").path)
+                }
+            }
             dependencies {
-                add("api", project(":navigation:routes"))
+                if (sharedRoutes) {
+                    add("implementation", project(":navigation:routes"))
+                }
                 implementation(projects.core.data)
                 implementation(projects.core.ui)
                 implementation(projects.core.domain)

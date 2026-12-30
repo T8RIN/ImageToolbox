@@ -25,6 +25,7 @@ plugins {
 android.namespace = "com.t8rin.imagetoolbox.feature.root"
 
 dependencies {
+    implementation(projects.navigation.routes)
     implementation(projects.core.filters)
     implementation(projects.feature.aiTools)
     implementation(projects.feature.settings)

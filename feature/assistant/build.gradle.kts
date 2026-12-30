@@ -17,7 +17,7 @@
 
 plugins {
     alias(libs.plugins.image.toolbox.library)
-    alias(libs.plugins.image.toolbox.feature)
+    alias(libs.plugins.image.toolbox.shared.feature)
     alias(libs.plugins.image.toolbox.hilt)
     alias(libs.plugins.image.toolbox.compose)
 }
@@ -35,5 +35,20 @@ dependencies {
     implementation(projects.lib.neuralTools)
 
     androidTestImplementation(projects.feature.aiTools)
+    androidTestImplementation(projects.feature.apngTools)
+    androidTestImplementation(projects.feature.checksumTools)
+    androidTestImplementation(projects.feature.codePreview)
+    androidTestImplementation(projects.feature.compare)
+    androidTestImplementation(projects.feature.compressionLab)
+    androidTestImplementation(projects.feature.deleteExif)
+    androidTestImplementation(projects.feature.editExif)
+    androidTestImplementation(projects.feature.eraseBackground)
+    androidTestImplementation(projects.feature.formatConversion)
+    androidTestImplementation(projects.feature.gifTools)
+    androidTestImplementation(projects.feature.imageStitch)
+    androidTestImplementation(projects.feature.jxlTools)
+    androidTestImplementation(projects.feature.svgTools)
     androidTestImplementation(projects.feature.textureGeneration)
+    androidTestImplementation(projects.feature.tiffTools)
+    androidTestImplementation(projects.feature.webpTools)
 }

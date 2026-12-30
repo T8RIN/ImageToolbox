@@ -287,5 +287,6 @@ xz = { module = "org.tukaani:xz", version.ref = "xz" }
 image-toolbox-application = { id = "image.toolbox.application", version = "unspecified" }
 image-toolbox-compose = { id = "image.toolbox.compose", version = "unspecified" }
 image-toolbox-feature = { id = "image.toolbox.feature", version = "unspecified" }
+image-toolbox-shared-feature = { id = "image.toolbox.shared.feature", version = "unspecified" }
 image-toolbox-hilt = { id = "image.toolbox.hilt", version = "unspecified" }
 image-toolbox-library = { id = "image.toolbox.library", version = "unspecified" }

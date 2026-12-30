@@ -17,7 +17,7 @@
 
 plugins {
     alias(libs.plugins.image.toolbox.library)
-    alias(libs.plugins.image.toolbox.feature)
+    alias(libs.plugins.image.toolbox.shared.feature)
     alias(libs.plugins.image.toolbox.compose)
     alias(libs.plugins.image.toolbox.hilt)
 }

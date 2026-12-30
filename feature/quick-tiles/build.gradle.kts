@@ -24,5 +24,6 @@ plugins {
 android.namespace = "com.t8rin.imagetoolbox.feature.quick_tiles"
 
 dependencies {
+    implementation(projects.navigation.routes)
     implementation(projects.feature.eraseBackground)
 }

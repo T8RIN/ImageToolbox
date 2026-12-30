@@ -49,6 +49,9 @@ class ScreenProcessorTest {
             import kotlinx.serialization.KSerializer
             import kotlinx.serialization.Serializable
 
+            typealias CropRoute = ToolsScreen.Crop
+            typealias Navigate<T> = (T) -> Unit
+
             @Serializable
             data object MainScreen : Screen.Page() {
                 fun serializer() = KSerializer<MainScreen>()
@@ -120,11 +123,17 @@ class ScreenProcessorTest {
                 override val screen get() = routes.ToolsScreen
             }
 
+            typealias Back = () -> Unit
+
             class Editor @AssistedInject constructor(
-                @Assisted override val screen: routes.ToolsScreen.Crop,
-                @Assisted val onGoBack: () -> Unit,
-                @Assisted val onNavigate: (Screen) -> Unit
-            ) : ScreenComponent
+                @Assisted val open: routes.Navigate<Screen>,
+                @Assisted val context: ComponentContext,
+                @Assisted val route: routes.CropRoute,
+                @Assisted val close: Back,
+                @Assisted val owner: ScreenHost
+            ) : ScreenComponent {
+                override val screen get() = route
+            }
 
             class Sheet @AssistedInject constructor()
             """
@@ -148,9 +157,9 @@ class ScreenProcessorTest {
         val main = factories.getValue("MainScreenFactory.kt").readText()
         assertFalse("override val entry" in main)
         assertTrue("@dagger.multibindings.ClassKey(routes.MainScreen::class)" in main)
-        assertTrue("host = host" in main)
+        assertTrue("`host` = host" in main)
         val merge = factories.getValue("MergeScreenFactory.kt").readText()
-        assertTrue("screen: routes.MergeScreen" in merge)
+        assertTrue("`screen`: routes.MergeScreen" in merge)
         assertTrue("copy(uris = uris)" in merge)
         val hub = factories.getValue("ToolsScreenFactory.kt").readText()
         assertTrue("@dagger.assisted.AssistedFactory" in hub)
@@ -192,12 +201,15 @@ class ScreenProcessorTest {
                     override fun navigateTo(screen: Screen) = error("Expected replaceTo")
                     override fun replaceTo(screen: Screen) { replacement = screen }
                 }
-                val editor = registration.create(crop, host, object : ComponentContext {}) as Editor
+                val context = object : ComponentContext {}
+                val editor = registration.create(crop, host, context) as Editor
                 check(created == 1)
                 check(editor.screen === crop)
-                editor.onNavigate(routes.MainScreen)
+                check(editor.context === context)
+                check(editor.owner === host)
+                editor.open(routes.MainScreen)
                 check(host.replacement == routes.MainScreen)
-                editor.onGoBack()
+                editor.close()
                 check(host.back)
             }
             """
@@ -259,6 +271,61 @@ class ScreenProcessorTest {
         assertTrue("copy(uri = it)" in local)
         assertTrue("builder.subclass(sample.EditScreen::class, sample.EditScreen.serializer())" in local)
         assertTrue(feature.generatedSources.any { "ClassKey(other.EditScreen::class)" in it.readText() })
+    }
+
+    @Test
+    fun `assisted parameter names do not select callback behavior`() {
+        val feature = screens()
+        feature.source("Tool.kt", tool)
+        feature.source(
+            "Component.kt",
+            """
+            package sample
+
+            import $navigation.Screen
+            import $navigation.ScreenComponent
+            import dagger.assisted.Assisted
+            import dagger.assisted.AssistedInject
+
+            class Editor @AssistedInject constructor(
+                @Assisted val onGoBack: (Screen) -> Unit,
+                @Assisted val `return`: () -> Unit,
+                @Assisted override val screen: EditScreen
+            ) : ScreenComponent
+            """
+        )
+        feature.processSuccessfully()
+        feature.compile()
+        val factory = feature.generatedSources.single().readText()
+        assertTrue("`onGoBack` = if (screen.replaceOnNavigate) host::replaceTo else host::navigateTo" in factory)
+        assertTrue("`return` = host::navigateBack" in factory)
+    }
+
+    @Test
+    fun `unsupported assisted callbacks fail during processing`() {
+        listOf("(EditScreen) -> Unit", "() -> Boolean", "(() -> Unit)?", "suspend () -> Unit").forEach { type ->
+            val feature = screens()
+            feature.source("Tool.kt", tool)
+            feature.source(
+                "Component.kt",
+                component.replace("EditScreen", "EditScreen, @Assisted val onGoBack: $type")
+            )
+            feature.assertError("Unsupported @Assisted parameter onGoBack")
+        }
+    }
+
+    @Test
+    fun `two callbacks of the same type are ambiguous`() {
+        val feature = screens()
+        feature.source("Tool.kt", tool)
+        feature.source(
+            "Component.kt",
+            component.replace(
+                "EditScreen",
+                "EditScreen, @Assisted val back: () -> Unit, @Assisted val cancel: () -> Unit"
+            )
+        )
+        feature.assertError("Duplicate @Assisted parameter of type")
     }
 
     @Test

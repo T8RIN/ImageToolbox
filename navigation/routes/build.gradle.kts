@@ -19,13 +19,15 @@ plugins {
     alias(libs.plugins.image.toolbox.library)
 }
 
+val sharedFeatures = rootProject.project(":feature").childProjects.values.filter {
+    evaluationDependsOn(it.path).pluginManager.hasPlugin("image.toolbox.shared.feature")
+}
+
 android {
     namespace = "com.t8rin.imagetoolbox.navigation.routes"
 
     sourceSets.named("main") {
-        kotlin.directories.addAll(
-            rootProject.project(":feature").childProjects.values.map { it.file("routes").path }
-        )
+        kotlin.directories.addAll(sharedFeatures.map { it.file("routes").path })
     }
 }
 

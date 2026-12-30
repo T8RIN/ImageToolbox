@@ -47,6 +47,12 @@ android {
         }
     }
 
+    sourceSets.named("main") {
+        val help = rootProject.file("feature/help/src/main/java/com/t8rin/imagetoolbox/feature/help")
+        kotlin.directories.add(help.resolve("data").path)
+        kotlin.directories.add(help.resolve("di").path)
+    }
+
     androidResources {
         generateLocaleConfig = true
         localeFilters += "en"
@@ -159,6 +165,8 @@ dependencies {
         .sorted()
         .forEach { implementation(project(":feature:$it")) }
 
+    implementation(projects.navigation.routes)
+    implementation(projects.core.filters)
     implementation(projects.lib.opencvTools)
     implementation(projects.lib.neuralTools)
     implementation(projects.lib.collages)

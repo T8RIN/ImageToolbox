@@ -59,8 +59,8 @@ sealed class Screen(
     open fun withSelection(target: Screen): Screen = target
 
     /**
-     * Declare a serializable data class with default arguments or a data object in the feature.
-     * Use the feature's routes directory when another feature needs the type.
+     * Declare a serializable data class with default arguments or a data object in the feature's routes/ directory.
+     * Use the image.toolbox.shared.feature plugin when another feature needs the route type.
      * KSP uses the matching [ScreenComponent] to register the route, factory and serializer.
      * Keep [id] unique for shortcuts and [simpleName] stable for the assistant.
      * For the image picker, override [acceptsImages] and declare `uri: Uri?` or `uris: List<Uri>?`.
