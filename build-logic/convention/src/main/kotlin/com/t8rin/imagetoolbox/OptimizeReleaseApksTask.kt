@@ -120,6 +120,10 @@ abstract class OptimizeReleaseApksTask : DefaultTask() {
             args(entries)
         }
 
+        directory.walkTopDown()
+            .filter { it.isFile && it != apk }
+            .forEach { it.normalizeZipPermissions() }
+
         execOperations.exec {
             workingDir(directory)
             commandLine(

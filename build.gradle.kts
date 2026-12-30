@@ -28,6 +28,7 @@ buildscript {
     dependencies {
         classpath(libs.kotlin.serialization.gradle)
         classpath(libs.ksp.gradle)
+        classpath(libs.android.tools.r8)
         classpath(libs.android.tools.gradle)
         classpath(libs.kotlin.gradle)
         classpath(libs.hilt.gradle)

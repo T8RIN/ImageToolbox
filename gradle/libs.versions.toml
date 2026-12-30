@@ -11,6 +11,8 @@ jvmTarget = "21"
 
 # Build tools
 agp = "9.5.3"
+ndk = "28.2.13676358"
+r8 = "9.6.3"
 androidDesugaring = "2.1.5"
 hilt = "2.61"
 detekt = "1.23.8"
@@ -70,7 +72,7 @@ imageToolboxLiteRt = "1.2.0"
 imageToolboxOpenCv = "5.1.0"
 quickie = "1.19.1"
 tiffDecoder = "1.1.1"
-trickle = "2.2.2"
+trickle = "2.2.3"
 pdfBox = "3.0.8"
 
 # UI
@@ -122,6 +124,7 @@ xz = "1.13"
 android-tools-gradle = { module = "com.android.tools.build:gradle", version.ref = "agp" }
 android-tools-aaptcompiler = { module = "com.android.tools.build:aaptcompiler", version.ref = "agp" }
 android-tools-apksig = { module = "com.android.tools.build:apksig", version.ref = "agp" }
+android-tools-r8 = { module = "com.android.tools:r8", version.ref = "r8" }
 android-tools-desugaring = { module = "com.android.tools:desugar_jdk_libs", version.ref = "androidDesugaring" }
 
 hilt-gradle = { module = "com.google.dagger:hilt-android-gradle-plugin", version.ref = "hilt" }

@@ -30,6 +30,7 @@ android {
     val supportedAbi = arrayOf("armeabi-v7a", "arm64-v8a", "x86_64")
 
     namespace = "com.t8rin.imagetoolbox"
+    ndkVersion = libs.versions.ndk.get()
 
     defaultConfig {
         vectorDrawables.useSupportLibrary = true

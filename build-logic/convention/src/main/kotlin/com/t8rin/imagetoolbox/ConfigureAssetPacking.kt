@@ -23,6 +23,16 @@ import org.gradle.api.Project
 import org.gradle.kotlin.dsl.getByType
 import org.gradle.kotlin.dsl.register
 import java.io.File
+import java.nio.file.Files
+import java.nio.file.attribute.PosixFilePermissions
+
+private val zipFilePermissions = PosixFilePermissions.fromString("rw-r--r--")
+
+internal fun File.normalizeZipPermissions() {
+    if (File.separatorChar == '/') {
+        Files.setPosixFilePermissions(toPath(), zipFilePermissions)
+    }
+}
 
 internal fun Project.configureAssetPacking() {
     when (path) {

@@ -32,6 +32,7 @@ dependencies {
     implementation(projects.lib.opencvTools)
     implementation(libs.coil.video)
     implementation(libs.toolbox.gpuimage)
+    implementation(libs.trickle)
     implementation(projects.core.filters)
     implementation(projects.core.ksp)
     implementation(projects.lib.cropper)

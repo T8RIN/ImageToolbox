@@ -25,6 +25,11 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v6
 
+      - name: Install NDK
+        run: |
+          ndk=$(awk -F'"' '/^ndk = / {print $2}' gradle/libs.versions.toml)
+          sdkmanager "ndk;$ndk"
+
       - name: Install 7-Zip if missing
         run: |
           if ! command -v 7zz > /dev/null && ! command -v 7z > /dev/null; then

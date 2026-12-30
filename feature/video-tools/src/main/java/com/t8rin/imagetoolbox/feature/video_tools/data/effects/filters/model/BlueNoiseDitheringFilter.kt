@@ -22,13 +22,12 @@ import com.t8rin.imagetoolbox.core.filters.domain.model.FilterInfo
 import com.t8rin.imagetoolbox.core.ksp.annotations.FilterDefinition
 import com.t8rin.imagetoolbox.core.ksp.annotations.FilterGroups
 import com.t8rin.imagetoolbox.core.resources.R
-import com.t8rin.imagetoolbox.core.utils.appContext
 import com.t8rin.imagetoolbox.feature.filters.data.model.structuredParameters
 import com.t8rin.imagetoolbox.feature.filters.data.utils.gpu.uniforms
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.ShaderEffectFilter
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter.BlueNoiseDithering.Value
-import java.io.DataInputStream
+import com.t8rin.trickle.Trickle
 
 @FilterDefinition(group = FilterGroups.DITHERING)
 internal class BlueNoiseDitheringFilter(
@@ -36,12 +35,7 @@ internal class BlueNoiseDitheringFilter(
 ) : ShaderEffectFilter(
     uniforms = parameters.uniforms(value),
     pattern = {
-        val ranks = DataInputStream(
-            appContext.resources.openRawResource(R.raw.dither_blue_noise).buffered()
-        ).use { input ->
-            IntArray(64 * 64) { input.readUnsignedShort() }
-        }
-        createDitheringPattern(width = 64, ranks = ranks)
+        createDitheringPattern(width = 64, ranks = Trickle.blueNoiseRanks())
     },
     functions = """
         uniform sampler2D inputImageTexture2;

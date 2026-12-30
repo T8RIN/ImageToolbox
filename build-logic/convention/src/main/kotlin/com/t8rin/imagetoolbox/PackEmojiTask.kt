@@ -76,6 +76,7 @@ abstract class PackEmojiTask : DefaultTask() {
                 archive.getInputStream(entry).use { input ->
                     target.outputStream().use { input.copyTo(it) }
                 }
+                target.normalizeZipPermissions()
                 entry.name
             }
         }
@@ -92,6 +93,7 @@ abstract class PackEmojiTask : DefaultTask() {
                 "-mm=Deflate",
                 "-mx=9",
                 "-mtc=off",
+                "-mtm=off",
                 packed
             )
             args("--")
