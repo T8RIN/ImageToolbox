@@ -15,6 +15,8 @@
  * along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
  */
 
+@file:Suppress("INVISIBLE_MEMBER", "INVISIBLE_REFERENCE")
+
 package com.t8rin.imagetoolbox.instrumentation
 
 import android.content.Context
@@ -89,7 +91,7 @@ class AndroidTileStorageTest {
         }
         assertNull(storage.reserve(config = second))
 
-        storage.removeAt(3)
+        storage.remove(3)
         val restored = restore()
         assertEquals(3, restored.reserve(config = second))
         restored.finish(
@@ -123,7 +125,7 @@ class AndroidTileStorageTest {
             config = second,
             result = TileAddResult.Cancelled
         )
-        storage.removeAt(0)
+        storage.remove(0)
 
         val restored = restore()
         assertEquals(1, restored.reserve(config = first))
@@ -176,7 +178,7 @@ class AndroidTileStorageTest {
         val storage = restore()
         storage.reserve(config = first)
         storage.added(index = 0)
-        storage.removeAt(0)
+        storage.remove(0)
         val replacement = first.copy()
         assertEquals(0, storage.reserve(config = replacement))
         storage.finish(
