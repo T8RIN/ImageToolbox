@@ -36,7 +36,7 @@
             android:fillColor="#A85A25" />
         <path
             android:pathData="M68.66 21.11c4.91 2.19 9.24 5.45 12.69 9.48Q82.49 33.77 83 38l4 6L83 56c-.93-3.15-1.68-6.52-2.43-9.82C77.31 31.67 74.29 18.23 58 28q-8 5-20 1l-8 0l-1.19-.72c1.71-1.67 3.58-3.17 5.59-4.48q4.45-.41 6.6 1.2q9 4 14 0q7.94-3.81 13.66-3.89Z"
-            android:fillColor="@color/it_harp_gradient_2" />
+            android:fillColor="@color/it_bright_gold_gradient" />
         <path
             android:pathData="M24 41l6 0l0 29l-6 0ZM22.14 37.22c.59-1.11 1.23-2.18 1.92-3.22L34 34l-4 6l-6 0l-1.86-2.78ZM24 71l6 0l5 6l-8.7 0c-1.23-1.49-2.35-3.08-3.34-4.75Z"
             android:fillColor="#956143" />
@@ -48,7 +48,7 @@
             android:fillColor="#B57127" />
         <path
             android:pathData="M31.37 82c-1.51-1.22-2.91-2.56-4.2-4L47 78q27 4 35-27Q75 84 51 82L31.37 82Z"
-            android:fillColor="@color/it_harp_gradient_2" />
+            android:fillColor="@color/it_bright_gold_gradient" />
         <path
             android:pathData="M79 38c0-2.21 1.79-4 4-4c.35 0 .7 .05 1.03 .13c1.06 1.6 1.99 3.29 2.79 5.06C86.32 40.82 84.8 42 83 42c-2.21 0-4-1.79-4-4ZM25.01 32.65c1.58-2.14 3.39-4.1 5.4-5.84C31.38 27.54 32 28.7 32 30c0 2.21-1.79 4-4 4c-1.19 0-2.26-.52-2.99-1.35Z"
             android:fillColor="#A7793F" />

@@ -17,12 +17,10 @@
     <string name="smth_went_wrong">Bir şeyler ters gitti: %1$s</string>
     <string name="size">Boyut: %1$s</string>
     <string name="loading">Yükleniyor…</string>
-    <string name="image_too_large_preview">Resim önizlemek için çok büyük, ancak yine de kaydedilmeye çalışılacak</string>
     <string name="pick_image">Başlamak için bir resim seçin</string>
     <string name="width">Genişlik: %1$s</string>
     <string name="height">Yükseklik: %1$s</string>
     <string name="quality">Kalite</string>
-    <string name="extension">Uzantı</string>
     <string name="resize_type">Yeniden boyutlandırma türü</string>
     <string name="explicit">Belirgin</string>
     <string name="flexible">Esnek</string>
@@ -38,7 +36,6 @@
     <string name="something_went_wrong">Bir şeyler ters gitti</string>
     <string name="restart_app">Uygulamayı yeniden başlat</string>
     <string name="copied">Panoya kopyalandı</string>
-    <string name="exception">İstisna</string>
     <string name="edit_exif">EXIF Düzenle</string>
     <string name="ok">TAMAM</string>
     <string name="no_exif">EXIF verisi bulunamadı</string>
@@ -155,25 +152,20 @@
     <string name="photo_picker_sub">Ekranın altında görünen, yalnızca Android 12+ üzerinde çalışabilen modern Android fotoğraf seçicisi. EXIF meta verilerini almada sorunları var</string>
     <string name="gallery_picker_sub">Basit galeri resim seçici. Sadece medya seçimi sağlayan bir uygulamanız varsa çalışır</string>
     <string name="file_explorer_picker_sub">Resim seçmek için GetContent niyetini kullanın. Her yerde çalışır, ancak bazı cihazlarda seçilen resimleri almada sorunlar yaşadığı bilinmektedir. Bu benim hatam değil.</string>
-    <string name="options_arrangement">Seçeneklerin düzenlenmesi</string>
     <string name="edit">Düzenle</string>
     <string name="order">Sıra</string>
     <string name="order_sub">Ana ekrandaki araçların sırasını belirler</string>
     <string name="emojis_count">Emoji sayısı</string>
-    <string name="sequence_num">sıraNumarası</string>
-    <string name="original_filename">orijinalDosyaAdı</string>
     <string name="add_original_filename">Orijinal dosya adını ekle</string>
     <string name="add_original_filename_sub">Etkinleştirilirse, çıktı resminin adına orijinal dosya adını ekler</string>
     <string name="replace_sequence_number">Sıra numarasını değiştir</string>
     <string name="replace_sequence_number_sub">Etkinleştirilirse, toplu işlem kullanıyorsanız standart zaman damgasını resim sıra numarasıyla değiştirir</string>
-    <string name="filename_not_work_with_photopicker">Fotoğraf seçici resim kaynağı seçiliyken orijinal dosya adı ekleme çalışmaz</string>
     <string name="load_image_from_net">Web\'den Resim Yükleme</string>
     <string name="load_image_from_net_sub">İnternetten herhangi bir resmi önizlemek, yakınlaştırmak, düzenlemek ve isterseniz kaydetmek için yükleyin.</string>
     <string name="no_image">Resim yok</string>
     <string name="image_link">Resim bağlantısı</string>
     <string name="fill">Doldur</string>
     <string name="fit">Sığdır</string>
-    <string name="content_scale">İçerik ölçeği</string>
     <string name="explicit_description">Resimleri verilen yükseklik ve genişliğe göre yeniden boyutlandırır. Resimlerin en boy oranı değişebilir.</string>
     <string name="flexible_description">Resimleri uzun kenarı verilen yükseklik veya genişliğe göre yeniden boyutlandırır. Tüm boyut hesaplamaları kaydettikten sonra yapılacaktır. Resimlerin en boy oranı korunacaktır.</string>
     <string name="brightness">Parlaklık</string>
@@ -233,7 +225,6 @@
     <string name="sphere_refraction">Küre kırılması</string>
     <string name="refractive_index">Kırılma indisi</string>
     <string name="glass_sphere_refraction">Cam küre kırılması</string>
-    <string name="color_matrix">Renk matrisi</string>
     <string name="opacity">Opaklık</string>
     <string name="limits_resize">Sınırlara Göre Yeniden Boyutlandır</string>
     <string name="limits_resize_sub">En boy oranını koruyarak resimleri verilen yükseklik ve genişliğe göre yeniden boyutlandırın</string>
@@ -295,8 +286,6 @@
     <string name="auto_cache_clearing">Otomatik önbellek temizleme</string>
     <string name="create">Oluştur</string>
     <string name="tools">Araçlar</string>
-    <string name="group_options_by_type">Seçenekleri türe göre gruplandır</string>
-    <string name="group_options_by_type_sub">Ana ekrandaki seçenekleri özel bir liste düzenlemesi yerine türlerine göre gruplandırır</string>
     <string name="cannot_change_arrangement_while_options_grouping_enabled">Seçenek gruplaması etkinken düzenleme değiştirilemez</string>
     <string name="edit_screenshot">Ekran görüntüsünü düzenle</string>
     <string name="secondary_customization">İkincil özelleştirme</string>
@@ -356,7 +345,6 @@
     <string name="pipette">Damlatıcı</string>
     <string name="draw_mode">Çizim modu</string>
     <string name="create_issue">Sorun Oluştur</string>
-    <string name="something_went_wrong_emphasis">Hay aksi… Bir şeyler ters gitti. Aşağıdaki seçenekleri kullanarak bana yazabilirsiniz, bir çözüm bulmaya çalışacağım</string>
     <string name="resize_and_convert">Yeniden Boyutlandır ve Dönüştür</string>
     <string name="resize_and_convert_sub">Verilen resimlerin boyutunu değiştirin veya onları başka formatlara dönüştürün. Tek bir resim seçilirse EXIF meta verileri de burada düzenlenebilir.</string>
     <string name="max_colors_count">Maksimum renk sayısı</string>
@@ -371,8 +359,6 @@
     <string name="updates">Güncellemeler</string>
     <string name="allow_betas">Beta sürümlerine izin ver</string>
     <string name="allow_betas_sub">Etkinleştirilirse güncelleme kontrolü beta uygulama sürümlerini de içerecektir</string>
-    <string name="draw_arrows">Ok Çiz</string>
-    <string name="draw_arrows_sub">Etkinleştirilirse çizim yolu bir ok işareti olarak temsil edilecektir</string>
     <string name="brush_softness">Fırça yumuşaklığı</string>
     <string name="crop_description">Resimler, girilen boyuta göre merkezden kırpılacaktır. Resim girilen boyutlardan küçükse, tuval verilen arka plan rengiyle genişletilecektir.</string>
     <string name="donation">Bağış</string>
@@ -380,7 +366,6 @@
     <string name="image_stitching_sub">Verilen resimleri birleştirerek büyük bir resim elde edin</string>
     <string name="pick_at_least_two_images">En az 2 resim seçin</string>
     <string name="output_image_scale">Çıktı resmi ölçeği</string>
-    <string name="image_orientation">Resim Yönü</string>
     <string name="horizontal">Yatay</string>
     <string name="vertical">Dikey</string>
     <string name="scale_small_images_to_large">Küçük resimleri büyüğe ölçekle</string>
@@ -479,7 +464,6 @@
     <string name="buttons_shadow_sub">Düğmelerin arkasına bir gölge çizin</string>
     <string name="app_bars_shadow">Uygulama çubukları</string>
     <string name="app_bars_shadow_sub">Uygulama çubuklarının arkasına bir gölge çizin</string>
-    <string name="value_in_range">%1$s - %2$s aralığında değer</string>
     <string name="auto_rotate_limits">Otomatik Döndür</string>
     <string name="auto_rotate_limits_sub">Sınır kutusunun resim yönüne uyarlanmasına izin verir</string>
     <string name="draw_path_mode">Çizim Yolu Modu</string>
@@ -543,7 +527,6 @@
     <string name="hermite_sub">Pürüzsüz ve sürekli bir eğri oluşturmak için bir eğri segmentinin uç noktalarındaki değerleri ve türevleri kullanan matematiksel bir enterpolasyon tekniği</string>
     <string name="lanczos_sub">Piksel değerlerine ağırlıklı bir sinc fonksiyonu uygulayarak yüksek kaliteli enterpolasyonu koruyan bir yeniden örnekleme yöntemi</string>
     <string name="mitchell_sub">Ölçeklenmiş resimde keskinlik ve kenar yumuşatma arasında bir denge sağlamak için ayarlanabilir parametrelere sahip bir konvolüsyon filtresi kullanan bir yeniden örnekleme yöntemi</string>
-    <string name="spline_sub">Esnek ve sürekli şekil temsili sağlayarak bir eğriyi veya yüzeyi pürüzsüz bir şekilde enterpole etmek ve yaklaştırmak için parçalı tanımlanmış polinom fonksiyonları kullanır</string>
     <string name="only_clip">Sadece Panoya Kopyala</string>
     <string name="only_clip_sub">Depolama alanına kaydetme yapılmayacak ve resim yalnızca panoya konulmaya çalışılacaktır</string>
     <string name="restore_background_sub">Fırça, silmek yerine arka planı geri yükleyecektir</string>
@@ -558,11 +541,9 @@
     <string name="no_data">Veri Yok</string>
     <string name="download_description">Tesseract OCR\'nin düzgün çalışması için ek eğitim verilerinin (%1$s) cihazınıza indirilmesi gerekir.\n%2$s verilerini indirmek istiyor musunuz?</string>
     <string name="download">İndir</string>
-    <string name="no_connection">Bağlantı yok, kontrol edin ve eğitim modellerini indirmek için tekrar deneyin</string>
     <string name="downloaded_languages">İndirilen Diller</string>
     <string name="available_languages">Mevcut Diller</string>
     <string name="segmentation_mode">Segmentasyon Modu</string>
-    <string name="use_pixel_switch">Piksel Anahtarı Kullan</string>
     <string name="use_pixel_switch_sub">Google Pixel benzeri bir anahtar kullanır</string>
     <string name="saved_to_original">Orijinal hedefe %1$s adıyla dosyanın üzerine yazıldı</string>
     <string name="magnifier">Büyüteç</string>
@@ -638,10 +619,7 @@
     <string name="use_size_of_first_frame_sub">Belirtilen boyutu ilk karenin boyutlarıyla değiştir</string>
     <string name="repeat_count">Tekrar Sayısı</string>
     <string name="frame_delay">Kare Gecikmesi</string>
-    <string name="millis">milisaniye</string>
     <string name="fps">FPS</string>
-    <string name="use_lasso">Kement kullan</string>
-    <string name="use_lasso_sub">Silme işlemini gerçekleştirmek için çizim modundaki gibi Kement kullanır</string>
     <string name="original_image_preview_alpha">Orijinal Resim Önizleme Alfa Değeri</string>
     <string name="confetti">Konfeti</string>
     <string name="confetti_sub">Kaydetme, paylaşma ve diğer birincil eylemlerde konfeti gösterilecektir</string>
@@ -671,8 +649,6 @@
     <string name="sigma">Sigma</string>
     <string name="spatial_sigma">Mekansal Sigma</string>
     <string name="median_blur">Medyan Bulanıklığı</string>
-    <string name="b_spline">B Spline</string>
-    <string name="b_spline_sub">Esnek ve sürekli şekil temsili için bir eğriyi veya yüzeyi pürüzsüzce enterpole etmek ve yaklaştırmak için parçalı tanımlanmış iki küplü polinom fonksiyonları kullanır</string>
     <string name="native_stack_blur">Doğal Yığın Bulanıklığı</string>
     <string name="tilt_shift">Tilt Shift</string>
     <string name="glitch">Glitch (Bozulma)</string>
@@ -810,8 +786,6 @@
     <string name="apng_type_to_apng">Resimlerden APNG\'ye</string>
     <string name="select_apng_image_to_start">Başlamak için APNG resmi seçin</string>
     <string name="motion_blur">Hareket Bulanıklığı</string>
-    <string name="zip">Zip</string>
-    <string name="zip_sub">Verilen dosyalardan veya resimlerden Zip dosyası oluşturun</string>
     <string name="drag_handle_width">Sürükleme Kolu Genişliği</string>
     <string name="confetti_type">Konfeti Türü</string>
     <string name="festive">Şenlikli</string>
@@ -832,8 +806,6 @@
     <string name="auto_paste_sub">Uygulamanın pano verilerini otomatik olarak yapıştırmasına izin verir, böylece ana ekranda görünür ve işleyebilirsiniz</string>
     <string name="harmonization_color">Uyumlaştırma Rengi</string>
     <string name="harmonization_level">Uyumlaştırma Seviyesi</string>
-    <string name="lanczos_bessel">Lanczos Bessel</string>
-    <string name="lanczos_bessel_sub">Piksel değerlerine bir Bessel (jinc) fonksiyonu uygulayarak yüksek kaliteli enterpolasyonu koruyan bir yeniden örnekleme yöntemi</string>
     <string name="gif_type_to_jxl">GIF\'den JXL\'e</string>
     <string name="gif_type_to_jxl_sub">GIF resimlerini JXL animasyonlu resimlere dönüştürün</string>
     <string name="apng_type_to_jxl">APNG\'den JXL\'e</string>
@@ -852,8 +824,6 @@
     <string name="compression_type">Sıkıştırma Türü</string>
     <string name="speed_sub">Sonuçta ortaya çıkan resmin kod çözme hızını kontrol eder, bu, sonuç resminin daha hızlı açılmasına yardımcı olmalıdır, %1$s değeri en yavaş kod çözme anlamına gelirken, %2$s en hızlı anlamına gelir, bu ayar çıktı resminin boyutunu artırabilir</string>
     <string name="sorting">Sıralama</string>
-    <string name="sort_by_date">Tarih</string>
-    <string name="sort_by_date_reversed">Tarih (Ters)</string>
     <string name="sort_by_name">İsim</string>
     <string name="sort_by_name_reversed">İsim (Ters)</string>
     <string name="channels_configuration">Kanal Yapılandırması</string>
@@ -903,8 +873,6 @@
     <string name="legacy">Eski</string>
     <string name="lstm_network">LSTM ağı</string>
     <string name="legacy_and_lstm">Eski &amp; LSTM</string>
-    <string name="convert">Dönüştür</string>
-    <string name="convert_sub">Resim gruplarını verilen formata dönüştürün</string>
     <string name="add_new_folder">Yeni Klasör Ekle</string>
     <string name="tag_bits_per_sample">Örnek Başına Bit</string>
     <string name="tag_compression">Sıkıştırma</string>
@@ -1072,7 +1040,6 @@
     <string name="draw_regular_star">Düzgün Yıldız Çiz</string>
     <string name="draw_regular_star_sub">Serbest form yerine düzgün olacak bir yıldız çizin</string>
     <string name="antialias">Kenar Yumuşatma</string>
-    <string name="antialias_sub">Keskin kenarları önlemek için kenar yumuşatmayı etkinleştirir</string>
     <string name="open_edit_instead_of_preview">Önizleme Yerine Düzenlemeyi Aç</string>
     <string name="open_edit_instead_of_preview_sub">ImageToolbox\'ta açmak (önizlemek) için bir resim seçtiğinizde, önizleme yerine düzenleme seçim sayfası açılacaktır</string>
     <string name="document_scanner">Belge Tarayıcı</string>
@@ -1087,7 +1054,6 @@
     <string name="enter_percentage">Yüzde Girin</string>
     <string name="allow_enter_by_text_field">Metin Alanı ile girişe izin ver</string>
     <string name="allow_enter_by_text_field_sub">Ön ayar seçiminin arkasında Metin Alanını etkinleştirir, böylece anında girebilirsiniz</string>
-    <string name="scale_color_space">Renk Uzayını Ölçekle</string>
     <string name="linear">Doğrusal</string>
     <string name="equalize_histogram_pixelation">Histogram Eşitleme Pikselleştirme</string>
     <string name="grid_size_x">Izgara Boyutu X</string>
@@ -1105,7 +1071,6 @@
     <string name="no_template_filters">Şablon filtresi eklenmemiş</string>
     <string name="create_new">Yeni Oluştur</string>
     <string name="scanned_qr_code_isnt_filter_template">Taranan QR kodu geçerli bir filtre şablonu değil</string>
-    <string name="scan_qr_code">QR kodu tara</string>
     <string name="opened_file_have_no_filter_template">Seçilen dosyanın filtre şablonu verisi yok</string>
     <string name="create_template">Şablon Oluştur</string>
     <string name="template_name">Şablon Adı</string>
@@ -1120,7 +1085,6 @@
     <string name="added_filter_template">\"%1$s\" (%2$s) adıyla filtre şablonu eklendi</string>
     <string name="filter_preview">Filtre Önizlemesi</string>
     <string name="qr_code">QR ve Barkod</string>
-    <string name="qr_code_sub">QR kodunu tarayın ve içeriğini alın veya yeni bir tane oluşturmak için dizenizi yapıştırın</string>
     <string name="code_content">Kod İçeriği</string>
     <string name="scan_qr_code_to_replace_content">Alandaki içeriği değiştirmek için herhangi bir barkodu tarayın veya seçilen türle yeni bir barkod oluşturmak için bir şeyler yazın</string>
     <string name="qr_description">QR Açıklaması</string>
@@ -1255,7 +1219,6 @@
     <string name="fit_to_bounds">Sınırlara Sığdır</string>
     <string name="fit_to_bounds_sub">İstenen davranışı elde etmek için kırpma yeniden boyutlandırma modunu bu parametreyle birleştirin (Kırp/En boy oranına sığdır)</string>
     <string name="languages_imported">Diller başarıyla içe aktarıldı</string>
-    <string name="backup_ocr_models">OCR modellerini yedekle</string>
     <string name="import_word">İçe Aktar</string>
     <string name="export">Dışa Aktar</string>
     <string name="position">Konum</string>
@@ -1275,7 +1238,6 @@
     <string name="hdr">HDR</string>
     <string name="gotham">Gotham</string>
     <string name="simple_sketch">Basit Taslak</string>
-    <string name="soft_glow">Yumuşak Parıltı</string>
     <string name="color_poster">Renk Posteri</string>
     <string name="tri_tone">Üç Tonlu</string>
     <string name="third_color">Üçüncü renk</string>
@@ -1382,7 +1344,6 @@
     <string name="noise_generation_sub">Perlin veya diğer türler gibi farklı gürültüler üretin</string>
     <string name="frequency">Frekans</string>
     <string name="noise_type">Gürültü Türü</string>
-    <string name="rotation_type">Döndürme Türü</string>
     <string name="fractal_type">Fraktal Türü</string>
     <string name="octaves">Oktavlar</string>
     <string name="lacunarity">Boşlukluluk</string>
@@ -1462,8 +1423,6 @@
     <string name="grant_camera_permission_to_capture_image">Resim çekmek için ayarlardan kamera izni verin</string>
     <string name="layout">Düzen</string>
     <string name="main_screen_title">Ana Ekran Başlığı</string>
-    <string name="constant_rate_factor">Sabit Oran Faktörü (CRF)</string>
-    <string name="crf_sub">%1$s değeri yavaş bir sıkıştırma anlamına gelir ve nispeten küçük bir dosya boyutuyla sonuçlanır. %2$s daha hızlı bir sıkıştırma anlamına gelir ve büyük bir dosyayla sonuçlanır.</string>
     <string name="lut_library">Lut Kütüphanesi</string>
     <string name="lut_library_sub">İndirdikten sonra uygulayabileceğiniz LUT koleksiyonunu indirin</string>
     <string name="lut_library_update_sub">İndirdikten sonra uygulayabileceğiniz LUT koleksiyonunu güncelleyin (sadece yeniler sıraya alınacaktır)</string>
@@ -1502,7 +1461,6 @@
     <string name="settings_group_visibility_visible">\"%1$s\" ayar grubu varsayılan olarak genişletilmiş olacaktır</string>
     <string name="base_64_tools">Base64 Araçları</string>
     <string name="base_64_tools_sub">Base64 dizesini resme çözün veya resmi Base64 formatına kodlayın</string>
-    <string name="base_64">Base64</string>
     <string name="not_a_valid_base_64">Sağlanan değer geçerli bir Base64 dizesi değil</string>
     <string name="copy_not_a_valid_base_64">Boş veya geçersiz Base64 dizesi kopyalanamaz</string>
     <string name="paste_base_64">Base64 Yapıştır</string>
@@ -1510,8 +1468,6 @@
     <string name="base_64_tips">Base64 dizesini kopyalamak veya kaydetmek için resim yükleyin. Dizenin kendisi varsa, resmi elde etmek için yukarıya yapıştırabilirsiniz</string>
     <string name="save_base_64">Base64 Kaydet</string>
     <string name="share_base_64">Base64 Paylaş</string>
-    <string name="options">Seçenekler</string>
-    <string name="actions">Eylemler</string>
     <string name="import_base_64">Base64 İçe Aktar</string>
     <string name="base_64_actions">Base64 Eylemleri</string>
     <string name="add_outline">Dış Çizgi Ekle</string>
@@ -1540,8 +1496,6 @@
     <string name="mesh_gradients">Ağ Gradyanları</string>
     <string name="collection_mesh_gradients_sub">Ağ Gradyanlarının çevrimiçi koleksiyonuna bakın</string>
     <string name="wrong_font">Yalnızca TTF ve OTF yazı tipleri içe aktarılabilir</string>
-    <string name="import_font">Yazı tipi içe aktar (TTF/OTF)</string>
-    <string name="export_fonts">Yazı tiplerini dışa aktar</string>
     <string name="imported_fonts">İçe aktarılan yazı tipleri</string>
     <string name="error_while_saving">Kaydetme denemesi sırasında hata, çıktı klasörünü değiştirmeyi deneyin</string>
     <string name="filename_is_not_set">Dosya adı ayarlanmadı</string>
@@ -1578,8 +1532,6 @@
     <string name="gradient_maker_type_image_mesh_sub">Verilen resimlerin üzerine ağ gradyanı oluşturun</string>
     <string name="points_customization">Nokta Özelleştirme</string>
     <string name="grid_size">Izgara Boyutu</string>
-    <string name="resolution_x">Çözünürlük X</string>
-    <string name="resolution_y">Çözünürlük Y</string>
     <string name="resolution">Çözünürlük</string>
     <string name="pixel_by_pixel">Piksel Piksel</string>
     <string name="highlight_color">Vurgu Rengi</string>
@@ -1587,8 +1539,6 @@
     <string name="scan_barcode">Barkod tara</string>
     <string name="height_ratio">Yükseklik Oranı</string>
     <string name="barcode_type">Barkod Türü</string>
-    <string name="enforce_bw">S/B Zorla</string>
-    <string name="enforce_bw_sub">Barkod Resmi tamamen siyah beyaz olacak ve uygulamanın temasıyla renklendirilmeyecek</string>
     <string name="barcodes_sub">Herhangi bir Barkodu (QR, EAN, AZTEC, …) tarayın ve içeriğini alın veya yeni bir tane oluşturmak için metninizi yapıştırın</string>
     <string name="no_barcode_found">Barkod Bulunamadı</string>
     <string name="generated_barcode_will_be_here">Oluşturulan Barkod Burada Olacak</string>
@@ -1726,8 +1676,6 @@
     <string name="target_lens_profile">JSON formatında hedef lens profili dosyası</string>
     <string name="download_ready_lens_profiles">Hazır lens profillerini indirin</string>
     <string name="part_percents">Parça yüzdeleri</string>
-    <string name="export_as_json">JSON olarak dışarı aktar</string>
-    <string name="export_as_json_sub">Palet verisini JSON olarak kopyala</string>
     <string name="seam_carving">Akıllı Ölçeklendirme</string>
     <string name="home_screen">Ana Ekran</string>
     <string name="lock_screen">Kilit Ekranı</string>
@@ -1748,7 +1696,6 @@
     <string name="processing_screenshot">Ekran görüntüsü işleniyor</string>
     <string name="screenshot_not_captured_try_again">Ekran görüntüsü yakalanamadı, tekrar deneyin</string>
     <string name="skipped_saving">Kaydedilme atlandı</string>
-    <string name="skipped_saving_multiple">%1$s dosya atlandı</string>
     <string name="allow_skip_if_larger">Eğer Büyükse Atlamaya İzin Ver</string>
     <string name="allow_skip_if_larger_sub">Bazı araçlar, sonuçta ortaya çıkan dosya boyutu orijinalinden daha büyük olacaksa görüntüleri kaydetmeyi atlayabilir.</string>
     <string name="qr_type_calendar_event">Takvim Etkinliği</string>
@@ -1800,7 +1747,6 @@
     <string name="add_address">Adres ekle</string>
     <string name="website">Website</string>
     <string name="add_website">Website ekle</string>
-    <string name="formatted_name">Formatlanmış isim</string>
     <string name="qr_code_top_image">Bu görüntü barkodun üzerine yerleştirilmek üzere kullanılacaktır</string>
     <string name="code_customization">Kod özelleştirmesi</string>
     <string name="qr_logo_image">Bu görüntü, QR kodunun ortasında logo olarak kullanılacaktır</string>
@@ -1808,8 +1754,6 @@
     <string name="logo_padding">Logo iç boşluğu</string>
     <string name="logo_size">Logo boyutu</string>
     <string name="logo_corners">Logo köşeleri</string>
-    <string name="fourth_eye">Dördüncü göz</string>
-    <string name="fourth_eye_description">Alt köşeye dördüncü göz ekleyerek QR koduna göz simetrisi ekler</string>
     <string name="pixel_shape">Piksel şekli</string>
     <string name="frame_shape">Çerçeve şekli</string>
     <string name="ball_shape">Top şekli</string>
@@ -1820,7 +1764,6 @@
     <string name="hyper_os_sub">Xiaomi HyperOS gibi stil</string>
     <string name="mask_pattern">Maske deseni</string>
     <string name="code_may_be_not_scannable">Bu kod taranamayabilir, tüm cihazlarda okunabilir hale getirmek için görünüm parametrelerini değiştirin.</string>
-    <string name="not_scannable">Taranamıyor</string>
     <string name="launcher_mode_sub">Araçlar, daha kompakt olması için ana ekran uygulama başlatıcısı gibi görünecek</string>
     <string name="launcher_mode">Başlatıcı Modu</string>
     <string name="flood_fill_sub">Seçilen fırça ve stil ile bir alanı doldurur</string>
@@ -1897,22 +1840,14 @@
     <string name="model_scunet_gray_15_fp16">Genel gürültü, grisel görüntüler</string>
     <string name="model_scunet_gray_25_fp16">Genel gürültü, grisel görüntüler, daha güçlü</string>
     <string name="model_scunet_gray_50_fp16">Genel gürültü, grisel görüntüler, en güçlü</string>
-    <string name="model_jpeg_destroyer">Genel sıkıştırma</string>
-    <string name="model_jaywreck">Genel sıkıştırma</string>
-    <string name="model_h264">Tekstürleme, h264 sıkıştırma</string>
-    <string name="model_vhs">VHS sıkıştırma</string>
     <string name="model_cinepak">Standart olmayan sıkıştırma (cinepak, msvideo1, roq)</string>
     <string name="model_debink_v4">Blink sıkıştırması, geometri için daha iyi</string>
     <string name="model_debink_v5">Blink sıkıştırma, daha güçlü</string>
     <string name="model_debink_v6">Blink sıkıştırma, yumuşak, ayrıntıları korur</string>
     <string name="model_antialias">Merdiven basamağı etkisini ortadan kaldırma, düzleştirme</string>
-    <string name="model_kdm_scans">Taranmış çizimler, hafif sıkıştırma, muare</string>
-    <string name="model_bandage">Renk bantlaması</string>
-    <string name="model_halftone">Yavaş, yarı tonları kaldırma</string>
     <string name="model_colorizer">Grisel/siyah beyaz görüntüler için genel renklendirici, daha iyi sonuçlar için DDColor kullanın</string>
     <string name="model_deedge">Kenar kaldırma</string>
     <string name="model_desharpen">Aşırı keskinleştirmeyi kaldırır</string>
-    <string name="model_dither">Yavaş, titreşimli</string>
     <string name="model_gainres">Kenar yumuşatma, genel artefaktlar, CGI</string>
     <string name="model_kdm003_scans">KDM003 tarama işlemleri</string>
     <string name="model_nmkd_jaywreck3_lite">Hafif görüntü iyileştirme modeli</string>
@@ -1925,7 +1860,6 @@
     <string name="model_jpeg_destroyer_v2">JPEG artefakt giderme V2</string>
     <string name="model_nmkd_h264_texturize">H.264 doku iyileştirme</string>
     <string name="model_vhs_sharpen">VHS keskinleştirme ve iyileştirme</string>
-    <string name="merging">Birleştirme</string>
     <string name="chunk_size">Parça Boyutu</string>
     <string name="overlap_size">Örtüşme Boyutu</string>
     <string name="note_chunk_info">%1$s px\'den büyük görüntüler dilimlenecek ve parçalar halinde işlenecek, üst üste binmeler görünür ek yerlerini önlemek için bunları karıştıracaktır.</string>
@@ -1965,7 +1899,6 @@
     <string name="model_jpeg_80_100" formatted="false">Doğal görünümü ve ayrıntıları korurken, neredeyse kayıpsız görüntüleri (kalite %80–100) hafifçe iyileştirir.</string>
     <string name="model_deblr">Görüntü bulanıklığını hafifçe azaltır, artefakt oluşturmadan keskinliği artırır.</string>
     <string name="processing_channel">Uzun süreli işlemler</string>
-    <string name="processing_image">Resim işleniyor</string>
     <string name="processing">İşleniyor</string>
     <string name="model_artifacts_jpg_0_20">Çok düşük kaliteli görüntülerdeki (0–20%) ağır JPEG sıkıştırma artefaktlarını giderir.</string>
     <string name="model_artifacts_jpg_20_40">Yüksek oranda sıkıştırılmış görüntülerdeki güçlü JPEG artefaktlarını azaltır (20–40%).</string>
@@ -1973,7 +1906,6 @@
     <string name="model_artifacts_jpg_60_80">Oldukça yüksek kaliteli görüntülerde (60–80%) hafif JPEG artefaktlarını iyileştirir.</string>
     <string name="model_artifacts_jpg_80_100">Neredeyse kayıpsız görüntülerdeki (80–100%) küçük JPEG artefaktlarını ince bir şekilde azaltır.</string>
     <string name="model_redetail_v2">İnce ayrıntıları ve dokuları geliştirerek, ağır yapaylık olmadan algılanan keskinliği artırır.</string>
-    <string name="processing_finished">İşleme bitti</string>
     <string name="processing_failed">İşleme başarısız</string>
     <string name="model_itf_skin_diffdetail_lite">Cilt dokularını ve ayrıntılarını iyileştirirken doğal görünümü korur, hız için optimize edilmiştir.</string>
     <string name="model_sbdv_dejpeg">JPEG sıkıştırma artefaktlarını giderir ve sıkıştırılmış fotoğrafların görüntü kalitesini geri yükler.</string>
@@ -2001,7 +1933,6 @@
     <string name="vertical_border_thickness">Dikey Kenar Kalınlığı</string>
     <string name="current_model_not_chunkable">Mevcut model parçalamayı desteklemiyor, görüntü orijinal boyutlarda işlenecek, bu durum yüksek bellek tüketimine ve düşük kaliteli cihazlarda sorunlara neden olabilir</string>
     <string name="chunking_disabled">Parçalama devre dışı, görüntü orijinal boyutlarında işlenecek; bu, yüksek bellek tüketimine ve düşük kaliteli cihazlarda sorunlara neden olabilir ancak çıkarımda daha iyi sonuçlar verebilir</string>
-    <string name="chunking">Parçalama</string>
     <string name="model_u2net">Arka planı kaldırmak için yüksek doğruluklu görüntü segmentasyon modeli</string>
     <string name="model_u2netp">Daha az bellek kullanımıyla daha hızlı arka plan kaldırma için U2Net\'in hafif versiyonu.</string>
     <string name="model_ddcolor">Tam DDColor modeli, minimum düzeyde bozulmayla genel görüntüler için yüksek kaliteli renklendirme sunar. Tüm renklendirme modelleri arasında en iyi seçim.</string>
@@ -2034,7 +1965,6 @@
     <string name="start_drop">Bırakmayı Başlat</string>
     <string name="end_drop">Bırakmayı Sonlandır</string>
     <string name="downloading">İndiriliyor</string>
-    <string name="smooth_shapes">Pürüzsüz Şekiller</string>
     <string name="smooth_shapes_sub">Daha düzgün, daha doğal şekiller için standart yuvarlatılmış dikdörtgenler yerine süper elipsler kullanın</string>
     <string name="shape_type">Şekil Türü</string>
     <string name="cut">Kesmek</string>
@@ -2152,7 +2082,6 @@
     <string name="cant_remove_all">Tüm sayfalar kaldırılamıyor</string>
     <string name="remove_pages_pdf">PDF sayfalarını kaldır</string>
     <string name="remove_pages_pdf_sub">PDF belgesinden belirli sayfaları kaldırın</string>
-    <string name="tap_to_remove">Kaldırmak İçin Dokunun</string>
     <string name="manually">Manuel olarak</string>
     <string name="crop_pdf">PDF\'yi kırp</string>
     <string name="crop_pdf_sub">Belge sayfalarını istediğiniz sınırlara göre kırpın</string>
@@ -2221,7 +2150,6 @@
     <string name="annotation_markup">İşaretleme</string>
     <string name="annotation_unknown">Bilinmiyor</string>
     <string name="annotations">Ek açıklamalar</string>
-    <string name="ungroup">Grubu çöz</string>
     <string name="add_shadow_sub">Yapılandırılabilir renk ve ofsetlerle katmanın arkasına bulanıklık gölgesi ekleyin</string>
     <string name="distortion_filter">İçeriğe Duyarlı Bozulma</string>
     <string name="oom_description">Bu eylemi tamamlamak için yeterli bellek yok. Lütfen daha küçük bir resim kullanmayı, diğer uygulamaları kapatmayı veya uygulamayı yeniden başlatmayı deneyin.</string>
@@ -2335,24 +2263,19 @@
     <string name="paddle_ocr_model_tamil">Tamilce</string>
     <string name="paddle_ocr_model_telugu">Telugu dili</string>
     <string name="shader">Gölgelendirici</string>
-    <string name="shader_preset">Gölgelendirici ön ayarı</string>
     <string name="no_shader_selected">Gölgelendirici seçilmedi</string>
     <string name="shader_studio">Gölgelendirici Stüdyosu</string>
     <string name="shader_studio_sub">Özel parça gölgelendiricileri oluşturun, düzenleyin, doğrulayın, içe aktarın ve dışa aktarın</string>
     <string name="saved_shaders">Kaydedilen gölgelendiriciler</string>
     <string name="shader_library_sub">Kaydedilen gölgelendiricileri açın, çoğaltın, dışa aktarın, paylaşın veya silin</string>
-    <string name="new_shader">Yeni gölgelendirici</string>
     <string name="shader_file">Gölgelendirici dosyası</string>
-    <string name="itshader_json">.itshader JSON</string>
     <string name="shader_params_count">Parametreler: %1$d</string>
-    <string name="shader_source">Gölgelendirici kaynağı</string>
     <string name="shader_main_body_info">void main()\'in yalnızca gövdesini yazın. UV koordinatları için textureCoordinate\'ı ve kaynak örnekleyici olarak inputImageTexture\'ı kullanın.</string>
     <string name="shader_helper_code">Fonksiyonlar</string>
     <string name="shader_helper_code_info">İsteğe bağlı yardımcı işlevler, sabitler ve yapılar void main()\'den önce eklenir. Üniformalar parametrelerden oluşturulur.</string>
     <string name="shader_no_parameters">Gölgelendiricinin düzenlenebilir değerlere ihtiyacı olduğunda buraya üniformalar ekleyin.</string>
     <string name="reset_shader">Gölgelendiriciyi sıfırla</string>
     <string name="reset_shader_sub">Mevcut gölgelendirici taslağı temizlenecek</string>
-    <string name="invalid_shader">Geçersiz gölgelendirici</string>
     <string name="shader_error_unsupported_version">Desteklenmeyen gölgelendirici sürümü %1$d. Desteklenen sürüm: %2$d.</string>
     <string name="shader_error_blank_name">Gölgelendirici adı boş bırakılmamalıdır.</string>
     <string name="shader_error_blank_source">Gölgelendirici kaynağı boş olmamalıdır.</string>
@@ -2402,7 +2325,6 @@
     <string name="always_clear_exif">EXIF\'i her zaman temizle</string>
     <string name="always_clear_exif_sub">Bir araç meta verileri saklamayı talep ettiğinde bile kaydetme sırasında görüntü EXIF verilerini kaldırın</string>
     <string name="help_tips">Yardım ve İpuçları</string>
-    <string name="tutorials_count">%1$d eğiticiler</string>
     <string name="open_tool">Aracı aç</string>
     <string name="help_tips_settings_sub">Ana araçları, dışa aktarma seçeneklerini, PDF akışlarını, renk yardımcı programlarını ve sık karşılaşılan sorunlara yönelik düzeltmeleri öğrenin</string>
     <string name="help_category_getting_started">Başlarken</string>
@@ -2874,9 +2796,6 @@
     <string name="help_tip_tool_arrangement_title">Araçları düzenle</string>
     <string name="help_tip_tool_arrangement_subtitle">Ana ekranın gerçek iş akışınıza uyması için araçları gruplayın, sıralayın, arayın ve sabitleyin</string>
     <string name="help_tip_tool_arrangement_page_title">Ana ekranı daha hızlı hale getirin</string>
-    <string name="help_tip_tool_arrangement_description">En çok hangi araçları kullandığınızı öğrendikten sonra araç düzenleme ayarları üzerinde ayarlama yapmaya değer. Gruplandırma keşfetmeye yardımcı olur, özel sıralama kas hafızasına yardımcı olur ve favoriler, tam liste genişlediğinde bile günlük araçların erişilebilir olmasını sağlar.</string>
-    <string name="help_tip_tool_arrangement_step_1">Uygulamayı öğrenirken veya görev türüne göre düzenlenen araçları tercih ettiğinizde gruplandırılmış modu kullanın.</string>
-    <string name="help_tip_tool_arrangement_step_2">Sık kullandığınız araçları zaten bildiğinizde ve daha az kaydırma istediğinizde özel sıralamaya geçin.</string>
     <string name="help_tip_tool_arrangement_step_3">Adıyla hatırladığınız ancak her zaman görünür olmasını istemediğiniz nadir araçlar için arama ayarlarını ve favorileri bir arada kullanın.</string>
     <string name="help_tip_large_files_title">Büyük dosyaları yönetin</string>
     <string name="help_tip_large_files_subtitle">Yavaş dışa aktarmalardan, bellek baskısından ve beklenmedik derecede büyük çıktılardan kaçının</string>
@@ -3215,7 +3134,6 @@
     <string name="help_tip_wallpaper_export_step_3">Bir duvar kağıdı eksikse veya özellik kullanılamıyorsa, bu genellikle bir düzenleme ayarından ziyade bir sistem, izin veya yapı çeşidi sınırlamasıdır.</string>
     <string name="shape_by_interaction_throttle">Köşe Animasyonu Kısma Kolu</string>
     <string name="copy_color_as">Rengi farklı kopyala</string>
-    <string name="hex_and_name">HEX + adı</string>
     <string name="model_modnet">Daha yumuşak saçlar ve kenar tutuşu ile hızlı insan kesimleri için portre paspas modeli.</string>
     <string name="model_zero_dcepp">Zero-DCE++ eğri tahminini kullanarak hızlı düşük ışık iyileştirmesi.</string>
     <string name="model_restormer_deraining">Yağmur izlerini ve yağışlı hava eserlerini azaltmak için Restormer görüntü restorasyon modeli.</string>
@@ -3378,14 +3296,12 @@
     <string name="time">Zaman</string>
     <string name="shine">Parlamak</string>
     <string name="dispersion">Dağılım</string>
-    <string name="samples">Örnekler</string>
     <string name="angle_coefficient">Açı katsayısı</string>
     <string name="gradient_coefficient">Gradyan katsayısı</string>
     <string name="grid_type">Izgara türü</string>
     <string name="distance_power">Mesafe gücü</string>
     <string name="scale_y">Y Ölçeği</string>
     <string name="fuzziness">bulanıklık</string>
-    <string name="basis_type">Temel türü</string>
     <string name="turbulence_factor">Türbülans faktörü</string>
     <string name="scaling">Ölçeklendirme</string>
     <string name="iterations">Yinelemeler</string>
@@ -3404,9 +3320,6 @@
     <string name="grid_hexagonal">Altıgen</string>
     <string name="grid_octagonal">Sekizgen</string>
     <string name="grid_triangular">üçgen</string>
-    <string name="fbm_ridged">çıkıntılı</string>
-    <string name="fbm_vl_noise">VL Gürültüsü</string>
-    <string name="fbm_sc_noise">SC Gürültüsü</string>
     <string name="recent">Son</string>
     <string name="no_recent_filters">Henüz yakın zamanda kullanılan filtre yok</string>
     <string name="search_keywords_texture_generation">doku jeneratör fırçalanmış metal kostik hücresel dama tahtası mermer plazma yorgan ahşap tuğla kamuflaj hücre bulut çatlak kumaş yeşillik petek buz lav nebula kâğıt pas kum duman taş arazi topografya su dalgalanma</string>
@@ -3737,7 +3650,6 @@
     <string name="uuid_pattern_description">Dosya adının benzersizliğini sağlamak için rastgele bir Evrensel Benzersiz Tanımlayıcı (UUID) oluşturur.</string>
     <string name="rename_cannot_undone">Dosyaları yeniden adlandırma işlemi geri alınamaz. Devam etmeden önce yeni adların doğru olduğundan emin olun.</string>
     <string name="confirm_rename_title">Yeniden adlandırmayı onayla</string>
-    <string name="markup_layers_side_menu_settings">Yan menü ayarları</string>
     <string name="markup_layers_side_menu_scale">Menü ölçeği</string>
     <string name="markup_layers_side_menu_alpha">Menü alfa</string>
     <string name="auto_white_balance">Otomatik Beyaz Dengesi</string>
@@ -3997,10 +3909,8 @@
     <string name="duplicate_keep_oldest">En eski</string>
     <string name="duplicate_keep_first_selected">İlk seçilen</string>
     <string name="keep">Kale</string>
-    <string name="texture_category_nature">Doğa</string>
     <string name="texture_category_materials">Malzemeler</string>
     <string name="texture_category_space">Uzay</string>
-    <string name="texture_category_patterns">Desenler</string>
     <string name="texture_category_abstract">Soyut</string>
     <string name="texture_category_ornaments">Süsleme motifleri</string>
     <string name="texture_category_botany">Botanik</string>
@@ -4051,7 +3961,6 @@
     <string name="storage_is_read_only">Bu depolama konumu salt okunurdur. Başka bir konum seçip tekrar deneyin</string>
     <string name="file_is_too_large">Dosya bu depolama konumu veya işlem için çok büyük</string>
     <string name="file_io_error">Dosya okunamadı veya yazılamadı. Depolamayı yeniden bağlayın ve tekrar deneyin</string>
-    <string name="results_preview">Sonuçların Önizlemesi</string>
     <string name="raw_development">RAW geliştirme</string>
     <string name="raw_output_color_space">Çıkış renk alanı</string>
     <string name="raw_highlight_recovery">Kurtarmayı vurgulayın</string>
@@ -4608,7 +4517,6 @@
     <string name="model_aesfa_style_transfer">Referans görüntüdeki yerel fırça darbelerini, dokuları, tonları ve mekansal özellikleri yakalayan, estetik özelliklere duyarlı bir stil aktarım modeli.</string>
     <string name="model_vgg19_optimization_style_transfer">Referans görüntünün renklerini, dokularını ve fırça çalışmalarını yeniden oluşturmak için VGG19 özelliklerini ve Gram matrislerini kullanan optimizasyon tabanlı bir sinir tarzı aktarım modeli.</string>
     <string name="built_in_export_profiles">Yerleşik profiller</string>
-    <string name="custom_export_profiles">Özel profiller</string>
     <string name="export_profile_web_optimized">Web optimize edilmiş</string>
     <string name="export_profile_web_thumbnail">Web küçük resmi</string>
     <string name="export_profile_instagram_square">Instagram kare gönderisi</string>
@@ -4783,7 +4691,6 @@
     <string name="gmic_param_metal">maden</string>
     <string name="gmic_param_minimum_brightness">Minimum parlaklık</string>
     <string name="gmic_param_minimum_red_blue_ratio_in_the_fringe">Kenardaki minimum kırmızı:mavi oranı</string>
-    <string name="gmic_param_mixer">Mikser</string>
     <string name="gmic_param_mixer_mode">Mikser Modu</string>
     <string name="gmic_param_morph_radius">Dönüşüm Yarıçapı</string>
     <string name="gmic_param_noon_for_midnight">Gece yarısı için öğlen</string>
@@ -5530,7 +5437,6 @@
     <string name="progressive_scaling">Aşamalı Ölçeklendirme</string>
     <string name="procedural_dampening">Nemlendirme</string>
     <string name="random_color_dispersion">Rastgele Renk Dağılımı</string>
-    <string name="lama_model_link">LaMa modelini indirin</string>
     <string name="only_lama_litert_model">Yalnızca .tflite LaMa modelleri içe aktarılabilir</string>
     <string name="delete_lama_model_sub">LaMa modeli silinsin mi? Daha sonra tekrar indirebilir veya içe aktarabilirsiniz</string>
     <string name="crop_preset_summary">Kenar boşlukları: sol %1$d%%, üst %2$d%%, sağ %3$d%%, alt %4$d%%</string>
@@ -5580,15 +5486,12 @@
     <string name="help_tip_gallery_search_step_2">Aramak istediğiniz fotoğraflara erişime izin verin. Android 14 ve sonraki sürümlerde yalnızca seçilen fotoğraflara erişime izin verebilirsiniz. Daha fazla fotoğraf bulmak için uygulamanın bunlara erişmesine de izin verin.</string>
     <string name="help_tip_gallery_search_step_3">İlk kurulum, fotoğraf içeriklerini tanımak için yaklaşık 227 MB dosya indirir. Bundan sonra cihazınızda internet olmadan hazırlık ve arama çalışmaları yapılır. Fotoğraflarınız ve arama sorgularınız bir sunucuya gönderilmez.</string>
     <string name="help_tip_gallery_search_page_2_title">Ada veya açıklamaya göre arayın</string>
-    <string name="help_tip_gallery_search_page_2_description">Dosya adı araması her zaman işe yarar. Anlamsal fotoğraf arama açıkken aynı alanda bulmak istediklerinizi de tanımlayabilirsiniz. Önce dosya adı eşleşmeleri, ardından açıklamanıza en iyi uyan fotoğraflar görünür. Her fotoğraf yalnızca bir kez görünür.</string>
     <string name="help_tip_gallery_search_page_2_step_1">Fotoğraf içeriğini aramak için \"kanepedeki kedi\" veya \"karda kırmızı araba\" gibi kısa ve spesifik bir açıklama kullanın. Anlamsal arama, İngilizce ve Rusça dahil 50\'den fazla dili destekler. Sonuçlar beklediğiniz gibi değilse farklı kelimeler deneyin.</string>
     <string name="help_tip_gallery_search_page_2_step_2">Dosya adı araması büyük/küçük harf dikkate alınmaz ve adın herhangi bir yerindeki metni bulur. IMG ile başlayan adlar için IMG*\'yi veya .jpg ile biten adlar için *.jpg\'yi kullanın. Başında veya sonunda yıldız işareti bulunan bir sorgu yalnızca dosya adlarını arar.</string>
     <string name="help_tip_gallery_search_page_2_step_3">Arama geçerli albüm ve seçilen kategori içinde görünür. Mevcut tüm fotoğrafları aramak için albüm satırında Tümü\'nü seçin. Dosya adı arama, dosyalar indirilirken veya fotoğraflar hazırlanırken bile çalışır. Göz atmaya geri dönmek için arama alanını temizleyin.</string>
     <string name="help_tip_gallery_search_page_3_title">Fotoğrafları anlamsal arama için hazırlama</string>
     <string name="help_tip_gallery_search_page_3_description">Uygulama, fotoğraf içeriklerini analiz eder ve anlamsal arama ve otomatik kategoriler için verileri cihazınıza kaydeder. Büyük bir kütüphanenin hazırlanması zaman alabilir. Fotoğraflar hazırlandıkça içeriğe göre arama yapılabilir; dosya adı araması baştan sona çalışır. Kaydedilen veriler, uygulamanın başlatılması arasında tutulur.</string>
-    <string name="help_tip_gallery_search_page_3_step_1">Hazırlığın ilerleme durumunu ve hazırlanan fotoğraf sayısını görmek için Arama ayarlarını açın. İndirme sırasında anahtarın yerini bir ilerleme göstergesi alır; iptal etmek için ona dokunun. Fotoğraflar ve tamamlanan indirmeler saklanır. Kuruluma devam etmek için Anlamsal fotoğraf aramayı tekrar açın.</string>
     <string name="help_tip_gallery_search_page_3_step_2">Anlamsal fotoğraf arama açıkken yeni ve değiştirilmiş fotoğraflar arka planda otomatik olarak hazırlanır. Değiştirilmemiş fotoğraflar kayıtlı arama verilerini kullanır. Her seferinde hazırlığı manuel olarak başlatmanıza gerek yoktur.</string>
-    <string name="help_tip_gallery_search_page_3_step_3">Pil veya depolama alanı azaldığında Android hazırlığı geciktirebilir. Bir hata görünürse fotoğraf erişimini ve boş alanı kontrol edin. Dosyalar indirilirken internet bağlantısı da gereklidir. Daha sonra Tekrar dene\'ye dokunun; önceden hazırlanmış fotoğraflara ilişkin veriler saklanır.</string>
     <string name="help_tip_gallery_search_page_4_title">Otomatik kategorilere göz atın</string>
     <string name="help_tip_gallery_search_page_4_description">Anlamsal fotoğraf arama grupları, fotoğrafları içeriklerine göre 16 yerleşik kategoriye ayırarak hazırladı: İnsanlar, Hayvanlar, Doğa, Yiyecek, Belgeler, Ekran Görüntüleri, Araçlar, Seyahat, Mimari, Sanat, Spor, Etkinlikler, Gece, Plaj, Dağlar ve Gün Batımı. Kategoriler hata yapabilir veya bazı fotoğrafları kaçırabilir.</string>
     <string name="help_tip_gallery_search_page_4_step_1">Kategoriler albümlerin altında beyin simgesinin yanında görünür ve arama sırasında görünür kalır. Yerleşik kategoriler, geçerli albümde eşleşmeleri olduğunda veya seçildiğinde gösterilir. Kendi kategorileriniz eşleşme olmasa bile görünür kalır. Sayım, arama sorgunuzdan bağımsız olarak kategorideki ve geçerli albümdeki fotoğrafları gösterir.</string>
@@ -5686,9 +5589,7 @@
     <string name="gallery_search_download_hint">Fotoğraf içeriklerini aramak, tek seferlik yaklaşık 227 MB\'lık bir indirme gerektirir.</string>
     <string name="gallery_search_description">Fotoğrafları içindekilere göre bulun ve otomatik kategorilere göz atın. Dosya adı araması her zaman işe yarar.</string>
     <string name="gallery_search_hint">Dosya adı veya açıklaması</string>
-    <string name="gallery_search_downloading">Fotoğraf analizi için dosyalar indiriliyor…</string>
     <string name="gallery_search_indexing">Fotoğraflar hazırlanıyor: %1$d / %2$d</string>
-    <string name="gallery_search_indexed">Hazırlanan fotoğraflar: %1$d</string>
     <string name="gallery_search_searching">Fotoğraf içerikleri aranıyor…</string>
     <string name="gallery_search_clear">Arama verilerini sil</string>
     <string name="gallery_search_clear_description">Anlamsal fotoğraf araması kapatılıp indirilen dosyalar ve kayıtlı arama verileri silinsin mi? Fotoğraflarınız, kategorileriniz ve eşik ayarlarınız korunacaktır. Dosya adı araması yine de çalışacaktır.</string>
@@ -5723,7 +5624,6 @@
     <string name="gallery_people_threshold_description">Bir grupta farklı kişiler varsa bu değeri artırın. Bir kişi birkaç gruba ayrılırsa düşürün. Kaydettiğinizde değişiklikler geçerli olur.</string>
     <string name="gallery_people_cover">Gruptaki yüzler</string>
     <string name="gallery_people_cover_description">Kapağı seçmek için bir yüze dokunun. Başka birine ait olan yüzleri hariç tutun; fotoğraflar saklanıyor.</string>
-    <string name="gallery_people_exclude">Gruptan hariç tut</string>
     <string name="gallery_people_merge">Birleştir</string>
     <string name="gallery_people_hide">Grubu gizle</string>
     <string name="gallery_people_hide_description">Bu grubu ana listede gizleyin. Fotoğraflar saklanıyor.</string>
@@ -6132,7 +6032,6 @@
     <string name="assistant_model_not_installed">Model yüklü değil</string>
     <string name="assistant_stop">Durmak</string>
     <string name="assistant_regenerate">Yenile</string>
-    <string name="assistant_cancelled">İptal edildi</string>
     <string name="assistant_send">Göndermek</string>
     <string name="assistant_model_unavailable">Model bu cihazda kullanılamıyor</string>
     <string name="assistant_generation_error">Cevap oluşturulamadı</string>
@@ -8142,10 +8041,6 @@
     <string name="assistant_gallery_no_search">Bir fotoğraf aramasını daraltmadan veya daha fazla sonuç istemeden önce başlatın.</string>
     <string name="assistant_gallery_parse_error">Lütfen hangi fotoğrafları bulacağınızı açıklayın: içeriği tanımlayın, kişileri, tarihleri, albümü veya dosya adını belirtin. ImageToolbox araçları ve ayarları konusunda da yardımcı olabilirim.</string>
     <string name="assistant_gallery_open">Galeriyi aç</string>
-    <string name="assistant_gallery_invalid_date">Lütfen tarihi veya aralığı netleştirin; örneğin \"Temmuz 2026\" veya \"01.07.2026 – 31.07.2026\". Tarihlerin mevcut olup olmadığını ve aralığın başladıktan sonra bitip bitmediğini kontrol edin.</string>
-    <string name="assistant_gallery_missing_literal">Filtre adından sonra bir albüm veya dosya adı belirtin. Boşluk içeren adları tırnak içine alın.</string>
-    <string name="assistant_gallery_unsupported_condition">Bu arama görünür içeriği, adlandırılmış kişileri, tarihleri, bir albümü ve bir dosya adını destekler. İstisnalar, tam metin veya GPS eşleştirme, birden fazla dosya formatı ve istenen sonuç sayısı henüz desteklenmemektedir. Lütfen bu koşulları ayarlayın.</string>
-    <string name="assistant_gallery_ambiguous_name">Adı geçen birkaç kişi bu ifadeye uyuyor. Lütfen galeride gösterilen tam adı kullanın.</string>
     <string name="assistant_gallery_closest">Tam eşleşme yok. İşte en yakın mevcut fotoğraflar; kişiler, tarih, albüm ve dosya adı filtreleriniz hâlâ uygulanır.</string>
     <string name="short_side">Kısa Taraf</string>
     <string name="long_side">Uzun Taraf</string>
@@ -9924,7 +9819,6 @@
     <string name="texture_quarter_turns">Çeyrek dönüşler</string>
     <string name="replace_exif">EXIF\'i değiştir</string>
     <string name="exif_camera_profile">Kamera profili</string>
-    <string name="exif_profile_smartphone">Akıllı telefon</string>
     <string name="exif_profile_dslr">DSLR</string>
     <string name="exif_profile_mirrorless">Aynasız</string>
     <string name="exif_profile_compact">Kompakt kamera</string>
@@ -10049,7 +9943,6 @@
     <string name="copy_palette_hex_sub">Tüm renkleri panoya, satır başına bir HEX kodu olacak şekilde kopyalayın</string>
     <string name="select_text">Metni seç</string>
     <string name="select_text_sub">Metni doğrudan görüntüden kopyalayın</string>
-    <string name="markup_reset_text_box">Metin kutusu boyutunu sıfırla</string>
     <string name="default_paint_alpha">Varsayılan Boya Alfa</string>
     <string name="text_spacing">Metin aralığı</string>
     <string name="line_spacing">Satır aralığı</string>
@@ -10718,8 +10611,6 @@
     <string name="video_filter_field">Korunacak alan</string>
     <string name="video_filter_top_field">Üst</string>
     <string name="video_filter_bottom_field">Alt</string>
-    <string name="video_filter_focus">Odak alanı</string>
-    <string name="video_filter_fps">Saniye başına kare sayısı</string>
     <string name="video_filter_selection">Aralığa uygula</string>
     <string name="video_filter_edit_interval">Zaman çizelgesindeki tutamaçları sürükleyin</string>
     <string name="video_filter_teal_orange">Deniz mavisi ve turuncu</string>
@@ -10740,7 +10631,6 @@
     <string name="video_filter_help_motion_difference">Bitişik kareler arasındaki değişiklikleri gösterir. Sabit alanlar siyaha döner.</string>
     <string name="video_filter_help_strobe">Videonun veya sesin süresini değiştirmeden kareleri seçilen hızda tutar.</string>
     <string name="video_filter_help_scanlines">CRT ekranı gibi hareketli yatay çizgiler ekler. Aralığı ve yoğunluğu ayarlayın.</string>
-    <string name="video_filter_help_cube_lut">Bir .cube dosyası veya kurulu bir LUT seçin. Güç, yeni renk derecelendirmesinin ne kadarının videoya karıştırılacağını kontrol eder.</string>
     <string name="video_silence_none">Bu ayarlarla sessizlik bulunamadı</string>
     <string name="video_silence_all">Ses düzeyi tüm parça boyunca eşiğin altında. Sesin bir kısmını korumak için eşiği düşürün.</string>
     <string name="video_silence_result">Kaldırılacak sessizlik: %1$s\nKırpmadan sonraki video uzunluğu: %2$s</string>

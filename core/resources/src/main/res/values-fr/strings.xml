@@ -17,12 +17,10 @@
     <string name="smth_went_wrong">Quelque chose s\'est mal passé: %1$s</string>
     <string name="size">Dimension %1$s</string>
     <string name="loading">Chargement…</string>
-    <string name="image_too_large_preview">L\'image est trop grande pour être prévisualisée, mais la sauvegarde sera tentée de toute façon</string>
     <string name="pick_image">Pour commencer, sélectionnez une image</string>
     <string name="width">Largeur %1$s</string>
     <string name="height">Hauteur %1$s</string>
     <string name="quality">Qualité</string>
-    <string name="extension">Extension</string>
     <string name="resize_type">Type de redimensionnement</string>
     <string name="explicit">Spécifique</string>
     <string name="flexible">Flexible</string>
@@ -38,7 +36,6 @@
     <string name="something_went_wrong">Une erreur s\'est produite</string>
     <string name="restart_app">Redémarrer l\'application</string>
     <string name="copied">Copié dans le presse-papier</string>
-    <string name="exception">Exception</string>
     <string name="edit_exif">Modifier les données EXIFs</string>
     <string name="ok">OK</string>
     <string name="no_exif">Aucune donnée EXIF trouvée</string>
@@ -156,23 +153,18 @@
     <string name="gallery_picker_sub">Simple sélecteur d’image de galerie. Il ne fonctionnera que si vous avez une application qui permet la sélection d\'image</string>
     <string name="edit">Modifier</string>
     <string name="order">Commander</string>
-    <string name="options_arrangement">Disposition des options</string>
     <string name="order_sub">Détermine l’ordre des outils sur l’écran principal</string>
     <string name="emojis_count">Nombre d’émojis</string>
     <string name="add_original_filename">Ajouter le nom de fichier original</string>
     <string name="add_original_filename_sub">Si activé, ajoute le nom de fichier d\'origine au nom de l\'image de sortie</string>
     <string name="replace_sequence_number_sub">Si cette option est activée, l’horodatage de Standard remplace le numéro de séquence d’image si vous utilisez le traitement par lots</string>
-    <string name="sequence_num">Numéro de séquence</string>
-    <string name="original_filename">Fichier original</string>
     <string name="replace_sequence_number">Ajouter un numéro de séquence</string>
-    <string name="filename_not_work_with_photopicker">Ajouter le nom de fichier d\'origine ne fonctionne pas si la source d\'image du sélecteur de photo est sélectionnée.</string>
     <string name="load_image_from_net">Charger une Image depuis Internet</string>
     <string name="load_image_from_net_sub">Charger n\'importe quelle image de l\'Internet pour la prévisualiser, zoomer, la modifier ou la sauvegarder si vous le souhaitez.</string>
     <string name="no_image">Aucune image</string>
     <string name="image_link">Lien de l\'image</string>
     <string name="fit">Ajuster</string>
     <string name="fill">Remplissage</string>
-    <string name="content_scale">Échelle de contenu</string>
     <string name="explicit_description">Redimensionne les images à la hauteur et à la largeur données. Le rapport hauteur/largeur des images peut changer.</string>
     <string name="flexible_description">Redimensionne les images avec un côté long à la hauteur ou à la largeur donnée. Tous les calculs de taille seront effectués après l\'enregistrement. Le rapport hauteur/largeur des images sera préservé.</string>
     <string name="contrast">Contraste</string>
@@ -230,7 +222,6 @@
     <string name="dilation">Dilatation</string>
     <string name="sphere_refraction">Réfraction de la sphère</string>
     <string name="glass_sphere_refraction">Réfraction de la sphère en verre</string>
-    <string name="color_matrix">Matrice de couleur</string>
     <string name="bulge">Bosse</string>
     <string name="refractive_index">indice de réfraction</string>
     <string name="opacity">Opacité</string>
@@ -294,8 +285,6 @@
     <string name="auto_cache_clearing">Effacement automatique du cache</string>
     <string name="create">Créer</string>
     <string name="tools">Outils</string>
-    <string name="group_options_by_type">Grouper les options par type</string>
-    <string name="group_options_by_type_sub">Regroupe les options sur l\'écran principal par type au lieu d\'une disposition de liste personnalisée</string>
     <string name="cannot_change_arrangement_while_options_grouping_enabled">Impossible de modifier la disposition lorsque le groupement d\'options est activé</string>
     <string name="edit_screenshot">Éditer capture d\'écran</string>
     <string name="screenshot">Capture d\'écran</string>
@@ -354,7 +343,6 @@
     <string name="pipette">Pipette</string>
     <string name="restore_background">Restaurer l\'arrière-plan</string>
     <string name="draw_mode">Mode Dessin</string>
-    <string name="something_went_wrong_emphasis">Oups… Quelque chose s\'est mal passé. Vous pouvez m\'écrire en utilisant les options ci-dessous et j\'essaierai de trouver une solution</string>
     <string name="resize_and_convert_sub">Modifiez la taille des images données ou convertissez-les dans d\'autres formats. Les métadonnées EXIF peuvent également être modifiées ici si une seule image est sélectionnée.</string>
     <string name="resize_and_convert">Redimensionner et Convertir</string>
     <string name="create_issue">Créer un problème</string>
@@ -371,8 +359,6 @@
     <string name="allow_betas">Autoriser les versions bêta</string>
     <string name="allow_betas_sub">La vérification des mises à jour inclura les versions bêta de l\'application si activé</string>
     <string name="brush_softness">Douceur du pinceau</string>
-    <string name="draw_arrows">Dessiner des flèches</string>
-    <string name="draw_arrows_sub">Si activé, le chemin de dessin sera représenté par une flèche pointante</string>
     <string name="crop_description">Les images seront recadrées de façon centrée d\'après la taille saisie. Les bordures seront agrandies avec la couleur d\'arrière-plan choisie si l\'image est plus petite que les dimensions saisies.</string>
     <string name="donation">Don</string>
     <string name="image_stitching">Assemblage d\'images</string>
@@ -381,7 +367,6 @@
     <string name="images_order">Ordre des images</string>
     <string name="pick_at_least_two_images">Choisissez au moins 2 images</string>
     <string name="scale_small_images_to_large_sub">Les petites images seront mises à l\'échelle à la plus grande de la séquence si cette option est activée.</string>
-    <string name="image_orientation">Orientation des images</string>
     <string name="vertical">Verticale</string>
     <string name="output_image_scale">Échelle de l\'image de sortie</string>
     <string name="scale_small_images_to_large">Agrandir les petites images</string>
@@ -509,7 +494,6 @@
     <string name="switches_shadow">Commutateurs</string>
     <string name="empty">Vide</string>
     <string name="app_bars_shadow_sub">Dessiner une ombre derrière les barres d\'application</string>
-    <string name="value_in_range">Valeur comprise dans la plage %1$s - %2$s</string>
     <string name="line_arrow_sub">Dessine une flèche pointant du point de départ au point final sous forme de ligne</string>
     <string name="pixelation_sub">Semblable au flou de confidentialité, mais pixelisé au lieu de flou</string>
     <string name="suffix">Suffixe</string>
@@ -544,7 +528,6 @@
     <string name="bilinear_sub">L\'interpolation linéaire (ou bilinéaire, en deux dimensions) est généralement efficace pour modifier la taille d\'une image, mais provoque un adoucissement indésirable des détails et peut encore être quelque peu irrégulière.</string>
     <string name="lanczos_sub">Méthode de rééchantillonnage qui maintient une interpolation de haute qualité en appliquant une fonction sinc pondérée aux valeurs des pixels</string>
     <string name="mitchell_sub">Méthode de rééchantillonnage utilisant un filtre de convolution avec des paramètres réglables pour obtenir un équilibre entre netteté et anticrénelage dans l\'image mise à l\'échelle</string>
-    <string name="spline_sub">Utilise des fonctions polynomiales définies par morceaux pour interpoler et approximer en douceur une courbe ou une surface, donnant une représentation de forme flexible et continue</string>
     <string name="use_pixel_switch_sub">Utilise un bouton de type Google Pixel</string>
     <string name="magnifier">Loupe</string>
     <string name="magnifier_sub">Active la loupe sur le dessus du doigt dans les modes de dessin pour une meilleure accessibilité</string>
@@ -575,7 +558,6 @@
     <string name="watermarking_image_sub">Cette image sera utilisée comme modèle pour le filigrane</string>
     <string name="use_size_of_first_frame_sub">Remplacer la taille spécifiée par les premières dimensions du cadre</string>
     <string name="frame_delay">Retard de trame</string>
-    <string name="millis">millis</string>
     <string name="fps">FPS</string>
     <string name="secure_mode">Mode sécurisé</string>
     <string name="secure_mode_sub">Masque le contenu de l\'application dans les applications récentes. L\'écran ne peut pas non plus être capturé ou enregistré</string>
@@ -586,7 +568,6 @@
     <string name="false_floyd_steinberg_dithering">Faux Floyd Steinberg Dithering</string>
     <string name="left_to_right_dithering">Tramage de gauche à droite</string>
     <string name="random_dithering">Tramage aléatoire</string>
-    <string name="b_spline_sub">Utilise des fonctions polynomiales bicubiques définies par morceaux pour interpoler et approximer en douceur une courbe ou une surface, une représentation de forme flexible et continue</string>
     <string name="native_stack_blur">Flou de pile natif</string>
     <string name="enhanced_glitch">Problème amélioré</string>
     <string name="channel_shift_x">Changement de chaîne X</string>
@@ -754,8 +735,6 @@
     <string name="select_gif_image_to_start">Choisissez une image GIF pour commencer</string>
     <string name="use_size_of_first_frame">Utiliser la taille de la première image</string>
     <string name="repeat_count">Nombre de répétitions</string>
-    <string name="use_lasso">Utiliser le lasso</string>
-    <string name="use_lasso_sub">Utilise le Lasso comme en mode dessin pour effectuer l\'effacement</string>
     <string name="original_image_preview_alpha">Aperçu de l\'image originale Alpha</string>
     <string name="random_emojis_sub">Les emojis de la barre d\'application changent aléatoirement</string>
     <string name="random_emojis">Émojis aléatoires</string>
@@ -774,18 +753,15 @@
     <string name="no_data">Pas de données</string>
     <string name="download_description">Pour que Tesseract OCR fonctionne correctement, des données d\'entraînement supplémentaires (%1$s) doivent être téléchargées sur votre appareil. \nVoulez-vous télécharger des données %2$s ?</string>
     <string name="download">Télécharger</string>
-    <string name="no_connection">Pas de connexion, vérifiez et réessayez afin de télécharger des modèles de train</string>
     <string name="downloaded_languages">Langues téléchargées</string>
     <string name="available_languages">Langues disponibles</string>
     <string name="segmentation_mode">Mode de segmentation</string>
     <string name="restore_background_sub">Le pinceau restaurera l\'arrière-plan au lieu de l\'effacer</string>
-    <string name="use_pixel_switch">Utiliser le commutateur Pixel</string>
     <string name="slide">Glisser</string>
     <string name="side_by_side">Cote à cote</string>
     <string name="saved_to_original">Fichier écrasé portant le nom %1$s à la destination d\'origine</string>
     <string name="favorite">Préféré</string>
     <string name="no_favorite_filters">Aucun filtre favori ajouté pour l\'instant</string>
-    <string name="b_spline">Cannelure B</string>
     <string name="tilt_shift">Inclinaison</string>
     <string name="confetti">Confettis</string>
     <string name="confetti_sub">Les confettis seront affichés lors de la sauvegarde, du partage et d\'autres actions principales</string>
@@ -810,8 +786,6 @@
     <string name="apng_type_to_image_sub">Convertir le fichier APNG en lot d\'images</string>
     <string name="motion_blur">Flou de mouvement</string>
     <string name="select_apng_image_to_start">Choisissez l\'image APNG pour commencer</string>
-    <string name="zip_sub">Créer un fichier Zip à partir de fichiers ou d\'images donnés</string>
-    <string name="zip">Zip</string>
     <string name="drag_handle_width">Largeur de la poignée de déplacement</string>
     <string name="confetti_type">Type de confetti</string>
     <string name="festive">Célébration</string>
@@ -828,7 +802,6 @@
     <string name="fast_gaussian_blur_3d">Flou gaussien rapide modèle 3D</string>
     <string name="fast_gaussian_blur_4d">Flou gaussien rapide 4D</string>
     <string name="jxl_type_to_jpeg">JXL en JPEG</string>
-    <string name="lanczos_bessel_sub">Méthode de ré-échantillonnage qui conserve une haute qualité d\'interpolation en appliquant une fontion Bessel (jinc) aux valeurs de pixels</string>
     <string name="gif_type_to_jxl">GIF en JXL</string>
     <string name="apng_type_to_jxl_sub">Converti les images APNG en images animées JXL</string>
     <string name="jxl_type_to_images_sub">Converti une animation JXL en un lot d\'images</string>
@@ -846,8 +819,6 @@
     <string name="jxl_type_to_jxl">Images en JXL</string>
     <string name="generate_previews_sub">Activer la génération d\'aperçu, ce qui peut permettre d\'éviter des crashs sur certains appareils. Cela désactive quelques fonctions d\'édition dans la fonction d\'édition simple</string>
     <string name="compression_type">Type de compression</string>
-    <string name="sort_by_date">Date</string>
-    <string name="sort_by_date_reversed">Date (inversé)</string>
     <string name="sort_by_name">Nom</string>
     <string name="sort_by_name_reversed">Nom (inversé)</string>
     <string name="harmonization_color">Harmonisation de la Couleur</string>
@@ -885,7 +856,6 @@
     <string name="switch_type">Type de bouton à bascule</string>
     <string name="compose">Composer</string>
     <string name="harmonization_level">Niveau d\'harmonisation</string>
-    <string name="convert">Convertir</string>
     <string name="downscale_image_sub">L’image sera réduite à des dimensions inférieures avant le traitement, ce qui aide l’outil à travailler plus rapidement et en toute sécurité</string>
     <string name="downscale_image">Image réduite</string>
     <string name="lines_threshold">Seuil des lignes</string>
@@ -899,7 +869,6 @@
     <string name="tag_copyright">Droit d\'auteur</string>
     <string name="speed_sub">Contrôle la vitesse de décodage de l’image résultante, cela devrait aider à ouvrir l’image résultante plus rapidement, la valeur de %1$s signifie le décodage le plus lent, tandis que %2$s - le plus rapide, ce paramètre peut augmenter la taille de l’image de sortie</string>
     <string name="use_sampled_palette_sub">La palette de quantification sera échantillonnée si cette option est activée.</string>
-    <string name="convert_sub">Conversion de lots d\'images au format donné</string>
     <string name="tag_subsec_time_original">Temps Sub Sec original</string>
     <string name="tag_spatial_frequency_response">Réponse en fréquence spatiale</string>
     <string name="show_settings_in_landscape_sub">Si cette option est désactivée, en mode paysage, les paramètres s\'ouvriront comme toujours sur le bouton de la barre d\'applications supérieure, au lieu de l\'option visible permanente.</string>
@@ -985,7 +954,6 @@
     <string name="legacy">Légende</string>
     <string name="engine_mode">Mode moteur</string>
     <string name="legacy_and_lstm">Légende &amp; LSTM</string>
-    <string name="lanczos_bessel">Lanczos Bessel</string>
     <string name="path_omit">Chemin d\'accès Omit</string>
     <string name="tag_focal_length_in_35mm_film">Longueur focale en équivalent 35 mm</string>
     <string name="tag_scene_capture_type">Type de capture de scène</string>
@@ -1146,13 +1114,11 @@
     <string name="draw_regular_star">Dessiner une étoile régulière</string>
     <string name="draw_regular_star_sub">Dessinez une étoile qui sera régulière au lieu de forme libre</string>
     <string name="antialias">Anticrénelage</string>
-    <string name="antialias_sub">Permet l\'anticrénelage pour éviter les bords tranchants</string>
     <string name="equalize_histogram_hsv">Égaliser l\'histogramme HSV</string>
     <string name="equalize_histogram">Égaliser l\'histogramme</string>
     <string name="enter_percentage">Entrez le pourcentage</string>
     <string name="allow_enter_by_text_field">Autoriser la saisie par champ de texte</string>
     <string name="allow_enter_by_text_field_sub">Active le champ de texte derrière la sélection des préréglages, pour les saisir à la volée</string>
-    <string name="scale_color_space">Espace colorimétrique à l\'échelle</string>
     <string name="equalize_histogram_pixelation">Égaliser la pixellisation de l\'histogramme</string>
     <string name="grid_size_x">Taille de la grille X</string>
     <string name="grid_size_y">Taille de grille Y</string>
@@ -1166,7 +1132,6 @@
     <string name="frame_color">Couleur du cadre</string>
     <string name="no_template_filters">Aucun filtre de modèle ajouté</string>
     <string name="scanned_qr_code_isnt_filter_template">Le code QR scanné n\'est pas un modèle de filtre valide</string>
-    <string name="scan_qr_code">Scanner le code QR</string>
     <string name="opened_file_have_no_filter_template">Le fichier sélectionné ne contient aucune donnée de modèle de filtre</string>
     <string name="select_template_preview">Cette image sera utilisée pour prévisualiser ce modèle de filtre</string>
     <string name="template_filter">Filtre de modèle</string>
@@ -1175,7 +1140,6 @@
     <string name="added_filter_template">Modèle de filtre ajouté avec le nom \"%1$s\" (%2$s)</string>
     <string name="filter_preview">Aperçu du filtre</string>
     <string name="qr_code">QR et code-barres</string>
-    <string name="qr_code_sub">Scannez le code QR et obtenez son contenu ou collez votre chaîne pour en générer une nouvelle</string>
     <string name="code_content">Contenu du code</string>
     <string name="scan_qr_code_to_replace_content">Scannez n\'importe quel code-barres pour remplacer le contenu dans le champ, ou tapez quelque chose pour générer un nouveau code-barres avec le type sélectionné</string>
     <string name="qr_description">QR descriptif</string>
@@ -1306,13 +1270,11 @@
     <string name="fit_to_bounds">Ajuster aux limites</string>
     <string name="fit_to_bounds_sub">Combinez le mode de redimensionnement du recadrage avec ce paramètre pour obtenir le comportement souhaité (Recadrage/Ajustement au rapport hauteur/largeur)</string>
     <string name="languages_imported">Langues importées avec succès</string>
-    <string name="backup_ocr_models">Modèles OCR de sauvegarde</string>
     <string name="palette_transfer">Transfert de palettes</string>
     <string name="enhanced_oil">Huile améliorée</string>
     <string name="simple_old_tv">Vieille télé simple</string>
     <string name="gotham">Gotham</string>
     <string name="simple_sketch">Croquis simple</string>
-    <string name="soft_glow">Lueur douce</string>
     <string name="color_poster">Affiche couleur</string>
     <string name="tri_tone">Triton</string>
     <string name="third_color">Troisième couleur</string>
@@ -1404,7 +1366,6 @@
     <string name="noise_generation">Génération de bruit</string>
     <string name="noise_generation_sub">Générez différents bruits comme Perlin ou d\'autres types</string>
     <string name="noise_type">Type de bruit</string>
-    <string name="rotation_type">Type de rotation</string>
     <string name="fractal_type">Type fractal</string>
     <string name="lacunarity">Lacunarité</string>
     <string name="weighted_strength">Force pondérée</string>
@@ -1471,8 +1432,6 @@
     <string name="threshold_two">Seuil deux</string>
     <string name="canny">Prudent</string>
     <string name="mirror_101">Miroir 101</string>
-    <string name="constant_rate_factor">Facteur de taux constant (CRF)</string>
-    <string name="crf_sub">Une valeur de %1$s signifie une compression lente, ce qui entraîne une taille de fichier relativement petite. %2$s signifie une compression plus rapide, ce qui donne un fichier volumineux.</string>
     <string name="filter_preview_image_sub">Modifier l\'aperçu de l\'image par défaut pour les filtres</string>
     <string name="filter_preview_image">Image d\'aperçu</string>
     <string name="hide">Cacher</string>
@@ -1508,7 +1467,6 @@
     <string name="settings_group_visibility_visible">Le groupe de paramètres \"%1$s\" sera étendu par défaut</string>
     <string name="base_64_tools">Outils Base64</string>
     <string name="base_64_tools_sub">Décoder la chaîne Base64 en image ou encoder l\'image au format Base64</string>
-    <string name="base_64">Base64</string>
     <string name="not_a_valid_base_64">La valeur fournie n\'est pas une chaîne Base64 valide</string>
     <string name="copy_not_a_valid_base_64">Impossible de copier une chaîne Base64 vide ou invalide</string>
     <string name="paste_base_64">Coller Base64</string>
@@ -1516,8 +1474,6 @@
     <string name="base_64_tips">Chargez l\'image pour copier ou enregistrer la chaîne Base64. Si vous avez la chaîne elle-même, vous pouvez la coller ci-dessus pour obtenir l\'image</string>
     <string name="save_base_64">Enregistrer Base64</string>
     <string name="share_base_64">Partager Base64</string>
-    <string name="options">Possibilités</string>
-    <string name="actions">Actes</string>
     <string name="import_base_64">Importer Base64</string>
     <string name="base_64_actions">Actions Base64</string>
     <string name="add_outline">Ajouter un contour</string>
@@ -1546,8 +1502,6 @@
     <string name="mesh_gradients">Dégradés de maillage</string>
     <string name="collection_mesh_gradients_sub">Regardez la collection en ligne de dégradés de maillage</string>
     <string name="wrong_font">Seules les polices TTF et OTF peuvent être importées</string>
-    <string name="import_font">Importer la police (TTF/OTF)</string>
-    <string name="export_fonts">Exporter des polices</string>
     <string name="imported_fonts">Polices importées</string>
     <string name="error_while_saving">Erreur lors de la tentative d\'enregistrement, essayez de modifier le dossier de sortie</string>
     <string name="filename_is_not_set">Le nom du fichier n\'est pas défini</string>
@@ -1582,8 +1536,6 @@
     <string name="gradient_maker_type_image_mesh_sub">Composer un dégradé de maillage du haut des images données</string>
     <string name="points_customization">Personnalisation des points</string>
     <string name="grid_size">Taille de la grille</string>
-    <string name="resolution_x">Résolution X</string>
-    <string name="resolution_y">Résolution Y</string>
     <string name="resolution">Résolution</string>
     <string name="pixel_by_pixel">Pixel par pixel</string>
     <string name="highlight_color">Couleur de surbrillance</string>
@@ -1591,8 +1543,6 @@
     <string name="scan_barcode">Scanner le code-barres</string>
     <string name="height_ratio">Rapport de hauteur</string>
     <string name="barcode_type">Type de code-barres</string>
-    <string name="enforce_bw">Appliquer le N/B</string>
-    <string name="enforce_bw_sub">L\'image du code-barres sera entièrement en noir et blanc et ne sera pas colorée par le thème de l\'application.</string>
     <string name="barcodes_sub">Scannez n\'importe quel code-barres (QR, EAN, AZTEC, …) et récupérez son contenu ou collez votre texte pour en générer un nouveau</string>
     <string name="no_barcode_found">Aucun code-barres trouvé</string>
     <string name="generated_barcode_will_be_here">Le code-barres généré sera ici</string>
@@ -1722,8 +1672,6 @@
     <string name="target_lens_profile">Fichier de profil d\'objectif cible au format JSON</string>
     <string name="download_ready_lens_profiles">Téléchargez les profils d\'objectifs prêts à l\'emploi</string>
     <string name="part_percents">Pourcentages partiels</string>
-    <string name="export_as_json">Exporter au format JSON</string>
-    <string name="export_as_json_sub">Copier la chaîne avec les données d\'une palette sous forme de représentation json</string>
     <string name="seam_carving">Sculpture de couture</string>
     <string name="home_screen">Écran d\'accueil</string>
     <string name="lock_screen">Écran de verrouillage</string>
@@ -1744,7 +1692,6 @@
     <string name="processing_screenshot">Capture d\'écran du traitement</string>
     <string name="screenshot_not_captured_try_again">Capture d\'écran non capturée, réessayez</string>
     <string name="skipped_saving">Enregistrement ignoré</string>
-    <string name="skipped_saving_multiple">%1$s fichiers ignorés</string>
     <string name="allow_skip_if_larger">Autoriser le saut si la taille est plus grande</string>
     <string name="allow_skip_if_larger_sub">Certains outils seront autorisés à ignorer l\'enregistrement des images si la taille du fichier résultant est plus grande que l\'original.</string>
     <string name="qr_type_calendar_event">Événement du calendrier</string>
@@ -1796,7 +1743,6 @@
     <string name="add_address">Ajouter une adresse</string>
     <string name="website">Site web</string>
     <string name="add_website">Ajouter un site Web</string>
-    <string name="formatted_name">Nom formaté</string>
     <string name="qr_code_top_image">Cette image sera utilisée pour être placée au-dessus du code-barres</string>
     <string name="code_customization">Personnalisation des codes</string>
     <string name="qr_logo_image">Cette image sera utilisée comme logo au centre du code QR</string>
@@ -1804,8 +1750,6 @@
     <string name="logo_padding">Rembourrage du logo</string>
     <string name="logo_size">Taille du logo</string>
     <string name="logo_corners">Coins logotés</string>
-    <string name="fourth_eye">Quatrième œil</string>
-    <string name="fourth_eye_description">Ajoute une symétrie oculaire au code QR en ajoutant un quatrième œil dans le coin inférieur</string>
     <string name="pixel_shape">Forme des pixels</string>
     <string name="frame_shape">Forme du cadre</string>
     <string name="ball_shape">Forme de boule</string>
@@ -1816,7 +1760,6 @@
     <string name="hyper_os_sub">Style similaire à Xiaomi HyperOS</string>
     <string name="mask_pattern">Modèle de masque</string>
     <string name="code_may_be_not_scannable">Ce code peut ne pas être scannable, modifiez les paramètres d\'apparence pour le rendre lisible sur tous les appareils</string>
-    <string name="not_scannable">Non numérisable</string>
     <string name="launcher_mode_sub">Les outils ressembleront au lanceur d\'applications sur l\'écran d\'accueil pour être plus compacts</string>
     <string name="launcher_mode">Mode lanceur</string>
     <string name="flood_fill_sub">Remplit une zone avec le pinceau et le style sélectionnés</string>
@@ -1893,22 +1836,14 @@
     <string name="model_scunet_gray_15_fp16">Bruit général, images en niveaux de gris</string>
     <string name="model_scunet_gray_25_fp16">Bruit général, images en niveaux de gris, plus fort</string>
     <string name="model_scunet_gray_50_fp16">Bruit général, images en niveaux de gris, le plus fort</string>
-    <string name="model_jpeg_destroyer">Compression générale</string>
-    <string name="model_jaywreck">Compression générale</string>
-    <string name="model_h264">Texturation, compression h264</string>
-    <string name="model_vhs">Compression VHS</string>
     <string name="model_cinepak">Compression non standard (cinepak, msvideo1, roq)</string>
     <string name="model_debink_v4">Compression Bink, meilleure sur la géométrie</string>
     <string name="model_debink_v5">Compression Bink, plus forte</string>
     <string name="model_debink_v6">Compression Bink, douce, conserve les détails</string>
     <string name="model_antialias">Suppression de l\'effet marche d\'escalier, lissage</string>
-    <string name="model_kdm_scans">Art/dessins numérisés, compression légère, moiré</string>
-    <string name="model_bandage">Bandes de couleur</string>
-    <string name="model_halftone">Lent, suppression des demi-teintes</string>
     <string name="model_colorizer">Coloriseur général pour les images en niveaux de gris/bw, pour de meilleurs résultats, utilisez DDColor</string>
     <string name="model_deedge">Suppression des bords</string>
     <string name="model_desharpen">Supprime le suraffûtage</string>
-    <string name="model_dither">Lent, tramage</string>
     <string name="model_gainres">Anti-aliasing, artefacts généraux, CGI</string>
     <string name="model_kdm003_scans">Traitement des analyses KDM003</string>
     <string name="model_nmkd_jaywreck3_lite">Modèle léger d\'amélioration d\'image</string>
@@ -1920,7 +1855,6 @@
     <string name="model_jpeg_destroyer_v2">Suppression des artefacts JPEG V2</string>
     <string name="model_nmkd_h264_texturize">Amélioration de la texture H.264</string>
     <string name="model_vhs_sharpen">Affûtage et amélioration VHS</string>
-    <string name="merging">Fusion</string>
     <string name="chunk_size">Taille du morceau</string>
     <string name="overlap_size">Taille de chevauchement</string>
     <string name="note_chunk_info">Les images de plus de %1$s px seront découpées et traitées en morceaux, superposés pour éviter les coutures visibles.</string>
@@ -1960,7 +1894,6 @@
     <string name="model_spongecolor_lite">Colorisation simple et rapide, dessins animés, pas idéal</string>
     <string name="model_deblr">Réduit légèrement le flou de l\'image, améliorant ainsi la netteté sans introduire d\'artefacts.</string>
     <string name="processing_channel">Opérations de longue durée</string>
-    <string name="processing_image">Traitement de l\'image</string>
     <string name="processing">Traitement</string>
     <string name="model_artifacts_jpg_0_20">Supprime les artefacts de compression JPEG importants dans les images de très faible qualité (0–20 %).</string>
     <string name="model_artifacts_jpg_20_40">Réduit les forts artefacts JPEG dans les images hautement compressées (20 à 40 %).</string>
@@ -1968,7 +1901,6 @@
     <string name="model_artifacts_jpg_60_80">Affine les artefacts JPEG légers dans des images d\'assez haute qualité (60–80%).</string>
     <string name="model_artifacts_jpg_80_100">Réduit subtilement les artefacts JPEG mineurs dans les images presque sans perte (80 à 100 %).</string>
     <string name="model_redetail_v2">Améliore les détails et les textures fins, améliorant ainsi la netteté perçue sans artefacts lourds.</string>
-    <string name="processing_finished">Traitement terminé</string>
     <string name="processing_failed">Échec du traitement</string>
     <string name="model_itf_skin_diffdetail_lite">Améliore les textures et les détails de la peau tout en gardant un aspect naturel, optimisé pour la vitesse.</string>
     <string name="model_sbdv_dejpeg">Supprime les artefacts de compression JPEG et restaure la qualité d\'image des photos compressées.</string>
@@ -2002,7 +1934,6 @@
     </plurals>
     <string name="current_model_not_chunkable">Le modèle actuel ne prend pas en charge le chunking, l\'image sera traitée dans ses dimensions d\'origine, cela peut entraîner une consommation de mémoire élevée et des problèmes avec les appareils bas de gamme.</string>
     <string name="chunking_disabled">Blocage désactivé, l\'image sera traitée dans ses dimensions d\'origine, cela peut entraîner une consommation de mémoire élevée et des problèmes avec les appareils bas de gamme, mais peut donner de meilleurs résultats d\'inférence</string>
-    <string name="chunking">Morceau</string>
     <string name="model_u2net">Modèle de segmentation d\'image de haute précision pour la suppression de l\'arrière-plan</string>
     <string name="model_u2netp">Version allégée de U2Net pour une suppression plus rapide de l\'arrière-plan avec une utilisation moindre de la mémoire.</string>
     <string name="model_ddcolor">Le modèle complet DDColor offre une colorisation de haute qualité pour les images générales avec un minimum d\'artefacts. Meilleur choix de tous les modèles de colorisation.</string>
@@ -2035,7 +1966,6 @@
     <string name="start_drop">Démarrer le dépôt</string>
     <string name="end_drop">Fin du dépôt</string>
     <string name="downloading">Téléchargement</string>
-    <string name="smooth_shapes">Formes lisses</string>
     <string name="smooth_shapes_sub">Utilisez des superellipses au lieu des rectangles arrondis standard pour des formes plus douces et plus naturelles</string>
     <string name="shape_type">Type de forme</string>
     <string name="cut">Couper</string>
@@ -2153,7 +2083,6 @@
     <string name="cant_remove_all">Impossible de supprimer toutes les pages</string>
     <string name="remove_pages_pdf">Supprimer des pages PDF</string>
     <string name="remove_pages_pdf_sub">Supprimer des pages spécifiques du document PDF</string>
-    <string name="tap_to_remove">Appuyez pour supprimer</string>
     <string name="manually">Manuellement</string>
     <string name="crop_pdf">Recadrer le PDF</string>
     <string name="crop_pdf_sub">Recadrer les pages du document à n\'importe quelle limite</string>
@@ -2222,7 +2151,6 @@
     <string name="annotation_markup">Balisage</string>
     <string name="annotation_unknown">Inconnu</string>
     <string name="annotations">Annotations</string>
-    <string name="ungroup">Dissocier</string>
     <string name="add_shadow_sub">Ajoutez une ombre floue derrière le calque avec des couleurs et des décalages configurables</string>
     <string name="distortion_filter">Distorsion sensible au contenu</string>
     <string name="oom_description">Pas assez de mémoire pour terminer cette action. Veuillez essayer d\'utiliser une image plus petite, de fermer d\'autres applications ou de redémarrer l\'application.</string>
@@ -2336,24 +2264,19 @@
     <string name="paddle_ocr_model_tamil">Tamoul</string>
     <string name="paddle_ocr_model_telugu">Télougou</string>
     <string name="shader">Ombreur</string>
-    <string name="shader_preset">Préréglage du shader</string>
     <string name="no_shader_selected">Aucun shader sélectionné</string>
     <string name="shader_studio">Studio de shaders</string>
     <string name="shader_studio_sub">Créer, modifier, valider, importer et exporter des shaders de fragments personnalisés</string>
     <string name="saved_shaders">Shaders enregistrés</string>
     <string name="shader_library_sub">Ouvrez les shaders enregistrés, dupliquez, exportez, partagez ou supprimez</string>
-    <string name="new_shader">Nouveau shader</string>
     <string name="shader_file">Fichier de shader</string>
-    <string name="itshader_json">.itshaderJSON</string>
     <string name="shader_params_count">Paramètres : %1$d</string>
-    <string name="shader_source">Source du shader</string>
     <string name="shader_main_body_info">Écrivez uniquement le corps de void main(). Utilisez textureCoordinate pour les coordonnées UV et inputImageTexture comme échantillonneur source.</string>
     <string name="shader_helper_code">Fonctions</string>
     <string name="shader_helper_code_info">Fonctions d\'assistance, constantes et structures facultatives insérées avant void main(). Les uniformes sont générés à partir des paramètres.</string>
     <string name="shader_no_parameters">Ajoutez des uniformes ici lorsque le shader a besoin de valeurs modifiables.</string>
     <string name="reset_shader">Réinitialiser le shader</string>
     <string name="reset_shader_sub">Le brouillon actuel du shader sera effacé</string>
-    <string name="invalid_shader">Shader invalide</string>
     <string name="shader_error_unsupported_version">Version de shader non prise en charge %1$d. Version prise en charge : %2$d.</string>
     <string name="shader_error_blank_name">Le nom du shader ne doit pas être vide.</string>
     <string name="shader_error_blank_source">La source du shader ne doit pas être vide.</string>
@@ -2403,7 +2326,6 @@
     <string name="always_clear_exif">Toujours effacer EXIF</string>
     <string name="always_clear_exif_sub">Supprimez les données EXIF de l\'image lors de l\'enregistrement, même lorsqu\'un outil demande de conserver les métadonnées</string>
     <string name="help_tips">Aide et conseils</string>
-    <string name="tutorials_count">%1$d tutoriels</string>
     <string name="open_tool">Ouvrir l\'outil</string>
     <string name="help_tips_settings_sub">Découvrez les principaux outils, options d\'exportation, flux PDF, utilitaires de couleur et correctifs pour les problèmes courants.</string>
     <string name="help_category_getting_started">Commencer</string>
@@ -2880,9 +2802,6 @@
     <string name="help_tip_tool_arrangement_title">Organiser les outils</string>
     <string name="help_tip_tool_arrangement_subtitle">Outils de regroupement, de commande, de recherche et d\'épinglage pour que l\'écran principal corresponde à votre flux de travail réel</string>
     <string name="help_tip_tool_arrangement_page_title">Rendre l\'écran principal plus rapide</string>
-    <string name="help_tip_tool_arrangement_description">Les paramètres de disposition des outils valent la peine d\'être ajustés une fois que vous savez quels outils vous utilisez le plus. Le regroupement facilite l\'exploration, l\'ordre personnalisé favorise la mémoire musculaire et les favoris permettent de garder les outils quotidiens accessibles même lorsque la liste complète devient longue.</string>
-    <string name="help_tip_tool_arrangement_step_1">Utilisez le mode groupé lors de l\'apprentissage de l\'application ou lorsque vous préférez des outils organisés par type de tâche.</string>
-    <string name="help_tip_tool_arrangement_step_2">Passez à l\'ordre personnalisé lorsque vous connaissez déjà vos outils fréquents et que vous souhaitez moins de parchemins.</string>
     <string name="help_tip_tool_arrangement_step_3">Utilisez ensemble les paramètres de recherche et les favoris pour les outils rares dont vous vous souvenez par leur nom mais que vous ne souhaitez pas voir à tout moment.</string>
     <string name="help_tip_large_files_title">Gérer des fichiers volumineux</string>
     <string name="help_tip_large_files_subtitle">Évitez les exportations lentes, la pression sur la mémoire et les résultats inattendus</string>
@@ -3222,7 +3141,6 @@
     <string name="help_tip_wallpaper_export_step_3">Si un fond d\'écran est manquant ou si la fonctionnalité n\'est pas disponible, il s\'agit généralement d\'une limitation du système, d\'une autorisation ou d\'une variante de construction plutôt que d\'un paramètre d\'édition.</string>
     <string name="shape_by_interaction_throttle">Accélérateur d\'animation dans les coins</string>
     <string name="copy_color_as">Copier la couleur comme</string>
-    <string name="hex_and_name">HEX + nom</string>
     <string name="model_modnet">Modèle de tapis de portrait pour des découpes rapides de personnes avec des cheveux et une manipulation des bords plus doux.</string>
     <string name="model_zero_dcepp">Amélioration rapide des conditions de faible luminosité grâce à l\'estimation de la courbe Zero-DCE++.</string>
     <string name="model_restormer_deraining">Modèle de restauration d\'image Restormer pour réduire les traînées de pluie et les artefacts de temps pluvieux.</string>
@@ -3385,14 +3303,12 @@
     <string name="time">Temps</string>
     <string name="shine">Briller</string>
     <string name="dispersion">Dispersion</string>
-    <string name="samples">Échantillons</string>
     <string name="angle_coefficient">Coefficient d\'angle</string>
     <string name="gradient_coefficient">Coefficient de gradient</string>
     <string name="grid_type">Type de grille</string>
     <string name="distance_power">Puissance à distance</string>
     <string name="scale_y">Échelle Y</string>
     <string name="fuzziness">Flou</string>
-    <string name="basis_type">Type de base</string>
     <string name="turbulence_factor">Facteur de turbulence</string>
     <string name="scaling">Mise à l\'échelle</string>
     <string name="iterations">Itérations</string>
@@ -3411,9 +3327,6 @@
     <string name="grid_hexagonal">Hexagonal</string>
     <string name="grid_octagonal">Octogonal</string>
     <string name="grid_triangular">Triangulaire</string>
-    <string name="fbm_ridged">Strié</string>
-    <string name="fbm_vl_noise">Bruit VL</string>
-    <string name="fbm_sc_noise">Bruit SC</string>
     <string name="recent">Récent</string>
     <string name="no_recent_filters">Aucun filtre récemment utilisé pour l\'instant</string>
     <string name="search_keywords_texture_generation">texture générateur métal brossé caustiques cellulaire damier marbre plasma courtepointe bois brique camouflage cellule nuage fissure tissu feuillage nid d\'abeille glace lave nébuleuse papier rouille sable fumée pierre terrain topographie eau ondulation</string>
@@ -3744,7 +3657,6 @@
     <string name="uuid_pattern_description">Génère un identifiant unique universel (UUID) aléatoire pour garantir l\'unicité du nom de fichier.</string>
     <string name="rename_cannot_undone">Le renommage des fichiers ne peut pas être annulé. Assurez-vous que les nouveaux noms sont corrects avant de continuer.</string>
     <string name="confirm_rename_title">Confirmer le changement de nom</string>
-    <string name="markup_layers_side_menu_settings">Paramètres du menu latéral</string>
     <string name="markup_layers_side_menu_scale">Échelle des menus</string>
     <string name="markup_layers_side_menu_alpha">Menu alpha</string>
     <string name="auto_white_balance">Balance des blancs automatique</string>
@@ -4004,10 +3916,8 @@
     <string name="duplicate_keep_oldest">Le plus ancien</string>
     <string name="duplicate_keep_first_selected">Sélectionné en premier</string>
     <string name="keep">Garder</string>
-    <string name="texture_category_nature">Nature</string>
     <string name="texture_category_materials">Matériels</string>
     <string name="texture_category_space">Espace</string>
-    <string name="texture_category_patterns">Motifs</string>
     <string name="texture_category_abstract">Abstrait</string>
     <string name="texture_category_ornaments">Ornements</string>
     <string name="texture_category_botany">Botanique</string>
@@ -4058,7 +3968,6 @@
     <string name="storage_is_read_only">Cet emplacement de stockage est en lecture seule. Choisissez un autre emplacement et réessayez</string>
     <string name="file_is_too_large">Le fichier est trop volumineux pour cet emplacement de stockage ou cette opération</string>
     <string name="file_io_error">Le fichier n\'a pas pu être lu ou écrit. Reconnectez le stockage et réessayez</string>
-    <string name="results_preview">Aperçu des résultats</string>
     <string name="raw_development">Développement RAW</string>
     <string name="raw_output_color_space">Espace colorimétrique de sortie</string>
     <string name="raw_highlight_recovery">Mettre en surbrillance la récupération</string>
@@ -4615,7 +4524,6 @@
     <string name="model_aesfa_style_transfer">Un modèle de transfert de style prenant en compte les caractéristiques esthétiques qui capture les coups de pinceau, les textures, les tons et les caractéristiques spatiales locales à partir de l\'image de référence.</string>
     <string name="model_vgg19_optimization_style_transfer">Un modèle de transfert de style neuronal basé sur l\'optimisation qui utilise les fonctionnalités VGG19 et les matrices Gram pour recréer les couleurs, les textures et le pinceau de l\'image de référence.</string>
     <string name="built_in_export_profiles">Profils intégrés</string>
-    <string name="custom_export_profiles">Profils personnalisés</string>
     <string name="export_profile_web_optimized">Optimisé pour le Web</string>
     <string name="export_profile_web_thumbnail">Miniature Web</string>
     <string name="export_profile_instagram_square">Publication carrée Instagram</string>
@@ -4790,7 +4698,6 @@
     <string name="gmic_param_metal">Métal</string>
     <string name="gmic_param_minimum_brightness">Luminosité minimale</string>
     <string name="gmic_param_minimum_red_blue_ratio_in_the_fringe">Rapport minimum rouge:bleu dans la frange</string>
-    <string name="gmic_param_mixer">Mixer</string>
     <string name="gmic_param_mixer_mode">Mode mélangeur</string>
     <string name="gmic_param_morph_radius">Rayon de morphing</string>
     <string name="gmic_param_noon_for_midnight">Midi pour Minuit</string>
@@ -5537,7 +5444,6 @@
     <string name="progressive_scaling">Mise à l\'échelle progressive</string>
     <string name="procedural_dampening">Amortissement</string>
     <string name="random_color_dispersion">Dispersion aléatoire des couleurs</string>
-    <string name="lama_model_link">Télécharger le modèle LaMa</string>
     <string name="only_lama_litert_model">Seuls les modèles .tflite LaMa peuvent être importés</string>
     <string name="delete_lama_model_sub">Supprimer le modèle LaMa ? Vous pourrez le télécharger ou l\'importer à nouveau plus tard</string>
     <string name="crop_preset_summary">Marges : gauche %1$d%%, haut %2$d%%, droite %3$d%%, bas %4$d%%</string>
@@ -5587,15 +5493,12 @@
     <string name="help_tip_gallery_search_step_2">Autorisez l’accès aux photos que vous souhaitez rechercher. Sur Android 14 et versions ultérieures, vous pouvez autoriser l’accès aux photos sélectionnées uniquement. Pour trouver plus de photos, autorisez également l\'application à y accéder.</string>
     <string name="help_tip_gallery_search_step_3">La première configuration télécharge environ 227 Mo de fichiers pour reconnaître le contenu des photos. Après cela, la préparation et la recherche fonctionnent sur votre appareil sans Internet. Vos photos et requêtes de recherche ne sont pas envoyées à un serveur.</string>
     <string name="help_tip_gallery_search_page_2_title">Rechercher par nom ou description</string>
-    <string name="help_tip_gallery_search_page_2_description">La recherche de nom de fichier fonctionne toujours. Avec la recherche sémantique de photos activée, vous pouvez également décrire ce que vous souhaitez trouver dans le même champ. Les correspondances de noms de fichiers apparaissent en premier, suivies des photos qui correspondent le mieux à votre description. Chaque photo n\'apparaît qu\'une seule fois.</string>
     <string name="help_tip_gallery_search_page_2_step_1">Pour rechercher le contenu d\'une photo, utilisez une description courte et spécifique, telle que « un chat sur un canapé » ou « une voiture rouge dans la neige ». La recherche sémantique prend en charge plus de 50 langues, dont l\'anglais et le russe. Si les résultats ne correspondent pas à vos attentes, essayez des mots différents.</string>
     <string name="help_tip_gallery_search_page_2_step_2">La recherche de nom de fichier ignore la casse et trouve le texte n\'importe où dans le nom. Utilisez IMG* pour les noms commençant par IMG ou *.jpg pour les noms se terminant par .jpg. Une requête avec un astérisque au début ou à la fin recherche uniquement les noms de fichiers.</string>
     <string name="help_tip_gallery_search_page_2_step_3">La recherche porte sur l\'album actuel et la catégorie sélectionnée. Choisissez Tout dans la ligne de l\'album pour rechercher toutes les photos disponibles. La recherche de nom de fichier fonctionne même pendant le téléchargement de fichiers ou la préparation de photos. Effacez le champ de recherche pour revenir à la navigation.</string>
     <string name="help_tip_gallery_search_page_3_title">Préparer des photos pour la recherche sémantique</string>
     <string name="help_tip_gallery_search_page_3_description">L\'application analyse le contenu des photos et enregistre les données pour la recherche sémantique et les catégories automatiques sur votre appareil. La préparation d’une grande bibliothèque peut prendre du temps. La recherche par contenu devient disponible au fur et à mesure que les photos sont préparées ; la recherche de nom de fichier fonctionne partout. Les données enregistrées sont conservées entre les lancements d\'applications.</string>
-    <string name="help_tip_gallery_search_page_3_step_1">Ouvrez les paramètres de recherche pour voir la progression de la préparation et le nombre de photos préparées. Pendant le téléchargement, un indicateur de progression remplace le commutateur ; appuyez dessus pour annuler. Les photos et les téléchargements terminés sont conservés. Réactivez la recherche sémantique de photos pour poursuivre la configuration.</string>
     <string name="help_tip_gallery_search_page_3_step_2">Lorsque la recherche sémantique de photos est activée, les photos nouvelles et modifiées sont automatiquement préparées en arrière-plan. Les photos inchangées utilisent les données de recherche enregistrées. Vous n\'avez pas besoin de lancer la préparation manuellement à chaque fois.</string>
-    <string name="help_tip_gallery_search_page_3_step_3">Android peut retarder la préparation lorsque la batterie ou le stockage est faible. Si une erreur apparaît, vérifiez l’accès aux photos et l’espace libre. Une connexion Internet est également nécessaire pendant le téléchargement des fichiers. Appuyez ensuite sur Réessayer ; les données des photos déjà préparées sont conservées.</string>
     <string name="help_tip_gallery_search_page_4_title">Parcourir les catégories automatiques</string>
     <string name="help_tip_gallery_search_page_4_description">Les groupes de recherche sémantique de photos ont préparé les photos en fonction de leur contenu dans 16 catégories intégrées : personnes, animaux, nature, nourriture, documents, captures d\'écran, véhicules, voyages, architecture, art, sports, événements, nuit, plage, montagnes et coucher de soleil. Les catégories peuvent commettre des erreurs ou manquer certaines photos.</string>
     <string name="help_tip_gallery_search_page_4_step_1">Les catégories apparaissent sous les albums, à côté de l\'icône du cerveau, et restent visibles pendant la recherche. Les catégories intégrées sont affichées lorsqu\'elles ont des correspondances dans l\'album actuel ou lorsqu\'elles sont sélectionnées. Vos propres catégories restent visibles même sans correspondances. Le décompte affiche les photos de la catégorie et de l\'album actuel, quelle que soit votre requête de recherche.</string>
@@ -5693,9 +5596,7 @@
     <string name="gallery_search_download_hint">La recherche de contenu photo nécessite un téléchargement unique d\'environ 227 Mo.</string>
     <string name="gallery_search_description">Recherchez des photos en fonction de leur contenu et parcourez les catégories automatiques. La recherche de nom de fichier fonctionne toujours.</string>
     <string name="gallery_search_hint">Nom ou description du fichier</string>
-    <string name="gallery_search_downloading">Téléchargement de fichiers pour l’analyse des photos…</string>
     <string name="gallery_search_indexing">Préparation des photos : %1$d de %2$d</string>
-    <string name="gallery_search_indexed">Photos préparées : %1$d</string>
     <string name="gallery_search_searching">Recherche de contenu de photo…</string>
     <string name="gallery_search_clear">Supprimer les données de recherche</string>
     <string name="gallery_search_clear_description">Désactiver la recherche sémantique de photos et supprimer les fichiers téléchargés et les données de recherche enregistrées ? Vos photos, catégories et paramètres de seuil seront conservés. La recherche par nom de fichier fonctionnera toujours.</string>
@@ -5730,7 +5631,6 @@
     <string name="gallery_people_threshold_description">Augmentez cette valeur si un groupe contient différentes personnes. Réduisez-le si une personne est divisée en plusieurs groupes. Les modifications s\'appliquent lorsque vous enregistrez.</string>
     <string name="gallery_people_cover">Visages en groupe</string>
     <string name="gallery_people_cover_description">Appuyez sur un visage pour choisir la couverture. Excluez les visages qui appartiennent à quelqu’un d’autre ; les photos sont conservées.</string>
-    <string name="gallery_people_exclude">Exclure du groupe</string>
     <string name="gallery_people_merge">Fusionner</string>
     <string name="gallery_people_hide">Masquer le groupe</string>
     <string name="gallery_people_hide_description">Masquez ce groupe de la liste principale. Les photos sont conservées.</string>
@@ -6148,7 +6048,6 @@
     <string name="assistant_model_not_installed">Modèle non installé</string>
     <string name="assistant_stop">Arrêt</string>
     <string name="assistant_regenerate">Régénérer</string>
-    <string name="assistant_cancelled">Annulé</string>
     <string name="assistant_send">Envoyer</string>
     <string name="assistant_model_unavailable">Modèle indisponible sur cet appareil</string>
     <string name="assistant_generation_error">Impossible de générer une réponse</string>
@@ -8185,10 +8084,6 @@
     <string name="assistant_gallery_no_search">Lancez une recherche de photos avant de la affiner ou de demander plus de résultats.</string>
     <string name="assistant_gallery_parse_error">Veuillez préciser quelles photos rechercher : décrivez le contenu, nommez des personnes, des dates, un album ou un nom de fichier. Je peux également vous aider avec les outils et paramètres d\'ImageToolbox.</string>
     <string name="assistant_gallery_open">Ouvrir la galerie</string>
-    <string name="assistant_gallery_invalid_date">Veuillez clarifier la date ou la plage, par exemple « juillet 2026 » ou « 2026-07-01 au 2026-07-31 ». Vérifiez que les dates existent et que la plage se termine après avoir commencé.</string>
-    <string name="assistant_gallery_missing_literal">Spécifiez un album ou un nom de fichier après le nom du filtre. Mettez les noms contenant des espaces entre guillemets.</string>
-    <string name="assistant_gallery_unsupported_condition">Cette recherche prend en charge le contenu visible, les personnes nommées, les dates, un album et un nom de fichier. Les exclusions, la correspondance exacte de texte ou GPS, les formats de fichiers multiples et le nombre de résultats demandé ne sont pas encore pris en charge. Veuillez ajuster ces conditions.</string>
-    <string name="assistant_gallery_ambiguous_name">Plusieurs personnes nommées correspondent à cette formulation. Veuillez utiliser le nom complet affiché dans la galerie.</string>
     <string name="assistant_gallery_closest">Aucune correspondance exacte. Voici les photos disponibles les plus proches ; vos filtres de personnes, de dates, d\'albums et de noms de fichiers sont toujours appliqués.</string>
     <string name="short_side">Côté court</string>
     <string name="long_side">Côté long</string>
@@ -9964,7 +9859,6 @@
     <string name="texture_quarter_turns">Quart de tour</string>
     <string name="replace_exif">Remplacer EXIF</string>
     <string name="exif_camera_profile">Profil d’appareil photo</string>
-    <string name="exif_profile_smartphone">Smartphone</string>
     <string name="exif_profile_dslr">Reflex numérique</string>
     <string name="exif_profile_mirrorless">Hybride</string>
     <string name="exif_profile_compact">Appareil photo compact</string>
@@ -10089,7 +9983,6 @@
     <string name="copy_palette_hex_sub">Copiez toutes les couleurs dans le presse-papiers, un code HEX par ligne</string>
     <string name="select_text">Sélectionnez le texte</string>
     <string name="select_text_sub">Copiez le texte directement à partir de l\'image</string>
-    <string name="markup_reset_text_box">Réinitialiser la taille de la zone de texte</string>
     <string name="default_paint_alpha">Peinture Alpha par défaut</string>
     <string name="text_spacing">Espacement du texte</string>
     <string name="line_spacing">Espacement des lignes</string>
@@ -10719,8 +10612,6 @@
     <string name="video_filter_field">Trame à conserver</string>
     <string name="video_filter_top_field">Supérieure</string>
     <string name="video_filter_bottom_field">Inférieure</string>
-    <string name="video_filter_focus">Zone de mise au point</string>
-    <string name="video_filter_fps">Images par seconde</string>
     <string name="video_filter_selection">Appliquer à l\'intervalle</string>
     <string name="video_filter_edit_interval">Faites glisser les poignées sur la timeline</string>
     <string name="video_filter_teal_orange">Bleu canard et orange</string>
@@ -10741,7 +10632,6 @@
     <string name="video_filter_help_motion_difference">Affiche les changements entre les images adjacentes. Les zones stationnaires deviennent noires.</string>
     <string name="video_filter_help_strobe">Maintient les images à la cadence choisie sans modifier la durée de la vidéo ni du son.</string>
     <string name="video_filter_help_scanlines">Ajoute des lignes horizontales mobiles comme un écran CRT. Ajustez l’espacement et l’intensité.</string>
-    <string name="video_filter_help_cube_lut">Choisissez un fichier .cube ou une LUT installée. L’intensité détermine la part du nouvel étalonnage appliquée à la vidéo.</string>
     <string name="video_silence_none">Aucun silence trouvé avec ces paramètres</string>
     <string name="video_silence_all">La piste entière est en dessous du seuil. Baissez-le pour conserver un peu de son.</string>
     <string name="video_silence_result">Silence à supprimer : %1$s\nDurée de la vidéo après découpage : %2$s</string>

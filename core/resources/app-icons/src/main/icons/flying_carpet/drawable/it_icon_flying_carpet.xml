@@ -39,7 +39,7 @@
         android:fillColor="#241C43" />
     <path
         android:pathData="M31 53V78M76 49V78M80 59V77"
-        android:strokeColor="@color/it_flying_carpet_gradient_2"
+        android:strokeColor="@color/it_antique_gold_gradient"
         android:strokeWidth="1.15"
         android:strokeLineJoin="round"
         android:strokeLineCap="round" />
@@ -48,7 +48,7 @@
         android:fillColor="#912535" />
     <path
         android:pathData="M15 83Q29 72 51 78Q70 83 91 74L84 80Q68 87 51 82T15 83Z"
-        android:fillColor="@color/it_flying_carpet_gradient_2" />
+        android:fillColor="@color/it_antique_gold_gradient" />
     <path
         android:pathData="M34 84L41 81L46 85L40 87ZM46 86L53 84L58 88L51 89ZM59 87L65 85L70 88L64 90Z"
         android:fillColor="#F6A455" />

@@ -20,7 +20,6 @@
     <string name="pick_image">تصویری برای شروع انتخاب کنید</string>
     <string name="smth_went_wrong">مشکلی رخ داد: %1$s</string>
     <string name="loading">در حال بارگذاری…</string>
-    <string name="image_too_large_preview">تصویر برای پیش نمایش بسیار بزرگ است، اما به هر حال ذخیره خواهد شد</string>
     <string name="width">عرض %1$s</string>
     <string name="height">ارتفاع %1$s</string>
     <string name="primary">اصلی</string>
@@ -32,9 +31,7 @@
     <string name="rate">امتیاز</string>
     <string name="color_stops">توقف‌های رنگ</string>
     <string name="add_color">افزودن رنگ</string>
-    <string name="millis">میلی‌ثانیه</string>
     <string name="fps">فریم در ثانیه</string>
-    <string name="use_lasso">استفاده از طناب</string>
     <string name="secure_mode">حالت امن</string>
     <string name="median_blur">محو میانه</string>
     <string name="amplitude">دامنه</string>
@@ -42,7 +39,6 @@
     <string name="color_matrix_3x3">ماتریس رنگ ۳×۳</string>
     <string name="simple_effects">جلوه‌های ساده</string>
     <string name="quality">کیفیت</string>
-    <string name="extension">پسوند</string>
     <string name="resize_type">نوع تغییر اندازه</string>
     <string name="explicit">صریح</string>
     <string name="flexible">انعطاف‌پذیر</string>
@@ -58,7 +54,6 @@
     <string name="something_went_wrong">مشکلی پیش آمد</string>
     <string name="restart_app">باز راه‌اندازی برنامه</string>
     <string name="copied">در تخته‌گیره رونوشت شد</string>
-    <string name="exception">استثنا</string>
     <string name="edit_exif">ویرایش EXIF</string>
     <string name="ok" tools:ignore="ButtonCase,Typos">تأیید</string>
     <string name="no_exif">هیچ داده EXIF یافت نشد</string>
@@ -174,25 +169,20 @@
     <string name="photo_picker_sub">انتخابگر عکس مدرن اندروید که در پایین صفحه ظاهر می شود، ممکن است فقط در اندروید 12+ کار کند. در دریافت فراداده EXIF مشکل دارد</string>
     <string name="gallery_picker_sub">انتخابگر تصویر گالری ساده. فقط در صورتی کار می کند که برنامه ای داشته باشید که انتخاب رسانه را ارائه دهد</string>
     <string name="file_explorer_picker_sub">از قصد GetContent برای انتخاب تصویر استفاده کنید. در همه جا کار می کند، اما مشخص است که در دریافت تصاویر انتخابی در برخی از دستگاه ها مشکلاتی دارد. این تقصیر من نیست</string>
-    <string name="options_arrangement">چیدمان گزینه‌ها</string>
     <string name="edit">ویرایش</string>
     <string name="order">ترتیب</string>
     <string name="order_sub">ترتیب ابزار ها را در صفحه اصلی تعیین می کند</string>
     <string name="emojis_count">تعداد شکلک‌ها</string>
-    <string name="sequence_num">شماره ترتیب</string>
-    <string name="original_filename">نام پرونده اصلی</string>
     <string name="add_original_filename">افزودن نام پرونده اصلی</string>
     <string name="add_original_filename_sub">اگر فعال باشد، نام فایل اصلی را به نام تصویر خروجی اضافه می کند</string>
     <string name="replace_sequence_number">جایگزینی شماره ترتیب</string>
     <string name="replace_sequence_number_sub">اگر فعال باشد، اگر از پردازش دسته‌ای استفاده می‌کنید، مهر زمانی استاندارد را به شماره توالی تصویر جایگزین می‌کند</string>
-    <string name="filename_not_work_with_photopicker">اگر منبع تصویر انتخابگر عکس انتخاب شود، افزودن نام فایل اصلی کار نمی‌کند</string>
     <string name="load_image_from_net">بارگذاری تصویر از وب</string>
     <string name="load_image_from_net_sub">هر تصویری را از اینترنت برای پیش نمایش، زوم، ویرایش و ذخیره آن در صورت تمایل بارگیری کنید.</string>
     <string name="no_image">بدون تصویر</string>
     <string name="image_link">پیوند تصویر</string>
     <string name="fill">پر کردن</string>
     <string name="fit">تناسب</string>
-    <string name="content_scale">مقیاس محتوا</string>
     <string name="explicit_description">اندازه تصاویر را به ارتفاع و عرض داده شده تغییر دهید. نسبت ابعاد تصاویر ممکن است تغییر کند.</string>
     <string name="flexible_description">تصاویر را با ضلع بلند به ارتفاع یا عرض داده شده تغییر اندازه می‌دهد. تمام محاسبات اندازه پس از ذخیره انجام می‌شود. نسبت ابعاد تصاویر حفظ خواهد شد.</string>
     <string name="brightness">روشنایی</string>
@@ -252,7 +242,6 @@
     <string name="sphere_refraction">شکست کره‌ای</string>
     <string name="refractive_index">شاخص شکست</string>
     <string name="glass_sphere_refraction">شکست کره شیشه‌ای</string>
-    <string name="color_matrix">ماتریس رنگ</string>
     <string name="opacity">شفافیت</string>
     <string name="limits_resize">تغییر اندازه با محدودیت</string>
     <string name="limits_resize_sub">اندازه تصاویر انتخاب شده را تغییر دهید تا از محدودیت های عرض و ارتفاع پیروی کنید و در عین حال نسبت ابعاد را ذخیره کنید</string>
@@ -313,8 +302,6 @@
     <string name="auto_cache_clearing">پاک‌سازی خودکار حافظه نهان</string>
     <string name="create">ساختن</string>
     <string name="tools">ابزارها</string>
-    <string name="group_options_by_type">گروه‌بندی گزینه‌ها بر پایه نوع</string>
-    <string name="group_options_by_type_sub">به جای ترتیب فهرست سفارشی، گزینه‌ها را بر اساس نوعشان در صفحه اصلی گروه‌بندی می‌کند</string>
     <string name="cannot_change_arrangement_while_options_grouping_enabled">وقتی گروه بندی گزینه ها فعال است، نمی توان ترتیب را تغییر داد</string>
     <string name="edit_screenshot">ویرایش عکس از صفحه</string>
     <string name="secondary_customization">سفارشی‌سازی فرعی</string>
@@ -373,7 +360,6 @@
     <string name="pipette">پیپت</string>
     <string name="draw_mode">حالت نقاشی</string>
     <string name="create_issue">ایجاد مسئله</string>
-    <string name="something_went_wrong_emphasis">اوه… مشکلی پیش آمد. می توانید با استفاده از گزینه های زیر برای من بنویسید و من سعی خواهم کرد راه حلی پیدا کنم</string>
     <string name="resize_and_convert">تغییر اندازه و تبدیل</string>
     <string name="resize_and_convert_sub">اندازه تصاویر داده شده را تغییر دهید یا آنها را به فرمت های دیگر تبدیل کنید. در صورت انتخاب یک تصویر واحد، ابرداده EXIF را نیز می توان در اینجا ویرایش کرد.</string>
     <string name="max_colors_count">حداکثر تعداد رنگ</string>
@@ -388,8 +374,6 @@
     <string name="updates">به‌روزرسانی‌ها</string>
     <string name="allow_betas">اجازه نسخه‌های بتا</string>
     <string name="allow_betas_sub">در صورت فعال بودن، بررسی به‌روزرسانی شامل نسخه‌های برنامه بتا می‌شود</string>
-    <string name="draw_arrows">نقاشی پیکان‌ها</string>
-    <string name="draw_arrows_sub">اگر فعال باشد مسیر ترسیم به صورت فلش اشاره گر نشان داده می شود</string>
     <string name="brush_softness">نرمی قلم</string>
     <string name="crop_description">تصاویر به اندازه وارد شده در مرکز برش داده می شوند. اگر تصویر کوچکتر از ابعاد وارد شده باشد، بوم با رنگ پس زمینه داده شده بزرگ می شود.</string>
     <string name="donation">کمک مالی</string>
@@ -397,7 +381,6 @@
     <string name="image_stitching_sub">تصاویر داده شده را با هم ترکیب کنید تا یک تصویر بزرگ بدست آورید</string>
     <string name="pick_at_least_two_images">حداقل ۲ تصویر انتخاب کنید</string>
     <string name="output_image_scale">مقیاس تصویر خروجی</string>
-    <string name="image_orientation">جهت‌گیری تصویر</string>
     <string name="horizontal">افقی</string>
     <string name="vertical">عمودی</string>
     <string name="scale_small_images_to_large">تصاویر کوچک را به بزرگ تبدیل کنید</string>
@@ -495,7 +478,6 @@
     <string name="buttons_shadow_sub">طراحی سایه پشت دکمه های پیش فرض را فعال می کند</string>
     <string name="app_bars_shadow">نوارهای برنامه</string>
     <string name="app_bars_shadow_sub">طراحی سایه در پشت نوارهای برنامه را فعال می کند</string>
-    <string name="value_in_range">مقدار در محدوده %1$s - %2$s</string>
     <string name="auto_rotate_limits">چرخش خودکار</string>
     <string name="auto_rotate_limits_sub">اجازه می دهد تا جعبه محدودیت برای جهت گیری تصویر اتخاذ شود</string>
     <string name="draw_path_mode">حالت مسیر نقاشی</string>
@@ -559,7 +541,6 @@
     <string name="hermite_sub">تکنیک درون یابی ریاضی که از مقادیر و مشتقات در نقاط انتهایی یک بخش منحنی برای ایجاد یک منحنی صاف و پیوسته استفاده می کند.</string>
     <string name="lanczos_sub">روش نمونه گیری مجدد که درون یابی با کیفیت بالا را با اعمال تابع sinc وزنی به مقادیر پیکسل حفظ می کند.</string>
     <string name="mitchell_sub">روش نمونه برداری مجدد که از فیلتر پیچشی با پارامترهای قابل تنظیم برای دستیابی به تعادل بین وضوح و ضد aliasing در تصویر مقیاس شده استفاده می کند.</string>
-    <string name="spline_sub">از توابع چند جمله ای تعریف شده تکه ای برای درون یابی و تقریب هموار یک منحنی یا سطح، نمایش شکل انعطاف پذیر و پیوسته استفاده می کند.</string>
     <string name="only_clip">فقط برش</string>
     <string name="only_clip_sub">ذخیره در فضای ذخیره سازی انجام نمی شود و سعی می شود تصویر فقط در کلیپ بورد قرار داده شود</string>
     <string name="restore_background_sub">براش به جای پاک کردن پس زمینه را بازیابی می کند</string>
@@ -572,11 +553,9 @@
     <string name="no_data">بدون داده</string>
     <string name="download_description">برای عملکرد صحیح Tesseract OCR باید داده های آموزشی اضافی (%1$s) در دستگاه شما دانلود شود. \nآیا می خواهید داده های %2$s را دانلود کنید؟</string>
     <string name="download">بارگیری</string>
-    <string name="no_connection">بدون اتصال، آن را بررسی کنید و دوباره برای بارگیری مدل‌های آموزشی تلاش کنید</string>
     <string name="downloaded_languages">زبان‌های بارگیری‌شده</string>
     <string name="available_languages">زبان‌های در دسترس</string>
     <string name="segmentation_mode">حالت تقسیم‌بندی</string>
-    <string name="use_pixel_switch">استفاده از کلید شبیه پیکسل گوگل</string>
     <string name="use_pixel_switch_sub">از یک سوئیچ شبیه به گوگل پیکسل استفاده می‌کند</string>
     <string name="saved_to_original">فایل بازنویسی شده با نام %1$s در مقصد اصلی</string>
     <string name="magnifier">ذره‌بین</string>
@@ -649,7 +628,6 @@
     <string name="use_size_of_first_frame_sub">اندازه مشخص شده را با ابعاد قاب اول جایگزین کنید</string>
     <string name="repeat_count">تعداد تکرار</string>
     <string name="frame_delay">تاخیر فریم</string>
-    <string name="use_lasso_sub">از Lasso مانند در حالت ترسیم برای انجام پاک کردن استفاده می کند</string>
     <string name="original_image_preview_alpha">آلفای پیش‌نمایش تصویر اصلی</string>
     <string name="confetti">کاغذ رنگی</string>
     <string name="confetti_sub">Confetti در ذخیره، اشتراک گذاری و سایر اقدامات اولیه نشان داده می شود</string>
@@ -677,8 +655,6 @@
     <string name="simple_threshold_dithering">دیترینگ آستانه ساده</string>
     <string name="sigma">سیگما</string>
     <string name="spatial_sigma">سیگمای فضایی</string>
-    <string name="b_spline">منحنی-ب</string>
-    <string name="b_spline_sub">از توابع چند جمله ای دو مکعبی تعریف شده تکه ای برای درون یابی و تقریب هموار یک منحنی یا سطح، نمایش شکل انعطاف پذیر و پیوسته استفاده می کند.</string>
     <string name="native_stack_blur">محو پشته‌ای بومی</string>
     <string name="tilt_shift">تغییر شیب</string>
     <string name="glitch">گلیچ</string>
@@ -812,8 +788,6 @@
     <string name="apng_type_to_apng">تصاویر به APNG</string>
     <string name="select_apng_image_to_start">برای شروع تصاویر APNG را انتخاب کنید</string>
     <string name="motion_blur">محو حرکتی</string>
-    <string name="zip">زیپ</string>
-    <string name="zip_sub">ساخت فایل Zip از تصاویر یا فایل داده شده</string>
     <string name="confetti_type">نوع کنفتی</string>
     <string name="festive">جشنواره‌ای</string>
     <string name="explode">انفجار</string>
@@ -850,7 +824,6 @@
     <string name="compression_type">نوع فشرده‌سازی</string>
     <string name="header_today">امروز</string>
     <string name="header_yesterday">دیروز</string>
-    <string name="sort_by_date_reversed">تاریخ (معکوس)</string>
     <string name="no_permissions">بدون دسترسی</string>
     <string name="request">درخواست</string>
     <string name="images_to_svg_sub">ردیابی تصاویر شطرنجی در مسیرهای برداری</string>
@@ -870,7 +843,6 @@
     <string name="auto_paste">جای‌گذاری خودکار</string>
     <string name="auto_paste_sub">به برنامه اجازه می‌دهد تا داده‌های کلیپ‌بورد را به‌طور خودکار جای‌گذاری کند، بنابراین در صفحه اصلی ظاهر می‌شود و می‌توانید آن‌ها را پردازش کنید.</string>
     <string name="harmonization_color">رنگ هماهنگ‌سازی</string>
-    <string name="lanczos_bessel_sub">روش نمونه‌گیری مجدد که درون یابی با کیفیت بالا را با اعمال تابع Bessel (jinc) به مقادیر پیکسل حفظ می‌کند.</string>
     <string name="gif_type_to_jxl">GIF به JXL</string>
     <string name="gif_type_to_jxl_sub">تبدیل تصاویر GIF به تصاویر متحرک JXL</string>
     <string name="apng_type_to_jxl">APNG به JXL</string>
@@ -881,7 +853,6 @@
     <string name="behavior">رفتار</string>
     <string name="generate_previews">تولید پیش‌نمایش‌ها</string>
     <string name="sorting">مرتب‌سازی</string>
-    <string name="sort_by_date">تاریخ</string>
     <string name="sort_by_name">نام</string>
     <string name="sort_by_name_reversed">نام (معکوس)</string>
     <string name="images_to_svg">تصاویر به SVG</string>
@@ -904,10 +875,8 @@
     <string name="lstm_network">شبکه LSTM</string>
     <string name="legacy">میراث</string>
     <string name="legacy_and_lstm">میراث و LSTM</string>
-    <string name="convert">تبدیل</string>
     <string name="min">کمترین</string>
     <string name="qr_description">توضیحات QR</string>
-    <string name="convert_sub">تبدیل تصاویر به فرمت داده شده</string>
     <string name="tag_photometric_interpretation">تفسیر فتومتریک</string>
     <string name="tag_x_resolution">رزولوشن X</string>
     <string name="tag_y_resolution">رزولوشن Y</string>
@@ -937,7 +906,6 @@
     <string name="links_preview_sub">بازیابی پیش‌نمایش پیوند را در مکان‌هایی که می‌توانید متن دریافت کنید (کد QR، OCR و غیره) را فعال می‌کند.</string>
     <string name="format_conversion_sub">تبدیل دسته ای از تصاویر از یک فرمت به فرمت دیگر</string>
     <string name="format_conversion">تبدیل فرمت</string>
-    <string name="scale_color_space">مقیاس فضای رنگ</string>
     <string name="gif_type_to_webp">GIF به WEBP</string>
     <string name="gif_type_to_webp_sub">تبدیل تصاویر GIF به تصاویر متحرک WEBP</string>
     <string name="webp_type_to_image">WEBP به تصاویر</string>
@@ -946,7 +914,6 @@
     <string name="webp_type_to_webp">تصاویر به WEBP</string>
     <string name="select_webp_image_to_start">تصویر WEBP را برای شروع انتخاب کنید</string>
     <string name="scanned_qr_code_isnt_filter_template">کد QR اسکن شده یک الگوی فیلتر معتبر نیست</string>
-    <string name="scan_qr_code">اسکن QR کد</string>
     <string name="as_qr_code">QR کد به عنوان تصویر</string>
     <string name="qr_code">QR کد</string>
     <string name="scan_qr_code_to_replace_content">کد QR را برای جایگزینی محتوا در فیلد اسکن کنید، یا چیزی را برای تولید کد QR جدید تایپ کنید</string>
@@ -956,7 +923,6 @@
     <string name="color_tools_sub">مخلوط کنید، رنگ بسازید، سایه ها ایجاد کنید و موارد دیگر</string>
     <string name="webp_tools_sub">تصاویر را به تصویر متحرک WEBP تبدیل کنید یا فریم هایی را از انیمیشن WEBP داده شده استخراج کنید</string>
     <string name="save_as_qr_code_image">ذخیره QR کد به عنوان تصویر</string>
-    <string name="qr_code_sub">کد QR را اسکن کنید و محتوای آن را دریافت کنید یا رشته خود را برای ایجاد کد جدید جایگذاری کنید</string>
     <string name="gaussian_sub">یک روش درون یابی که یک تابع گاوسی را اعمال می کند و برای صاف کردن و کاهش نویز در تصاویر مفید است.</string>
     <string name="tag_user_comment">نظر کاربر</string>
     <string name="tag_subsec_time">زمان زیر ثانیه</string>
@@ -1025,8 +991,6 @@
     <string name="tints">رنگ ها</string>
     <string name="fall_colors">رنگ های پاییزی</string>
     <string name="resolution">رزولیشن</string>
-    <string name="resolution_y">رزولیشن Y</string>
-    <string name="resolution_x">رزولیشن X</string>
     <string name="crash_title">اوه… مشکلی پیش آمد</string>
     <string name="send_logs_sub">روی اشتراک‌گذاری فایل گزارش برنامه کلیک کنید، این می‌تواند به من کمک کند تا مشکل را پیدا کنم و مشکلات را برطرف کنم</string>
     <string name="send_logs">ارسال گزارش</string>
@@ -1052,7 +1016,6 @@
     <string name="tag_jpeg_interchange_format_length">طول فرمت تبادل JPEG</string>
     <string name="tag_file_source">منبع فایل</string>
     <string name="image_splitting">تقسیم تصویر</string>
-    <string name="lanczos_bessel">لانکزوس بسل</string>
     <string name="cupertino_switch">کاپرتینو</string>
     <string name="detailed">جزئی</string>
     <string name="tag_planar_configuration">پیکربندی صفحه‌ای</string>
@@ -1104,7 +1067,6 @@
     <string name="target_cube_lut_file">فایل هدف 3D LUT (.cube / .CUBE)</string>
     <string name="system_bars_visibility">قابلیت مشاهده نوارهای سیستم</string>
     <string name="show_system_bars_by_swipe">نمایش نوارهای سیستم با کشیدن</string>
-    <string name="soft_glow">نور ملایم</string>
     <string name="tag_image_unique_id">شناسه یکتای تصویر</string>
     <string name="tag_focal_plane_y_resolution">وضوح محور Y در صفحه کانونی</string>
     <string name="tag_focal_plane_resolution_unit">واحد وضوح صفحه کانونی</string>
@@ -1189,7 +1151,6 @@
     <string name="inner_radius_ratio">نسبت شعاع داخلی</string>
     <string name="draw_regular_star">رسم ستاره منظم</string>
     <string name="draw_regular_star_sub">ستاره ای را بکشید که به جای شکل آزاد، منظم خواهد بود</string>
-    <string name="antialias_sub">برای جلوگیری از لبه‌های تیز، آنتی‌الیاسینگ را فعال می‌کند</string>
     <string name="open_edit_instead_of_preview">ویرایش را به جای پیش نمایش باز کنید</string>
     <string name="open_edit_instead_of_preview_sub">هنگامی که تصویر را برای باز کردن (پیش نمایش) در ImageToolbox انتخاب می کنید، برگه انتخاب ویرایش به جای پیش نمایش باز می شود</string>
     <string name="document_scanner_sub">اسناد را اسکن کنید و PDF یا تصاویر جدا از آنها ایجاد کنید</string>
@@ -1326,7 +1287,6 @@
     <string name="fit_to_bounds">متناسب با محدوده</string>
     <string name="fit_to_bounds_sub">برای دستیابی به رفتار دلخواه، حالت تغییر اندازه برش را با این پارامتر ترکیب کنید (نسبت Crop/Fit to aspect)</string>
     <string name="languages_imported">زبان ها با موفقیت وارد شدند</string>
-    <string name="backup_ocr_models">پشتیبان گیری از مدل های OCR</string>
     <string name="import_word">واردات</string>
     <string name="export">صادرات</string>
     <string name="position">موقعیت</string>
@@ -1414,7 +1374,6 @@
     <string name="show_system_bars_by_swipe_sub">کشیدن انگشت را برای نمایش نوارهای سیستم در صورت پنهان بودن فعال می کند</string>
     <string name="hide_nav_bar">نوار Nav را پنهان کنید</string>
     <string name="frequency">فرکانس</string>
-    <string name="rotation_type">نوع چرخش</string>
     <string name="fractal_type">نوع فراکتال</string>
     <string name="octaves">اکتاو</string>
     <string name="lacunarity">پوچی</string>
@@ -1491,8 +1450,6 @@
     <string name="compact_selectors_sub">برخی از کنترل‌های انتخاب از یک چیدمان فشرده برای اشغال فضای کمتر استفاده می‌کنند</string>
     <string name="grant_camera_permission_to_capture_image">اجازه دوربین را در تنظیمات برای گرفتن تصویر بدهید</string>
     <string name="layout">طرح بندی</string>
-    <string name="constant_rate_factor">ضریب نرخ ثابت (CRF)</string>
-    <string name="crf_sub">مقدار %1$s به معنای فشرده سازی آهسته است که در نتیجه حجم فایل نسبتاً کم است. %2$s به معنای فشرده‌سازی سریع‌تر است که منجر به ایجاد یک فایل بزرگ می‌شود.</string>
     <string name="lut_library">کتابخانه لوت</string>
     <string name="lut_library_update_sub">مجموعه LUT ها را به روز کنید (فقط موارد جدید در صف قرار می گیرند) که می توانید پس از دانلود آن را اعمال کنید</string>
     <string name="hide">پنهان کردن</string>
@@ -1528,7 +1485,6 @@
     <string name="settings_group_visibility_visible">گروه تنظیم \"%1$s\" به طور پیش فرض گسترش می یابد</string>
     <string name="base_64_tools">ابزارهای Base64</string>
     <string name="base_64_tools_sub">رشته Base64 را به تصویر رمزگشایی کنید یا تصویر را به فرمت Base64 رمزگذاری کنید</string>
-    <string name="base_64">پایه 64</string>
     <string name="not_a_valid_base_64">مقدار ارائه شده یک رشته Base64 معتبر نیست</string>
     <string name="copy_not_a_valid_base_64">نمی توان رشته Base64 خالی یا نامعتبر را کپی کرد</string>
     <string name="paste_base_64">Paste Base64</string>
@@ -1536,8 +1492,6 @@
     <string name="base_64_tips">تصویر را برای کپی یا ذخیره رشته Base64 بارگیری کنید. اگر خود رشته را دارید، می توانید آن را در بالا بچسبانید تا تصویر را به دست آورید</string>
     <string name="save_base_64">ذخیره Base64</string>
     <string name="share_base_64">Base64 را به اشتراک بگذارید</string>
-    <string name="options">گزینه ها</string>
-    <string name="actions">اقدامات</string>
     <string name="import_base_64">Import Base64</string>
     <string name="base_64_actions">Base64 Actions</string>
     <string name="add_outline">طرح کلی را اضافه کنید</string>
@@ -1565,8 +1519,6 @@
     <string name="mesh_gradients">گرادیان های مش</string>
     <string name="collection_mesh_gradients_sub">به مجموعه آنلاین Mesh Gradients نگاه کنید</string>
     <string name="wrong_font">فقط فونت های TTF و OTF را می توان وارد کرد</string>
-    <string name="import_font">وارد کردن فونت (TTF/OTF)</string>
-    <string name="export_fonts">صادرات فونت</string>
     <string name="imported_fonts">فونت های وارداتی</string>
     <string name="error_while_saving">خطا هنگام ذخیره تلاش، سعی کنید پوشه خروجی را تغییر دهید</string>
     <string name="filename_is_not_set">نام فایل تنظیم نشده است</string>
@@ -1603,8 +1555,6 @@
     <string name="pixel_comparison_type">نوع مقایسه پیکسل</string>
     <string name="scan_barcode">اسکن بارکد</string>
     <string name="height_ratio">نسبت ارتفاع</string>
-    <string name="enforce_bw">اعمال B/W</string>
-    <string name="enforce_bw_sub">تصویر بارکد کاملا سیاه و سفید خواهد بود و با تم برنامه رنگی نمی شود</string>
     <string name="barcodes_sub">هر بارکدی (QR، EAN، AZTEC، …) را اسکن کنید و محتوای آن را دریافت کنید یا متن خود را برای ایجاد بارکد جدید جایگذاری کنید.</string>
     <string name="audio_cover_extractor_sub">استخراج تصاویر جلد آلبوم از فایل های صوتی، رایج ترین فرمت ها پشتیبانی می شوند</string>
     <string name="crash_subtitle">می‌توانید با استفاده از گزینه‌های زیر با من تماس بگیرید و من سعی می‌کنم راه‌حلی پیدا کنم.\n(فراموش نکنید که گزارش‌ها را پیوست کنید)</string>
@@ -1724,8 +1674,6 @@
     <string name="target_lens_profile">فایل پروفایل لنز هدف را با فرمت JSON</string>
     <string name="download_ready_lens_profiles">دانلود پروفایل لنز آماده</string>
     <string name="part_percents">درصد درصد</string>
-    <string name="export_as_json">صادرات به عنوان JSON</string>
-    <string name="export_as_json_sub">رشته را با داده های پالت به عنوان نمایش json کپی کنید</string>
     <string name="seam_carving">کنده کاری درز</string>
     <string name="home_screen">صفحه اصلی</string>
     <string name="lock_screen">صفحه قفل</string>
@@ -1746,7 +1694,6 @@
     <string name="processing_screenshot">در حال پردازش اسکرین شات</string>
     <string name="screenshot_not_captured_try_again">اسکرین شات گرفته نشد، دوباره امتحان کنید</string>
     <string name="skipped_saving">ذخیره رد شد</string>
-    <string name="skipped_saving_multiple">%1$s فایل رد شد</string>
     <string name="allow_skip_if_larger">Allow Skip If Larter</string>
     <string name="allow_skip_if_larger_sub">اگر اندازه فایل حاصل بزرگتر از نسخه اصلی باشد، به برخی از ابزارها اجازه داده می شود از ذخیره تصاویر صرفنظر کنند.</string>
     <string name="qr_type_calendar_event">رویداد تقویم</string>
@@ -1798,7 +1745,6 @@
     <string name="add_address">آدرس اضافه کنید</string>
     <string name="website">وب سایت</string>
     <string name="add_website">اضافه کردن وب سایت</string>
-    <string name="formatted_name">نام قالب بندی شده</string>
     <string name="qr_code_top_image">این تصویر برای قرار دادن بالای بارکد استفاده خواهد شد</string>
     <string name="code_customization">سفارشی سازی کد</string>
     <string name="qr_logo_image">این تصویر به عنوان لوگو در مرکز کد QR استفاده خواهد شد</string>
@@ -1806,8 +1752,6 @@
     <string name="logo_padding">بالشتک آرم</string>
     <string name="logo_size">اندازه لوگو</string>
     <string name="logo_corners">گوشه های لوگو</string>
-    <string name="fourth_eye">چشم چهارم</string>
-    <string name="fourth_eye_description">با افزودن چشم چهارم در گوشه انتهایی پایین، تقارن چشم را به کد qr اضافه می کند</string>
     <string name="pixel_shape">شکل پیکسل</string>
     <string name="frame_shape">شکل قاب</string>
     <string name="ball_shape">شکل توپ</string>
@@ -1818,7 +1762,6 @@
     <string name="hyper_os_sub">شیائومی HyperOS سبک است</string>
     <string name="mask_pattern">الگوی ماسک</string>
     <string name="code_may_be_not_scannable">ممکن است این کد قابل اسکن نباشد، پارامترهای ظاهری را تغییر دهید تا با همه دستگاه ها قابل خواندن باشد</string>
-    <string name="not_scannable">قابل اسکن نیست</string>
     <string name="launcher_mode_sub">ابزارها مانند راه‌انداز برنامه صفحه اصلی به نظر می‌رسند تا فشرده‌تر باشند</string>
     <string name="launcher_mode">حالت لانچر</string>
     <string name="flood_fill_sub">یک منطقه را با قلم مو و سبک انتخاب شده پر می کند</string>
@@ -1895,22 +1838,14 @@
     <string name="model_scunet_gray_15_fp16">نویز عمومی، تصاویر خاکستری</string>
     <string name="model_scunet_gray_25_fp16">نویز عمومی، تصاویر خاکستری، قوی تر</string>
     <string name="model_scunet_gray_50_fp16">نویز عمومی، تصاویر خاکستری، قوی ترین</string>
-    <string name="model_jpeg_destroyer">فشرده سازی عمومی</string>
-    <string name="model_jaywreck">فشرده سازی عمومی</string>
-    <string name="model_h264">بافت سازی، فشرده سازی h264</string>
-    <string name="model_vhs">فشرده سازی VHS</string>
     <string name="model_cinepak">فشرده سازی غیر استاندارد (cinepak، msvideo1، roq)</string>
     <string name="model_debink_v4">فشرده سازی مخزن، بهتر در هندسه</string>
     <string name="model_debink_v5">فشرده سازی مخزن، قوی تر</string>
     <string name="model_debink_v6">فشرده سازی مخزن، نرم، جزئیات را حفظ می کند</string>
     <string name="model_antialias">از بین بردن اثر پله پله، صاف کردن</string>
-    <string name="model_kdm_scans">هنر/طراحی های اسکن شده، فشرده سازی ملایم، مویر</string>
-    <string name="model_bandage">نواربندی رنگی</string>
-    <string name="model_halftone">آهسته، حذف نیم تن</string>
     <string name="model_colorizer">رنگ‌کننده عمومی برای تصاویر خاکستری/bw، برای نتایج بهتر از DDColor استفاده کنید</string>
     <string name="model_deedge">حذف لبه</string>
     <string name="model_desharpen">تیز شدن بیش از حد را از بین می برد</string>
-    <string name="model_dither">آهسته، پریشان</string>
     <string name="model_gainres">Anti-aliasing، مصنوعات عمومی، CGI</string>
     <string name="model_kdm003_scans">KDM003 پردازش را اسکن می کند</string>
     <string name="model_nmkd_jaywreck3_lite">مدل بهبود تصویر سبک</string>
@@ -1922,7 +1857,6 @@
     <string name="model_jpeg_destroyer_v2">حذف مصنوعات JPEG V2</string>
     <string name="model_nmkd_h264_texturize">بهبود بافت H.264</string>
     <string name="model_vhs_sharpen">تیز کردن و تقویت VHS</string>
-    <string name="merging">ادغام</string>
     <string name="chunk_size">اندازه تکه</string>
     <string name="overlap_size">اندازه همپوشانی</string>
     <string name="note_chunk_info">تصاویر بیش از %1$s پیکسل برش داده می‌شوند و به صورت تکه‌ای پردازش می‌شوند، همپوشانی اینها را با هم ترکیب می‌کند تا از درزهای قابل مشاهده جلوگیری کند.</string>
@@ -1962,7 +1896,6 @@
     <string name="model_spongecolor_lite">رنگ آمیزی ساده و سریع، کارتون، ایده آل نیست</string>
     <string name="model_deblr">کمی تاری تصویر را کاهش می دهد و وضوح را بدون معرفی مصنوعات بهبود می بخشد.</string>
     <string name="processing_channel">عملیات طولانی مدت</string>
-    <string name="processing_image">پردازش تصویر</string>
     <string name="processing">پردازش</string>
     <string name="model_artifacts_jpg_0_20">آرتیفکت های فشرده فشرده سازی JPEG را در تصاویر با کیفیت بسیار پایین (0–20٪) حذف می کند.</string>
     <string name="model_artifacts_jpg_20_40">آرتیفکت های JPEG قوی را در تصاویر بسیار فشرده (20–40٪) کاهش می دهد.</string>
@@ -1970,7 +1903,6 @@
     <string name="model_artifacts_jpg_60_80">مصنوعات سبک JPEG را در تصاویر با کیفیت نسبتاً بالا (60–80٪) اصلاح می کند.</string>
     <string name="model_artifacts_jpg_80_100">به طور نامحسوس مصنوعات JPEG جزئی را در تصاویر تقریباً بدون اتلاف (80–100٪) کاهش می دهد.</string>
     <string name="model_redetail_v2">جزئیات و بافت های ظریف را بهبود می بخشد و وضوح درک شده را بدون آثار سنگین بهبود می بخشد.</string>
-    <string name="processing_finished">پردازش به پایان رسید</string>
     <string name="processing_failed">پردازش انجام نشد</string>
     <string name="model_itf_skin_diffdetail_lite">بافت ها و جزئیات پوست را بهبود می بخشد و در عین حال ظاهری طبیعی را حفظ می کند و برای سرعت بهینه شده است.</string>
     <string name="model_sbdv_dejpeg">آرتیفکت های فشرده سازی JPEG را حذف می کند و کیفیت تصویر را برای عکس های فشرده بازیابی می کند.</string>
@@ -2003,7 +1935,6 @@
     </plurals>
     <string name="current_model_not_chunkable">مدل فعلی از تکه‌شدن پشتیبانی نمی‌کند، تصویر در ابعاد اصلی پردازش می‌شود، این ممکن است باعث مصرف زیاد حافظه و مشکلات دستگاه‌های رده پایین شود.</string>
     <string name="chunking_disabled">قطعه قطعه کردن غیرفعال است، تصویر در ابعاد اصلی پردازش می‌شود، این ممکن است باعث مصرف زیاد حافظه و مشکلات دستگاه‌های ارزان‌قیمت شود، اما ممکن است نتایج بهتری در استنتاج داشته باشد.</string>
-    <string name="chunking">تکه تکه شدن</string>
     <string name="model_u2net">مدل تقسیم‌بندی تصویر با دقت بالا برای حذف پس‌زمینه</string>
     <string name="model_u2netp">نسخه سبک U2Net برای حذف سریع پس زمینه با استفاده از حافظه کمتر.</string>
     <string name="model_ddcolor">مدل Full DDColor رنگ‌بندی با کیفیت بالا را برای تصاویر عمومی با حداقل مصنوعات ارائه می‌کند. بهترین انتخاب از همه مدل های رنگ بندی.</string>
@@ -2036,7 +1967,6 @@
     <string name="start_drop">شروع رها کردن</string>
     <string name="end_drop">پایان رها کردن</string>
     <string name="downloading">در حال دانلود</string>
-    <string name="smooth_shapes">اشکال صاف</string>
     <string name="smooth_shapes_sub">به جای مستطیل های گرد استاندارد از ابربیضی ها استفاده کنید تا شکل های صاف تر و طبیعی تر داشته باشید</string>
     <string name="shape_type">نوع شکل</string>
     <string name="cut">برش دهید</string>
@@ -2154,7 +2084,6 @@
     <string name="cant_remove_all">نمی توان همه صفحات را حذف کرد</string>
     <string name="remove_pages_pdf">صفحات PDF را حذف کنید</string>
     <string name="remove_pages_pdf_sub">صفحات خاصی را از سند PDF حذف کنید</string>
-    <string name="tap_to_remove">برای حذف ضربه بزنید</string>
     <string name="manually">به صورت دستی</string>
     <string name="crop_pdf">برش PDF</string>
     <string name="crop_pdf_sub">صفحات سند را به هر حدی برش دهید</string>
@@ -2223,7 +2152,6 @@
     <string name="annotation_markup">نشانه گذاری</string>
     <string name="annotation_unknown">ناشناس</string>
     <string name="annotations">حاشیه نویسی ها</string>
-    <string name="ungroup">لغو گروه کردن</string>
     <string name="add_shadow_sub">سایه تاری پشت لایه را با رنگ قابل تنظیم و افست اضافه کنید</string>
     <string name="distortion_filter">تحریف آگاهانه محتوا</string>
     <string name="oom_description">حافظه کافی برای تکمیل این عمل وجود ندارد. لطفاً از یک تصویر کوچکتر استفاده کنید، برنامه های دیگر را ببندید یا برنامه را مجدداً راه‌اندازی کنید.</string>
@@ -2337,24 +2265,19 @@
     <string name="paddle_ocr_model_tamil">تامیل</string>
     <string name="paddle_ocr_model_telugu">تلوگو</string>
     <string name="shader">سایه بان</string>
-    <string name="shader_preset">از پیش تنظیم سایه بان</string>
     <string name="no_shader_selected">سایه زن انتخاب نشده است</string>
     <string name="shader_studio">Shader Studio</string>
     <string name="shader_studio_sub">ایجاد، ویرایش، اعتبارسنجی، وارد کردن، و صادرات شیدرهای قطعه سفارشی</string>
     <string name="saved_shaders">سایه بان های ذخیره شده</string>
     <string name="shader_library_sub">سایه بان های ذخیره شده را باز کنید، کپی کنید، صادر کنید، به اشتراک بگذارید یا حذف کنید</string>
-    <string name="new_shader">سایه زن جدید</string>
     <string name="shader_file">فایل سایه زن</string>
-    <string name="itshader_json">.itshader JSON</string>
     <string name="shader_params_count">پارامترها: %1$d</string>
-    <string name="shader_source">منبع سایه زن</string>
     <string name="shader_main_body_info">فقط بدنه void main() را بنویسید. از textureCoordinate برای مختصات UV و inputImageTexture به عنوان نمونه‌بردار منبع استفاده کنید.</string>
     <string name="shader_helper_code">توابع</string>
     <string name="shader_helper_code_info">توابع کمکی اختیاری، ثابت ها و ساختارها قبل از void main(). یونیفرم ها از پارامترها تولید می شوند.</string>
     <string name="shader_no_parameters">هنگامی که سایه‌زن به مقادیر قابل ویرایش نیاز دارد، یونیفرم‌ها را در اینجا اضافه کنید.</string>
     <string name="reset_shader">ریست سایه زن</string>
     <string name="reset_shader_sub">پیش نویس سایه زن فعلی پاک خواهد شد</string>
-    <string name="invalid_shader">سایه زن نامعتبر است</string>
     <string name="shader_error_unsupported_version">نسخه سایه زن پشتیبانی نشده %1$d. نسخه پشتیبانی شده: %2$d.</string>
     <string name="shader_error_blank_name">نام سایه زن نباید خالی باشد.</string>
     <string name="shader_error_blank_source">منبع سایه زن نباید خالی باشد.</string>
@@ -2404,7 +2327,6 @@
     <string name="always_clear_exif">همیشه EXIF را پاک کنید</string>
     <string name="always_clear_exif_sub">داده های EXIF تصویر را در ذخیره حذف کنید، حتی زمانی که ابزاری درخواست نگه داشتن ابرداده را دارد</string>
     <string name="help_tips">راهنما و نکات</string>
-    <string name="tutorials_count">%1$d آموزش</string>
     <string name="open_tool">ابزار را باز کنید</string>
     <string name="help_tips_settings_sub">ابزارهای اصلی، گزینه های صادرات، جریان های PDF، ابزارهای رنگی و رفع مشکلات رایج را بیاموزید</string>
     <string name="help_category_getting_started">شروع کردن</string>
@@ -2876,9 +2798,6 @@
     <string name="help_tip_tool_arrangement_title">وسایل را مرتب کنید</string>
     <string name="help_tip_tool_arrangement_subtitle">ابزارهای گروه، سفارش، جستجو و پین کردن را انجام دهید تا صفحه اصلی با گردش کار واقعی شما مطابقت داشته باشد</string>
     <string name="help_tip_tool_arrangement_page_title">صفحه اصلی را سریعتر کنید</string>
-    <string name="help_tip_tool_arrangement_description">هنگامی که بدانید از کدام ابزار بیشتر استفاده می کنید، تنظیمات چیدمان ابزار ارزش تنظیم را دارد. گروه‌بندی به کاوش کمک می‌کند، سفارش سفارشی به حافظه عضلانی کمک می‌کند، و موارد دلخواه ابزارهای روزانه را حتی زمانی که فهرست کامل بزرگ می‌شود، در دسترس نگه می‌دارند.</string>
-    <string name="help_tip_tool_arrangement_step_1">هنگام یادگیری برنامه یا زمانی که ابزارهای سازماندهی شده بر اساس نوع کار را ترجیح می دهید از حالت گروه بندی استفاده کنید.</string>
-    <string name="help_tip_tool_arrangement_step_2">وقتی ابزارهای متداول خود را می‌شناسید و اسکرول کمتری می‌خواهید، به ترتیب سفارشی بروید.</string>
     <string name="help_tip_tool_arrangement_step_3">از تنظیمات جستجو و موارد دلخواه برای ابزارهای کمیابی که با نام به خاطر می آورید اما نمی خواهید همیشه قابل مشاهده باشند، استفاده کنید.</string>
     <string name="help_tip_large_files_title">مدیریت فایل های حجیم</string>
     <string name="help_tip_large_files_subtitle">از صادرات کند، فشار حافظه و خروجی غیرمنتظره زیاد خودداری کنید</string>
@@ -3217,7 +3136,6 @@
     <string name="help_tip_wallpaper_export_step_3">اگر کاغذدیواری وجود نداشته باشد یا ویژگی در دسترس نباشد، معمولاً یک محدودیت سیستم، مجوز یا نوع ساخت است تا تنظیم ویرایش.</string>
     <string name="shape_by_interaction_throttle">دریچه گاز انیمیشن گوشه ها</string>
     <string name="copy_color_as">کپی رنگ به عنوان</string>
-    <string name="hex_and_name">HEX + نام</string>
     <string name="model_modnet">مدل تشک پرتره برای برش افراد سریع با موها و دست زدن به لبه های نرم تر.</string>
     <string name="model_zero_dcepp">بهبود سریع در نور کم با استفاده از تخمین منحنی Zero-DCE++.</string>
     <string name="model_restormer_deraining">مدل بازسازی تصویر Restormer برای کاهش رگه های باران و مصنوعات آب و هوای مرطوب.</string>
@@ -3380,14 +3298,12 @@
     <string name="time">زمان</string>
     <string name="shine">بدرخشید</string>
     <string name="dispersion">پراکندگی</string>
-    <string name="samples">نمونه ها</string>
     <string name="angle_coefficient">ضریب زاویه</string>
     <string name="gradient_coefficient">ضریب گرادیان</string>
     <string name="grid_type">نوع شبکه</string>
     <string name="distance_power">قدرت فاصله</string>
     <string name="scale_y">مقیاس Y</string>
     <string name="fuzziness">مبهم بودن</string>
-    <string name="basis_type">نوع پایه</string>
     <string name="turbulence_factor">عامل آشفتگی</string>
     <string name="scaling">مقیاس بندی</string>
     <string name="iterations">تکرارها</string>
@@ -3406,9 +3322,6 @@
     <string name="grid_hexagonal">شش ضلعی</string>
     <string name="grid_octagonal">هشت ضلعی</string>
     <string name="grid_triangular">مثلثی</string>
-    <string name="fbm_ridged">لبه دار</string>
-    <string name="fbm_vl_noise">نویز VL</string>
-    <string name="fbm_sc_noise">نویز SC</string>
     <string name="recent">اخیر</string>
     <string name="no_recent_filters">هنوز فیلتری که اخیراً استفاده شده است وجود ندارد</string>
     <string name="search_keywords_texture_generation">مولد بافت برس خورده فلز سوزاننده سلولی شطرنجی مرمر پلاسما لحاف چوب آجر استتار ابر سلولی ترک پارچه شاخ و برگ لانه زنبوری گدازه یخ سحابی کاغذ زنگ زده شن دود سنگ زمین توپوگرافی آب موج</string>
@@ -3739,7 +3652,6 @@
     <string name="uuid_pattern_description">برای اطمینان از منحصر به فرد بودن نام فایل، یک شناسه منحصر به فرد جهانی (UUID) تصادفی ایجاد می کند.</string>
     <string name="rename_cannot_undone">تغییر نام فایل ها قابل بازگشت نیست. قبل از ادامه از صحت نام های جدید مطمئن شوید.</string>
     <string name="confirm_rename_title">تغییر نام را تأیید کنید</string>
-    <string name="markup_layers_side_menu_settings">تنظیمات منوی کناری</string>
     <string name="markup_layers_side_menu_scale">مقیاس منو</string>
     <string name="markup_layers_side_menu_alpha">منوی آلفا</string>
     <string name="auto_white_balance">تراز سفیدی خودکار</string>
@@ -3999,10 +3911,8 @@
     <string name="duplicate_keep_oldest">قدیمی ترین</string>
     <string name="duplicate_keep_first_selected">ابتدا انتخاب شد</string>
     <string name="keep">نگه دارید</string>
-    <string name="texture_category_nature">طبیعت</string>
     <string name="texture_category_materials">مواد</string>
     <string name="texture_category_space">فضا</string>
-    <string name="texture_category_patterns">الگوها</string>
     <string name="texture_category_abstract">انتزاعی</string>
     <string name="texture_category_ornaments">نقوش تزئینی</string>
     <string name="texture_category_botany">گیاه‌شناسی</string>
@@ -4053,7 +3963,6 @@
     <string name="storage_is_read_only">این مکان ذخیره فقط خواندنی است. مکان دیگری را انتخاب کنید و دوباره امتحان کنید</string>
     <string name="file_is_too_large">فایل برای این مکان ذخیره سازی یا عملیات بسیار بزرگ است</string>
     <string name="file_io_error">فایل قابل خواندن یا نوشتن نیست. فضای ذخیره‌سازی را دوباره وصل کنید و دوباره امتحان کنید</string>
-    <string name="results_preview">پیش نمایش نتایج</string>
     <string name="raw_development">توسعه RAW</string>
     <string name="raw_output_color_space">فضای رنگ خروجی</string>
     <string name="raw_highlight_recovery">بازیابی را برجسته کنید</string>
@@ -4610,7 +4519,6 @@
     <string name="model_aesfa_style_transfer">یک مدل انتقال سبک آگاه از ویژگی‌های زیبایی‌شناختی که ضربه‌های قلم مو، بافت‌ها، رنگ‌ها و ویژگی‌های فضایی را از تصویر مرجع می‌گیرد.</string>
     <string name="model_vgg19_optimization_style_transfer">یک مدل انتقال سبک عصبی مبتنی بر بهینه‌سازی که از ویژگی‌های VGG19 و ماتریس‌های Gram برای بازسازی رنگ‌ها، بافت‌ها و قلم‌موهای تصویر مرجع استفاده می‌کند.</string>
     <string name="built_in_export_profiles">پروفایل های داخلی</string>
-    <string name="custom_export_profiles">پروفایل های سفارشی</string>
     <string name="export_profile_web_optimized">بهینه سازی وب</string>
     <string name="export_profile_web_thumbnail">تصویر کوچک وب</string>
     <string name="export_profile_instagram_square">پست مربعی اینستاگرام</string>
@@ -4785,7 +4693,6 @@
     <string name="gmic_param_metal">فلز</string>
     <string name="gmic_param_minimum_brightness">حداقل روشنایی</string>
     <string name="gmic_param_minimum_red_blue_ratio_in_the_fringe">حداقل نسبت قرمز: آبی در حاشیه</string>
-    <string name="gmic_param_mixer">میکسر</string>
     <string name="gmic_param_mixer_mode">حالت میکسر</string>
     <string name="gmic_param_morph_radius">شعاع مورف</string>
     <string name="gmic_param_noon_for_midnight">ظهر برای نیمه شب</string>
@@ -5532,7 +5439,6 @@
     <string name="progressive_scaling">مقیاس بندی پیشرونده</string>
     <string name="procedural_dampening">مرطوب کردن</string>
     <string name="random_color_dispersion">پراکندگی رنگ تصادفی</string>
-    <string name="lama_model_link">دانلود مدل LaMa</string>
     <string name="only_lama_litert_model">فقط مدل‌های .tflite LaMa را می‌توان وارد کرد</string>
     <string name="delete_lama_model_sub">مدل LaMa حذف شود؟ بعداً می‌توانید دوباره آن را دانلود یا وارد کنید</string>
     <string name="crop_preset_summary">حاشیه: چپ %1$d%%، بالا %2$d%%، سمت راست %3$d%%، پایین %4$d%%</string>
@@ -5582,15 +5488,12 @@
     <string name="help_tip_gallery_search_step_2">اجازه دسترسی به عکس هایی که می خواهید جستجو کنید را بدهید. در اندروید 14 و جدیدتر، می‌توانید فقط به عکس‌های انتخابی اجازه دسترسی داشته باشید. برای یافتن عکس‌های بیشتر، به برنامه اجازه دسترسی به آنها را نیز بدهید.</string>
     <string name="help_tip_gallery_search_step_3">اولین راه اندازی حدود 227 مگابایت فایل را برای تشخیص محتویات عکس دانلود می کند. پس از آن، آماده سازی و جستجو در دستگاه شما بدون اینترنت کار می کند. عکس‌ها و درخواست‌های جستجوی شما به سرور ارسال نمی‌شوند.</string>
     <string name="help_tip_gallery_search_page_2_title">جستجو بر اساس نام یا توضیحات</string>
-    <string name="help_tip_gallery_search_page_2_description">جستجوی نام فایل همیشه کار می کند. با فعال بودن جستجوی عکس معنایی، همچنین می‌توانید آنچه را که می‌خواهید در همان قسمت پیدا کنید، توصیف کنید. منطبق با نام فایل ابتدا ظاهر می شود و سپس عکس هایی که به بهترین وجه با توضیحات شما مطابقت دارند ظاهر می شوند. هر عکس فقط یک بار ظاهر می شود.</string>
     <string name="help_tip_gallery_search_page_2_step_1">برای جستجوی محتویات عکس، از توضیح کوتاه و مشخصی مانند «گربه روی مبل» یا «ماشین قرمز در برف» استفاده کنید. جستجوی معنایی از بیش از 50 زبان از جمله انگلیسی و روسی پشتیبانی می کند. اگر نتایج آن چیزی نیست که انتظار داشتید، کلمات مختلف را امتحان کنید.</string>
     <string name="help_tip_gallery_search_page_2_step_2">جستجوی نام فایل حروف بزرگ را نادیده می گیرد و متن را در هر جایی از نام پیدا می کند. از IMG* برای نام هایی که با IMG شروع می شوند، یا *.jpg برای نام هایی که به .jpg ختم می شوند، استفاده کنید. یک پرس و جو با یک ستاره در ابتدا یا پایان فقط نام فایل ها را جستجو می کند.</string>
     <string name="help_tip_gallery_search_page_2_step_3">جستجو در آلبوم فعلی و دسته انتخاب شده به نظر می رسد. برای جستجوی همه عکس‌های موجود، همه را در ردیف آلبوم انتخاب کنید. جستجوی نام فایل حتی زمانی که فایل‌ها در حال بارگیری هستند یا عکس‌ها آماده می‌شوند، کار می‌کند. برای بازگشت به مرور، قسمت جستجو را پاک کنید.</string>
     <string name="help_tip_gallery_search_page_3_title">عکس ها را برای جستجوی معنایی آماده کنید</string>
     <string name="help_tip_gallery_search_page_3_description">این برنامه محتویات عکس را تجزیه و تحلیل می کند و داده ها را برای جستجوی معنایی و دسته بندی های خودکار در دستگاه شما ذخیره می کند. آماده شدن یک کتابخانه بزرگ ممکن است زمان ببرد. جستجو بر اساس محتوا با آماده شدن عکس ها در دسترس می شود. جستجوی نام فایل در کل کار می کند. داده های ذخیره شده بین راه اندازی برنامه نگهداری می شود.</string>
-    <string name="help_tip_gallery_search_page_3_step_1">تنظیمات جستجو را باز کنید تا پیشرفت آماده سازی و تعداد عکس های آماده شده را ببینید. هنگام دانلود، یک نشانگر پیشرفت جایگزین سوئیچ می شود. برای لغو روی آن ضربه بزنید. عکس ها و دانلودهای تکمیل شده نگهداری می شوند. برای ادامه راه‌اندازی، جستجوی عکس معنایی را دوباره روشن کنید.</string>
     <string name="help_tip_gallery_search_page_3_step_2">وقتی جستجوی عکس معنایی روشن است، عکس‌های جدید و تغییر یافته به‌طور خودکار در پس‌زمینه آماده می‌شوند. عکس های بدون تغییر از داده های جستجوی ذخیره شده استفاده می کنند. لازم نیست هر بار آماده سازی را به صورت دستی شروع کنید.</string>
-    <string name="help_tip_gallery_search_page_3_step_3">وقتی باتری یا فضای ذخیره‌سازی کم است، Android ممکن است آماده‌سازی را به تأخیر بیاندازد. اگر خطایی ظاهر شد، دسترسی به عکس و فضای خالی را بررسی کنید. اتصال به اینترنت نیز در حین بارگیری فایل ها مورد نیاز است. سپس دوباره سعی کنید ضربه بزنید؛ داده های عکس های از قبل آماده شده نگهداری می شود.</string>
     <string name="help_tip_gallery_search_page_4_title">دسته بندی های خودکار را مرور کنید</string>
     <string name="help_tip_gallery_search_page_4_description">گروه‌های جستجوی عکس معنایی عکس‌ها را بر اساس محتویاتشان در ۱۶ دسته داخلی آماده کردند: افراد، حیوانات، طبیعت، غذا، اسناد، عکس‌های صفحه، وسایل نقلیه، سفر، معماری، هنر، ورزش، رویدادها، شب، ساحل، کوه‌ها و غروب خورشید. دسته‌ها ممکن است اشتباه کنند یا برخی عکس‌ها را از دست بدهند.</string>
     <string name="help_tip_gallery_search_page_4_step_1">دسته‌ها در زیر آلبوم‌ها، در کنار نماد مغز ظاهر می‌شوند و در حین جستجو قابل مشاهده هستند. دسته بندی های داخلی زمانی نشان داده می شوند که در آلبوم فعلی مطابقت داشته باشند یا انتخاب شوند. دسته های خود شما حتی بدون مطابقت قابل مشاهده باقی می مانند. تعداد عکس‌ها را در دسته و آلبوم فعلی، صرف‌نظر از عبارت جستجوی شما، نشان می‌دهد.</string>
@@ -5688,9 +5591,7 @@
     <string name="gallery_search_download_hint">جستجوی محتویات عکس به یک بارگیری در حدود 227 مگابایت نیاز دارد.</string>
     <string name="gallery_search_description">عکس ها را بر اساس آنچه در آنها است پیدا کنید و دسته بندی های خودکار را مرور کنید. جستجوی نام فایل همیشه کار می کند.</string>
     <string name="gallery_search_hint">نام فایل یا توضیحات</string>
-    <string name="gallery_search_downloading">دانلود فایل برای تجزیه و تحلیل عکس…</string>
     <string name="gallery_search_indexing">در حال آماده سازی عکس ها: %1$d از %2$d</string>
-    <string name="gallery_search_indexed">عکس های آماده شده: %1$d</string>
     <string name="gallery_search_searching">جستجوی محتوای عکس…</string>
     <string name="gallery_search_clear">حذف داده های جستجو</string>
     <string name="gallery_search_clear_description">جستجوی عکس معنایی خاموش شود و فایل‌های دانلود شده و داده‌های جستجوی ذخیره شده آن حذف شود؟ عکس‌ها، دسته‌ها و تنظیمات آستانه شما حفظ خواهند شد. جستجوی نام فایل همچنان کار خواهد کرد.</string>
@@ -5725,7 +5626,6 @@
     <string name="gallery_people_threshold_description">اگر گروهی دارای افراد مختلف است، این مقدار را افزایش دهید. اگر یک نفر به چند گروه تقسیم شد، آن را کاهش دهید. وقتی ذخیره می کنید تغییرات اعمال می شود.</string>
     <string name="gallery_people_cover">چهره ها در گروه</string>
     <string name="gallery_people_cover_description">برای انتخاب جلد روی یک چهره ضربه بزنید. حذف چهره هایی که متعلق به شخص دیگری است. عکس ها نگهداری می شوند</string>
-    <string name="gallery_people_exclude">حذف از گروه</string>
     <string name="gallery_people_merge">ادغام</string>
     <string name="gallery_people_hide">مخفی کردن گروه</string>
     <string name="gallery_people_hide_description">این گروه را از لیست اصلی پنهان کنید. عکس ها نگهداری می شوند.</string>
@@ -6134,7 +6034,6 @@
     <string name="assistant_model_not_installed">مدل نصب نشده</string>
     <string name="assistant_stop">توقف کنید</string>
     <string name="assistant_regenerate">بازسازی کنید</string>
-    <string name="assistant_cancelled">لغو شد</string>
     <string name="assistant_send">ارسال کنید</string>
     <string name="assistant_model_unavailable">مدل در این دستگاه در دسترس نیست</string>
     <string name="assistant_generation_error">نتوانست پاسخی ایجاد کند</string>
@@ -8141,10 +8040,6 @@
     <string name="assistant_gallery_no_search">قبل از محدود کردن عکس یا درخواست نتایج بیشتر، جستجوی عکس را شروع کنید.</string>
     <string name="assistant_gallery_parse_error">لطفاً مشخص کنید چه عکس‌هایی را باید پیدا کنید: محتوا را توصیف کنید، افراد را نام ببرید، تاریخ‌ها، یک آلبوم یا یک نام فایل. من همچنین می توانم در مورد ابزارها و تنظیمات ImageToolbox کمک کنم.</string>
     <string name="assistant_gallery_open">گالری را باز کنید</string>
-    <string name="assistant_gallery_invalid_date">لطفاً تاریخ یا محدوده را مشخص کنید، برای مثال «ژوئیه 2026» یا «2026-07-01 تا 2026-07-31». بررسی کنید که تاریخ ها وجود داشته باشند و محدوده پس از شروع به پایان برسد.</string>
-    <string name="assistant_gallery_missing_literal">بعد از نام فیلتر یک آلبوم یا نام فایل را مشخص کنید. نام های حاوی فاصله را در گیومه قرار دهید.</string>
-    <string name="assistant_gallery_unsupported_condition">این جستجو از محتوای قابل مشاهده، افراد با نام، تاریخ ها، یک آلبوم و نام فایل پشتیبانی می کند. موارد استثنا، متن دقیق یا تطبیق GPS، فرمت‌های فایل متعدد و تعداد نتایج درخواستی هنوز پشتیبانی نمی‌شوند. لطفا این شرایط را تنظیم کنید.</string>
-    <string name="assistant_gallery_ambiguous_name">چند نفر نامبرده با این عبارت مطابقت دارند. لطفا از نام کامل نشان داده شده در گالری استفاده کنید.</string>
     <string name="assistant_gallery_closest">هیچ تطابق دقیقی وجود ندارد. در اینجا نزدیکترین عکس های موجود است. فیلترهای افراد، تاریخ، آلبوم و نام فایل شما همچنان اعمال می شوند.</string>
     <string name="short_side">سمت کوتاه</string>
     <string name="long_side">لانگ ساید</string>
@@ -9926,7 +9821,6 @@
     <string name="texture_quarter_turns">یک چهارم نوبت</string>
     <string name="replace_exif">EXIF را جایگزین کنید</string>
     <string name="exif_camera_profile">پروفایل دوربین</string>
-    <string name="exif_profile_smartphone">گوشی هوشمند</string>
     <string name="exif_profile_dslr">DSLR</string>
     <string name="exif_profile_mirrorless">بدون آینه</string>
     <string name="exif_profile_compact">دوربین کامپکت</string>
@@ -10051,7 +9945,6 @@
     <string name="copy_palette_hex_sub">همه رنگ ها را در کلیپ بورد، یک کد HEX در هر خط کپی کنید</string>
     <string name="select_text">متن را انتخاب کنید</string>
     <string name="select_text_sub">متن را مستقیماً از تصویر کپی کنید</string>
-    <string name="markup_reset_text_box">بازنشانی اندازه جعبه متن</string>
     <string name="default_paint_alpha">رنگ پیش فرض آلفا</string>
     <string name="text_spacing">فاصله متن</string>
     <string name="line_spacing">فاصله خطوط</string>
@@ -10720,8 +10613,6 @@
     <string name="video_filter_field">فیلدی که حفظ می‌شود</string>
     <string name="video_filter_top_field">بالا</string>
     <string name="video_filter_bottom_field">پایین</string>
-    <string name="video_filter_focus">ناحیهٔ واضح</string>
-    <string name="video_filter_fps">فریم در ثانیه</string>
     <string name="video_filter_selection">اعمال روی بازهٔ زمانی</string>
     <string name="video_filter_edit_interval">دستگیره ها را روی تایم لاین بکشید</string>
     <string name="video_filter_teal_orange">سبزآبی و نارنجی</string>
@@ -10742,7 +10633,6 @@
     <string name="video_filter_help_motion_difference">تغییرات بین فریم های مجاور را نشان می دهد. مناطق ثابت سیاه می شوند.</string>
     <string name="video_filter_help_strobe">فریم ها را با نرخ انتخابی بدون تغییر مدت زمان ویدیو یا صدا نگه می دارد.</string>
     <string name="video_filter_help_scanlines">خطوط افقی متحرک مانند صفحه نمایش CRT را اضافه می کند. فاصله و شدت را تنظیم کنید.</string>
-    <string name="video_filter_help_cube_lut">یک فایل ‎.cube یا یک LUT نصب‌شده را انتخاب کنید. شدت جلوه تعیین می‌کند رنگ‌بندی جدید تا چه حد با رنگ‌های ویدیو ترکیب شود.</string>
     <string name="video_silence_none">هیچ سکوتی با این تنظیمات پیدا نشد</string>
     <string name="video_silence_all">سطح صدای کل ترک کمتر از آستانه است. برای حفظ بخشی از صدا، آستانه را پایین بیاورید.</string>
     <string name="video_silence_result">سکوت برای حذف: %1$s\nطول ویدیو پس از برش: %2$s</string>

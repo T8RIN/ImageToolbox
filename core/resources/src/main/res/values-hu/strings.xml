@@ -38,7 +38,6 @@
     <string name="temperature">Hőmérséklet</string>
     <string name="surface">Felszín</string>
     <string name="blur">Elmosás</string>
-    <string name="content_scale">Tartalom méretezés</string>
     <string name="gaussian_blur">Gaussian Elmosás</string>
     <string name="original">Eredeti</string>
     <string name="flexible_description">Átméretezi a képeket úgy, hogy a hosszabbik oldaluk megfeleljen a megadott magasságnak vagy szélességnek. Minden méretbeli számítás a mentés után történik. A képek képaránya megmarad.</string>
@@ -95,7 +94,6 @@
     <string name="image">Kép</string>
     <string name="prefix">Előtag</string>
     <string name="presets">Előbeállítások</string>
-    <string name="options_arrangement">Opciók elrendezése</string>
     <string name="tint">Tinta</string>
     <string name="filters">Szűrők</string>
     <string name="end">Vége</string>
@@ -134,7 +132,6 @@
     <string name="issue_tracker_sub">Hibajelentés és funkciókérés itt jelenthető</string>
     <string name="allow_image_monet_sub">Ha engedélyezett, képszerkesztéskor az app színei követik a kép színeit</string>
     <string name="permission_sub">Az app működéséhez és képek szerkesztéséhez engedély kell a Tárhely eléréséhez. kérjük adja meg az engedélyt a következő ablakban.</string>
-    <string name="filename_not_work_with_photopicker">Az eredeti fájlnév nem adható hozzá, ha a képet képválasztóból választott képet</string>
     <string name="color_filter">Színszűrő</string>
     <string name="by_bytes_resize">Átméretezés Súly alapján</string>
     <string name="clear_exif_sub">A kép minden EXIF adata törölve lesz. Ez nem visszafordítható!</string>
@@ -155,7 +152,6 @@
     <string name="width">Szélesség %1$s</string>
     <string name="emoji_sub">Válassza ki, mely hangulatjel jelenjen meg a főképernyőn</string>
     <string name="cancel">Mégsem</string>
-    <string name="extension">Fájlkiterjesztés</string>
     <string name="no_updates">Nem található frissítés</string>
     <string name="stay">Marad</string>
     <string name="shadows">Árnyékok</string>
@@ -190,12 +186,10 @@
     <string name="allow_image_monet">Kép monet engedélyezése</string>
     <string name="add_file_size">Fájlméret megadása</string>
     <string name="grant_permission_manual">A működéshez szükség van erre az engedélyre. kérjük, adja meg manuálisan</string>
-    <string name="exception">Kivétel</string>
     <string name="max_bytes">Maximum méret KB-ban</string>
     <string name="explicit_description">Átméretezi a képeket a megadott magasságra és szélességre. A képek képaránya megváltozhat.</string>
     <string name="no_exif">Nem található EXIF adat</string>
     <string name="night_mode">Éjszakai mód</string>
-    <string name="image_too_large_preview">A kép túl nagy az előnézethez, a mentést így is megkisérlem</string>
     <string name="load_image_from_net_sub">Töltsön be képet az internetről, és szerkessze, nagyítsa, és mentse el ha akarja.</string>
     <string name="system">Rendszer</string>
     <string name="brightness">Fényesség</string>
@@ -221,7 +215,6 @@
     <string name="add_original_filename_sub">Ha engedélyezett, hozzáadja az eredeti fájlnevet a kész kép fájlnevéhez</string>
     <string name="compare_sub">Két kép összevetése</string>
     <string name="pick_accent_color">Az app témája a választott színen fog alapulni</string>
-    <string name="original_filename">EredetiFájlnév</string>
     <string name="haze">köd</string>
     <string name="enhanced_glitch">Továbbfejlesztett Glitch</string>
     <string name="channel_shift_x">Csatornaváltás X</string>
@@ -246,7 +239,6 @@
     <string name="emoji_as_color_scheme">Emoji színsémaként</string>
     <string name="refractive_index">Törésmutató</string>
     <string name="glass_sphere_refraction">Üveggömb fénytörés</string>
-    <string name="color_matrix">Színes mátrix</string>
     <string name="opacity">Átlátszatlanság</string>
     <string name="limits_resize">Átméretezés Korlátok alapján</string>
     <string name="limits_resize_sub">A képek átméretezése a megadott magasságra és szélességre a képarány megtartása mellett</string>
@@ -287,7 +279,6 @@
     <string name="auto_cache_clearing">Automatikus gyorsítótár törlése</string>
     <string name="create">Teremt</string>
     <string name="tools">Eszközök</string>
-    <string name="group_options_by_type_sub">A főképernyőn megjelenő lehetőségeket típusuk szerint csoportosítja az egyéni listaelrendezés helyett</string>
     <string name="cannot_change_arrangement_while_options_grouping_enabled">Az elrendezés nem módosítható, ha az opciók csoportosítása engedélyezett</string>
     <string name="secondary_customization">Másodlagos testreszabás</string>
     <string name="screenshot">Képernyőkép</string>
@@ -322,14 +313,11 @@
     <string name="pipette">Pipetta</string>
     <string name="draw_mode">Rajz mód</string>
     <string name="create_issue">Probléma létrehozása</string>
-    <string name="something_went_wrong_emphasis">Hoppá… Hiba történt. Írhat nekem az alábbi lehetőségek segítségével, és megpróbálok megoldást találni</string>
     <string name="resize_and_convert">Átméretezés és Konvertálás</string>
     <string name="crashlytics_sub">Ez lehetővé teszi az alkalmazás számára, hogy automatikusan gyűjtsön hibajelentéseket</string>
     <string name="image_exif_warning">Jelenleg a %1$s formátum csak az EXIF-metaadatok olvasását teszi lehetővé Androidon. Mentéskor a kimeneti képnek egyáltalán nem lesznek metaadatai.</string>
     <string name="saving_almost_complete">A mentés majdnem kész. A mostani lemondáshoz ismét mentésre lesz szükség.</string>
     <string name="updates">Frissítések</string>
-    <string name="draw_arrows">Nyilak rajzolása</string>
-    <string name="draw_arrows_sub">Ha engedélyezve van, a rajzi útvonal mutató nyílként jelenik meg</string>
     <string name="brush_softness">Ecset puhaság</string>
     <string name="crop_description">A képek középen a megadott méretre lesznek levágva. Ha a kép kisebb a megadott méreteknél, a vászon a megadott háttérszínnel bővül.</string>
     <string name="donation">Adomány</string>
@@ -399,7 +387,6 @@
     <string name="buttons_shadow_sub">Árnyék rajzolása gombok mögé</string>
     <string name="app_bars_shadow">Alkalmazássávok</string>
     <string name="app_bars_shadow_sub">Árnyék rajzolása alkalmazásrácsok mögé</string>
-    <string name="value_in_range">Érték a(z) %1$s–%2$s tartományban</string>
     <string name="auto_rotate_limits">Automata forgatás</string>
     <string name="auto_rotate_limits_sub">Lehetővé teszi a határdoboz alkalmazását a képtájoláshoz</string>
     <string name="draw_path_mode">Útvonal rajzolása mód</string>
@@ -449,7 +436,6 @@
     <string name="left_to_right_dithering">Balról jobbra Dithering</string>
     <string name="random_dithering">Véletlenszerű dithering</string>
     <string name="simple_threshold_dithering">Egyszerű küszöb-dithering</string>
-    <string name="b_spline_sub">A darabonként definiált bikubikus polinom függvényeket használja a görbe vagy felület zökkenőmentes interpolálásához és közelítéséhez, rugalmas és folytonos alakábrázoláshoz</string>
     <string name="noise">Zaj</string>
     <string name="pixel_sort">Pixel rendezés</string>
     <string name="corruption_shift_x">Korrupciós műszak X</string>
@@ -496,7 +482,6 @@
     <string name="explicit">Kifejezett</string>
     <string name="crop_sub">Vágja le a képet bármilyen határig</string>
     <string name="email">Email</string>
-    <string name="sequence_num">szekvenciaNum</string>
     <string name="fit">Elfér</string>
     <string name="exposure">Kitettség</string>
     <string name="laplacian">laplaci</string>
@@ -523,7 +508,6 @@
     <string name="cache">Gyorsítótár</string>
     <string name="cache_size">Gyorsítótár mérete</string>
     <string name="found_s">Talált: %1$s</string>
-    <string name="group_options_by_type">Csoportosítsa a lehetőségeket típus szerint</string>
     <string name="edit_screenshot">Képernyőkép szerkesztése</string>
     <string name="presets_sub" formatted="false">Ha a 125-ös beállítást választotta, a kép az eredeti kép 125%-os méretében lesz mentve. Ha az 50-es beállítást választja, akkor a kép 50%-os méretben lesz mentve.</string>
     <string name="presets_sub_bytes" formatted="false">A beállítás itt határozza meg a kimeneti fájl %-át, azaz ha az 50-es beállítást választja az 5 MB-os képen, akkor a mentés után 2,5 MB-os képet kap.</string>
@@ -558,7 +542,6 @@
     <string name="wait">Várjon</string>
     <string name="allow_betas">Béták engedélyezése</string>
     <string name="allow_betas_sub">A frissítések ellenőrzése az alkalmazás bétaverzióit is magában foglalja, ha engedélyezve van</string>
-    <string name="image_orientation">Képtájolás</string>
     <string name="pixelation">Pixeláció</string>
     <string name="enhanced_pixelation">Továbbfejlesztett pixelezés</string>
     <string name="stroke_pixelation">Stroke Pixelation</string>
@@ -697,7 +680,6 @@
     <string name="hermite_sub">Matematikai interpolációs technika, amely a görbeszakaszok végpontjain lévő értékeket és deriváltokat használja sima és folyamatos görbe létrehozásához</string>
     <string name="lanczos_sub">Újramintavételezési módszer, amely fenntartja a kiváló minőségű interpolációt súlyozott sinc függvény alkalmazásával a pixelértékekre</string>
     <string name="mitchell_sub">Újramintavételezési módszer, amely állítható paraméterekkel rendelkező konvolúciós szűrőt használ az élesség és az élsimítás közötti egyensúly eléréséhez a méretezett képen</string>
-    <string name="spline_sub">A darabonként definiált polinom függvényeket használja a görbe vagy felület zökkenőmentes interpolálásához és közelítéséhez, rugalmas és folytonos alakábrázolást biztosítva</string>
     <string name="only_clip">Csak klip</string>
     <string name="icon_shape_sub">Hozzáad egy kiválasztott alakzatú tárolót az ikonok alá</string>
     <string name="brightness_enforcement">Fényerő Kényszerítése</string>
@@ -745,10 +727,7 @@
     <string name="use_size_of_first_frame_sub">Cserélje ki a megadott méretet az első keret méretére</string>
     <string name="repeat_count">Ismételje meg a Számlálást</string>
     <string name="frame_delay">Képkocka késleltetés</string>
-    <string name="millis">millis</string>
     <string name="fps">FPS</string>
-    <string name="use_lasso">Használd a Lassót</string>
-    <string name="use_lasso_sub">A Lasso-t használja, mint a rajz módban a törléshez</string>
     <string name="original_image_preview_alpha">Eredeti kép előnézete Alpha</string>
     <string name="random_emojis_sub">Az alkalmazás sávjának hangulatjele véletlenszerűen fog változni</string>
     <string name="random_emojis">Véletlenszerű Hangulatjelek</string>
@@ -767,12 +746,10 @@
     <string name="no_data">Nincs adat</string>
     <string name="download_description">A Tesseract OCR megfelelő működéséhez további edzésadatokat (%1$s) kell letölteni eszközére. \nSzeretne letölteni %2$s adatokat?</string>
     <string name="download">Letöltés</string>
-    <string name="no_connection">Nincs kapcsolat, ellenőrizze, és próbálja újra a vonatmodellek letöltéséhez</string>
     <string name="downloaded_languages">Letöltött nyelvek</string>
     <string name="available_languages">Elérhető nyelvek</string>
     <string name="segmentation_mode">Szegmentációs mód</string>
     <string name="restore_background_sub">Az ecset törlés helyett a hátteret állítja vissza</string>
-    <string name="use_pixel_switch">Használja a Pixel Switchet</string>
     <string name="use_pixel_switch_sub">Google Pixel-szerű kapcsolót használ</string>
     <string name="slide">Csúszik</string>
     <string name="side_by_side">Egymás mellett</string>
@@ -783,7 +760,6 @@
     <string name="allow_multiple_languages">Több nyelv engedélyezése</string>
     <string name="favorite">Kedvenc</string>
     <string name="no_favorite_filters">Még nincsenek kedvenc szűrők hozzáadva</string>
-    <string name="b_spline">B Spline</string>
     <string name="native_stack_blur">Natív Stack Blur</string>
     <string name="tilt_shift">Tilt Shift</string>
     <string name="confetti">Konfetti</string>
@@ -811,8 +787,6 @@
     <string name="motion_blur">Elmosódás</string>
     <string name="apng_type_to_image_sub">APNG-fájl konvertálása képek kötegévé</string>
     <string name="apng_type_to_apng">Képek APNG-be</string>
-    <string name="zip">Postai irányítószám</string>
-    <string name="zip_sub">Zip fájl létrehozása adott fájlokból vagy képekből</string>
     <string name="drag_handle_width">Húzza Fogantyú Szélesség</string>
     <string name="try_again">Újrapróbálkozás</string>
     <string name="switch_type">Kapcsolótípus</string>
@@ -823,7 +797,6 @@
     <string name="rain">Eső</string>
     <string name="jxl_type_to_jpeg">JXL → JPEG</string>
     <string name="jpeg_type_to_jxl">JPEG → JXL</string>
-    <string name="lanczos_bessel_sub">Átmintavételezési módszer, amely magas minőségű interpolációt biztosít a pixelértékekre alkalmazott Bessel (jinc) függvénnyel</string>
     <string name="gif_type_to_jxl">GIF → JXL</string>
     <string name="apng_type_to_jxl">APNG → JXL</string>
     <string name="jxl_type_to_images">JXL → Képek</string>
@@ -836,8 +809,6 @@
     <string name="lossy_compression_sub">Veszteséges tömörítést használ a fájl méretének csökkentésére veszteségmentes helyett</string>
     <string name="compression_type">Tömörítési típus</string>
     <string name="sorting">Rendezés</string>
-    <string name="sort_by_date">Dátum</string>
-    <string name="sort_by_date_reversed">Dátum (fordított)</string>
     <string name="sort_by_name">Név</string>
     <string name="sort_by_name_reversed">Név (fordított)</string>
     <string name="channels_configuration">Csatornabeállítások</string>
@@ -886,7 +857,6 @@
     <string name="jpeg_type_to_jxl_sub">Végezzen veszteségmentes átkódolást JPEG-ről JXL-re</string>
     <string name="fast_gaussian_blur_2d">Gyors 2D Gauss-elmosás</string>
     <string name="fast_gaussian_blur_3d">Gyors 3D Gauss-elmosás</string>
-    <string name="lanczos_bessel">Lanczos Bessel</string>
     <string name="reset_properties_sub">Minden tulajdonság vissza lesz állítva az alapértelmezett értékre. Figyelem, ez a művelet nem vonható vissza</string>
     <string name="svg_warning">Ennek az eszköznek a használata nagy képek nyomkövetésére lekicsinyítés nélkül nem ajánlott, mert összeomláshoz vezethet és megnövelheti a feldolgozási időt</string>
     <string name="skip_file_picking">Fájlválasztás kihagyása</string>
@@ -904,8 +874,6 @@
     <string name="legacy">Örökölt</string>
     <string name="lstm_network">LSTM hálózat</string>
     <string name="legacy_and_lstm">Örökölt &amp; LSTM</string>
-    <string name="convert">Átalakítás</string>
-    <string name="convert_sub">Képkötegek átalakítása adott formátumra</string>
     <string name="add_new_folder">Új Mappa Létrehozása</string>
     <string name="tag_bits_per_sample">Bitek Mintánként</string>
     <string name="tag_compression">Tömörítés</string>
@@ -1073,7 +1041,6 @@
     <string name="draw_regular_star">Rajzolj szabályos csillagot</string>
     <string name="draw_regular_star_sub">Rajzolj csillagot, amely szabályos lesz a szabad forma helyett</string>
     <string name="antialias">Antialias</string>
-    <string name="antialias_sub">Lehetővé teszi az élsimítást az éles szélek elkerülése érdekében</string>
     <string name="open_edit_instead_of_preview">Nyissa meg a Szerkesztést az előnézet helyett</string>
     <string name="open_edit_instead_of_preview_sub">Ha az ImageToolboxban kiválasztja a megnyitandó képet (előnézetet), a szerkesztési kijelölési lap megnyílik az előnézet helyett</string>
     <string name="document_scanner">Dokumentum szkenner</string>
@@ -1088,7 +1055,6 @@
     <string name="enter_percentage">Írja be a százalékot</string>
     <string name="allow_enter_by_text_field">Engedélyezze a bevitelt szöveges mezőben</string>
     <string name="allow_enter_by_text_field_sub">Engedélyezi a szövegmezőt az előre beállított értékek kijelölése mögött, hogy azokat menet közben beírja</string>
-    <string name="scale_color_space">Skála színtér</string>
     <string name="linear">Lineáris</string>
     <string name="equalize_histogram_pixelation">Hisztogram pixeláció kiegyenlítése</string>
     <string name="grid_size_x">Rács mérete X</string>
@@ -1106,7 +1072,6 @@
     <string name="no_template_filters">Nincsenek sablonszűrők hozzáadva</string>
     <string name="create_new">Új létrehozása</string>
     <string name="scanned_qr_code_isnt_filter_template">A beolvasott QR-kód nem érvényes szűrősablon</string>
-    <string name="scan_qr_code">QR-kód beolvasása</string>
     <string name="opened_file_have_no_filter_template">A kiválasztott fájlban nincsenek szűrősablon adatok</string>
     <string name="create_template">Sablon létrehozása</string>
     <string name="template_name">Sablon neve</string>
@@ -1121,7 +1086,6 @@
     <string name="added_filter_template">Szűrősablon hozzáadva a következő névvel: \"%1$s\" (%2$s)</string>
     <string name="filter_preview">Szűrő előnézete</string>
     <string name="qr_code">QR és vonalkód</string>
-    <string name="qr_code_sub">Olvassa be a QR-kódot, és szerezze be a tartalmát, vagy illessze be a karakterláncot új kód létrehozásához</string>
     <string name="code_content">Kódtartalom</string>
     <string name="scan_qr_code_to_replace_content">Olvasson be bármilyen vonalkódot a mező tartalmának lecseréléséhez, vagy írjon be valamit, hogy új vonalkódot generáljon a kiválasztott típussal</string>
     <string name="qr_description">QR leírás</string>
@@ -1256,7 +1220,6 @@
     <string name="fit_to_bounds">Fit to Bounds</string>
     <string name="fit_to_bounds_sub">Kombinálja a kivágás átméretezési módot ezzel a paraméterrel a kívánt viselkedés eléréséhez (Körbevágás/Igazítás a képarányhoz)</string>
     <string name="languages_imported">A nyelvek importálása sikeres volt</string>
-    <string name="backup_ocr_models">Tartalék OCR modellek</string>
     <string name="import_word">Importálás</string>
     <string name="export">Export</string>
     <string name="position">Pozíció</string>
@@ -1276,7 +1239,6 @@
     <string name="hdr">HDR</string>
     <string name="gotham">Gotham</string>
     <string name="simple_sketch">Egyszerű vázlat</string>
-    <string name="soft_glow">Lágy Glow</string>
     <string name="color_poster">Színes poszter</string>
     <string name="tri_tone">Tri Tone</string>
     <string name="third_color">Harmadik szín</string>
@@ -1383,7 +1345,6 @@
     <string name="noise_generation_sub">Különféle zajokat generál, mint például a Perlin vagy más típusú</string>
     <string name="frequency">Frekvencia</string>
     <string name="noise_type">Zajtípus</string>
-    <string name="rotation_type">Forgatás típusa</string>
     <string name="fractal_type">Fraktál típus</string>
     <string name="octaves">Oktávok</string>
     <string name="lacunarity">Lacunarity</string>
@@ -1467,8 +1428,6 @@
     <string name="grant_camera_permission_to_capture_image">Adja meg a kamera engedélyét a beállításokban a kép rögzítéséhez</string>
     <string name="layout">Elrendezés</string>
     <string name="main_screen_title">Főképernyő címe</string>
-    <string name="constant_rate_factor">Állandó rátafaktor (CRF)</string>
-    <string name="crf_sub">A %1$s érték lassú tömörítést jelent, ami viszonylag kis fájlméretet eredményez. A %2$s gyorsabb tömörítést jelent, ami nagy fájlt eredményez.</string>
     <string name="lut_library">Lut Könyvtár</string>
     <string name="lut_library_sub">Töltse le a LUT-gyűjteményt, amelyet a letöltés után alkalmazhat</string>
     <string name="lut_library_update_sub">Frissítse a LUT-ok gyűjteményét (csak az újak kerülnek sorba), amelyeket a letöltés után alkalmazhat</string>
@@ -1507,7 +1466,6 @@
     <string name="settings_group_visibility_visible">A \"%1$s\" beállításcsoport alapértelmezés szerint ki lesz bontva</string>
     <string name="base_64_tools">Base64 eszközök</string>
     <string name="base_64_tools_sub">Dekódolja a Base64 karakterláncot képpé, vagy kódolja a képet Base64 formátumba</string>
-    <string name="base_64">Base64</string>
     <string name="not_a_valid_base_64">A megadott érték nem érvényes Base64 karakterlánc</string>
     <string name="copy_not_a_valid_base_64">Üres vagy érvénytelen Base64 karakterlánc nem másolható</string>
     <string name="paste_base_64">Beillesztés Base64</string>
@@ -1515,8 +1473,6 @@
     <string name="base_64_tips">Töltse be a képet a Base64 karakterlánc másolásához vagy mentéséhez. Ha megvan maga a karakterlánc, beillesztheti a fenti képhez</string>
     <string name="save_base_64">Base64 mentése</string>
     <string name="share_base_64">Share Base64</string>
-    <string name="options">Opciók</string>
-    <string name="actions">Akciók</string>
     <string name="import_base_64">Import Base64</string>
     <string name="base_64_actions">Base64 műveletek</string>
     <string name="add_outline">Vázlat hozzáadása</string>
@@ -1545,8 +1501,6 @@
     <string name="mesh_gradients">Mesh színátmenetek</string>
     <string name="collection_mesh_gradients_sub">Tekintse meg a Mesh Gradients online gyűjteményét</string>
     <string name="wrong_font">Csak TTF és OTF betűtípusok importálhatók</string>
-    <string name="import_font">Betűtípus importálása (TTF/OTF)</string>
-    <string name="export_fonts">Betűtípusok exportálása</string>
     <string name="imported_fonts">Importált betűtípusok</string>
     <string name="error_while_saving">Hiba történt a mentési kísérlet során, próbálja meg megváltoztatni a kimeneti mappát</string>
     <string name="filename_is_not_set">A fájlnév nincs beállítva</string>
@@ -1583,8 +1537,6 @@
     <string name="gradient_maker_type_image_mesh_sub">Háló gradiens létrehozása adott képek tetején</string>
     <string name="points_customization">Pontok testreszabása</string>
     <string name="grid_size">Rács mérete</string>
-    <string name="resolution_x">X. határozat</string>
-    <string name="resolution_y">Y. határozat</string>
     <string name="resolution">Felbontás</string>
     <string name="pixel_by_pixel">Pixel by Pixel</string>
     <string name="highlight_color">Jelölje ki a Színt</string>
@@ -1592,8 +1544,6 @@
     <string name="scan_barcode">Vonalkód beolvasása</string>
     <string name="height_ratio">Magasság aránya</string>
     <string name="barcode_type">Vonalkód típusa</string>
-    <string name="enforce_bw">B/W érvényesítése</string>
-    <string name="enforce_bw_sub">A vonalkód kép teljesen fekete-fehér lesz, és nem színezi az alkalmazás témája</string>
     <string name="barcodes_sub">Szkenneljen be bármilyen vonalkódot (QR, EAN, AZTEC stb.), és szerezze be a tartalmát, vagy illessze be a szöveget új létrehozásához</string>
     <string name="no_barcode_found">Nem található vonalkód</string>
     <string name="generated_barcode_will_be_here">A generált vonalkód itt lesz</string>
@@ -1723,8 +1673,6 @@
     <string name="target_lens_profile">A céllencse profilfájlja JSON formátumban</string>
     <string name="download_ready_lens_profiles">Töltse le a kész lencseprofilokat</string>
     <string name="part_percents">Rész százalékok</string>
-    <string name="export_as_json">Exportálás JSON-ként</string>
-    <string name="export_as_json_sub">Karakterlánc másolása palettaadatokkal JSON-ábrázolásként</string>
     <string name="seam_carving">Varrás faragás</string>
     <string name="home_screen">Kezdőképernyő</string>
     <string name="lock_screen">Képernyőzár</string>
@@ -1745,7 +1693,6 @@
     <string name="processing_screenshot">Képernyőkép feldolgozása</string>
     <string name="screenshot_not_captured_try_again">A képernyőkép nem készült, próbálkozzon újra</string>
     <string name="skipped_saving">A mentés kimaradt</string>
-    <string name="skipped_saving_multiple">%1$s fájl kimaradt</string>
     <string name="allow_skip_if_larger">Engedélyezze az átugrást, ha nagyobb</string>
     <string name="allow_skip_if_larger_sub">Egyes eszközök kihagyhatják a képek mentését, ha az eredményül kapott fájlméret nagyobb, mint az eredeti</string>
     <string name="qr_type_calendar_event">Eseménynaptár</string>
@@ -1797,7 +1744,6 @@
     <string name="add_address">Adjon hozzá címet</string>
     <string name="website">Weboldal</string>
     <string name="add_website">Webhely hozzáadása</string>
-    <string name="formatted_name">Formázott név</string>
     <string name="qr_code_top_image">Ezt a képet a vonalkód fölé helyezzük el</string>
     <string name="code_customization">Kód testreszabása</string>
     <string name="qr_logo_image">Ezt a képet logóként fogják használni a QR-kód közepén</string>
@@ -1805,8 +1751,6 @@
     <string name="logo_padding">Logó párnázás</string>
     <string name="logo_size">Logó mérete</string>
     <string name="logo_corners">Logó sarkok</string>
-    <string name="fourth_eye">Negyedik szem</string>
-    <string name="fourth_eye_description">Szemszimmetriát ad a QR-kódhoz azáltal, hogy az alsó végsarokhoz hozzáad egy negyedik szemet</string>
     <string name="pixel_shape">Pixel alak</string>
     <string name="frame_shape">Keret alakja</string>
     <string name="ball_shape">Labda alakú</string>
@@ -1817,7 +1761,6 @@
     <string name="hyper_os_sub">Xiaomi HyperOS-szerű stílus</string>
     <string name="mask_pattern">Maszk minta</string>
     <string name="code_may_be_not_scannable">Előfordulhat, hogy ez a kód nem szkennelhető, módosítsa a megjelenési paramétereket, hogy minden eszközzel olvasható legyen</string>
-    <string name="not_scannable">Nem szkennelhető</string>
     <string name="launcher_mode_sub">Az eszközök úgy néznek ki, mint a kezdőképernyőn megjelenő alkalmazásindító, hogy kompaktabbak legyenek</string>
     <string name="launcher_mode">Indító mód</string>
     <string name="flood_fill_sub">Egy területet kitölt a kiválasztott ecsettel és stílussal</string>
@@ -1894,22 +1837,14 @@
     <string name="model_scunet_gray_15_fp16">Általános zaj, szürkeárnyalatos képek</string>
     <string name="model_scunet_gray_25_fp16">Általános zaj, szürkeárnyalatos képek, erősebbek</string>
     <string name="model_scunet_gray_50_fp16">Általános zaj, szürkeárnyalatos képek, legerősebb</string>
-    <string name="model_jpeg_destroyer">Általános tömörítés</string>
-    <string name="model_jaywreck">Általános tömörítés</string>
-    <string name="model_h264">Texturizálás, h264 tömörítés</string>
-    <string name="model_vhs">VHS tömörítés</string>
     <string name="model_cinepak">Nem szabványos tömörítés (cinepak, msvideo1, roq)</string>
     <string name="model_debink_v4">Bink tömörítés, jobb a geometriában</string>
     <string name="model_debink_v5">Bink tömörítés, erősebb</string>
     <string name="model_debink_v6">Bink tömörítés, puha, megőrzi a részleteket</string>
     <string name="model_antialias">Lépcső-lépés hatás megszüntetése, simítás</string>
-    <string name="model_kdm_scans">Szkennelt műalkotások/rajzok, enyhe tömörítés, moire</string>
-    <string name="model_bandage">Színes sávozás</string>
-    <string name="model_halftone">Lassú, féltónusok eltávolítása</string>
     <string name="model_colorizer">Általános színező a szürkeárnyalatos/fekete képekhez, a jobb eredmény érdekében használja a DDColort</string>
     <string name="model_deedge">Él eltávolítása</string>
     <string name="model_desharpen">Eltávolítja a túlélezést</string>
-    <string name="model_dither">Lassú, háborgó</string>
     <string name="model_gainres">Anti-aliasing, általános műtermékek, CGI</string>
     <string name="model_kdm003_scans">A KDM003 vizsgálati feldolgozás</string>
     <string name="model_nmkd_jaywreck3_lite">Könnyű képjavító modell</string>
@@ -1921,7 +1856,6 @@
     <string name="model_jpeg_destroyer_v2">JPEG műtermék eltávolítása V2</string>
     <string name="model_nmkd_h264_texturize">H.264 textúra javítás</string>
     <string name="model_vhs_sharpen">VHS élesítés és javítás</string>
-    <string name="merging">Összevonás</string>
     <string name="chunk_size">Darab mérete</string>
     <string name="overlap_size">Átfedési méret</string>
     <string name="note_chunk_info">A %1$s px-nél nagyobb képeket a rendszer szeletelve és darabokban dolgozza fel, átfedésben keveri ezeket a látható varratok elkerülése érdekében.</string>
@@ -1961,7 +1895,6 @@
     <string name="model_spongecolor_lite">Egyszerű és gyors színezés, rajzfilmek, nem ideális</string>
     <string name="model_deblr">Kissé csökkenti a kép elmosódását, javítja az élességet anélkül, hogy műtermékeket okozna.</string>
     <string name="processing_channel">Hosszú távú műveletek</string>
-    <string name="processing_image">Kép feldolgozása</string>
     <string name="processing">Feldolgozás</string>
     <string name="model_artifacts_jpg_0_20">Eltávolítja a nehéz JPEG tömörítési műtermékeket a nagyon gyenge minőségű képekről (0–20%).</string>
     <string name="model_artifacts_jpg_20_40">Csökkenti az erős JPEG műtermékeket az erősen tömörített képeken (20–40%).</string>
@@ -1969,7 +1902,6 @@
     <string name="model_artifacts_jpg_60_80">Finomítja a könnyű JPEG műtermékeket meglehetősen jó minőségű képeken (60–80%).</string>
     <string name="model_artifacts_jpg_80_100">Finoman csökkenti a kisebb JPEG műtermékeket a szinte veszteségmentes képeken (80–100%).</string>
     <string name="model_redetail_v2">Javítja a finom részleteket és textúrákat, javítja az észlelt élességet súlyos műtermékek nélkül.</string>
-    <string name="processing_finished">A feldolgozás befejeződött</string>
     <string name="processing_failed">A feldolgozás sikertelen</string>
     <string name="model_itf_skin_diffdetail_lite">Javítja a bőr textúráját és részleteit, miközben megőrzi a természetes megjelenést, a sebességre optimalizálva.</string>
     <string name="model_sbdv_dejpeg">Eltávolítja a JPEG tömörítési műtermékeket, és visszaállítja a tömörített fényképek képminőségét.</string>
@@ -2002,7 +1934,6 @@
     </plurals>
     <string name="current_model_not_chunkable">A jelenlegi modell nem támogatja a darabolást, a kép az eredeti méretekben kerül feldolgozásra, ami nagy memóriafogyasztást és problémákat okozhat az alsó kategóriás eszközökkel</string>
     <string name="chunking_disabled">A darabolás le van tiltva, a kép az eredeti méretekben kerül feldolgozásra, ami nagy memóriafogyasztást és problémákat okozhat az alsó kategóriás eszközökkel, de jobb eredményeket ad a következtetéseknél</string>
-    <string name="chunking">Dobogó</string>
     <string name="model_u2net">Nagy pontosságú képszegmentációs modell a háttér eltávolításához</string>
     <string name="model_u2netp">Az U2Net könnyű változata a háttér gyorsabb eltávolításához kisebb memóriahasználat mellett.</string>
     <string name="model_ddcolor">A Full DDColor modell kiváló minőségű színezést biztosít az általános képekhez minimális műtermékekkel. A legjobb választás az összes színezési modell közül.</string>
@@ -2035,7 +1966,6 @@
     <string name="start_drop">Start Drop</string>
     <string name="end_drop">Vége csepp</string>
     <string name="downloading">Letöltés</string>
-    <string name="smooth_shapes">Sima formák</string>
     <string name="smooth_shapes_sub">Használjon szuperellipszeket a szokásos lekerekített téglalapok helyett a simább, természetesebb formák érdekében</string>
     <string name="shape_type">Alaktípus</string>
     <string name="cut">Vágott</string>
@@ -2153,7 +2083,6 @@
     <string name="cant_remove_all">Nem lehet eltávolítani az összes oldalt</string>
     <string name="remove_pages_pdf">PDF-oldalak eltávolítása</string>
     <string name="remove_pages_pdf_sub">Adott oldalak eltávolítása a PDF-dokumentumból</string>
-    <string name="tap_to_remove">Koppintson az Eltávolítás elemre</string>
     <string name="manually">Manuálisan</string>
     <string name="crop_pdf">PDF vágása</string>
     <string name="crop_pdf_sub">A dokumentum oldalainak levágása tetszőleges határig</string>
@@ -2222,7 +2151,6 @@
     <string name="annotation_markup">Jelölés</string>
     <string name="annotation_unknown">Ismeretlen</string>
     <string name="annotations">Annotációk</string>
-    <string name="ungroup">Csoportbontás feloldása</string>
     <string name="add_shadow_sub">Adjon hozzá homályos árnyékot a réteg mögé konfigurálható színekkel és eltolásokkal</string>
     <string name="distortion_filter">Tartalomtudatos torzítás</string>
     <string name="oom_description">Nincs elég memória a művelet végrehajtásához. Kérjük, próbáljon meg egy kisebb képet használni, zárjon be más alkalmazásokat, vagy indítsa újra az alkalmazást.</string>
@@ -2336,24 +2264,19 @@
     <string name="paddle_ocr_model_tamil">tamil</string>
     <string name="paddle_ocr_model_telugu">telugu</string>
     <string name="shader">Shader</string>
-    <string name="shader_preset">Shader előre beállított</string>
     <string name="no_shader_selected">Nincs kijelölve árnyékoló</string>
     <string name="shader_studio">Shader Stúdió</string>
     <string name="shader_studio_sub">Egyéni töredék árnyékolók létrehozása, szerkesztése, érvényesítése, importálása és exportálása</string>
     <string name="saved_shaders">Mentett árnyékolók</string>
     <string name="shader_library_sub">Mentett árnyékolók megnyitása, másolás, exportálás, megosztás vagy törlés</string>
-    <string name="new_shader">Új shader</string>
     <string name="shader_file">Shader fájl</string>
-    <string name="itshader_json">.itshader JSON</string>
     <string name="shader_params_count">Paraméterek: %1$d</string>
-    <string name="shader_source">Shader forrás</string>
     <string name="shader_main_body_info">Csak a void main() törzsét írja be. Használja a textureCoordinate-ot az UV-koordinátákhoz és az inputImageTexture-t forrásmintavevőként.</string>
     <string name="shader_helper_code">Funkciók</string>
     <string name="shader_helper_code_info">Opcionális segédfüggvények, konstansok és struktúrák a void main() elé beszúrva. Az egyenruha paramokból jön létre.</string>
     <string name="shader_no_parameters">Adjon hozzá egyenruhákat, ha a shadernek szerkeszthető értékekre van szüksége.</string>
     <string name="reset_shader">Shader alaphelyzetbe állítása</string>
     <string name="reset_shader_sub">Az aktuális árnyékoló piszkozat törlődik</string>
-    <string name="invalid_shader">Érvénytelen shader</string>
     <string name="shader_error_unsupported_version">Nem támogatott shader verzió: %1$d. Támogatott verzió: %2$d.</string>
     <string name="shader_error_blank_name">A Shader neve nem lehet üres.</string>
     <string name="shader_error_blank_source">A Shader forrása nem lehet üres.</string>
@@ -2403,7 +2326,6 @@
     <string name="always_clear_exif">Mindig törölje az EXIF-et</string>
     <string name="always_clear_exif_sub">Mentéskor távolítsa el a kép EXIF-adatait, még akkor is, ha egy eszköz a metaadatok megtartását kéri</string>
     <string name="help_tips">Segítség és tippek</string>
-    <string name="tutorials_count">%1$d oktatóanyagok</string>
     <string name="open_tool">Nyissa meg az eszközt</string>
     <string name="help_tips_settings_sub">Ismerje meg a főbb eszközöket, az exportálási lehetőségeket, a PDF-folyamatokat, a színes segédprogramokat és a gyakori problémák javításait</string>
     <string name="help_category_getting_started">Kezdő lépések</string>
@@ -2875,9 +2797,6 @@
     <string name="help_tip_tool_arrangement_title">Rendezze el az eszközöket</string>
     <string name="help_tip_tool_arrangement_subtitle">Csoportosítsa, rendelje meg, keressen és rögzítsen eszközöket, hogy a főképernyő megfeleljen a valódi munkafolyamatnak</string>
     <string name="help_tip_tool_arrangement_page_title">Gyorsítsa fel a főképernyőt</string>
-    <string name="help_tip_tool_arrangement_description">A szerszámelrendezés beállításait érdemes hangolni, ha már tudod, hogy mely eszközöket használod a legtöbbet. A csoportosítás segíti a felfedezést, az egyéni sorrend segíti az izommemóriát, a kedvencek pedig akkor is elérhetővé teszik a napi eszközöket, ha a teljes lista nagy lesz.</string>
-    <string name="help_tip_tool_arrangement_step_1">Használja a csoportosított módot az alkalmazás tanulása közben, vagy ha a feladattípus szerint rendezett eszközöket részesíti előnyben.</string>
-    <string name="help_tip_tool_arrangement_step_2">Váltson egyéni sorrendre, ha már ismeri a gyakran használt eszközeit, és kevesebb tekercset szeretne.</string>
     <string name="help_tip_tool_arrangement_step_3">Használja együtt a keresési beállításokat és a kedvenceket olyan ritka eszközökhöz, amelyekre név szerint emlékszik, de nem szeretné, hogy mindig megjelenjenek.</string>
     <string name="help_tip_large_files_title">Kezelje a nagy fájlokat</string>
     <string name="help_tip_large_files_subtitle">Kerülje a lassú exportálást, a memórianyomást és a váratlanul nagy kimenetet</string>
@@ -3216,7 +3135,6 @@
     <string name="help_tip_wallpaper_export_step_3">Ha egy háttérkép hiányzik, vagy a funkció nem érhető el, az általában rendszer-, engedély- vagy build-változat-korlátozás, nem pedig szerkesztési beállítás.</string>
     <string name="shape_by_interaction_throttle">Corners Animációs Fojtószelep</string>
     <string name="copy_color_as">Szín másolása mint</string>
-    <string name="hex_and_name">HEX + név</string>
     <string name="model_modnet">Portré szőnyeg modell a gyors személykivágásokhoz puhább hajjal és élkezeléssel.</string>
     <string name="model_zero_dcepp">Gyors javítás gyenge fényviszonyok mellett a Zero-DCE++ görbebecsléssel.</string>
     <string name="model_restormer_deraining">Restormer kép-helyreállítási modell az esőcsíkok és a nedves időjárási műtermékek csökkentésére.</string>
@@ -3378,7 +3296,6 @@
     <string name="time">Idő</string>
     <string name="shine">Ragyog</string>
     <string name="dispersion">Diszperzió</string>
-    <string name="samples">Minták</string>
     <string name="angle_coefficient">Szögegyüttható</string>
     <string name="distance_power">Távolsági teljesítmény</string>
     <string name="scale_y">Y skála</string>
@@ -3399,15 +3316,11 @@
     <string name="grid_hexagonal">Hatszögletű</string>
     <string name="grid_octagonal">Nyolcszögű</string>
     <string name="grid_triangular">Háromszögű</string>
-    <string name="fbm_ridged">Barázdás</string>
     <string name="bias">Elfogultság</string>
     <string name="gradient_coefficient">Gradiens együttható</string>
     <string name="grid_type">Rács típusa</string>
-    <string name="basis_type">Alaptípus</string>
     <string name="texture_brushed_metal">Szálcsiszolt fém</string>
     <string name="texture_checkerboard">Sakktábla</string>
-    <string name="fbm_vl_noise">VL Zaj</string>
-    <string name="fbm_sc_noise">SC Zaj</string>
     <string name="recent">Legutóbbi</string>
     <string name="no_recent_filters">Még nincsenek nemrégiben használt szűrők</string>
     <string name="search_keywords_texture_generation">szálcsiszolt fém maró tábla márvány plazma paplan fa tégla álcázás sejtfelhő lombozat méhsejt jég láva köd papír rozsda szövet domborzat víz hullámzás</string>
@@ -3738,7 +3651,6 @@
     <string name="uuid_pattern_description">Véletlenszerű, univerzálisan egyedi azonosítót (UUID) generál a fájlnév egyediségének biztosítása érdekében.</string>
     <string name="rename_cannot_undone">A fájlok átnevezése nem vonható vissza. Mielőtt folytatná, győződjön meg arról, hogy az új nevek helyesek.</string>
     <string name="confirm_rename_title">Átnevezés megerősítése</string>
-    <string name="markup_layers_side_menu_settings">Oldalmenü beállításai</string>
     <string name="markup_layers_side_menu_scale">Menü skála</string>
     <string name="markup_layers_side_menu_alpha">Alfa menü</string>
     <string name="auto_white_balance">Automatikus fehéregyensúly</string>
@@ -3998,10 +3910,8 @@
     <string name="duplicate_keep_oldest">Legrégebbi</string>
     <string name="duplicate_keep_first_selected">Először kiválasztott</string>
     <string name="keep">Tartsa</string>
-    <string name="texture_category_nature">Természet</string>
     <string name="texture_category_materials">Anyagok</string>
     <string name="texture_category_space">Világűr</string>
-    <string name="texture_category_patterns">Minták</string>
     <string name="texture_category_abstract">Absztrakt</string>
     <string name="texture_category_ornaments">Díszítőmotívumok</string>
     <string name="texture_category_botany">Növénytan</string>
@@ -4052,7 +3962,6 @@
     <string name="storage_is_read_only">Ez a tárolóhely csak olvasható. Válasszon másik helyet, és próbálja újra</string>
     <string name="file_is_too_large">A fájl túl nagy ehhez a tárolási helyhez vagy művelethez</string>
     <string name="file_io_error">A fájlt nem lehetett olvasni vagy írni. Csatlakoztassa újra a tárhelyet, és próbálja újra</string>
-    <string name="results_preview">Eredmények előnézete</string>
     <string name="raw_development">RAW fejlesztés</string>
     <string name="raw_output_color_space">Kimeneti színtér</string>
     <string name="raw_highlight_recovery">Emelje ki a helyreállítást</string>
@@ -4609,7 +4518,6 @@
     <string name="model_aesfa_style_transfer">Esztétikus jellemzőket figyelembe vevő stílusátviteli modell, amely a referenciaképből rögzíti a helyi ecsetvonásokat, textúrákat, tónusokat és térbeli jellemzőket.</string>
     <string name="model_vgg19_optimization_style_transfer">Optimalizáláson alapuló neurális stílus átviteli modell, amely VGG19 funkciókat és Gram-mátrixokat használ a referenciakép színeinek, textúráinak és ecsetfestésének újraalkotásához.</string>
     <string name="built_in_export_profiles">Beépített profilok</string>
-    <string name="custom_export_profiles">Egyedi profilok</string>
     <string name="export_profile_web_optimized">Web optimalizálva</string>
     <string name="export_profile_web_thumbnail">Web miniatűr</string>
     <string name="export_profile_instagram_square">Instagram négyzet alakú bejegyzés</string>
@@ -4784,7 +4692,6 @@
     <string name="gmic_param_metal">Fém</string>
     <string name="gmic_param_minimum_brightness">Minimális fényerő</string>
     <string name="gmic_param_minimum_red_blue_ratio_in_the_fringe">Minimális piros:kék arány a peremen</string>
-    <string name="gmic_param_mixer">Keverő</string>
     <string name="gmic_param_mixer_mode">Keverő mód</string>
     <string name="gmic_param_morph_radius">Morph Radius</string>
     <string name="gmic_param_noon_for_midnight">Délben éjfélre</string>
@@ -5531,7 +5438,6 @@
     <string name="progressive_scaling">Progresszív skálázás</string>
     <string name="procedural_dampening">Csillapítás</string>
     <string name="random_color_dispersion">Véletlenszerű színszórás</string>
-    <string name="lama_model_link">Töltse le a LaMa modellt</string>
     <string name="only_lama_litert_model">Csak .tflite LaMa modellek importálhatók</string>
     <string name="delete_lama_model_sub">Törli a LaMa modellt? Később újra letöltheti vagy importálhatja</string>
     <string name="crop_preset_summary">Margók: bal %1$d%%, felül %2$d%%, jobb %3$d%%, lent %4$d%%</string>
@@ -5581,15 +5487,12 @@
     <string name="help_tip_gallery_search_step_2">Engedélyezze a hozzáférést a keresni kívánt fényképekhez. Android 14 és újabb rendszeren csak a kiválasztott fényképekhez engedélyezheti a hozzáférést. Ha további fényképeket szeretne találni, adjon hozzájuk hozzáférést az alkalmazásnak is.</string>
     <string name="help_tip_gallery_search_step_3">Az első beállítás körülbelül 227 MB fájlt tölt le a fotótartalom felismeréséhez. Ezt követően az előkészítés és a keresés internet nélkül működik a készülékén. Fényképeit és keresési lekérdezéseit a rendszer nem küldi el szerverre.</string>
     <string name="help_tip_gallery_search_page_2_title">Keresés név vagy leírás alapján</string>
-    <string name="help_tip_gallery_search_page_2_description">A fájlnév keresés mindig működik. A Szemantikus fotókeresés bekapcsolásával azt is leírhatja, hogy mit szeretne találni ugyanabban a mezőben. Először a fájlnevek egyezései jelennek meg, majd a leírásodnak leginkább megfelelő fotók. Minden fénykép csak egyszer jelenik meg.</string>
     <string name="help_tip_gallery_search_page_2_step_1">A fotótartalom kereséséhez használjon rövid, konkrét leírást, például „macska a kanapén” vagy „piros autó a hóban”. A szemantikus keresés több mint 50 nyelvet támogat, beleértve az angolt és az oroszt is. Ha az eredmény nem az, amit vártál, próbálkozz más szavakkal.</string>
     <string name="help_tip_gallery_search_page_2_step_2">A fájlnév-keresés figyelmen kívül hagyja a kis- és nagybetűket, és a névben bárhol talál szöveget. Használja az IMG*-et az IMG-vel kezdődő nevek esetén, vagy a *.jpg-t a .jpg-re végződő nevek esetén. Az elején vagy végén csillaggal ellátott lekérdezés csak a fájlnevekben keres.</string>
     <string name="help_tip_gallery_search_page_2_step_3">A keresés az aktuális albumon és a kiválasztott kategórián belül néz ki. Válassza az Összes lehetőséget az albumsorban az összes elérhető fotó kereséséhez. A fájlnév-keresés akkor is működik, ha fájlok letöltése vagy fényképek előkészítése folyamatban van. A böngészésre való visszatéréshez törölje a keresőmezőt.</string>
     <string name="help_tip_gallery_search_page_3_title">Készítsen fényképeket a szemantikai kereséshez</string>
     <string name="help_tip_gallery_search_page_3_description">Az alkalmazás elemzi a fényképek tartalmát, és adatokat ment a szemantikus kereséshez és az automatikus kategóriákhoz az eszközön. Egy nagy könyvtár előkészítése időbe telhet. A tartalom szerinti keresés a fényképek elkészítésekor elérhető; a fájlnév keresés végig működik. A mentett adatokat a rendszer megőrzi az alkalmazásindítások között.</string>
-    <string name="help_tip_gallery_search_page_3_step_1">Nyissa meg a Keresés beállításait az előkészítés folyamatának és az elkészített fényképek számának megtekintéséhez. Letöltés közben egy folyamatjelző helyettesíti a kapcsolót; érintse meg a törléshez. A fényképek és az elkészült letöltések megőrződnek. A beállítás folytatásához kapcsolja vissza a Szemantikus fotókeresést.</string>
     <string name="help_tip_gallery_search_page_3_step_2">Amíg a szemantikus fotókeresés be van kapcsolva, az új és módosított fényképek automatikusan készülnek a háttérben. A változatlan fotók a mentett keresési adatokat használják. Nem kell minden alkalommal manuálisan elkezdeni az előkészítést.</string>
-    <string name="help_tip_gallery_search_page_3_step_3">Az Android késleltetheti a felkészülést, ha az akkumulátor vagy a tárhely alacsony. Ha hiba jelenik meg, ellenőrizze a fényképek elérését és a szabad területet. A fájlok letöltése közben internetkapcsolatra is szükség van. Ezután érintse meg a Próbáld újra; a már elkészített fényképek adatai megőrződnek.</string>
     <string name="help_tip_gallery_search_page_4_title">Böngésszen az automatikus kategóriákban</string>
     <string name="help_tip_gallery_search_page_4_description">A szemantikus fotókereső csoportok tartalmuk alapján 16 beépített kategóriába sorolták a fényképeket: Emberek, Állatok, Természet, Étel, Dokumentumok, Képernyőképek, Járművek, Utazás, Építészet, Művészet, Sport, Események, Éjszaka, Tengerpart, Hegyek és Naplemente. A kategóriák hibázhatnak, vagy hiányozhatnak egyes képek.</string>
     <string name="help_tip_gallery_search_page_4_step_1">A kategóriák az albumok alatt, az agy ikon mellett jelennek meg, és keresés közben is láthatóak maradnak. A beépített kategóriák akkor jelennek meg, ha van egyezésük az aktuális albumban, vagy ha ki vannak választva. Saját kategóriái egyezés nélkül is láthatóak maradnak. A számláló a kategória és az aktuális album fotóit mutatja, függetlenül a keresési lekérdezéstől.</string>
@@ -5687,9 +5590,7 @@
     <string name="gallery_search_download_hint">A fotótartalom kereséséhez körülbelül 227 MB-os egyszeri letöltésre van szükség.</string>
     <string name="gallery_search_description">Keressen fényképeket a rajtuk lévő tartalmak alapján, és böngésszen az automatikus kategóriákban. A fájlnév keresés mindig működik.</string>
     <string name="gallery_search_hint">Fájlnév vagy leírás</string>
-    <string name="gallery_search_downloading">Fájlok letöltése fotóelemzés céljából…</string>
     <string name="gallery_search_indexing">Fotók előkészítése: %1$d / %2$d</string>
-    <string name="gallery_search_indexed">Elkészült fotók: %1$d</string>
     <string name="gallery_search_searching">Fotótartalom keresése…</string>
     <string name="gallery_search_clear">Keresési adatok törlése</string>
     <string name="gallery_search_clear_description">Kikapcsolja a szemantikus fotókeresést, és törli a letöltött fájlokat és a mentett keresési adatokat? Fényképei, kategóriái és küszöbbeállításai megmaradnak. A fájlnév-keresés továbbra is működik.</string>
@@ -5724,7 +5625,6 @@
     <string name="gallery_people_threshold_description">Növelje ezt az értéket, ha egy csoport különböző személyeket tartalmaz. Csökkentse, ha egy személy több csoportra oszlik. A módosítások mentéskor érvényesek.</string>
     <string name="gallery_people_cover">Arcok a csoportban</string>
     <string name="gallery_people_cover_description">Koppintson egy arcra a borító kiválasztásához. Kizárja azokat az arcokat, amelyek valaki máshoz tartoznak; fényképeket őriznek.</string>
-    <string name="gallery_people_exclude">Kizárás a csoportból</string>
     <string name="gallery_people_merge">Összeolvad</string>
     <string name="gallery_people_hide">Csoport elrejtése</string>
     <string name="gallery_people_hide_description">A csoport elrejtése a fő listáról. A fényképek megőrződnek.</string>
@@ -6135,7 +6035,6 @@
     <string name="assistant_model_not_installed">A modell nincs telepítve</string>
     <string name="assistant_stop">Stop</string>
     <string name="assistant_regenerate">Regenerátum</string>
-    <string name="assistant_cancelled">Törölve</string>
     <string name="assistant_send">Elküld</string>
     <string name="assistant_model_unavailable">A modell nem érhető el ezen az eszközön</string>
     <string name="assistant_generation_error">Nem sikerült választ generálni</string>
@@ -8157,10 +8056,6 @@
     <string name="assistant_gallery_no_search">Indítson el egy fotókeresést, mielőtt szűkítené, vagy további találatokat kérne.</string>
     <string name="assistant_gallery_parse_error">Kérjük, pontosítsa, milyen fényképeket talál: írja le a tartalmat, nevezzen meg személyeket, dátumokat, albumot vagy fájlnevet. Az ImageToolbox eszközeivel és beállításaival kapcsolatban is tudok segíteni.</string>
     <string name="assistant_gallery_open">Galéria megnyitása</string>
-    <string name="assistant_gallery_invalid_date">Kérjük, pontosítsa a dátumot vagy a tartományt, például „2026. július” vagy „2026-07-01 – 2026-07-31”. Ellenőrizze, hogy a dátumok léteznek-e, és a tartomány a kezdete után ér véget.</string>
-    <string name="assistant_gallery_missing_literal">Adjon meg egy album- vagy fájlnevet a szűrő neve után. Tegye idézőjelbe a szóközt tartalmazó neveket.</string>
-    <string name="assistant_gallery_unsupported_condition">Ez a keresés támogatja a látható tartalmakat, megnevezett személyeket, dátumokat, egy albumot és egy fájlnevet. A kizárások, a pontos szöveg- vagy GPS-egyeztetés, a több fájlformátum és a kért eredmények száma még nem támogatott. Kérjük, módosítsa ezeket a feltételeket.</string>
-    <string name="assistant_gallery_ambiguous_name">Több megnevezett személy megfelel ennek a megfogalmazásnak. Kérjük, használja a galériában látható teljes nevet.</string>
     <string name="assistant_gallery_closest">Nincsenek pontos egyezések. Itt vannak a legközelebbi elérhető fotók; a személyek, dátum, album és fájlnév szűrői továbbra is érvényesek.</string>
     <string name="short_side">Rövid oldal</string>
     <string name="long_side">Hosszú oldal</string>
@@ -9941,7 +9836,6 @@
     <string name="texture_param_stipe_length">Lépéshossz</string>
     <string name="replace_exif">Cserélje ki az EXIF-et</string>
     <string name="exif_camera_profile">Fényképezőgép-profil</string>
-    <string name="exif_profile_smartphone">Okostelefon</string>
     <string name="exif_profile_dslr">DSLR</string>
     <string name="exif_profile_mirrorless">Tükör nélküli</string>
     <string name="exif_profile_compact">Kompakt fényképezőgép</string>
@@ -10066,7 +9960,6 @@
     <string name="copy_palette_hex_sub">Másolja az összes színt a vágólapra, soronként egy HEX-kódot</string>
     <string name="select_text">Szöveg kiválasztása</string>
     <string name="select_text_sub">Szöveg másolása közvetlenül a képről</string>
-    <string name="markup_reset_text_box">Szövegmező méretének visszaállítása</string>
     <string name="default_paint_alpha">Alapértelmezett Paint Alpha</string>
     <string name="text_spacing">Szövegköz</string>
     <string name="line_spacing">Sorköz</string>
@@ -10719,8 +10612,6 @@
     <string name="video_filter_field">Megtartandó félkép</string>
     <string name="video_filter_top_field">Felső</string>
     <string name="video_filter_bottom_field">Alsó</string>
-    <string name="video_filter_focus">Fókuszban lévő terület</string>
-    <string name="video_filter_fps">Képkocka másodpercenként</string>
     <string name="video_filter_selection">Alkalmazás intervallumra</string>
     <string name="video_filter_edit_interval">Húzza el a fogantyúkat az idővonalon</string>
     <string name="video_filter_teal_orange">Kékeszöld és narancssárga</string>
@@ -10741,7 +10632,6 @@
     <string name="video_filter_help_motion_difference">A szomszédos képkockák közötti változásokat mutatja. Az álló területek feketévé válnak.</string>
     <string name="video_filter_help_strobe">A kiválasztott sebességgel tartja a képkockákat a videó vagy a hang időtartamának megváltoztatása nélkül.</string>
     <string name="video_filter_help_scanlines">Mozgó vízszintes vonalakat ad hozzá, mint egy CRT képernyő. Állítsa be a távolságot és az intenzitást.</string>
-    <string name="video_filter_help_cube_lut">Válasszon egy .cube fájlt vagy egy telepített LUT-ot. Az erősség határozza meg a színkorrekció mértékét.</string>
     <string name="video_silence_none">Ezekkel a beállításokkal nem található csend</string>
     <string name="video_silence_all">A teljes hangsáv halkabb a küszöbértéknél. Csökkentse a küszöbértéket, hogy a hang egy része megmaradjon.</string>
     <string name="video_silence_result">Eltávolítandó csend: %1$s\nA videó hossza vágás után: %2$s</string>

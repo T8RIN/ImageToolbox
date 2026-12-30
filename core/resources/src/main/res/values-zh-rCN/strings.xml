@@ -21,10 +21,8 @@
     <string name="smth_went_wrong">发生错误：%1$s</string>
     <string name="size">大小%1$s</string>
     <string name="loading">正在加载……</string>
-    <string name="image_too_large_preview">图片太大，无法预览，但仍会尝试保存</string>
     <string name="width">宽%1$s</string>
     <string name="quality">质量</string>
-    <string name="extension">格式</string>
     <string name="resize_type">缩放类型</string>
     <string name="explicit">强制</string>
     <string name="flexible">自适应</string>
@@ -34,7 +32,6 @@
     <string name="reset_image">重置更改</string>
     <string name="reset">重置</string>
     <string name="copied">已复制到剪贴板</string>
-    <string name="exception">排除项</string>
     <string name="edit_exif">编辑EXIF信息</string>
     <string name="ok">确定</string>
     <string name="no_exif">未找到EXIF信息</string>
@@ -157,7 +154,6 @@
     <string name="end">右侧</string>
     <string name="box_blur">方框模糊</string>
     <string name="bilaterial_blur">双边模糊</string>
-    <string name="options_arrangement">功能管理</string>
     <string name="load_image_from_net">加载网络图片</string>
     <string name="image_link">图片链接</string>
     <string name="brightness">亮度</string>
@@ -184,7 +180,6 @@
     <string name="emojis_count">表情符号数</string>
     <string name="replace_sequence_number">替换序号</string>
     <string name="replace_sequence_number_sub">如果启用，则在使用批处理功能时将标准时间戳替换为图片序号</string>
-    <string name="filename_not_work_with_photopicker">如果选择照片选择器作为图片源，则添加原始文件名不可用</string>
     <string name="fill">填充</string>
     <string name="fit">适合</string>
     <string name="explicit_description">将图片调整为给定的高度和宽度。图片的纵横比可能会改变。</string>
@@ -231,7 +226,6 @@
     <string name="dilation">扩张</string>
     <string name="sphere_refraction">球面折射</string>
     <string name="refractive_index">折射率</string>
-    <string name="color_matrix">颜色矩阵</string>
     <string name="opacity">不透明度</string>
     <string name="sketch">草图</string>
     <string name="threshold">临界点</string>
@@ -254,9 +248,6 @@
     <string name="file_explorer_picker">文件管理器</string>
     <string name="gallery_picker_sub">简单的图库图片选取器。它仅在你有可提供媒体选择的应用程序时可用。</string>
     <string name="no_image">没有图片</string>
-    <string name="content_scale">内容缩放</string>
-    <string name="sequence_num">序号</string>
-    <string name="original_filename">原始文件名</string>
     <string name="add_original_filename">添加原始文件名</string>
     <string name="add_original_filename_sub">如果启用，则在输出图片的文件名中添加原始文件名</string>
     <string name="draw">画板</string>
@@ -291,8 +282,6 @@
     <string name="found_s">已发现%1$s缓存</string>
     <string name="auto_cache_clearing">自动清理缓存</string>
     <string name="tools">工具</string>
-    <string name="group_options_by_type">根据功能类型将功能分组</string>
-    <string name="group_options_by_type_sub">对主屏幕上的选项按选项类型分组，代替按自定义列表排列</string>
     <string name="cannot_change_arrangement_while_options_grouping_enabled">启用功能分组时无法更改排列</string>
     <string name="create">创作</string>
     <string name="cipher_sub">基于各种可用的加密算法对任何文件（不限于图片）进行加密和解密</string>
@@ -355,7 +344,6 @@
     <string name="pipette">吸管</string>
     <string name="draw_mode">绘画模式</string>
     <string name="create_issue">创建问题</string>
-    <string name="something_went_wrong_emphasis">哎呀……软件出错了。你可以使用下面的选项给我留言，我会尽力找到解决办法。</string>
     <string name="resize_and_convert">调整大小和转换</string>
     <string name="resize_and_convert_sub">更改给定图片的大小或将其转换为其他格式。如果选择单个图片，还可以编辑EXIF元数据</string>
     <string name="alphabet_and_numbers">汉字示例 0123456789 !?</string>
@@ -379,18 +367,15 @@
     <string name="pixelation">像素化</string>
     <string name="enhanced_pixelation">增强像素化</string>
     <string name="target_color">目标颜色</string>
-    <string name="draw_arrows">绘制箭头</string>
     <string name="pick_at_least_two_images">选择至少 2 张图片</string>
     <string name="pixel_size">像素大小</string>
     <string name="replace_color">替换颜色</string>
     <string name="blur_edges_sub">如果启用，在原始图片下绘制模糊边缘以填充周围的空间，而不是使用单一颜色</string>
     <string name="remove_color">移除颜色</string>
-    <string name="draw_arrows_sub">如果启用，绘制路径将表示为指向箭头</string>
     <string name="scale_small_images_to_large_sub">如果启用，小图片将被缩放到序列中最大的图片</string>
     <string name="lock_draw_orientation">锁定绘制方向</string>
     <string name="image_stitching_sub">将给定的图片组合成一个大的图片</string>
     <string name="check_for_updates">检查更新</string>
-    <string name="image_orientation">图片方向</string>
     <string name="vertical">纵向</string>
     <string name="color_to_remove">要去除的颜色</string>
     <string name="color_to_replace">要更换的颜色</string>
@@ -494,7 +479,6 @@
     <string name="sliders_shadow_sub">在滑块后方绘制阴影</string>
     <string name="switches_shadow">开关按钮</string>
     <string name="app_bars_shadow_sub">在应用栏后方绘制阴影</string>
-    <string name="value_in_range">%1$s - %2$s范围内的值</string>
     <string name="line_arrow_sub">将起点到终点的指向箭头绘制成一条线</string>
     <string name="simple_variants">简单变体</string>
     <string name="pixelation_sub">与隐私模糊相似，但像素化而非模糊化</string>
@@ -543,7 +527,6 @@
     <string name="mitchell_sub">重采样方法，使用参数可调的卷积滤波器，在缩放图片的清晰度和抗锯齿之间取得平衡</string>
     <string name="bicubic">Bicubic</string>
     <string name="catmull">Catmull</string>
-    <string name="spline_sub">使用分段定义的多项式函数对曲线或曲面进行平滑插值和近似，提供灵活且连续的形状表示</string>
     <string name="only_clip">仅剪切</string>
     <string name="only_clip_sub">不会将图片保存到本地存储，只会尝试将图片放入剪贴板中</string>
     <string name="recognize_text">OCR（文本识别）</string>
@@ -560,10 +543,8 @@
     <string name="picture_has_no_text">图片中不含文字，或者应用程序没有找到</string>
     <string name="standard">标准</string>
     <string name="download_description">为使 Tesseract OCR 正常运行，将需要下载额外的训练数据 (%1$s) 到您的设备。 \n您要下载%2$s数据吗？</string>
-    <string name="no_connection">无网络连接，请检查并重试，以便下载训练模型</string>
     <string name="available_languages">可用语言</string>
     <string name="use_pixel_switch_sub">使用类似谷歌Pixel的开关</string>
-    <string name="use_pixel_switch">使用 Pixel 开关</string>
     <string name="saved_to_original">在原始目标位置覆盖了名称为%1$s的文件</string>
     <string name="magnifier_sub">在绘图模式下，在手指顶部启用放大镜，以提高易用性</string>
     <string name="force_exif_widget_initial_value_sub">强制初始检查EXIF部件</string>
@@ -637,12 +618,9 @@
     <string name="repeat_count">重复次数</string>
     <string name="frame_delay">帧延迟</string>
     <string name="fps">帧率</string>
-    <string name="millis">毫秒</string>
-    <string name="use_lasso_sub">像在绘图模式中一样使用套索来执行擦除操作</string>
     <string name="original_image_preview_alpha">原始图片预览 Alpha</string>
     <string name="gif_tools_sub">将图片转换为GIF图片，或从给定的GIF图片中提取帧</string>
     <string name="gif_type_to_gif_sub">将一组图片转换为GIF文件</string>
-    <string name="use_lasso">使用套索</string>
     <string name="confetti_sub">在保存、分享和其他主要操作时会显示纸屑特效</string>
     <string name="secure_mode">安全模式</string>
     <string name="confetti">彩纸屑</string>
@@ -672,8 +650,6 @@
     <string name="sigma">颜色标准差</string>
     <string name="spatial_sigma">空间标准差</string>
     <string name="median_blur">中值模糊</string>
-    <string name="b_spline">B Spline</string>
-    <string name="b_spline_sub">利用片断定义的双三次多项式函数平滑插值和近似曲线或曲面，灵活且连续地表示形状</string>
     <string name="native_stack_blur">原生堆栈模糊</string>
     <string name="tilt_shift">倾斜移位</string>
     <string name="pixel_sort">像素排序</string>
@@ -811,8 +787,6 @@
     <string name="apng_type_to_apng">图片转换为APNG</string>
     <string name="apng_type_to_image">APNG转换为图片</string>
     <string name="motion_blur">动态模糊</string>
-    <string name="zip">Zip</string>
-    <string name="zip_sub">根据给定文件或图片创建Zip压缩包文件</string>
     <string name="drag_handle_width">拖动手柄宽度</string>
     <string name="confetti_type">彩纸类型</string>
     <string name="festive">节日</string>
@@ -833,7 +807,6 @@
     <string name="auto_paste_sub">允许应用程序自动粘贴剪贴板数据，这样它就会出现在主屏幕上，可以做进一步处理了</string>
     <string name="harmonization_color">调和颜色</string>
     <string name="harmonization_level">调和等级</string>
-    <string name="lanczos_bessel">Lanczos Bessel</string>
     <string name="gif_type_to_jxl">GIF转JXL</string>
     <string name="gif_type_to_jxl_sub">将GIF图片转换为JXL动画图片</string>
     <string name="apng_type_to_jxl">APNG转JXL</string>
@@ -849,12 +822,9 @@
     <string name="lossy_compression">有损压缩</string>
     <string name="lossy_compression_sub">使用有损压缩代替无损压缩来减少文件大小</string>
     <string name="generate_previews_sub">启用预览生成，这可能有助于避免在某些设备上出现崩溃，同时也会禁用单个编辑选项中的某些编辑功能</string>
-    <string name="lanczos_bessel_sub">通过对像素值应用贝塞尔（jinc）函数来保持高质量插值的重采样方法</string>
     <string name="compression_type">压缩方式</string>
     <string name="speed_sub">控制生成图片的解码速度，这将有助于更快地打开生成图片，%1$s表示最慢的解码速度，而%2$s表示最快的解码速度，此设置可能会增加输出图片的大小</string>
     <string name="sorting">筛选</string>
-    <string name="sort_by_date">日期</string>
-    <string name="sort_by_date_reversed">日期（反向）</string>
     <string name="sort_by_name">名称</string>
     <string name="sort_by_name_reversed">名称（反向）</string>
     <string name="pick_multiple_media">选择多种媒体</string>
@@ -904,8 +874,6 @@
     <string name="legacy">传统</string>
     <string name="lstm_network">LSTM 网络</string>
     <string name="legacy_and_lstm">传统和LSTM</string>
-    <string name="convert">转换</string>
-    <string name="convert_sub">将批量图片转换为给定格式</string>
     <string name="add_new_folder">添加新文件夹</string>
     <string name="tag_bits_per_sample">每个采样比特</string>
     <string name="tag_samples_per_pixel">每像素样本数</string>
@@ -1073,7 +1041,6 @@
     <string name="draw_regular_star_sub">绘制规则而非自由形状的星星</string>
     <string name="draw_regular_star">绘制规则星形</string>
     <string name="antialias">抗锯齿</string>
-    <string name="antialias_sub">启用抗锯齿功能以防止出现尖锐边缘</string>
     <string name="open_edit_instead_of_preview">打开编辑而不是预览</string>
     <string name="open_edit_instead_of_preview_sub">在 ImageToolbox 中选择要打开（预览）的图片时，将打开编辑选择表，而不是预览</string>
     <string name="document_scanner">文档扫描器</string>
@@ -1089,7 +1056,6 @@
     <string name="allow_enter_by_text_field">允许通过文本字段输入</string>
     <string name="allow_enter_by_text_field_sub">启用预设选择后面的文本字段，以便即时输入预设</string>
     <string name="equalize_histogram_pixelation">均衡直方图像素化</string>
-    <string name="scale_color_space">比例色彩空间</string>
     <string name="linear">线性</string>
     <string name="grid_size_y">网格大小 Y</string>
     <string name="equalize_histogram_adaptive_luv">均衡直方图自适应 LUV</string>
@@ -1114,7 +1080,6 @@
     <string name="delete_template">删除模板</string>
     <string name="filter_preview">滤镜预览</string>
     <string name="qr_code">QR码与条形码</string>
-    <string name="qr_code_sub">扫描QR码并获取其内容，或粘贴字符串以生成新的二维码</string>
     <string name="code_content">代码内容</string>
     <string name="scan_qr_code_to_replace_content">扫描任意条形码以替换字段中的内容，或输入内容以使用所选类型生成新条形码</string>
     <string name="qr_description">QR说明</string>
@@ -1123,7 +1088,6 @@
     <string name="no_template_filters">未添加模板滤镜</string>
     <string name="template">模板</string>
     <string name="scanned_qr_code_isnt_filter_template">扫描的QR码不是有效的滤镜模板</string>
-    <string name="scan_qr_code">扫描QR码</string>
     <string name="added_filter_template">已添加滤镜模板，名称为\"%1$s\" (%2$s)</string>
     <string name="min">最小</string>
     <string name="grant_camera_permission_to_scan_qr_code">在设置中授予相机扫描QR码的权限</string>
@@ -1253,7 +1217,6 @@
     <string name="sand_painting">沙画</string>
     <string name="image_splitting">图片分割</string>
     <string name="image_splitting_sub">按行或列分割单张图片</string>
-    <string name="backup_ocr_models">备份OCR模型</string>
     <string name="export">导出</string>
     <string name="position">位置</string>
     <string name="top_left">左上</string>
@@ -1276,7 +1239,6 @@
     <string name="hdr">HDR</string>
     <string name="gotham">哥谭</string>
     <string name="simple_sketch">简易素描</string>
-    <string name="soft_glow">柔光</string>
     <string name="color_poster">彩色海报</string>
     <string name="third_color">第三色</string>
     <string name="clahe_oklab">Clahe Oklab</string>
@@ -1383,7 +1345,6 @@
     <string name="frequency">频率</string>
     <string name="noise_type">噪点类型</string>
     <string name="noise_generation_sub">产生不同的噪点，如柏林或其他类型的噪点</string>
-    <string name="rotation_type">旋转类型</string>
     <string name="octaves">八分音符</string>
     <string name="lacunarity">Lacunarity</string>
     <string name="gain">增益</string>
@@ -1463,8 +1424,6 @@
     <string name="grant_camera_permission_to_capture_image">在设置中授予相机权限以捕获图片。</string>
     <string name="layout">布局</string>
     <string name="main_screen_title">主屏幕标题</string>
-    <string name="constant_rate_factor">恒定比率系数 (CRF)</string>
-    <string name="crf_sub">%1$s表示压缩速度较慢，因此文件相对较小。%2$s表示压缩速度较快，因此文件较大。</string>
     <string name="filter_preview_image">预览图片</string>
     <string name="lut_library">Lut 库</string>
     <string name="lut_library_sub">下载 LUT 集合，你可以在下载后应用它们</string>
@@ -1503,17 +1462,14 @@
     <string name="settings_group_visibility_visible">设置组“%1$s”将默认展开</string>
     <string name="base_64_tools">Base64工具</string>
     <string name="base_64_tools_sub">将Base64字符串解码为图片，或将图片编码为Base64格式</string>
-    <string name="base_64">Base64</string>
     <string name="not_a_valid_base_64">提供的值不是有效的Base64字符串</string>
     <string name="paste_base_64">粘贴Base64</string>
     <string name="save_base_64">保存Base64</string>
-    <string name="options">选项</string>
     <string name="import_base_64">导入Base64</string>
     <string name="copy_not_a_valid_base_64">无法复制空的或无效的Base64字符串</string>
     <string name="copy_base_64">复制Base64</string>
     <string name="base_64_tips">加载图片以复制或保存Base64字符串。如果您已有Base64字符串，可以粘贴到上方以获取图片</string>
     <string name="share_base_64">分享Base64</string>
-    <string name="actions">操作</string>
     <string name="base_64_actions">Base64 操作</string>
     <string name="add_outline">添加大纲</string>
     <string name="add_outline_sub">在特殊颜色和边框文字添加大纲</string>
@@ -1540,10 +1496,8 @@
     <string name="checksum_tools">校验和工具</string>
     <string name="mesh_gradients">网格渐变</string>
     <string name="collection_mesh_gradients_sub">查看网格渐变在线收藏</string>
-    <string name="import_font">导入字体（TTF/OTF）</string>
     <string name="imported_fonts">已导入的字体</string>
     <string name="wrong_font">只有TTF和OTF字体可以被导入</string>
-    <string name="export_fonts">导出字体</string>
     <string name="filename_is_not_set">未设置文件名</string>
     <string name="error_while_saving">尝试保存时出错，请尝试更改输出文件夹</string>
     <string name="none">无</string>
@@ -1579,15 +1533,11 @@
     <string name="gradient_maker_type_image_mesh">网格渐变叠加</string>
     <string name="gradient_maker_type_image_mesh_sub">在给定图片的顶部合成网格渐变</string>
     <string name="points_customization">自定义点</string>
-    <string name="resolution_x">X 轴分辨率</string>
-    <string name="resolution_y">Y 轴分辨率</string>
     <string name="resolution">分辨率</string>
     <string name="pixel_by_pixel">逐个像素</string>
     <string name="highlight_color">突出显示颜色</string>
     <string name="pixel_comparison_type">像素比较类型</string>
     <string name="scan_barcode">扫描条形码</string>
-    <string name="enforce_bw">强制使用黑白色</string>
-    <string name="enforce_bw_sub">条形码图片将完全为黑白色，不会因应用程序的主题而带有颜色</string>
     <string name="height_ratio">高度比</string>
     <string name="barcode_type">条形码类型</string>
     <string name="barcodes_sub">扫描任何条形码（二维码、欧洲商品编码、阿兹特克码等）并获取其内容，或者粘贴你的文本以生成新的条形码</string>
@@ -1723,8 +1673,6 @@
     <string name="disable_rotation_sub">防止用双指手势旋转图片</string>
     <string name="enable_snapping_to_borders">启用贴靠到边缘</string>
     <string name="enable_snapping_to_borders_sub">移动或缩放后，图像将自动贴靠以填满帧边缘</string>
-    <string name="export_as_json">导出为JSON格式</string>
-    <string name="export_as_json_sub">将包含调色板数据的字符串以JSON格式表示并复制</string>
     <string name="seam_carving">内容感知缩放</string>
     <string name="home_screen">主屏幕</string>
     <string name="lock_screen">锁屏</string>
@@ -1745,7 +1693,6 @@
     <string name="processing_screenshot">处理截图</string>
     <string name="screenshot_not_captured_try_again">截图未捕获，请再试一次</string>
     <string name="skipped_saving">跳过保存</string>
-    <string name="skipped_saving_multiple">%1$s 个文件已跳过</string>
     <string name="allow_skip_if_larger">若文件过大，允许跳过</string>
     <string name="allow_skip_if_larger_sub">某些工具在生成的文件大小超过原文件时，将被允许跳过图像保存步骤</string>
     <string name="qr_type_plain">文本</string>
@@ -1791,7 +1738,6 @@
     <string name="add_address">添加地址</string>
     <string name="website">网站</string>
     <string name="add_website">添加网站</string>
-    <string name="formatted_name">格式化名称</string>
     <string name="pick_contact">选择联系人</string>
     <string name="grant_contact_permission">在设置中授予联系人权限，以使用选定的联系人自动填充</string>
     <string name="contact_info">联系人信息</string>
@@ -1810,14 +1756,11 @@
     <string name="logo_padding">Logo内边距</string>
     <string name="logo_size">Logo大小</string>
     <string name="logo_corners">Logo角部</string>
-    <string name="fourth_eye">第四只眼</string>
-    <string name="fourth_eye_description">通过在底端角落添加第四只眼，为qr码增加眼睛对称性</string>
     <string name="pixel_shape">像素形状</string>
     <string name="frame_shape">框形</string>
     <string name="ball_shape">球形</string>
     <string name="error_correction_level">纠错等级</string>
     <string name="code_may_be_not_scannable">此二维码可能无法扫描，请调整外观参数，确保所有设备均可识别</string>
-    <string name="not_scannable">不可扫描的</string>
     <string name="launcher_mode_sub">工具将呈现为桌面应用启动器样式，以更简洁紧凑</string>
     <string name="launcher_mode">启动器模式</string>
     <string name="flood_fill_sub">用所选画笔和样式填充指定区域</string>
@@ -1897,24 +1840,15 @@
     <string name="model_scunet_gray_15_fp16">通用噪声、灰度图像</string>
     <string name="model_scunet_gray_25_fp16">通用噪声、灰度图像、增强型</string>
     <string name="model_scunet_gray_50_fp16">通用噪声、灰度图像、强效型</string>
-    <string name="model_jpeg_destroyer">通用压缩</string>
-    <string name="model_jaywreck">通用压缩</string>
-    <string name="model_h264">纹理化、H.264压缩</string>
-    <string name="model_vhs">VHS压缩</string>
     <string name="model_cinepak">非标准压缩（Cinepak、MSVideo1、RoQ）</string>
     <string name="model_debink_v4">宾克压缩，几何形状更好</string>
     <string name="model_debink_v5">宾克压缩，增强型</string>
     <string name="model_debink_v6">宾克压缩，柔和，保留细节</string>
     <string name="model_antialias">消除阶梯效应，实现平滑处理</string>
-    <string name="model_kdm_scans">扫描艺术品/画作，轻度压缩，摩尔纹</string>
-    <string name="model_bandage">色带失真</string>
-    <string name="model_halftone">慢速、去除半色调网点</string>
     <string name="model_colorizer">灰度/黑白图像通用着色器，使用DDColor可获得更佳效果</string>
     <string name="model_deedge">边缘去除–</string>
     <string name="model_desharpen">去除过度锐化</string>
-    <string name="model_dither">慢速、抖动处理</string>
     <string name="model_gainres">抗锯齿、通用伪影、计算机生成图像</string>
-    <string name="merging">合并</string>
     <string name="model_kdm003_scans">KDM003扫描件处理</string>
     <string name="model_nmkd_jaywreck3_lite">轻量级图像增强模型</string>
     <string name="model_spongecolor_lite">简易快速着色，适用于卡通图像，效果欠佳</string>
@@ -1964,7 +1898,6 @@
     <string name="model_jpeg_80_100" formatted="false">优化接近无损图像（质量 80–100%），同时保留自然外观和细节。</string>
     <string name="model_deblr">略微减少图像模糊，提高清晰度而不引入伪影。</string>
     <string name="processing_channel">长时间运行的操作</string>
-    <string name="processing_image">处理图像</string>
     <string name="processing">处理中</string>
     <string name="model_artifacts_jpg_0_20">去除在极低质量图像（0–20%）中存在的严重JPEG压缩伪影。</string>
     <string name="model_artifacts_jpg_20_40">减少高度压缩图像（20–40%）中的强烈JPEG伪影。</string>
@@ -1972,7 +1905,6 @@
     <string name="model_artifacts_jpg_60_80">优化60–80%质量图像中的轻微JPEG伪影。</string>
     <string name="model_artifacts_jpg_80_100">略微减少近乎无损图像（80–100%）中的轻微JPEG伪影。</string>
     <string name="model_redetail_v2">增强精细细节和纹理，提升感知清晰度，同时避免严重的伪影。</string>
-    <string name="processing_finished">处理完成</string>
     <string name="processing_failed">处理失败</string>
     <string name="model_itf_skin_diffdetail_lite">增强皮肤纹理和细节，同时保持自然外观，优化速度。</string>
     <string name="model_sbdv_dejpeg">去除JPEG压缩伪影并恢复压缩照片的图像质量。</string>
@@ -2001,7 +1933,6 @@
     <string name="model_realesrgan_x4plus_anime_4b32f">针对动漫图像进行了优化的 X4 放大器；4B32F 变体，细节更清晰，线条流畅。</string>
     <string name="current_model_not_chunkable">当前模型不支持分块，图像将以原始尺寸处理，这可能会导致高内存消耗并且在低性能设备上产生问题</string>
     <string name="chunking_disabled">禁用分块，图像将以原始尺寸进行处理，这可能会导致高内存消耗并在低性能设备上产生问题，但可能会给出更好的推理结果</string>
-    <string name="chunking">分块</string>
     <string name="model_u2net">高精度抠图用图像分割模型</string>
     <string name="model_u2netp">U2Net 的轻量级版本，使用更少内存并更快地去除背景。</string>
     <string name="model_ddcolor">完整的 DDColor 模型可以很高的质量为大多数图像上色，且伪影最少。它是所有着色模型的最佳选择。</string>
@@ -2034,7 +1965,6 @@
     <string name="start_drop">开始掉落</string>
     <string name="end_drop">结束掉落</string>
     <string name="downloading">下载中</string>
-    <string name="smooth_shapes">光滑的形状</string>
     <string name="smooth_shapes_sub">使用超椭圆代替标准圆角矩形以获得更平滑、更自然的形状</string>
     <string name="shape_type">形状类型</string>
     <string name="cut">切角</string>
@@ -2152,7 +2082,6 @@
     <string name="cant_remove_all">无法删除所有页面</string>
     <string name="remove_pages_pdf">删除PDF页面</string>
     <string name="remove_pages_pdf_sub">从PDF文档中删除特定页面</string>
-    <string name="tap_to_remove">点击删除</string>
     <string name="manually">手动</string>
     <string name="crop_pdf">裁剪PDF</string>
     <string name="crop_pdf_sub">将文档页面裁剪到任意范围</string>
@@ -2221,7 +2150,6 @@
     <string name="annotation_markup">标记</string>
     <string name="annotation_unknown">未知</string>
     <string name="annotations">注释</string>
-    <string name="ungroup">取消分组</string>
     <string name="add_shadow_sub">使用可配置的颜色和偏移在图层后面添加模糊阴影</string>
     <string name="distortion_filter">内容感知失真</string>
     <string name="oom_description">内存不足，无法完成此操作。请尝试使用较小的图像、关闭其他应用程序或重新启动应用程序。</string>
@@ -2336,24 +2264,19 @@
     <string name="paddle_ocr_model_tamil">泰米尔语</string>
     <string name="paddle_ocr_model_telugu">泰卢固语</string>
     <string name="shader">着色器</string>
-    <string name="shader_preset">着色器预设</string>
     <string name="no_shader_selected">未选择着色器</string>
     <string name="shader_studio">着色器工作室</string>
     <string name="shader_studio_sub">创建、编辑、验证、导入和导出自定义片段着色器</string>
     <string name="saved_shaders">保存的着色器</string>
     <string name="shader_library_sub">打开保存的着色器，复制、导出、共享或删除</string>
-    <string name="new_shader">新着色器</string>
     <string name="shader_file">着色器文件</string>
-    <string name="itshader_json">.itshader JSON</string>
     <string name="shader_params_count">参数：%1$d</string>
-    <string name="shader_source">着色器源码</string>
     <string name="shader_main_body_info">只写 void main() 的主体。使用textureCoordinate作为 UV 坐标，使用 inputImageTexture 作为源采样器。</string>
     <string name="shader_helper_code">功能</string>
     <string name="shader_helper_code_info">在 void main() 之前插入可选的辅助函数、常量和结构。制服是从参数生成的。</string>
     <string name="shader_no_parameters">当着色器需要可编辑值时，在此处添加制服。</string>
     <string name="reset_shader">重置着色器</string>
     <string name="reset_shader_sub">当前的着色器草稿将被清除</string>
-    <string name="invalid_shader">着色器无效</string>
     <string name="shader_error_unsupported_version">不受支持的着色器版本 %1$d。支持的版本：%2$d。</string>
     <string name="shader_error_blank_name">着色器名称不能为空。</string>
     <string name="shader_error_blank_source">着色器源不能为空。</string>
@@ -2402,7 +2325,6 @@
     <string name="always_clear_exif">始终清除EXIF</string>
     <string name="always_clear_exif_sub">即使工具请求保留元数据，在保存时也会删除图像EXIF数据</string>
     <string name="help_tips">帮助和提示</string>
-    <string name="tutorials_count">%1$d 教程</string>
     <string name="open_tool">打开工具</string>
     <string name="help_tips_settings_sub">了解主要工具、导出选项、PDF 流程、颜色实用程序以及常见问题的修复</string>
     <string name="help_category_getting_started">入门</string>
@@ -2874,9 +2796,6 @@
     <string name="help_tip_tool_arrangement_title">整理工具</string>
     <string name="help_tip_tool_arrangement_subtitle">分组、排序、搜索和固定工具，使主屏幕符合您的实际工作流程</string>
     <string name="help_tip_tool_arrangement_page_title">使主屏幕更快</string>
-    <string name="help_tip_tool_arrangement_description">一旦您知道最常使用哪些工具，工具排列设置就值得调整。分组有助于探索，自定义顺序有助于增强记忆力，即使完整列表变大，收藏夹也能让日常工具保持可用。</string>
-    <string name="help_tip_tool_arrangement_step_1">在学习应用程序时或当您更喜欢按任务类型组织的工具时，请使用分组模式。</string>
-    <string name="help_tip_tool_arrangement_step_2">当您已经了解常用工具并且想要更少的卷轴时，请切换到自定义顺序。</string>
     <string name="help_tip_tool_arrangement_step_3">将搜索设置和收藏夹结合使用，以获取您记住名称但不希望始终可见的稀有工具。</string>
     <string name="help_tip_large_files_title">处理大文件</string>
     <string name="help_tip_large_files_subtitle">避免导出缓慢、内存压力和意外的大输出</string>
@@ -3215,7 +3134,6 @@
     <string name="help_tip_wallpaper_export_step_3">如果壁纸丢失或功能不可用，这通常是系统、权限或构建变体限制，而不是编辑设置。</string>
     <string name="shape_by_interaction_throttle">边角动画节流</string>
     <string name="copy_color_as">将颜色复制为</string>
-    <string name="hex_and_name">十六进制 + 名称</string>
     <string name="model_modnet">肖像抠图模型，用于快速人物剪裁，具有更柔软的头发和边缘处理。</string>
     <string name="model_zero_dcepp">使用零 DCE++ 曲线估计进行快速低光增强。</string>
     <string name="model_restormer_deraining">用于减少雨纹和潮湿天气伪影的 Restormer 图像恢复模型。</string>
@@ -3378,14 +3296,12 @@
     <string name="time">时间</string>
     <string name="shine">闪耀</string>
     <string name="dispersion">分散</string>
-    <string name="samples">样品</string>
     <string name="angle_coefficient">角度系数</string>
     <string name="gradient_coefficient">梯度系数</string>
     <string name="grid_type">网格型</string>
     <string name="distance_power">距离功率</string>
     <string name="scale_y">比例 Y</string>
     <string name="fuzziness">模糊性</string>
-    <string name="basis_type">基础类型</string>
     <string name="turbulence_factor">湍流系数</string>
     <string name="scaling">缩放</string>
     <string name="iterations">迭代</string>
@@ -3404,9 +3320,6 @@
     <string name="grid_hexagonal">六角形</string>
     <string name="grid_octagonal">八角形</string>
     <string name="grid_triangular">三角形</string>
-    <string name="fbm_ridged">脊状</string>
-    <string name="fbm_vl_noise">VL 噪声</string>
-    <string name="fbm_sc_noise">超导噪声</string>
     <string name="recent">最近的</string>
     <string name="no_recent_filters">还没有最近使用过的过滤器</string>
     <string name="search_keywords_texture_generation">纹理生成器 拉丝金属 焦散 细胞纹理 棋盘格 大理石 等离子 绗缝 木材 砖块 迷彩 单元格 云噪波 裂纹 织物 植被 蜂窝 冰 熔岩 星云 纸张 铁锈 沙土 烟雾 岩石 地形 高程地貌 水波纹</string>
@@ -3737,7 +3650,6 @@
     <string name="uuid_pattern_description">生成随机的通用唯一标识符 (UUID) 以确保文件名的唯一性。</string>
     <string name="rename_cannot_undone">重命名文件无法撤消。在继续之前请确保新名称正确。</string>
     <string name="confirm_rename_title">确认重命名</string>
-    <string name="markup_layers_side_menu_settings">侧面菜单设置</string>
     <string name="markup_layers_side_menu_scale">菜单规模</string>
     <string name="markup_layers_side_menu_alpha">阿尔法菜单</string>
     <string name="auto_white_balance">自动白平衡</string>
@@ -3996,10 +3908,8 @@
     <string name="duplicate_keep_oldest">最古老的</string>
     <string name="duplicate_keep_first_selected">首先选择的</string>
     <string name="keep">保持</string>
-    <string name="texture_category_nature">自然</string>
     <string name="texture_category_materials">材料</string>
     <string name="texture_category_space">太空</string>
-    <string name="texture_category_patterns">图案</string>
     <string name="texture_category_abstract">抽象的</string>
     <string name="texture_category_ornaments">装饰纹样</string>
     <string name="texture_category_botany">植物学</string>
@@ -4051,7 +3961,6 @@
     <string name="storage_is_read_only">该存储位置是只读的。选择其他位置并重试</string>
     <string name="file_is_too_large">文件对于此存储位置或操作来说太大</string>
     <string name="file_io_error">无法读取或写入该文件。重新连接存储并重试</string>
-    <string name="results_preview">结果预览</string>
     <string name="raw_development">RAW开发</string>
     <string name="raw_output_color_space">输出色彩空间</string>
     <string name="raw_highlight_recovery">亮点恢复</string>
@@ -4608,7 +4517,6 @@
     <string name="model_aesfa_style_transfer">一种审美特征感知风格转移模型，可从参考图像中捕获局部笔触、纹理、色调和空间特征。</string>
     <string name="model_vgg19_optimization_style_transfer">基于优化的神经风格迁移模型，使用 VGG19 特征和 Gram 矩阵来重新创建参考图像的颜色、纹理和笔触。</string>
     <string name="built_in_export_profiles">内置配置文件</string>
-    <string name="custom_export_profiles">定制配置文件</string>
     <string name="export_profile_web_optimized">网页优化</string>
     <string name="export_profile_web_thumbnail">网页缩略图</string>
     <string name="export_profile_instagram_square">Instagram 成片</string>
@@ -4783,7 +4691,6 @@
     <string name="gmic_param_metal">金属</string>
     <string name="gmic_param_minimum_brightness">最低亮度</string>
     <string name="gmic_param_minimum_red_blue_ratio_in_the_fringe">边缘的最小红蓝比例</string>
-    <string name="gmic_param_mixer">混合器</string>
     <string name="gmic_param_mixer_mode">混音器模式</string>
     <string name="gmic_param_morph_radius">变形半径</string>
     <string name="gmic_param_noon_for_midnight">中午到午夜</string>
@@ -5530,7 +5437,6 @@
     <string name="progressive_scaling">渐进式缩放</string>
     <string name="procedural_dampening">阻尼</string>
     <string name="random_color_dispersion">随机色散</string>
-    <string name="lama_model_link">下载喇嘛模型</string>
     <string name="only_lama_litert_model">只能导入 .tflite LaMa 模型</string>
     <string name="delete_lama_model_sub">删除LaMa模型？您可以稍后再次下载或导入</string>
     <string name="crop_preset_summary">页边距：左 %1$d%%，上 %2$d%%，右 %3$d%%，下 %4$d%%</string>
@@ -5580,15 +5486,12 @@
     <string name="help_tip_gallery_search_step_2">允许访问您要搜索的照片。在 Android 14 及更高版本上，您只能允许访问选定的照片。要查找更多照片，请同时授予应用程序访问这些照片的权限。</string>
     <string name="help_tip_gallery_search_step_3">第一个设置下载约 227 MB 的文件来识别照片内容。之后，无需互联网即可在您的设备上进行准备和搜索。您的照片和搜索查询不会发送到服务器。</string>
     <string name="help_tip_gallery_search_page_2_title">按名称或描述搜索</string>
-    <string name="help_tip_gallery_search_page_2_description">文件名搜索始终有效。启用语义照片搜索后，您还可以描述您想要在同一字段中查找的内容。首先显示文件名匹配项，然后显示最符合您的描述的照片。每张照片仅出现一次。</string>
     <string name="help_tip_gallery_search_page_2_step_1">要搜索照片内容，请使用简短、具体的描述，例如“沙发上的猫”或“雪中的红色汽车”。语义搜索支持 50 多种语言，包括英语和俄语。如果结果不符合您的预期，请尝试不同的词语。</string>
     <string name="help_tip_gallery_search_page_2_step_2">文件名搜索忽略大小写并查找名称中任意位置的文本。对于以 IMG 开头的名称使用 IMG*，对于以 .jpg 结尾的名称使用 *.jpg。开头或结尾带有星号的查询仅搜索文件名。</string>
     <string name="help_tip_gallery_search_page_2_step_3">搜索在当前相册和选定类别中查找。选择相册行中的全部以搜索所有可用的照片。即使在下载文件或准备照片时，文件名搜索也可以进行。清除搜索字段以返回浏览。</string>
     <string name="help_tip_gallery_search_page_3_title">准备照片以进行语义搜索</string>
     <string name="help_tip_gallery_search_page_3_description">该应用程序分析照片内容并保存数据，以便在您的设备上进行语义搜索和自动分类。大型图书馆可能需要时间来准备。照片准备好后，即可按内容搜索；文件名搜索始终有效。保存的数据在应用程序启动之间保留。</string>
-    <string name="help_tip_gallery_search_page_3_step_1">打开搜索设置可查看准备进度和已准备照片的数量。下载时，进度指示器取代了开关；点击它即可取消。照片和已完成的下载将被保留。重新打开语义照片搜索以继续设置。</string>
     <string name="help_tip_gallery_search_page_3_step_2">当语义照片搜索开启时，新的和更改的照片会在后台自动准备。未更改的照片使用保存的搜索数据。您不需要每次都手动开始准备。</string>
-    <string name="help_tip_gallery_search_page_3_step_3">当电池或存储空间不足时，Android 可能会延迟准备。如果出现错误，请检查照片访问和可用空间。下载文件时还需要互联网连接。然后点击重试；保留已准备好的照片的数据。</string>
     <string name="help_tip_gallery_search_page_4_title">浏览自动类别</string>
     <string name="help_tip_gallery_search_page_4_description">语义照片搜索组将照片按内容分为 16 个内置类别：人物、动物、自然、食物、文档、屏幕截图、车辆、旅行、建筑、艺术、体育、活动、夜晚、海滩、山脉和日落。类别可能会出错或丢失一些照片。</string>
     <string name="help_tip_gallery_search_page_4_step_1">类别出现在相册下方、大脑图标旁边，并且在搜索时保持可见。当当前专辑中有匹配项或被选中时，会显示内置类别。即使没有匹配项，您自己的类别仍然可见。无论您的搜索查询是什么，计数都会显示类别和当前相册中的照片。</string>
@@ -5686,9 +5589,7 @@
     <string name="gallery_search_download_hint">搜索照片内容需要一次性下载约227 MB。</string>
     <string name="gallery_search_description">按照片中的内容查找照片并浏览自动类别。文件名搜索始终有效。</string>
     <string name="gallery_search_hint">文件名或描述</string>
-    <string name="gallery_search_downloading">正在下载文件进行照片分析…</string>
     <string name="gallery_search_indexing">正在准备照片：%1$d（共 %2$d）</string>
-    <string name="gallery_search_indexed">准备的照片：%1$d</string>
     <string name="gallery_search_searching">正在搜索照片内容…</string>
     <string name="gallery_search_clear">删除搜索数据</string>
     <string name="gallery_search_clear_description">关闭语义照片搜索并删除其下载的文件和保存的搜索数据？您的照片、类别和阈值设置将被保留。文件名搜索仍然有效。</string>
@@ -5723,7 +5624,6 @@
     <string name="gallery_people_threshold_description">如果一个组包含不同的人，请增加此值。如果一个人被分成几组，则降低该值。保存时更改将生效。</string>
     <string name="gallery_people_cover">群组中的面孔</string>
     <string name="gallery_people_cover_description">点击一张脸来选择封面。排除属于其他人的面孔；照片被保留。</string>
-    <string name="gallery_people_exclude">从组中排除</string>
     <string name="gallery_people_merge">合并</string>
     <string name="gallery_people_hide">隐藏组</string>
     <string name="gallery_people_hide_description">从主列表中隐藏该组。照片被保留。</string>
@@ -6134,7 +6034,6 @@
     <string name="assistant_model_not_installed">型号未安装</string>
     <string name="assistant_stop">停止</string>
     <string name="assistant_regenerate">再生</string>
-    <string name="assistant_cancelled">取消</string>
     <string name="assistant_send">发送</string>
     <string name="assistant_model_unavailable">型号在此设备上不可用</string>
     <string name="assistant_generation_error">无法生成答案</string>
@@ -8144,10 +8043,6 @@
     <string name="assistant_gallery_no_search">在缩小范围或询问更多结果之前开始照片搜索。</string>
     <string name="assistant_gallery_parse_error">请说明要查找哪些照片：描述内容、人物姓名、日期、相册或文件名。我还可以帮助您使用 ImageToolbox 工具和设置。</string>
     <string name="assistant_gallery_open">打开画廊</string>
-    <string name="assistant_gallery_invalid_date">请说明日期或范围，例如“2026 年 7 月”或“2026-07-01 至 2026-07-31”。检查日期是否存在以及范围在开始后结束。</string>
-    <string name="assistant_gallery_missing_literal">在过滤器名称后指定专辑或文件名。将包含空格的名称放在引号中。</string>
-    <string name="assistant_gallery_unsupported_condition">此搜索支持可见内容、命名人员、日期、一张专辑和文件名。尚不支持排除、精确文本或 GPS 匹配、多种文件格式和请求的结果计数。请调整这些条件。</string>
-    <string name="assistant_gallery_ambiguous_name">几个有名字的人都符合这个措辞。请使用图库中显示的全名。</string>
     <string name="assistant_gallery_closest">没有精确匹配。以下是最接近的可用照片；您的人员、日期、相册和文件名过滤器仍然适用。</string>
     <string name="short_side">短边</string>
     <string name="long_side">长边</string>
@@ -9926,7 +9821,6 @@
     <string name="texture_quarter_turns">四分之一圈</string>
     <string name="replace_exif">替换 EXIF</string>
     <string name="exif_camera_profile">相机配置文件</string>
-    <string name="exif_profile_smartphone">智能手机</string>
     <string name="exif_profile_dslr">单反相机</string>
     <string name="exif_profile_mirrorless">无反相机</string>
     <string name="exif_profile_compact">紧凑型相机</string>
@@ -10049,7 +9943,6 @@
     <string name="copy_palette_hex_sub">将所有颜色复制到剪贴板，每行一个十六进制代码</string>
     <string name="select_text">选择文本</string>
     <string name="select_text_sub">直接从图像复制文本</string>
-    <string name="markup_reset_text_box">重置文本框大小</string>
     <string name="default_paint_alpha">默认绘制 Alpha</string>
     <string name="text_spacing">文字间距</string>
     <string name="line_spacing">行距</string>
@@ -10718,8 +10611,6 @@
     <string name="video_filter_field">要保留的场</string>
     <string name="video_filter_top_field">上场</string>
     <string name="video_filter_bottom_field">下场</string>
-    <string name="video_filter_focus">对焦区域</string>
-    <string name="video_filter_fps">每秒帧数</string>
     <string name="video_filter_selection">应用到选定时段</string>
     <string name="video_filter_edit_interval">拖动时间轴两端的滑块</string>
     <string name="video_filter_teal_orange">青色和橙色</string>
@@ -10740,7 +10631,6 @@
     <string name="video_filter_help_motion_difference">显示相邻帧之间的变化。静止区域变黑。</string>
     <string name="video_filter_help_strobe">按指定帧率更新画面，保持视频和音频时长不变。</string>
     <string name="video_filter_help_scanlines">添加像 CRT 屏幕一样的移动水平线。调整间距和强度。</string>
-    <string name="video_filter_help_cube_lut">选择 .cube 文件或已安装的 LUT。调整强度以控制调色效果。</string>
     <string name="video_silence_none">当前设置下未检测到静音片段</string>
     <string name="video_silence_all">整条音轨的音量都低于阈值。请降低阈值以保留部分声音。</string>
     <string name="video_silence_result">要删除的静音：%1$s\n修剪后的视频长度：%2$s</string>

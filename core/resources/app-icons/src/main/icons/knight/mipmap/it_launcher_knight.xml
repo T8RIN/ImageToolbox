@@ -54,13 +54,13 @@
             android:fillColor="#344550" />
         <path
             android:pathData="M29 77L54 88L80 77"
-            android:strokeColor="@color/it_knight_gradient_3"
+            android:strokeColor="@color/it_antique_gold_gradient"
             android:strokeWidth="1.2"
             android:strokeLineJoin="round"
             android:strokeLineCap="round" />
         <path
             android:pathData="M29.65 40a1.35 1.35 0 1 1 2.7 0a1.35 1.35 0 1 1 -2.7 0ZM76.65 40a1.35 1.35 0 1 1 2.7 0a1.35 1.35 0 1 1 -2.7 0ZM52.7 31a1.3 1.3 0 1 1 2.6 0a1.3 1.3 0 1 1 -2.6 0Z"
-            android:fillColor="@color/it_knight_gradient_3" />
+            android:fillColor="@color/it_antique_gold_gradient" />
         <group
             android:scaleX="0.8"
             android:scaleY="0.8"

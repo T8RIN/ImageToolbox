@@ -1,6 +1,6 @@
 # Highlight.js Themes
 
-This directory contains **256 minified CSS theme files** for
+The [themes directory](src/main/assets/code-preview/themes) contains **256 minified CSS theme files** for
 [highlight.js](https://highlightjs.org/) version **11.11.1**, used by the
 ImageToolbox Code Preview tool.
 
@@ -18,6 +18,9 @@ Only the **minified** variants (`*.min.css`) are included - one file per theme.
 The full list of available themes is also browsable at the
 [highlight.js GitHub repository](https://github.com/highlightjs/highlight.js/tree/main/src/styles).
 
+The GitHub and GitHub Dark themes are by github.com, maintained by @Hirse.
+See the [highlight.js license](src/main/assets/code-preview/themes/LICENSE).
+
 ## Directory structure
 
 ```
@@ -32,11 +35,7 @@ themes/
     └── ...
 ```
 
-> **Note:** The `compose-highlight` library also bundles 4 themes as its own
-> assets (`atom-one-dark`, `atom-one-light`, `tomorrow`, `tomorrow-night`).
-> Those live in the library module under
-> `compose-highlight/src/main/assets/compose-highlight/themes/` and are
-> separate from this directory.
+The built-in themes in `compose-highlight` are separate from this directory.
 
 ## How themes are loaded
 

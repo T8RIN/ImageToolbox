@@ -39,7 +39,7 @@
         android:strokeLineCap="round" />
     <path
         android:pathData="M33 19Q43 24 46 23L54 27L62 23Q65 24 75 19C71 39 62 28 54 35C46 28 37 39 33 19Z"
-        android:fillColor="@color/it_masquerade_gradient_2" />
+        android:fillColor="@color/it_bright_gold_gradient" />
     <path
         android:pathData="M38 23Q47 25 54 29Q61 25 70 23Q66 32 60 30L54 34L48 30Q42 32 38 23Z"
         android:fillColor="#CC2D5D" />

@@ -19,7 +19,6 @@
     <string name="size">Mărime %1$s</string>
     <string name="height">Înălțime %1$s</string>
     <string name="quality">Calitatea</string>
-    <string name="extension">Extensie</string>
     <string name="resize_type">Tip de redimensionare</string>
     <string name="explicit">Explicit</string>
     <string name="flexible">Flexibil</string>
@@ -32,7 +31,6 @@
     <string name="reset">Resetare</string>
     <string name="restart_app">Repornește aplicația</string>
     <string name="copied">Copiat în clipboard</string>
-    <string name="exception">Excepție</string>
     <string name="edit_exif">Editare EXIF</string>
     <string name="ok">Ok</string>
     <string name="no_exif">Nu s-au găsit date EXIF</string>
@@ -78,7 +76,6 @@
     <string name="customization">Personalizare</string>
     <string name="allow_image_monet">Permiteți monetizarea imaginii</string>
     <string name="language">Limbă</string>
-    <string name="image_too_large_preview">Imaginea este prea mare pentru previzualizare, dar salvarea va fi încercată oricum</string>
     <string name="loading">Se încarcă…</string>
     <string name="smth_went_wrong">Ceva nu a mers bine: %1$s</string>
     <string name="pick_image">Alegeți imaginea pentru a începe</string>
@@ -185,12 +182,9 @@
     <string name="photo_picker_sub">Selector de fotografii modern Android, care apare în partea de jos a ecranului, poate funcționa numai pe Android 12+. Are probleme cu primirea metadatelor EXIF</string>
     <string name="file_explorer_picker_sub">Utilizați intenția GetContent (Obțineți conținut) pentru a selecta imaginea. Funcționează peste tot, dar se știe că are probleme cu primirea imaginilor selectate pe unele dispozitive. Nu este vina mea.</string>
     <string name="order_sub">Determină ordinea instrumentelor pe ecranul principal</string>
-    <string name="sequence_num">sequenceNum</string>
-    <string name="original_filename">originalFilename</string>
     <string name="add_original_filename">Adăugați numele fișierului original</string>
     <string name="add_original_filename_sub">Dacă este activată, adaugă numele fișierului original în numele imaginii de ieșire</string>
     <string name="replace_sequence_number_sub">Dacă este activată, înlocuiește marcajul de timp standard cu numărul de secvență a imaginii dacă utilizați procesarea în lot</string>
-    <string name="filename_not_work_with_photopicker">Adăugarea numelui original al fișierului nu funcționează dacă este selectată sursa de imagine a selectorului de fotografii</string>
     <string name="load_image_from_net">Încărcați imaginea de pe net</string>
     <string name="load_image_from_net_sub">Încărcați orice imagine de pe internet pentru a o previzualiza, mări, edita și salva dacă doriți.</string>
     <string name="no_image">Nicio imagine</string>
@@ -229,7 +223,6 @@
     <string name="sphere_refraction">Refracția sferei</string>
     <string name="refractive_index">Indicele de refracție</string>
     <string name="glass_sphere_refraction">Refracția sferei de sticlă</string>
-    <string name="color_matrix">Matricea de culori</string>
     <string name="quantizationLevels">Niveluri de cuantizare</string>
     <string name="smooth_toon">Toon neted</string>
     <string name="toon">Toon</string>
@@ -251,10 +244,8 @@
     <string name="gallery_picker">Galerie</string>
     <string name="file_explorer_picker">Explorator de fișiere</string>
     <string name="gallery_picker_sub">Selector simplu de imagini pentru galerie. Acesta va funcționa numai dacă aveți o aplicație care oferă selectare media</string>
-    <string name="options_arrangement">Aranjament de opțiuni</string>
     <string name="edit">Editare</string>
     <string name="order">Ordine</string>
-    <string name="content_scale">Scara de conținut</string>
     <string name="emojis_count">Numărul de emoji</string>
     <string name="file_proceed">Fișier procesat</string>
     <string name="pick_file">Alegeți fișierul</string>
@@ -266,8 +257,6 @@
     <string name="found_s">S-a găsit %1$s</string>
     <string name="auto_cache_clearing">Ștergerea automată a memoriei cache</string>
     <string name="tools">Instrumente</string>
-    <string name="group_options_by_type">Grupați opțiunile după tip</string>
-    <string name="group_options_by_type_sub">Grupează opțiunile de pe ecranul principal în funcție de tipul lor, în loc de un aranjament personalizat al listei</string>
     <string name="cannot_change_arrangement_while_options_grouping_enabled">Nu se poate modifica aranjamentul în timp ce gruparea opțiunilor este activată</string>
     <string name="edit_screenshot">Editați captura de ecran</string>
     <string name="secondary_customization">Personalizare secundară</string>
@@ -355,7 +344,6 @@
     <string name="pipette">Pipetă</string>
     <string name="draw_mode">Mod de desen</string>
     <string name="create_issue">Creați o problemă</string>
-    <string name="something_went_wrong_emphasis">Oops… Ceva nu a mers bine. Îmi puteți scrie folosind opțiunile de mai jos și voi încerca să găsesc o soluție</string>
     <string name="resize_and_convert_sub">Modificați dimensiunea imaginilor date sau convertiți-le în alte formate, de asemenea, acolo puteți edita metadatele EXIF dacă alegeți o singură imagine</string>
     <string name="presets_sub_bytes" formatted="false">Pre-setarea aici determină % din fișierul de ieșire, de exemplu, dacă selectați pre-setarea 50 pe o imagine de 5 mb, atunci veți obține o imagine de 2,5 mb după salvare</string>
     <string name="crashlytics_sub">Acest lucru permite aplicației să colecteze rapoarte de crash-uri manual</string>
@@ -369,8 +357,6 @@
     <string name="saving_almost_complete">Salvarea este aproape finalizată. Anularea acum va necesita salvarea din nou.</string>
     <string name="allow_betas_sub">Verificarea actualizărilor va include versiunile beta ale aplicațiilor, dacă este activată</string>
     <string name="brush_softness">Moliciunea periei</string>
-    <string name="draw_arrows">Desenați săgeți</string>
-    <string name="draw_arrows_sub">Dacă este activată, calea de desen va fi reprezentată ca o săgeată îndreptată</string>
     <string name="crop_description">Imaginile vor fi decupate central la dimensiunea introdusă. Pânza va fi extinsă cu culoarea de fundal dată dacă imaginea este mai mică decât dimensiunile introduse.</string>
     <string name="donation">Donație</string>
     <string name="horizontal">Orizontal</string>
@@ -407,7 +393,6 @@
     <string name="image_stitching_sub">Combinați imaginile date pentru a obține una mare</string>
     <string name="fidelity_sub">O schemă care este foarte asemănătoare cu schema de conținut</string>
     <string name="check_for_updates">Verificați pentru actualizări</string>
-    <string name="image_orientation">Orientarea imaginii</string>
     <string name="content">Conținut</string>
     <string name="disabled">Dezactivată</string>
     <string name="vertical">Vertical</string>
@@ -503,7 +488,6 @@
     <string name="hermite_sub">Tehnica de interpolare matematică care utilizează valorile și derivatele la punctele finale ale unui segment de curbă pentru a genera o curbă netedă și continuă</string>
     <string name="lanczos_sub">Metodă de reeșantionare care menține interpolarea de înaltă calitate prin aplicarea unei funcții sinc ponderate la valorile pixelilor</string>
     <string name="mitchell_sub">Metodă de reeșantionare care utilizează un filtru de convoluție cu parametri ajustabili pentru a obține un echilibru între claritate și anti-aliasing în imaginea scalată</string>
-    <string name="spline_sub">Utilizează funcții polinomiale definite în bucăți pentru a interpola fără probleme și a aproxima o curbă sau o suprafață, o reprezentare flexibilă și continuă a formei</string>
     <string name="only_clip_sub">Salvarea în spațiul de stocare nu va fi efectuată, iar imaginea va fi încercată să fie pusă doar în clipboard</string>
     <string name="allow_multiple_languages">Permite mai multe limbi</string>
     <string name="segmentation_mode_osd_only">Numai orientare și detectarea scripturilor</string>
@@ -526,7 +510,6 @@
     <string name="offset_y">Offset Y</string>
     <string name="watermarking_image_sub">Această imagine va fi folosită ca model pentru filigranare</string>
     <string name="frame_delay">Întârziere de cadru</string>
-    <string name="millis">milis</string>
     <string name="fps">FPS</string>
     <string name="dithering">Dithering</string>
     <string name="quantizier">Quantizier</string>
@@ -534,7 +517,6 @@
     <string name="bayer_two_dithering">Bayer Two Cat Two Dithering</string>
     <string name="jarvis_judice_ninke_dithering">Jarvis Judice Ninke Dithering</string>
     <string name="false_floyd_steinberg_dithering">Fals Floyd Steinberg Dithering</string>
-    <string name="b_spline_sub">Utilizează funcții polinomiale bicubice definite în bucăți pentru a interpola fără probleme și a aproxima o curbă sau o suprafață, o reprezentare flexibilă și continuă a formei</string>
     <string name="tilt_shift">Tilt Shift</string>
     <string name="corruption_shift_x">Corupția Shift X</string>
     <string name="corruption_shift_y">Schimbul de corupție Y</string>
@@ -681,7 +663,6 @@
     <string name="spline">Splina</string>
     <string name="basic">De bază</string>
     <string name="default_value">Valoare implicită</string>
-    <string name="value_in_range">Valoare în intervalul %1$s - %2$s</string>
     <string name="sigma">Sigma</string>
     <string name="spatial_sigma">Sigma spațială</string>
     <string name="median_blur">Neclaritate mediană</string>
@@ -726,8 +707,6 @@
     <string name="use_size_of_first_frame">Utilizați dimensiunea Primului cadru</string>
     <string name="use_size_of_first_frame_sub">Înlocuiți dimensiunea specificată cu dimensiunile primului cadru</string>
     <string name="repeat_count">Repetați numărătoarea</string>
-    <string name="use_lasso">Folosește Lasso</string>
-    <string name="use_lasso_sub">Folosește Lasso ca în modul desen pentru a efectua ștergerea</string>
     <string name="original_image_preview_alpha">Previzualizare imagine originală Alpha</string>
     <string name="random_emojis_sub">Emoji-ul din bara de aplicații va fi schimbat continuu prin aleatoriu în loc să fie folosit unul selectat</string>
     <string name="random_emojis">Emoji aleatorii</string>
@@ -747,7 +726,6 @@
     <string name="no_data">Nu există date</string>
     <string name="download_description">Pentru funcționarea corectă a Tesseract OCR, datele de antrenament suplimentare (%1$s) trebuie descărcate pe dispozitivul dvs. \nDoriți să descărcați %2$s date?</string>
     <string name="download">Descarca</string>
-    <string name="no_connection">Fără conexiune, verificați-o și încercați din nou pentru a descărca modele de tren</string>
     <string name="downloaded_languages">Limbi descărcate</string>
     <string name="available_languages">Limbi disponibile</string>
     <string name="segmentation_mode">Modul de segmentare</string>
@@ -757,7 +735,6 @@
     <string name="stitch_mode">Modul de cusătură</string>
     <string name="rows_count">Număr de rânduri</string>
     <string name="columns_count">Numărul de coloane</string>
-    <string name="use_pixel_switch">Utilizați Pixel Switch</string>
     <string name="use_pixel_switch_sub">Comutatorul asemănător pixelilor va fi folosit în locul materialului Google pe care l-ați bazat</string>
     <string name="slide">Slide</string>
     <string name="side_by_side">Unul langa altul</string>
@@ -769,7 +746,6 @@
     <string name="force_exif_widget_initial_value">Forțați valoarea inițială</string>
     <string name="force_exif_widget_initial_value_sub">Forțează ca widgetul exif să fie verificat inițial</string>
     <string name="favorite">Favorite</string>
-    <string name="b_spline">B Spline</string>
     <string name="native_stack_blur">Estompare nativă a stivei</string>
     <string name="inverse_fill_type">Tip de umplere inversă</string>
     <string name="inverse_fill_type_sub">Dacă este activată, toate zonele care nu sunt mascate vor fi filtrate în locul comportamentului implicit</string>
@@ -806,8 +782,6 @@
     <string name="select_apng_image_to_start">Alegeți imaginea APNG pentru a începe</string>
     <string name="motion_blur">Neclaritate de miscare</string>
     <string name="apng_type_to_apng_sub">Convertiți un lot de imagini în fișier APNG</string>
-    <string name="zip">Zip</string>
-    <string name="zip_sub">Creați un fișier Zip din fișiere sau imagini date</string>
     <string name="drag_handle_width">Trageți Lățimea mânerului</string>
     <string name="confetti_type">Tip confetti</string>
     <string name="festive">Festiv</string>
@@ -866,7 +840,6 @@
     <string name="delete_template_warn">Sunteți pe cale să ștergeți filtrul șablon selectat. Această operațiune nu poate fi anulată</string>
     <string name="compression_type">Tipul de compresie</string>
     <string name="tag_color_space">Spațiul de culoare</string>
-    <string name="scale_color_space">Scală spațiu de culoare</string>
     <string name="tag_compression">Comprimare</string>
     <string name="tiff_compression_scheme">Schemă de compresie TIFF</string>
     <string name="engine_mode">Modul motorului</string>
@@ -874,12 +847,10 @@
     <string name="lossy_compression">Compresie cu pierderi</string>
     <string name="lagrange_3_sub">Un filtru de interpolare Lagrange de ordinul 3, care oferă o precizie mai bună și rezultate mai netede pentru scalarea imaginilor</string>
     <string name="image_splitting">Împărțirea imaginii</string>
-    <string name="crf_sub">O valoare de %1$s înseamnă o compresie lentă, rezultând o dimensiune relativ mică a fișierului. %2$s înseamnă o compresie mai rapidă, rezultând un fișier mare.</string>
     <string name="base_64_tools_sub">Decodați șirul Base64 în imagine sau codificați imaginea în format Base64</string>
     <string name="tesseract_options">Opțiuni Tesseract</string>
     <string name="image_splitting_sub">Împărțiți o singură imagine pe rânduri sau coloane</string>
     <string name="image_stacking_sub">Stivuiți imagini una peste alta cu moduri de amestecare alese</string>
-    <string name="qr_code_sub">Scanați codul QR și obțineți conținutul acestuia sau lipiți șirul dvs. de caractere pentru a genera unul nou</string>
     <string name="images_to_svg">Imagini în Svg</string>
     <string name="links_preview">Previzualizare linkuri</string>
     <string name="collage_maker">Creare colaj</string>
@@ -888,12 +859,10 @@
     <string name="collage_type">Tipul colajului</string>
     <string name="lossy_compression_sub">Folosește compresia cu pierderi pentru a reduce dimensiunea fișierului în loc de compresie fără pierderi</string>
     <string name="images_to_svg_sub">Transformați imagini raster în trasee vectoriale</string>
-    <string name="convert_sub">Convertiți loturile de imagini în formatul dat</string>
     <string name="watermark_size">Dimensiunea filigranului</string>
     <string name="options_below_is_for_images">Opțiunile de mai jos sunt pentru salvarea imaginilor, nu a PDF-urilor</string>
     <string name="as_qr_code">Ca imagine de cod QR</string>
     <string name="grant_camera_permission_to_scan_qr_code">Acordați permisiunea camerei în setări pentru a scana codul QR</string>
-    <string name="scan_qr_code">Scanați codul QR</string>
     <string name="scan_qr_code_to_replace_content">Scanați codul QR pentru a înlocui conținutul din câmp sau tastați ceva pentru a genera un nou cod QR</string>
     <string name="links_preview_sub">Permite preluarea previzualizării linkurilor în locuri în care puteți obține text (QRCode, OCR etc.)</string>
     <string name="links">Linkuri</string>
@@ -958,10 +927,8 @@
     <string name="lanczos2_sub">O metodă de reeșantionare care utilizează un filtru Lanczos cu 2 lobi pentru interpolare de înaltă calitate cu artefacte minime</string>
     <string name="lanczos3_sub">O metodă de reeșantionare care utilizează un filtru Lanczos cu 3 lobi pentru o interpolare de înaltă calitate cu artefacte minime</string>
     <string name="lanczos4_sub">O metodă de reeșantionare care utilizează un filtru Lanczos cu 4 lobi pentru o interpolare de înaltă calitate cu artefacte minime</string>
-    <string name="lanczos_bessel_sub">Metodă de reeșantionare care menține interpolarea de înaltă calitate prin aplicarea unei funcții Bessel (jinc) la valorile pixelilor</string>
     <string name="ci_channel">Canal CI</string>
     <string name="image_for_histogram">Această imagine va fi utilizată pentru a genera histograme RGB și de luminozitate</string>
-    <string name="constant_rate_factor">Factor de rată constantă (CRF)</string>
     <string name="lanczos_6_sub">Un filtru de reeșantionare Lanczos cu un ordin mai mare de 6, care oferă o scalare mai clară și mai precisă a imaginii</string>
     <string name="sphinx_sub">O metodă avansată de reeșantionare care oferă o interpolare de înaltă calitate cu artefacte minime</string>
     <string name="coordinates_rounding_tolerance">Coordonate toleranță de rotunjire</string>
@@ -1029,10 +996,7 @@
     <string name="fast_gaussian_blur_2d">Blur Gaussian rapid 2D</string>
     <string name="fast_gaussian_blur_3d">Blur gaussian rapid 3D</string>
     <string name="fast_gaussian_blur_4d">Blur Gaussian rapid 4D</string>
-    <string name="lanczos_bessel">Lanczos Bessel</string>
     <string name="sorting">Triere</string>
-    <string name="sort_by_date">Data</string>
-    <string name="sort_by_date_reversed">Data (inversată)</string>
     <string name="sort_by_name">Nume</string>
     <string name="sort_by_name_reversed">Nume (inversat)</string>
     <string name="channels_configuration">Configurarea canalelor</string>
@@ -1057,7 +1021,6 @@
     <string name="legacy">Moştenire</string>
     <string name="lstm_network">Rețeaua LSTM</string>
     <string name="legacy_and_lstm">Legacy și LSTM</string>
-    <string name="convert">Convertit</string>
     <string name="add_new_folder">Adăugați un dosar nou</string>
     <string name="tag_bits_per_sample">Biți pe probă</string>
     <string name="tag_photometric_interpretation">Interpretare fotometrică</string>
@@ -1222,7 +1185,6 @@
     <string name="draw_regular_star">Desenați o stea obișnuită</string>
     <string name="draw_regular_star_sub">Desenați o stea care va fi o formă obișnuită în loc de liberă</string>
     <string name="antialias">Antialias</string>
-    <string name="antialias_sub">Activează antialiasing pentru a preveni marginile ascuțite</string>
     <string name="click_to_start_scanning">Faceți clic pentru a începe scanarea</string>
     <string name="start_scanning">Începeți scanarea</string>
     <string name="save_as_pdf">Salvați ca PDF</string>
@@ -1355,7 +1317,6 @@
     <string name="sand_painting">Pictura pe nisip</string>
     <string name="fit_to_bounds">Fit To Bounds</string>
     <string name="languages_imported">Limbi importate cu succes</string>
-    <string name="backup_ocr_models">Backup modele OCR</string>
     <string name="import_word">Import</string>
     <string name="export">Export</string>
     <string name="position">Poziţie</string>
@@ -1375,7 +1336,6 @@
     <string name="hdr">HDR</string>
     <string name="gotham">Gotham</string>
     <string name="simple_sketch">Schiță simplă</string>
-    <string name="soft_glow">Strălucire moale</string>
     <string name="color_poster">Poster color</string>
     <string name="tri_tone">Tri Ton</string>
     <string name="third_color">A treia culoare</string>
@@ -1446,7 +1406,6 @@
     <string name="hide_status_bar">Ascundeți bara de stare</string>
     <string name="frequency">Frecvenţă</string>
     <string name="noise_type">Tip de zgomot</string>
-    <string name="rotation_type">Tip de rotație</string>
     <string name="fractal_type">Tip fractal</string>
     <string name="octaves">Octave</string>
     <string name="lacunarity">Lacunaritatea</string>
@@ -1532,9 +1491,6 @@
     <string name="edit_layer">Editați stratul</string>
     <string name="beta">Beta</string>
     <string name="clear_selection">Ștergeți selecția</string>
-    <string name="base_64">Baza 64</string>
-    <string name="options">Opțiuni</string>
-    <string name="actions">Acțiuni</string>
     <string name="outline_color">Culoarea conturului</string>
     <string name="outline_size">Dimensiunea conturului</string>
     <string name="rotation">Rotaţie</string>
@@ -1553,8 +1509,6 @@
     <string name="match_sub">Sumele de control sunt egale, poate fi sigur</string>
     <string name="difference_sub">Sumele de control nu sunt egale, fișierul poate fi nesigur!</string>
     <string name="wrong_font">Numai fonturile TTF și OTF pot fi importate</string>
-    <string name="import_font">Import font (TTF/OTF)</string>
-    <string name="export_fonts">Exportați fonturi</string>
     <string name="imported_fonts">Fonturi importate</string>
     <string name="error_while_saving">Eroare la salvarea încercării, încercați să schimbați folderul de ieșire</string>
     <string name="filename_is_not_set">Numele fișierului nu este setat</string>
@@ -1584,8 +1538,6 @@
     <string name="gradient_maker_type_image_mesh_sub">Compune gradient de plasă din partea de sus a imaginilor date</string>
     <string name="points_customization">Personalizare puncte</string>
     <string name="grid_size">Dimensiunea grilei</string>
-    <string name="resolution_x">Rezoluția X</string>
-    <string name="resolution_y">Rezoluția Y</string>
     <string name="resolution">Rezoluţie</string>
     <string name="pixel_by_pixel">Pixel cu pixel</string>
     <string name="highlight_color">Evidențiați Culoare</string>
@@ -1593,8 +1545,6 @@
     <string name="scan_barcode">Scanați codul de bare</string>
     <string name="height_ratio">Raportul de înălțime</string>
     <string name="barcode_type">Tip cod de bare</string>
-    <string name="enforce_bw">Aplicați alb/negru</string>
-    <string name="enforce_bw_sub">Imaginea codului de bare va fi complet alb-negru și nu va fi colorată după tema aplicației</string>
     <string name="barcodes_sub">Scanați orice cod de bare (QR, EAN, AZTEC, …) și obțineți conținutul acestuia sau inserați textul pentru a genera unul nou</string>
     <string name="no_barcode_found">Nu a fost găsit niciun cod de bare</string>
     <string name="generated_barcode_will_be_here">Codul de bare generat va fi aici</string>
@@ -1724,8 +1674,6 @@
     <string name="target_lens_profile">Fișierul de profil al obiectivului țintă în format JSON</string>
     <string name="download_ready_lens_profiles">Descărcați profile de lentile gata</string>
     <string name="part_percents">Procente de parte</string>
-    <string name="export_as_json">Exportați ca JSON</string>
-    <string name="export_as_json_sub">Copiați șirul cu date din paletă ca reprezentare json</string>
     <string name="seam_carving">Sculptura cusături</string>
     <string name="home_screen">Ecranul de pornire</string>
     <string name="lock_screen">Blocare ecran</string>
@@ -1746,7 +1694,6 @@
     <string name="processing_screenshot">Se procesează captură de ecran</string>
     <string name="screenshot_not_captured_try_again">Captura de ecran nu a fost capturată, încercați din nou</string>
     <string name="skipped_saving">Salvarea a fost omisă</string>
-    <string name="skipped_saving_multiple">%1$s fișiere au fost ignorate</string>
     <string name="allow_skip_if_larger">Permiteți săriți dacă este mai mare</string>
     <string name="allow_skip_if_larger_sub">Unele instrumente vor putea sări peste salvarea imaginilor dacă dimensiunea fișierului rezultat ar fi mai mare decât cea originală</string>
     <string name="qr_type_calendar_event">Eveniment din calendar</string>
@@ -1798,7 +1745,6 @@
     <string name="add_address">Adăugați adresa</string>
     <string name="website">Site-ul web</string>
     <string name="add_website">Adăugați site-ul web</string>
-    <string name="formatted_name">Nume formatat</string>
     <string name="qr_code_top_image">Această imagine va fi folosită pentru a plasa deasupra codului de bare</string>
     <string name="code_customization">Personalizarea codului</string>
     <string name="qr_logo_image">Această imagine va fi folosită ca logo în centrul codului QR</string>
@@ -1806,8 +1752,6 @@
     <string name="logo_padding">Captuseala cu logo</string>
     <string name="logo_size">Dimensiunea logo-ului</string>
     <string name="logo_corners">Colțuri de logo</string>
-    <string name="fourth_eye">Al patrulea ochi</string>
-    <string name="fourth_eye_description">Adaugă simetria ochiului codului qr adăugând al patrulea ochi în colțul de jos</string>
     <string name="pixel_shape">Forma pixelului</string>
     <string name="frame_shape">Forma cadrului</string>
     <string name="ball_shape">Forma mingii</string>
@@ -1818,7 +1762,6 @@
     <string name="hyper_os_sub">Stilul ca Xiaomi HyperOS</string>
     <string name="mask_pattern">Model de mască</string>
     <string name="code_may_be_not_scannable">Este posibil ca acest cod să nu poată fi scanat, modificați parametrii de aspect pentru a-l face citibil cu toate dispozitivele</string>
-    <string name="not_scannable">Nu se poate scana</string>
     <string name="launcher_mode_sub">Instrumentele vor arăta ca lansatorul de aplicații pe ecranul de pornire pentru a fi mai compact</string>
     <string name="launcher_mode">Modul Lansator</string>
     <string name="flood_fill_sub">Umple o zonă cu pensula și stilul selectate</string>
@@ -1895,22 +1838,14 @@
     <string name="model_scunet_gray_15_fp16">Zgomot general, imagini în tonuri de gri</string>
     <string name="model_scunet_gray_25_fp16">Zgomot general, imagini în tonuri de gri, mai puternice</string>
     <string name="model_scunet_gray_50_fp16">Zgomot general, imagini în tonuri de gri, cel mai puternic</string>
-    <string name="model_jpeg_destroyer">Compresie generală</string>
-    <string name="model_jaywreck">Compresie generală</string>
-    <string name="model_h264">Texturizare, compresie h264</string>
-    <string name="model_vhs">compresie VHS</string>
     <string name="model_cinepak">Compresie non-standard (cinepak, msvideo1, roq)</string>
     <string name="model_debink_v4">Compresie Bink, mai bună la geometrie</string>
     <string name="model_debink_v5">Compresie bink, mai puternică</string>
     <string name="model_debink_v6">Bink compresie, moale, păstrează detaliile</string>
     <string name="model_antialias">Eliminarea efectului de treaptă, netezirea</string>
-    <string name="model_kdm_scans">Artă/desene scanate, compresie ușoară, moire</string>
-    <string name="model_bandage">Bande de culoare</string>
-    <string name="model_halftone">Încet, eliminând semitonurile</string>
     <string name="model_colorizer">Colorizator general pentru imagini în tonuri de gri/bw, pentru rezultate mai bune utilizați DDColor</string>
     <string name="model_deedge">Îndepărtarea marginilor</string>
     <string name="model_desharpen">Îndepărtează supra-ascuțirea</string>
-    <string name="model_dither">Încet, tremurând</string>
     <string name="model_gainres">Anti-aliasing, artefacte generale, CGI</string>
     <string name="model_kdm003_scans">KDM003 scanează procesarea</string>
     <string name="model_nmkd_jaywreck3_lite">Model ușor de îmbunătățire a imaginii</string>
@@ -1922,7 +1857,6 @@
     <string name="model_jpeg_destroyer_v2">Îndepărtarea artefactelor JPEG V2</string>
     <string name="model_nmkd_h264_texturize">Îmbunătățirea texturii H.264</string>
     <string name="model_vhs_sharpen">Ascuțire și îmbunătățire VHS</string>
-    <string name="merging">Fuzionarea</string>
     <string name="chunk_size">Dimensiunea bucatilor</string>
     <string name="overlap_size">Dimensiune de suprapunere</string>
     <string name="note_chunk_info">Imaginile de peste %1$s px vor fi tăiate și procesate în bucăți, suprapunerea le combină pentru a preveni cusăturile vizibile.</string>
@@ -1962,7 +1896,6 @@
     <string name="model_spongecolor_lite">Colorare simpla si rapida, desene animate, nu ideala</string>
     <string name="model_deblr">Reduce ușor neclaritatea imaginii, îmbunătățind claritatea fără a introduce artefacte.</string>
     <string name="processing_channel">Operațiuni de lungă durată</string>
-    <string name="processing_image">Procesarea imaginii</string>
     <string name="processing">Prelucrare</string>
     <string name="model_artifacts_jpg_0_20">Îndepărtează artefactele mari de compresie JPEG în imagini de calitate foarte scăzută (0–20%).</string>
     <string name="model_artifacts_jpg_20_40">Reduce artefactele JPEG puternice în imaginile foarte comprimate (20–40%).</string>
@@ -1970,7 +1903,6 @@
     <string name="model_artifacts_jpg_60_80">Rafinează artefactele JPEG ușoare în imagini de calitate destul de înaltă (60–80%).</string>
     <string name="model_artifacts_jpg_80_100">Reduce subtil artefactele JPEG minore în imagini aproape fără pierderi (80–100%).</string>
     <string name="model_redetail_v2">Îmbunătățește detaliile și texturile fine, îmbunătățind claritatea percepută fără artefacte grele.</string>
-    <string name="processing_finished">Procesare terminată</string>
     <string name="processing_failed">Procesarea nu a reușit</string>
     <string name="model_itf_skin_diffdetail_lite">Îmbunătățește texturile și detaliile pielii, păstrând în același timp un aspect natural, optimizat pentru viteză.</string>
     <string name="model_sbdv_dejpeg">Îndepărtează artefactele de compresie JPEG și restabilește calitatea imaginii pentru fotografiile comprimate.</string>
@@ -2004,7 +1936,6 @@
     </plurals>
     <string name="current_model_not_chunkable">Modelul actual nu acceptă fragmentarea, imaginea va fi procesată la dimensiunile originale, acest lucru poate cauza un consum mare de memorie și probleme cu dispozitivele low-end</string>
     <string name="chunking_disabled">Îmbunătățirea în bucăți este dezactivată, imaginea va fi procesată la dimensiunile originale, acest lucru poate cauza un consum mare de memorie și probleme cu dispozitivele de ultimă generație, dar poate oferi rezultate mai bune la inferență</string>
-    <string name="chunking">Bucățire</string>
     <string name="model_u2net">Model de segmentare a imaginii de mare precizie pentru eliminarea fundalului</string>
     <string name="model_u2netp">Versiune ușoară a U2Net pentru eliminarea mai rapidă a fundalului cu o utilizare mai mică a memoriei.</string>
     <string name="model_ddcolor">Modelul complet DDColor oferă o colorare de înaltă calitate pentru imagini generale cu artefacte minime. Cea mai bună alegere dintre toate modelele de colorare.</string>
@@ -2037,7 +1968,6 @@
     <string name="start_drop">Începeți Drop</string>
     <string name="end_drop">Sfârșește Drop</string>
     <string name="downloading">Descărcarea</string>
-    <string name="smooth_shapes">Forme netede</string>
     <string name="smooth_shapes_sub">Folosiți superelipse în loc de dreptunghiuri rotunjite standard pentru forme mai fine și mai naturale</string>
     <string name="shape_type">Tip de formă</string>
     <string name="cut">Tăiați</string>
@@ -2155,7 +2085,6 @@
     <string name="cant_remove_all">Nu se pot elimina toate paginile</string>
     <string name="remove_pages_pdf">Eliminați paginile PDF</string>
     <string name="remove_pages_pdf_sub">Eliminați anumite pagini din documentul PDF</string>
-    <string name="tap_to_remove">Atinge Pentru a elimina</string>
     <string name="manually">Manual</string>
     <string name="crop_pdf">Decupați PDF</string>
     <string name="crop_pdf_sub">Decupați paginile documentului la orice limite</string>
@@ -2224,7 +2153,6 @@
     <string name="annotation_markup">Markup</string>
     <string name="annotation_unknown">Necunoscut</string>
     <string name="annotations">Adnotări</string>
-    <string name="ungroup">Degrupați</string>
     <string name="add_shadow_sub">Adăugați umbră încețoșată în spatele stratului cu culori și decalaje configurabile</string>
     <string name="distortion_filter">Distorsiuni în funcție de conținut</string>
     <string name="oom_description">Nu este suficientă memorie pentru a finaliza această acțiune. Încercați să utilizați o imagine mai mică, să închideți alte aplicații sau să reporniți aplicația.</string>
@@ -2338,24 +2266,19 @@
     <string name="paddle_ocr_model_tamil">tamil</string>
     <string name="paddle_ocr_model_telugu">Telugu</string>
     <string name="shader">Shader</string>
-    <string name="shader_preset">Shader presetat</string>
     <string name="no_shader_selected">Nu a fost selectat niciun shader</string>
     <string name="shader_studio">Shader Studio</string>
     <string name="shader_studio_sub">Creați, editați, validați, importați și exportați shadere de fragmente personalizate</string>
     <string name="saved_shaders">Nuanțe salvate</string>
     <string name="shader_library_sub">Deschideți shaderele salvate, duplicați, exportați, partajați sau ștergeți</string>
-    <string name="new_shader">Shader nou</string>
     <string name="shader_file">Fișier Shader</string>
-    <string name="itshader_json">.itshader JSON</string>
     <string name="shader_params_count">Parametri: %1$d</string>
-    <string name="shader_source">Sursa de umbrire</string>
     <string name="shader_main_body_info">Scrieți numai corpul lui void main(). Utilizați textureCoordinate pentru coordonatele UV și inputImageTexture ca eșantionare sursă.</string>
     <string name="shader_helper_code">Funcții</string>
     <string name="shader_helper_code_info">Funcții de ajutor opționale, constante și structuri inserate înainte de void main(). Uniformele sunt generate din parametri.</string>
     <string name="shader_no_parameters">Adăugați uniforme aici când shader-ul are nevoie de valori editabile.</string>
     <string name="reset_shader">Resetați shaderul</string>
     <string name="reset_shader_sub">Schița actuală a shaderului va fi ștearsă</string>
-    <string name="invalid_shader">Shader nevalid</string>
     <string name="shader_error_unsupported_version">Versiunea shader neacceptată %1$d. Versiunea acceptată: %2$d.</string>
     <string name="shader_error_blank_name">Numele shaderului nu trebuie să fie necompletat.</string>
     <string name="shader_error_blank_source">Sursa shader nu trebuie să fie goală.</string>
@@ -2405,7 +2328,6 @@
     <string name="always_clear_exif">Ștergeți întotdeauna EXIF</string>
     <string name="always_clear_exif_sub">Eliminați datele EXIF ale imaginii la salvare, chiar și atunci când un instrument solicită păstrarea metadatelor</string>
     <string name="help_tips">Ajutor și sfaturi</string>
-    <string name="tutorials_count">%1$d tutoriale</string>
     <string name="open_tool">Deschide instrumentul</string>
     <string name="help_tips_settings_sub">Aflați principalele instrumente, opțiuni de export, fluxuri PDF, utilitare de culoare și remedieri pentru probleme comune</string>
     <string name="help_category_getting_started">Noțiuni de bază</string>
@@ -2877,9 +2799,6 @@
     <string name="help_tip_tool_arrangement_title">Aranjați instrumentele</string>
     <string name="help_tip_tool_arrangement_subtitle">Grupați, comandați, căutați și fixați instrumentele astfel încât ecranul principal să se potrivească cu fluxul dvs. de lucru real</string>
     <string name="help_tip_tool_arrangement_page_title">Faceți ecranul principal mai rapid</string>
-    <string name="help_tip_tool_arrangement_description">Setările de aranjare a instrumentelor merită ajustate odată ce știți ce instrumente folosiți cel mai mult. Gruparea ajută la explorare, ordinea personalizată ajută memoria musculară, iar favoritele mențin instrumentele zilnice accesibile chiar și atunci când lista completă devine mare.</string>
-    <string name="help_tip_tool_arrangement_step_1">Utilizați modul grupat în timp ce învățați aplicația sau când preferați instrumente organizate după tipul de activitate.</string>
-    <string name="help_tip_tool_arrangement_step_2">Treceți la comanda personalizată atunci când vă cunoașteți deja instrumentele frecvente și doriți mai puține defilări.</string>
     <string name="help_tip_tool_arrangement_step_3">Utilizați setările de căutare și favoritele împreună pentru instrumentele rare pe care le amintiți după nume, dar nu doriți să fie vizibile tot timpul.</string>
     <string name="help_tip_large_files_title">Gestionați fișiere mari</string>
     <string name="help_tip_large_files_subtitle">Evitați exporturile lente, presiunea memoriei și producția neașteptat de mare</string>
@@ -3218,7 +3137,6 @@
     <string name="help_tip_wallpaper_export_step_3">Dacă lipsește un tapet sau funcția nu este disponibilă, este de obicei o limitare de sistem, o permisiune sau o variantă de construcție, mai degrabă decât o setare de editare.</string>
     <string name="shape_by_interaction_throttle">Corners Animation Throttle</string>
     <string name="copy_color_as">Copiați culoarea ca</string>
-    <string name="hex_and_name">HEX + nume</string>
     <string name="model_modnet">Model de covoraș portret pentru decupaje rapide de persoane, cu păr mai moale și manevrare a marginilor.</string>
     <string name="model_zero_dcepp">Îmbunătățire rapidă în condiții de lumină scăzută folosind estimarea curbei Zero-DCE++.</string>
     <string name="model_restormer_deraining">Model de restaurare a imaginii Restormer pentru reducerea dungilor de ploaie și a artefactelor pe vreme umedă.</string>
@@ -3381,14 +3299,12 @@
     <string name="time">Timp</string>
     <string name="shine">Strălucire</string>
     <string name="dispersion">Dispersia</string>
-    <string name="samples">Mostre</string>
     <string name="angle_coefficient">Coeficientul unghiului</string>
     <string name="gradient_coefficient">Coeficient de gradient</string>
     <string name="grid_type">Tip grilă</string>
     <string name="distance_power">Putere la distanță</string>
     <string name="scale_y">Scara Y</string>
     <string name="fuzziness">Neclaritate</string>
-    <string name="basis_type">Tipul de bază</string>
     <string name="turbulence_factor">Factorul de turbulență</string>
     <string name="scaling">Scalare</string>
     <string name="iterations">Iterații</string>
@@ -3407,9 +3323,6 @@
     <string name="grid_hexagonal">Hexagonal</string>
     <string name="grid_octagonal">Octogonal</string>
     <string name="grid_triangular">Triunghiular</string>
-    <string name="fbm_ridged">Crestată</string>
-    <string name="fbm_vl_noise">VL Zgomot</string>
-    <string name="fbm_sc_noise">SC Zgomot</string>
     <string name="recent">Recent</string>
     <string name="no_recent_filters">Nu există încă filtre utilizate recent</string>
     <string name="search_keywords_texture_generation">generator de textură metal periat caustică celular tablă de șah marmură plasmă pilota lemn cărămidă camuflaj nor de celule crăpătură țesătură frunziș fagure de miere gheață lavă nebuloasă hârtie rugină nisip fum piatră teren topografie apă ondulare</string>
@@ -3740,7 +3653,6 @@
     <string name="uuid_pattern_description">Generează un identificator unic universal (UUID) aleatoriu pentru a asigura unicitatea numelui de fișier.</string>
     <string name="rename_cannot_undone">Redenumirea fișierelor nu poate fi anulată. Asigurați-vă că noile nume sunt corecte înainte de a continua.</string>
     <string name="confirm_rename_title">Confirmați redenumirea</string>
-    <string name="markup_layers_side_menu_settings">Setări din meniul lateral</string>
     <string name="markup_layers_side_menu_scale">Scara meniului</string>
     <string name="markup_layers_side_menu_alpha">Meniu alfa</string>
     <string name="auto_white_balance">Balans de alb automat</string>
@@ -4000,10 +3912,8 @@
     <string name="duplicate_keep_oldest">Cel mai vechi</string>
     <string name="duplicate_keep_first_selected">Prima selectată</string>
     <string name="keep">Păstrează</string>
-    <string name="texture_category_nature">Natură</string>
     <string name="texture_category_materials">Materiale</string>
     <string name="texture_category_space">Spaţiu</string>
-    <string name="texture_category_patterns">Modele</string>
     <string name="texture_category_abstract">Abstract</string>
     <string name="texture_category_ornaments">Ornamente</string>
     <string name="texture_category_botany">Botanică</string>
@@ -4054,7 +3964,6 @@
     <string name="storage_is_read_only">Această locație de stocare este doar pentru citire. Alegeți o altă locație și încercați din nou</string>
     <string name="file_is_too_large">Fișierul este prea mare pentru această locație de stocare sau operație</string>
     <string name="file_io_error">Fișierul nu a putut fi citit sau scris. Reconectați spațiul de stocare și încercați din nou</string>
-    <string name="results_preview">Previzualizarea rezultatelor</string>
     <string name="raw_development">Dezvoltare RAW</string>
     <string name="raw_output_color_space">Spațiu de culoare de ieșire</string>
     <string name="raw_highlight_recovery">Evidențiați recuperarea</string>
@@ -4611,7 +4520,6 @@
     <string name="model_aesfa_style_transfer">Un model de transfer de stil conștient de caracteristicile estetice care surprinde pensulele locale, texturile, tonurile și caracteristicile spațiale din imaginea de referință.</string>
     <string name="model_vgg19_optimization_style_transfer">Un model de transfer de stil neuronal bazat pe optimizare care folosește caracteristicile VGG19 și matrice Gram pentru a recrea culorile, texturile și pensulele imaginii de referință.</string>
     <string name="built_in_export_profiles">Profile încorporate</string>
-    <string name="custom_export_profiles">Profiluri personalizate</string>
     <string name="export_profile_web_optimized">Web optimizat</string>
     <string name="export_profile_web_thumbnail">Miniatură web</string>
     <string name="export_profile_instagram_square">Postare pătrată pe Instagram</string>
@@ -4786,7 +4694,6 @@
     <string name="gmic_param_metal">Metal</string>
     <string name="gmic_param_minimum_brightness">Luminozitate minimă</string>
     <string name="gmic_param_minimum_red_blue_ratio_in_the_fringe">Raport minim roșu:albastru în franjuri</string>
-    <string name="gmic_param_mixer">Mixer</string>
     <string name="gmic_param_mixer_mode">Modul mixer</string>
     <string name="gmic_param_morph_radius">Raza de morfologie</string>
     <string name="gmic_param_noon_for_midnight">Amiază pentru miezul nopții</string>
@@ -5533,7 +5440,6 @@
     <string name="progressive_scaling">Scalare progresivă</string>
     <string name="procedural_dampening">Amortire</string>
     <string name="random_color_dispersion">Dispersia aleatorie a culorilor</string>
-    <string name="lama_model_link">Descărcați modelul LaMa</string>
     <string name="only_lama_litert_model">Numai modelele .tflite LaMa pot fi importate</string>
     <string name="delete_lama_model_sub">Ștergeți modelul LaMa? Îl puteți descărca sau importa din nou mai târziu</string>
     <string name="crop_preset_summary">Margini: stânga %1$d%%, sus %2$d%%, dreapta %3$d%%, jos %4$d%%</string>
@@ -5583,15 +5489,12 @@
     <string name="help_tip_gallery_search_step_2">Permiteți accesul la fotografiile pe care doriți să le căutați. Pe Android 14 și versiuni ulterioare, puteți permite accesul numai la fotografiile selectate. Pentru a găsi mai multe fotografii, acordați și aplicației acces la ele.</string>
     <string name="help_tip_gallery_search_step_3">Prima configurare descarcă aproximativ 227 MB de fișiere pentru recunoașterea conținutului foto. După aceea, pregătirea și căutarea funcționează pe dispozitivul dvs. fără internet. Fotografiile și interogările dvs. de căutare nu sunt trimise la un server.</string>
     <string name="help_tip_gallery_search_page_2_title">Căutați după nume sau descriere</string>
-    <string name="help_tip_gallery_search_page_2_description">Căutarea numelor de fișier funcționează întotdeauna. Cu căutarea semantică de fotografii activată, puteți descrie și ceea ce doriți să găsiți în același câmp. Potrivirile numelor de fișier apar mai întâi, urmate de fotografiile care se potrivesc cel mai bine cu descrierea dvs. Fiecare fotografie apare o singură dată.</string>
     <string name="help_tip_gallery_search_page_2_step_1">Pentru a căuta conținut foto, utilizați o descriere scurtă și specifică, cum ar fi „o pisică pe o canapea” sau „o mașină roșie în zăpadă”. Căutarea semantică acceptă peste 50 de limbi, inclusiv engleză și rusă. Dacă rezultatele nu sunt cele așteptate, încercați cuvinte diferite.</string>
     <string name="help_tip_gallery_search_page_2_step_2">Căutarea numelor de fișier ignoră majuscule și găsește text oriunde în nume. Utilizați IMG* pentru numele care încep cu IMG sau *.jpg pentru numele care se termină cu .jpg. O interogare cu un asterisc la început sau la sfârșit caută numai numele fișierelor.</string>
     <string name="help_tip_gallery_search_page_2_step_3">Căutarea arată în albumul curent și categoria selectată. Alegeți Toate în rândul albumului pentru a căuta toate fotografiile disponibile. Căutarea numelor de fișiere funcționează chiar și în timp ce fișierele sunt descărcate sau fotografiile sunt pregătite. Ștergeți câmpul de căutare pentru a reveni la navigare.</string>
     <string name="help_tip_gallery_search_page_3_title">Pregătiți fotografii pentru căutare semantică</string>
     <string name="help_tip_gallery_search_page_3_description">Aplicația analizează conținutul fotografiilor și salvează date pentru căutare semantică și categorii automate pe dispozitiv. Pregătirea unei biblioteci mari poate dura timp. Căutarea după conținut devine disponibilă pe măsură ce fotografiile sunt pregătite; căutarea de nume de fișier funcționează peste tot. Datele salvate sunt păstrate între lansările aplicației.</string>
-    <string name="help_tip_gallery_search_page_3_step_1">Deschideți setările de căutare pentru a vedea progresul pregătirii și numărul de fotografii pregătite. În timpul descărcării, un indicator de progres înlocuiește comutatorul; atingeți-l pentru a anula. Fotografiile și descărcările finalizate sunt păstrate. Reactivați căutarea semantică de fotografii pentru a continua configurarea.</string>
     <string name="help_tip_gallery_search_page_3_step_2">În timp ce căutarea semantică a fotografiilor este activată, fotografiile noi și modificate sunt pregătite automat în fundal. Fotografiile neschimbate folosesc datele de căutare salvate. Nu este nevoie să începeți pregătirea manual de fiecare dată.</string>
-    <string name="help_tip_gallery_search_page_3_step_3">Android poate întârzia pregătirea atunci când bateria sau spațiul de stocare sunt scăzute. Dacă apare o eroare, verificați accesul la fotografii și spațiul liber. De asemenea, este necesară o conexiune la internet în timp ce fișierele se descarcă. Apoi atingeți Încercați din nou; se păstrează datele pentru fotografiile deja pregătite.</string>
     <string name="help_tip_gallery_search_page_4_title">Răsfoiți categoriile automate</string>
     <string name="help_tip_gallery_search_page_4_description">Grupurile de căutare semantică de fotografii au pregătit fotografii în funcție de conținutul lor în 16 categorii încorporate: oameni, animale, natură, alimente, documente, capturi de ecran, vehicule, călătorii, arhitectură, artă, sport, evenimente, noapte, plajă, munți și apus de soare. Categoriile pot face greșeli sau pot pierde unele fotografii.</string>
     <string name="help_tip_gallery_search_page_4_step_1">Categoriile apar sub albume, lângă pictograma creierului și rămân vizibile în timpul căutării. Categoriile încorporate sunt afișate atunci când au potriviri în albumul curent sau sunt selectate. Propriile categorii rămân vizibile chiar și fără potriviri. Numărătoarea arată fotografiile din categoria și albumul curent, indiferent de interogarea dvs. de căutare.</string>
@@ -5689,9 +5592,7 @@
     <string name="gallery_search_download_hint">Căutarea conținutului foto necesită o descărcare unică de aproximativ 227 MB.</string>
     <string name="gallery_search_description">Găsiți fotografii după ce se află în ele și răsfoiți categoriile automate. Căutarea numelor de fișier funcționează întotdeauna.</string>
     <string name="gallery_search_hint">Numele fișierului sau descrierea</string>
-    <string name="gallery_search_downloading">Se descarcă fișiere pentru analiza foto…</string>
     <string name="gallery_search_indexing">Se pregătesc fotografii: %1$d din %2$d</string>
-    <string name="gallery_search_indexed">Fotografii pregătite: %1$d</string>
     <string name="gallery_search_searching">Se caută conținut foto…</string>
     <string name="gallery_search_clear">Ștergeți datele de căutare</string>
     <string name="gallery_search_clear_description">Dezactivați căutarea semantică de fotografii și ștergeți fișierele descărcate și datele de căutare salvate? Fotografiile, categoriile și setările de prag vor fi păstrate. Căutarea numelor de fișier va funcționa în continuare.</string>
@@ -5726,7 +5627,6 @@
     <string name="gallery_people_threshold_description">Măriți această valoare dacă un grup conține persoane diferite. Reduceți-l dacă o persoană este împărțită în mai multe grupuri. Modificările se aplică atunci când salvați.</string>
     <string name="gallery_people_cover">Fețe în grup</string>
     <string name="gallery_people_cover_description">Atingeți o față pentru a alege coperta. Excludeți fețele care aparțin altcuiva; fotografiile sunt păstrate.</string>
-    <string name="gallery_people_exclude">Excludeți din grup</string>
     <string name="gallery_people_merge">Îmbinați</string>
     <string name="gallery_people_hide">Ascunde grupul</string>
     <string name="gallery_people_hide_description">Ascunde acest grup din lista principală. Fotografiile sunt păstrate.</string>
@@ -6135,7 +6035,6 @@
     <string name="assistant_model_not_installed">Model neinstalat</string>
     <string name="assistant_stop">Stop</string>
     <string name="assistant_regenerate">Regenera</string>
-    <string name="assistant_cancelled">Anulat</string>
     <string name="assistant_send">Trimite</string>
     <string name="assistant_model_unavailable">Model indisponibil pe acest dispozitiv</string>
     <string name="assistant_generation_error">Nu s-a putut genera un răspuns</string>
@@ -8145,10 +8044,6 @@
     <string name="assistant_gallery_no_search">Începeți o căutare de fotografii înainte de a o restrânge sau de a cere mai multe rezultate.</string>
     <string name="assistant_gallery_parse_error">Vă rugăm să clarificați ce fotografii să găsiți: descrieți conținutul, numiți persoane, date, un album sau un nume de fișier. De asemenea, pot ajuta cu instrumentele și setările ImageToolbox.</string>
     <string name="assistant_gallery_open">Deschide galeria</string>
-    <string name="assistant_gallery_invalid_date">Vă rugăm să clarificați data sau intervalul, de exemplu „iulie 2026” sau „2026-07-01 până la 2026-07-31”. Verificați dacă datele există și intervalul se termină după ce începe.</string>
-    <string name="assistant_gallery_missing_literal">Specificați un album sau un nume de fișier după numele filtrului. Puneți nume care conțin spații între ghilimele.</string>
-    <string name="assistant_gallery_unsupported_condition">Această căutare acceptă conținut vizibil, persoane numite, date, un album și un nume de fișier. Excluderile, textul exact sau potrivirea GPS, formatele multiple de fișiere și numărul de rezultate solicitate nu sunt încă acceptate. Vă rugăm să ajustați aceste condiții.</string>
-    <string name="assistant_gallery_ambiguous_name">Mai multe persoane numite se potrivesc cu această formulare. Vă rugăm să utilizați numele complet afișat în galerie.</string>
     <string name="assistant_gallery_closest">Fără potriviri exacte. Iată cele mai apropiate fotografii disponibile; Filtrele dvs. privind persoanele, data, albumul și numele fișierelor sunt încă aplicate.</string>
     <string name="short_side">Latura Scurt</string>
     <string name="long_side">Latura Lungă</string>
@@ -9927,7 +9822,6 @@
     <string name="texture_quarter_turns">Sferturi de rotație</string>
     <string name="replace_exif">Înlocuiește EXIF</string>
     <string name="exif_camera_profile">Profilul camerei</string>
-    <string name="exif_profile_smartphone">Smartphone</string>
     <string name="exif_profile_dslr">DSLR</string>
     <string name="exif_profile_mirrorless">Fără oglindă</string>
     <string name="exif_profile_compact">Aparat foto compact</string>
@@ -10052,7 +9946,6 @@
     <string name="copy_palette_hex_sub">Copiați toate culorile în clipboard, un cod HEX pe linie</string>
     <string name="select_text">Selectați text</string>
     <string name="select_text_sub">Copiați textul direct din imagine</string>
-    <string name="markup_reset_text_box">Resetați dimensiunea casetei de text</string>
     <string name="default_paint_alpha">Vopsea implicită Alpha</string>
     <string name="text_spacing">Spațierea textului</string>
     <string name="line_spacing">Spațiere între linii</string>
@@ -10721,8 +10614,6 @@
     <string name="video_filter_field">Câmp de păstrat</string>
     <string name="video_filter_top_field">Superior</string>
     <string name="video_filter_bottom_field">Inferior</string>
-    <string name="video_filter_focus">Zona focalizată</string>
-    <string name="video_filter_fps">Cadre pe secundă</string>
     <string name="video_filter_selection">Aplicați la interval</string>
     <string name="video_filter_edit_interval">Trageți de marcajele de pe axa timpului</string>
     <string name="video_filter_teal_orange">Verde-albăstrui și portocaliu</string>
@@ -10743,7 +10634,6 @@
     <string name="video_filter_help_motion_difference">Afișează modificările dintre cadrele adiacente. Zonele staționare devin negre.</string>
     <string name="video_filter_help_strobe">Menține cadrele la rata aleasă fără a modifica durata video sau audio.</string>
     <string name="video_filter_help_scanlines">Adaugă linii orizontale în mișcare ca un ecran CRT. Reglați distanța și intensitatea.</string>
-    <string name="video_filter_help_cube_lut">Alegeți un fișier .cube sau un LUT instalat. Puterea controlează cât de mult din noua gradare a culorilor este amestecată în videoclip.</string>
     <string name="video_silence_none">Nu s-au găsit pauze cu aceste setări</string>
     <string name="video_silence_all">Întreaga pistă este sub prag. Coborâți-l pentru a păstra puțin sunet.</string>
     <string name="video_silence_result">Pauze de eliminat: %1$s\nDurata videoclipului după decupare: %2$s</string>

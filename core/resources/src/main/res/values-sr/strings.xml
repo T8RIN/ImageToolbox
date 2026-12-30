@@ -22,7 +22,6 @@
     <string name="reset">Reset</string>
     <string name="something_went_wrong">Nešto ići zabluda</string>
     <string name="copied">Prepisivati na clipboard</string>
-    <string name="exception">Izuzetak</string>
     <string name="edit_exif">Edit EXIF.</string>
     <string name="ok">Ok</string>
     <string name="no_exif">No EXIF podatak pronađen</string>
@@ -122,10 +121,8 @@
     <string name="smth_went_wrong">Nešto ići zabluda: %1$s</string>
     <string name="size">Broj %1$s</string>
     <string name="loading">Loading…</string>
-    <string name="image_too_large_preview">Image i odveć veliko na preview, ali free volja biti kušati na spremati free anyway</string>
     <string name="pick_image">Izabrati image na početak</string>
     <string name="quality">Svojstvo</string>
-    <string name="extension">Produživanje</string>
     <string name="resize_type">Resize tip</string>
     <string name="explicit">Explicit</string>
     <string name="flexible">Fleksibilan</string>
@@ -149,7 +146,6 @@
     <string name="crosshatch">Цроссхатцх</string>
     <string name="sobel_edge">Собел едге</string>
     <string name="delete_exif">Избриши ЕКСИФ</string>
-    <string name="options_arrangement">Опције аранжмана</string>
     <string name="edit">Уредити</string>
     <string name="fill">Филл</string>
     <string name="light_aka_illumination">Светлост</string>
@@ -230,7 +226,6 @@
     <string name="sphere_refraction">Рефракција сфере</string>
     <string name="refractive_index">Индекс преламања</string>
     <string name="glass_sphere_refraction">Рефракција стаклене сфере</string>
-    <string name="color_matrix">Матрица боја</string>
     <string name="opacity">Непрозирност</string>
     <string name="limits_resize_sub">Промените величину дате слике да бисте пратили дате границе ширине и висине уз чување односа ширине и висине</string>
     <string name="posterize">Постеризе</string>
@@ -251,13 +246,9 @@
     <string name="image_source">Извор слике</string>
     <string name="photo_picker">Бирач фотографија</string>
     <string name="gallery_picker">Галерија</string>
-    <string name="content_scale">Скала садржаја</string>
     <string name="emojis_count">Емоџији се рачунају</string>
-    <string name="sequence_num">секвенцаНум</string>
-    <string name="original_filename">оригиналФиленаме</string>
     <string name="add_original_filename">Додајте оригинално име датотеке</string>
     <string name="add_original_filename_sub">Ако је омогућено, додаје оригинално име датотеке у име излазне слике</string>
-    <string name="filename_not_work_with_photopicker">Додавање оригиналног назива датотеке не функционише ако је изабран извор слике за бирач фотографија</string>
     <string name="draw">Драв</string>
     <string name="file_size">Величина фајла</string>
     <string name="file_proceed">Фајл обрађен</string>
@@ -293,8 +284,6 @@
     <string name="copy">Копирај</string>
     <string name="warning_bytes">Чување у режиму %1$s може бити нестабилно, јер је формат без губитака</string>
     <string name="image_size_warning">Покушај да сачувате слику са датом ширином и висином може изазвати ООМ грешку, урадите то на сопствену одговорност и немојте рећи да вас нисам упозорио!</string>
-    <string name="group_options_by_type">Групирајте опције по типу</string>
-    <string name="group_options_by_type_sub">Групе опције на главном екрану њиховог типа уместо прилагођеног распореда листе</string>
     <string name="cannot_change_arrangement_while_options_grouping_enabled">Није могуће променити распоред док је груписање опција омогућено</string>
     <string name="activate_files">Онемогућили сте апликацију Датотеке, активирајте је да бисте користили ову функцију</string>
     <string name="cipher_sub">Шифрујте и дешифрујте било коју датотеку (не само слику) на основу АЕС крипто алгоритма</string>
@@ -311,7 +300,6 @@
     <string name="channel_shift_x">Померање канала Кс</string>
     <string name="tent_blur">Тент Блур</string>
     <string name="email">Емаил</string>
-    <string name="draw_arrows">Цртање стрелица</string>
     <string name="restore_image">Врати слику</string>
     <string name="auto_erase_background">Аутоматско брисање позадине</string>
     <string name="emotions">Емоције</string>
@@ -386,7 +374,6 @@
     <string name="erase_background">Обриши позадину</string>
     <string name="restore_background">Врати позадину</string>
     <string name="blur_radius">Радијус замућења</string>
-    <string name="something_went_wrong_emphasis">Упс… Нешто је пошло наопако. Можете ми писати користећи опције испод и ја ћу покушати да пронађем решење</string>
     <string name="resize_and_convert_sub">Промените величину датих слика или их конвертујте у друге формате. ЕКСИФ метаподаци се такође могу уређивати овде ако одаберете једну слику.</string>
     <string name="crashlytics_sub">Ово омогућава апликацији да ручно прикупља извештаје о паду</string>
     <string name="analytics">Аналитика</string>
@@ -396,13 +383,11 @@
     <string name="effort_sub">Вредност %1$s значи брзу компресију, што резултира релативно великом величином датотеке. %2$s значи спорију компресију, што резултира мањом датотеком.</string>
     <string name="saving_almost_complete">Чување је скоро завршено. Ако сада откажете, поново ћете морати да сачувате.</string>
     <string name="allow_betas">Дозволи бета верзије</string>
-    <string name="draw_arrows_sub">Ако је омогућено, путања за цртање ће бити представљена као показивачка стрелица</string>
     <string name="allow_betas_sub">Провера ажурирања ће укључити бета верзије апликације ако је омогућена</string>
     <string name="brush_softness">Мекоћа четкице</string>
     <string name="donation">Донација</string>
     <string name="pick_at_least_two_images">Изаберите најмање 2 слике</string>
     <string name="output_image_scale">Скала излазне слике</string>
-    <string name="image_orientation">Оријентација слике</string>
     <string name="horizontal">Хоризонтално</string>
     <string name="vertical">Вертикала</string>
     <string name="scale_small_images_to_large">Скалирајте мале слике на велике</string>
@@ -474,7 +459,6 @@
     <string name="hann_sub">Функција прозора се често примењује у обради сигнала да би се смањило спектрално цурење и побољшала тачност анализе фреквенције сужавањем ивица сигнала</string>
     <string name="magnifier_sub">Омогућава лупу на врху прста у режимима цртања ради боље приступачности</string>
     <string name="lanczos_sub">Метода поновног узорковања која одржава интерполацију високог квалитета применом пондерисане синк функције на вредности пиксела</string>
-    <string name="spline_sub">Користи полиномске функције дефинисане по комадима за глатку интерполацију и апроксимацију криве или површине, флексибилно и континуирано представљање облика</string>
     <string name="force_exif_widget_initial_value_sub">Форсира екиф виџет да се прво провери</string>
     <string name="allow_multiple_languages">Дозволи више језика</string>
     <string name="segmentation_mode_auto_osd">Аутоматска оријентација &amp; Детекција скрипте</string>
@@ -502,7 +486,6 @@
     <string name="use_size_of_first_frame_sub">Замените наведену величину димензијама првог оквира</string>
     <string name="repeat_count">Репеат Цоунт</string>
     <string name="frame_delay">Фраме Делаи</string>
-    <string name="millis">миллис</string>
     <string name="fps">ФПС</string>
     <string name="bayer_three_dithering">Баиер Тхрее Би Тхрее Дитхеринг</string>
     <string name="bayer_four_dithering">Баиер Фоур Би Фоур Дитхеринг</string>
@@ -679,7 +662,6 @@
     <string name="nearest">Најближи</string>
     <string name="spline">Сплине</string>
     <string name="default_value">Задана вриједност</string>
-    <string name="value_in_range">Вредност у опсегу %1$s - %2$s</string>
     <string name="sigma">Сигма</string>
     <string name="spatial_sigma">Спатиал Сигма</string>
     <string name="median_blur">Медиан Блур</string>
@@ -718,8 +700,6 @@
     <string name="gif_type_to_gif_sub">Претворите серију слика у ГИФ датотеку</string>
     <string name="gif_type_to_gif">Слике у ГИФ</string>
     <string name="select_gif_image_to_start">Изаберите ГИФ слику за почетак</string>
-    <string name="use_lasso">Користите ласо</string>
-    <string name="use_lasso_sub">Користи Лассо као у режиму цртања за брисање</string>
     <string name="original_image_preview_alpha">Алфа преглед оригиналне слике</string>
     <string name="random_emojis_sub">Емоџи траке апликација ће се непрекидно мењати насумично уместо да се користе изабрани</string>
     <string name="random_emojis">Насумични емоџи</string>
@@ -739,7 +719,6 @@
     <string name="no_data">Нема података</string>
     <string name="download_description">За правилно функционисање Тессерацт ОЦР-а потребно је да се на ваш уређај преузму додатни подаци за обуку (%1$s). \nДа ли желите да преузмете %2$s податке?</string>
     <string name="download">Преузимање</string>
-    <string name="no_connection">Нема везе, проверите и покушајте поново да бисте преузели моделе возова</string>
     <string name="downloaded_languages">Преузети језици</string>
     <string name="available_languages">Доступни језици</string>
     <string name="segmentation_mode">Режим сегментације</string>
@@ -749,7 +728,6 @@
     <string name="stitch_mode">Ститцх Моде</string>
     <string name="rows_count">Број редова</string>
     <string name="columns_count">Цолумнс Цоунт</string>
-    <string name="use_pixel_switch">Користите Пикел Свитцх</string>
     <string name="use_pixel_switch_sub">Прекидач налик на пиксел ће се користити уместо гоогле материјала који сте базирали</string>
     <string name="slide">Тобоган</string>
     <string name="side_by_side">Раме уз раме</string>
@@ -760,8 +738,6 @@
     <string name="force_exif_widget_initial_value">Присилна почетна вредност</string>
     <string name="favorite">Фаворите</string>
     <string name="no_favorite_filters">Још увек није додат ниједан омиљени филтер</string>
-    <string name="b_spline">Б Сплине</string>
-    <string name="b_spline_sub">Користи по комадима дефинисане бикубне полиномске функције за глатку интерполацију и апроксимацију криве или површине, флексибилно и континуирано представљање облика</string>
     <string name="regular">Редовно</string>
     <string name="inverse_fill_type">Инверзни тип попуњавања</string>
     <string name="inverse_fill_type_sub">Ако је омогућено, све немаскиране области ће бити филтриране уместо подразумеваног понашања</string>
@@ -810,8 +786,6 @@
     <string name="apng_type_to_apng">Слике у АПНГ</string>
     <string name="motion_blur">Мотион Блур</string>
     <string name="apng_type_to_image_sub">Претворите АПНГ датотеку у серију слика</string>
-    <string name="zip">Зип</string>
-    <string name="zip_sub">Креирајте Зип датотеку од датих датотека или слика</string>
     <string name="drag_handle_width">Ширина ручке превлачења</string>
     <string name="confetti_type">Цонфетти Типе</string>
     <string name="festive">Свечана</string>
@@ -832,8 +806,6 @@
     <string name="auto_paste_sub">Дозвољава апликацији да аутоматски налепи податке међумеморије, тако да ће се појавити на главном екрану и моћи ћете да их обрадите</string>
     <string name="harmonization_color">Хармонизатион Цолор</string>
     <string name="harmonization_level">Ниво хармонизације</string>
-    <string name="lanczos_bessel">Ланцзос Бессел</string>
-    <string name="lanczos_bessel_sub">Метода поновног узорковања која одржава интерполацију високог квалитета применом Беселове (јинц) функције на вредности пиксела</string>
     <string name="gif_type_to_jxl">ГИФ у ЈКСЛ</string>
     <string name="gif_type_to_jxl_sub">Претворите ГИФ слике у ЈКСЛ анимиране слике</string>
     <string name="apng_type_to_jxl">АПНГ у ЈКСЛ</string>
@@ -852,8 +824,6 @@
     <string name="compression_type">Тип компресије</string>
     <string name="speed_sub">Контролише брзину декодирања резултујуће слике, ово би требало да помогне да се добијена слика брже отвори, вредност %1$s значи најспорије декодирање, док %2$s - најбрже, ово подешавање може повећати величину излазне слике</string>
     <string name="sorting">Сортирање</string>
-    <string name="sort_by_date">Датум</string>
-    <string name="sort_by_date_reversed">Датум (обрнуто)</string>
     <string name="sort_by_name">Име</string>
     <string name="sort_by_name_reversed">Име (обрнуто)</string>
     <string name="channels_configuration">Конфигурација канала</string>
@@ -903,8 +873,6 @@
     <string name="legacy">Легаци</string>
     <string name="lstm_network">ЛСТМ мрежа</string>
     <string name="legacy_and_lstm">Легаци &amp; ЛСТМ</string>
-    <string name="convert">Цонверт</string>
-    <string name="convert_sub">Конвертујте групе слика у дати формат</string>
     <string name="add_new_folder">Додај нову фасциклу</string>
     <string name="tag_bits_per_sample">Битс пер Сампле</string>
     <string name="tag_compression">Компресија</string>
@@ -1072,7 +1040,6 @@
     <string name="draw_regular_star">Нацртај редовну звезду</string>
     <string name="draw_regular_star_sub">Извуците звезду која ће бити регуларна уместо слободног облика</string>
     <string name="antialias">Антиалиас</string>
-    <string name="antialias_sub">Омогућава антиалиасинг да спречи оштре ивице</string>
     <string name="open_edit_instead_of_preview">Отворите Уреди уместо прегледа</string>
     <string name="open_edit_instead_of_preview_sub">Када изаберете слику за отварање (преглед) у ИмагеТоолбок-у, отвориће се листа за уређивање уместо прегледа</string>
     <string name="document_scanner">Скенер докумената</string>
@@ -1087,7 +1054,6 @@
     <string name="enter_percentage">Унесите проценат</string>
     <string name="allow_enter_by_text_field">Дозволите унос преко текстуалног поља</string>
     <string name="allow_enter_by_text_field_sub">Омогућава текстуално поље иза избора унапред подешених поставки да бисте их унели у ходу</string>
-    <string name="scale_color_space">Сцале Цолор Спаце</string>
     <string name="linear">Линеар</string>
     <string name="equalize_histogram_pixelation">Изједначите пикселацију хистограма</string>
     <string name="grid_size_x">Величина мреже Кс</string>
@@ -1105,7 +1071,6 @@
     <string name="no_template_filters">Нема додатих филтера шаблона</string>
     <string name="create_new">Цреате Нев</string>
     <string name="scanned_qr_code_isnt_filter_template">Скенирани КР код није важећи шаблон филтера</string>
-    <string name="scan_qr_code">Скенирајте КР код</string>
     <string name="opened_file_have_no_filter_template">Изабрана датотека нема податке шаблона филтера</string>
     <string name="create_template">Цреате Темплате</string>
     <string name="template_name">Име шаблона</string>
@@ -1120,7 +1085,6 @@
     <string name="added_filter_template">Додан шаблон филтера са именом \"%1$s\" (%2$s)</string>
     <string name="filter_preview">Преглед филтера</string>
     <string name="qr_code">КР и бар код</string>
-    <string name="qr_code_sub">Скенирајте КР код и преузмите његов садржај или налепите стринг да бисте генерисали нови</string>
     <string name="code_content">Садржај кода</string>
     <string name="scan_qr_code_to_replace_content">Скенирајте било који бар код да бисте заменили садржај у пољу или унесите нешто да бисте генерисали нови бар код са изабраним типом</string>
     <string name="qr_description">КР Десцриптион</string>
@@ -1255,7 +1219,6 @@
     <string name="fit_to_bounds">Фит То Боундс</string>
     <string name="fit_to_bounds_sub">Комбинујте режим промене величине исецања са овим параметром да бисте постигли жељено понашање (Исецање/Уклапање у однос ширине и висине)</string>
     <string name="languages_imported">Језици су успешно увезени</string>
-    <string name="backup_ocr_models">Резервна копија ОЦР модела</string>
     <string name="import_word">Увоз</string>
     <string name="export">Извоз</string>
     <string name="position">Положај</string>
@@ -1275,7 +1238,6 @@
     <string name="hdr">ХДР</string>
     <string name="gotham">Готхам</string>
     <string name="simple_sketch">Симпле Скетцх</string>
-    <string name="soft_glow">Софт Глов</string>
     <string name="color_poster">Постер у боји</string>
     <string name="tri_tone">Три Тоне</string>
     <string name="third_color">Трећа боја</string>
@@ -1382,7 +1344,6 @@
     <string name="noise_generation_sub">Генеришите различите звукове попут Перлина или других врста</string>
     <string name="frequency">Фреквенција</string>
     <string name="noise_type">Тип буке</string>
-    <string name="rotation_type">Ротатион Типе</string>
     <string name="fractal_type">Фрактални тип</string>
     <string name="octaves">Октаве</string>
     <string name="lacunarity">Лакунарност</string>
@@ -1466,8 +1427,6 @@
     <string name="grant_camera_permission_to_capture_image">Дајте камери дозволу у подешавањима за снимање слике</string>
     <string name="layout">Лаиоут</string>
     <string name="main_screen_title">Наслов главног екрана</string>
-    <string name="constant_rate_factor">Фактор константне стопе (ЦРФ)</string>
-    <string name="crf_sub">Вредност %1$s значи спору компресију, што резултира релативно малом величином датотеке. %2$s значи бржу компресију, што резултира великом датотеком.</string>
     <string name="lut_library">Лут Либрари</string>
     <string name="lut_library_sub">Преузмите колекцију ЛУТ-ова, коју можете применити након преузимања</string>
     <string name="lut_library_update_sub">Ажурирајте колекцију ЛУТ-ова (само нови ће бити стављени у ред чекања), коју можете применити након преузимања</string>
@@ -1506,7 +1465,6 @@
     <string name="settings_group_visibility_visible">Група подешавања \"%1$s\" ће подразумевано бити проширена</string>
     <string name="base_64_tools">Басе64 Тоолс</string>
     <string name="base_64_tools_sub">Декодирајте Басе64 стринг у слику или кодирајте слику у Басе64 формат</string>
-    <string name="base_64">Басе64</string>
     <string name="not_a_valid_base_64">Наведена вредност није важећи Басе64 стринг</string>
     <string name="copy_not_a_valid_base_64">Није могуће копирати празан или неважећи низ Басе64</string>
     <string name="paste_base_64">Пасте Басе64</string>
@@ -1514,8 +1472,6 @@
     <string name="base_64_tips">Учитајте слику да бисте копирали или сачували Басе64 стринг. Ако имате сам низ, можете га налепити изнад да бисте добили слику</string>
     <string name="save_base_64">Саве Басе64</string>
     <string name="share_base_64">Схаре Басе64</string>
-    <string name="options">Опције</string>
-    <string name="actions">Акције</string>
     <string name="import_base_64">Импорт Басе64</string>
     <string name="base_64_actions">Басе64 Ацтионс</string>
     <string name="add_outline">Адд Оутлине</string>
@@ -1544,8 +1500,6 @@
     <string name="mesh_gradients">Месх Градиентс</string>
     <string name="collection_mesh_gradients_sub">Погледајте онлајн колекцију Месх Градијената</string>
     <string name="wrong_font">Могу се увести само ТТФ и ОТФ фонтови</string>
-    <string name="import_font">Увезите фонт (ТТФ/ОТФ)</string>
-    <string name="export_fonts">Извези фонтове</string>
     <string name="imported_fonts">Увезени фонтови</string>
     <string name="error_while_saving">Грешка при покушају чувања, покушајте да промените излазну фасциклу</string>
     <string name="filename_is_not_set">Име датотеке није подешено</string>
@@ -1582,8 +1536,6 @@
     <string name="gradient_maker_type_image_mesh_sub">Направи мрежасти градијент врха датих слика</string>
     <string name="points_customization">Поинтс Цустомизатион</string>
     <string name="grid_size">Величина мреже</string>
-    <string name="resolution_x">Резолуција Кс</string>
-    <string name="resolution_y">Резолуција И</string>
     <string name="resolution">Резолуција</string>
     <string name="pixel_by_pixel">Пикел Би Пикел</string>
     <string name="highlight_color">Хигхлигхт Цолор</string>
@@ -1591,8 +1543,6 @@
     <string name="scan_barcode">Скенирајте бар код</string>
     <string name="height_ratio">Однос висине</string>
     <string name="barcode_type">Тип баркода</string>
-    <string name="enforce_bw">Спровести црно-бело</string>
-    <string name="enforce_bw_sub">Слика бар кода ће бити потпуно црно-бела и неће бити обојена темом апликације</string>
     <string name="barcodes_sub">Скенирајте било који бар код (КР, ЕАН, АЗТЕЦ,…) и преузмите његов садржај или налепите свој текст да бисте генерисали нови</string>
     <string name="no_barcode_found">Баркод није пронађен</string>
     <string name="generated_barcode_will_be_here">Генерисани бар код ће бити овде</string>
@@ -1722,8 +1672,6 @@
     <string name="target_lens_profile">Датотека профила циљног сочива у ЈСОН формату</string>
     <string name="download_ready_lens_profiles">Преузмите спремне профиле сочива</string>
     <string name="part_percents">Део процената</string>
-    <string name="export_as_json">Извези као ЈСОН</string>
-    <string name="export_as_json_sub">Копирајте стринг са подацима о палети као јсон приказ</string>
     <string name="seam_carving">Сеам Царвинг</string>
     <string name="home_screen">Почетни екран</string>
     <string name="lock_screen">Закључавање екрана</string>
@@ -1744,7 +1692,6 @@
     <string name="processing_screenshot">Обрада снимка екрана</string>
     <string name="screenshot_not_captured_try_again">Снимак екрана није снимљен, покушајте поново</string>
     <string name="skipped_saving">Чување је прескочено</string>
-    <string name="skipped_saving_multiple">%1$s датотека је прескочено</string>
     <string name="allow_skip_if_larger">Дозволи прескакање ако је веће</string>
     <string name="allow_skip_if_larger_sub">Неким алатима ће бити дозвољено да прескоче чување слика ако би резултујућа величина датотеке била већа од оригиналне</string>
     <string name="qr_type_calendar_event">Календарски догађај</string>
@@ -1796,7 +1743,6 @@
     <string name="add_address">Додајте адресу</string>
     <string name="website">Вебсите</string>
     <string name="add_website">Додајте веб локацију</string>
-    <string name="formatted_name">Форматирано име</string>
     <string name="qr_code_top_image">Ова слика ће се користити за постављање изнад бар кода</string>
     <string name="code_customization">Прилагођавање кода</string>
     <string name="qr_logo_image">Ова слика ће се користити као лого у центру КР кода</string>
@@ -1804,8 +1750,6 @@
     <string name="logo_padding">Лого паддинг</string>
     <string name="logo_size">Величина логотипа</string>
     <string name="logo_corners">Лого углови</string>
-    <string name="fourth_eye">Четврто око</string>
-    <string name="fourth_eye_description">Додаје симетрију ока кр коду додавањем четвртог ока у доњем крајњем углу</string>
     <string name="pixel_shape">Облик пиксела</string>
     <string name="frame_shape">Облик оквира</string>
     <string name="ball_shape">Облик лопте</string>
@@ -1816,7 +1760,6 @@
     <string name="hyper_os_sub">Стил попут Ксиаоми ХиперОС-а</string>
     <string name="mask_pattern">Узорак маске</string>
     <string name="code_may_be_not_scannable">Овај код се можда не може скенирати, промените параметре изгледа да бисте га учинили читљивим на свим уређајима</string>
-    <string name="not_scannable">Није могуће скенирати</string>
     <string name="launcher_mode_sub">Алати ће изгледати као покретач апликација на почетном екрану да би били компактнији</string>
     <string name="launcher_mode">Лаунцхер Моде</string>
     <string name="flood_fill_sub">Испуњава област одабраном четком и стилом</string>
@@ -1893,22 +1836,14 @@
     <string name="model_scunet_gray_15_fp16">Општи шум, слике у сивим тоновима</string>
     <string name="model_scunet_gray_25_fp16">Општи шум, слике у нијансама сиве, јачи</string>
     <string name="model_scunet_gray_50_fp16">Општи шум, слике у нијансама сиве, најјаче</string>
-    <string name="model_jpeg_destroyer">Општа компресија</string>
-    <string name="model_jaywreck">Општа компресија</string>
-    <string name="model_h264">Текстуризација, компресија х264</string>
-    <string name="model_vhs">ВХС компресија</string>
     <string name="model_cinepak">Нестандардна компресија (цинепак, мсвидео1, рок)</string>
     <string name="model_debink_v4">Бинк компресија, боља у геометрији</string>
     <string name="model_debink_v5">Бинк компресија, јача</string>
     <string name="model_debink_v6">Бинк компресија, мекана, задржава детаље</string>
     <string name="model_antialias">Уклањање ефекта степеница, заглађивање</string>
-    <string name="model_kdm_scans">Скенирана уметност/цртежи, блага компресија, моар</string>
-    <string name="model_bandage">Боја трака</string>
-    <string name="model_halftone">Споро, уклањајући полутонове</string>
     <string name="model_colorizer">Општи колоризер за слике у нијансама сиве/црне боје, за боље резултате користите ДДЦолор</string>
     <string name="model_deedge">Уклањање ивица</string>
     <string name="model_desharpen">Уклања преоштрење</string>
-    <string name="model_dither">Споро, немирно</string>
     <string name="model_gainres">Анти-алиасинг, општи артефакти, ЦГИ</string>
     <string name="model_kdm003_scans">КДМ003 обрада скенирања</string>
     <string name="model_nmkd_jaywreck3_lite">Лагани модел за побољшање слике</string>
@@ -1920,7 +1855,6 @@
     <string name="model_jpeg_destroyer_v2">Уклањање ЈПЕГ артефаката В2</string>
     <string name="model_nmkd_h264_texturize">Х.264 побољшање текстуре</string>
     <string name="model_vhs_sharpen">ВХС изоштравање и побољшање</string>
-    <string name="merging">Спајање</string>
     <string name="chunk_size">Величина комада</string>
     <string name="overlap_size">Величина преклапања</string>
     <string name="note_chunk_info">Слике веће од %1$s пк ће бити исечене и обрађене у деловима, преклапање их спаја да би се спречиле видљиве шавове.</string>
@@ -1960,7 +1894,6 @@
     <string name="model_spongecolor_lite">Једноставна и брза колоризација, цртани, није идеално</string>
     <string name="model_deblr">Благо смањује замућење слике, побољшавајући оштрину без уношења артефаката.</string>
     <string name="processing_channel">Дуготрајне операције</string>
-    <string name="processing_image">Обрада слике</string>
     <string name="processing">Обрада</string>
     <string name="model_artifacts_jpg_0_20">Уклања тешке артефакте ЈПЕГ компресије на сликама веома лошег квалитета (0–20%).</string>
     <string name="model_artifacts_jpg_20_40">Смањује јаке ЈПЕГ артефакте у високо компресованим сликама (20–40%).</string>
@@ -1968,7 +1901,6 @@
     <string name="model_artifacts_jpg_60_80">Рафинира лаке ЈПЕГ артефакте у сликама прилично високог квалитета (60–80%).</string>
     <string name="model_artifacts_jpg_80_100">Суптилно смањује мање ЈПЕГ артефакте у сликама скоро без губитака (80–100%).</string>
     <string name="model_redetail_v2">Побољшава фине детаље и текстуре, побољшавајући перципирану оштрину без тешких артефаката.</string>
-    <string name="processing_finished">Обрада је завршена</string>
     <string name="processing_failed">Обрада није успела</string>
     <string name="model_itf_skin_diffdetail_lite">Побољшава текстуру и детаље коже, задржавајући природан изглед, оптимизован за брзину.</string>
     <string name="model_sbdv_dejpeg">Уклања артефакте ЈПЕГ компресије и враћа квалитет слике за компримоване фотографије.</string>
@@ -2002,7 +1934,6 @@
     </plurals>
     <string name="current_model_not_chunkable">Тренутни модел не подржава ломљење, слика ће бити обрађена у оригиналним димензијама, што може узроковати велику потрошњу меморије и проблеме са уређајима ниске класе</string>
     <string name="chunking_disabled">Резање на комаде је онемогућено, слика ће бити обрађена у оригиналним димензијама, ово може узроковати велику потрошњу меморије и проблеме са нижим уређајима, али може дати боље резултате при закључивању</string>
-    <string name="chunking">Цхункинг</string>
     <string name="model_u2net">Модел сегментације слике високе прецизности за уклањање позадине</string>
     <string name="model_u2netp">Лагана верзија У2Нета за брже уклањање позадине уз мању употребу меморије.</string>
     <string name="model_ddcolor">Пун модел ДДЦолор пружа висококвалитетну колоризацију за опште слике са минималним артефактима. Најбољи избор од свих модела колоризације.</string>
@@ -2035,7 +1966,6 @@
     <string name="start_drop">Старт Дроп</string>
     <string name="end_drop">Енд Дроп</string>
     <string name="downloading">Преузимање</string>
-    <string name="smooth_shapes">Смоотх Схапес</string>
     <string name="smooth_shapes_sub">Користите суперелипсе уместо стандардних заобљених правоугаоника за глаткије, природније облике</string>
     <string name="shape_type">Облик облика</string>
     <string name="cut">Цут</string>
@@ -2153,7 +2083,6 @@
     <string name="cant_remove_all">Није могуће уклонити све странице</string>
     <string name="remove_pages_pdf">Уклоните ПДФ странице</string>
     <string name="remove_pages_pdf_sub">Уклоните одређене странице из ПДФ документа</string>
-    <string name="tap_to_remove">Додирните За уклањање</string>
     <string name="manually">Ручно</string>
     <string name="crop_pdf">Изрежите ПДФ</string>
     <string name="crop_pdf_sub">Опсеците странице документа на било коју границу</string>
@@ -2222,7 +2151,6 @@
     <string name="annotation_markup">Маркуп</string>
     <string name="annotation_unknown">Непознато</string>
     <string name="annotations">Напомене</string>
-    <string name="ungroup">Разгрупиши</string>
     <string name="add_shadow_sub">Додајте замућену сенку иза слоја са подесивом бојом и офсетима</string>
     <string name="distortion_filter">Дисторзија свесног садржаја</string>
     <string name="oom_description">Нема довољно меморије за довршетак ове радње. Покушајте да користите мању слику, затворите друге апликације или поново покренете апликацију.</string>
@@ -2336,24 +2264,19 @@
     <string name="paddle_ocr_model_tamil">тамилски</string>
     <string name="paddle_ocr_model_telugu">телугу</string>
     <string name="shader">Схадер</string>
-    <string name="shader_preset">Шадер унапред подешен</string>
     <string name="no_shader_selected">Није изабран ниједан схадер</string>
     <string name="shader_studio">Схадер Студио</string>
     <string name="shader_studio_sub">Креирајте, уредите, потврдите, увезите и извезите прилагођене схадере фрагмената</string>
     <string name="saved_shaders">Сачувани сејдери</string>
     <string name="shader_library_sub">Отворите сачуване шејдере, дуплирајте, извезите, делите или избришите</string>
-    <string name="new_shader">Нови схадер</string>
     <string name="shader_file">Схадер фајл</string>
-    <string name="itshader_json">.итсхадер ЈСОН</string>
     <string name="shader_params_count">Параметри: %1$d</string>
-    <string name="shader_source">Извор схадера</string>
     <string name="shader_main_body_info">Напишите само тело void main(). Користите textureCoordinate за УВ координате и inputImageTexture као изворни узоркивач.</string>
     <string name="shader_helper_code">Функције</string>
     <string name="shader_helper_code_info">Опционе помоћне функције, константе и структуре уметнуте пре void main(). Униформе се генеришу из парама.</string>
     <string name="shader_no_parameters">Додајте униформе овде када су схадеру потребне вредности које се могу уређивати.</string>
     <string name="reset_shader">Ресетујте шејдер</string>
     <string name="reset_shader_sub">Тренутни нацрт схадера ће бити обрисан</string>
-    <string name="invalid_shader">Неважећи схадер</string>
     <string name="shader_error_unsupported_version">Неподржана верзија шејдера %1$d. Подржана верзија: %2$d.</string>
     <string name="shader_error_blank_name">Име схадера не сме бити празно.</string>
     <string name="shader_error_blank_source">Поље за извор схадера не сме бити празно.</string>
@@ -2403,7 +2326,6 @@
     <string name="always_clear_exif">Увек обришите ЕКСИФ</string>
     <string name="always_clear_exif_sub">Уклоните ЕКСИФ податке слике приликом чувања, чак и када алатка захтева чување метаподатака</string>
     <string name="help_tips">Помоћ и савети</string>
-    <string name="tutorials_count">%1$d упутства</string>
     <string name="open_tool">Отвори алат</string>
     <string name="help_tips_settings_sub">Научите главне алате, опције извоза, ПДФ токове, услужне програме за боје и исправке за уобичајене проблеме</string>
     <string name="help_category_getting_started">Почетак рада</string>
@@ -2875,9 +2797,6 @@
     <string name="help_tip_tool_arrangement_title">Распоредите алате</string>
     <string name="help_tip_tool_arrangement_subtitle">Групирајте, наручите, претражите и закачите алате тако да главни екран одговара вашем стварном току рада</string>
     <string name="help_tip_tool_arrangement_page_title">Убрзајте главни екран</string>
-    <string name="help_tip_tool_arrangement_description">Подешавања распореда алата су вредна подешавања када знате које алате највише користите. Груписање помаже у истраживању, прилагођени редослед помаже мишићној меморији, а фаворити одржавају дневне алате доступним чак и када цела листа постане велика.</string>
-    <string name="help_tip_tool_arrangement_step_1">Користите груписани режим док учите апликацију или када више волите алате организоване по типу задатка.</string>
-    <string name="help_tip_tool_arrangement_step_2">Пређите на прилагођени редослед када већ знате своје честе алате и желите мање померања.</string>
     <string name="help_tip_tool_arrangement_step_3">Користите подешавања претраге и фаворите заједно за ретке алатке које памтите по имену, али не желите да буду видљиве све време.</string>
     <string name="help_tip_large_files_title">Руковати великим датотекама</string>
     <string name="help_tip_large_files_subtitle">Избегавајте спор извоз, притисак на меморију и неочекивано велики излаз</string>
@@ -3216,7 +3135,6 @@
     <string name="help_tip_wallpaper_export_step_3">Ако позадина недостаје или је функција недоступна, то је обично ограничење система, дозволе или варијанте израде, а не поставка за уређивање.</string>
     <string name="shape_by_interaction_throttle">Цорнерс Аниматион Тхроттле</string>
     <string name="copy_color_as">Копирај боју као</string>
-    <string name="hex_and_name">ХЕКС + име</string>
     <string name="model_modnet">Портретни модел подлоге за брзо сечење лица са мекшом косом и руковањем ивицама.</string>
     <string name="model_zero_dcepp">Брзо побољшање при слабом осветљењу помоћу процене криве Зеро-ДЦЕ++.</string>
     <string name="model_restormer_deraining">Рестормер модел рестаурације слике за смањење трагова кише и артефаката по влажном времену.</string>
@@ -3379,14 +3297,12 @@
     <string name="time">Време</string>
     <string name="shine">Сјај</string>
     <string name="dispersion">Дисперзија</string>
-    <string name="samples">Узорци</string>
     <string name="angle_coefficient">Коефицијент угла</string>
     <string name="gradient_coefficient">Коефицијент градијента</string>
     <string name="grid_type">Тип мреже</string>
     <string name="distance_power">Дистанце повер</string>
     <string name="scale_y">Скала И</string>
     <string name="fuzziness">Фуззинесс</string>
-    <string name="basis_type">Тип основе</string>
     <string name="turbulence_factor">Фактор турбуленције</string>
     <string name="scaling">Скалирање</string>
     <string name="iterations">Итерације</string>
@@ -3405,9 +3321,6 @@
     <string name="grid_hexagonal">Хекагонал</string>
     <string name="grid_octagonal">Оцтагонал</string>
     <string name="grid_triangular">Триангулар</string>
-    <string name="fbm_ridged">Ридгед</string>
-    <string name="fbm_vl_noise">ВЛ Ноисе</string>
-    <string name="fbm_sc_noise">СЦ Ноисе</string>
     <string name="recent">Недавно</string>
     <string name="search_keywords_texture_generation">генератор текстуре брушени метал цаустицс ћелија шаховница мермер плазма јорган дрво цигла камуфлажа ћелија облак пукотина тканина лишће саће лед лава маглина папир рђа песак дим камен терен топографија воде таласање</string>
     <string name="no_recent_filters">Још увек нема недавно коришћених филтера</string>
@@ -3738,7 +3651,6 @@
     <string name="uuid_pattern_description">Генерише насумични универзално јединствени идентификатор (УУИД) да би се обезбедила јединственост имена датотеке.</string>
     <string name="rename_cannot_undone">Преименовање датотека се не може опозвати. Уверите се да су нова имена тачна пре него што наставите.</string>
     <string name="confirm_rename_title">Потврдите преименовање</string>
-    <string name="markup_layers_side_menu_settings">Подешавања бочног менија</string>
     <string name="markup_layers_side_menu_scale">Скала менија</string>
     <string name="markup_layers_side_menu_alpha">Мени алфа</string>
     <string name="auto_white_balance">Аутоматски баланс белог</string>
@@ -3998,10 +3910,8 @@
     <string name="duplicate_keep_oldest">Најстарији</string>
     <string name="duplicate_keep_first_selected">Прво изабрано</string>
     <string name="keep">Задржи</string>
-    <string name="texture_category_nature">Природа</string>
     <string name="texture_category_materials">Материјали</string>
     <string name="texture_category_space">Свемир</string>
-    <string name="texture_category_patterns">Паттернс</string>
     <string name="texture_category_abstract">Апстракција</string>
     <string name="texture_category_ornaments">Орнаменти</string>
     <string name="texture_category_botany">Ботаника</string>
@@ -4052,7 +3962,6 @@
     <string name="storage_is_read_only">Ова локација за складиштење је само за читање. Изаберите другу локацију и покушајте поново</string>
     <string name="file_is_too_large">Датотека је превелика за ову локацију или операцију</string>
     <string name="file_io_error">Датотека се није могла прочитати или написати. Поново повежите складиште и покушајте поново</string>
-    <string name="results_preview">Преглед резултата</string>
     <string name="raw_development">РАВ развој</string>
     <string name="raw_output_color_space">Излазни простор боја</string>
     <string name="raw_highlight_recovery">Истакните опоравак</string>
@@ -4609,7 +4518,6 @@
     <string name="model_aesfa_style_transfer">Модел преноса стила са свесним естетским карактеристикама који снима локалне потезе четкицом, текстуре, тонове и просторне карактеристике са референтне слике.</string>
     <string name="model_vgg19_optimization_style_transfer">Модел преноса неуронског стила заснован на оптимизацији који користи ВГГ19 карактеристике и Грам матрице да поново креира боје, текстуре и кистове референтне слике.</string>
     <string name="built_in_export_profiles">Уграђени профили</string>
-    <string name="custom_export_profiles">Прилагођени профили</string>
     <string name="export_profile_web_optimized">Веб оптимизед</string>
     <string name="export_profile_web_thumbnail">Веб сличица</string>
     <string name="export_profile_instagram_square">Инстаграм квадрат пост</string>
@@ -4784,7 +4692,6 @@
     <string name="gmic_param_metal">Метал</string>
     <string name="gmic_param_minimum_brightness">Минимална осветљеност</string>
     <string name="gmic_param_minimum_red_blue_ratio_in_the_fringe">Минимални однос црвено:плаво на рубу</string>
-    <string name="gmic_param_mixer">Миксер</string>
     <string name="gmic_param_mixer_mode">Микер Моде</string>
     <string name="gmic_param_morph_radius">Морпх Радиус</string>
     <string name="gmic_param_noon_for_midnight">Подне за поноћ</string>
@@ -5531,7 +5438,6 @@
     <string name="progressive_scaling">Прогресивно скалирање</string>
     <string name="procedural_dampening">Дампенинг</string>
     <string name="random_color_dispersion">Насумична дисперзија боја</string>
-    <string name="lama_model_link">Преузмите модел ЛаМа</string>
     <string name="only_lama_litert_model">Могу се увозити само .tflite LaMa модели</string>
     <string name="delete_lama_model_sub">Избрисати модел ЛаМа? Касније можете поново да га преузмете или увезете</string>
     <string name="crop_preset_summary">Марге: лева %1$d%%, горња %2$d%%, десна %3$d%%, доња %4$d%%</string>
@@ -5581,15 +5487,12 @@
     <string name="help_tip_gallery_search_step_2">Дозволите приступ фотографијама које желите да тражите. На Андроиду 14 и новијим верзијама можете дозволити приступ само одабраним фотографијама. Да бисте пронашли још фотографија, дајте апликацији приступ и њима.</string>
     <string name="help_tip_gallery_search_step_3">Прво подешавање преузима око 227 МБ датотека за препознавање садржаја фотографија. Након тога, припрема и претраживање раде на вашем уређају без интернета. Ваше фотографије и упити за претрагу се не шаљу на сервер.</string>
     <string name="help_tip_gallery_search_page_2_title">Претражујте по имену или опису</string>
-    <string name="help_tip_gallery_search_page_2_description">Претрага имена датотеке увек ради. Када је укључена семантичка претрага фотографија, такође можете описати шта желите да пронађете у истом пољу. Прво се појављују подударања имена датотеке, а затим фотографије које најбоље одговарају вашем опису. Свака фотографија се појављује само једном.</string>
     <string name="help_tip_gallery_search_page_2_step_1">Да бисте претраживали садржај фотографија, користите кратак, специфичан опис, као што је „мачка на софи“ или „црвени ауто у снегу“. Семантичка претрага подржава више од 50 језика, укључујући енглески и руски. Ако резултати нису оно што сте очекивали, покушајте са другим речима.</string>
     <string name="help_tip_gallery_search_page_2_step_2">Претрага имена датотеке игнорише велика и мала слова и проналази текст било где у имену. Користите ИМГ* за имена која почињу са ИМГ или *.јпг за имена која се завршавају на .јпг. Упит са звездицом на почетку или на крају претражује само имена датотека.</string>
     <string name="help_tip_gallery_search_page_2_step_3">Претрага изгледа у оквиру тренутног албума и изабране категорије. Изаберите Све у реду албума да бисте претражили све доступне фотографије. Претрага имена датотеке функционише чак и док се датотеке преузимају или фотографије припремају. Обришите поље за претрагу да бисте се вратили на прегледање.</string>
     <string name="help_tip_gallery_search_page_3_title">Припремите фотографије за семантичку претрагу</string>
     <string name="help_tip_gallery_search_page_3_description">Апликација анализира садржај фотографија и чува податке за семантичку претрагу и аутоматске категорије на вашем уређају. За припрему велике библиотеке може бити потребно време. Претрага по садржају постаје доступна како се фотографије припремају; претрага имена датотеке ради у целом. Сачувани подаци се чувају између покретања апликације.</string>
-    <string name="help_tip_gallery_search_page_3_step_1">Отворите подешавања претраге да бисте видели напредак припреме и број припремљених фотографија. Током преузимања, индикатор напретка замењује прекидач; додирните га да бисте отказали. Фотографије и завршена преузимања се чувају. Поново укључите семантичку претрагу фотографија да бисте наставили са подешавањем.</string>
     <string name="help_tip_gallery_search_page_3_step_2">Док је семантичка претрага фотографија укључена, нове и измењене фотографије се аутоматски припремају у позадини. Непромењене фотографије користе сачуване податке претраге. Не морате сваки пут да започнете припрему ручно.</string>
-    <string name="help_tip_gallery_search_page_3_step_3">Андроид може да одложи припрему када је батерија или меморијски простор низак. Ако се појави грешка, проверите приступ фотографији и слободан простор. Интернет веза је такође потребна док се датотеке преузимају. Затим додирните Покушајте поново; чувају се подаци за већ припремљене фотографије.</string>
     <string name="help_tip_gallery_search_page_4_title">Прегледајте аутоматске категорије</string>
     <string name="help_tip_gallery_search_page_4_description">Групе за семантичку претрагу фотографија припремиле су фотографије према њиховом садржају у 16 уграђених категорија: људи, животиње, природа, храна, документи, снимци екрана, возила, путовања, архитектура, уметност, спорт, догађаји, ноћ, плажа, планине и залазак сунца. Категорије могу направити грешке или пропустити неке фотографије.</string>
     <string name="help_tip_gallery_search_page_4_step_1">Категорије се појављују испод албума, поред иконе мозга и остају видљиве док претражујете. Уграђене категорије се приказују када имају подударања у тренутном албуму или су изабране. Ваше сопствене категорије остају видљиве чак и без подударања. Бројач приказује фотографије у категорији и тренутном албуму, без обзира на ваш упит за претрагу.</string>
@@ -5687,9 +5590,7 @@
     <string name="gallery_search_download_hint">Претраживање садржаја фотографија захтева једнократно преузимање од око 227 МБ.</string>
     <string name="gallery_search_description">Пронађите фотографије према ономе што се налази на њима и прегледајте аутоматске категорије. Претрага имена датотеке увек ради.</string>
     <string name="gallery_search_hint">Назив или опис датотеке</string>
-    <string name="gallery_search_downloading">Преузимање датотека за анализу фотографија…</string>
     <string name="gallery_search_indexing">Припрема фотографија: %1$d од %2$d</string>
-    <string name="gallery_search_indexed">Припремљене фотографије: %1$d</string>
     <string name="gallery_search_searching">Претраживање садржаја фотографије…</string>
     <string name="gallery_search_clear">Избришите податке претраге</string>
     <string name="gallery_search_clear_description">Желите ли да искључите семантичку претрагу фотографија и избришете преузете датотеке и сачуване податке претраге? Ваше слике, категорије и подешавања прага ће се задржати. Претрага имена датотеке ће и даље радити.</string>
@@ -5724,7 +5625,6 @@
     <string name="gallery_people_threshold_description">Повећајте ову вредност ако група садржи различите људе. Смањите га ако је једна особа подељена у неколико група. Промене се примењују када сачувате.</string>
     <string name="gallery_people_cover">Лица у групи</string>
     <string name="gallery_people_cover_description">Додирните лице да бисте изабрали насловницу. Искључите лица која припадају неком другом; фотографије се чувају.</string>
-    <string name="gallery_people_exclude">Искључи из групе</string>
     <string name="gallery_people_merge">Споји</string>
     <string name="gallery_people_hide">Сакриј групу</string>
     <string name="gallery_people_hide_description">Сакриј ову групу са главне листе. Фотографије се чувају.</string>
@@ -6133,7 +6033,6 @@
     <string name="assistant_model_not_installed">Модел није инсталиран</string>
     <string name="assistant_stop">Стани</string>
     <string name="assistant_regenerate">Регенерисати</string>
-    <string name="assistant_cancelled">Отказано</string>
     <string name="assistant_send">Пошаљи</string>
     <string name="assistant_model_unavailable">Модел није доступан на овом уређају</string>
     <string name="assistant_generation_error">Није могуће генерисати одговор</string>
@@ -8143,10 +8042,6 @@
     <string name="assistant_gallery_no_search">Започните претрагу фотографија пре него што је сузите или затражите више резултата.</string>
     <string name="assistant_gallery_parse_error">Појасните које фотографије да пронађете: опишите садржај, имена људи, датуме, албум или назив датотеке. Такође могу помоћи са алатима и подешавањима ИмагеТоолбок-а.</string>
     <string name="assistant_gallery_open">Отворите галерију</string>
-    <string name="assistant_gallery_invalid_date">Појасните датум или опсег, на пример „јул 2026“ или „2026-07-01 до 2026-07-31“. Проверите да ли постоје датуми и да ли се опсег завршава након што почне.</string>
-    <string name="assistant_gallery_missing_literal">Наведите назив албума или датотеке након назива филтера. Ставите имена која садрже размаке у наводницима.</string>
-    <string name="assistant_gallery_unsupported_condition">Ова претрага подржава видљив садржај, именоване људе, датуме, један албум и назив датотеке. Изузимања, тачно подударање текста или ГПС-а, више формата датотека и тражени резултат још нису подржани. Молимо прилагодите ове услове.</string>
-    <string name="assistant_gallery_ambiguous_name">Неколико именованих људи одговара овој формулацији. Молимо користите пуно име приказано у галерији.</string>
     <string name="assistant_gallery_closest">Нема тачних подударања. Ево најближих доступних фотографија; ваши филтери људи, датума, албума и имена датотеке се и даље примењују.</string>
     <string name="short_side">Схорт Сиде</string>
     <string name="long_side">Лонг Сиде</string>
@@ -9925,7 +9820,6 @@
     <string name="texture_quarter_turns">Четвртина окрета</string>
     <string name="replace_exif">Замените EXIF</string>
     <string name="exif_camera_profile">Профил камере</string>
-    <string name="exif_profile_smartphone">Паметни телефон</string>
     <string name="exif_profile_dslr">DSLR</string>
     <string name="exif_profile_mirrorless">Без огледала</string>
     <string name="exif_profile_compact">Компактна камера</string>
@@ -10049,7 +9943,6 @@
     <string name="no_app_themes">Још нема тема</string>
     <string name="copy_palette_hex_sub">Копирајте све боје у међуспремник, један ХЕКС код по реду</string>
     <string name="select_text">Изаберите текст</string>
-    <string name="markup_reset_text_box">Ресетујте величину оквира за текст</string>
     <string name="select_text_sub">Копирајте текст директно са слике</string>
     <string name="default_paint_alpha">Подразумевано Паинт Алпха</string>
     <string name="text_spacing">Размак између текста</string>
@@ -10719,8 +10612,6 @@
     <string name="video_filter_field">Поље које се задржава</string>
     <string name="video_filter_top_field">Горње</string>
     <string name="video_filter_bottom_field">Доње</string>
-    <string name="video_filter_focus">Подручје у фокусу</string>
-    <string name="video_filter_fps">Број кадрова у секунди</string>
     <string name="video_filter_selection">Примени на интервал</string>
     <string name="video_filter_edit_interval">Превуците ручке на временској линији</string>
     <string name="video_filter_teal_orange">Тиркизна и наранџаста</string>
@@ -10741,7 +10632,6 @@
     <string name="video_filter_help_motion_difference">Приказује промене између суседних кадрова. Непокретни делови постају црни.</string>
     <string name="video_filter_help_strobe">Задржава кадрове изабраном учесталошћу без промене трајања видеа или звука.</string>
     <string name="video_filter_help_scanlines">Додаје покретне водоравне линије као на CRT екрану. Подесите размак и јачину.</string>
-    <string name="video_filter_help_cube_lut">Изаберите датотеку .cube или инсталирану LUT табелу. Јачина одређује колико ће се променити боје видеа.</string>
     <string name="video_silence_none">Није пронађена тишина са овим подешавањима</string>
     <string name="video_silence_all">Јачина звука је испод прага на целој траци. Смањите праг да бисте задржали део звука.</string>
     <string name="video_silence_result">Тишина за уклањање: %1$s\nДужина видеа након сечења: %2$s</string>

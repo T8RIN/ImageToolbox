@@ -18,12 +18,10 @@
     <string name="size">Размер %1$s</string>
     <string name="loading">Загрузка…</string>
     <string name="media_picker_selection_too_large">Выбрано слишком много файлов. Выберите меньше файлов и попробуйте снова.</string>
-    <string name="image_too_large_preview">Изображение слишком большое для предпросмотра, но мы постараемся сохранить его в любом случае</string>
     <string name="pick_image">Выберите изображение, чтобы начать</string>
     <string name="width">Ширина %1$s</string>
     <string name="height">Высота %1$s</string>
     <string name="quality">Качество</string>
-    <string name="extension">Расширение</string>
     <string name="resize_type">Тип изменения</string>
     <string name="explicit">Строгий</string>
     <string name="flexible">Гибкий</string>
@@ -41,7 +39,6 @@
     <string name="something_went_wrong">Что-то пошло не так</string>
     <string name="restart_app">Перезапустить приложение</string>
     <string name="copied">Скопировано в буфер обмена</string>
-    <string name="exception">Исключение</string>
     <string name="edit_exif">Ред. EXIF</string>
     <string name="ok">Ок</string>
     <string name="no_exif">EXIF информация не найдена</string>
@@ -178,25 +175,20 @@
     <string name="photo_picker_sub">Современный пикер фотографий Android, который появляется в нижней части экрана, может работать только на Android 12+. Имеет проблемы с получением метаданных EXIF</string>
     <string name="gallery_picker_sub">Простой пикер изображений из галереи, будет работать только если такое приложение установлено</string>
     <string name="file_explorer_picker_sub">Использует метод GetContent для получения изображений. Может не работать. Это не моя вина</string>
-    <string name="options_arrangement">Расположение опций</string>
     <string name="edit">Изменить</string>
     <string name="order">Порядок</string>
     <string name="order_sub">Определяет порядок инструментов на главном экране</string>
     <string name="emojis_count">Количество эмодзи</string>
-    <string name="sequence_num">sequenceNum</string>
-    <string name="original_filename">originalFilename</string>
     <string name="add_original_filename">Добавить оригинальное имя файла</string>
     <string name="add_original_filename_sub">Если включено, добавляет имя исходного файла в имя выходного изображения</string>
     <string name="replace_sequence_number">Добавить порядковый номер</string>
     <string name="replace_sequence_number_sub">Если включено, заменяет стандартную метку времени на порядковый номер изображения, если используется пакетная обработка</string>
-    <string name="filename_not_work_with_photopicker">Добавление оригинального имени файла не работает, если выбран источник изображения photopicker</string>
     <string name="no_image">Нет изображения</string>
     <string name="load_image_from_net">Загрузить из интернета</string>
     <string name="load_image_from_net_sub">Загрузите любое изображение из Интернета, чтобы просмотреть, масштабировать, отредактировать и сохранить его, если хотите</string>
     <string name="image_link">Ссылка на изображение</string>
     <string name="fill">Заполнить</string>
     <string name="fit">Вписать</string>
-    <string name="content_scale">Масштаб контента</string>
     <string name="explicit_description">Принудительно превращает каждую картинку в изображение, заданное параметрами ширины и высоты - может изменить соотношение сторон</string>
     <string name="flexible_description">Изменяет размер картинок до изображений с длинной стороной, заданной параметром ширины - сохраняет соотношения сторон</string>
     <string name="brightness">Яркость</string>
@@ -253,7 +245,6 @@
     <string name="angle">Угол</string>
     <string name="dilation">Дилация</string>
     <string name="refractive_index">Показатель преломления</string>
-    <string name="color_matrix">Цветовая матрица</string>
     <string name="bulge">Выпуклость</string>
     <string name="sphere_refraction">Сферическое преломление</string>
     <string name="glass_sphere_refraction">Преломление стеклянной сферы</string>
@@ -314,8 +305,6 @@
     <string name="found_s">Найдено %1$s</string>
     <string name="invalid_password_or_not_encrypted">Неверный пароль или выбранный файл не зашифрован</string>
     <string name="tools">Инструменты</string>
-    <string name="group_options_by_type">Сгруппировать опции по типу</string>
-    <string name="group_options_by_type_sub">Группирует параметры на главном экране в соответствии с их типом вместо произвольного расположения списка</string>
     <string name="cannot_change_arrangement_while_options_grouping_enabled">Невозможно изменить расположение, пока включена группировка параметров</string>
     <string name="image_size_warning">Попытка сохранить изображение с заданной шириной и высотой может вызвать ошибку OOM, делайте это на свой страх и риск</string>
     <string name="auto_cache_clearing">Автоматическая очистка кэша</string>
@@ -387,7 +376,6 @@
     <string name="pipette">Пипетка</string>
     <string name="draw_mode">Режим рисования</string>
     <string name="create_issue">Создать задачу</string>
-    <string name="something_went_wrong_emphasis">Ой… Что-то пошло не так. Напишите мне, используя приведённые ниже варианты, и я постараюсь найти решение</string>
     <string name="resize_and_convert_sub">Измените размер заданных изображений или конвертируйте их в другие форматы. Метаданные EXIF также можно редактировать здесь, если вы выбираете одно изображение</string>
     <string name="resize_and_convert">Изменение размера и конвертация</string>
     <string name="max_colors_count">Максимальное количество цветов</string>
@@ -403,8 +391,6 @@
     <string name="effort">Усилие</string>
     <string name="allow_betas_sub">Проверка обновлений будет включать бета-версии приложения, если она включена</string>
     <string name="brush_softness">Мягкость кисти</string>
-    <string name="draw_arrows">Рисовать стрелки</string>
-    <string name="draw_arrows_sub">Если включено, то на конце линии будет дорисовываться стрелка</string>
     <string name="crop_description">Изображения будут обрезаны по центру до введенного размера. Холст будет расширен с заданным цветом фона, если изображение меньше введенных размеров</string>
     <string name="donation">Пожертвование</string>
     <string name="image_stitching">Объединение изображений</string>
@@ -413,7 +399,6 @@
     <string name="images_order">Порядок изображений</string>
     <string name="pick_at_least_two_images">Выберите минимум 2 изображения</string>
     <string name="scale_small_images_to_large_sub">Маленькие изображения будут масштабироваться до самого большого в последовательности, если эта опция включена</string>
-    <string name="image_orientation">Ориентация изображения</string>
     <string name="vertical">Вертикальная</string>
     <string name="output_image_scale">Масштаб выходного изображения</string>
     <string name="scale_small_images_to_large">Масштабируйте маленькие изображения до больших</string>
@@ -541,7 +526,6 @@
     <string name="buttons_shadow_sub">Включает тени под кнопками</string>
     <string name="app_bars_shadow">Панели действий</string>
     <string name="switches_shadow_sub">Включает тени под переключателями</string>
-    <string name="value_in_range">Значение в диапазоне %1$s - %2$s</string>
     <string name="double_line_arrow">Двойная стрелка - линия</string>
     <string name="double_line_arrow_sub">Рисует двойную указательную стрелку от начальной точки до конечной точки в виде линии</string>
     <string name="arrow_sub">Рисует указывающую стрелку на заданном пути</string>
@@ -603,7 +587,6 @@
     <string name="hermite_sub">Математический метод интерполяции, использующий значения и производные на конечных точках сегмента кривой для создания плавной и непрерывной кривой</string>
     <string name="lanczos_sub">Метод пересэмплирования, поддерживающий высококачественную интерполяцию с использованием взвешенной функции sinc для значений пикселей</string>
     <string name="mitchell_sub">Метод пересэмплирования, использующий свертку с настраиваемыми параметрами для достижения баланса между четкостью и сглаживанием в измененном изображении</string>
-    <string name="spline_sub">Использует кусочно-заданные полиномиальные функции для плавной интерполяции и приближения кривой или поверхности, обеспечивая гибкое и непрерывное представление формы</string>
     <string name="only_clip_sub">Сохранение в хранилище не будет выполнено, и изображение при возможности будет помещено в буфер обмена</string>
     <string name="only_clip">Только закрепление</string>
     <string name="recognize_text">Распознавание текста</string>
@@ -611,7 +594,6 @@
     <string name="fast">Быстро</string>
     <string name="no_data">Нет данных</string>
     <string name="download">Загрузить</string>
-    <string name="no_connection">Нет соединения с интернетом, проверьте подключение и попробуйте снова чтобы загрузить модель</string>
     <string name="downloaded_languages">Загруженные языки</string>
     <string name="available_languages">Доступные языки</string>
     <string name="recognize_text_sub">Распознайте текст с заданного изображения, поддерживается более 120 языков</string>
@@ -624,7 +606,6 @@
     <string name="standard">Стандарт</string>
     <string name="best">Лучший</string>
     <string name="segmentation_mode">Режим сегментации</string>
-    <string name="use_pixel_switch">Использовать переключатель Pixel</string>
     <string name="use_pixel_switch_sub">Будет использоваться переключатель, как на телефонах Pixel, вместо стандартного из Material You</string>
     <string name="saved_to_original">Перезаписан файл с именем %1$s в оригинальной папке</string>
     <string name="magnifier_sub">Включает лупу над пальцем во время рисования для лучшего понимания происходящего</string>
@@ -705,7 +686,6 @@
     <string name="use_size_of_first_frame">Используйте размер первого кадра</string>
     <string name="repeat_count">Количество повторений</string>
     <string name="frame_delay">Задержка кадра</string>
-    <string name="millis">мсек</string>
     <string name="fps">FPS</string>
     <string name="gif_tools">GIF инструменты</string>
     <string name="gif_type_to_image_sub">Преобразуйте GIF-файл в пакет изображений</string>
@@ -713,8 +693,6 @@
     <string name="use_size_of_first_frame_sub">Замените указанный размер размерами первого кадра</string>
     <string name="gif_type_to_image">GIF в изображения</string>
     <string name="original_image_preview_alpha">Прозрачность предпросмотра исходного изображения</string>
-    <string name="use_lasso">Использовать Лассо</string>
-    <string name="use_lasso_sub">Использует для стирания Лассо, как в режиме рисования</string>
     <string name="secure_mode">Приватный режим</string>
     <string name="secure_mode_sub">Скрывает контент при выходе, так же экран приложения не может быть захвачен или записан</string>
     <string name="confetti">Конфетти</string>
@@ -764,8 +742,6 @@
     <string name="spatial_sigma">Пространственная сигма</string>
     <string name="native_stack_blur">Нативное Размытие Стэком</string>
     <string name="tilt_shift">Наклон-смещение</string>
-    <string name="b_spline">Би Сплайн</string>
-    <string name="b_spline_sub">Использует кусочно-определенные функции бикубического полинома для плавной интерполяции и аппроксимации кривой или поверхности, гибкое и непрерывное представление формы</string>
     <string name="shuffle">Перемешивание</string>
     <string name="glitch">Сбой</string>
     <string name="seed">Зерно</string>
@@ -900,7 +876,6 @@
     <string name="tags_to_remove">Тэги для удаления</string>
     <string name="replace_exif">Заменить EXIF</string>
     <string name="exif_camera_profile">Профиль камеры</string>
-    <string name="exif_profile_smartphone">Смартфон</string>
     <string name="exif_profile_dslr">Зеркальная камера</string>
     <string name="exif_profile_mirrorless">Беззеркальная камера</string>
     <string name="exif_profile_compact">Компактная камера</string>
@@ -938,8 +913,6 @@
     <string name="apng_type_to_image">APNG в изображения</string>
     <string name="apng_type_to_image_sub">Преобразование файла APNG в изображения</string>
     <string name="apng_type_to_apng">Изображения в APNG</string>
-    <string name="zip">Zip</string>
-    <string name="zip_sub">Создать Zip-файл из заданных файлов или изображений</string>
     <string name="archive_tools">Архивы</string>
     <string name="archive_tools_sub">Создание и безопасная распаковка архивов популярных форматов</string>
     <string name="select_archive_to_start">Выберите архив поддерживаемого формата</string>
@@ -989,7 +962,6 @@
     <string name="auto_paste">Авто-вставка</string>
     <string name="harmonization_color">Цвет гармонизации</string>
     <string name="auto_paste_sub">Разрешить приложению автоматически вставлять данные из буфера обмена, чтобы они появились на главном экране, и вы смогли их обработать</string>
-    <string name="lanczos_bessel">Ланцош Бессель</string>
     <string name="gif_type_to_jxl">GIF в JXL</string>
     <string name="gif_type_to_jxl_sub">Конвертируйте изображения GIF в анимированные изображения JXL</string>
     <string name="apng_type_to_jxl">APNG в JXL</string>
@@ -1001,17 +973,14 @@
     <string name="generate_previews">Создание превью</string>
     <string name="lossy_compression">Сжатие с потерями</string>
     <string name="lossy_compression_sub">Использует сжатие с потерями для уменьшения размера файла вместо сжатия без потерь</string>
-    <string name="lanczos_bessel_sub">Метод повторной выборки, который поддерживает высококачественную интерполяцию за счет применения функции Бесселя (jinc) к значениям пикселей</string>
     <string name="apng_type_to_jxl_sub">Конвертируйте изображения APNG в анимированные изображения JXL</string>
     <string name="skip_file_picking">Пропустить выбор файла</string>
     <string name="skip_file_picking_sub">Средство выбора файла будет показано немедленно, если это возможно, на выбранном экране</string>
     <string name="generate_previews_sub">Включает создание предварительного просмотра, это может помочь избежать сбоев на некоторых устройствах, это также отключает некоторые функции редактирования в рамках одной опции редактирования</string>
     <string name="compression_type">Тип Сжатия</string>
     <string name="speed_sub">Управляет скоростью декодирования результирующего изображения. Это должно помочь быстрее открыть полученное изображение. Значение %1$s означает самое медленное декодирование, тогда как %2$s — самое быстрое, этот параметр может увеличить размер выходного изображения</string>
-    <string name="sort_by_date">Сортировать по дате</string>
     <string name="sort_by_name">Сортировать по имени</string>
     <string name="sorting">Сортировка</string>
-    <string name="sort_by_date_reversed">Сортировать по дате (наоборот)</string>
     <string name="sort_by_name_reversed">Сортировать по имени (наоборот)</string>
     <string name="try_again">Попробовать снова</string>
     <string name="show_settings_in_landscape">Показать настройки в альбомной ориентации</string>
@@ -1246,8 +1215,6 @@
     <string name="path_scale">Масштаб пути</string>
     <string name="reset_properties_sub">Для всех свойств будут установлены значения по умолчанию. Обратите внимание, что это действие невозможно отменить</string>
     <string name="detailed">Подробный</string>
-    <string name="convert">Конвертировать</string>
-    <string name="convert_sub">Преобразование пакетов изображений в заданный формат</string>
     <string name="tag_planar_configuration">Планарная конфигурация</string>
     <string name="tag_y_cb_cr_sub_sampling">Y Cb Cr сабсемплинг</string>
     <string name="tag_y_cb_cr_positioning">Y Cb Cr Позиционирование</string>
@@ -1420,7 +1387,6 @@
     <string name="draw_regular_star">Рисовать правильную звезду</string>
     <string name="draw_regular_star_sub">Нарисуйте звезду правильной формы, а не свободной</string>
     <string name="antialias">Сглаживание</string>
-    <string name="antialias_sub">Включает сглаживание для предотвращения острых краев</string>
     <string name="open_edit_instead_of_preview">Открывать редактирование вместо предварительного просмотра</string>
     <string name="open_edit_instead_of_preview_sub">Когда вы выбираете изображение для открытия (предварительного просмотра) в ImageToolbox, вместо предварительного просмотра откроется лист редактирования выбора</string>
     <string name="document_scanner">Сканер документов</string>
@@ -1436,7 +1402,6 @@
     <string name="equalize_histogram">Выровнять гистограмму</string>
     <string name="enter_percentage">Введите процент</string>
     <string name="allow_enter_by_text_field">Разрешить ввод по текстовому полю</string>
-    <string name="scale_color_space">Цветовое пространство увеличения</string>
     <string name="linear">Линейное</string>
     <string name="equalize_histogram_pixelation">Выравнивание гистограммы пикселизации</string>
     <string name="grid_size_x">Размер сетки X</string>
@@ -1461,7 +1426,6 @@
     <string name="delete_templates_warning">Удалить выбранные шаблоны (%1$d)? Это действие нельзя отменить.</string>
     <string name="create_new">Создать новый</string>
     <string name="scanned_qr_code_isnt_filter_template">Сканированный QR-код не является допустимым шаблоном фильтра</string>
-    <string name="scan_qr_code">Сканировать QR-код</string>
     <string name="opened_file_have_no_filter_template">Выбранный файл не содержит данных шаблона фильтра</string>
     <string name="create_template">Создать шаблон</string>
     <string name="template_name">Имя шаблона</string>
@@ -1476,7 +1440,6 @@
     <string name="added_filter_template">Добавлен фильтр шаблона с именем \"%1$s\" (%2$s)</string>
     <string name="filter_preview">Предварительный просмотр фильтра</string>
     <string name="qr_code">QR и баркоды</string>
-    <string name="qr_code_sub">Сканируйте QR-код, чтобы получить его содержимое, или вставьте свою строку для генерации нового кода</string>
     <string name="code_content">Содержимое кода</string>
     <string name="scan_qr_code_to_replace_content">Сканируйте любой баркод, чтобы заменить содержимое в поле, или введите что-нибудь для генерации нового баркода выбранного типа</string>
     <string name="qr_description">Описание QR</string>
@@ -1621,7 +1584,6 @@
     <string name="fit_to_bounds">Вписать в границы</string>
     <string name="fit_to_bounds_sub">Объедините режим изменения размера обрезки с этим параметром для достижения желаемого поведения (обрезка/подгонка по соотношению сторон)</string>
     <string name="languages_imported">Языки успешно импортированы</string>
-    <string name="backup_ocr_models">Резервное копирование моделей OCR</string>
     <string name="export">Экспорт</string>
     <string name="position">Расположение</string>
     <string name="target_image">Целевое изображение</string>
@@ -1631,7 +1593,6 @@
     <string name="hdr">HDR</string>
     <string name="gotham">Готэм</string>
     <string name="simple_sketch">Простой эскиз</string>
-    <string name="soft_glow">Мягкое свечение</string>
     <string name="color_poster">Цветной постер</string>
     <string name="tri_tone">Три тона</string>
     <string name="third_color">Третий цвет</string>
@@ -1759,7 +1720,6 @@
     <string name="noise_generation_sub">Создание различных шумов, таких как Perlin или других типов</string>
     <string name="frequency">Частота</string>
     <string name="noise_type">Тип шума</string>
-    <string name="rotation_type">Тип вращения</string>
     <string name="fractal_type">Тип фрактала</string>
     <string name="octaves">Октавы</string>
     <string name="lacunarity">Лакунарность</string>
@@ -1833,13 +1793,11 @@
     <string name="histogram">Гистограмма</string>
     <string name="histogram_sub">Гистограмма изображения RGB или яркости, которая поможет вам внести коррективы</string>
     <string name="image_for_histogram">Это изображение будет использовано для создания гистограмм RGB и яркости</string>
-    <string name="constant_rate_factor">Фактор постоянной скорости (CRF)</string>
     <string name="lut_library_update_sub">Обновление коллекции LUT (в очередь будут поставлены только новые), которые можно применить после загрузки</string>
     <string name="filter_preview_image">Предварительный просмотр изображения</string>
     <string name="material_2">Material 2</string>
     <string name="material_2_sub">Слайдер на основе Material 2, не современный, простой и понятный</string>
     <string name="material_you_slider_sub">Современный слайдер Material You, футуристический, свежий, доступный</string>
-    <string name="crf_sub">Значение %1$s означает медленное сжатие, приводящее к относительно небольшому размеру файла. %2$s означает более быстрое сжатие, приводящее к большому размеру файла</string>
     <string name="lut_library">Библиотека LUT</string>
     <string name="lut_library_sub">Загрузите коллекцию LUT, которую вы сможете применить после загрузки</string>
     <string name="filter_preview_image_sub">Изменить предварительный просмотр изображения по умолчанию для фильтров</string>
@@ -1871,7 +1829,6 @@
     <string name="settings_group_visibility_visible">Группа настроек \"%1$s\" будет развернута по умолчанию</string>
     <string name="base_64_tools">Инструменты Base64</string>
     <string name="base_64_tools_sub">Декодировать Строка Base64 в изображение или кодирование изображения в формат Base64</string>
-    <string name="base_64">Base64</string>
     <string name="not_a_valid_base_64">Предоставленное значение не является допустимой строкой Base64</string>
     <string name="copy_not_a_valid_base_64">Невозможно скопировать пустую или недопустимую строку Base64</string>
     <string name="paste_base_64">Вставить Base64</string>
@@ -1879,8 +1836,6 @@
     <string name="base_64_tips">Загрузите изображение, чтобы скопировать или сохранить строку Base64. Если у вас есть сама строка, вы можете вставить ее выше, чтобы получить изображение</string>
     <string name="save_base_64">Сохранить Base64</string>
     <string name="share_base_64">Поделиться Base64</string>
-    <string name="options">Параметры</string>
-    <string name="actions">Действия</string>
     <string name="import_base_64">Импортировать Base64</string>
     <string name="base_64_actions">Действия Base64</string>
     <string name="add_outline">Добавить обводку</string>
@@ -1925,8 +1880,6 @@
     <string name="timestamp">Временная метка</string>
     <string name="format_pattern">Шаблон форматирования</string>
     <string name="padding">Отступ</string>
-    <string name="import_font">Импортировать шрифт (TTF/OTF)</string>
-    <string name="export_fonts">Экспорт шрифтов</string>
     <string name="wrong_font">Только TTF шрифты могут быть импортированы</string>
     <string name="imported_fonts">Импортированные шрифты</string>
     <string name="font_external">Внешний</string>
@@ -2011,8 +1964,6 @@
     <string name="gradient_maker_type_image_mesh_sub">Наложить сеточный градиент на заданные изображения</string>
     <string name="points_customization">Настройка точек</string>
     <string name="grid_size">Размер сетки</string>
-    <string name="resolution_x">Разрешение X</string>
-    <string name="resolution_y">Разрешение Y</string>
     <string name="resolution">Разрешение</string>
     <string name="pixel_by_pixel">Попиксельно</string>
     <string name="highlight_color">Цвет подсветки</string>
@@ -2020,8 +1971,6 @@
     <string name="scan_barcode">Отсканируйте штрихкод</string>
     <string name="height_ratio">Соотношение высоты</string>
     <string name="barcode_type">Тип штрихкода</string>
-    <string name="enforce_bw">Принудительно ч/б</string>
-    <string name="enforce_bw_sub">Изображение штрихкода будет полностью чёрно-белым и не будет раскрашено темой приложения</string>
     <string name="barcodes_sub">Отсканируйте любой штрихкод (QR, EAN, AZTEC и т.д.) и получите его содержимое или вставьте свой текст для создания нового</string>
     <string name="no_barcode_found">Штрихкод не найден</string>
     <string name="generated_barcode_will_be_here">Сгенерированный штрихкод будет здесь</string>
@@ -2181,7 +2130,6 @@
     <string name="target_lens_profile">Целевой файл профиля объектива в формате JSON</string>
     <string name="download_ready_lens_profiles">Скачать готовые профили</string>
     <string name="part_percents">Проценты частей</string>
-    <string name="export_as_json">Экспортировать в JSON</string>
     <string name="home_screen">Рабочий стол</string>
     <string name="lock_screen">Экран блокировки</string>
     <string name="built_in">Встроенные</string>
@@ -2229,7 +2177,6 @@
     <string name="pick_contact">Выбрать контакт</string>
     <string name="allow_skip_if_larger_sub">Некоторые инструменты будут позволять не сохранять изображения, если размер получившегося файла будет больше исходного</string>
     <string name="allow_skip_if_larger">Разрешить пропускать если больше</string>
-    <string name="skipped_saving_multiple">%1$s файлов пропущено</string>
     <string name="screenshot_not_captured_try_again">Снимок экрана не сделан, попробуйте еще раз</string>
     <string name="processing_screenshot">Обработка снимка экрана</string>
     <string name="invert_colors_ascii_sub">Применяет негативный фильтр к изображению для получения лучшего результата в некоторых случаях</string>
@@ -2244,7 +2191,6 @@
     <string name="desqueeze">Анаморфотное растяжение</string>
     <string name="scale_vertically">По вертикали</string>
     <string name="seam_carving">Резьба по швам</string>
-    <string name="export_as_json_sub">Копировать строку с данными палитры в виде json</string>
     <string name="enable_snapping_to_borders_sub">После перемещения или масштабирования изображения будут привязаны к краям кадра</string>
     <string name="enable_snapping_to_borders">Включить привязку к границам</string>
     <string name="disable_rotation_sub">Предотвращение поворота изображений с помощью жестов двумя пальцами</string>
@@ -2261,7 +2207,6 @@
     <string name="add_address">Добавить адрес</string>
     <string name="website">Вебсайт</string>
     <string name="add_website">Добавить вебсайт</string>
-    <string name="formatted_name">Форматированное имя</string>
     <string name="qr_code_top_image">Это изображение будет использоваться для размещения над баркодом</string>
     <string name="code_customization">Кастомизация кода</string>
     <string name="qr_logo_image">Это изображение будет использоваться в качестве логотипа в центре QR-кода</string>
@@ -2278,10 +2223,7 @@
     <string name="hyper_os">Hyper OS</string>
     <string name="hyper_os_sub">Стиль как в Xiaomi HyperOS</string>
     <string name="mask_pattern">Шаблон маски</string>
-    <string name="fourth_eye">Четвертая метка</string>
-    <string name="fourth_eye_description">Добавляет симметрию меток для QR кода с помощью добавления четвертой метки в правом нижнем углу</string>
     <string name="code_may_be_not_scannable">Этот код может быть нечитаемым для сканера. Измените параметры внешнего вида, чтобы он считывался на всех устройствах</string>
-    <string name="not_scannable">Не подлежит сканированию</string>
     <string name="launcher_mode_sub">Инструменты будут выглядеть как панель запуска приложений на главном экране, что сделает их более компактными</string>
     <string name="launcher_mode">Режим лаунчера</string>
     <string name="flood_fill_sub">Заполняет область выбранным цветом и стилем</string>
@@ -2317,7 +2259,6 @@
     <string name="this_image_was_hidden">Это изображение было скрыто</string>
     <string name="generative_inpaint">Генеративная закраска</string>
     <string name="generative_inpaint_sub">Позволяет удалять объекты на изображении с помощью модели ИИ, не полагаясь на OpenCV. Для использования этой функции приложение загрузит необходимую модель (~200 МБ) с Hugging Face</string>
-    <string name="lama_model_link">Скачать модель LaMa</string>
     <string name="only_lama_litert_model">Можно импортировать только модель LaMa в формате .tflite</string>
     <string name="delete_lama_model_sub">Удалить модель LaMa? Позже её можно снова скачать или импортировать</string>
     <string name="generative_inpaint_ready_sub">Позволяет удалять объекты на изображении с помощью модели ИИ, не полагаясь на OpenCV. Это может быть длительная операция</string>
@@ -2371,22 +2312,14 @@
     <string name="model_scunet_gray_15_fp16">Общий шум, изображения в оттенках серого</string>
     <string name="model_scunet_gray_25_fp16">Общий шум, изображения в оттенках серого, более сильный</string>
     <string name="model_scunet_gray_50_fp16">Общий шум, изображения в оттенках серого, самый сильный</string>
-    <string name="model_jpeg_destroyer">Общее сжатие</string>
-    <string name="model_jaywreck">Общее сжатие</string>
-    <string name="model_h264">Texturization, h264 compression</string>
-    <string name="model_vhs">Сжатие VHS</string>
     <string name="model_cinepak">Нестандартное сжатие (cinepak, msvideo1, roq)</string>
     <string name="model_debink_v4">Сжатие Bink, лучше для геометрии</string>
     <string name="model_debink_v5">Сжатие Bink, более сильное</string>
     <string name="model_debink_v6">Сжатие Bink, мягкое, сохраняет детали</string>
     <string name="model_antialias">Устранение эффекта лесенки, сглаживание</string>
-    <string name="model_kdm_scans">Отсканированные изображения/рисунки, легкое сжатие, муар</string>
-    <string name="model_bandage">Цветовая маркировка</string>
-    <string name="model_halftone">Медленно, удаляет полутона</string>
     <string name="model_colorizer">Универсальный раскрашиватель для черно-белых изображений; для достижения лучших результатов используйте DDColor</string>
     <string name="model_deedge">Удаление краев</string>
     <string name="model_desharpen">Удаляет чрезмерную резкость</string>
-    <string name="model_dither">Медленно, дизеринг</string>
     <string name="model_gainres">Сглаживание, общие артефакты, компьютерная графика</string>
     <string name="model_kdm003_scans">Обработка сканирований KDM003</string>
     <string name="model_nmkd_jaywreck3_lite">Облегченная модель улучшения изображения</string>
@@ -2399,7 +2332,6 @@
     <string name="model_jpeg_destroyer_v2">Удаление артефактов JPEG V2</string>
     <string name="model_nmkd_h264_texturize">Улучшение текстуры H.264</string>
     <string name="model_vhs_sharpen">Улучшение и повышение резкости VHS-видео</string>
-    <string name="merging">Слияние</string>
     <string name="chunk_size">Размер фрагмента</string>
     <string name="overlap_size">Размер перекрытия</string>
     <string name="use_gpu">Использовать GPU</string>
@@ -2448,7 +2380,6 @@
     <string name="model_jpeg_80_100" formatted="false">Слегка улучшает изображения практически без потерь качества (80–100%), сохраняя при этом естественный вид и детали</string>
     <string name="model_deblr">Немного уменьшает размытие изображения, повышая резкость без появления артефактов</string>
     <string name="processing_channel">Долгосрочные операции</string>
-    <string name="processing_image">Обработка изображения</string>
     <string name="processing">Обработка</string>
     <string name="model_artifacts_jpg_0_20">Удаляет сильные артефакты сжатия JPEG на изображениях очень низкого качества (0–20%)</string>
     <string name="model_artifacts_jpg_20_40">Уменьшает сильные артефакты JPEG в сильно сжатых изображениях (на 20–40%)</string>
@@ -2456,7 +2387,6 @@
     <string name="model_artifacts_jpg_60_80">Улучшает качество изображений JPEG на достаточно высоком уровне (60–80%)</string>
     <string name="model_artifacts_jpg_80_100">Незаметно уменьшает незначительные артефакты JPEG в изображениях практически без потерь качества (80–100%)</string>
     <string name="model_redetail_v2">Улучшает детализацию и текстуры, повышая воспринимаемую резкость без существенных артефактов</string>
-    <string name="processing_finished">Обработка завершена</string>
     <string name="processing_failed">Обработка не удалась</string>
     <string name="model_itf_skin_diffdetail_lite">Улучшает текстуру и детали кожи, сохраняя при этом естественный вид, оптимизировано для высокой скорости</string>
     <string name="model_sbdv_dejpeg">Удаляет артефакты сжатия JPEG и восстанавливает качество изображения для сжатых фотографий</string>
@@ -2478,7 +2408,6 @@
     <string name="vertical_border_thickness">Толщина вертикальной границы</string>
     <string name="current_model_not_chunkable">Текущая модель не поддерживает фрагментацию, изображение будет обработано в исходных размерах, это может привести к высокому потреблению памяти и проблемам с устройствами низкого уровня.</string>
     <string name="chunking_disabled">Фрагментация отключена, изображение будет обрабатываться в исходных размерах. Это может привести к высокому потреблению памяти и проблемам с устройствами низкого уровня, но может дать лучшие результаты при выводе.</string>
-    <string name="chunking">Фрагментация</string>
     <string name="model_u2net">Высокоточная модель сегментации изображения для удаления фона</string>
     <string name="model_u2netp">Облегченная версия U2Net для более быстрого удаления фона с меньшим использованием памяти.</string>
     <string name="model_ddcolor">Модель Full DDColor обеспечивает высококачественную раскраску обычных изображений с минимальными артефактами. Лучший выбор из всех моделей раскрашивания.</string>
@@ -2511,7 +2440,6 @@
     <string name="start_drop">Левая обрезка</string>
     <string name="end_drop">Правая обрезка</string>
     <string name="downloading">Загрузка</string>
-    <string name="smooth_shapes">Гладкие формы</string>
     <string name="smooth_shapes_sub">Используйте суперэллипсы вместо стандартных закругленных прямоугольников для получения более плавных и естественных форм.</string>
     <string name="shape_type">Тип формы</string>
     <string name="cut">Обрезанная</string>
@@ -2721,7 +2649,6 @@
     <string name="cant_remove_all">Невозможно удалить все страницы</string>
     <string name="remove_pages_pdf">Удалить страницы PDF</string>
     <string name="remove_pages_pdf_sub">Удалить определенные страницы из PDF-документа</string>
-    <string name="tap_to_remove">Нажмите, чтобы удалить</string>
     <string name="manually">Вручную</string>
     <string name="crop_pdf">Обрезать PDF</string>
     <string name="crop_pdf_sub">Обрежьте страницы документа до любых границ</string>
@@ -2766,7 +2693,6 @@
     <string name="markup_project_corrupted">Проект Image Toolbox поврежден.</string>
     <string name="unsupported_markup_project_version">Неподдерживаемая версия проекта Image Toolbox: %1$d.</string>
     <string name="save_markup_project">Сохранить проект</string>
-    <string name="markup_reset_text_box">Сбросить размер текстового блока</string>
     <string name="save_markup_project_sub">Храните слои, фон и историю редактирования в редактируемом файле проекта.</string>
     <string name="save_collage_project_sub">Сохранить раскладку, исходные фото и историю правок для дальнейшего редактирования</string>
     <string name="failed_to_open">Не удалось открыть</string>
@@ -2796,7 +2722,6 @@
     <string name="annotation_markup">Разметка</string>
     <string name="annotation_unknown">Неизвестный</string>
     <string name="annotations">Аннотации</string>
-    <string name="ungroup">Разгруппировать</string>
     <string name="add_shadow_sub">Добавьте размытую тень за слоем с настраиваемым цветом и смещениями.</string>
     <string name="distortion_filter">Контентное искажение</string>
     <string name="oom_description">Недостаточно памяти для выполнения этого действия. Попробуйте использовать изображение меньшего размера, закройте другие приложения или перезапустите приложение.</string>
@@ -2888,24 +2813,19 @@
     <string name="debug_menu">Меню отладки</string>
     <string name="debug_menu_sub">Меню для проверки функций приложения. Оно не должно отображаться в рабочей версии.</string>
     <string name="shader">Шейдер</string>
-    <string name="shader_preset">Пресет шейдера</string>
     <string name="no_shader_selected">Шейдер не выбран</string>
     <string name="shader_studio">Студия шейдеров</string>
     <string name="shader_studio_sub">Создание, редактирование, проверка, импорт и экспорт фрагментных шейдеров</string>
     <string name="saved_shaders">Сохраненные шейдеры</string>
     <string name="shader_library_sub">Открывайте сохраненные шейдеры, дублируйте, экспортируйте, делитесь или удаляйте их</string>
-    <string name="new_shader">Новый шейдер</string>
     <string name="shader_file">Файл шейдера</string>
-    <string name="itshader_json">JSON .itshader</string>
     <string name="shader_params_count">Параметров: %1$d</string>
-    <string name="shader_source">Исходный код шейдера</string>
     <string name="shader_main_body_info">Пишите только тело void main(). Используйте textureCoordinate для UV-координат и inputImageTexture как исходный sampler.</string>
     <string name="shader_helper_code">Функции</string>
     <string name="shader_helper_code_info">Необязательные helper-функции, константы и structs, которые вставляются перед void main(). Uniforms генерируются из параметров.</string>
     <string name="shader_no_parameters">Добавьте uniforms здесь, если шейдеру нужны настраиваемые значения.</string>
     <string name="reset_shader">Сбросить шейдер</string>
     <string name="reset_shader_sub">Текущий черновик шейдера будет очищен</string>
-    <string name="invalid_shader">Некорректный шейдер</string>
     <string name="shader_error_unsupported_version">Неподдерживаемая версия шейдера: %1$d. Поддерживаемая версия: %2$d.</string>
     <string name="shader_error_blank_name">Название шейдера не должно быть пустым.</string>
     <string name="shader_error_blank_source">Исходный код шейдера не должен быть пустым.</string>
@@ -2967,7 +2887,6 @@
     <string name="paddle_ocr_model_telugu">телугу</string>
     <string name="duplicate">Дублировать</string>
     <string name="help_tips">Помощь и советы</string>
-    <string name="tutorials_count">%1$d учебных пособий</string>
     <string name="open_tool">Открыть инструмент</string>
     <string name="help_tips_settings_sub">Изучите основные инструменты, параметры экспорта, PDF-сценарии, цветовые утилиты и решения частых проблем.</string>
     <string name="show_help_tips_button">Кнопка «Помощь и советы»</string>
@@ -3017,17 +2936,14 @@
     <string name="help_tip_gallery_search_step_2">Разрешите доступ к фотографиям, среди которых хотите искать. На Android 14 и новее можно дать доступ только к выбранным снимкам. Чтобы искать среди других фото, разрешите приложению доступ и к ним.</string>
     <string name="help_tip_gallery_search_step_3">При первом включении приложение загрузит около 227 МБ файлов для распознавания содержимого фото. После этого подготовка и поиск работают на устройстве без интернета. Фотографии и поисковые запросы не отправляются на сервер.</string>
     <string name="help_tip_gallery_search_page_2_title">Ищите по имени или описанию</string>
-    <string name="help_tip_gallery_search_page_2_description">Поиск по имени файла работает всегда. Когда включён «Семантический поиск по фото», в той же строке можно описать то, что вы хотите найти. Сначала появятся совпадения по имени, затем — фотографии, наиболее близкие к описанию. Каждый снимок появится только один раз.</string>
     <string name="help_tip_gallery_search_query_types">Одно поле ищет по имени файла, а при включённых функциях ещё и по распознанному тексту и содержимому фото. Введите слово с вывески для поиска надписи или опишите сюжет, чтобы найти похожие снимки.</string>
     <string name="help_tip_gallery_search_page_2_step_1">Для поиска по содержимому пишите коротко и конкретно: «кот на диване» или «красная машина в снегу». Семантический поиск поддерживает более 50 языков, включая русский и английский. Если результаты не подходят, попробуйте другие слова.</string>
     <string name="help_tip_gallery_search_page_2_step_2">Поиск по имени не учитывает регистр и находит текст в любой части названия. Запрос IMG* найдёт имена, начинающиеся с IMG, а *.jpg — заканчивающиеся на .jpg. Запрос со звёздочкой в начале или конце ищет только по именам файлов.</string>
     <string name="help_tip_gallery_search_page_2_step_3">Поиск идёт в текущем альбоме с учётом выбранной категории. Выберите «Все» в строке альбомов, чтобы искать среди всех доступных фото. Поиск по имени работает и во время загрузки файлов или подготовки снимков. Очистите строку поиска, чтобы вернуться к просмотру.</string>
     <string name="help_tip_gallery_search_page_3_title">Подготовка к семантическому поиску</string>
     <string name="help_tip_gallery_search_page_3_description">Приложение анализирует содержимое снимков и сохраняет на устройстве данные для семантического поиска и автоматических категорий. Для большой галереи это может занять время. Поиск по содержимому доступен по мере готовности фото, а по имени — сразу. Сохранённые данные остаются между запусками приложения.</string>
-    <string name="help_tip_gallery_search_page_3_step_1">Ход подготовки и число подготовленных фото видны в «Настройках поиска». Во время загрузки на месте переключателя появляется индикатор: нажмите на него, чтобы отменить загрузку. Фото и уже загруженные файлы сохранятся. Снова включите «Семантический поиск по фото», чтобы продолжить настройку.</string>
     <string name="help_tip_gallery_search_index_progress">Откройте настройки поиска, чтобы увидеть прогресс рядом с каждой функцией. Во время индексации он также отображается в уведомлении, если уведомления разрешены. Чтобы отменить загрузку модели, нажмите на индикатор загрузки.</string>
     <string name="help_tip_gallery_search_page_3_step_2">Пока «Семантический поиск по фото» включён, новые и изменённые снимки подготавливаются автоматически в фоне. Для остальных используются сохранённые данные. Запускать подготовку вручную каждый раз не нужно.</string>
-    <string name="help_tip_gallery_search_page_3_step_3">Android может отложить подготовку при низком заряде или нехватке места. Если появилась ошибка, проверьте доступ к фото и свободное место. Во время загрузки файлов также нужен интернет. Затем нажмите «Попробовать снова»: данные уже подготовленных фото сохранятся.</string>
     <string name="help_tip_gallery_search_resume_index">Если подготовка остановилась после ошибки, проверьте доступ к фото и свободное место. Для загрузки модели также нужен интернет. Выключите и снова включите нужную функцию, чтобы продолжить подготовку.</string>
     <string name="help_tip_gallery_search_page_4_title">Автоматические категории</string>
     <string name="help_tip_gallery_search_page_4_description">Семантический поиск распределяет подготовленные фото по 16 готовым категориям на основе их содержимого: «Люди», «Животные», «Природа», «Еда», «Документы», «Скриншоты», «Транспорт», «Путешествия», «Архитектура», «Искусство», «Спорт», «События», «Ночь», «Пляж», «Горы» и «Закат». Категории могут ошибаться или пропускать некоторые снимки.</string>
@@ -3484,11 +3400,8 @@
     <string name="help_tip_tool_arrangement_title">Расположите инструменты</string>
     <string name="help_tip_tool_arrangement_subtitle">Группируйте, упорядочивайте, ищите и закрепляйте инструменты, чтобы главный экран соответствовал вашему реальному рабочему процессу.</string>
     <string name="help_tip_tool_arrangement_page_title">Сделайте главный экран быстрее</string>
-    <string name="help_tip_tool_arrangement_description">Свой порядок инструментов доступен без группировки по типу. В панели порядка можно переместить часто используемые инструменты ближе к началу.</string>
     <string name="help_tip_tool_arrangement_main_screen">Меняйте порядок инструментов прямо на главном экране. Порядок внутри категорий сохраняется отдельно от порядка в списке без группировки.</string>
-    <string name="help_tip_tool_arrangement_step_1">Если порядок недоступен, выключите Группировать инструменты по типу, затем откройте Порядок инструментов.</string>
     <string name="help_tip_tool_arrangement_drag">Закройте поиск и откройте нужный список или категорию. Нажмите на инструмент, удерживайте его и перетащите на новое место.</string>
-    <string name="help_tip_tool_arrangement_step_2">Удерживайте строку инструмента и перетащите на нужное место. Порядок обновится после отпускания.</string>
     <string name="help_tip_tool_arrangement_settings">Чтобы настроить порядок через настройки, выключите «Группировать инструменты по типу», откройте «Порядок» и перетащите строки на нужные места.</string>
     <string name="help_tip_tool_arrangement_step_3">Закройте панель и проверьте список инструментов. Для вкладок категорий отдельно настройте группировку и избранное.</string>
     <string name="help_tip_large_files_title">Обработка больших файлов</string>
@@ -3837,7 +3750,6 @@
     <string name="help_tip_wallpaper_export_step_3">Если обои отсутствуют или функция недоступна, обычно это связано с ограничением системы, разрешения или варианта сборки, а не с настройкой редактирования.</string>
     <string name="copy_color_as">Скопировать цвет как</string>
     <string name="save_color_as_image">Сохранить как изображение</string>
-    <string name="hex_and_name">Шестнадцатеричный + имя</string>
     <string name="model_modnet">Модель портретного коврика для быстрой стрижки людей с более мягкими волосами и обработкой краев.</string>
     <string name="model_zero_dcepp">Быстрое улучшение при слабом освещении с использованием оценки кривой Zero-DCE++.</string>
     <string name="model_restormer_deraining">Модель восстановления изображений Restormer для уменьшения полос дождя и артефактов влажной погоды.</string>
@@ -3993,14 +3905,12 @@
     <string name="time">Время</string>
     <string name="shine">Светить</string>
     <string name="dispersion">Дисперсия</string>
-    <string name="samples">Образцы</string>
     <string name="angle_coefficient">Угловой коэффициент</string>
     <string name="gradient_coefficient">Коэффициент градиента</string>
     <string name="grid_type">Тип сетки</string>
     <string name="distance_power">Дистанционная мощность</string>
     <string name="scale_y">Масштаб Y</string>
     <string name="fuzziness">Нечеткость</string>
-    <string name="basis_type">Тип основы</string>
     <string name="turbulence_factor">Фактор турбулентности</string>
     <string name="scaling">Масштабирование</string>
     <string name="iterations">Итерации</string>
@@ -4019,9 +3929,6 @@
     <string name="grid_hexagonal">Шестиугольный</string>
     <string name="grid_octagonal">Восьмиугольный</string>
     <string name="grid_triangular">Треугольный</string>
-    <string name="fbm_ridged">Ребристый</string>
-    <string name="fbm_vl_noise">ВЛ Шум</string>
-    <string name="fbm_sc_noise">СК Шум</string>
     <string name="recent">Недавние</string>
     <string name="no_recent_filters">Недавно использованных фильтров пока нет.</string>
     <string name="search_keywords_texture_generation">генератор текстур матовый металл каустика сотовая шахматная доска мрамор плазма лоскутное одеяло дерево кирпич камуфляж ячейка облако трещина ткань листва соты лед лава туманность бумага ржавчина песок дым местность топография вода рябь</string>
@@ -4351,7 +4258,6 @@
     <string name="permission_not_granted">Разрешение не предоставлено</string>
     <string name="rename_cannot_undone">Переименование файлов невозможно отменить. Прежде чем продолжить, убедитесь, что новые имена верны.</string>
     <string name="confirm_rename_title">Подтвердить переименование</string>
-    <string name="markup_layers_side_menu_settings">Настройки бокового меню</string>
     <string name="markup_layers_side_menu_scale">Масштаб меню</string>
     <string name="markup_layers_side_menu_alpha">Меню альфа</string>
     <string name="auto_white_balance">Автоматический баланс белого</string>
@@ -4408,10 +4314,8 @@
     <string name="not_found">Не найдено</string>
     <string name="move_to_start">Переместить в начало</string>
     <string name="move_to_end">Переместить в конец</string>
-    <string name="texture_category_nature">Природа</string>
     <string name="texture_category_materials">Материалы</string>
     <string name="texture_category_space">Космос</string>
-    <string name="texture_category_patterns">Узоры</string>
     <string name="texture_category_abstract">Абстракция</string>
     <string name="texture_category_ornaments">Орнаменты</string>
     <string name="texture_category_botany">Ботаника</string>
@@ -4661,7 +4565,6 @@
     <string name="panorama">Панорама</string>
     <string name="crop_stitched_image_sub">Обрезать результат до наибольшей площади без пустых областей</string>
     <string name="seam_blending">Сглаживание швов</string>
-    <string name="results_preview">Предварительный просмотр результатов</string>
     <string name="raw_development">Разработка RAW</string>
     <string name="raw_output_color_space">Выходное цветовое пространство</string>
     <string name="raw_highlight_recovery">Выделить восстановление</string>
@@ -5214,7 +5117,6 @@
     <string name="displacement_strength_y">Вертикальная сила</string>
     <string name="displacement_boundary_transparent">Прозрачный</string>
     <string name="built_in_export_profiles">Встроенные профили</string>
-    <string name="custom_export_profiles">Пользовательские профили</string>
     <string name="export_profile_web_optimized">Веб-оптимизирован</string>
     <string name="export_profile_web_thumbnail">Миниатюра веб-страницы</string>
     <string name="export_profile_instagram_square">Квадратный пост в Instagram</string>
@@ -5362,7 +5264,6 @@
     <string name="gmic_param_metal">Металл</string>
     <string name="gmic_param_minimum_brightness">Минимальная яркость</string>
     <string name="gmic_param_minimum_red_blue_ratio_in_the_fringe">Минимальное соотношение красного и синего на границе</string>
-    <string name="gmic_param_mixer">Миксер</string>
     <string name="gmic_param_mixer_mode">Режим микшера</string>
     <string name="gmic_param_morph_radius">Морф Радиус</string>
     <string name="gmic_param_noon_for_midnight">Полдень вместо полуночи</string>
@@ -6165,9 +6066,7 @@
     <string name="gallery_search_description">Находите фото по тому, что на них изображено, и просматривайте автоматические категории. Поиск по имени работает всегда.</string>
     <string name="gallery_search_hint">Имя файла или описание</string>
     <string name="gallery_search_people_hint">Имя человека, файл или описание</string>
-    <string name="gallery_search_downloading">Загрузка файлов для анализа фото…</string>
     <string name="gallery_search_indexing">Подготовка фото: %1$d из %2$d</string>
-    <string name="gallery_search_indexed">Подготовлено фото: %1$d</string>
     <string name="gallery_search_searching">Поиск по содержимому фото…</string>
     <string name="gallery_search_clear">Удалить данные семантического поиска</string>
     <string name="gallery_search_clear_description">Выключить семантический поиск и удалить загруженные модели, данные поиска и группы людей? Фото, пользовательские категории и их пороги сохранятся. Поиск по имени файла продолжит работать.</string>
@@ -6236,7 +6135,6 @@
     <string name="gallery_people_threshold_description">Увеличьте значение, если в группе разные люди. Уменьшите, если один человек попал в несколько групп. Изменение применится после сохранения.</string>
     <string name="gallery_people_cover">Лица в группе</string>
     <string name="gallery_people_cover_description">Нажмите на лицо, чтобы выбрать обложку. Уберите лица других людей — фото не удалятся.</string>
-    <string name="gallery_people_exclude">Исключить из группы</string>
     <string name="gallery_people_merge">Объединить</string>
     <string name="gallery_people_hide">Скрыть группу</string>
     <string name="gallery_people_hide_description">Убрать группу из основного списка. Фото не удалятся.</string>
@@ -6692,7 +6590,6 @@
     <string name="assistant_finding_photos">Ищу фотографии…</string>
     <string name="assistant_thinking">Готовлю ответ…</string>
     <string name="assistant_regenerate">Повторить</string>
-    <string name="assistant_cancelled">Отменено</string>
     <string name="assistant_send">Отправить</string>
     <string name="assistant_model_unavailable">Модель недоступна на этом устройстве</string>
     <string name="assistant_model_low_ram">Мало оперативной памяти. С этой моделью приложение может вылететь.</string>
@@ -8795,10 +8692,6 @@
     <string name="assistant_gallery_no_search">Сначала найдите фотографии, затем уточняйте поиск или просите показать ещё.</string>
     <string name="assistant_gallery_parse_error">Уточните, какие фото найти: опишите содержимое, укажите людей, даты, альбом или имя файла. Я также могу помочь с инструментами и настройками ImageToolbox.</string>
     <string name="assistant_gallery_open">Открыть галерею</string>
-    <string name="assistant_gallery_invalid_date">Уточните дату или диапазон, например «июль 2026» или «с 2026-07-01 по 2026-07-31». Проверьте, что даты существуют, а конец диапазона не раньше начала.</string>
-    <string name="assistant_gallery_missing_literal">Укажите альбом или имя файла после названия фильтра. Названия с пробелами можно заключить в кавычки.</string>
-    <string name="assistant_gallery_unsupported_condition">Поиск поддерживает содержимое фото, имена людей, даты, один альбом и имя файла. Исключения, точный текст или GPS, несколько форматов файлов и заданное число результатов пока не поддерживаются. Уточните эти условия.</string>
-    <string name="assistant_gallery_ambiguous_name">Под это написание подходят несколько имён. Укажите полное имя из галереи.</string>
     <string name="assistant_gallery_closest">Точных совпадений нет. Вот ближайшие по смыслу фотографии; фильтры по людям, дате, альбому и имени файла сохранены.</string>
     <string name="help_tip_crop_shape_title">Круглая аватарка и обрезка по форме</string>
     <string name="help_tip_crop_shape_description">Для круглой аватарки или обрезки изображения по другой фигуре используйте маску обрезки. Область за пределами фигуры станет прозрачной.</string>
@@ -10720,8 +10613,6 @@
     <string name="video_filter_field">Сохраняемое поле</string>
     <string name="video_filter_top_field">Верхнее</string>
     <string name="video_filter_bottom_field">Нижнее</string>
-    <string name="video_filter_focus">Область резкости</string>
-    <string name="video_filter_fps">Кадров в секунду</string>
     <string name="video_filter_selection">Применить на отрезке</string>
     <string name="video_filter_edit_interval">Перетащите границы на шкале времени</string>
     <string name="video_filter_teal_orange">Бирюзовый и оранжевый</string>
@@ -10742,7 +10633,6 @@
     <string name="video_filter_help_motion_difference">Показывает изменения между соседними кадрами. Неподвижные области становятся чёрными.</string>
     <string name="video_filter_help_strobe">Реже обновляет кадры, сохраняя длительность видео и звука.</string>
     <string name="video_filter_help_scanlines">Добавляет движущиеся горизонтальные линии, как на экране кинескопа. Настройте расстояние и интенсивность.</string>
-    <string name="video_filter_help_cube_lut">Выберите файл .cube или установленную LUT. Сила определяет, насколько изменятся исходные цвета видео.</string>
     <string name="video_silence_none">При этих настройках участков тишины нет</string>
     <string name="video_silence_all">Вся дорожка тише порога. Уменьшите его, чтобы сохранить часть записи.</string>
     <string name="video_silence_result">Длительность пауз: %1$s\nПосле обрезки: %2$s</string>

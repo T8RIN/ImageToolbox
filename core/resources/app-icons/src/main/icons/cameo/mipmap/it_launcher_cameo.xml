@@ -27,10 +27,10 @@
             android:fillColor="@color/it_cameo_background" />
         <path
             android:pathData="M78 70l5.61 4.49c-3.95 5.68-9.49 10.18-15.97 12.84L62 85ZM30 70L46 85l-5.64 2.33c-6.48-2.66-12.02-7.16-15.97-12.84ZM34.5 23.74L38 28L30 40l-6.38-5.32c2.79-4.38 6.51-8.12 10.88-10.94ZM73.5 23.74c4.37 2.82 8.09 6.56 10.88 10.94L78 40L70 28l3.5-4.26Z"
-            android:fillColor="@color/it_cameo_gradient_2" />
+            android:fillColor="@color/it_bright_gold_gradient" />
         <path
             android:pathData="M22 52c0-11.94 4.13-20.85 10.3-26.73C38.33 20.71 45.85 18 54 18c8.15 0 15.67 2.71 21.7 7.27C81.87 31.15 86 40.06 86 52c0 50-64 50-64 0Z"
-            android:fillColor="@color/it_cameo_gradient_2" />
+            android:fillColor="@color/it_bright_gold_gradient" />
         <path
             android:pathData="M25 52C25 10 83 10 83 52C83 97 25 97 25 52Z"
             android:fillColor="#F6D3B8" />

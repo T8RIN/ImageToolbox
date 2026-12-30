@@ -17,7 +17,6 @@
     <string name="smth_went_wrong">Midagi läks valesti: %1$s</string>
     <string name="size">Suurus %1$s</string>
     <string name="loading">Laadin…</string>
-    <string name="image_too_large_preview">Pilt on eelvaate jaoks liiga suur, kuid üritame ikkagi salvestada</string>
     <string name="pick_image">Alustamiseks vali pilt</string>
     <string name="width">Laius %1$s</string>
     <string name="height">Kõrgus %1$s</string>
@@ -25,7 +24,6 @@
     <string name="something_went_wrong">Midagi läks valesti</string>
     <string name="restart_app">Käivita rakendus uuesti</string>
     <string name="copied">Kopeeritud lõikelauale</string>
-    <string name="exception">Erandlik olukord</string>
     <string name="edit_exif">Muuda EXIF-andmeid</string>
     <string name="ok">Sobib</string>
     <string name="no_exif">EXIF-andmeid ei leidunud</string>
@@ -40,7 +38,6 @@
     <string name="image_not_saved">Salvestan</string>
     <string name="image_not_saved_sub">Kui väljud, siis kõik salvestamata muudatused lähevad kaotsi</string>
     <string name="check_source_code">Lähtekood</string>
-    <string name="extension">Lisamoodul</string>
     <string name="resize_type">Suuruse muutmise tüüp</string>
     <string name="single_edit">Ühe pildi muutmine</string>
     <string name="single_edit_sub">Muuda ühe pildi suurust ja muid parameetreid</string>
@@ -165,21 +162,16 @@
     <string name="photo_picker_sub">Androidi kaasaegne fotovalija, mis kuvatakse ekraani allservas, võib töötada ainult Android 12+ puhul. EXIF-i metaandmete saamisel on probleeme</string>
     <string name="gallery_picker_sub">Lihtne galerii pildivalija. See töötab ainult siis, kui teil on rakendus, mis pakub meediumivalikut</string>
     <string name="file_explorer_picker_sub">Kasutage pildi valimiseks GetContenti kavatsust. Töötab kõikjal, kuid on teada, et mõnes seadmes on probleeme valitud piltide vastuvõtmisega. See pole minu süü.</string>
-    <string name="options_arrangement">Optsioonide paigutus</string>
     <string name="order_sub">Määrab põhiekraanil olevate tööriistade järjestuse</string>
     <string name="emojis_count">Emotikonid loevad</string>
-    <string name="sequence_num">järjestusNum</string>
-    <string name="original_filename">originaalfailinimi</string>
     <string name="add_original_filename">Lisa algne failinimi</string>
     <string name="add_original_filename_sub">Kui see on lubatud, lisab väljundpildi nimele algse failinime</string>
     <string name="replace_sequence_number">Asenda järjekorranumber</string>
     <string name="replace_sequence_number_sub">Kui see on lubatud, asendab standardse ajatempli pildi järjekorranumbriga, kui kasutate paketttöötlust</string>
-    <string name="filename_not_work_with_photopicker">Algse failinime lisamine ei tööta, kui valitud on fotovalija pildiallikas</string>
     <string name="load_image_from_net">Veebipildi laadimine</string>
     <string name="load_image_from_net_sub">Laadige Internetist mis tahes pilt, et seda soovi korral eelvaateks, suumida, redigeerida ja salvestada.</string>
     <string name="no_image">Pilt puudub</string>
     <string name="image_link">Pildi link</string>
-    <string name="content_scale">Sisu skaala</string>
     <string name="explicit_description">Muudab piltide suurust etteantud kõrgusele ja laiusele. Piltide kuvasuhe võib muutuda.</string>
     <string name="flexible_description">Muudab pika küljega piltide suurust etteantud kõrgusele või laiusele. Kõik suuruse arvutused tehakse pärast salvestamist. Piltide kuvasuhe säilib.</string>
     <string name="add_filter">Lisa filter</string>
@@ -233,7 +225,6 @@
     <string name="sphere_refraction">Sfääri murdumine</string>
     <string name="refractive_index">Murdumisnäitaja</string>
     <string name="glass_sphere_refraction">Klaassfääri murdumine</string>
-    <string name="color_matrix">Värvimaatriks</string>
     <string name="opacity">Läbipaistmatus</string>
     <string name="limits_resize">Suuruse muutmine piirangutega</string>
     <string name="limits_resize_sub">Muutke piltide suurust etteantud kõrgusele ja laiusele, säilitades samal ajal kuvasuhte</string>
@@ -295,8 +286,6 @@
     <string name="auto_cache_clearing">Automaatne vahemälu tühjendamine</string>
     <string name="create">Loo</string>
     <string name="tools">Tööriistad</string>
-    <string name="group_options_by_type">Rühmitage valikud tüübi järgi</string>
-    <string name="group_options_by_type_sub">Rühmitab põhiekraanil olevad valikud kohandatud loendi paigutuse asemel nende tüübi järgi</string>
     <string name="cannot_change_arrangement_while_options_grouping_enabled">Paigutust ei saa muuta, kui valikute rühmitamine on lubatud</string>
     <string name="edit_screenshot">Redigeeri ekraanipilti</string>
     <string name="secondary_customization">Sekundaarne kohandamine</string>
@@ -356,7 +345,6 @@
     <string name="pipette">Pipetti</string>
     <string name="draw_mode">Joonistamisrežiim</string>
     <string name="create_issue">Loo probleem</string>
-    <string name="something_went_wrong_emphasis">Oih… Midagi läks valesti. Võite mulle kirjutada, kasutades allolevaid valikuid ja ma püüan leida lahenduse</string>
     <string name="resize_and_convert">Suuruse muutmine ja teisendamine</string>
     <string name="resize_and_convert_sub">Muutke antud piltide suurust või teisendage need muudesse vormingutesse. EXIF-i metaandmeid saab siin redigeerida ka ühe pildi valimisel.</string>
     <string name="max_colors_count">Maksimaalne värvide arv</string>
@@ -371,8 +359,6 @@
     <string name="updates">Värskendused</string>
     <string name="allow_betas">Luba beetaversioonid</string>
     <string name="allow_betas_sub">Värskenduste kontrollimine hõlmab rakenduse beetaversioone, kui see on lubatud</string>
-    <string name="draw_arrows">Joonista nooled</string>
-    <string name="draw_arrows_sub">Kui see on lubatud, kujutatakse joonistamise teed osutava noolena</string>
     <string name="brush_softness">Pintsli pehmus</string>
     <string name="crop_description">Pildid kärbitakse keskelt sisestatud suuruseni. Lõuendit laiendatakse antud taustavärviga, kui pilt on sisestatud mõõtmetest väiksem.</string>
     <string name="donation">Annetus</string>
@@ -380,7 +366,6 @@
     <string name="image_stitching_sub">Kombineerige antud pildid, et saada üks suur</string>
     <string name="pick_at_least_two_images">Valige vähemalt 2 pilti</string>
     <string name="output_image_scale">Väljundpildi skaala</string>
-    <string name="image_orientation">Pildi suund</string>
     <string name="horizontal">Horisontaalne</string>
     <string name="vertical">Vertikaalne</string>
     <string name="scale_small_images_to_large">Skaalake väikesed pildid suureks</string>
@@ -479,7 +464,6 @@
     <string name="buttons_shadow_sub">Joonistage nuppude taha vari</string>
     <string name="app_bars_shadow">Rakenduste ribad</string>
     <string name="app_bars_shadow_sub">Joonistage vari rakenduse ribade taha</string>
-    <string name="value_in_range">Väärtus vahemikus %1$s - %2$s</string>
     <string name="auto_rotate_limits">Automaatne pööramine</string>
     <string name="auto_rotate_limits_sub">Võimaldab pildi orientatsiooni jaoks kasutada piirkasti</string>
     <string name="draw_path_mode">Teekonna joonistamise režiim</string>
@@ -543,7 +527,6 @@
     <string name="hermite_sub">Matemaatiline interpolatsioonitehnika, mis kasutab sujuva ja pideva kõvera loomiseks väärtusi ja tuletisi kõvera segmendi lõpp-punktides</string>
     <string name="lanczos_sub">Resampling meetod, mis säilitab kvaliteetse interpolatsiooni, rakendades piksliväärtustele kaalutud funktsiooni sinc</string>
     <string name="mitchell_sub">Resampling meetod, mis kasutab reguleeritavate parameetritega konvolutsioonifiltrit, et saavutada tasakaal skaleeritud pildi teravuse ja antialiasi vahel</string>
-    <string name="spline_sub">Kasutab kõvera või pinna sujuvaks interpoleerimiseks ja lähendamiseks tükkhaaval määratletud polünoomifunktsioone, pakkudes kuju paindlikku ja pidevat esitust</string>
     <string name="only_clip">Ainult klipp</string>
     <string name="only_clip_sub">Salvestusruumi ei salvestata ja pilti proovitakse sisestada ainult lõikepuhvrisse</string>
     <string name="restore_background_sub">Pintsel taastab kustutamise asemel tausta</string>
@@ -558,11 +541,9 @@
     <string name="no_data">Andmeid pole</string>
     <string name="download_description">Tesseracti OCR-i nõuetekohaseks toimimiseks tuleb teie seadmesse alla laadida täiendavad treeningandmed (%1$s).\nKas soovite %2$s andmeid alla laadida?</string>
     <string name="download">Laadi alla</string>
-    <string name="no_connection">Ühendust pole, kontrollige seda ja proovige uuesti rongimudelite allalaadimiseks</string>
     <string name="downloaded_languages">Allalaaditud keeled</string>
     <string name="available_languages">Saadaolevad keeled</string>
     <string name="segmentation_mode">Segmenteerimisrežiim</string>
-    <string name="use_pixel_switch">Kasutage Pixel Switchi</string>
     <string name="use_pixel_switch_sub">Kasutab Google Pixeli sarnast lülitit</string>
     <string name="saved_to_original">Algses sihtkohas on üle kirjutatud fail nimega %1$s</string>
     <string name="magnifier">Luup</string>
@@ -638,10 +619,7 @@
     <string name="use_size_of_first_frame_sub">Asendage määratud suurus esimese raami mõõtmetega</string>
     <string name="repeat_count">Korda loendust</string>
     <string name="frame_delay">Kaadri viivitus</string>
-    <string name="millis">millis</string>
     <string name="fps">FPS</string>
-    <string name="use_lasso">Kasutage Lassot</string>
-    <string name="use_lasso_sub">Kasutab kustutamiseks Lassot nagu joonistusrežiimis</string>
     <string name="original_image_preview_alpha">Algse pildi eelvaade Alpha</string>
     <string name="confetti">Konfettid</string>
     <string name="confetti_sub">Konfetti näidatakse salvestamise, jagamise ja muude esmaste toimingute puhul</string>
@@ -671,8 +649,6 @@
     <string name="sigma">Sigma</string>
     <string name="spatial_sigma">Ruumiline sigma</string>
     <string name="median_blur">Keskmine hägu</string>
-    <string name="b_spline">B Spline</string>
-    <string name="b_spline_sub">Kasutab kõvera või pinna sujuvaks interpoleerimiseks ja ligikaudseks, paindlikuks ja pidevaks kujundi esituseks tükkhaaval määratletud kahekuubilised polünoomifunktsioonid</string>
     <string name="native_stack_blur">Native Stack Blur</string>
     <string name="tilt_shift">Kallutamise vahetus</string>
     <string name="glitch">Glitch</string>
@@ -810,8 +786,6 @@
     <string name="apng_type_to_apng">Pildid APNG-sse</string>
     <string name="select_apng_image_to_start">Alustamiseks valige APNG-pilt</string>
     <string name="motion_blur">Liikumishägu</string>
-    <string name="zip">Zip</string>
-    <string name="zip_sub">Looge antud failidest või piltidest ZIP-fail</string>
     <string name="drag_handle_width">Lohista käepideme laius</string>
     <string name="confetti_type">Konfeti tüüp</string>
     <string name="festive">Pidulik</string>
@@ -832,8 +806,6 @@
     <string name="auto_paste_sub">Võimaldab rakendusel lõikelaua andmeid automaatselt kleepida, nii et need ilmuvad põhiekraanile ja saate neid töödelda</string>
     <string name="harmonization_color">Ühtlustamise värv</string>
     <string name="harmonization_level">Ühtlustamise tase</string>
-    <string name="lanczos_bessel">Lanczos Bessel</string>
-    <string name="lanczos_bessel_sub">Resampling meetod, mis säilitab kvaliteetse interpolatsiooni, rakendades piksliväärtustele Besseli (jinc) funktsiooni</string>
     <string name="gif_type_to_jxl">GIF JXL-i</string>
     <string name="gif_type_to_jxl_sub">Teisendage GIF-pildid JXL-i animeeritud piltideks</string>
     <string name="apng_type_to_jxl">APNG kuni JXL</string>
@@ -852,8 +824,6 @@
     <string name="compression_type">Kompressiooni tüüp</string>
     <string name="speed_sub">Reguleerib saadud kujutise dekodeerimise kiirust, see peaks aitama tulemuseks oleva pildi kiiremini avada, väärtus %1$s tähendab kõige aeglasemat dekodeerimist, samas kui %2$s - kiireim, see säte võib suurendada väljundpildi suurust</string>
     <string name="sorting">Sorteerimine</string>
-    <string name="sort_by_date">Kuupäev</string>
-    <string name="sort_by_date_reversed">Kuupäev (ümberpööratud)</string>
     <string name="sort_by_name">Nimi</string>
     <string name="sort_by_name_reversed">Nimi (tagurpidi)</string>
     <string name="channels_configuration">Kanalite konfiguratsioon</string>
@@ -903,8 +873,6 @@
     <string name="legacy">Pärand</string>
     <string name="lstm_network">LSTM võrk</string>
     <string name="legacy_and_lstm">Pärand ja LSTM</string>
-    <string name="convert">Teisenda</string>
-    <string name="convert_sub">Teisendage pildipartiid antud vormingusse</string>
     <string name="add_new_folder">Lisa uus kaust</string>
     <string name="tag_bits_per_sample">Bitti proovi kohta</string>
     <string name="tag_compression">Kokkusurumine</string>
@@ -1072,7 +1040,6 @@
     <string name="draw_regular_star">Joonistage tavaline täht</string>
     <string name="draw_regular_star_sub">Joonistage täht, mis on vaba vormi asemel tavaline</string>
     <string name="antialias">Antialias</string>
-    <string name="antialias_sub">Võimaldab antialiasi, et vältida teravaid servi</string>
     <string name="open_edit_instead_of_preview">Ava eelvaate asemel Redigeerimine</string>
     <string name="open_edit_instead_of_preview_sub">Kui valite ImageToolboxis avatava (eelvaate) pildi, avatakse eelvaate asemel redigeerimise valikuleht</string>
     <string name="document_scanner">Dokumendi skanner</string>
@@ -1087,7 +1054,6 @@
     <string name="enter_percentage">Sisestage protsent</string>
     <string name="allow_enter_by_text_field">Luba sisestada tekstivälja kaudu</string>
     <string name="allow_enter_by_text_field_sub">Lubab eelseadistuste valiku taga oleva tekstivälja, et need käigupealt sisestada</string>
-    <string name="scale_color_space">Skaala värviruum</string>
     <string name="linear">Lineaarne</string>
     <string name="equalize_histogram_pixelation">Histogrammi pikslituse võrdsustamine</string>
     <string name="grid_size_x">Võre suurus X</string>
@@ -1105,7 +1071,6 @@
     <string name="no_template_filters">Mallfiltreid pole lisatud</string>
     <string name="create_new">Loo uus</string>
     <string name="scanned_qr_code_isnt_filter_template">Skannitud QR-kood ei ole kehtiv filtrimall</string>
-    <string name="scan_qr_code">Skaneeri QR-kood</string>
     <string name="opened_file_have_no_filter_template">Valitud failil puuduvad filtrimalli andmed</string>
     <string name="create_template">Loo mall</string>
     <string name="template_name">Malli nimi</string>
@@ -1120,7 +1085,6 @@
     <string name="added_filter_template">Lisatud filtrimall nimega \"%1$s\" (%2$s)</string>
     <string name="filter_preview">Filtri eelvaade</string>
     <string name="qr_code">QR ja vöötkood</string>
-    <string name="qr_code_sub">Skannige QR-kood ja hankige selle sisu või kleepige oma string uue koodi loomiseks</string>
     <string name="code_content">Koodi sisu</string>
     <string name="scan_qr_code_to_replace_content">Skannige mis tahes vöötkoodi, et väljal sisu asendada, või sisestage midagi, et luua valitud tüüpi uus vöötkood</string>
     <string name="qr_description">QR-kirjeldus</string>
@@ -1255,7 +1219,6 @@
     <string name="fit_to_bounds">Sobib piiridesse</string>
     <string name="fit_to_bounds_sub">Kombineerige kärpimise suuruse muutmise režiim selle parameetriga, et saavutada soovitud käitumine (kärpimine/sobita kuvasuhe)</string>
     <string name="languages_imported">Keelte importimine õnnestus</string>
-    <string name="backup_ocr_models">OCR-mudelite varundamine</string>
     <string name="import_word">Import</string>
     <string name="export">Ekspordi</string>
     <string name="position">positsioon</string>
@@ -1275,7 +1238,6 @@
     <string name="hdr">HDR</string>
     <string name="gotham">Gotham</string>
     <string name="simple_sketch">Lihtne sketš</string>
-    <string name="soft_glow">Pehme sära</string>
     <string name="color_poster">Värviline plakat</string>
     <string name="tri_tone">Tri Tone</string>
     <string name="third_color">Kolmas värv</string>
@@ -1382,7 +1344,6 @@
     <string name="noise_generation_sub">Looge erinevaid helisid, nagu Perlin või muud tüüpi helid</string>
     <string name="frequency">Sagedus</string>
     <string name="noise_type">Müra tüüp</string>
-    <string name="rotation_type">Pöörlemise tüüp</string>
     <string name="fractal_type">Fraktaali tüüp</string>
     <string name="octaves">oktaavid</string>
     <string name="lacunarity">Lakuuarsus</string>
@@ -1466,8 +1427,6 @@
     <string name="grant_camera_permission_to_capture_image">Andke seadetes kaamera luba pildi jäädvustamiseks</string>
     <string name="layout">Paigutus</string>
     <string name="main_screen_title">Põhiekraani pealkiri</string>
-    <string name="constant_rate_factor">Constant Rate Factor (CRF)</string>
-    <string name="crf_sub">Väärtus %1$s tähendab aeglast tihendamist, mille tulemuseks on suhteliselt väike failimaht. %2$s tähendab kiiremat tihendamist, mille tulemuseks on suur fail.</string>
     <string name="lut_library">Lut raamatukogu</string>
     <string name="lut_library_sub">Laadige alla LUT-de kogu, mida saate pärast allalaadimist rakendada</string>
     <string name="lut_library_update_sub">Värskendage LUT-de kogu (järjekorda pannakse ainult uued), mida saate pärast allalaadimist rakendada</string>
@@ -1506,7 +1465,6 @@
     <string name="settings_group_visibility_visible">Seadete gruppi \"%1$s\" laiendatakse vaikimisi</string>
     <string name="base_64_tools">Base64 tööriistad</string>
     <string name="base_64_tools_sub">Dekodeerige Base64 string pildiks või kodeerige pilt Base64 vormingusse</string>
-    <string name="base_64">Alus64</string>
     <string name="not_a_valid_base_64">Esitatud väärtus ei ole kehtiv Base64 string</string>
     <string name="copy_not_a_valid_base_64">Tühja või kehtetut Base64 stringi ei saa kopeerida</string>
     <string name="paste_base_64">Kleebi alus64</string>
@@ -1514,8 +1472,6 @@
     <string name="base_64_tips">Laadige pilt Base64 stringi kopeerimiseks või salvestamiseks. Kui teil on string ise, saate selle pildi saamiseks ülal kleepida</string>
     <string name="save_base_64">Salvesta Base64</string>
     <string name="share_base_64">Share Base64</string>
-    <string name="options">Valikud</string>
-    <string name="actions">Tegevused</string>
     <string name="import_base_64">Impordibaas64</string>
     <string name="base_64_actions">Base64 toimingud</string>
     <string name="add_outline">Lisa kontuur</string>
@@ -1544,8 +1500,6 @@
     <string name="mesh_gradients">Võrgusilma gradiendid</string>
     <string name="collection_mesh_gradients_sub">Vaadake võrgusilma gradientide kogumit</string>
     <string name="wrong_font">Importida saab ainult TTF- ja OTF-fonte</string>
-    <string name="import_font">Importi font (TTF/OTF)</string>
-    <string name="export_fonts">Ekspordi fonte</string>
     <string name="imported_fonts">Imporditud fondid</string>
     <string name="error_while_saving">Viga katse salvestamisel, proovige muuta väljundkausta</string>
     <string name="filename_is_not_set">Failinimi pole määratud</string>
@@ -1582,8 +1536,6 @@
     <string name="gradient_maker_type_image_mesh_sub">Koostage etteantud piltide ülaosa võrgusilma gradient</string>
     <string name="points_customization">Punktide kohandamine</string>
     <string name="grid_size">Võre suurus</string>
-    <string name="resolution_x">Resolutsioon X</string>
-    <string name="resolution_y">Resolutsioon Y</string>
     <string name="resolution">Resolutsioon</string>
     <string name="pixel_by_pixel">Pikslite kaupa</string>
     <string name="highlight_color">Tõstke esile Värv</string>
@@ -1591,8 +1543,6 @@
     <string name="scan_barcode">Skanni vöötkoodi</string>
     <string name="height_ratio">Kõrguse suhe</string>
     <string name="barcode_type">Vöötkoodi tüüp</string>
-    <string name="enforce_bw">Jõustada mustvalge</string>
-    <string name="enforce_bw_sub">Vöötkoodipilt on täielikult mustvalge ja seda ei värvita rakenduse teema järgi</string>
     <string name="barcodes_sub">Skannige mis tahes vöötkoodi (QR, EAN, AZTEC jne) ja hankige selle sisu või kleepige oma tekst uue loomiseks</string>
     <string name="no_barcode_found">Vöötkoodi ei leitud</string>
     <string name="generated_barcode_will_be_here">Loodud vöötkood on siin</string>
@@ -1722,8 +1672,6 @@
     <string name="target_lens_profile">Sihtobjektiivi profiilifail JSON-vormingus</string>
     <string name="download_ready_lens_profiles">Laadige alla valmis objektiiviprofiilid</string>
     <string name="part_percents">Osa protsendid</string>
-    <string name="export_as_json">Ekspordi JSON-ina</string>
-    <string name="export_as_json_sub">Kopeerige palettandmetega string JSON-esitusena</string>
     <string name="seam_carving">Õmbluste nikerdamine</string>
     <string name="home_screen">Avakuva</string>
     <string name="lock_screen">Lukustusekraan</string>
@@ -1744,7 +1692,6 @@
     <string name="processing_screenshot">Ekraanipildi töötlemine</string>
     <string name="screenshot_not_captured_try_again">Ekraanipilti ei tehtud, proovige uuesti</string>
     <string name="skipped_saving">Salvestamine jäeti vahele</string>
-    <string name="skipped_saving_multiple">%1$s faili jäeti vahele</string>
     <string name="allow_skip_if_larger">Luba vahelejätmine, kui suurem</string>
     <string name="allow_skip_if_larger_sub">Mõnel tööriistal on lubatud piltide salvestamine vahele jätta, kui tulemuseks olev faili suurus on originaalist suurem</string>
     <string name="qr_type_calendar_event">Kalendri sündmus</string>
@@ -1796,7 +1743,6 @@
     <string name="add_address">Lisa aadress</string>
     <string name="website">Veebisait</string>
     <string name="add_website">Lisa veebisait</string>
-    <string name="formatted_name">Vormindatud nimi</string>
     <string name="qr_code_top_image">Seda pilti kasutatakse vöötkoodi kohale paigutamiseks</string>
     <string name="code_customization">Koodi kohandamine</string>
     <string name="qr_logo_image">Seda pilti kasutatakse QR-koodi keskel logona</string>
@@ -1804,8 +1750,6 @@
     <string name="logo_padding">Logo polsterdus</string>
     <string name="logo_size">Logo suurus</string>
     <string name="logo_corners">Logo nurgad</string>
-    <string name="fourth_eye">Neljas silm</string>
-    <string name="fourth_eye_description">Lisab qr-koodile silmade sümmeetria, lisades alumisse otsanurka neljanda silma</string>
     <string name="pixel_shape">Piksli kuju</string>
     <string name="frame_shape">Raami kuju</string>
     <string name="ball_shape">Palli kuju</string>
@@ -1816,7 +1760,6 @@
     <string name="hyper_os_sub">Xiaomi HyperOS-ile sarnane stiil</string>
     <string name="mask_pattern">Maski muster</string>
     <string name="code_may_be_not_scannable">See kood ei pruugi olla skannitav. Muutke välimuse parameetreid, et see oleks kõigi seadmetega loetav</string>
-    <string name="not_scannable">Pole skannitav</string>
     <string name="launcher_mode_sub">Tööriistad näevad välja nagu avaekraani rakenduste käivitaja, et need oleksid kompaktsemad</string>
     <string name="launcher_mode">Käivitusrežiim</string>
     <string name="flood_fill_sub">Täidab ala valitud pintsli ja stiiliga</string>
@@ -1893,22 +1836,14 @@
     <string name="model_scunet_gray_15_fp16">Üldine müra, halltoonides pildid</string>
     <string name="model_scunet_gray_25_fp16">Üldine müra, halltoonides pildid, tugevamad</string>
     <string name="model_scunet_gray_50_fp16">Üldine müra, halltoonides pildid, tugevaim</string>
-    <string name="model_jpeg_destroyer">Üldine kokkusurumine</string>
-    <string name="model_jaywreck">Üldine kokkusurumine</string>
-    <string name="model_h264">Tekstuurimine, h264 tihendamine</string>
-    <string name="model_vhs">VHS tihendus</string>
     <string name="model_cinepak">Mittestandardne tihendus (cinepak, msvideo1, roq)</string>
     <string name="model_debink_v4">Bink kokkusurumine, parem geomeetria</string>
     <string name="model_debink_v5">Bink kompressioon, tugevam</string>
     <string name="model_debink_v6">Bink-kompressioon, pehme, säilitab detailid</string>
     <string name="model_antialias">Trepiastme efekti kõrvaldamine, silumine</string>
-    <string name="model_kdm_scans">Skaneeritud kunst/joonised, kerge kokkusurumine, muaare</string>
-    <string name="model_bandage">Värviriba</string>
-    <string name="model_halftone">Aeglane, pooltoone eemaldav</string>
     <string name="model_colorizer">Üldine värvimisseade halltoonide/bw piltide jaoks, paremate tulemuste saamiseks kasutage DDColori</string>
     <string name="model_deedge">Serva eemaldamine</string>
     <string name="model_desharpen">Eemaldab ületeritamise</string>
-    <string name="model_dither">Aeglane, segane</string>
     <string name="model_gainres">Antialiasing, üldised artefaktid, CGI</string>
     <string name="model_kdm003_scans">KDM003 skannib töötlemist</string>
     <string name="model_nmkd_jaywreck3_lite">Kerge pildiparandusmudel</string>
@@ -1920,7 +1855,6 @@
     <string name="model_jpeg_destroyer_v2">JPEG artefaktide eemaldamine V2</string>
     <string name="model_nmkd_h264_texturize">H.264 tekstuuri täiustamine</string>
     <string name="model_vhs_sharpen">VHS-i teravustamine ja täiustamine</string>
-    <string name="merging">Ühinemine</string>
     <string name="chunk_size">Tüki suurus</string>
     <string name="overlap_size">Ülekatte suurus</string>
     <string name="note_chunk_info">Üle %1$s piksli suurused pildid lõigatakse viiludeks ja töödeldakse tükkidena. Need kattuvad, et vältida nähtavaid õmblusi.</string>
@@ -1960,7 +1894,6 @@
     <string name="model_spongecolor_lite">Lihtne ja kiire värvimine, multikad, pole ideaalne</string>
     <string name="model_deblr">Vähendab veidi pildi hägusust, parandades teravust ilma artefakte lisamata.</string>
     <string name="processing_channel">Pikaajalised operatsioonid</string>
-    <string name="processing_image">Pildi töötlemine</string>
     <string name="processing">Töötlemine</string>
     <string name="model_artifacts_jpg_0_20">Eemaldab rasked JPEG-tihendusartefaktid väga madala kvaliteediga piltidelt (0–20%).</string>
     <string name="model_artifacts_jpg_20_40">Vähendab tugevaid JPEG-artefakte tugevalt tihendatud piltidel (20–40%).</string>
@@ -1968,7 +1901,6 @@
     <string name="model_artifacts_jpg_60_80">Viimistleb heledaid JPEG-artefakte üsna kõrge kvaliteediga piltides (60–80%).</string>
     <string name="model_artifacts_jpg_80_100">Vähendab peenelt väiksemaid JPEG-artefakte peaaegu kadudeta piltidel (80–100%).</string>
     <string name="model_redetail_v2">Täiustab peeneid detaile ja tekstuure, parandades tajutavat teravust ilma raskete artefaktideta.</string>
-    <string name="processing_finished">Töötlemine lõpetatud</string>
     <string name="processing_failed">Töötlemine ebaõnnestus</string>
     <string name="model_itf_skin_diffdetail_lite">Parandab naha tekstuure ja detaile, säilitades samal ajal loomuliku välimuse, optimeeritud kiiruse jaoks.</string>
     <string name="model_sbdv_dejpeg">Eemaldab JPEG-tihendusartefaktid ja taastab tihendatud fotode pildikvaliteedi.</string>
@@ -2001,7 +1933,6 @@
     </plurals>
     <string name="current_model_not_chunkable">Praegune mudel ei toeta tükeldamist, pilti töödeldakse originaalmõõtmetes, see võib põhjustada suurt mälutarbimist ja probleeme madala kvaliteediga seadmetega</string>
     <string name="chunking_disabled">Tükeldamine on keelatud, pilti töödeldakse esialgsetes mõõtmetes, see võib põhjustada suurt mälutarbimist ja probleeme madala kvaliteediga seadmetega, kuid võib anda paremaid järeldusi</string>
-    <string name="chunking">Tükeldamine</string>
     <string name="model_u2net">Suure täpsusega piltide segmenteerimise mudel tausta eemaldamiseks</string>
     <string name="model_u2netp">U2Neti kerge versioon tausta kiiremaks eemaldamiseks väiksema mälukasutusega.</string>
     <string name="model_ddcolor">Full DDColor mudel pakub kvaliteetset värvimist üldiste piltide jaoks minimaalsete artefaktidega. Kõigi värvimismudelite parim valik.</string>
@@ -2034,7 +1965,6 @@
     <string name="start_drop">Käivitage Drop</string>
     <string name="end_drop">Lõpeta kukkumine</string>
     <string name="downloading">Allalaadimine</string>
-    <string name="smooth_shapes">Siledad kujundid</string>
     <string name="smooth_shapes_sub">Kasutage tavaliste ümarate ristkülikute asemel superellipsi, et saada sujuvamaid ja loomulikumaid kujundeid</string>
     <string name="shape_type">Kuju tüüp</string>
     <string name="cut">Lõika</string>
@@ -2152,7 +2082,6 @@
     <string name="cant_remove_all">Kõiki lehti ei saa eemaldada</string>
     <string name="remove_pages_pdf">Eemaldage PDF-lehed</string>
     <string name="remove_pages_pdf_sub">Eemaldage PDF-dokumendist konkreetsed lehed</string>
-    <string name="tap_to_remove">Puudutage Eemaldamiseks</string>
     <string name="manually">Käsitsi</string>
     <string name="crop_pdf">Kärbi PDF-i</string>
     <string name="crop_pdf_sub">Kärbi dokumendi lehti suvaliste piirideni</string>
@@ -2221,7 +2150,6 @@
     <string name="annotation_markup">Märgistus</string>
     <string name="annotation_unknown">Tundmatu</string>
     <string name="annotations">Märkused</string>
-    <string name="ungroup">Lahutage rühmitamine</string>
     <string name="add_shadow_sub">Lisage konfigureeritava värvi ja nihkega kihi taha hägune vari</string>
     <string name="distortion_filter">Sisu teadlik moonutamine</string>
     <string name="oom_description">Selle toimingu sooritamiseks pole piisavalt mälu. Proovige kasutada väiksemat pilti, sulgeda teised rakendused või taaskäivitada rakendus.</string>
@@ -2335,24 +2263,19 @@
     <string name="paddle_ocr_model_tamil">tamili keel</string>
     <string name="paddle_ocr_model_telugu">telugu</string>
     <string name="shader">Varjutaja</string>
-    <string name="shader_preset">Varjundi eelseadistus</string>
     <string name="no_shader_selected">Varjutajat pole valitud</string>
     <string name="shader_studio">Shaderi stuudio</string>
     <string name="shader_studio_sub">Looge, redigeerige, kinnitage, importige ja eksportige kohandatud fragmentide varjutajaid</string>
     <string name="saved_shaders">Salvestatud varjutajad</string>
     <string name="shader_library_sub">Avage salvestatud varjutajad, kopeerige, eksportige, jagage või kustutage</string>
-    <string name="new_shader">Uus varjutaja</string>
     <string name="shader_file">Shader fail</string>
-    <string name="itshader_json">.itshader JSON</string>
     <string name="shader_params_count">Parameetrid: %1$d</string>
-    <string name="shader_source">Varjutaja allikas</string>
     <string name="shader_main_body_info">Kirjutage ainult void main() keha. Kasutage UV-koordinaatide jaoks textureCoordinate\'i ja allika proovivõtturina inputImageTexture.</string>
     <string name="shader_helper_code">Funktsioonid</string>
     <string name="shader_helper_code_info">Valikulised abifunktsioonid, konstandid ja struktuurid sisestatakse enne käsku void main(). Vormiriietus genereeritakse parameetritest.</string>
     <string name="shader_no_parameters">Lisage siia vormirõivad, kui varjutaja vajab redigeeritavaid väärtusi.</string>
     <string name="reset_shader">Lähtestage varjutaja</string>
     <string name="reset_shader_sub">Praegune varjutaja mustand kustutatakse</string>
-    <string name="invalid_shader">Vale varjutaja</string>
     <string name="shader_error_unsupported_version">Toetamata varjutaja versioon %1$d. Toetatud versioon: %2$d.</string>
     <string name="shader_error_blank_name">Varjundi nime väli ei tohi olla tühi.</string>
     <string name="shader_error_blank_source">Varjundi allika väli ei tohi olla tühi.</string>
@@ -2402,7 +2325,6 @@
     <string name="always_clear_exif">Tühjendage alati EXIF</string>
     <string name="always_clear_exif_sub">Eemaldage pildi EXIF-andmed salvestamisel, isegi kui tööriist nõuab metaandmete säilitamist</string>
     <string name="help_tips">Abi ja näpunäited</string>
-    <string name="tutorials_count">%1$d õpetused</string>
     <string name="open_tool">Ava tööriist</string>
     <string name="help_tips_settings_sub">Õppige peamisi tööriistu, ekspordisuvandeid, PDF-vooge, värviutiliite ja tavaprobleemide parandusi</string>
     <string name="help_category_getting_started">Alustamine</string>
@@ -2874,9 +2796,6 @@
     <string name="help_tip_tool_arrangement_title">Korraldage tööriistad</string>
     <string name="help_tip_tool_arrangement_subtitle">Rühmitage, tellige, otsige ja kinnitage tööriistu, et põhiekraan sobiks teie tegeliku töövooga</string>
     <string name="help_tip_tool_arrangement_page_title">Muutke põhiekraan kiiremaks</string>
-    <string name="help_tip_tool_arrangement_description">Tööriistade paigutuse sätteid tasub häälestada, kui teate, milliseid tööriistu te kõige rohkem kasutate. Rühmitamine aitab uurida, kohandatud järjestus aitab lihasmälu ja lemmikud hoiavad igapäevased tööriistad kättesaadavana isegi siis, kui loend muutub suureks.</string>
-    <string name="help_tip_tool_arrangement_step_1">Kasutage rühmitatud režiimi rakenduse õppimisel või kui eelistate ülesande tüübi järgi korraldatud tööriistu.</string>
-    <string name="help_tip_tool_arrangement_step_2">Lülituge kohandatud järjestusele, kui tunnete juba kasutatavaid tööriistu ja soovite vähem kerimisi.</string>
     <string name="help_tip_tool_arrangement_step_3">Kasutage koos otsinguseadeid ja lemmikuid haruldaste tööriistade jaoks, mida mäletate nime järgi, kuid mida ei soovi kogu aeg näha.</string>
     <string name="help_tip_large_files_title">Käsitsege suuri faile</string>
     <string name="help_tip_large_files_subtitle">Vältige aeglast eksporti, mälu survet ja ootamatult suurt väljundit</string>
@@ -3215,7 +3134,6 @@
     <string name="help_tip_wallpaper_export_step_3">Kui taustpilt puudub või funktsioon pole saadaval, on see tavaliselt pigem süsteemi, loa või järgu variandi piirang kui redigeerimisseade.</string>
     <string name="shape_by_interaction_throttle">Corners Animatsioon Gaasihoovastik</string>
     <string name="copy_color_as">Kopeeri värv kui</string>
-    <string name="hex_and_name">HEX + nimi</string>
     <string name="model_modnet">Portree mattmudel kiireks inimese väljalõigeteks pehmemate juuste ja servade käsitsemisega.</string>
     <string name="model_zero_dcepp">Kiire täiustamine hämaras, kasutades null-DCE++ kõvera hinnangut.</string>
     <string name="model_restormer_deraining">Restormeri kujutise taastamise mudel vihmatriibude ja märja ilmaga seotud esemete vähendamiseks.</string>
@@ -3378,14 +3296,12 @@
     <string name="time">Aeg</string>
     <string name="shine">Sära</string>
     <string name="dispersion">Dispersioon</string>
-    <string name="samples">Näidised</string>
     <string name="angle_coefficient">Nurga koefitsient</string>
     <string name="gradient_coefficient">Gradiendi koefitsient</string>
     <string name="grid_type">Võre tüüp</string>
     <string name="distance_power">Kauguse võimsus</string>
     <string name="scale_y">Skaala Y</string>
     <string name="fuzziness">Hägusus</string>
-    <string name="basis_type">Aluse tüüp</string>
     <string name="turbulence_factor">Turbulentsustegur</string>
     <string name="scaling">Skaleerimine</string>
     <string name="iterations">Iteratsioonid</string>
@@ -3404,9 +3320,6 @@
     <string name="grid_hexagonal">Kuusnurkne</string>
     <string name="grid_octagonal">Kaheksanurkne</string>
     <string name="grid_triangular">Kolmnurkne</string>
-    <string name="fbm_ridged">Rihveldatud</string>
-    <string name="fbm_vl_noise">VL Müra</string>
-    <string name="fbm_sc_noise">SC müra</string>
     <string name="recent">Viimased</string>
     <string name="no_recent_filters">Hiljuti kasutatud filtreid veel pole</string>
     <string name="search_keywords_texture_generation">tekstuurigeneraator harjatud metall kaustikud raku kabelaud marmor plasma tekk puidust telliskivi kamuflaaž rakupilv pragu kangas lehestik kärgstruktuuri jäälaava udukogu paber rooste liiv suits kivi maastik topograafia vesi lainetus</string>
@@ -3737,7 +3650,6 @@
     <string name="uuid_pattern_description">Loob juhusliku universaalse unikaalse identifikaatori (UUID), et tagada failinime kordumatus.</string>
     <string name="rename_cannot_undone">Failide ümbernimetamist ei saa tagasi võtta. Enne jätkamist veenduge, et uued nimed on õiged.</string>
     <string name="confirm_rename_title">Kinnitage ümbernimetamine</string>
-    <string name="markup_layers_side_menu_settings">Külgmenüü seaded</string>
     <string name="markup_layers_side_menu_scale">Menüü skaala</string>
     <string name="markup_layers_side_menu_alpha">Alfa menüü</string>
     <string name="auto_white_balance">Automaatne valge tasakaal</string>
@@ -3997,10 +3909,8 @@
     <string name="duplicate_keep_oldest">Vanim</string>
     <string name="duplicate_keep_first_selected">Esmalt valitud</string>
     <string name="keep">Hoidke</string>
-    <string name="texture_category_nature">Loodus</string>
     <string name="texture_category_materials">Materjalid</string>
     <string name="texture_category_space">Kosmos</string>
-    <string name="texture_category_patterns">Mustrid</string>
     <string name="texture_category_abstract">Abstraktne</string>
     <string name="texture_category_ornaments">Ornamendid</string>
     <string name="texture_category_botany">Botaanika</string>
@@ -4051,7 +3961,6 @@
     <string name="storage_is_read_only">See salvestuskoht on kirjutuskaitstud. Valige teine asukoht ja proovige uuesti</string>
     <string name="file_is_too_large">Fail on selle salvestuskoha või toimingu jaoks liiga suur</string>
     <string name="file_io_error">Faili ei saanud lugeda ega kirjutada. Ühendage salvestusruum uuesti ja proovige uuesti</string>
-    <string name="results_preview">Tulemuste eelvaade</string>
     <string name="raw_development">RAW arendus</string>
     <string name="raw_output_color_space">Väljundi värviruum</string>
     <string name="raw_highlight_recovery">Tõstke esile taastumine</string>
@@ -4608,7 +4517,6 @@
     <string name="model_aesfa_style_transfer">Esteetiliste omadustega stiiliedastusmudel, mis jäädvustab võrdluspildilt kohalikud pintslitõmbed, tekstuurid, toonid ja ruumilised omadused.</string>
     <string name="model_vgg19_optimization_style_transfer">Optimeerimisel põhinev närvistiili edastusmudel, mis kasutab VGG19 funktsioone ja Gram-maatriksiid, et taastada võrdluspildi värvid, tekstuurid ja pintslitöö.</string>
     <string name="built_in_export_profiles">Sisseehitatud profiilid</string>
-    <string name="custom_export_profiles">Kohandatud profiilid</string>
     <string name="export_profile_web_optimized">Veeb optimeeritud</string>
     <string name="export_profile_web_thumbnail">Veebi pisipilt</string>
     <string name="export_profile_instagram_square">Instagrami ruudu postitus</string>
@@ -4783,7 +4691,6 @@
     <string name="gmic_param_metal">Metallist</string>
     <string name="gmic_param_minimum_brightness">Minimaalne heledus</string>
     <string name="gmic_param_minimum_red_blue_ratio_in_the_fringe">Minimaalne punase:sinise suhe ääres</string>
-    <string name="gmic_param_mixer">Mikser</string>
     <string name="gmic_param_mixer_mode">Mikseri režiim</string>
     <string name="gmic_param_morph_radius">Morfi raadius</string>
     <string name="gmic_param_noon_for_midnight">Keskpäev keskööks</string>
@@ -5530,7 +5437,6 @@
     <string name="progressive_scaling">Progressiivne skaleerimine</string>
     <string name="procedural_dampening">Summutamine</string>
     <string name="random_color_dispersion">Juhuslik värvidispersioon</string>
-    <string name="lama_model_link">Laadige alla LaMa mudel</string>
     <string name="only_lama_litert_model">Importida saab ainult .tflite LaMa mudeleid</string>
     <string name="delete_lama_model_sub">Kas kustutada LaMa mudel? Saate selle hiljem uuesti alla laadida või importida</string>
     <string name="crop_preset_summary">Veerised: vasak %1$d%%, ülemine %2$d%%, parem %3$d%%, alumine %4$d%%</string>
@@ -5580,15 +5486,12 @@
     <string name="help_tip_gallery_search_step_2">Lubage juurdepääs fotodele, mida soovite otsida. Android 14 ja uuemates versioonides saate lubada juurdepääsu ainult valitud fotodele. Rohkemate fotode leidmiseks andke rakendusele neile juurdepääs.</string>
     <string name="help_tip_gallery_search_step_3">Esimesel seadistusel laaditakse foto sisu tuvastamiseks alla umbes 227 MB faile. Pärast seda töötavad teie seadmes ettevalmistus- ja otsimistoimingud ilma Internetita. Teie fotosid ja otsingupäringuid ei saadeta serverisse.</string>
     <string name="help_tip_gallery_search_page_2_title">Otsige nime või kirjelduse järgi</string>
-    <string name="help_tip_gallery_search_page_2_description">Failinimede otsing töötab alati. Kui semantiline fotootsing on sisse lülitatud, saate kirjeldada ka seda, mida soovite samalt väljalt leida. Esmalt kuvatakse failinimede vasted, millele järgneb teie kirjeldusele kõige paremini vastavad fotod. Iga foto kuvatakse ainult üks kord.</string>
     <string name="help_tip_gallery_search_page_2_step_1">Foto sisu otsimiseks kasutage lühikest konkreetset kirjeldust, näiteks \"kass diivanil\" või \"punane auto lumes\". Semantiline otsing toetab enam kui 50 keelt, sealhulgas inglise ja vene keelt. Kui tulemused ei vasta ootustele, proovige erinevaid sõnu.</string>
     <string name="help_tip_gallery_search_page_2_step_2">Failinimeotsing ignoreerib suur- ja suurtähti ja leiab teksti kõikjalt nimest. Kasutage IMG-d* IMG-ga algavate nimede jaoks või *.jpg-d .jpg-ga lõppevate nimede jaoks. Päring, mille alguses või lõpus on tärn, otsib ainult failinimesid.</string>
     <string name="help_tip_gallery_search_page_2_step_3">Otsing otsib praegusest albumist ja valitud kategooriast. Kõigi saadaolevate fotode otsimiseks valige albumireal Kõik. Failinimede otsing töötab isegi failide allalaadimise või fotode ettevalmistamise ajal. Sirvimisse naasmiseks tühjendage otsinguväli.</string>
     <string name="help_tip_gallery_search_page_3_title">Valmistage semantilise otsingu jaoks fotod ette</string>
     <string name="help_tip_gallery_search_page_3_description">Rakendus analüüsib fotode sisu ja salvestab andmed semantilise otsingu ja automaatsete kategooriate jaoks teie seadmes. Suure raamatukogu ettevalmistamine võib võtta aega. Otsing sisu järgi muutub kättesaadavaks fotode ettevalmistamisel; failinime otsing töötab kogu ulatuses. Salvestatud andmeid säilitatakse rakenduse käivitamise vahel.</string>
-    <string name="help_tip_gallery_search_page_3_step_1">Avage Otsingu seaded, et näha ettevalmistuse edenemist ja ettevalmistatud fotode arvu. Allalaadimise ajal asendab lülitit edenemise indikaator; tühistamiseks puudutage seda. Fotod ja lõpetatud allalaadimised säilitatakse. Seadistamise jätkamiseks lülitage semantiline fotootsing uuesti sisse.</string>
     <string name="help_tip_gallery_search_page_3_step_2">Kui semantiline fotootsing on sisse lülitatud, valmistatakse uued ja muudetud fotod taustal automaatselt ette. Muutmata fotod kasutavad salvestatud otsinguandmeid. Ettevalmistust ei pea iga kord käsitsi alustama.</string>
-    <string name="help_tip_gallery_search_page_3_step_3">Android võib ettevalmistamist edasi lükata, kui aku või salvestusruum on tühi. Kui ilmub tõrge, kontrollige juurdepääsu fotodele ja vaba ruumi. Interneti-ühendust on vaja ka failide allalaadimise ajal. Seejärel toksake Proovi uuesti; juba ettevalmistatud fotode andmed säilitatakse.</string>
     <string name="help_tip_gallery_search_page_4_title">Sirvige automaatseid kategooriaid</string>
     <string name="help_tip_gallery_search_page_4_description">Semantilised fotootsingu rühmad koostasid fotod nende sisu järgi 16 sisseehitatud kategooriasse: inimesed, loomad, loodus, toit, dokumendid, ekraanipildid, sõidukid, reisimine, arhitektuur, kunst, sport, sündmused, öö, rand, mäed ja päikeseloojang. Kategooriad võivad teha vigu või jätta mõne foto vahele.</string>
     <string name="help_tip_gallery_search_page_4_step_1">Kategooriad kuvatakse albumite all, ajuikooni kõrval ja jäävad otsimise ajal nähtavaks. Sisseehitatud kategooriad kuvatakse, kui need vastavad praeguses albumis või on valitud. Teie enda kategooriad jäävad nähtavaks ka ilma vasteteta. Loendus näitab fotosid kategoorias ja praeguses albumis, olenemata teie otsingupäringust.</string>
@@ -5686,9 +5589,7 @@
     <string name="gallery_search_download_hint">Foto sisu otsimiseks on vaja umbes 227 MB ühekordset allalaadimist.</string>
     <string name="gallery_search_description">Otsige fotosid nende sisu järgi ja sirvige automaatseid kategooriaid. Failinimede otsing töötab alati.</string>
     <string name="gallery_search_hint">Faili nimi või kirjeldus</string>
-    <string name="gallery_search_downloading">Failide allalaadimine fotoanalüüsi jaoks…</string>
     <string name="gallery_search_indexing">Fotode ettevalmistamine: %1$d/%2$d</string>
-    <string name="gallery_search_indexed">Fotod ettevalmistatud: %1$d</string>
     <string name="gallery_search_searching">Foto sisu otsimine…</string>
     <string name="gallery_search_clear">Kustutage otsinguandmed</string>
     <string name="gallery_search_clear_description">Kas lülitada välja semantiline fotootsing ja kustutada selle allalaaditud failid ja salvestatud otsinguandmed? Teie fotod, kategooriad ja läve seaded jäetakse alles. Failinime otsing töötab endiselt.</string>
@@ -5723,7 +5624,6 @@
     <string name="gallery_people_threshold_description">Suurendage seda väärtust, kui rühm sisaldab erinevaid inimesi. Vähendage seda, kui üks inimene jaguneb mitmeks rühmaks. Muudatused rakenduvad salvestamisel.</string>
     <string name="gallery_people_cover">Näod rühmas</string>
     <string name="gallery_people_cover_description">Kaane valimiseks puudutage nägu. Välistada näod, mis kuuluvad kellelegi teisele; fotosid hoitakse alles.</string>
-    <string name="gallery_people_exclude">Grupist väljajätmine</string>
     <string name="gallery_people_merge">Ühendage</string>
     <string name="gallery_people_hide">Peida grupp</string>
     <string name="gallery_people_hide_description">Peida see grupp põhiloendist. Fotod säilitatakse.</string>
@@ -6132,7 +6032,6 @@
     <string name="assistant_model_not_installed">Mudel pole installitud</string>
     <string name="assistant_stop">Peatus</string>
     <string name="assistant_regenerate">Regenereerida</string>
-    <string name="assistant_cancelled">Tühistatud</string>
     <string name="assistant_send">Saada</string>
     <string name="assistant_model_unavailable">Mudel pole selles seadmes saadaval</string>
     <string name="assistant_generation_error">Vastust ei saanud luua</string>
@@ -8142,10 +8041,6 @@
     <string name="assistant_gallery_no_search">Alustage fotootsingut enne selle kitsendamiseks või lisatulemuste küsimist.</string>
     <string name="assistant_gallery_parse_error">Täpsustage, milliseid fotosid leida: kirjeldage sisu, nimetage inimesi, kuupäevi, albumit või failinime. Samuti saan aidata ImageToolboxi tööriistade ja seadistustega.</string>
     <string name="assistant_gallery_open">Ava galerii</string>
-    <string name="assistant_gallery_invalid_date">Täpsustage kuupäev või vahemik, näiteks „juuli 2026” või „2026-07-01 kuni 2026-07-31”. Kontrollige, kas kuupäevad on olemas ja vahemik lõpeb pärast selle algust.</string>
-    <string name="assistant_gallery_missing_literal">Määrake filtri nime järel albumi või failinimi. Pange tühikuid sisaldavad nimed jutumärkidesse.</string>
-    <string name="assistant_gallery_unsupported_condition">See otsing toetab nähtavat sisu, nimega inimesi, kuupäevi, ühte albumit ja failinime. Välistamist, täpset teksti või GPS-i sobitamist, mitut failivormingut ja soovitud tulemuste arvu veel ei toetata. Palun kohandage neid tingimusi.</string>
-    <string name="assistant_gallery_ambiguous_name">Mitmed nimetatud isikud vastavad sellele sõnastusele. Palun kasutage galeriis näidatud täisnime.</string>
     <string name="assistant_gallery_closest">Täpseid vasteid pole. Siin on lähimad saadaolevad fotod; teie inimeste, kuupäeva, albumi ja failinime filtrid on endiselt rakendatud.</string>
     <string name="short_side">Lühike külg</string>
     <string name="long_side">Pikk külg</string>
@@ -9924,7 +9819,6 @@
     <string name="texture_quarter_turns">Veerandpöörded</string>
     <string name="replace_exif">Asendage EXIF</string>
     <string name="exif_camera_profile">Kaamera profiil</string>
-    <string name="exif_profile_smartphone">Nutitelefon</string>
     <string name="exif_profile_dslr">DSLR</string>
     <string name="exif_profile_mirrorless">Peeglita</string>
     <string name="exif_profile_compact">Kompaktne kaamera</string>
@@ -10049,7 +9943,6 @@
     <string name="copy_palette_hex_sub">Kopeerige kõik värvid lõikepuhvrisse, üks HEX-kood rea kohta</string>
     <string name="select_text">Valige tekst</string>
     <string name="select_text_sub">Kopeerige tekst otse pildilt</string>
-    <string name="markup_reset_text_box">Lähtesta tekstikasti suurus</string>
     <string name="default_paint_alpha">Pintsli läbipaistvus vaikimisi</string>
     <string name="text_spacing">Tekstivahe</string>
     <string name="line_spacing">Reavahe</string>
@@ -10718,8 +10611,6 @@
     <string name="video_filter_field">Säilitatav poolkaader</string>
     <string name="video_filter_top_field">Ülemine</string>
     <string name="video_filter_bottom_field">Alumine</string>
-    <string name="video_filter_focus">Fookuses ala</string>
-    <string name="video_filter_fps">Kaadreid sekundis</string>
     <string name="video_filter_selection">Rakenda intervallile</string>
     <string name="video_filter_edit_interval">Lohistage ajajoonel olevaid käepidemeid</string>
     <string name="video_filter_teal_orange">Sinakasroheline ja oranž</string>
@@ -10740,7 +10631,6 @@
     <string name="video_filter_help_motion_difference">Näitab muutusi järjestikuste kaadrite vahel. Liikumatud alad muutuvad mustaks.</string>
     <string name="video_filter_help_strobe">Hoiab kaadreid valitud kiirusega ilma video või heli kestust muutmata.</string>
     <string name="video_filter_help_scanlines">Lisab liikuvad horisontaalsed jooned nagu CRT-ekraan. Reguleerige vahekaugust ja intensiivsust.</string>
-    <string name="video_filter_help_cube_lut">Valige .cube-fail või paigaldatud LUT. Tugevus määrab, kui palju värvikorrektsioon video värve muudab.</string>
     <string name="video_silence_none">Nende seadetega vaikust ei leitud</string>
     <string name="video_silence_all">Kogu heliraja tugevus jääb alla läve. Osa heli säilitamiseks langetage läve.</string>
     <string name="video_silence_result">Eemaldatav vaikus: %1$s\nVideo pikkus pärast lõikamist: %2$s</string>

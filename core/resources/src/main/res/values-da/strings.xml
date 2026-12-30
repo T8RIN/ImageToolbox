@@ -23,12 +23,10 @@
     <string name="smth_went_wrong">Noget gik galt: %1$s</string>
     <string name="size">Størrelse %1$s</string>
     <string name="loading">Indlæser…</string>
-    <string name="image_too_large_preview">Billedet er for stort til at blive vist, men vil blive forsøgt gemt alligevel</string>
     <string name="pick_image">Vælg billede til at starte</string>
     <string name="width">Bredde %1$s</string>
     <string name="height">Højde %1$s</string>
     <string name="quality">Kvalitet</string>
-    <string name="extension">Udvidelse</string>
     <string name="resize_type">Ændring af størrelse</string>
     <string name="explicit">Eksplicit</string>
     <string name="pick_image_alt">Vælg billede</string>
@@ -43,7 +41,6 @@
     <string name="something_went_wrong">Noget gik galt</string>
     <string name="restart_app">Genstart appen</string>
     <string name="copied">Kopieret til udklipsholderen</string>
-    <string name="exception">Undtagelse</string>
     <string name="edit_exif">Rediger EXIF</string>
     <string name="no_exif">Ingen EXIF-data fundet</string>
     <string name="add_tag">Tilføj tag</string>
@@ -186,7 +183,6 @@
     <string name="photo_picker_sub">Android moderne fotovælger, som vises nederst på skærmen, fungerer muligvis kun på Android 12+ og har også problemer med at modtage EXIF-metadata</string>
     <string name="gallery_picker_sub">Simpel galleribilledvælger, den fungerer kun, hvis du har den app</string>
     <string name="file_explorer_picker_sub">Brug GetContent hensigt til at vælge billede, virker overalt, men kan også have problemer med at modtage udvalgte billeder på nogle enheder, det er ikke min skyld</string>
-    <string name="options_arrangement">Options arrangement</string>
     <string name="edit">Redigere</string>
     <string name="order">Bestille</string>
     <string name="order_sub">Skift rækkefølgen af værktøjer på hovedskærmen</string>
@@ -229,7 +225,6 @@
     <string name="sphere_refraction">Kuglebrydning</string>
     <string name="refractive_index">Brydningsindeks</string>
     <string name="glass_sphere_refraction">Glaskuglebrydning</string>
-    <string name="color_matrix">Farve matrix</string>
     <string name="opacity">Gennemsigtighed</string>
     <string name="sketch">Skitse</string>
     <string name="threshold">Grænseværdi</string>
@@ -251,13 +246,9 @@
     <string name="image_preview">Forhåndsvisning af billede</string>
     <string name="load_image_from_net">Indlæs billede fra nettet</string>
     <string name="load_image_from_net_sub">Indlæs et hvilket som helst billede fra internettet, se et eksempel på det, zoom og gem eller rediger det, hvis du vil</string>
-    <string name="content_scale">Indholdsskala</string>
     <string name="emojis_count">Emojis tæller</string>
-    <string name="sequence_num">sekvensNum</string>
-    <string name="original_filename">originalt filnavn</string>
     <string name="add_original_filename">Tilføj originalt filnavn</string>
     <string name="add_original_filename_sub">Hvis det er aktiveret, tilføjes det originale filnavn i navnet på outputbilledet</string>
-    <string name="filename_not_work_with_photopicker">Tilføjelse af originalt filnavn virker ikke, hvis billedkilden til billedvælgeren er valgt</string>
     <string name="replace_sequence_number">Udskift sekvensnummer</string>
     <string name="replace_sequence_number_sub">Hvis aktiveret, erstatter standardtidsstemplet til billedsekvensnummeret, hvis du bruger batchbehandling</string>
     <string name="cache_size">Cache størrelse</string>
@@ -273,7 +264,6 @@
     <string name="decryption">Dekryptering</string>
     <string name="image_size_warning">Hvis du forsøger at gemme billedet med de aktuelle højde/bredde-parametre, risikerer du at appen crasher og du taber dit arbejder. Du fortsætter derfor på EGEN RISIKO!</string>
     <string name="tools">Værktøjer</string>
-    <string name="group_options_by_type">Gruppér muligheder efter type</string>
     <string name="edit_screenshot">Rediger skærmbillede</string>
     <string name="fallback_option">Fallback mulighed</string>
     <string name="skip">Springe</string>
@@ -291,7 +281,6 @@
     <string name="background_color">Baggrundsfarve</string>
     <string name="cipher">Chiffer</string>
     <string name="create">skab</string>
-    <string name="group_options_by_type_sub">Grupper muligheder på hovedskærmen af deres type i stedet for tilpasset listearrangement</string>
     <string name="cannot_change_arrangement_while_options_grouping_enabled">Kan ikke ændre arrangement, mens valgmulighedsgruppering er aktiveret</string>
     <string name="features_sub">Password-baseret kryptering af filer. Fortsatte filer kan gemmes i den valgte mappe eller deles. Dekrypterede filer kan også åbnes direkte.</string>
     <string name="auto_cache_clearing">Automatisk cacherydning</string>
@@ -365,7 +354,6 @@
     <string name="pipette">Pipette</string>
     <string name="draw_mode">Tegnetilstand</string>
     <string name="create_issue">Opret problem</string>
-    <string name="something_went_wrong_emphasis">Ups… Noget gik galt. Du kan skrive til mig ved at bruge mulighederne nedenfor, og jeg vil prøve at finde en løsning</string>
     <string name="resize_and_convert">Tilpas størrelse og konverter</string>
     <string name="resize_and_convert_sub">Skift størrelse på givne billeder eller konverter dem til andre formater. EXIF-metadata kan også redigeres her, hvis du vælger et enkelt billede.</string>
     <string name="analytics">Analytics</string>
@@ -375,8 +363,6 @@
     <string name="updates">Opdateringer</string>
     <string name="allow_betas">Tillad betaversioner</string>
     <string name="allow_betas_sub">Opdateringskontrol inkluderer beta-appversioner, hvis den er aktiveret</string>
-    <string name="draw_arrows">Tegn pile</string>
-    <string name="draw_arrows_sub">Hvis aktiveret, vil tegnestien blive repræsenteret som en pegepil</string>
     <string name="horizontal">Vandret</string>
     <string name="scale_small_images_to_large">Skaler små billeder til store</string>
     <string name="vertical">Lodret</string>
@@ -447,7 +433,6 @@
     <string name="lanczos_sub">Resampling-metode, der opretholder interpolation af høj kvalitet ved at anvende en vægtet sinc-funktion på pixelværdierne</string>
     <string name="mitchell_sub">Resampling-metode, der bruger et foldningsfilter med justerbare parametre for at opnå en balance mellem skarphed og anti-aliasing i det skalerede billede</string>
     <string name="download">Hent</string>
-    <string name="no_connection">Ingen forbindelse, tjek det og prøv igen for at downloade togmodeller</string>
     <string name="downloaded_languages">Downloadede sprog</string>
     <string name="segmentation_mode">Segmenteringstilstand</string>
     <string name="rate_app">Bedøm app</string>
@@ -496,7 +481,6 @@
     <string name="use_size_of_first_frame_sub">Udskift den angivne størrelse med de første rammemål</string>
     <string name="repeat_count">Gentag optælling</string>
     <string name="frame_delay">Frame Delay</string>
-    <string name="millis">millis</string>
     <string name="fps">FPS</string>
     <string name="dithering">Dithering</string>
     <string name="quantizier">Quantizier</string>
@@ -504,8 +488,6 @@
     <string name="bayer_two_dithering">Bayer to og to dithering</string>
     <string name="bayer_three_dithering">Bayer tre af tre dithering</string>
     <string name="bayer_four_dithering">Bayer fire af fire dithering</string>
-    <string name="b_spline">B Spline</string>
-    <string name="b_spline_sub">Anvender stykkevis definerede bikubiske polynomielle funktioner til jævnt at interpolere og tilnærme en kurve eller overflade, fleksibel og kontinuert formrepræsentation</string>
     <string name="native_stack_blur">Indbygget stak sløring</string>
     <string name="enhanced_glitch">Forbedret fejl</string>
     <string name="channel_shift_x">Kanalskift X</string>
@@ -653,13 +635,11 @@
     <string name="mitchell">Mitchell</string>
     <string name="nearest">Nærmeste</string>
     <string name="default_value">Standard værdi</string>
-    <string name="value_in_range">Værdi i området %1$s - %2$s</string>
     <string name="sigma">Sigma</string>
     <string name="spatial_sigma">Rumlig Sigma</string>
     <string name="median_blur">Median sløring</string>
     <string name="bicubic">Bikubisk</string>
     <string name="bilinear_sub">Lineær (eller bilineær, i to dimensioner) interpolation er typisk god til at ændre størrelsen på et billede, men forårsager en uønsket blødgøring af detaljer og kan stadig være noget takket</string>
-    <string name="spline_sub">Anvender stykkevis definerede polynomielle funktioner til jævnt at interpolere og tilnærme en kurve eller overflade, fleksibel og kontinuerlig formrepræsentation</string>
     <string name="only_clip">Kun klip</string>
     <string name="only_clip_sub">Gem til lager vil ikke blive udført, og billedet vil kun blive forsøgt at lægge i udklipsholderen</string>
     <string name="icon_shape_sub">Tilføjer beholder med valgt form under de førende ikoner for kort</string>
@@ -672,7 +652,6 @@
     <string name="camera_sub">Bruger kamera til at tage billede, bemærk at det kun er muligt at få ét billede fra denne billedkilde</string>
     <string name="pick_at_least_two_images">Vælg mindst 2 billeder</string>
     <string name="output_image_scale">Output billedskala</string>
-    <string name="image_orientation">Billedorientering</string>
     <string name="colorful_swirl">Farverig hvirvel</string>
     <string name="soft_spring_light">Blødt forårslys</string>
     <string name="autumn_tones">Efterårs toner</string>
@@ -691,8 +670,6 @@
     <string name="reset_settings_sub">Dette vil rulle dine indstillinger tilbage til standardværdierne. Bemærk, at dette ikke kan fortrydes uden en sikkerhedskopifil nævnt ovenfor.</string>
     <string name="lock_draw_orientation_sub">Hvis det er aktiveret i tegnetilstand, vil skærmen ikke rotere</string>
     <string name="bokeh">Bokeh</string>
-    <string name="use_lasso">Brug Lasso</string>
-    <string name="use_lasso_sub">Bruger Lasso som i tegnetilstand til at udføre sletning</string>
     <string name="original_image_preview_alpha">Forhåndsvisning af originalt billede Alpha</string>
     <string name="mask_filter">Maskefilter</string>
     <string name="mask_filter_sub">Anvend filterkæder på givne maskerede områder, hvert maskeområde kan have sit eget sæt af filtre</string>
@@ -729,7 +706,6 @@
     <string name="stitch_mode">Sømtilstand</string>
     <string name="rows_count">Rækker tæller</string>
     <string name="columns_count">Antal kolonner</string>
-    <string name="use_pixel_switch">Brug Pixel Switch</string>
     <string name="use_pixel_switch_sub">Pixel-lignende switch vil blive brugt i stedet for Googles materiale, du baserede en</string>
     <string name="slide">Glide</string>
     <string name="side_by_side">Side om side</string>
@@ -812,8 +788,6 @@
     <string name="apng_type_to_apng">Billeder til APNG</string>
     <string name="select_apng_image_to_start">Vælg APNG-billede for at starte</string>
     <string name="apng_type_to_image">APNG til billeder</string>
-    <string name="zip">Lynlås</string>
-    <string name="zip_sub">Opret zip-fil fra givne filer eller billeder</string>
     <string name="drag_handle_width">Trækhåndtagsbredde</string>
     <string name="tag_default_crop_size">Standard beskæring</string>
     <string name="crop_to_content">Beskær til indhold af billedet</string>
@@ -836,8 +810,6 @@
     <string name="auto_paste_sub">Tillader, at appen automatisk indsætter data fra udklipsholderen, så de vises på hovedskærmen, og du vil være i stand til at behandle dem</string>
     <string name="harmonization_color">Harmoniseringsfarve</string>
     <string name="harmonization_level">Harmoniseringsniveau</string>
-    <string name="lanczos_bessel">Lanczos Bessel</string>
-    <string name="lanczos_bessel_sub">Resampling-metode, der opretholder interpolation af høj kvalitet ved at anvende en Bessel-funktion (jinc) på pixelværdierne</string>
     <string name="gif_type_to_jxl">GIF til JXL</string>
     <string name="gif_type_to_jxl_sub">Konverter GIF-billeder til JXL-animerede billeder</string>
     <string name="apng_type_to_jxl">APNG til JXL</string>
@@ -856,8 +828,6 @@
     <string name="compression_type">Kompressionstype</string>
     <string name="speed_sub">Styrer den resulterende billedafkodningshastighed, dette skulle hjælpe med at åbne det resulterende billede hurtigere, værdien %1$s betyder langsomste afkodning, hvorimod %2$s - hurtigst, denne indstilling kan øge outputbilledets størrelse</string>
     <string name="sorting">Sortering</string>
-    <string name="sort_by_date">Dato</string>
-    <string name="sort_by_date_reversed">Dato (omvendt)</string>
     <string name="sort_by_name">Navn</string>
     <string name="sort_by_name_reversed">Navn (omvendt)</string>
     <string name="channels_configuration">Kanalkonfiguration</string>
@@ -907,8 +877,6 @@
     <string name="legacy">Arv</string>
     <string name="lstm_network">LSTM netværk</string>
     <string name="legacy_and_lstm">Legacy &amp; LSTM</string>
-    <string name="convert">Konvertere</string>
-    <string name="convert_sub">Konverter billedbatches til givet format</string>
     <string name="add_new_folder">Tilføj ny mappe</string>
     <string name="tag_bits_per_sample">Bits pr. prøve</string>
     <string name="tag_compression">Kompression</string>
@@ -1075,7 +1043,6 @@
     <string name="draw_regular_star">Tegn almindelig stjerne</string>
     <string name="draw_regular_star_sub">Tegn stjerne, som vil være almindelig i stedet for fri form</string>
     <string name="antialias">Antialias</string>
-    <string name="antialias_sub">Aktiverer antialiasing for at forhindre skarpe kanter</string>
     <string name="open_edit_instead_of_preview">Åbn Rediger i stedet for forhåndsvisning</string>
     <string name="open_edit_instead_of_preview_sub">Når du vælger billede, der skal åbnes (forhåndsvisning) i ImageToolbox, åbnes redigeringsarket i stedet for forhåndsvisning</string>
     <string name="document_scanner">Dokument scanner</string>
@@ -1090,7 +1057,6 @@
     <string name="enter_percentage">Indtast procent</string>
     <string name="allow_enter_by_text_field">Tillad indtastning efter tekstfelt</string>
     <string name="allow_enter_by_text_field_sub">Aktiverer tekstfelt bag forudindstillinger, for at indtaste dem med det samme</string>
-    <string name="scale_color_space">Skala farverum</string>
     <string name="linear">Lineær</string>
     <string name="equalize_histogram_pixelation">Udlign histogrampixelering</string>
     <string name="grid_size_x">Gitterstørrelse X</string>
@@ -1107,7 +1073,6 @@
     <string name="no_template_filters">Ingen skabelonfiltre tilføjet</string>
     <string name="create_new">Opret ny</string>
     <string name="scanned_qr_code_isnt_filter_template">Den scannede QR-kode er ikke en gyldig filterskabelon</string>
-    <string name="scan_qr_code">Scan QR-kode</string>
     <string name="opened_file_have_no_filter_template">Den valgte fil har ingen filterskabelondata</string>
     <string name="create_template">Opret skabelon</string>
     <string name="template_name">Skabelonnavn</string>
@@ -1122,7 +1087,6 @@
     <string name="added_filter_template">Tilføjet filterskabelon med navnet \"%1$s\" (%2$s)</string>
     <string name="filter_preview">Forhåndsvisning af filter</string>
     <string name="qr_code">QR &amp; stregkode</string>
-    <string name="qr_code_sub">Scan QR-koden og få dens indhold, eller indsæt din streng for at generere en ny</string>
     <string name="code_content">Kodeindhold</string>
     <string name="scan_qr_code_to_replace_content">Scan en hvilken som helst stregkode for at erstatte indhold i feltet, eller skriv noget for at generere ny stregkode med den valgte type</string>
     <string name="qr_description">QR beskrivelse</string>
@@ -1257,7 +1221,6 @@
     <string name="fit_to_bounds">Fit To Bounds</string>
     <string name="fit_to_bounds_sub">Kombiner beskæringsændringstilstand med denne parameter for at opnå den ønskede adfærd (Beskær/tilpas til billedformat)</string>
     <string name="languages_imported">Sprog blev importeret</string>
-    <string name="backup_ocr_models">Backup OCR-modeller</string>
     <string name="import_word">Importere</string>
     <string name="export">Eksportere</string>
     <string name="position">Position</string>
@@ -1277,7 +1240,6 @@
     <string name="hdr">HDR</string>
     <string name="gotham">Gotham</string>
     <string name="simple_sketch">Simpel skitse</string>
-    <string name="soft_glow">Blød glød</string>
     <string name="color_poster">Farve plakat</string>
     <string name="tri_tone">Tri Tone</string>
     <string name="third_color">Tredje farve</string>
@@ -1384,7 +1346,6 @@
     <string name="noise_generation_sub">Generer forskellige lyde som Perlin eller andre typer</string>
     <string name="frequency">Frekvens</string>
     <string name="noise_type">Støjtype</string>
-    <string name="rotation_type">Rotationstype</string>
     <string name="fractal_type">Fraktal type</string>
     <string name="octaves">Oktaver</string>
     <string name="lacunarity">Lakunaritet</string>
@@ -1468,8 +1429,6 @@
     <string name="grant_camera_permission_to_capture_image">Giv kameratilladelse i indstillingerne til at tage billeder</string>
     <string name="layout">Layout</string>
     <string name="main_screen_title">Hovedskærmens titel</string>
-    <string name="constant_rate_factor">Konstant Rate Factor (CRF)</string>
-    <string name="crf_sub">En værdi på %1$s betyder en langsom komprimering, hvilket resulterer i en relativt lille filstørrelse. %2$s betyder en hurtigere komprimering, hvilket resulterer i en stor fil.</string>
     <string name="lut_library">Lut Bibliotek</string>
     <string name="lut_library_sub">Download samling af LUT\'er, som du kan anvende efter download</string>
     <string name="lut_library_update_sub">Opdater samling af LUT\'er (kun nye vil stå i kø), som du kan anvende efter download</string>
@@ -1508,7 +1467,6 @@
     <string name="settings_group_visibility_visible">Indstillingsgruppen \"%1$s\" udvides som standard</string>
     <string name="base_64_tools">Base64 værktøjer</string>
     <string name="base_64_tools_sub">Afkod Base64-streng til billede, eller indkod billede til Base64-format</string>
-    <string name="base_64">Base 64</string>
     <string name="not_a_valid_base_64">Den angivne værdi er ikke en gyldig Base64-streng</string>
     <string name="copy_not_a_valid_base_64">Kan ikke kopiere tom eller ugyldig Base64-streng</string>
     <string name="paste_base_64">Indsæt Base64</string>
@@ -1516,8 +1474,6 @@
     <string name="base_64_tips">Indlæs billede for at kopiere eller gemme Base64-streng. Hvis du har selve strengen, kan du indsætte den ovenfor for at få et billede</string>
     <string name="save_base_64">Gem Base64</string>
     <string name="share_base_64">Aktiebase64</string>
-    <string name="options">Valgmuligheder</string>
-    <string name="actions">Handlinger</string>
     <string name="import_base_64">Import Base64</string>
     <string name="base_64_actions">Base64-handlinger</string>
     <string name="add_outline">Tilføj disposition</string>
@@ -1546,8 +1502,6 @@
     <string name="mesh_gradients">Mesh gradienter</string>
     <string name="collection_mesh_gradients_sub">Se på online samling af Mesh Gradienter</string>
     <string name="wrong_font">Kun TTF- og OTF-skrifttyper kan importeres</string>
-    <string name="import_font">Importer skrifttype (TTF/OTF)</string>
-    <string name="export_fonts">Eksporter skrifttyper</string>
     <string name="imported_fonts">Importerede skrifttyper</string>
     <string name="error_while_saving">Fejl under lagring af forsøg. Prøv at ændre outputmappe</string>
     <string name="filename_is_not_set">Filnavn er ikke angivet</string>
@@ -1584,8 +1538,6 @@
     <string name="gradient_maker_type_image_mesh_sub">Komponer mesh-gradient af toppen af givne billeder</string>
     <string name="points_customization">Pointtilpasning</string>
     <string name="grid_size">Gitterstørrelse</string>
-    <string name="resolution_x">Opløsning X</string>
-    <string name="resolution_y">Opløsning Y</string>
     <string name="resolution">Opløsning</string>
     <string name="pixel_by_pixel">Pixel By Pixel</string>
     <string name="highlight_color">Fremhæv farve</string>
@@ -1593,8 +1545,6 @@
     <string name="scan_barcode">Scan stregkoden</string>
     <string name="height_ratio">Højdeforhold</string>
     <string name="barcode_type">Stregkode type</string>
-    <string name="enforce_bw">Håndhæve S/H</string>
-    <string name="enforce_bw_sub">Stregkodebilledet vil være helt sort og hvidt og ikke farvet af appens tema</string>
     <string name="barcodes_sub">Scan enhver stregkode (QR, EAN, AZTEC, …) og få dens indhold eller indsæt din tekst for at generere en ny</string>
     <string name="no_barcode_found">Ingen stregkode fundet</string>
     <string name="generated_barcode_will_be_here">Genereret stregkode vil være her</string>
@@ -1724,8 +1674,6 @@
     <string name="target_lens_profile">Målobjektivprofilfil i JSON-format</string>
     <string name="download_ready_lens_profiles">Download klar linseprofiler</string>
     <string name="part_percents">Del procenter</string>
-    <string name="export_as_json">Eksporter som JSON</string>
-    <string name="export_as_json_sub">Kopier streng med en paletdata som json-repræsentation</string>
     <string name="seam_carving">Sømskæring</string>
     <string name="home_screen">Startskærm</string>
     <string name="lock_screen">Lås skærm</string>
@@ -1746,7 +1694,6 @@
     <string name="processing_screenshot">Behandler skærmbillede</string>
     <string name="screenshot_not_captured_try_again">Skærmbilledet blev ikke taget, prøv igen</string>
     <string name="skipped_saving">Lagring sprunget over</string>
-    <string name="skipped_saving_multiple">%1$s filer sprunget over</string>
     <string name="allow_skip_if_larger">Tillad Spring over hvis større</string>
     <string name="allow_skip_if_larger_sub">Nogle værktøjer får lov til at springe over at gemme billeder, hvis den resulterende filstørrelse ville være større end originalen</string>
     <string name="qr_type_calendar_event">Kalenderbegivenhed</string>
@@ -1798,7 +1745,6 @@
     <string name="add_address">Tilføj adresse</string>
     <string name="website">Hjemmeside</string>
     <string name="add_website">Tilføj hjemmeside</string>
-    <string name="formatted_name">Formateret navn</string>
     <string name="qr_code_top_image">Dette billede vil blive brugt til at placere over stregkoden</string>
     <string name="code_customization">Kodetilpasning</string>
     <string name="qr_logo_image">Dette billede vil blive brugt som logo i midten af QR-koden</string>
@@ -1806,8 +1752,6 @@
     <string name="logo_padding">Logo polstring</string>
     <string name="logo_size">Logo størrelse</string>
     <string name="logo_corners">Logo hjørner</string>
-    <string name="fourth_eye">Fjerde øje</string>
-    <string name="fourth_eye_description">Tilføjer øjensymmetri til qr-koden ved at tilføje det fjerde øje i det nederste endehjørne</string>
     <string name="pixel_shape">Pixel form</string>
     <string name="frame_shape">Rammeform</string>
     <string name="ball_shape">Kugleform</string>
@@ -1818,7 +1762,6 @@
     <string name="hyper_os_sub">Xiaomi HyperOS-lignende stil</string>
     <string name="mask_pattern">Maske mønster</string>
     <string name="code_may_be_not_scannable">Denne kode kan muligvis ikke scannes, skift udseendeparametre for at gøre den læsbar med alle enheder</string>
-    <string name="not_scannable">Kan ikke scannes</string>
     <string name="launcher_mode_sub">Værktøjer vil ligne startskærmens appstarter for at være mere kompakt</string>
     <string name="launcher_mode">Launcher-tilstand</string>
     <string name="flood_fill_sub">Fylder et område med udvalgt pensel og stil</string>
@@ -1895,22 +1838,14 @@
     <string name="model_scunet_gray_15_fp16">Generel støj, gråtonebilleder</string>
     <string name="model_scunet_gray_25_fp16">Generel støj, gråtonebilleder, stærkere</string>
     <string name="model_scunet_gray_50_fp16">Generel støj, gråtonebilleder, stærkest</string>
-    <string name="model_jpeg_destroyer">Generel kompression</string>
-    <string name="model_jaywreck">Generel kompression</string>
-    <string name="model_h264">Teksturering, h264 komprimering</string>
-    <string name="model_vhs">VHS-komprimering</string>
     <string name="model_cinepak">Ikke-standard komprimering (cinepak, msvideo1, roq)</string>
     <string name="model_debink_v4">Bink kompression, bedre på geometri</string>
     <string name="model_debink_v5">Bink kompression, stærkere</string>
     <string name="model_debink_v6">Bink kompression, blød, bevarer detaljer</string>
     <string name="model_antialias">Eliminerer trappetrinseffekten, udjævner</string>
-    <string name="model_kdm_scans">Scannet kunst/tegninger, mild kompression, moire</string>
-    <string name="model_bandage">Farvebånd</string>
-    <string name="model_halftone">Langsom, fjernende halvtoner</string>
     <string name="model_colorizer">Generel farvestof til gråtone-/bw-billeder, for bedre resultater brug DDColor</string>
     <string name="model_deedge">Kantfjernelse</string>
     <string name="model_desharpen">Fjerner overslibning</string>
-    <string name="model_dither">Langsomt, rystende</string>
     <string name="model_gainres">Anti-aliasing, generelle artefakter, CGI</string>
     <string name="model_kdm003_scans">KDM003 scanner behandling</string>
     <string name="model_nmkd_jaywreck3_lite">Letvægts billedforbedringsmodel</string>
@@ -1922,7 +1857,6 @@
     <string name="model_jpeg_destroyer_v2">Fjernelse af JPEG-artefakter V2</string>
     <string name="model_nmkd_h264_texturize">H.264 teksturforbedring</string>
     <string name="model_vhs_sharpen">VHS skarphed og forbedring</string>
-    <string name="merging">Sammenlægning</string>
     <string name="chunk_size">Chunk størrelse</string>
     <string name="overlap_size">Overlap størrelse</string>
     <string name="note_chunk_info">Billeder over %1$s px vil blive skåret i skiver og behandlet i bidder, overlappende blander disse for at forhindre synlige sømme.</string>
@@ -1962,7 +1896,6 @@
     <string name="model_spongecolor_lite">Enkel og hurtig farvelægning, tegnefilm, ikke ideelt</string>
     <string name="model_deblr">Reducerer billedsløring en smule og forbedrer skarpheden uden at introducere artefakter.</string>
     <string name="processing_channel">Langvarige operationer</string>
-    <string name="processing_image">Behandler billede</string>
     <string name="processing">Forarbejdning</string>
     <string name="model_artifacts_jpg_0_20">Fjerner tunge JPEG-komprimeringsartefakter i billeder af meget lav kvalitet (0–20%).</string>
     <string name="model_artifacts_jpg_20_40">Reducerer stærke JPEG-artefakter i stærkt komprimerede billeder (20–40%).</string>
@@ -1970,7 +1903,6 @@
     <string name="model_artifacts_jpg_60_80">Forfiner lette JPEG-artefakter i billeder af ret høj kvalitet (60–80%).</string>
     <string name="model_artifacts_jpg_80_100">Reducerer subtilt mindre JPEG-artefakter i næsten tabsfri billeder (80–100%).</string>
     <string name="model_redetail_v2">Forbedrer fine detaljer og teksturer, forbedrer den opfattede skarphed uden tunge artefakter.</string>
-    <string name="processing_finished">Behandling afsluttet</string>
     <string name="processing_failed">Behandlingen mislykkedes</string>
     <string name="model_itf_skin_diffdetail_lite">Forbedrer hudens teksturer og detaljer, mens den bevarer et naturligt udseende, optimeret til hastighed.</string>
     <string name="model_sbdv_dejpeg">Fjerner JPEG-komprimeringsartefakter og gendanner billedkvaliteten for komprimerede fotos.</string>
@@ -2003,7 +1935,6 @@
     </plurals>
     <string name="current_model_not_chunkable">Den nuværende model understøtter ikke chunking, billedet vil blive behandlet i originale dimensioner, dette kan forårsage højt hukommelsesforbrug og problemer med low-end enheder</string>
     <string name="chunking_disabled">Chunking deaktiveret, billede vil blive behandlet i originale dimensioner, dette kan forårsage højt hukommelsesforbrug og problemer med low-end enheder, men kan give bedre resultater ved slutninger</string>
-    <string name="chunking">Chunking</string>
     <string name="model_u2net">Høj nøjagtig billedsegmenteringsmodel til fjernelse af baggrund</string>
     <string name="model_u2netp">Letvægtsversion af U2Net til hurtigere fjernelse af baggrund med mindre hukommelsesforbrug.</string>
     <string name="model_ddcolor">Fuld DDColor-model leverer farvelægning af høj kvalitet til generelle billeder med minimale artefakter. Bedste valg af alle farvelægningsmodeller.</string>
@@ -2036,7 +1967,6 @@
     <string name="start_drop">Start Drop</string>
     <string name="end_drop">Slut Drop</string>
     <string name="downloading">Downloader</string>
-    <string name="smooth_shapes">Glatte former</string>
     <string name="smooth_shapes_sub">Brug superellipser i stedet for standard afrundede rektangler for glattere, mere naturlige former</string>
     <string name="shape_type">Form Type</string>
     <string name="cut">Skære</string>
@@ -2154,7 +2084,6 @@
     <string name="cant_remove_all">Kan ikke fjerne alle sider</string>
     <string name="remove_pages_pdf">Fjern PDF-sider</string>
     <string name="remove_pages_pdf_sub">Fjern bestemte sider fra PDF-dokument</string>
-    <string name="tap_to_remove">Tryk for at fjerne</string>
     <string name="manually">Manuelt</string>
     <string name="crop_pdf">Beskær PDF</string>
     <string name="crop_pdf_sub">Beskær dokumentsider til enhver grænse</string>
@@ -2223,7 +2152,6 @@
     <string name="annotation_markup">Markup</string>
     <string name="annotation_unknown">Ukendt</string>
     <string name="annotations">Anmærkninger</string>
-    <string name="ungroup">Ophæv grupperingen</string>
     <string name="add_shadow_sub">Tilføj sløret skygge bag lag med konfigurerbar farve og offsets</string>
     <string name="distortion_filter">Indholdsbevidst forvrængning</string>
     <string name="oom_description">Ikke nok hukommelse til at fuldføre denne handling. Prøv at bruge et mindre billede, lukke andre apps eller genstarte appen.</string>
@@ -2337,24 +2265,19 @@
     <string name="paddle_ocr_model_tamil">Tamil</string>
     <string name="paddle_ocr_model_telugu">Telugu</string>
     <string name="shader">Shader</string>
-    <string name="shader_preset">Shader forudindstillet</string>
     <string name="no_shader_selected">Ingen skygge er valgt</string>
     <string name="shader_studio">Shader Studio</string>
     <string name="shader_studio_sub">Opret, rediger, valider, importer og eksportér tilpassede fragmentskyggere</string>
     <string name="saved_shaders">Gemte shaders</string>
     <string name="shader_library_sub">Åbn gemte shaders, dupliker, eksporter, del eller slet</string>
-    <string name="new_shader">Ny shader</string>
     <string name="shader_file">Shader fil</string>
-    <string name="itshader_json">.itshader JSON</string>
     <string name="shader_params_count">Parametre: %1$d</string>
-    <string name="shader_source">Shader kilde</string>
     <string name="shader_main_body_info">Skriv kun brødteksten af void main(). Brug textureCoordinate til UV-koordinater og inputImageTexture som kildesampler.</string>
     <string name="shader_helper_code">Funktioner</string>
     <string name="shader_helper_code_info">Valgfri hjælpefunktioner, konstanter og strukturer indsat før void main(). Uniformer genereres fra params.</string>
     <string name="shader_no_parameters">Tilføj uniformer her, når shaderen har brug for redigerbare værdier.</string>
     <string name="reset_shader">Nulstil skygge</string>
     <string name="reset_shader_sub">Det aktuelle skyggeudkast vil blive ryddet</string>
-    <string name="invalid_shader">Ugyldig skygge</string>
     <string name="shader_error_unsupported_version">Ikke-understøttet shader-version %1$d. Understøttet version: %2$d.</string>
     <string name="shader_error_blank_name">Shader-navnet må ikke være tomt.</string>
     <string name="shader_error_blank_source">Shader-kilde må ikke være tom.</string>
@@ -2404,7 +2327,6 @@
     <string name="always_clear_exif">Ryd altid EXIF</string>
     <string name="always_clear_exif_sub">Fjern billed-EXIF-data ved lagring, selv når et værktøj anmoder om at beholde metadata</string>
     <string name="help_tips">Hjælp og tips</string>
-    <string name="tutorials_count">%1$d selvstudier</string>
     <string name="open_tool">Åbn værktøj</string>
     <string name="help_tips_settings_sub">Lær de vigtigste værktøjer, eksportmuligheder, PDF-flows, farveværktøjer og rettelser til almindelige problemer</string>
     <string name="help_category_getting_started">Kom godt i gang</string>
@@ -2876,9 +2798,6 @@
     <string name="help_tip_tool_arrangement_title">Arranger værktøjer</string>
     <string name="help_tip_tool_arrangement_subtitle">Gruppér, bestil, søg og fastgør værktøjer, så hovedskærmen matcher din rigtige arbejdsgang</string>
     <string name="help_tip_tool_arrangement_page_title">Gør hovedskærmen hurtigere</string>
-    <string name="help_tip_tool_arrangement_description">Indstillinger for værktøjsarrangement er værd at justere, når du ved, hvilke værktøjer du bruger mest. Gruppering hjælper med udforskning, tilpasset rækkefølge hjælper muskelhukommelse, og favoritter holder daglige værktøjer tilgængelige, selv når den fulde liste bliver stor.</string>
-    <string name="help_tip_tool_arrangement_step_1">Brug grupperet tilstand, mens du lærer appen, eller når du foretrækker værktøjer organiseret efter opgavetype.</string>
-    <string name="help_tip_tool_arrangement_step_2">Skift til brugerdefineret rækkefølge, når du allerede kender dine hyppige værktøjer og vil have færre ruller.</string>
     <string name="help_tip_tool_arrangement_step_3">Brug søgeindstillinger og favoritter sammen for sjældne værktøjer, du husker ved navn, men ikke vil have synlige hele tiden.</string>
     <string name="help_tip_large_files_title">Håndter store filer</string>
     <string name="help_tip_large_files_subtitle">Undgå langsom eksport, pres på hukommelsen og uventet stor produktion</string>
@@ -3217,7 +3136,6 @@
     <string name="help_tip_wallpaper_export_step_3">Hvis et tapet mangler, eller funktionen ikke er tilgængelig, er det normalt en system-, tilladelses- eller build-variant-begrænsning snarere end en redigeringsindstilling.</string>
     <string name="shape_by_interaction_throttle">Corners Animation Throttle</string>
     <string name="copy_color_as">Kopier farve som</string>
-    <string name="hex_and_name">HEX + navn</string>
     <string name="model_modnet">Portræt mat model til hurtig personudskæring med blødere hår og kanthåndtering.</string>
     <string name="model_zero_dcepp">Hurtig forbedring i svagt lys ved hjælp af Zero-DCE++ kurvestimering.</string>
     <string name="model_restormer_deraining">Restormer-billedgendannelsesmodel til reduktion af regnstriber og artefakter i vådt vejr.</string>
@@ -3380,14 +3298,12 @@
     <string name="time">Tid</string>
     <string name="shine">Skinne</string>
     <string name="dispersion">Spredning</string>
-    <string name="samples">Prøver</string>
     <string name="angle_coefficient">Vinkelkoefficient</string>
     <string name="gradient_coefficient">Gradientkoefficient</string>
     <string name="grid_type">Grid type</string>
     <string name="distance_power">Afstandskraft</string>
     <string name="scale_y">Skala Y</string>
     <string name="fuzziness">Uklarhed</string>
-    <string name="basis_type">Basistype</string>
     <string name="turbulence_factor">Turbulensfaktor</string>
     <string name="scaling">Skalering</string>
     <string name="iterations">Gentagelser</string>
@@ -3406,9 +3322,6 @@
     <string name="grid_hexagonal">Sekskantet</string>
     <string name="grid_octagonal">Ottekantet</string>
     <string name="grid_triangular">Trekantet</string>
-    <string name="fbm_ridged">Rammet</string>
-    <string name="fbm_vl_noise">VL Støj</string>
-    <string name="fbm_sc_noise">SC Støj</string>
     <string name="recent">Nylig</string>
     <string name="no_recent_filters">Ingen nyligt brugte filtre endnu</string>
     <string name="search_keywords_texture_generation">tekstur generator børstet metal kaustics cellulært skakternet marmor plasma quilt træ mursten camouflage celle sky revne stof løv honeycomb is lava nebula papir rust sand røg sten terræn topografi vand krusning</string>
@@ -3739,7 +3652,6 @@
     <string name="uuid_pattern_description">Genererer en tilfældig Universally Unique Identifier (UUID) for at sikre filnavnets unikke karakter.</string>
     <string name="rename_cannot_undone">Omdøbning af filer kan ikke fortrydes. Sørg for, at de nye navne er korrekte, før du fortsætter.</string>
     <string name="confirm_rename_title">Bekræft omdøb</string>
-    <string name="markup_layers_side_menu_settings">Sidemenuindstillinger</string>
     <string name="markup_layers_side_menu_scale">Menu skala</string>
     <string name="markup_layers_side_menu_alpha">Menu alfa</string>
     <string name="auto_white_balance">Automatisk hvidbalance</string>
@@ -3999,10 +3911,8 @@
     <string name="duplicate_keep_oldest">Ældste</string>
     <string name="duplicate_keep_first_selected">Først valgt</string>
     <string name="keep">Holde</string>
-    <string name="texture_category_nature">Natur</string>
     <string name="texture_category_materials">Materialer</string>
     <string name="texture_category_space">Verdensrummet</string>
-    <string name="texture_category_patterns">Mønstre</string>
     <string name="texture_category_abstract">Abstrakt</string>
     <string name="texture_category_ornaments">Ornamenter</string>
     <string name="texture_category_botany">Botanik</string>
@@ -4053,7 +3963,6 @@
     <string name="storage_is_read_only">Denne lagerplacering er skrivebeskyttet. Vælg en anden placering, og prøv igen</string>
     <string name="file_is_too_large">Filen er for stor til denne lagerplacering eller handling</string>
     <string name="file_io_error">Filen kunne ikke læses eller skrives. Tilslut lageret igen, og prøv igen</string>
-    <string name="results_preview">Forhåndsvisning af resultater</string>
     <string name="raw_development">RAW udvikling</string>
     <string name="raw_output_color_space">Output farverum</string>
     <string name="raw_highlight_recovery">Fremhæv genopretning</string>
@@ -4610,7 +4519,6 @@
     <string name="model_aesfa_style_transfer">En æstetisk funktionsbevidst stiloverførselsmodel, der fanger lokale penselstrøg, teksturer, toner og rumlige træk fra referencebilledet.</string>
     <string name="model_vgg19_optimization_style_transfer">En optimeringsbaseret neural stiloverførselsmodel, der bruger VGG19-funktioner og Gram-matricer til at genskabe referencebilledets farver, teksturer og penselføring.</string>
     <string name="built_in_export_profiles">Indbyggede profiler</string>
-    <string name="custom_export_profiles">Brugerdefinerede profiler</string>
     <string name="export_profile_web_optimized">Web optimeret</string>
     <string name="export_profile_web_thumbnail">Web thumbnail</string>
     <string name="export_profile_instagram_square">Instagram firkantet opslag</string>
@@ -4785,7 +4693,6 @@
     <string name="gmic_param_metal">Metal</string>
     <string name="gmic_param_minimum_brightness">Minimum lysstyrke</string>
     <string name="gmic_param_minimum_red_blue_ratio_in_the_fringe">Minimum rød:blå forhold i frynser</string>
-    <string name="gmic_param_mixer">Blander</string>
     <string name="gmic_param_mixer_mode">Mixer tilstand</string>
     <string name="gmic_param_morph_radius">Morf radius</string>
     <string name="gmic_param_noon_for_midnight">Middag til midnat</string>
@@ -5532,7 +5439,6 @@
     <string name="progressive_scaling">Progressiv skalering</string>
     <string name="procedural_dampening">Dæmpning</string>
     <string name="random_color_dispersion">Tilfældig farvespredning</string>
-    <string name="lama_model_link">Download LaMa model</string>
     <string name="only_lama_litert_model">Kun .tflite LaMa-modeller kan importeres</string>
     <string name="delete_lama_model_sub">Vil du slette LaMa-modellen? Du kan downloade eller importere den igen senere</string>
     <string name="crop_preset_summary">Marginer: venstre %1$d%%, øverst %2$d%%, højre %3$d%%, nederst %4$d%%</string>
@@ -5582,15 +5488,12 @@
     <string name="help_tip_gallery_search_step_2">Tillad adgang til de billeder, du vil søge efter. På Android 14 og nyere kan du kun tillade adgang til udvalgte billeder. For at finde flere billeder skal du også give appen adgang til dem.</string>
     <string name="help_tip_gallery_search_step_3">Den første opsætning downloader omkring 227 MB filer til genkendelse af fotoindhold. Derefter fungerer forberedelse og søgning på din enhed uden internet. Dine billeder og søgeforespørgsler sendes ikke til en server.</string>
     <string name="help_tip_gallery_search_page_2_title">Søg efter navn eller beskrivelse</string>
-    <string name="help_tip_gallery_search_page_2_description">Filnavnesøgning virker altid. Med Semantisk fotosøgning slået til kan du også beskrive, hvad du vil finde i samme felt. Filnavne matcher vises først, efterfulgt af billeder, der bedst matcher din beskrivelse. Hvert billede vises kun én gang.</string>
     <string name="help_tip_gallery_search_page_2_step_1">For at søge i fotoindhold skal du bruge en kort, specifik beskrivelse, såsom \"en kat på en sofa\" eller \"en rød bil i sne\". Semantisk søgning understøtter mere end 50 sprog, inklusive engelsk og russisk. Hvis resultaterne ikke er, som du forventede, så prøv andre ord.</string>
     <string name="help_tip_gallery_search_page_2_step_2">Filnavnsøgning ignorerer store og små bogstaver og finder tekst hvor som helst i navnet. Brug IMG* for navne, der begynder med IMG, eller *.jpg for navne, der slutter på .jpg. En forespørgsel med en stjerne i starten eller slutningen søger kun efter filnavne.</string>
     <string name="help_tip_gallery_search_page_2_step_3">Søgning ser inden for det aktuelle album og den valgte kategori. Vælg Alle i albumrækken for at søge i alle tilgængelige billeder. Filnavnsøgning fungerer, selv mens filer downloades, eller fotos forberedes. Ryd søgefeltet for at vende tilbage til browsing.</string>
     <string name="help_tip_gallery_search_page_3_title">Forbered billeder til semantisk søgning</string>
     <string name="help_tip_gallery_search_page_3_description">Appen analyserer fotoindhold og gemmer data til semantisk søgning og automatiske kategorier på din enhed. Et stort bibliotek kan tage tid at forberede. Søg efter indhold bliver tilgængelig, efterhånden som fotos forberedes; filnavnsøgning fungerer hele vejen igennem. Gemte data opbevares mellem app-lanceringer.</string>
-    <string name="help_tip_gallery_search_page_3_step_1">Åbn Søgeindstillinger for at se forberedelsesfremskridt og antallet af forberedte billeder. Under download erstatter en fremskridtsindikator kontakten; tryk på den for at annullere. Fotos og gennemførte downloads gemmes. Slå Semantisk fotosøgning til igen for at fortsætte opsætningen.</string>
     <string name="help_tip_gallery_search_page_3_step_2">Mens Semantisk fotosøgning er aktiveret, forberedes nye og ændrede billeder automatisk i baggrunden. Uændrede billeder bruger de gemte søgedata. Du behøver ikke starte forberedelsen manuelt hver gang.</string>
-    <string name="help_tip_gallery_search_page_3_step_3">Android kan forsinke forberedelsen, når batteri eller lager er lavt. Hvis der vises en fejl, skal du kontrollere billedadgang og ledig plads. En internetforbindelse er også nødvendig, mens filer downloades. Tryk derefter på Prøv igen; data for allerede forberedte billeder opbevares.</string>
     <string name="help_tip_gallery_search_page_4_title">Gennemse automatiske kategorier</string>
     <string name="help_tip_gallery_search_page_4_description">Semantisk fotosøgning grupperer billeder efter deres indhold i 16 indbyggede kategorier: Mennesker, Dyr, Natur, Mad, Dokumenter, Skærmbilleder, Køretøjer, Rejser, Arkitektur, Kunst, Sport, Begivenheder, Nat, Strand, Bjerge og Solnedgang. Kategorier kan lave fejl eller gå glip af nogle billeder.</string>
     <string name="help_tip_gallery_search_page_4_step_1">Kategorier vises under albummene ved siden af hjerneikonet og forbliver synlige, mens du søger. Indbyggede kategorier vises, når de har match i det aktuelle album eller er valgt. Dine egne kategorier forbliver synlige selv uden kampe. Optællingen viser billeder i kategorien og det aktuelle album, uanset din søgeforespørgsel.</string>
@@ -5688,9 +5591,7 @@
     <string name="gallery_search_download_hint">Søgning i fotoindhold kræver en engangsdownload på omkring 227 MB.</string>
     <string name="gallery_search_description">Find billeder efter, hvad der er i dem, og gennemse automatiske kategorier. Filnavnesøgning virker altid.</string>
     <string name="gallery_search_hint">Filnavn eller beskrivelse</string>
-    <string name="gallery_search_downloading">Downloader filer til fotoanalyse…</string>
     <string name="gallery_search_indexing">Forbereder billeder: %1$d af %2$d</string>
-    <string name="gallery_search_indexed">Billeder forberedt: %1$d</string>
     <string name="gallery_search_searching">Søger fotoindhold…</string>
     <string name="gallery_search_clear">Slet søgedata</string>
     <string name="gallery_search_clear_description">Slå semantisk fotosøgning fra og slette de downloadede filer og gemte søgedata? Dine billeder, kategorier og tærskelindstillinger bevares. Filnavnsøgning vil stadig fungere.</string>
@@ -5725,7 +5626,6 @@
     <string name="gallery_people_threshold_description">Forøg denne værdi, hvis en gruppe indeholder forskellige personer. Sænk den, hvis en person er opdelt i flere grupper. Ændringer gælder, når du gemmer.</string>
     <string name="gallery_people_cover">Ansigter i gruppe</string>
     <string name="gallery_people_cover_description">Tryk på et ansigt for at vælge forsiden. Udeluk ansigter, der tilhører en anden; fotos opbevares.</string>
-    <string name="gallery_people_exclude">Ekskluder fra gruppen</string>
     <string name="gallery_people_merge">Flet sammen</string>
     <string name="gallery_people_hide">Skjul gruppe</string>
     <string name="gallery_people_hide_description">Skjul denne gruppe fra hovedlisten. Fotos opbevares.</string>
@@ -6134,7 +6034,6 @@
     <string name="assistant_model_not_installed">Model ikke installeret</string>
     <string name="assistant_stop">Stop</string>
     <string name="assistant_regenerate">Regenerer</string>
-    <string name="assistant_cancelled">Annulleret</string>
     <string name="assistant_send">Sende</string>
     <string name="assistant_model_unavailable">Modellen er ikke tilgængelig på denne enhed</string>
     <string name="assistant_generation_error">Kunne ikke generere et svar</string>
@@ -8144,10 +8043,6 @@
     <string name="assistant_gallery_no_search">Start en fotosøgning, før du indsnævrer den eller beder om flere resultater.</string>
     <string name="assistant_gallery_parse_error">Afklar venligst, hvilke billeder du skal finde: beskriv indholdet, navngiv personer, datoer, et album eller et filnavn. Jeg kan også hjælpe med ImageToolbox værktøjer og indstillinger.</string>
     <string name="assistant_gallery_open">Åbn galleri</string>
-    <string name="assistant_gallery_invalid_date">Angiv venligst datoen eller intervallet, for eksempel \"juli 2026\" eller \"2026-07-01 til 2026-07-31\". Tjek, at datoerne findes, og at intervallet slutter, efter det er startet.</string>
-    <string name="assistant_gallery_missing_literal">Angiv et album eller et filnavn efter filternavnet. Sæt navne med mellemrum i anførselstegn.</string>
-    <string name="assistant_gallery_unsupported_condition">Denne søgning understøtter synligt indhold, navngivne personer, datoer, et album og et filnavn. Ekskluderinger, nøjagtig tekst- eller GPS-matchning, flere filformater og en anmodet resultatoptælling understøttes endnu ikke. Juster venligst disse betingelser.</string>
-    <string name="assistant_gallery_ambiguous_name">Flere navngivne personer matcher denne formulering. Brug venligst det fulde navn vist i galleriet.</string>
     <string name="assistant_gallery_closest">Ingen nøjagtige matcher. Her er de nærmeste tilgængelige billeder; dine person-, dato-, album- og filnavnfiltre anvendes stadig.</string>
     <string name="short_side">Kortside</string>
     <string name="long_side">Langside</string>
@@ -9926,7 +9821,6 @@
     <string name="texture_quarter_turns">Kvart omgange</string>
     <string name="replace_exif">Udskift EXIF</string>
     <string name="exif_camera_profile">Kameraprofil</string>
-    <string name="exif_profile_smartphone">Smartphone</string>
     <string name="exif_profile_dslr">DSLR</string>
     <string name="exif_profile_mirrorless">Spejlløst</string>
     <string name="exif_profile_compact">Kompakt kamera</string>
@@ -10051,7 +9945,6 @@
     <string name="copy_palette_hex_sub">Kopier alle farver til udklipsholderen, én HEX-kode pr. linje</string>
     <string name="select_text">Vælg tekst</string>
     <string name="select_text_sub">Kopier tekst direkte fra billedet</string>
-    <string name="markup_reset_text_box">Nulstil tekstboksstørrelse</string>
     <string name="default_paint_alpha">Standard Paint Alpha</string>
     <string name="text_spacing">Tekstmellemrum</string>
     <string name="line_spacing">Linjeafstand</string>
@@ -10720,8 +10613,6 @@
     <string name="video_filter_field">Felt, der skal bevares</string>
     <string name="video_filter_top_field">Øverste</string>
     <string name="video_filter_bottom_field">Nederste</string>
-    <string name="video_filter_focus">Område i fokus</string>
-    <string name="video_filter_fps">Billeder pr. sekund</string>
     <string name="video_filter_selection">Anvend på interval</string>
     <string name="video_filter_edit_interval">Træk i håndtagene på tidslinjen</string>
     <string name="video_filter_teal_orange">Blågrøn og orange</string>
@@ -10742,7 +10633,6 @@
     <string name="video_filter_help_motion_difference">Viser ændringer mellem to på hinanden følgende billeder. Områder uden bevægelse bliver sorte.</string>
     <string name="video_filter_help_strobe">Fastholder billeder ved den valgte billedhastighed uden at ændre videoens eller lydens varighed.</string>
     <string name="video_filter_help_scanlines">Tilføjer bevægelige vandrette linjer som en CRT-skærm. Juster afstanden og intensiteten.</string>
-    <string name="video_filter_help_cube_lut">Vælg en .cube-fil eller en installeret LUT. Styrken styrer, hvor meget af den nye farvegradering, der blandes i videoen.</string>
     <string name="video_silence_none">Der blev ikke fundet stilhed med disse indstillinger</string>
     <string name="video_silence_all">Hele lydsporet ligger under grænsen. Sænk grænsen for at bevare noget af lyden.</string>
     <string name="video_silence_result">Stilhed, der fjernes: %1$s\nVideolængde efter beskæring: %2$s</string>

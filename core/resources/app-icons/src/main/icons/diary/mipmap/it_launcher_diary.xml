@@ -51,7 +51,7 @@
             android:fillColor="#284C53" />
         <path
             android:pathData="M74.5 83.6c-.93 .64-1.89 1.25-2.88 1.8q8.81-13.42 15.71-30.67q.11-.28 .38-.4q.28-.11 .56 0q.28 .11 .4 .38q.11 .28 0 .56Q82.38 71.01 74.5 83.6Z"
-            android:fillColor="@color/it_diary_gradient_2" />
+            android:fillColor="@color/it_antique_gold_gradient" />
         <path
             android:pathData="M51 85Q41 75 41 82Q41 89 55 80Q63 77 60 81T68 83"
             android:strokeColor="#4A4441"
@@ -60,7 +60,7 @@
             android:strokeLineCap="round" />
         <path
             android:pathData="M18.31 58.75c-.06-.5-.12-1-.17-1.5l6.86 0q.31 0 .53 .22q.22 .22 .22 .53q0 .31-.22 .53q-.22 .22-.53 .22l-6.69 0ZM19.63 64.75c-.15-.5-.3-1-.43-1.5l5.8 0q.31 0 .53 .22q.22 .22 .22 .53q0 .31-.22 .53q-.22 .22-.53 .22l-5.37 0ZM22.13 70.75c-.26-.49-.51-.99-.75-1.5l3.62 0q.31 0 .53 .22q.22 .22 .22 .53q0 .31-.22 .53q-.22 .22-.53 .22l-2.87 0Z"
-            android:fillColor="@color/it_diary_gradient_2" />
+            android:fillColor="@color/it_antique_gold_gradient" />
         <group
             android:scaleX="0.8"
             android:scaleY="0.8"

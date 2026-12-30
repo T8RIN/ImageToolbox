@@ -36,13 +36,13 @@
         android:fillColor="#E98C55" />
     <path
         android:pathData="M24 38L25 34L30 35L29 53C30 87 46 77 51 77C75 77 76 75 78 53L83 49C87 69 83 86 57 86C29 86 22 72 25 38Z"
-        android:fillColor="@color/it_saxophone_gradient_2" />
+        android:fillColor="@color/it_bright_gold_gradient" />
     <path
         android:pathData="M26 44Q22 86 57 84Q79 83 82 64Q77 81 57 81Q24 83 26 44Z"
         android:fillColor="#C8712D" />
     <path
         android:pathData="M77 58Q80 55 76 46Q89 48 92 43Q85 49 84 58Z"
-        android:fillColor="@color/it_saxophone_gradient_2" />
+        android:fillColor="@color/it_bright_gold_gradient" />
     <path
         android:pathData="M75 46Q77 42 85 42Q95 40 91 45Q84 50 75 46Z"
         android:fillColor="#FFE48A" />

@@ -27,7 +27,7 @@
         android:fillColor="#492766" />
     <path
         android:pathData="M35 24L45 28L54 21L63 28L73 24L68 32Q54 30 39 33Z"
-        android:fillColor="@color/it_crown_gradient_2" />
+        android:fillColor="@color/it_bright_gold_gradient" />
     <path
         android:pathData="M41 35Q51 33 60 34"
         android:strokeColor="#FFE39A"
@@ -45,7 +45,7 @@
         android:fillColor="#FFEA93" />
     <path
         android:pathData="M0 42L28 66L29 54L37 74L54 77L71 74L79 54L80 66L108 42V106H0Z"
-        android:fillColor="@color/it_crown_gradient_2" />
+        android:fillColor="@color/it_bright_gold_gradient" />
     <path
         android:pathData="M0 59L35 78Q54 84 73 78L108 59V97H0Z"
         android:fillColor="#89123D" />

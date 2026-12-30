@@ -45,7 +45,7 @@
             android:fillColor="#C14648" />
         <path
             android:pathData="M37 31Q54 31 68 31L66 33Q54 35 39 33Z"
-            android:fillColor="@color/it_magician_gradient_2" />
+            android:fillColor="@color/it_antique_gold_gradient" />
         <path
             android:pathData="M56.03 89.94C55.36 89.98 54.68 90 54 90c-3.91 0-7.67-.62-11.19-1.77L72 77l11.14-1.86c-.86 1.19-1.79 2.32-2.79 3.39L56.03 89.94Z"
             android:fillColor="#140C21" />
@@ -54,7 +54,7 @@
             android:fillColor="#6C455F" />
         <path
             android:pathData="M60 80.6L73 76"
-            android:strokeColor="@color/it_magician_gradient_2"
+            android:strokeColor="@color/it_antique_gold_gradient"
             android:strokeWidth="2.8"
             android:strokeLineJoin="round"
             android:strokeLineCap="round" />

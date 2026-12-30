@@ -100,6 +100,12 @@ abstract class OptimizeReleaseApksTask : DefaultTask() {
     ): File {
         directory.deleteRecursively()
         val apk = input.copyTo(directory.resolve(input.name))
+
+        // Code Preview ships its own themes. The built-in themes are also compiled into the library.
+        execOperations.exec {
+            commandLine(executable, "d", "-bso0", "-ssc", apk, "assets/compose-highlight/themes/*.css")
+        }
+
         val entries = listOf(
             "classes*.dex",
             "lib/*/*.so",
@@ -111,7 +117,9 @@ abstract class OptimizeReleaseApksTask : DefaultTask() {
             "assets/com/tom_roush/*/resources/*/*",
             "assets/compose-highlight/*.js",
             "assets/svg/*/*.svg",
-            "assets/u2netp.tflite"
+            "assets/face_detection_yunet_2026may.tflite",
+            "assets/version-RFB-320.tflite",
+            "assets/u2netp.pack"
         )
 
         execOperations.exec {

@@ -53,6 +53,7 @@ abstract class GenerateHelpResourcesTask : DefaultTask() {
         }.newDocumentBuilder()
         val translations = sourceDirectory.get().asFile.listFiles().orEmpty()
             .filter { it.isDirectory && (it.name == "values" || it.name.startsWith("values-")) }
+            .sortedBy { it.name }
             .mapNotNull { folder ->
                 val file = folder.resolve("strings.xml").takeIf { it.isFile }
                     ?: return@mapNotNull null
@@ -75,20 +76,20 @@ abstract class GenerateHelpResourcesTask : DefaultTask() {
 
         val fallback = checkNotNull(translations["values"])
         markersFile.get().asFile.bufferedWriter().use { writer ->
-            fallback.forEach { entry ->
-                entry.value.keys.forEachIndexed { index, name ->
-                    writer.appendLine("$name=${entry.key.marker(index)}")
-                }
-            }
-        }
-        translations.forEach { (qualifiers, values) ->
-            val raw = directory.resolve(qualifiers.replaceFirst("values", "raw"))
-            raw.mkdirs()
             fallback.forEach { (group, defaults) ->
-                val localized = values.getValue(group)
-                val texts = defaults.map { (name, text) -> localized[name] ?: text }
-                check(texts.none { '\u0000' in it })
-                raw.resolve(group.fileName).writeText(texts.joinToString("\u0000"))
+                val indices = linkedMapOf<List<String>, Int>()
+                defaults.forEach { (name, text) ->
+                    val values = translations.values.map { it.getValue(group)[name] ?: text }
+                    val index = indices.getOrPut(values) { indices.size }
+                    writer.appendLine("$name=${group.marker(index)}")
+                }
+                translations.keys.forEachIndexed { index, qualifiers ->
+                    val raw = directory.resolve(qualifiers.replaceFirst("values", "raw"))
+                    raw.mkdirs()
+                    val texts = indices.keys.map { it[index] }
+                    check(texts.none { '\u0000' in it })
+                    raw.resolve(group.fileName).writeText(texts.joinToString("\u0000"))
+                }
             }
         }
     }

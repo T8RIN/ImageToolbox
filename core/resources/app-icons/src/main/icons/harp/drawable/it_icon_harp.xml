@@ -33,7 +33,7 @@
         android:fillColor="#A85A25" />
     <path
         android:pathData="M25 26Q37 22 41 25Q50 29 55 25Q80 13 83 38L87 44L83 56C78 39 78 16 58 28Q50 33 38 29L30 29Z"
-        android:fillColor="@color/it_harp_gradient_2" />
+        android:fillColor="@color/it_bright_gold_gradient" />
     <path
         android:pathData="M20 34H34L30 40H24ZM24 41H30V70H24ZM24 71H30L35 77H19Z"
         android:fillColor="#956143" />
@@ -45,7 +45,7 @@
         android:fillColor="#B57127" />
     <path
         android:pathData="M20 78H47Q74 82 82 51Q75 84 51 82H20Z"
-        android:fillColor="@color/it_harp_gradient_2" />
+        android:fillColor="@color/it_bright_gold_gradient" />
     <path
         android:pathData="M24 30a4 4 0 1 1 8 0a4 4 0 1 1 -8 0ZM79 38a4 4 0 1 1 8 0a4 4 0 1 1 -8 0Z"
         android:fillColor="#A7793F" />

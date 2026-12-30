@@ -42,7 +42,7 @@
             android:fillColor="#E8F4DB" />
         <path
             android:pathData="M55.93 18.05L61.49 26L54 36.7L46.51 26l5.56-7.95c.64-.03 1.28-.05 1.93-.05c.65 0 1.29 .02 1.93 .05ZM54 78l4.9 7l-3.48 4.97c-.47 .02-.94 .03-1.42 .03c-.48 0-.95-.01-1.42-.03L49.1 85Z"
-            android:fillColor="@color/it_opals_gradient_2" />
+            android:fillColor="@color/it_antique_gold_gradient" />
         <path
             android:pathData="M54.28 18l5.6 8L54 34.4L48.12 26l5.6-8c.09 0 .19 0 .28 0c.09 0 .19 0 .28 0ZM54 79.7L57.71 85l-3.5 5c-.07 0-.14 0-.21 0c-.07 0-.14 0-.21 0l-3.5-5Z"
             android:fillColor="#18484F" />

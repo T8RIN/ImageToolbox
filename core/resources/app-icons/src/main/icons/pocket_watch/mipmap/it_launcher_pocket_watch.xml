@@ -27,7 +27,7 @@
             android:fillColor="@color/it_pocket_watch_background" />
         <path
             android:pathData="M18 54c0-19.88 16.12-36 36-36c19.88 0 36 16.12 36 36c0 19.88-16.12 36-36 36C34.12 90 18 73.88 18 54ZM54 21C35.77 21 21 35.77 21 54c0 18.23 14.77 33 33 33c18.23 0 33-14.77 33-33c0-18.23-14.77-33-33-33Z"
-            android:fillColor="@color/it_pocket_watch_gradient_2" />
+            android:fillColor="@color/it_bright_gold_gradient" />
         <path
             android:pathData="M21 54a33 33 0 1 1 66 0a33 33 0 1 1 -66 0Z"
             android:fillColor="#193D45" />

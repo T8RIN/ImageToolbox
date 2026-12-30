@@ -37,6 +37,7 @@ internal fun File.normalizeZipPermissions() {
 internal fun Project.configureAssetPacking() {
     when (path) {
         ":lib:collages" -> configureCollageAssets()
+        ":lib:neural-tools" -> configureModelAssets()
         ":core:resources" -> configureEmojiAssets()
     }
 }
@@ -53,6 +54,22 @@ private fun Project.configureCollageAssets() {
         variant.sources.assets?.addGeneratedSourceDirectory(
             packCollages,
             PackCollagesTask::outputDirectory
+        )
+    }
+}
+
+private fun Project.configureModelAssets() {
+    val packModels = tasks.register<PackModelsTask>("packModels") {
+        sourceDirectory.set(layout.projectDirectory.dir("src/main/assets"))
+        outputDirectory.set(layout.buildDirectory.dir("generated/modelAssets"))
+    }
+    extensions.getByType<LibraryExtension>().sourceSets.named("main") {
+        assets.directories.clear()
+    }
+    extensions.getByType<LibraryAndroidComponentsExtension>().onVariants { variant ->
+        variant.sources.assets?.addGeneratedSourceDirectory(
+            packModels,
+            PackModelsTask::outputDirectory
         )
     }
 }

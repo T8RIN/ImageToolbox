@@ -110,7 +110,6 @@
     <string name="text">Мәтін</string>
     <string name="defaultt">Әдепкі</string>
     <string name="font">Қаріп</string>
-    <string name="exception">Айрықшалық</string>
     <string name="edit_screenshot">Скриншот өңдеу</string>
     <string name="no_exif">EXIF деректері табылмады</string>
     <string name="night_mode">Түнгі режім</string>
@@ -126,10 +125,8 @@
     <string name="edit_exif">EXIF өңдеу</string>
     <string name="color">Түс</string>
     <string name="size">Өлшем %1$s</string>
-    <string name="extension">Кеңейтім</string>
     <string name="smth_went_wrong">Бірдеңе дұрыс болмады: %1$s</string>
     <string name="quality">Сапасы</string>
-    <string name="image_too_large_preview">Кескін алдын ала қарау үшін тым үлкен, бірақ оны бәрібір сақтауға тырысады</string>
     <string name="no_palette">Берілген кескін үшін палитраны жасау мүмкін емес</string>
     <string name="search_here">Осы жерден іздеңіз</string>
     <string name="surface">Беткей</string>
@@ -234,20 +231,15 @@
     <string name="free">Тегін</string>
     <string name="images_overwritten">Бастапқы тағайындалған жерде қайта жазылған кескіндер</string>
     <string name="file_explorer_picker_sub">Кескінді таңдау үшін GetContent мақсатын пайдаланыңыз. Барлық жерде жұмыс істейді, бірақ кейбір құрылғыларда таңдалған кескіндерді қабылдауда мәселелер бар екені белгілі. Бұл менің кінәм емес.</string>
-    <string name="options_arrangement">Опцияларды реттеу</string>
     <string name="order">Тапсырыс</string>
     <string name="order_sub">Негізгі экрандағы опциялардың ретін анықтайды</string>
     <string name="emojis_count">Эмодзилер саны</string>
-    <string name="sequence_num">sequenceNum</string>
-    <string name="original_filename">бастапқы файл аты</string>
     <string name="add_original_filename_sub">Қосылған болса, шығыс кескінінің атына бастапқы файл атауын қосады</string>
     <string name="replace_sequence_number">Реттік нөмірді ауыстырыңыз</string>
-    <string name="filename_not_work_with_photopicker">Фотосурет таңдау құралының кескін көзі таңдалған болса, бастапқы файл атауын қосу жұмыс істемейді</string>
     <string name="replace_sequence_number_sub">Қосылған болса, пакеттік өңдеуді пайдалансаңыз, стандартты уақыт белгісін кескін реттік нөміріне ауыстырады</string>
     <string name="load_image_from_net">Кескінді желіден жүктеңіз</string>
     <string name="load_image_from_net_sub">Қаласаңыз, алдын ала қарау, масштабтау, өңдеу және сақтау үшін интернеттен кез келген суретті жүктеңіз.</string>
     <string name="fit">Сәйкес</string>
-    <string name="content_scale">Мазмұн масштабы</string>
     <string name="explicit_description">Әрбір суретті Width және Height параметрі арқылы берілген кескінге мәжбүрлейді - арақатынасын өзгертуі мүмкін</string>
     <string name="flexible_description">Суреттердің өлшемін Width немесе Height параметрі арқылы берілген ұзын жағы бар кескіндерге өзгертеді, барлық өлшемді есептеулер сақталғаннан кейін орындалады - арақатынасын сақтайды</string>
     <string name="filter_sub">Берілген кескіндерге кез келген сүзгі тізбегін қолданыңыз</string>
@@ -301,7 +293,6 @@
     <string name="effort_sub">%1$s мәні салыстырмалы түрде үлкен файл өлшеміне әкелетін жылдам қысуды білдіреді. %2$s кішірек файлға әкелетін баяу қысуды білдіреді.</string>
     <string name="saving_almost_complete">Сақтау аяқталды. Қазір бас тарту үшін қайта сақтау қажет болады.</string>
     <string name="allow_betas_sub">Қосылған болса, жаңартуды тексеру қолданбаның бета нұсқаларын қамтиды</string>
-    <string name="draw_arrows">Көрсеткілерді салыңыз</string>
     <string name="brush_softness">Қылқаламның жұмсақтығы</string>
     <string name="blur_edges">Жиектерді бұлдырату</string>
     <string name="blur_edges_sub">Қосылған болса, бір түстің орнына айналасындағы бос орындарды толтыру үшін түпнұсқа кескіннің астындағы бұлыңғыр жиектерді салады</string>
@@ -363,7 +354,6 @@
     <string name="empty">Бос</string>
     <string name="suffix">Суффикс</string>
     <string name="mitchell_sub">Масштабталған кескіндегі айқындық пен антиалиазинг арасындағы тепе-теңдікке қол жеткізу үшін реттелетін параметрлері бар конволюция сүзгісін қолданатын қайта үлгілеу әдісі</string>
-    <string name="spline_sub">Қисық сызықты немесе бетті, икемді және үздіксіз пішінді бейнелеуді біркелкі интерполяциялау және жақындату үшін бөліктермен анықталған көпмүшелік функцияларды пайдаланады.</string>
     <string name="segmentation_mode_auto">Автоматты</string>
     <string name="segmentation_mode_single_column">Бір баған</string>
     <string name="segmentation_mode_single_block_vert_text">Бір блокты тік мәтін</string>
@@ -567,10 +557,7 @@
     <string name="use_size_of_first_frame_sub">Көрсетілген өлшемді бірінші жақтау өлшемдерімен ауыстырыңыз</string>
     <string name="repeat_count">Сананы қайталау</string>
     <string name="frame_delay">Кадр кідірісі</string>
-    <string name="millis">миллис</string>
     <string name="fps">FPS</string>
-    <string name="use_lasso">Lasso пайдаланыңыз</string>
-    <string name="use_lasso_sub">Өшіруді орындау үшін сурет режимінде Lasso сияқты пайдаланады</string>
     <string name="original_image_preview_alpha">Түпнұсқа кескінді алдын ала қарау альфасы</string>
     <string name="random_emojis_sub">Қолданбалар тақтасының эмодзилері таңдалғанды пайдаланудың орнына кездейсоқ түрде үздіксіз өзгертіледі</string>
     <string name="random_emojis">Кездейсоқ эмодзилер</string>
@@ -605,7 +592,6 @@
     <string name="no_data">Деректер жоқ</string>
     <string name="download_description">Tesseract OCR дұрыс жұмыс істеуі үшін құрылғыңызға қосымша жаттығу деректерін (%1$s) жүктеп алу қажет. \n%2$s деректерін жүктеп алғыңыз келе ме?</string>
     <string name="download">Жүктеп алу</string>
-    <string name="no_connection">Байланыс жоқ, пойыз үлгілерін жүктеп алу үшін оны тексеріп, әрекетті қайталаңыз</string>
     <string name="downloaded_languages">Жүктелген тілдер</string>
     <string name="available_languages">Қолжетімді тілдер</string>
     <string name="segmentation_mode">Сегменттеу режимі</string>
@@ -615,7 +601,6 @@
     <string name="stitch_mode">Тігіс режимі</string>
     <string name="rows_count">Жолдар саны</string>
     <string name="columns_count">Бағандар саны</string>
-    <string name="use_pixel_switch">Pixel Switch пайдаланыңыз</string>
     <string name="use_pixel_switch_sub">Сіз негізделген google материалының орнына пикселге ұқсас қосқыш пайдаланылады</string>
     <string name="slide">Слайд</string>
     <string name="side_by_side">Қатар</string>
@@ -629,8 +614,6 @@
     <string name="allow_multiple_languages">Бірнеше тілге рұқсат ету</string>
     <string name="favorite">Таңдаулы</string>
     <string name="no_favorite_filters">Таңдаулы сүзгілер әлі қосылмаған</string>
-    <string name="b_spline">B Сплайн</string>
-    <string name="b_spline_sub">Қисық сызықты немесе бетті, икемді және үздіксіз пішінді бейнелеуді біркелкі интерполяциялау және жақындату үшін бөліктермен анықталған екі кубтық көпмүшелік функцияларды пайдаланады</string>
     <string name="native_stack_blur">Native Stack Blur</string>
     <string name="tilt_shift">Еңкейту жылжыту</string>
     <string name="reset_image_sub">Кескін өзгертулері бастапқы мәндерге оралады</string>
@@ -662,7 +645,6 @@
     <string name="sphere_refraction">Шардың сынуы</string>
     <string name="refractive_index">Сыну көрсеткіші</string>
     <string name="glass_sphere_refraction">Шыны шардың сынуы</string>
-    <string name="color_matrix">Түс матрицасы</string>
     <string name="opacity">Мөлдірлік</string>
     <string name="limits_resize">Өлшемді өзгертуге шектеулер</string>
     <string name="limits_resize_sub">Таңдалған кескіндердің өлшемін өзгертіп, арақатынасын сақтай отырып, берілген ені мен биіктігі шектеулерін орындаңыз</string>
@@ -693,8 +675,6 @@
     <string name="found_s">%1$s табылды</string>
     <string name="auto_cache_clearing">Автоматты кэшті тазалау</string>
     <string name="create">Жасау</string>
-    <string name="group_options_by_type">Опцияларды түрі бойынша топтаңыз</string>
-    <string name="group_options_by_type_sub">Негізгі экрандағы опцияларды реттелетін тізім реттеуінің орнына түрі бойынша топтайды</string>
     <string name="cannot_change_arrangement_while_options_grouping_enabled">Опцияларды топтау қосулы кезде реттеуді өзгерту мүмкін емес</string>
     <string name="secondary_customization">Қосымша теңшеу</string>
     <string name="fallback_option">Кері опция</string>
@@ -730,7 +710,6 @@
     <string name="blur_radius">Бұлыңғырлық радиусы</string>
     <string name="draw_mode">Сурет салу режимі</string>
     <string name="create_issue">Мәселе жасау</string>
-    <string name="something_went_wrong_emphasis">Ой… Бірдеңе дұрыс болмады. Төмендегі опцияларды пайдаланып маған жаза аласыз, мен шешім табуға тырысамын</string>
     <string name="resize_and_convert">Өлшемін өзгерту және түрлендіру</string>
     <string name="resize_and_convert_sub">Берілген кескіндердің өлшемін өзгертіңіз немесе оларды басқа пішімдерге түрлендіріңіз. Бір суретті таңдасаңыз, EXIF метадеректерін де осы жерде өңдеуге болады.</string>
     <string name="max_colors_count">Максималды түс саны</string>
@@ -762,13 +741,11 @@
     <string name="confetti_sub">Конфетти сақтау, бөлісу және басқа негізгі әрекеттерде көрсетіледі</string>
     <string name="secure_mode">Қауіпсіз режим</string>
     <string name="secure_mode_sub">Шығу кезінде мазмұнды жасырады, сонымен қатар экранды түсіру немесе жазу мүмкін емес</string>
-    <string name="draw_arrows_sub">Қосылған болса, сызба жолы меңзегіш көрсеткі ретінде көрсетіледі</string>
     <string name="crop_description">Суреттер енгізілген өлшемге дейін ортасынан қиылады. Кескін енгізілген өлшемдерден кішірек болса, кенеп берілген өң түсімен кеңейтіледі.</string>
     <string name="donation">Қайырымдылық</string>
     <string name="image_stitching_sub">Бір үлкен кескін алу үшін берілген кескіндерді біріктіріңіз</string>
     <string name="pick_at_least_two_images">Кем дегенде 2 суретті таңдаңыз</string>
     <string name="output_image_scale">Шығарылатын кескін масштабы</string>
-    <string name="image_orientation">Кескінді бағдарлау</string>
     <string name="horizontal">Көлденең</string>
     <string name="vertical">Вертикалды</string>
     <string name="scale_small_images_to_large">Кішкентай кескіндерді үлкенге дейін масштабтаңыз</string>
@@ -776,7 +753,6 @@
     <string name="regular">Тұрақты</string>
     <string name="pdf_tools_sub">PDF файлдарымен жұмыс істеу: алдын ала қарау, кескіндер топтамасына түрлендіру немесе берілген суреттерден біреуін жасау</string>
     <string name="neon">Неон</string>
-    <string name="value_in_range">%1$s - %2$s ауқымындағы мән</string>
     <string name="auto_rotate_limits">Автоматты айналдыру</string>
     <string name="auto_rotate_limits_sub">Кескінді бағдарлау үшін шектеу жолағын қабылдауға мүмкіндік береді</string>
     <string name="containers_shadow">Контейнерлер</string>
@@ -812,8 +788,6 @@
     <string name="apng_type_to_apng">Суреттер APNG</string>
     <string name="select_apng_image_to_start">Бастау үшін APNG кескінін таңдаңыз</string>
     <string name="motion_blur">Размытие движением</string>
-    <string name="zip">Zip</string>
-    <string name="zip_sub">Берілген файлдардан немесе кескіндерден Zip файлын жасаңыз</string>
     <string name="drag_handle_width">Тұтқаны ені сүйреңіз</string>
     <string name="confetti_type">Конфетти түрі</string>
     <string name="festive">Мерекелік</string>
@@ -834,8 +808,6 @@
     <string name="auto_paste_sub">Қолданбаға алмасу буферінің деректерін автоматты қоюға рұқсат береді, сондықтан ол негізгі экранда пайда болады және сіз оны өңдей аласыз</string>
     <string name="harmonization_color">Гармонизация түсі</string>
     <string name="harmonization_level">Гармонизация деңгейі</string>
-    <string name="lanczos_bessel">Ланчос Бессель</string>
-    <string name="lanczos_bessel_sub">Бессель (jinc) функциясын пиксель мәндеріне қолдану арқылы жоғары сапалы интерполяцияны сақтайтын қайта үлгілеу әдісі</string>
     <string name="gif_type_to_jxl">JXL үшін GIF</string>
     <string name="gif_type_to_jxl_sub">GIF кескіндерін JXL анимациялық суреттеріне түрлендіру</string>
     <string name="apng_type_to_jxl">APNG – JXL</string>
@@ -854,8 +826,6 @@
     <string name="compression_type">Қысу түрі</string>
     <string name="speed_sub">Нәтижедегі кескінді декодтау жылдамдығын басқарады, бұл алынған кескінді тезірек ашуға көмектеседі, %1$s мәні ең баяу декодтауды білдіреді, ал %2$s - ең жылдам, бұл параметр шығыс кескін өлшемін арттыруы мүмкін</string>
     <string name="sorting">Сұрыптау</string>
-    <string name="sort_by_date">Күн</string>
-    <string name="sort_by_date_reversed">Күні (кері)</string>
     <string name="sort_by_name">Аты</string>
     <string name="sort_by_name_reversed">Аты (кері)</string>
     <string name="channels_configuration">Арналар конфигурациясы</string>
@@ -905,8 +875,6 @@
     <string name="legacy">Мұра</string>
     <string name="lstm_network">LSTM желісі</string>
     <string name="legacy_and_lstm">Legacy &amp; LSTM</string>
-    <string name="convert">Түрлендіру</string>
-    <string name="convert_sub">Кескін топтамаларын берілген пішімге түрлендіру</string>
     <string name="add_new_folder">Жаңа қалта қосу</string>
     <string name="tag_bits_per_sample">Бір үлгідегі бит</string>
     <string name="tag_compression">Қысу</string>
@@ -1074,7 +1042,6 @@
     <string name="draw_regular_star">Тұрақты жұлдызды сал</string>
     <string name="draw_regular_star_sub">Еркін пішіннің орнына тұрақты болатын жұлдызды сызыңыз</string>
     <string name="antialias">Антиалиас</string>
-    <string name="antialias_sub">Өткір жиектерді болдырмау үшін антиалиазингті қосады</string>
     <string name="open_edit_instead_of_preview">Алдын ала қараудың орнына Өңдеуді ашыңыз</string>
     <string name="open_edit_instead_of_preview_sub">ImageToolbox қолданбасында ашу (алдын ала қарау) үшін кескінді таңдаған кезде, таңдау парағы алдын ала қараудың орнына ашылады.</string>
     <string name="document_scanner">Құжат сканері</string>
@@ -1089,7 +1056,6 @@
     <string name="enter_percentage">Процентті енгізіңіз</string>
     <string name="allow_enter_by_text_field">Мәтін өрісі арқылы енгізуге рұқсат етіңіз</string>
     <string name="allow_enter_by_text_field_sub">Оларды жылдам енгізу үшін алдын ала орнату таңдауының артындағы мәтін өрісін қосады</string>
-    <string name="scale_color_space">Түс кеңістігінің масштабы</string>
     <string name="linear">Сызықтық</string>
     <string name="equalize_histogram_pixelation">Гистограмма пикселін теңестіру</string>
     <string name="grid_size_x">Тор өлшемі X</string>
@@ -1107,7 +1073,6 @@
     <string name="no_template_filters">Үлгі сүзгілері қосылмаған</string>
     <string name="create_new">Жаңа жасау</string>
     <string name="scanned_qr_code_isnt_filter_template">Сканерленген QR коды жарамды сүзгі үлгісі емес</string>
-    <string name="scan_qr_code">QR кодын сканерлеңіз</string>
     <string name="opened_file_have_no_filter_template">Таңдалған файлда сүзгі үлгі деректері жоқ</string>
     <string name="create_template">Үлгі жасау</string>
     <string name="template_name">Үлгі атауы</string>
@@ -1122,7 +1087,6 @@
     <string name="added_filter_template">\"%1$s\" (%2$s) атты сүзгі үлгісі қосылды</string>
     <string name="filter_preview">Сүзгі алдын ала қарау</string>
     <string name="qr_code">QR және штрих-код</string>
-    <string name="qr_code_sub">QR кодын сканерлеңіз және оның мазмұнын алыңыз немесе жаңасын жасау үшін жолды қойыңыз</string>
     <string name="code_content">Код мазмұны</string>
     <string name="scan_qr_code_to_replace_content">Өрістегі мазмұнды ауыстыру үшін кез келген штрих-кодты сканерлеңіз немесе таңдалған түрі бар жаңа штрих-код жасау үшін бірдеңені теріңіз</string>
     <string name="qr_description">QR сипаттамасы</string>
@@ -1257,7 +1221,6 @@
     <string name="fit_to_bounds">Шектерге сәйкес</string>
     <string name="fit_to_bounds_sub">Қажетті әрекетке қол жеткізу үшін кесу өлшемін өзгерту режимін осы параметрмен біріктіріңіз (Пікірлер арақатынасына қию/Сәйкестендіру)</string>
     <string name="languages_imported">Тілдер сәтті импортталды</string>
-    <string name="backup_ocr_models">OCR үлгілерінің сақтық көшірмесін жасау</string>
     <string name="import_word">Импорттау</string>
     <string name="export">Экспорттау</string>
     <string name="position">Позиция</string>
@@ -1277,7 +1240,6 @@
     <string name="hdr">HDR</string>
     <string name="gotham">Готам</string>
     <string name="simple_sketch">Қарапайым эскиз</string>
-    <string name="soft_glow">Жұмсақ жарқырау</string>
     <string name="color_poster">Түсті плакат</string>
     <string name="tri_tone">Үш тон</string>
     <string name="third_color">Үшінші түс</string>
@@ -1384,7 +1346,6 @@
     <string name="noise_generation_sub">Perlin немесе басқа түрлер сияқты әртүрлі шуды жасаңыз</string>
     <string name="frequency">Жиілік</string>
     <string name="noise_type">Шу түрі</string>
-    <string name="rotation_type">Айналу түрі</string>
     <string name="fractal_type">Фракталды түрі</string>
     <string name="octaves">Октавалар</string>
     <string name="lacunarity">Лакунарлылық</string>
@@ -1468,8 +1429,6 @@
     <string name="grant_camera_permission_to_capture_image">Суретке түсіру үшін параметрлерде камераға рұқсат беріңіз</string>
     <string name="layout">Орналасу</string>
     <string name="main_screen_title">Негізгі экран тақырыбы</string>
-    <string name="constant_rate_factor">Тұрақты мөлшерлеме коэффициенті (CRF)</string>
-    <string name="crf_sub">%1$s мәні салыстырмалы түрде шағын файл өлшеміне әкелетін баяу қысуды білдіреді. %2$s жылдамырақ қысуды білдіреді, нәтижесінде үлкен файл пайда болады.</string>
     <string name="lut_library">Лут кітапханасы</string>
     <string name="lut_library_sub">Жүктеп алғаннан кейін қолдануға болатын LUT жинағын жүктеп алыңыз</string>
     <string name="lut_library_update_sub">Жүктеп алғаннан кейін қолдануға болатын LUT жиынтығын жаңарту (тек жаңалары кезекке қойылады).</string>
@@ -1508,7 +1467,6 @@
     <string name="settings_group_visibility_visible">\"%1$s\" параметр тобы әдепкі бойынша кеңейтіледі</string>
     <string name="base_64_tools">Base64 құралдары</string>
     <string name="base_64_tools_sub">Base64 жолын кескінге декодтаңыз немесе кескінді Base64 пішіміне кодтаңыз</string>
-    <string name="base_64">База 64</string>
     <string name="not_a_valid_base_64">Берілген мән жарамды Base64 жолы емес</string>
     <string name="copy_not_a_valid_base_64">Бос немесе жарамсыз Base64 жолын көшіру мүмкін емес</string>
     <string name="paste_base_64">64 негізін қойыңыз</string>
@@ -1516,8 +1474,6 @@
     <string name="base_64_tips">Base64 жолын көшіру немесе сақтау үшін суретті жүктеңіз. Егер сізде жолдың өзі болса, суретті алу үшін оны жоғарыға қоюға болады</string>
     <string name="save_base_64">Base64 сақтау</string>
     <string name="share_base_64">64 базасын бөлісу</string>
-    <string name="options">Параметрлер</string>
-    <string name="actions">Әрекеттер</string>
     <string name="import_base_64">Импорттық база 64</string>
     <string name="base_64_actions">Base64 әрекеттері</string>
     <string name="add_outline">Құрылымды қосу</string>
@@ -1546,8 +1502,6 @@
     <string name="mesh_gradients">Тор градиенттері</string>
     <string name="collection_mesh_gradients_sub">Mesh Gradients онлайн жинағын қараңыз</string>
     <string name="wrong_font">Тек TTF және OTF қаріптерін импорттауға болады</string>
-    <string name="import_font">Импорттау қаріпі (TTF/OTF)</string>
-    <string name="export_fonts">Қаріптерді экспорттау</string>
     <string name="imported_fonts">Импортталған қаріптер</string>
     <string name="error_while_saving">Әрекетті сақтау кезінде қате орын алды, шығыс қалтасын өзгертіп көріңіз</string>
     <string name="filename_is_not_set">Файл атауы орнатылмаған</string>
@@ -1584,8 +1538,6 @@
     <string name="gradient_maker_type_image_mesh_sub">Берілген кескіндердің жоғарғы жағындағы тор градиентін құрастырыңыз</string>
     <string name="points_customization">Ұпайларды теңшеу</string>
     <string name="grid_size">Тор өлшемі</string>
-    <string name="resolution_x">X ажыратымдылығы</string>
-    <string name="resolution_y">Y шешімі</string>
     <string name="resolution">Ажыратымдылық</string>
     <string name="pixel_by_pixel">Pixel by Pixel</string>
     <string name="highlight_color">Түсті бөлектеу</string>
@@ -1593,8 +1545,6 @@
     <string name="scan_barcode">Штрих-кодты сканерлеу</string>
     <string name="height_ratio">Биіктік қатынасы</string>
     <string name="barcode_type">Штрихкод түрі</string>
-    <string name="enforce_bw">B/W режимін орындау</string>
-    <string name="enforce_bw_sub">Штрих-код кескіні толығымен ақ-қара болады және қолданбаның тақырыбы бойынша боялмайды</string>
     <string name="barcodes_sub">Кез келген штрих-кодты сканерлеңіз (QR, EAN, AZTEC, …) және оның мазмұнын алыңыз немесе жаңасын жасау үшін мәтініңізді қойыңыз.</string>
     <string name="no_barcode_found">Штрихкод табылмады</string>
     <string name="generated_barcode_will_be_here">Жасалған штрих-код осында болады</string>
@@ -1724,8 +1674,6 @@
     <string name="target_lens_profile">JSON пішіміндегі мақсатты линза профилі файлы</string>
     <string name="download_ready_lens_profiles">Дайын объектив профильдерін жүктеп алыңыз</string>
     <string name="part_percents">Бөлшек пайыздар</string>
-    <string name="export_as_json">JSON ретінде экспорттау</string>
-    <string name="export_as_json_sub">Json көрінісі ретінде палитра деректерімен жолды көшіріңіз</string>
     <string name="seam_carving">Тігіс оюы</string>
     <string name="home_screen">Негізгі экран</string>
     <string name="lock_screen">Экранды құлыптау</string>
@@ -1746,7 +1694,6 @@
     <string name="processing_screenshot">Скриншот өңделуде</string>
     <string name="screenshot_not_captured_try_again">Скриншот түсірілмеді, әрекетті қайталаңыз</string>
     <string name="skipped_saving">Сақтау өткізіп жіберілді</string>
-    <string name="skipped_saving_multiple">%1$s файлдар өткізіп жіберілді</string>
     <string name="allow_skip_if_larger">Үлкенірек болса, өткізіп жіберуге рұқсат етіңіз</string>
     <string name="allow_skip_if_larger_sub">Нәтижедегі файл өлшемі түпнұсқадан үлкенірек болса, кейбір құралдарға кескіндерді сақтауды өткізіп жіберуге рұқсат етіледі</string>
     <string name="qr_type_calendar_event">Күнтізбе оқиғасы</string>
@@ -1798,7 +1745,6 @@
     <string name="add_address">Мекенжай қосыңыз</string>
     <string name="website">Веб-сайт</string>
     <string name="add_website">Веб-сайтты қосыңыз</string>
-    <string name="formatted_name">Пішімделген атау</string>
     <string name="qr_code_top_image">Бұл сурет штрих-кодтың үстіне қою үшін пайдаланылады</string>
     <string name="code_customization">Кодты теңшеу</string>
     <string name="qr_logo_image">Бұл сурет QR кодының ортасында логотип ретінде пайдаланылады</string>
@@ -1806,8 +1752,6 @@
     <string name="logo_padding">Логотипті толтыру</string>
     <string name="logo_size">Логотип өлшемі</string>
     <string name="logo_corners">Логотип бұрыштары</string>
-    <string name="fourth_eye">Төртінші көз</string>
-    <string name="fourth_eye_description">Төменгі шеткі бұрышқа төртінші көзді қосу арқылы qr кодына көз симметриясын қосады</string>
     <string name="pixel_shape">Пиксель пішіні</string>
     <string name="frame_shape">Жақтау пішіні</string>
     <string name="ball_shape">Шар пішіні</string>
@@ -1818,7 +1762,6 @@
     <string name="hyper_os_sub">Xiaomi HyperOS стилі ұнайды</string>
     <string name="mask_pattern">Маска үлгісі</string>
     <string name="code_may_be_not_scannable">Бұл код сканерленбеуі мүмкін, оны барлық құрылғылармен оқуға болатындай ету үшін сыртқы көрініс параметрлерін өзгертіңіз</string>
-    <string name="not_scannable">Сканерлеу мүмкін емес</string>
     <string name="launcher_mode_sub">Құралдар ықшам болу үшін негізгі экран қолданбасын іске қосу құралы сияқты болады</string>
     <string name="launcher_mode">Іске қосу режимі</string>
     <string name="flood_fill_sub">Таңдалған щеткамен және стильмен аумақты толтырады</string>
@@ -1895,22 +1838,14 @@
     <string name="model_scunet_gray_15_fp16">Жалпы шу, сұр түсті кескіндер</string>
     <string name="model_scunet_gray_25_fp16">Жалпы шу, сұр түсті кескіндер, күштірек</string>
     <string name="model_scunet_gray_50_fp16">Жалпы шу, сұр түсті кескіндер, ең күшті</string>
-    <string name="model_jpeg_destroyer">Жалпы қысу</string>
-    <string name="model_jaywreck">Жалпы қысу</string>
-    <string name="model_h264">Текстуризация, h264 қысу</string>
-    <string name="model_vhs">VHS қысу</string>
     <string name="model_cinepak">Стандартты емес қысу (cinepak, msvideo1, roq)</string>
     <string name="model_debink_v4">Бинк қысу, геометрияда жақсырақ</string>
     <string name="model_debink_v5">Бинк қысу, күштірек</string>
     <string name="model_debink_v6">Бинк қысу, жұмсақ, бөлшектерді сақтайды</string>
     <string name="model_antialias">Баспалдақ әсерін жою, тегістеу</string>
-    <string name="model_kdm_scans">Сканерленген өнер/сызбалар, жұмсақ сығымдау, муар</string>
-    <string name="model_bandage">Түсті ленталау</string>
-    <string name="model_halftone">Баяу, жартылай реңктерді жою</string>
     <string name="model_colorizer">Сұр реңкті/bw кескіндерге арналған жалпы бояғыш, жақсы нәтижелер алу үшін DDColor пайдаланыңыз</string>
     <string name="model_deedge">Жиекті жою</string>
     <string name="model_desharpen">Артық қайрауды жояды</string>
-    <string name="model_dither">Баяу, дірілдеу</string>
     <string name="model_gainres">Антиалиазинг, жалпы артефактілер, CGI</string>
     <string name="model_kdm003_scans">KDM003 сканерлеуді өңдеу</string>
     <string name="model_nmkd_jaywreck3_lite">Жеңіл кескінді жақсарту үлгісі</string>
@@ -1922,7 +1857,6 @@
     <string name="model_jpeg_destroyer_v2">JPEG артефактілерін жою V2</string>
     <string name="model_nmkd_h264_texturize">H.264 текстурасын жақсарту</string>
     <string name="model_vhs_sharpen">VHS нақтылау және жақсарту</string>
-    <string name="merging">Біріктіру</string>
     <string name="chunk_size">Бөлшек өлшемі</string>
     <string name="overlap_size">Қабаттасу өлшемі</string>
     <string name="note_chunk_info">%1$s пиксельден асатын кескіндер кесектерге кесіледі және өңделеді, көрінетін тігістердің алдын алу үшін қабаттасу араласады.</string>
@@ -1962,7 +1896,6 @@
     <string name="model_spongecolor_lite">Қарапайым және жылдам бояу, мультфильмдер, идеалды емес</string>
     <string name="model_deblr">Кескіннің бұлыңғырлығын аздап азайтады, артефактілерді енгізбестен айқындықты жақсартады.</string>
     <string name="processing_channel">Ұзақ мерзімді операциялар</string>
-    <string name="processing_image">Кескінді өңдеу</string>
     <string name="processing">Өңдеу</string>
     <string name="model_artifacts_jpg_0_20">Өте төмен сапалы кескіндердегі ауыр JPEG қысу артефактілерін жояды (0–20%).</string>
     <string name="model_artifacts_jpg_20_40">Жоғары қысылған кескіндердегі күшті JPEG артефактілерін азайтады (20–40%).</string>
@@ -1970,7 +1903,6 @@
     <string name="model_artifacts_jpg_60_80">Жеткілікті жоғары сапалы кескіндердегі жеңіл JPEG артефактілерін нақтылайды (60–80%).</string>
     <string name="model_artifacts_jpg_80_100">Жоғалмайтын кескіндердегі кішігірім JPEG артефактілерін (80–100%) азайтады.</string>
     <string name="model_redetail_v2">Ауыр артефактілерсіз қабылданатын айқындықты жақсарта отырып, ұсақ бөлшектер мен текстураларды жақсартады.</string>
-    <string name="processing_finished">Өңдеу аяқталды</string>
     <string name="processing_failed">Өңдеу сәтсіз аяқталды</string>
     <string name="model_itf_skin_diffdetail_lite">Жылдамдық үшін оңтайландырылған табиғи көріністі сақтай отырып, тері құрылымы мен бөлшектерін жақсартады.</string>
     <string name="model_sbdv_dejpeg">JPEG қысу артефактілерін жояды және қысылған фотосуреттер үшін кескін сапасын қалпына келтіреді.</string>
@@ -2003,7 +1935,6 @@
     </plurals>
     <string name="current_model_not_chunkable">Ағымдағы үлгі бөлшектеуге қолдау көрсетпейді, кескін бастапқы өлшемдерде өңделеді, бұл жадты көп тұтынуды және төмен деңгейлі құрылғылармен ақауларды тудыруы мүмкін.</string>
     <string name="chunking_disabled">Бөлшектеу өшірілген, кескін бастапқы өлшемдерде өңделеді, бұл жадты жоғары тұтынуды және төмен деңгейлі құрылғылармен ақауларды тудыруы мүмкін, бірақ қорытынды жасауда жақсы нәтижелер беруі мүмкін.</string>
-    <string name="chunking">Бөлшектеу</string>
     <string name="model_u2net">Фонды жоюға арналған жоғары дәлдіктегі кескінді сегменттеу үлгісі</string>
     <string name="model_u2netp">Жадты азырақ пайдалану арқылы фонды жылдам жоюға арналған U2Net жеңіл нұсқасы.</string>
     <string name="model_ddcolor">Толық DDColor үлгісі ең аз артефактілермен жалпы кескіндер үшін жоғары сапалы түс беруді қамтамасыз етеді. Барлық бояу үлгілерінің ең жақсы таңдауы.</string>
@@ -2036,7 +1967,6 @@
     <string name="start_drop">Drop бастау</string>
     <string name="end_drop">Аяқтау</string>
     <string name="downloading">Жүктеп алынуда</string>
-    <string name="smooth_shapes">Тегіс пішіндер</string>
     <string name="smooth_shapes_sub">Тегіс, табиғи пішіндер үшін стандартты дөңгелектелген төртбұрыштардың орнына суперэллипстерді пайдаланыңыз</string>
     <string name="shape_type">Пішін түрі</string>
     <string name="cut">Кесу</string>
@@ -2154,7 +2084,6 @@
     <string name="cant_remove_all">Барлық беттерді жою мүмкін емес</string>
     <string name="remove_pages_pdf">PDF беттерін жою</string>
     <string name="remove_pages_pdf_sub">PDF құжатынан арнайы беттерді алып тастаңыз</string>
-    <string name="tap_to_remove">Жою үшін түртіңіз</string>
     <string name="manually">Қолмен</string>
     <string name="crop_pdf">PDF қию</string>
     <string name="crop_pdf_sub">Құжат беттерін кез келген шекке қию</string>
@@ -2223,7 +2152,6 @@
     <string name="annotation_markup">Белгілеу</string>
     <string name="annotation_unknown">Белгісіз</string>
     <string name="annotations">Аннотациялар</string>
-    <string name="ungroup">Топтан шығару</string>
     <string name="add_shadow_sub">Конфигурацияланатын түс пен ығысу арқылы қабаттың артына бұлыңғыр көлеңке қосыңыз</string>
     <string name="distortion_filter">Мазмұннан хабардар бұрмалау</string>
     <string name="oom_description">Бұл әрекетті орындау үшін жад жеткіліксіз. Кішірек суретті пайдаланып, басқа қолданбаларды жауып немесе қолданбаны қайта іске қосып көріңіз.</string>
@@ -2337,24 +2265,19 @@
     <string name="paddle_ocr_model_tamil">Тамил</string>
     <string name="paddle_ocr_model_telugu">телугу</string>
     <string name="shader">Шейдер</string>
-    <string name="shader_preset">Шейдер алдын ала орнатылған</string>
     <string name="no_shader_selected">Ешбір шейдер таңдалмаған</string>
     <string name="shader_studio">Shader Studio</string>
     <string name="shader_studio_sub">Теңшелетін фрагмент шейдерлерін жасау, өңдеу, тексеру, импорттау және экспорттау</string>
     <string name="saved_shaders">Сақталған шейдерлер</string>
     <string name="shader_library_sub">Сақталған шейдерлерді ашыңыз, көшіріңіз, экспорттаңыз, бөлісіңіз немесе жойыңыз</string>
-    <string name="new_shader">Жаңа шейдер</string>
     <string name="shader_file">Шейдер файлы</string>
-    <string name="itshader_json">.itshader JSON</string>
     <string name="shader_params_count">Параметрлер: %1$d</string>
-    <string name="shader_source">Шейдер көзі</string>
     <string name="shader_main_body_info">void main() мәтінін ғана жазыңыз. UV координаттары үшін textureCoordinate және бастапқы үлгі ретінде inputImageTexture пайдаланыңыз.</string>
     <string name="shader_helper_code">Функциялар</string>
     <string name="shader_helper_code_info">void main() алдында енгізілген қосымша көмекші функциялар, тұрақтылар және құрылымдар. Бірыңғай киімдер парамдардан жасалады.</string>
     <string name="shader_no_parameters">Шейдер өңделетін мәндерді қажет еткенде, осында форманы қосыңыз.</string>
     <string name="reset_shader">Шейдерді қалпына келтіру</string>
     <string name="reset_shader_sub">Ағымдағы шейдер жобасы тазаланады</string>
-    <string name="invalid_shader">Жарамсыз шейдер</string>
     <string name="shader_error_unsupported_version">Шейдер %1$d нұсқасына қолдау көрсетілмейді. Қолдау көрсетілетін нұсқа: %2$d.</string>
     <string name="shader_error_blank_name">Шейдер атауы бос болмауы керек.</string>
     <string name="shader_error_blank_source">Шейдер көзі бос болмауы керек.</string>
@@ -2404,7 +2327,6 @@
     <string name="always_clear_exif">Әрқашан EXIF файлын тазалаңыз</string>
     <string name="always_clear_exif_sub">Құрал метадеректерді сақтауды сұраса да, суреттің EXIF деректерін сақтау кезінде жойыңыз</string>
     <string name="help_tips">Анықтама және кеңестер</string>
-    <string name="tutorials_count">%1$d оқулықтар</string>
     <string name="open_tool">Ашық құрал</string>
     <string name="help_tips_settings_sub">Негізгі құралдарды, экспорттау опцияларын, PDF ағындарын, түс утилиталарын және жалпы ақауларға арналған түзетулерді үйреніңіз</string>
     <string name="help_category_getting_started">Бастау</string>
@@ -2883,9 +2805,6 @@
     <string name="help_tip_tool_arrangement_title">Құралдарды реттеңіз</string>
     <string name="help_tip_tool_arrangement_subtitle">Негізгі экран нақты жұмыс үрдісіңізге сәйкес келетіндей етіп, құралдарды топтаңыз, тапсырыс беріңіз, іздеңіз және бекітіңіз</string>
     <string name="help_tip_tool_arrangement_page_title">Негізгі экранды жылдамырақ жасаңыз</string>
-    <string name="help_tip_tool_arrangement_description">Сіз қай құралдарды көп қолданатыныңызды білгенде, құралды орналастыру параметрлерін реттеуге тұрарлық. Топтау зерттеуге көмектеседі, реттелетін тәртіп бұлшықет жадына көмектеседі және таңдаулылар толық тізім үлкен болған кезде де күнделікті құралдарды қол жетімді етеді.</string>
-    <string name="help_tip_tool_arrangement_step_1">Қолданбаны үйрену кезінде немесе тапсырма түрі бойынша ұйымдастырылған құралдарды таңдағанда топтастырылған режимді пайдаланыңыз.</string>
-    <string name="help_tip_tool_arrangement_step_2">Жиі қолданылатын құралдарды білетін болсаңыз және азырақ айналдыруды қаласаңыз, реттелетін ретке ауысыңыз.</string>
     <string name="help_tip_tool_arrangement_step_3">Аты бойынша есте сақталатын, бірақ үнемі көрінуін қаламайтын сирек құралдар үшін іздеу параметрлері мен таңдаулыларды бірге пайдаланыңыз.</string>
     <string name="help_tip_large_files_title">Үлкен файлдарды өңдеу</string>
     <string name="help_tip_large_files_subtitle">Баяу экспорттауды, жад қысымын және күтпеген үлкен шығысты болдырмаңыз</string>
@@ -3227,7 +3146,6 @@
     <string name="help_tip_wallpaper_export_step_3">Егер тұсқағаз жоқ болса немесе мүмкіндік қолжетімсіз болса, бұл әдетте өңдеу параметрі емес, жүйе, рұқсат немесе құрастыру нұсқасының шектеуі болып табылады.</string>
     <string name="shape_by_interaction_throttle">Бұрыштар анимациялық дроссель</string>
     <string name="copy_color_as">Түсті келесідей көшіріңіз</string>
-    <string name="hex_and_name">HEX + атауы</string>
     <string name="model_modnet">Жұмсақ шаш және жиектері бар жылдам кесуге арналған портрет төсеніш үлгісі.</string>
     <string name="model_zero_dcepp">Zero-DCE++ қисығын бағалау арқылы төмен жарықты жылдам жақсарту.</string>
     <string name="model_restormer_deraining">Жаңбыр жолақтары мен ылғалды ауа-райындағы артефактілерді азайтуға арналған рестормер кескінін қалпына келтіру үлгісі.</string>
@@ -3390,14 +3308,12 @@
     <string name="time">Уақыт</string>
     <string name="shine">Жылтыр</string>
     <string name="dispersion">Дисперсия</string>
-    <string name="samples">Үлгілер</string>
     <string name="angle_coefficient">Бұрыш коэффициенті</string>
     <string name="gradient_coefficient">Градиент коэффициенті</string>
     <string name="grid_type">Тор түрі</string>
     <string name="distance_power">Қашықтық қуаты</string>
     <string name="scale_y">Y шкаласы</string>
     <string name="fuzziness">Бұлыңғырлық</string>
-    <string name="basis_type">Базалық түрі</string>
     <string name="turbulence_factor">Турбуленттілік факторы</string>
     <string name="scaling">Масштабтау</string>
     <string name="iterations">Итерациялар</string>
@@ -3416,9 +3332,6 @@
     <string name="grid_hexagonal">Алтыбұрышты</string>
     <string name="grid_octagonal">Сегізбұрышты</string>
     <string name="grid_triangular">Үшбұрышты</string>
-    <string name="fbm_ridged">Жоталы</string>
-    <string name="fbm_vl_noise">VL шуы</string>
-    <string name="fbm_sc_noise">SC шуы</string>
     <string name="recent">Соңғы</string>
     <string name="no_recent_filters">Жақында пайдаланылған сүзгілер әлі жоқ</string>
     <string name="search_keywords_texture_generation">текстура генераторы щеткалы металл каустика ұялы шахмат мәрмәр плазмалық көрпе ағаш кірпіш камуфляж ұяшық бұлт жарылған мата жапырақ бал ұясы мұз лава тұмандық қағаз тот құм түтін тас жер бедері топография су толқыны</string>
@@ -3749,7 +3662,6 @@
     <string name="uuid_pattern_description">Файл атауының бірегейлігін қамтамасыз ету үшін кездейсоқ әмбебап бірегей идентификаторды (UUID) жасайды.</string>
     <string name="rename_cannot_undone">Файлдардың атын өзгертуді қайтару мүмкін емес. Жалғастырмас бұрын жаңа атаулардың дұрыс екеніне көз жеткізіңіз.</string>
     <string name="confirm_rename_title">Атын өзгертуді растаңыз</string>
-    <string name="markup_layers_side_menu_settings">Бүйірлік мәзір параметрлері</string>
     <string name="markup_layers_side_menu_scale">Мәзір масштабы</string>
     <string name="markup_layers_side_menu_alpha">Альфа мәзірі</string>
     <string name="auto_white_balance">Автоматты ақ баланс</string>
@@ -4009,10 +3921,8 @@
     <string name="duplicate_keep_oldest">Ең ескі</string>
     <string name="duplicate_keep_first_selected">Бірінші таңдалған</string>
     <string name="keep">Сақтау</string>
-    <string name="texture_category_nature">Табиғат</string>
     <string name="texture_category_materials">Материалдар</string>
     <string name="texture_category_space">Ғарыш</string>
-    <string name="texture_category_patterns">Үлгілер</string>
     <string name="texture_category_abstract">Абстракция</string>
     <string name="texture_category_ornaments">Ою-өрнектер</string>
     <string name="texture_category_botany">Ботаника</string>
@@ -4063,7 +3973,6 @@
     <string name="storage_is_read_only">Бұл сақтау орны тек оқуға арналған. Басқа орынды таңдап, әрекетті қайталаңыз</string>
     <string name="file_is_too_large">Бұл сақтау орны немесе операция үшін файл тым үлкен</string>
     <string name="file_io_error">Файлды оқу немесе жазу мүмкін болмады. Жадты қайта қосып, әрекетті қайталаңыз</string>
-    <string name="results_preview">Нәтижелерді алдын ала қарау</string>
     <string name="raw_development">RAW әзірлеу</string>
     <string name="raw_output_color_space">Шығару түс кеңістігі</string>
     <string name="raw_highlight_recovery">Қалпына келтіруді бөлектеңіз</string>
@@ -4621,7 +4530,6 @@
     <string name="model_aesfa_style_transfer">Анықтамалық кескіннен жергілікті қылқаламдарды, текстураларды, реңктерді және кеңістіктік мүмкіндіктерді түсіретін эстетикалық мүмкіндікті ескеретін стильді тасымалдау үлгісі.</string>
     <string name="model_vgg19_optimization_style_transfer">Анықтамалық кескіннің түстерін, текстураларын және қылқалам жұмыстарын қайта жасау үшін VGG19 мүмкіндіктері мен Грам матрицаларын пайдаланатын оңтайландыруға негізделген нейрондық стильді тасымалдау үлгісі.</string>
     <string name="built_in_export_profiles">Кірістірілген профильдер</string>
-    <string name="custom_export_profiles">Арнаулы профильдер</string>
     <string name="export_profile_web_optimized">Веб оңтайландырылған</string>
     <string name="export_profile_web_thumbnail">Веб нобайы</string>
     <string name="export_profile_instagram_square">Instagram шаршы жазбасы</string>
@@ -4796,7 +4704,6 @@
     <string name="gmic_param_metal">Металл</string>
     <string name="gmic_param_minimum_brightness">Ең аз жарықтық</string>
     <string name="gmic_param_minimum_red_blue_ratio_in_the_fringe">Жиектегі ең аз қызыл: көк қатынас</string>
-    <string name="gmic_param_mixer">Миксер</string>
     <string name="gmic_param_mixer_mode">Миксер режимі</string>
     <string name="gmic_param_morph_radius">Морф радиусы</string>
     <string name="gmic_param_noon_for_midnight">Түн ортасы</string>
@@ -5543,7 +5450,6 @@
     <string name="progressive_scaling">Прогрессивті масштабтау</string>
     <string name="procedural_dampening">Ылғалдандыру</string>
     <string name="random_color_dispersion">Кездейсоқ түсті дисперсия</string>
-    <string name="lama_model_link">LaMa үлгісін жүктеп алыңыз</string>
     <string name="only_lama_litert_model">Тек .tflite LaMa үлгілерін импорттауға болады</string>
     <string name="delete_lama_model_sub">LaMa үлгісін жою керек пе? Оны кейінірек қайта жүктеп алуға немесе импорттауға болады</string>
     <string name="crop_preset_summary">Шеттері: сол %1$d%%, жоғарғы %2$d%%, оң %3$d%%, төменгі %4$d%%</string>
@@ -5593,15 +5499,12 @@
     <string name="help_tip_gallery_search_step_2">Іздегіңіз келетін фотосуреттерге қол жеткізуге рұқсат беріңіз. Android 14 және одан кейінгі нұсқаларында таңдалған фотосуреттерге ғана кіруге рұқсат бере аласыз. Қосымша фотосуреттерді табу үшін қолданбаға оларға да рұқсат беріңіз.</string>
     <string name="help_tip_gallery_search_step_3">Бірінші орнату фотосурет мазмұнын тану үшін шамамен 227 МБ файлдарды жүктеп алады. Осыдан кейін дайындық және іздеу интернетсіз құрылғыңызда жұмыс істейді. Фотосуреттеріңіз бен іздеу сұрауларыңыз серверге жіберілмейді.</string>
     <string name="help_tip_gallery_search_page_2_title">Аты немесе сипаттамасы бойынша іздеңіз</string>
-    <string name="help_tip_gallery_search_page_2_description">Файл атауын іздеу әрқашан жұмыс істейді. Семантикалық фотосуреттерді іздеу қосулы болса, сол өрістен нені тапқыңыз келетінін сипаттай аласыз. Алдымен файл атауы сәйкестіктері, одан кейін сипаттамаға сәйкес келетін фотосуреттер көрсетіледі. Әрбір фотосурет тек бір рет шығады.</string>
     <string name="help_tip_gallery_search_page_2_step_1">Фотосурет мазмұнын іздеу үшін «дивандағы мысық» немесе «қардағы қызыл көлік» сияқты қысқа, нақты сипаттаманы пайдаланыңыз. Семантикалық іздеу 50-ден астам тілдерді, соның ішінде ағылшын және орыс тілдерін қолдайды. Егер нәтиже күткендей болмаса, басқа сөздерді қолданып көріңіз.</string>
     <string name="help_tip_gallery_search_page_2_step_2">Файл атауын іздеу регистрді елемейді және мәтінді аттың кез келген жерінен табады. IMG-мен басталатын аттар үшін IMG* пәрменін немесе .jpg-мен аяқталатын атаулар үшін *.jpg пайдаланыңыз. Басында немесе соңында жұлдызшасы бар сұрау тек файл атауларын іздейді.</string>
     <string name="help_tip_gallery_search_page_2_step_3">Іздеу ағымдағы альбом мен таңдалған санат ішінде көрінеді. Барлық қолжетімді фотосуреттерді іздеу үшін альбом жолындағы Барлығын таңдаңыз. Файл атын іздеу файлдар жүктеліп жатқанда немесе фотосуреттер дайындалып жатқанда да жұмыс істейді. Шолуға оралу үшін іздеу өрісін тазалаңыз.</string>
     <string name="help_tip_gallery_search_page_3_title">Фотосуреттерді семантикалық іздеуге дайындаңыз</string>
     <string name="help_tip_gallery_search_page_3_description">Қолданба фотосурет мазмұнын талдайды және семантикалық іздеу және құрылғыдағы автоматты санаттар үшін деректерді сақтайды. Үлкен кітапхананы дайындауға уақыт қажет болуы мүмкін. Мазмұны бойынша іздеу фотосуреттер дайындалған сайын қолжетімді болады; файл атауын іздеу барлық жерде жұмыс істейді. Сақталған деректер қолданбаны іске қосу арасында сақталады.</string>
-    <string name="help_tip_gallery_search_page_3_step_1">Дайындық барысы мен дайындалған фотосуреттер санын көру үшін Іздеу параметрлерін ашыңыз. Жүктеп алу кезінде орындалу көрсеткіші ауыстырып-қосқышты ауыстырады; бас тарту үшін оны түртіңіз. Фотосуреттер мен аяқталған жүктеп алулар сақталады. Орнатуды жалғастыру үшін семантикалық фото іздеуді қайта қосыңыз.</string>
     <string name="help_tip_gallery_search_page_3_step_2">Семантикалық фото іздеу қосулы кезде, жаңа және өзгертілген фотосуреттер фондық режимде автоматты түрде дайындалады. Өзгертілмеген фотосуреттер сақталған іздеу деректерін пайдаланады. Дайындықты әр уақытта қолмен бастаудың қажеті жоқ.</string>
-    <string name="help_tip_gallery_search_page_3_step_3">Батарея немесе жад аз болған кезде Android дайындықты кешіктіруі мүмкін. Қате пайда болса, фотосуретке қол жеткізуді және бос орынды тексеріңіз. Файлдарды жүктеп алу кезінде де интернет байланысы қажет. Содан кейін Қайталап көру түймесін түртіңіз; дайын фотосуреттерге арналған деректер сақталады.</string>
     <string name="help_tip_gallery_search_page_4_title">Автоматты санаттарды шолыңыз</string>
     <string name="help_tip_gallery_search_page_4_description">Семантикалық фото іздеу топтары фотосуреттерді мазмұны бойынша 16 кірістірілген санатқа дайындады: Адамдар, Жануарлар, Табиғат, Тағамдар, Құжаттар, Скриншоттар, Көліктер, Саяхат, Сәулет, Өнер, Спорт, Оқиғалар, Түн, Жағажай, Таулар және Күннің батуы. Санаттар қате жіберуі немесе кейбір фотосуреттерді жіберіп алуы мүмкін.</string>
     <string name="help_tip_gallery_search_page_4_step_1">Санаттар альбомдардың астында, ми белгішесінің жанында пайда болады және іздеу кезінде көрініп тұрады. Кірістірілген санаттар ағымдағы альбомда сәйкестіктер болғанда немесе таңдалғанда көрсетіледі. Жеке санаттарыңыз сәйкестіксіз де көрінеді. Санақ іздеу сұрауыңызға қарамастан санаттағы және ағымдағы альбомдағы фотосуреттерді көрсетеді.</string>
@@ -5699,9 +5602,7 @@
     <string name="gallery_search_download_hint">Фотосурет мазмұнын іздеу үшін шамамен 227 МБ бір рет жүктеп алу қажет.</string>
     <string name="gallery_search_description">Фотосуреттерді олардағы нәрселер бойынша табыңыз және автоматты санаттарды шолыңыз. Файл атауын іздеу әрқашан жұмыс істейді.</string>
     <string name="gallery_search_hint">Файл атауы немесе сипаттамасы</string>
-    <string name="gallery_search_downloading">Фотосуреттерді талдау үшін файлдар жүктелуде…</string>
     <string name="gallery_search_indexing">Фотосуреттер дайындалуда: %1$d/%2$d</string>
-    <string name="gallery_search_indexed">Фотосуреттер дайындалды: %1$d</string>
     <string name="gallery_search_searching">Фотосурет мазмұны ізделуде…</string>
     <string name="gallery_search_clear">Іздеу деректерін жою</string>
     <string name="gallery_search_clear_description">Семантикалық фото іздеуді өшіріп, оның жүктелген файлдары мен сақталған іздеу деректерін жою керек пе? Фотосуреттеріңіз, санаттарыңыз және шекті параметрлеріңіз сақталады. Файл атауын іздеу әлі де жұмыс істейді.</string>
@@ -5736,7 +5637,6 @@
     <string name="gallery_people_threshold_description">Топта әртүрлі адамдар болса, бұл мәнді арттырыңыз. Бір адам бірнеше топқа бөлінген болса, оны төмендетіңіз. Өзгерістер сақтаған кезде қолданылады.</string>
     <string name="gallery_people_cover">Топтағы жүздер</string>
     <string name="gallery_people_cover_description">Мұқабаны таңдау үшін бетті түртіңіз. Басқа біреуге тиесілі беттерді алып тастау; фотосуреттер сақталады.</string>
-    <string name="gallery_people_exclude">Топтан шығару</string>
     <string name="gallery_people_merge">Біріктіру</string>
     <string name="gallery_people_hide">Топты жасыру</string>
     <string name="gallery_people_hide_description">Бұл топты негізгі тізімнен жасырыңыз. Фотосуреттер сақталады.</string>
@@ -6154,7 +6054,6 @@
     <string name="assistant_model_not_installed">Модель орнатылмаған</string>
     <string name="assistant_stop">Тоқта</string>
     <string name="assistant_regenerate">Қайта жасау</string>
-    <string name="assistant_cancelled">Бас тартылды</string>
     <string name="assistant_send">Жіберу</string>
     <string name="assistant_model_unavailable">Бұл құрылғыда үлгі қолжетімсіз</string>
     <string name="assistant_generation_error">Жауапты жасау мүмкін болмады</string>
@@ -8186,10 +8085,6 @@
     <string name="assistant_gallery_no_search">Фотосуретті тарылтпастан немесе қосымша нәтижелерді сұрамас бұрын іздеуді бастаңыз.</string>
     <string name="assistant_gallery_parse_error">Қандай фотосуреттерді табу керектігін түсіндіріңіз: мазмұнды сипаттаңыз, адамдарды, күндерді, альбомды немесе файл атауын көрсетіңіз. Мен ImageToolbox құралдары мен параметрлеріне де көмектесе аламын.</string>
     <string name="assistant_gallery_open">Галереяны ашу</string>
-    <string name="assistant_gallery_invalid_date">Күнді немесе ауқымды нақтылаңыз, мысалы, «2026 жылғы шілде» немесе «2026-07-01 мен 2026-07-31». Күндердің бар екенін және ауқым басталғаннан кейін аяқталатынын тексеріңіз.</string>
-    <string name="assistant_gallery_missing_literal">Сүзгі атауынан кейін альбом немесе файл атауын көрсетіңіз. Бос орындардан тұратын атауларды тырнақшаға қойыңыз.</string>
-    <string name="assistant_gallery_unsupported_condition">Бұл іздеу көрінетін мазмұнды, аталған адамдарды, күндерді, бір альбом мен файл атауын қолдайды. Ерекшеліктер, нақты мәтін немесе GPS сәйкестігі, бірнеше файл пішімдері және сұралған нәтижелер санына әлі қолдау көрсетілмейді. Осы шарттарды реттеңіз.</string>
-    <string name="assistant_gallery_ambiguous_name">Бұл сөзге бірнеше аты аталған адамдар сәйкес келеді. Галереяда көрсетілген толық атын пайдаланыңыз.</string>
     <string name="assistant_gallery_closest">Нақты сәйкестіктер жоқ. Мұнда қол жетімді ең жақын фотосуреттер берілген; адамдар, күн, альбом және файл атауы сүзгілері әлі де қолданылады.</string>
     <string name="short_side">Қысқа жағы</string>
     <string name="long_side">Ұзын жағы</string>
@@ -9970,7 +9865,6 @@
     <string name="texture_quarter_turns">Ширек бұрылыстар</string>
     <string name="replace_exif">EXIF ауыстырыңыз</string>
     <string name="exif_camera_profile">Камера профилі</string>
-    <string name="exif_profile_smartphone">Смартфон</string>
     <string name="exif_profile_dslr">DSLR</string>
     <string name="exif_profile_mirrorless">Айнасыз</string>
     <string name="exif_profile_compact">Шағын камера</string>
@@ -10095,7 +9989,6 @@
     <string name="copy_palette_hex_sub">Барлық түстерді алмасу буферіне көшіріңіз, әр жолға бір HEX коды</string>
     <string name="select_text">Мәтінді таңдаңыз</string>
     <string name="select_text_sub">Мәтінді тікелей суреттен көшіріңіз</string>
-    <string name="markup_reset_text_box">Мәтін өрісінің өлшемін қалпына келтіріңіз</string>
     <string name="default_paint_alpha">Әдепкі Paint альфа</string>
     <string name="text_spacing">Мәтін аралығы</string>
     <string name="line_spacing">Жол аралығы</string>
@@ -10720,8 +10613,6 @@
     <string name="video_filter_field">Сақталатын жарты кадр</string>
     <string name="video_filter_top_field">Жоғарғы</string>
     <string name="video_filter_bottom_field">Төменгі</string>
-    <string name="video_filter_focus">Фокустағы аймақ</string>
-    <string name="video_filter_fps">Секундына кадр саны</string>
     <string name="video_filter_selection">Аралыққа қолдану</string>
     <string name="video_filter_edit_interval">Уақыт шкаласында тұтқаларды сүйреңіз</string>
     <string name="video_filter_teal_orange">Көкшіл жасыл және қызғылт сары</string>
@@ -10742,7 +10633,6 @@
     <string name="video_filter_help_motion_difference">Көрші кадрлар арасындағы өзгерістерді көрсетеді. Тұрақты аймақтар қара түске боялады.</string>
     <string name="video_filter_help_strobe">Бейне немесе аудио ұзақтығын өзгертпестен таңдалған жылдамдықта кадрларды ұстайды.</string>
     <string name="video_filter_help_scanlines">CRT экраны сияқты қозғалатын көлденең сызықтарды қосады. Аралықты және қарқындылықты реттеңіз.</string>
-    <string name="video_filter_help_cube_lut">.cube файлын немесе орнатылған LUT кестесін таңдаңыз. Әсер күші бейне түстерінің қаншалықты өзгеретінін анықтайды.</string>
     <string name="video_silence_none">Осы параметрлермен үнсіз бөліктер табылмады</string>
     <string name="video_silence_all">Бүкіл жолдағы дыбыс деңгейі шектен төмен. Дыбыстың бір бөлігін сақтау үшін шекті төмендетіңіз.</string>
     <string name="video_silence_result">Жойылатын үнсіздік: %1$s\nҚиылғаннан кейінгі бейне ұзақтығы: %2$s</string>

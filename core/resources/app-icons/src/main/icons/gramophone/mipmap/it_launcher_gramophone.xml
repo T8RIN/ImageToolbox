@@ -33,7 +33,7 @@
             android:fillColor="#D6974E" />
         <path
             android:pathData="M62 25q-8-2-12 9q2.97-9.52 8.42-11.25Q62.14 21.57 67 24l15.17 7.59c.91 1.14 1.75 2.33 2.52 3.58L82 54Q79 31 62 25Z"
-            android:fillColor="@color/it_gramophone_gradient_2" />
+            android:fillColor="@color/it_bright_gold_gradient" />
         <path
             android:pathData="M57 25q-1.81-2.72-1.16-3.59Q56.63 20.36 61 22q1.45-1.45 2.91-1.45q2.54 0 5.09 4.45q9-1 10 5q1.1 .1 2.05 .25c3.88 4.41 6.69 9.78 8.05 15.7L89 46q-.81 1.08-1.83 1.36Q84.38 48.12 80 43Q78 33 68 29Z"
             android:fillColor="#F6D27A" />

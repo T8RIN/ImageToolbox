@@ -39,7 +39,7 @@
         android:strokeLineCap="round" />
     <path
         android:pathData="M54 17 58.3 24 54 31 49.7 24ZM39 28.4 41.1 32 39 35.6 36.9 32ZM69 28.4 71.1 32 69 35.6 66.9 32ZM30 35.5 32.9 42 30 48.5 27.1 42ZM78 35.5 80.9 42 78 48.5 75.1 42ZM22 47.5 24.4 53 22 58.5 19.6 53ZM86 47.5 88.4 53 86 58.5 83.6 53Z"
-        android:fillColor="@color/it_chandelier_gradient_2" />
+        android:fillColor="@color/it_bright_gold_gradient" />
     <path
         android:pathData="M54 19L54 29L57 24ZM30 37V47L32 42ZM78 37V47L80 42Z"
         android:fillColor="#FFFCF0" />

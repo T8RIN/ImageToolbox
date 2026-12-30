@@ -22,7 +22,6 @@
     <string name="width">Lapad %1$s</string>
     <string name="height">Taas %1$s</string>
     <string name="quality">Kalidad</string>
-    <string name="extension">Ekstensyon</string>
     <string name="resize_type">Uri ng pag-resize</string>
     <string name="explicit">Tahasan</string>
     <string name="flexible">Flexible</string>
@@ -37,12 +36,10 @@
     <string name="something_went_wrong">Nagkaproblema</string>
     <string name="restart_app">I-restart ang app</string>
     <string name="copied">Nakopya sa clipboard</string>
-    <string name="exception">Pagbubukod</string>
     <string name="edit_exif">Baguhin ang EXIF</string>
     <string name="ok">Sige</string>
     <string name="add_tag">Magdagdag ng tag</string>
     <string name="smth_went_wrong">Nagkaproblema: %1$s</string>
-    <string name="image_too_large_preview">Masyadong malaki ang larawan para maipasilip, pero susubukan pa rin itong i-save</string>
     <string name="app_closing_sub">Sigurado ka bang gusto mong umalis sa app?</string>
     <string name="no_exif">Walang nakitang EXIF na datos</string>
     <string name="save">I-save</string>
@@ -154,18 +151,14 @@
     <string name="gallery_picker">Gallery</string>
     <string name="gallery_picker_sub">Simpleng tagapili ng larawan ng gallery, gagana lamang ito kung mayroon kang app na iyon</string>
     <string name="file_explorer_picker_sub">Gamitin ang layunin ng GetContent upang pumili ng larawan, gumagana sa lahat ng dako, ngunit maaari ding magkaroon ng mga isyu sa pagtanggap ng mga pciked na larawan sa ilang device, hindi ko iyon kasalanan</string>
-    <string name="options_arrangement">Pag-aayos ng mga pagpipilian</string>
     <string name="edit">I-edit</string>
     <string name="order">Umorder</string>
     <string name="emojis_count">Bilang ng mga emoji</string>
-    <string name="sequence_num">sequenceNum</string>
-    <string name="original_filename">orihinal na pangalan ng file</string>
     <string name="add_original_filename">Magdagdag ng orihinal na filename</string>
     <string name="add_original_filename_sub">Kung pinagana ay nagdaragdag ng orihinal na filename sa pangalan ng output na imahe</string>
     <string name="file_explorer_picker">File explorer</string>
     <string name="photo_picker_sub">Android modernong photo picker na lumalabas sa ibaba ng screen, ay maaaring gumana lamang sa adnroid 12+ at mayroon ding mga isyu sa pagtanggap ng EXIF metadata</string>
     <string name="order_sub">Tinutukoy ang pagkakasunud-sunod ng mga opsyon sa pangunahing screen</string>
-    <string name="filename_not_work_with_photopicker">Hindi gagana ang pagdaragdag ng orihinal na filename kung napili ang source ng larawan ng photopicker</string>
     <string name="flexible_description">Binabago ang laki ng mga larawan sa mga larawang may mahabang gilid na ibinigay ng Width o Height na parameter, lahat ng laki ng pagkalkula ay gagawin pagkatapos i-save - pinapanatili ang aspect ratio</string>
     <string name="haze">Ulap</string>
     <string name="effect">Epekto</string>
@@ -240,7 +233,6 @@
     <string name="sphere_refraction">Sphere repraksyon</string>
     <string name="refractive_index">Repraktibo index</string>
     <string name="glass_sphere_refraction">Glass sphere repraksyon</string>
-    <string name="color_matrix">Kulay matrix</string>
     <string name="opacity">Opacity</string>
     <string name="quantizationLevels">Mga antas ng quantization</string>
     <string name="smooth_toon">Smooth toon</string>
@@ -259,7 +251,6 @@
     <string name="load_image_from_net_sub">Mag-load ng anumang larawan sa internet, i-preview ito, i-zoom, at i-save o i-edit din ito kung gusto mo</string>
     <string name="no_image">Walang larawan</string>
     <string name="fit">Angkop</string>
-    <string name="content_scale">Sukat ng nilalaman</string>
     <string name="skip">Laktawan</string>
     <string name="cache">Cache</string>
     <string name="cache_size">Laki ng cache</string>
@@ -287,8 +278,6 @@
     <string name="draw">Gumuhit</string>
     <string name="found_s">Natagpuan %1$s</string>
     <string name="auto_cache_clearing">Auto cache clearing</string>
-    <string name="group_options_by_type">Mga opsyon sa pangkat ayon sa uri</string>
-    <string name="group_options_by_type_sub">Mga opsyon sa pangkat sa pangunahing screen ng kanilang uri sa halip na pasadyang pag-aayos ng listahan</string>
     <string name="draw_on_background">Gumuhit sa background</string>
     <string name="draw_on_background_sub">Pumili ng kulay ng background at gumuhit sa ibabaw nito</string>
     <string name="pick_file">Pumili ng file</string>
@@ -390,18 +379,15 @@
     <string name="blur_radius">Blur radius</string>
     <string name="draw_mode">Draw mode</string>
     <string name="create_issue">Gumawa ng Isyu</string>
-    <string name="something_went_wrong_emphasis">Ooops… Nagkaproblema. Maaari kang sumulat sa akin gamit ang mga opsyon sa ibaba at susubukan kong maghanap ng solusyon</string>
     <string name="resize_and_convert">Baguhin ang laki at I-convert</string>
     <string name="resize_and_convert_sub">Baguhin ang laki ng mga ibinigay na larawan o i-convert ang mga ito sa iba pang mga format. Ang EXIF metadata ay maaari ding i-edit dito kung pumipili ng isang larawan.</string>
     <string name="analytics_sub">Payagan ang pagkolekta ng hindi kilalang istatistika ng paggamit ng app</string>
     <string name="image_exif_warning">Sa kasalukuyan, pinapayagan lamang ng format na %1$s ang pagbabasa ng EXIF metadata sa android. Ang output na larawan ay hindi magkakaroon ng metadata, kapag na-save.</string>
     <string name="allow_betas">Payagan ang mga beta</string>
     <string name="allow_betas_sub">Kasama sa pagsusuri sa update ang mga bersyon ng beta app kung naka-enable</string>
-    <string name="draw_arrows">Gumuhit ng mga Arrow</string>
     <string name="crop_description">Ang mga larawan ay i-center crop sa inilagay na laki. Papalawakin ang canvas gamit ang ibinigay na kulay ng background kung mas maliit ang larawan kaysa sa mga inilagay na dimensyon.</string>
     <string name="image_stitching_sub">Pagsamahin ang mga ibinigay na larawan upang makakuha ng isang malaki</string>
     <string name="output_image_scale">Iskala ng imahe ng output</string>
-    <string name="image_orientation">Oryentasyon ng Larawan</string>
     <string name="vertical">Patayo</string>
     <string name="scale_small_images_to_large">I-scale ang maliliit na larawan sa malaki</string>
     <string name="scale_small_images_to_large_sub">Ang maliliit na larawan ay i-scale sa pinakamalaki sa pagkakasunud-sunod kung pinagana</string>
@@ -459,7 +445,6 @@
     <string name="hermite_sub">Mathematical interpolation technique na gumagamit ng mga value at derivatives sa mga endpoint ng isang curve segment upang makabuo ng maayos at tuluy-tuloy na curve</string>
     <string name="lanczos_sub">Paraan ng resampling na nagpapanatili ng mataas na kalidad na interpolation sa pamamagitan ng paglalapat ng weighted sinc function sa mga pixel value</string>
     <string name="mitchell_sub">Paraan ng resampling na gumagamit ng convolution filter na may mga adjustable na parameter para magkaroon ng balanse sa pagitan ng sharpness at anti-aliasing sa naka-scale na imahe</string>
-    <string name="spline_sub">Gumagamit ng piecewise-defined polynomial functions upang maayos na i-interpolate at tantiyahin ang isang curve o surface, flexible at tuluy-tuloy na representasyon ng hugis</string>
     <string name="force_exif_widget_initial_value_sub">Pinipilit ang exif widget na masuri sa simula</string>
     <string name="allow_multiple_languages">Payagan ang Maramihang Wika</string>
     <string name="segmentation_mode_auto_osd">Auto Orientation &amp; Script Detection</string>
@@ -485,7 +470,6 @@
     <string name="use_size_of_first_frame_sub">Palitan ang tinukoy na laki ng mga unang sukat ng frame</string>
     <string name="repeat_count">Ulitin ang Bilang</string>
     <string name="frame_delay">Pagkaantala ng Frame</string>
-    <string name="millis">millis</string>
     <string name="fps">FPS</string>
     <string name="bayer_three_dithering">Bayer Three By Three Dithering</string>
     <string name="bayer_four_dithering">Bayer Four By Four Dithering</string>
@@ -546,7 +530,6 @@
     <string name="crashlytics_sub">Nagbibigay-daan ito sa app na manu-manong mangolekta ng mga ulat ng pag-crash</string>
     <string name="analytics">Analytics</string>
     <string name="updates">Mga update</string>
-    <string name="value_in_range">Halaga sa hanay na %1$s - %2$s</string>
     <string name="blur_edges">Palabuin ang mga gilid</string>
     <string name="blur_edges_sub">Gumuhit ng mga blur na gilid sa ilalim ng orihinal na larawan upang punan ang mga puwang sa paligid nito sa halip na isang kulay kung pinagana</string>
     <string name="enhanced_diamond_pixelation">Pinahusay na Diamond Pixelation</string>
@@ -702,8 +685,6 @@
     <string name="gif_type_to_gif">Mga larawan sa GIF</string>
     <string name="select_gif_image_to_start">Pumili ng GIF na imahe upang magsimula</string>
     <string name="use_size_of_first_frame">Gamitin ang laki ng Unang frame</string>
-    <string name="use_lasso">Gamitin ang Lasso</string>
-    <string name="use_lasso_sub">Gumagamit ng Lasso tulad ng sa drawing mode para magsagawa ng pagbubura</string>
     <string name="original_image_preview_alpha">Orihinal na Preview ng Larawan Alpha</string>
     <string name="mask_filter">Mask Filter</string>
     <string name="mask_filter_sub">Ilapat ang mga chain ng filter sa mga partikular na lugar na may maskara, maaaring matukoy ng bawat lugar ng maskara ang sarili nitong hanay ng mga filter</string>
@@ -729,7 +710,6 @@
     <string name="no_data">Walang Data</string>
     <string name="download_description">Para sa wastong paggana ng Tesseract OCR, kailangang ma-download ang karagdagang data ng pagsasanay (%1$s) sa iyong device. \nGusto mo bang mag-download ng %2$s data?</string>
     <string name="download">I-download</string>
-    <string name="no_connection">Walang koneksyon, suriin ito at subukang muli upang mag-download ng mga modelo ng tren</string>
     <string name="downloaded_languages">Mga Na-download na Wika</string>
     <string name="available_languages">Mga Magagamit na Wika</string>
     <string name="segmentation_mode">Mode ng Segmentation</string>
@@ -739,7 +719,6 @@
     <string name="stitch_mode">Stitch Mode</string>
     <string name="rows_count">Bilang ng mga hilera</string>
     <string name="columns_count">Bilang ng Mga Hanay</string>
-    <string name="use_pixel_switch">Gamitin ang Pixel Switch</string>
     <string name="use_pixel_switch_sub">Pixel-like switch ang gagamitin sa halip na ang materyal ng google na pinagbatayan mo</string>
     <string name="slide">Slide</string>
     <string name="side_by_side">Magkatabi</string>
@@ -751,15 +730,12 @@
     <string name="force_exif_widget_initial_value">Pilitin ang paunang halaga</string>
     <string name="favorite">Paborito</string>
     <string name="no_favorite_filters">Wala pang naidagdag na mga paboritong filter</string>
-    <string name="b_spline">B Spline</string>
-    <string name="b_spline_sub">Gumagamit ng piecewise-defined bicubic polynomial function upang maayos na i-interpolate at tantiyahin ang isang curve o surface, flexible at tuluy-tuloy na representasyon ng hugis</string>
     <string name="inverse_fill_type">Baliktad na Uri ng Punan</string>
     <string name="inverse_fill_type_sub">Kung pinagana ang lahat ng hindi naka-mask na lugar ay sasalain sa halip na default na gawi</string>
     <string name="confetti">Confetti</string>
     <string name="confetti_sub">Ipapakita ang confetti sa pag-save, pagbabahagi at iba pang pangunahing aksyon</string>
     <string name="secure_mode">Secure Mode</string>
     <string name="secure_mode_sub">Itinatago ang nilalaman sa paglabas, pati na rin ang screen ay hindi maaaring makuha o i-record</string>
-    <string name="draw_arrows_sub">Kung pinagana ang landas sa pagguhit ay kakatawanin bilang nakaturo na arrow</string>
     <string name="brush_softness">Ang lambot ng brush</string>
     <string name="image_stitching">Pagtahi ng Larawan</string>
     <string name="pen">Panulat</string>
@@ -812,8 +788,6 @@
     <string name="apng_type_to_apng">Mga larawan sa APNG</string>
     <string name="select_apng_image_to_start">Pumili ng APNG na larawan upang magsimula</string>
     <string name="motion_blur">Galaw Malabo</string>
-    <string name="zip">Zip</string>
-    <string name="zip_sub">Lumikha ng Zip file mula sa mga ibinigay na file o larawan</string>
     <string name="drag_handle_width">I-drag ang Lapad ng Handle</string>
     <string name="confetti_type">Uri ng Confetti</string>
     <string name="festive">Masigasig</string>
@@ -834,8 +808,6 @@
     <string name="auto_paste_sub">Binibigyang-daan ang app na awtomatikong i-paste ang data ng clipboard, kaya lilitaw ito sa pangunahing screen at maproseso mo ito</string>
     <string name="harmonization_color">Kulay ng Harmonization</string>
     <string name="harmonization_level">Antas ng Harmonisasyon</string>
-    <string name="lanczos_bessel">Lanczos Bessel</string>
-    <string name="lanczos_bessel_sub">Paraan ng resampling na nagpapanatili ng mataas na kalidad na interpolation sa pamamagitan ng paglalapat ng Bessel (jinc) function sa mga pixel value</string>
     <string name="gif_type_to_jxl">GIF sa JXL</string>
     <string name="gif_type_to_jxl_sub">I-convert ang mga GIF na imahe sa JXL animated na mga larawan</string>
     <string name="apng_type_to_jxl">APNG hanggang JXL</string>
@@ -854,8 +826,6 @@
     <string name="compression_type">Uri ng Compression</string>
     <string name="speed_sub">Kinokontrol ang nagreresultang bilis ng pag-decode ng imahe, makakatulong ito sa pagbukas ng nagreresultang larawan nang mas mabilis, ang halaga ng %1$s ay nangangahulugang pinakamabagal na pag-decode, samantalang %2$s - pinakamabilis, maaaring pataasin ng setting na ito ang laki ng output ng imahe.</string>
     <string name="sorting">Pag-uuri</string>
-    <string name="sort_by_date">Petsa</string>
-    <string name="sort_by_date_reversed">Petsa (Baliktad)</string>
     <string name="sort_by_name">Pangalan</string>
     <string name="sort_by_name_reversed">Pangalan (Baliktad)</string>
     <string name="channels_configuration">Configuration ng Mga Channel</string>
@@ -905,8 +875,6 @@
     <string name="legacy">Legacy</string>
     <string name="lstm_network">LSTM network</string>
     <string name="legacy_and_lstm">Legacy at LSTM</string>
-    <string name="convert">Magbalik-loob</string>
-    <string name="convert_sub">I-convert ang mga batch ng larawan sa ibinigay na format</string>
     <string name="add_new_folder">Magdagdag ng Bagong Folder</string>
     <string name="tag_bits_per_sample">Bits Bawat Sample</string>
     <string name="tag_compression">Compression</string>
@@ -1074,7 +1042,6 @@
     <string name="draw_regular_star">Gumuhit ng Regular na Bituin</string>
     <string name="draw_regular_star_sub">Gumuhit ng bituin na magiging regular sa halip na libreng form</string>
     <string name="antialias">Antialias</string>
-    <string name="antialias_sub">Pinapagana ang antialiasing upang maiwasan ang matutulis na mga gilid</string>
     <string name="open_edit_instead_of_preview">Buksan ang Edit sa halip na Preview</string>
     <string name="open_edit_instead_of_preview_sub">Kapag pinili mo ang larawan na bubuksan (preview) sa ImageToolbox, ang pag-edit ng selection sheet ay bubuksan sa halip na mag-preview</string>
     <string name="document_scanner">Scanner ng Dokumento</string>
@@ -1089,7 +1056,6 @@
     <string name="enter_percentage">Ilagay ang Porsyento</string>
     <string name="allow_enter_by_text_field">Payagan ang pagpasok sa pamamagitan ng Text Field</string>
     <string name="allow_enter_by_text_field_sub">Pinapagana ang Text Field sa likod ng pagpili ng mga preset, upang maipasok ang mga ito sa mabilisang</string>
-    <string name="scale_color_space">Scale Color Space</string>
     <string name="linear">Linear</string>
     <string name="equalize_histogram_pixelation">I-equalize ang Histogram Pixelation</string>
     <string name="grid_size_x">Sukat ng Grid X</string>
@@ -1107,7 +1073,6 @@
     <string name="no_template_filters">Walang naidagdag na mga filter ng template</string>
     <string name="create_new">Lumikha ng Bago</string>
     <string name="scanned_qr_code_isnt_filter_template">Ang na-scan na QR code ay hindi isang wastong template ng filter</string>
-    <string name="scan_qr_code">I-scan ang QR code</string>
     <string name="opened_file_have_no_filter_template">Ang napiling file ay walang data ng template ng filter</string>
     <string name="create_template">Lumikha ng Template</string>
     <string name="template_name">Pangalan ng Template</string>
@@ -1122,7 +1087,6 @@
     <string name="added_filter_template">Idinagdag ang template ng filter na may pangalang \"%1$s\" (%2$s)</string>
     <string name="filter_preview">I-filter ang Preview</string>
     <string name="qr_code">QR at Barcode</string>
-    <string name="qr_code_sub">I-scan ang QR code at kunin ang nilalaman nito o i-paste ang iyong string upang makabuo ng bago</string>
     <string name="code_content">Nilalaman ng Code</string>
     <string name="scan_qr_code_to_replace_content">I-scan ang anumang barcode upang palitan ang nilalaman sa field, o mag-type ng isang bagay upang makabuo ng bagong barcode na may napiling uri</string>
     <string name="qr_description">Paglalarawan ng QR</string>
@@ -1257,7 +1221,6 @@
     <string name="fit_to_bounds">Akma sa Hangganan</string>
     <string name="fit_to_bounds_sub">Pagsamahin ang crop resize mode sa parameter na ito para makamit ang ninanais na gawi (Crop/Fit to aspect ratio)</string>
     <string name="languages_imported">Matagumpay na na-import ang mga wika</string>
-    <string name="backup_ocr_models">I-backup ang mga modelo ng OCR</string>
     <string name="import_word">Mag-import</string>
     <string name="export">I-export</string>
     <string name="position">Posisyon</string>
@@ -1277,7 +1240,6 @@
     <string name="hdr">HDR</string>
     <string name="gotham">Gotham</string>
     <string name="simple_sketch">Simple Sketch</string>
-    <string name="soft_glow">Malambot na Glow</string>
     <string name="color_poster">Kulay ng Poster</string>
     <string name="tri_tone">Tri Tone</string>
     <string name="third_color">Pangatlong kulay</string>
@@ -1384,7 +1346,6 @@
     <string name="noise_generation_sub">Bumuo ng iba\'t ibang ingay tulad ng Perlin o iba pang uri</string>
     <string name="frequency">Dalas</string>
     <string name="noise_type">Uri ng Ingay</string>
-    <string name="rotation_type">Uri ng Pag-ikot</string>
     <string name="fractal_type">Uri ng Fractal</string>
     <string name="octaves">Mga oktaba</string>
     <string name="lacunarity">Kakulangan</string>
@@ -1468,8 +1429,6 @@
     <string name="grant_camera_permission_to_capture_image">Magbigay ng pahintulot sa camera sa mga setting para kumuha ng larawan</string>
     <string name="layout">Layout</string>
     <string name="main_screen_title">Pangunahing Pamagat ng Screen</string>
-    <string name="constant_rate_factor">Constant Rate Factor (CRF)</string>
-    <string name="crf_sub">Ang halaga ng %1$s ay nangangahulugang isang mabagal na pag-compress, na nagreresulta sa isang medyo maliit na laki ng file. Ang ibig sabihin ng %2$s ay isang mas mabilis na compression, na nagreresulta sa isang malaking file.</string>
     <string name="lut_library">Lut Library</string>
     <string name="lut_library_sub">I-download ang koleksyon ng mga LUT, na maaari mong ilapat pagkatapos mag-download</string>
     <string name="lut_library_update_sub">I-update ang koleksyon ng mga LUT (mga bago lang ang ipi-queue), na maaari mong ilapat pagkatapos mag-download</string>
@@ -1508,7 +1467,6 @@
     <string name="settings_group_visibility_visible">Ang pagtatakda ng pangkat na \"%1$s\" ay palalawakin bilang default</string>
     <string name="base_64_tools">Mga Tool sa Base64</string>
     <string name="base_64_tools_sub">I-decode ang Base64 string sa imahe, o i-encode ang imahe sa Base64 na format</string>
-    <string name="base_64">Base64</string>
     <string name="not_a_valid_base_64">Ang ibinigay na halaga ay hindi wastong Base64 string</string>
     <string name="copy_not_a_valid_base_64">Hindi makopya ang walang laman o di-wastong Base64 string</string>
     <string name="paste_base_64">Idikit ang Base64</string>
@@ -1516,8 +1474,6 @@
     <string name="base_64_tips">Mag-load ng larawan para kopyahin o i-save ang Base64 string. Kung mayroon kang mismong string, maaari mo itong i-paste sa itaas upang makakuha ng larawan</string>
     <string name="save_base_64">I-save ang Base64</string>
     <string name="share_base_64">Ibahagi ang Base64</string>
-    <string name="options">Mga pagpipilian</string>
-    <string name="actions">Mga aksyon</string>
     <string name="import_base_64">Import Base64</string>
     <string name="base_64_actions">Base64 na Mga Aksyon</string>
     <string name="add_outline">Magdagdag ng Balangkas</string>
@@ -1546,8 +1502,6 @@
     <string name="mesh_gradients">Mesh Gradients</string>
     <string name="collection_mesh_gradients_sub">Tumingin sa online na koleksyon ng Mesh Gradients</string>
     <string name="wrong_font">Tanging mga TTF at OTF na font ang maaaring ma-import</string>
-    <string name="import_font">Mag-import ng font (TTF/OTF)</string>
-    <string name="export_fonts">I-export ang mga font</string>
     <string name="imported_fonts">Mga na-import na font</string>
     <string name="error_while_saving">Error habang nagse-save ng pagtatangka, subukang baguhin ang folder ng output</string>
     <string name="filename_is_not_set">Hindi nakatakda ang filename</string>
@@ -1584,8 +1538,6 @@
     <string name="gradient_maker_type_image_mesh_sub">Gumawa ng mesh gradient ng tuktok ng mga ibinigay na larawan</string>
     <string name="points_customization">Pag-customize ng mga puntos</string>
     <string name="grid_size">Sukat ng Grid</string>
-    <string name="resolution_x">Resolusyon X</string>
-    <string name="resolution_y">Resolusyon Y</string>
     <string name="resolution">Resolusyon</string>
     <string name="pixel_by_pixel">Pixel Sa Pixel</string>
     <string name="highlight_color">Kulay ng Highlight</string>
@@ -1593,8 +1545,6 @@
     <string name="scan_barcode">I-scan ang barcode</string>
     <string name="height_ratio">Ratio ng Taas</string>
     <string name="barcode_type">Uri ng Barcode</string>
-    <string name="enforce_bw">Ipatupad ang B/W</string>
-    <string name="enforce_bw_sub">Ang Larawan ng Barcode ay magiging ganap na itim at puti at hindi makulayan ng tema ng app</string>
     <string name="barcodes_sub">I-scan ang anumang Barcode (QR, EAN, AZTEC, …) at kunin ang nilalaman nito o i-paste ang iyong teksto upang makabuo ng bago</string>
     <string name="no_barcode_found">Walang Nakitang Barcode</string>
     <string name="generated_barcode_will_be_here">Naririto ang Binuo na Barcode</string>
@@ -1724,8 +1674,6 @@
     <string name="target_lens_profile">Target na file ng profile ng lens sa JSON format</string>
     <string name="download_ready_lens_profiles">Mag-download ng mga ready lens profile</string>
     <string name="part_percents">Mga porsyento ng bahagi</string>
-    <string name="export_as_json">I-export bilang JSON</string>
-    <string name="export_as_json_sub">Kopyahin ang string na may data ng palette bilang representasyon ng json</string>
     <string name="seam_carving">Pag-ukit ng tahi</string>
     <string name="home_screen">Home Screen</string>
     <string name="lock_screen">Lock Screen</string>
@@ -1746,7 +1694,6 @@
     <string name="processing_screenshot">Pinoproseso ang screenshot</string>
     <string name="screenshot_not_captured_try_again">Hindi nakuha ang screenshot, subukang muli</string>
     <string name="skipped_saving">Nilaktawan ang pag-save</string>
-    <string name="skipped_saving_multiple">Nilaktawan ang %1$s file</string>
     <string name="allow_skip_if_larger">Payagan ang Laktawan Kung Mas Malaki</string>
     <string name="allow_skip_if_larger_sub">Ang ilang mga tool ay papayagan na laktawan ang pag-save ng mga imahe kung ang resultang laki ng file ay mas malaki kaysa sa orihinal</string>
     <string name="qr_type_calendar_event">Kaganapan sa Kalendaryo</string>
@@ -1798,7 +1745,6 @@
     <string name="add_address">Magdagdag ng address</string>
     <string name="website">Website</string>
     <string name="add_website">Magdagdag ng website</string>
-    <string name="formatted_name">Naka-format na pangalan</string>
     <string name="qr_code_top_image">Ang larawang ito ay gagamitin upang ilagay sa itaas ng barcode</string>
     <string name="code_customization">Pag-customize ng code</string>
     <string name="qr_logo_image">Gagamitin ang larawang ito bilang logo sa gitna ng QR code</string>
@@ -1806,8 +1752,6 @@
     <string name="logo_padding">Logo padding</string>
     <string name="logo_size">Laki ng logo</string>
     <string name="logo_corners">Mga sulok ng logo</string>
-    <string name="fourth_eye">Pang-apat na mata</string>
-    <string name="fourth_eye_description">Nagdaragdag ng simetrya ng mata sa qr code sa pamamagitan ng pagdaragdag ng pang-apat na mata sa dulong sulok sa ibaba</string>
     <string name="pixel_shape">Hugis ng pixel</string>
     <string name="frame_shape">Hugis ng frame</string>
     <string name="ball_shape">Hugis ng bola</string>
@@ -1818,7 +1762,6 @@
     <string name="hyper_os_sub">Tulad ng estilo ng Xiaomi HyperOS</string>
     <string name="mask_pattern">Pattern ng maskara</string>
     <string name="code_may_be_not_scannable">Maaaring hindi ma-scan ang code na ito, baguhin ang mga param ng hitsura upang gawin itong nababasa sa lahat ng device</string>
-    <string name="not_scannable">Hindi na-scan</string>
     <string name="launcher_mode_sub">Ang mga tool ay magmumukhang home screen app launcher upang maging mas compact</string>
     <string name="launcher_mode">Launcher Mode</string>
     <string name="flood_fill_sub">Pinuno ang isang lugar na may napiling brush at istilo</string>
@@ -1895,22 +1838,14 @@
     <string name="model_scunet_gray_15_fp16">Pangkalahatang ingay, grayscale na mga larawan</string>
     <string name="model_scunet_gray_25_fp16">Pangkalahatang ingay, grayscale na mga imahe, mas malakas</string>
     <string name="model_scunet_gray_50_fp16">Pangkalahatang ingay, grayscale na mga imahe, pinakamalakas</string>
-    <string name="model_jpeg_destroyer">Pangkalahatang compression</string>
-    <string name="model_jaywreck">Pangkalahatang compression</string>
-    <string name="model_h264">Texturization, h264 compression</string>
-    <string name="model_vhs">VHS compression</string>
     <string name="model_cinepak">Hindi karaniwang compression (cinepak, msvideo1, roq)</string>
     <string name="model_debink_v4">Bink compression, mas mahusay sa geometry</string>
     <string name="model_debink_v5">Bink compression, mas malakas</string>
     <string name="model_debink_v6">Bink compression, malambot, pinapanatili ang detalye</string>
     <string name="model_antialias">Inaalis ang epekto ng hagdan-hakbang, pagpapakinis</string>
-    <string name="model_kdm_scans">Scanned art/drawings, mild compression, moire</string>
-    <string name="model_bandage">Banding ng kulay</string>
-    <string name="model_halftone">Mabagal, inaalis ang mga halftone</string>
     <string name="model_colorizer">Pangkalahatang colorizer para sa grayscale/bw na mga imahe, para sa mas magandang resulta gumamit ng DDColor</string>
     <string name="model_deedge">Pag-alis ng gilid</string>
     <string name="model_desharpen">Nag-aalis ng labis na pagpapatalas</string>
-    <string name="model_dither">Mabagal, nalilito</string>
     <string name="model_gainres">Anti-aliasing, pangkalahatang artifact, CGI</string>
     <string name="model_kdm003_scans">Pinoproseso ng KDM003</string>
     <string name="model_nmkd_jaywreck3_lite">Magaan na modelo ng pagpapahusay ng imahe</string>
@@ -1922,7 +1857,6 @@
     <string name="model_jpeg_destroyer_v2">JPEG artifact removal V2</string>
     <string name="model_nmkd_h264_texturize">H.264 pagpapahusay ng texture</string>
     <string name="model_vhs_sharpen">VHS hasa at pagpapahusay</string>
-    <string name="merging">Pinagsasama</string>
     <string name="chunk_size">Laki ng Tipak</string>
     <string name="overlap_size">Laki ng Overlap</string>
     <string name="note_chunk_info">Ang mga larawang higit sa %1$s px ay hihiwain at ipoproseso sa mga tipak, magkakapatong-patong ang mga ito upang maiwasan ang mga nakikitang tahi.</string>
@@ -1962,7 +1896,6 @@
     <string name="model_spongecolor_lite">Simple at mabilis na colorization, cartoons, hindi perpekto</string>
     <string name="model_deblr">Bahagyang binabawasan ang blur ng imahe, pinapabuti ang sharpness nang hindi nagpapakilala ng mga artifact.</string>
     <string name="processing_channel">Mahabang tumatakbong operasyon</string>
-    <string name="processing_image">Pinoproseso ang imahe</string>
     <string name="processing">Pinoproseso</string>
     <string name="model_artifacts_jpg_0_20">Nag-aalis ng mabibigat na JPEG compression artifact sa napakababang kalidad ng mga larawan (0–20%).</string>
     <string name="model_artifacts_jpg_20_40">Binabawasan ang malalakas na JPEG artifact sa mataas na naka-compress na mga larawan (20–40%).</string>
@@ -1970,7 +1903,6 @@
     <string name="model_artifacts_jpg_60_80">Pinipino ang mga magaan na JPEG artifact sa medyo mataas na kalidad na mga larawan (60–80%).</string>
     <string name="model_artifacts_jpg_80_100">Bahagyang binabawasan ang mga menor de edad na JPEG artifact sa halos walang pagkawala na mga larawan (80–100%).</string>
     <string name="model_redetail_v2">Pinapahusay ang mga pinong detalye at texture, pinapabuti ang nakikitang sharpness nang walang mabibigat na artifact.</string>
-    <string name="processing_finished">Tapos na ang pagproseso</string>
     <string name="processing_failed">Nabigo ang pagproseso</string>
     <string name="model_itf_skin_diffdetail_lite">Pinapaganda ang mga texture at detalye ng balat habang pinapanatili ang natural na hitsura, na na-optimize para sa bilis.</string>
     <string name="model_sbdv_dejpeg">Inaalis ang mga artifact ng compression ng JPEG at ibinabalik ang kalidad ng imahe para sa mga naka-compress na larawan.</string>
@@ -2003,7 +1935,6 @@
     </plurals>
     <string name="current_model_not_chunkable">Hindi sinusuportahan ng kasalukuyang modelo ang chunking, ipoproseso ang imahe sa mga orihinal na dimensyon, maaari itong magdulot ng mataas na pagkonsumo ng memorya at mga isyu sa mga low-end na device</string>
     <string name="chunking_disabled">Hindi pinagana ang pag-chun, ipoproseso ang larawan sa mga orihinal na dimensyon, maaari itong magdulot ng mataas na pagkonsumo ng memorya at mga isyu sa mga low-end na device ngunit maaaring magbigay ng mas magandang resulta sa hinuha</string>
-    <string name="chunking">Chunking</string>
     <string name="model_u2net">Modelo ng pagse-segment ng larawan na may mataas na katumpakan para sa pag-alis ng background</string>
     <string name="model_u2netp">Magaan na bersyon ng U2Net para sa mas mabilis na pag-alis ng background na may mas maliit na paggamit ng memory.</string>
     <string name="model_ddcolor">Ang buong modelo ng DDColor ay naghahatid ng mataas na kalidad na colorization para sa mga pangkalahatang larawan na may kaunting artifact. Pinakamahusay na pagpipilian ng lahat ng mga modelo ng colorization.</string>
@@ -2036,7 +1967,6 @@
     <string name="start_drop">Simulan ang Drop</string>
     <string name="end_drop">End Drop</string>
     <string name="downloading">Nagda-download</string>
-    <string name="smooth_shapes">Makinis na Hugis</string>
     <string name="smooth_shapes_sub">Gumamit ng mga superellipse sa halip na mga karaniwang bilugan na parihaba para sa mas makinis, mas natural na mga hugis</string>
     <string name="shape_type">Uri ng Hugis</string>
     <string name="cut">Putulin</string>
@@ -2154,7 +2084,6 @@
     <string name="cant_remove_all">Hindi maalis ang lahat ng pahina</string>
     <string name="remove_pages_pdf">Alisin ang mga pahinang PDF</string>
     <string name="remove_pages_pdf_sub">Alisin ang mga partikular na pahina mula sa dokumentong PDF</string>
-    <string name="tap_to_remove">I-tap ang Upang Alisin</string>
     <string name="manually">Manu-mano</string>
     <string name="crop_pdf">I-crop ang PDF</string>
     <string name="crop_pdf_sub">I-crop ang mga pahina ng dokumento sa anumang mga hangganan</string>
@@ -2223,7 +2152,6 @@
     <string name="annotation_markup">Markup</string>
     <string name="annotation_unknown">Hindi alam</string>
     <string name="annotations">Mga anotasyon</string>
-    <string name="ungroup">Alisin sa pangkat</string>
     <string name="add_shadow_sub">Magdagdag ng blur shadow sa likod ng layer na may nako-configure na kulay at mga offset</string>
     <string name="distortion_filter">Pagbaluktot ng Kamalayan sa Nilalaman</string>
     <string name="oom_description">Walang sapat na memorya upang makumpleto ang pagkilos na ito. Pakisubukang gumamit ng mas maliit na larawan, isara ang iba pang app, o i-restart ang app.</string>
@@ -2337,24 +2265,19 @@
     <string name="paddle_ocr_model_tamil">Tamil</string>
     <string name="paddle_ocr_model_telugu">Telugu</string>
     <string name="shader">Shader</string>
-    <string name="shader_preset">Preset ng shader</string>
     <string name="no_shader_selected">Walang napiling shader</string>
     <string name="shader_studio">Shader Studio</string>
     <string name="shader_studio_sub">Gumawa, mag-edit, mag-validate, mag-import, at mag-export ng mga custom na fragment shader</string>
     <string name="saved_shaders">Naka-save na mga shader</string>
     <string name="shader_library_sub">Buksan ang mga naka-save na shader, i-duplicate, i-export, ibahagi, o tanggalin</string>
-    <string name="new_shader">Bagong shader</string>
     <string name="shader_file">Shader file</string>
-    <string name="itshader_json">.itshader JSON</string>
     <string name="shader_params_count">%1$d params</string>
-    <string name="shader_source">Pinagmulan ng shader</string>
     <string name="shader_main_body_info">Isulat lamang ang katawan ng void main(). Gamitin ang textureCoordinate para sa UV coordinates at inputImageTexture bilang source sampler.</string>
     <string name="shader_helper_code">Mga pag-andar</string>
     <string name="shader_helper_code_info">Ang mga opsyonal na function ng helper, constants, at structs ay ipinasok bago ang void main(). Ang mga uniporme ay nabuo mula sa params.</string>
     <string name="shader_no_parameters">Magdagdag ng mga uniporme dito kapag kailangan ng shader ng mga nae-edit na halaga.</string>
     <string name="reset_shader">I-reset ang shader</string>
     <string name="reset_shader_sub">Iki-clear ang kasalukuyang shader draft</string>
-    <string name="invalid_shader">Di-wastong shader</string>
     <string name="shader_error_unsupported_version">Hindi sinusuportahang bersyon ng shader %1$d. Sinusuportahang bersyon: %2$d.</string>
     <string name="shader_error_blank_name">Hindi dapat blangko ang pangalan ng shader.</string>
     <string name="shader_error_blank_source">Hindi dapat blangko ang pinagmulan ng shader.</string>
@@ -2404,7 +2327,6 @@
     <string name="always_clear_exif">Laging malinaw ang EXIF</string>
     <string name="always_clear_exif_sub">Alisin ang data ng EXIF na larawan sa pag-save, kahit na humiling ang isang tool na panatilihin ang metadata</string>
     <string name="help_tips">Tulong at Mga Tip</string>
-    <string name="tutorials_count">%1$d mga tutorial</string>
     <string name="open_tool">Buksan ang tool</string>
     <string name="help_tips_settings_sub">Matutunan ang mga pangunahing tool, mga opsyon sa pag-export, mga daloy ng PDF, mga utility ng kulay, at mga pag-aayos para sa mga karaniwang problema</string>
     <string name="help_category_getting_started">Pagsisimula</string>
@@ -2876,9 +2798,6 @@
     <string name="help_tip_tool_arrangement_title">Ayusin ang mga gamit</string>
     <string name="help_tip_tool_arrangement_subtitle">Magpangkat, mag-order, maghanap, at mag-pin ng mga tool para tumugma ang pangunahing screen sa iyong tunay na daloy ng trabaho</string>
     <string name="help_tip_tool_arrangement_page_title">Gawing mas mabilis ang pangunahing screen</string>
-    <string name="help_tip_tool_arrangement_description">Ang mga setting ng pag-aayos ng tool ay nagkakahalaga ng pag-tune kapag nalaman mo kung aling mga tool ang pinakamadalas mong ginagamit. Ang pagpapangkat ay nakakatulong sa paggalugad, nakakatulong ang custom na pagkakasunud-sunod sa memorya ng kalamnan, at ang mga paborito ay panatilihing naaabot ang mga pang-araw-araw na tool kahit na ang buong listahan ay nagiging malaki.</string>
-    <string name="help_tip_tool_arrangement_step_1">Gumamit ng grouped mode habang pinag-aaralan ang app o kapag mas gusto mo ang mga tool na nakaayos ayon sa uri ng gawain.</string>
-    <string name="help_tip_tool_arrangement_step_2">Lumipat sa custom na order kapag alam mo na ang iyong mga madalas na tool at gusto mo ng mas kaunting mga scroll.</string>
     <string name="help_tip_tool_arrangement_step_3">Gamitin ang mga setting ng paghahanap at mga paborito nang magkasama para sa mga bihirang tool na naaalala mo sa pangalan ngunit ayaw mong makita sa lahat ng oras.</string>
     <string name="help_tip_large_files_title">Pangasiwaan ang malalaking file</string>
     <string name="help_tip_large_files_subtitle">Iwasan ang mabagal na pag-export, presyon ng memorya, at hindi inaasahang malaking output</string>
@@ -3217,7 +3136,6 @@
     <string name="help_tip_wallpaper_export_step_3">Kung ang isang wallpaper ay nawawala o ang tampok ay hindi magagamit, ito ay karaniwang isang sistema, pahintulot, o build-variant na limitasyon sa halip na isang setting ng pag-edit.</string>
     <string name="shape_by_interaction_throttle">Corners Animation Throttle</string>
     <string name="copy_color_as">Kopyahin ang kulay bilang</string>
-    <string name="hex_and_name">HEX + pangalan</string>
     <string name="model_modnet">Portrait matting model para sa mabilis na mga cutout ng tao na may mas malambot na buhok at paghawak sa gilid.</string>
     <string name="model_zero_dcepp">Mabilis na low-light enhancement gamit ang Zero-DCE++ curve estimation.</string>
     <string name="model_restormer_deraining">Modelo ng pagpapanumbalik ng imahe ng restormer para sa pagbabawas ng mga bahid ng ulan at mga artifact sa wet-weather.</string>
@@ -3380,14 +3298,12 @@
     <string name="time">Oras</string>
     <string name="shine">Shine</string>
     <string name="dispersion">Pagpapakalat</string>
-    <string name="samples">Mga sample</string>
     <string name="angle_coefficient">Koepisyent ng anggulo</string>
     <string name="gradient_coefficient">Koepisyent ng gradient</string>
     <string name="grid_type">Uri ng grid</string>
     <string name="distance_power">Kapangyarihan ng distansya</string>
     <string name="scale_y">Scale Y</string>
     <string name="fuzziness">Pagkalabo</string>
-    <string name="basis_type">Uri ng batayan</string>
     <string name="turbulence_factor">Salik ng kaguluhan</string>
     <string name="scaling">Pagsusukat</string>
     <string name="iterations">Mga pag-ulit</string>
@@ -3406,9 +3322,6 @@
     <string name="grid_hexagonal">Heksagonal</string>
     <string name="grid_octagonal">May walong sulok</string>
     <string name="grid_triangular">tatsulok</string>
-    <string name="fbm_ridged">Ridged</string>
-    <string name="fbm_vl_noise">Ingay ng VL</string>
-    <string name="fbm_sc_noise">SC Ingay</string>
     <string name="recent">Kamakailan</string>
     <string name="no_recent_filters">Wala pang kamakailang ginamit na mga filter</string>
     <string name="search_keywords_texture_generation">texture generator brushed metal caustics cellular checkerboard marble plasma quilt wood brick camouflage cell cloud crack fabric foliage honeycomb ice lava nebula paper kalawang buhangin usok bato terrain topograpiya tubig ripple</string>
@@ -3739,7 +3652,6 @@
     <string name="uuid_pattern_description">Bumubuo ng random na Universally Unique Identifier (UUID) para matiyak ang pagiging natatangi ng filename.</string>
     <string name="rename_cannot_undone">Ang pagpapalit ng pangalan ng mga file ay hindi maaaring i-undo. Tiyaking tama ang mga bagong pangalan bago magpatuloy.</string>
     <string name="confirm_rename_title">Kumpirmahin ang pagpapalit ng pangalan</string>
-    <string name="markup_layers_side_menu_settings">Mga setting ng side menu</string>
     <string name="markup_layers_side_menu_scale">Sukat ng menu</string>
     <string name="markup_layers_side_menu_alpha">Menu alpha</string>
     <string name="auto_white_balance">Auto White Balance</string>
@@ -3999,10 +3911,8 @@
     <string name="duplicate_keep_oldest">Pinakamatanda</string>
     <string name="duplicate_keep_first_selected">Unang napili</string>
     <string name="keep">Panatilihin</string>
-    <string name="texture_category_nature">Kalikasan</string>
     <string name="texture_category_materials">Mga materyales</string>
     <string name="texture_category_space">kalawakan</string>
-    <string name="texture_category_patterns">Mga pattern</string>
     <string name="texture_category_abstract">Abstract</string>
     <string name="texture_category_ornaments">Mga palamuti</string>
     <string name="texture_category_botany">Botanika</string>
@@ -4053,7 +3963,6 @@
     <string name="storage_is_read_only">Read-only ang lokasyon ng storage na ito. Pumili ng ibang lokasyon at subukang muli</string>
     <string name="file_is_too_large">Masyadong malaki ang file para sa lokasyon o pagpapatakbo ng storage na ito</string>
     <string name="file_io_error">Hindi mabasa o maisulat ang file. Ikonekta muli ang storage at subukang muli</string>
-    <string name="results_preview">Preview ng mga Resulta</string>
     <string name="raw_development">RAW na pag-unlad</string>
     <string name="raw_output_color_space">Puwang ng kulay ng output</string>
     <string name="raw_highlight_recovery">I-highlight ang pagbawi</string>
@@ -4610,7 +4519,6 @@
     <string name="model_aesfa_style_transfer">Isang aesthetic feature-aware style transfer model na kumukuha ng mga lokal na brushstroke, texture, tono, at spatial na feature mula sa reference na larawan.</string>
     <string name="model_vgg19_optimization_style_transfer">Isang modelo ng paglipat ng istilo ng neural na nakabatay sa pag-optimize na gumagamit ng mga feature ng VGG19 at Gram matrice para muling likhain ang mga kulay, texture, at brushwork ng reference na imahe.</string>
     <string name="built_in_export_profiles">Mga built-in na profile</string>
-    <string name="custom_export_profiles">Mga custom na profile</string>
     <string name="export_profile_web_optimized">Na-optimize ang web</string>
     <string name="export_profile_web_thumbnail">thumbnail sa web</string>
     <string name="export_profile_instagram_square">Instagram square post</string>
@@ -4785,7 +4693,6 @@
     <string name="gmic_param_metal">Metal</string>
     <string name="gmic_param_minimum_brightness">Minimum na liwanag</string>
     <string name="gmic_param_minimum_red_blue_ratio_in_the_fringe">Minimum na pula:asul na ratio sa palawit</string>
-    <string name="gmic_param_mixer">Panghalo</string>
     <string name="gmic_param_mixer_mode">Mixer Mode</string>
     <string name="gmic_param_morph_radius">Morph Radius</string>
     <string name="gmic_param_noon_for_midnight">Tanghali para sa Hatinggabi</string>
@@ -5532,7 +5439,6 @@
     <string name="progressive_scaling">Progresibong Pagsusukat</string>
     <string name="procedural_dampening">Dampening</string>
     <string name="random_color_dispersion">Random na Pagpapakalat ng Kulay</string>
-    <string name="lama_model_link">I-download ang modelo ng LaMa</string>
     <string name="only_lama_litert_model">Tanging mga .tflite LaMa na modelo ang maaaring i-import</string>
     <string name="delete_lama_model_sub">Tanggalin ang modelo ng LaMa? Maaari mo itong i-download o i-import muli sa ibang pagkakataon</string>
     <string name="crop_preset_summary">Mga margin: kaliwa %1$d%%, itaas %2$d%%, kanan %3$d%%, ibaba %4$d%%</string>
@@ -5582,15 +5488,12 @@
     <string name="help_tip_gallery_search_step_2">Payagan ang access sa mga larawang gusto mong hanapin. Sa Android 14 at mas bago, maaari mong payagan ang access sa mga napiling larawan lang. Upang makahanap ng higit pang mga larawan, bigyan din ang app ng access sa mga ito.</string>
     <string name="help_tip_gallery_search_step_3">Ang unang setup ay nagda-download ng humigit-kumulang 227 MB ng mga file para sa pagkilala sa mga nilalaman ng larawan. Pagkatapos nito, gagana ang paghahanda at paghahanap sa iyong device nang walang internet. Ang iyong mga larawan at mga query sa paghahanap ay hindi ipinadala sa isang server.</string>
     <string name="help_tip_gallery_search_page_2_title">Maghanap ayon sa pangalan o paglalarawan</string>
-    <string name="help_tip_gallery_search_page_2_description">Palaging gumagana ang paghahanap ng pangalan ng file. Kapag naka-on ang Semantic photo search, maaari mo ring ilarawan kung ano ang gusto mong hanapin sa parehong field. Ang mga tugma ng pangalan ng file ay unang lumalabas, na sinusundan ng mga larawang pinakamahusay na tumutugma sa iyong paglalarawan. Isang beses lang lumalabas ang bawat larawan.</string>
     <string name="help_tip_gallery_search_page_2_step_1">Upang maghanap ng mga nilalaman ng larawan, gumamit ng maikli at partikular na paglalarawan, gaya ng \"isang pusa sa isang sofa\" o \"isang pulang kotse sa snow.\" Sinusuportahan ng semantic search ang higit sa 50 wika, kabilang ang English at Russian. Kung ang mga resulta ay hindi tulad ng iyong inaasahan, subukan ang iba\'t ibang mga salita.</string>
     <string name="help_tip_gallery_search_page_2_step_2">Binabalewala ng paghahanap ng pangalan ng file ang case at nakakahanap ng text saanman sa pangalan. Gamitin ang IMG* para sa mga pangalan na nagsisimula sa IMG, o *.jpg para sa mga pangalan na nagtatapos sa .jpg. Ang isang query na may asterisk sa simula o dulo ay naghahanap lamang ng mga pangalan ng file.</string>
     <string name="help_tip_gallery_search_page_2_step_3">Hanapin sa loob ng kasalukuyang album at napiling kategorya. Piliin ang Lahat sa row ng album para hanapin ang lahat ng available na larawan. Gumagana ang paghahanap ng pangalan ng file kahit na nagda-download ang mga file o inihahanda ang mga larawan. I-clear ang field ng paghahanap upang bumalik sa pagba-browse.</string>
     <string name="help_tip_gallery_search_page_3_title">Maghanda ng mga larawan para sa semantic search</string>
     <string name="help_tip_gallery_search_page_3_description">Sinusuri ng app ang mga nilalaman ng larawan at nagse-save ng data para sa semantic na paghahanap at mga awtomatikong kategorya sa iyong device. Ang isang malaking library ay maaaring tumagal ng oras upang maghanda. Nagiging available ang paghahanap ayon sa nilalaman habang inihahanda ang mga larawan; Ang paghahanap ng pangalan ng file ay gumagana sa buong lugar. Ang naka-save na data ay pinananatili sa pagitan ng mga paglulunsad ng app.</string>
-    <string name="help_tip_gallery_search_page_3_step_1">Buksan ang mga setting ng Paghahanap upang makita ang progreso ng paghahanda at ang bilang ng mga inihandang larawan. Habang nagda-download, pinapalitan ng tagapagpahiwatig ng pag-unlad ang switch; i-tap ito para kanselahin. Pinapanatili ang mga larawan at nakumpletong pag-download. I-on muli ang Semantic photo search para magpatuloy sa pag-setup.</string>
     <string name="help_tip_gallery_search_page_3_step_2">Habang naka-on ang paghahanap ng Semantic na larawan, awtomatikong inihahanda ang mga bago at binagong larawan sa background. Ang mga hindi nabagong larawan ay gumagamit ng naka-save na data sa paghahanap. Hindi mo kailangang simulan ang paghahanda nang manu-mano sa bawat oras.</string>
-    <string name="help_tip_gallery_search_page_3_step_3">Maaaring maantala ng Android ang paghahanda kapag mahina na ang baterya o storage. Kung may lumitaw na error, tingnan ang access sa larawan at libreng espasyo. Kailangan din ng koneksyon sa internet habang nagda-download ang mga file. Pagkatapos ay i-tap ang Subukang muli; ang data para sa mga nakahandang larawan ay iniingatan.</string>
     <string name="help_tip_gallery_search_page_4_title">Mag-browse ng mga awtomatikong kategorya</string>
     <string name="help_tip_gallery_search_page_4_description">Ang mga pangkat sa paghahanap ng semantic na larawan ay naghanda ng mga larawan ayon sa kanilang mga nilalaman sa 16 na built-in na kategorya: Mga Tao, Hayop, Kalikasan, Pagkain, Mga Dokumento, Mga Screenshot, Mga Sasakyan, Paglalakbay, Arkitektura, Sining, Palakasan, Mga Kaganapan, Gabi, Beach, Bundok, at Paglubog ng araw. Maaaring magkamali ang mga kategorya o makaligtaan ang ilang larawan.</string>
     <string name="help_tip_gallery_search_page_4_step_1">Lumilitaw ang mga kategorya sa ibaba ng mga album, sa tabi ng icon ng utak, at mananatiling nakikita habang naghahanap. Ang mga built-in na kategorya ay ipinapakita kapag mayroon silang mga tugma sa kasalukuyang album o napili. Ang iyong sariling mga kategorya ay nananatiling nakikita kahit na walang mga tugma. Ang bilang ay nagpapakita ng mga larawan sa kategorya at kasalukuyang album, anuman ang iyong query sa paghahanap.</string>
@@ -5688,9 +5591,7 @@
     <string name="gallery_search_download_hint">Ang paghahanap ng mga nilalaman ng larawan ay nangangailangan ng isang beses na pag-download na humigit-kumulang 227 MB.</string>
     <string name="gallery_search_description">Maghanap ng mga larawan ayon sa kung ano ang nasa mga ito at mag-browse ng mga awtomatikong kategorya. Palaging gumagana ang paghahanap ng pangalan ng file.</string>
     <string name="gallery_search_hint">Pangalan ng file o paglalarawan</string>
-    <string name="gallery_search_downloading">Nagda-download ng mga file para sa pagsusuri ng larawan…</string>
     <string name="gallery_search_indexing">Inihahanda ang mga larawan: %1$d ng %2$d</string>
-    <string name="gallery_search_indexed">Inihanda ang mga larawan: %1$d</string>
     <string name="gallery_search_searching">Naghahanap ng mga nilalaman ng larawan…</string>
     <string name="gallery_search_clear">Tanggalin ang data sa paghahanap</string>
     <string name="gallery_search_clear_description">I-off ang Semantic na paghahanap ng larawan at tanggalin ang mga na-download na file nito at naka-save na data sa paghahanap? Ang iyong mga larawan, kategorya, at mga setting ng threshold ay pananatilihin. Gagana pa rin ang paghahanap ng pangalan ng file.</string>
@@ -5725,7 +5626,6 @@
     <string name="gallery_people_threshold_description">Dagdagan ang halagang ito kung ang isang pangkat ay naglalaman ng iba\'t ibang tao. Ibaba ito kung ang isang tao ay nahahati sa ilang grupo. Nalalapat ang mga pagbabago kapag nag-save ka.</string>
     <string name="gallery_people_cover">Mga mukha sa grupo</string>
     <string name="gallery_people_cover_description">Mag-tap ng mukha para piliin ang takip. Ibukod ang mga mukha na pag-aari ng ibang tao; ang mga larawan ay iniingatan.</string>
-    <string name="gallery_people_exclude">Ibukod mula sa pangkat</string>
     <string name="gallery_people_merge">Pagsamahin</string>
     <string name="gallery_people_hide">Itago ang grupo</string>
     <string name="gallery_people_hide_description">Itago ang grupong ito mula sa pangunahing listahan. Ang mga larawan ay iniingatan.</string>
@@ -6142,7 +6042,6 @@
     <string name="assistant_model_not_installed">Hindi naka-install ang modelo</string>
     <string name="assistant_stop">Tumigil ka</string>
     <string name="assistant_regenerate">Magbagong-buhay</string>
-    <string name="assistant_cancelled">Kinansela</string>
     <string name="assistant_send">Ipadala</string>
     <string name="assistant_model_unavailable">Hindi available ang modelo sa device na ito</string>
     <string name="assistant_generation_error">Hindi makabuo ng sagot</string>
@@ -8174,10 +8073,6 @@
     <string name="assistant_gallery_no_search">Magsimula ng paghahanap ng larawan bago ito paliitin o humingi ng higit pang mga resulta.</string>
     <string name="assistant_gallery_parse_error">Mangyaring linawin kung anong mga larawan ang hahanapin: ilarawan ang nilalaman, pangalanan ang mga tao, petsa, album o isang filename. Maaari din akong tumulong sa mga tool at setting ng ImageToolbox.</string>
     <string name="assistant_gallery_open">Buksan ang gallery</string>
-    <string name="assistant_gallery_invalid_date">Mangyaring linawin ang petsa o hanay, halimbawa \"Hulyo 2026\" o \"2026-07-01 hanggang 2026-07-31\". Suriin kung ang mga petsa ay umiiral at ang hanay ay nagtatapos pagkatapos ito magsimula.</string>
-    <string name="assistant_gallery_missing_literal">Tumukoy ng album o filename pagkatapos ng pangalan ng filter. Maglagay ng mga pangalan na naglalaman ng mga puwang sa mga panipi.</string>
-    <string name="assistant_gallery_unsupported_condition">Sinusuportahan ng paghahanap na ito ang nakikitang nilalaman, pinangalanang mga tao, mga petsa, isang album at isang filename. Hindi pa sinusuportahan ang mga pagbubukod, eksaktong teksto o pagtutugma ng GPS, maraming format ng file at isang hiniling na bilang ng resulta. Mangyaring ayusin ang mga kundisyong ito.</string>
-    <string name="assistant_gallery_ambiguous_name">Ilang pinangalanang tao ang tumutugma sa salitang ito. Mangyaring gamitin ang buong pangalan na ipinapakita sa gallery.</string>
     <string name="assistant_gallery_closest">Walang eksaktong tugma. Narito ang pinakamalapit na magagamit na mga larawan; ang iyong mga tao, petsa, album at mga filter ng filename ay inilalapat pa rin.</string>
     <string name="short_side">Maikling Gilid</string>
     <string name="long_side">Mahabang Gilid</string>
@@ -9958,7 +9853,6 @@
     <string name="texture_quarter_turns">Pagliko ng quarter</string>
     <string name="replace_exif">Palitan ang EXIF</string>
     <string name="exif_camera_profile">Profile ng camera</string>
-    <string name="exif_profile_smartphone">Smartphone</string>
     <string name="exif_profile_dslr">DSLR</string>
     <string name="exif_profile_mirrorless">Mirrorless</string>
     <string name="exif_profile_compact">Compact na camera</string>
@@ -10083,7 +9977,6 @@
     <string name="copy_palette_hex_sub">Kopyahin ang lahat ng kulay sa clipboard, isang HEX code bawat linya</string>
     <string name="select_text">Pumili ng text</string>
     <string name="select_text_sub">Direktang kopyahin ang teksto mula sa larawan</string>
-    <string name="markup_reset_text_box">I-reset ang laki ng text box</string>
     <string name="default_paint_alpha">Default na Paint Alpha</string>
     <string name="text_spacing">Text spacing</string>
     <string name="line_spacing">Line spacing</string>
@@ -10720,8 +10613,6 @@
     <string name="video_filter_field">Field na pananatilihin</string>
     <string name="video_filter_top_field">Itaas</string>
     <string name="video_filter_bottom_field">Ibaba</string>
-    <string name="video_filter_focus">Bahaging nakatutok</string>
-    <string name="video_filter_fps">Mga frame sa bawat segundo</string>
     <string name="video_filter_selection">Ilapat sa napiling bahagi</string>
     <string name="video_filter_edit_interval">I-drag ang mga handle sa timeline</string>
     <string name="video_filter_teal_orange">Teal at orange</string>
@@ -10742,7 +10633,6 @@
     <string name="video_filter_help_motion_difference">Nagpapakita ng mga pagbabago sa pagitan ng mga katabing frame. Ang mga nakatigil na lugar ay nagiging itim.</string>
     <string name="video_filter_help_strobe">Pinananatili ang mga frame sa napiling bilis nang hindi binabago ang haba ng video o audio.</string>
     <string name="video_filter_help_scanlines">Nagdaragdag ng mga gumagalaw na pahalang na linya tulad ng CRT screen. Ayusin ang spacing at intensity.</string>
-    <string name="video_filter_help_cube_lut">Pumili ng .cube file o naka-install na LUT. Ayusin ang lakas para kontrolin kung gaano kalaki ang pagbabago sa kulay ng video.</string>
     <string name="video_silence_none">Walang nakitang bahaging walang tunog sa mga setting na ito</string>
     <string name="video_silence_all">Mas mababa sa threshold ang volume ng buong track. Ibaba ang threshold para may matirang audio.</string>
     <string name="video_silence_result">Tagal ng aalisin: %1$s\nHaba ng video pagkatapos i-trim: %2$s</string>

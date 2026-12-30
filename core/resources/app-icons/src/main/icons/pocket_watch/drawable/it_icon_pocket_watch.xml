@@ -24,7 +24,7 @@
         android:fillColor="@color/it_pocket_watch_background" />
     <path
         android:pathData="M54 15A39 39 0 1 0 54 93A39 39 0 1 0 54 15ZM54 21A33 33 0 1 1 54 87A33 33 0 1 1 54 21Z"
-        android:fillColor="@color/it_pocket_watch_gradient_2" />
+        android:fillColor="@color/it_bright_gold_gradient" />
     <path
         android:pathData="M21 54a33 33 0 1 1 66 0a33 33 0 1 1 -66 0Z"
         android:fillColor="#193D45" />

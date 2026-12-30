@@ -196,6 +196,14 @@ androidComponents {
 
     onVariants(selector().withBuildType("release")) { variant ->
         variant.packaging.jniLibs.keepDebugSymbols.set(emptySet())
+        // R8 removes the phonetic encoders and certificate path reviewers, but leaves their data.
+        variant.packaging.resources.excludes.addAll(
+            "org/apache/commons/codec/language/bm/*.txt",
+            "org/apache/commons/codec/language/dmrules.txt",
+            "org/bouncycastle/pkix/CertPathReviewerMessages*.properties",
+            "org/bouncycastle/x509/CertPathReviewerMessages*.properties"
+        )
+
         val buildToolsVersion = android.buildToolsVersion
         val executable = if (System.getProperty("os.name").startsWith("Windows")) {
             "zipalign.exe"

@@ -20,7 +20,6 @@
     <string name="width">Amplada %1$s</string>
     <string name="height">Alçada %1$s</string>
     <string name="quality">Qualitat</string>
-    <string name="extension">Extensió</string>
     <string name="resize_type">Tipus de redimensionat</string>
     <string name="explicit">Explícit</string>
     <string name="pick_image_alt">Trieu una imatge</string>
@@ -33,7 +32,6 @@
     <string name="reset">Restableix</string>
     <string name="restart_app">Reinicia l\'aplicació</string>
     <string name="copied">S\'ha copiat al porta-retalls</string>
-    <string name="exception">Excepció</string>
     <string name="edit_exif">Edita l\'EXIF</string>
     <string name="something_went_wrong">Alguna cosa ha anat malament</string>
     <string name="ok" tools:ignore="ButtonCase,Typos">D\'acord</string>
@@ -112,18 +110,15 @@
     <string name="photo_picker_sub">El selector de fotos modern d\'Android que apareix a la part inferior de la pantalla, pot funcionar només en Android 12 o superior. Té problemes en rebre les metadades EXIF</string>
     <string name="gallery_picker_sub">Selector simple d\'imatges de galeria. Només funcionarà si teniu una aplicació que proporciona la selecció de fotos</string>
     <string name="file_explorer_picker_sub">Utilitza GetContent per triar una imatge. Funciona a tot arreu, però se sap que té problemes per rebre imatges seleccionades en alguns dispositius.</string>
-    <string name="options_arrangement">Arranjament de les opcions</string>
     <string name="add_original_filename">Afegeix el nom del fitxer original</string>
     <string name="order">Ordre</string>
     <string name="emojis_count">Nombre d\'emojis</string>
     <string name="replace_sequence_number">Reemplaça el nombre de seqüència</string>
-    <string name="filename_not_work_with_photopicker">L\'addició del nom del fitxer original no funciona si s\'ha seleccionat la font d\'imatge del selector de fotos</string>
     <string name="load_image_from_net_sub">Carregueu qualsevol imatge des d\'Internet per a previsualitzar-la, ampliar-la, editar-la i desar-la.</string>
     <string name="image_link">Enllaç de la imatge</string>
     <string name="replace_sequence_number_sub">Si està habilitat, substituirà la marca horària estàndard al número de seqüència de la imatge si utilitzeu el processament per lots</string>
     <string name="load_image_from_net">Carrega la imatge des de la xarxa</string>
     <string name="no_image">Sense imatge</string>
-    <string name="content_scale">Escala del contingut</string>
     <string name="hue">To</string>
     <string name="alpha">Alfa</string>
     <string name="exposure">Exposició</string>
@@ -194,7 +189,6 @@
     <string name="sphere_refraction">Refracció de l\'esfera</string>
     <string name="opacity">Opacitat</string>
     <string name="glass_sphere_refraction">Refracció de l\'esfera de vidre</string>
-    <string name="color_matrix">Matriu de color</string>
     <string name="limits_resize">Límits del redimensionat</string>
     <string name="threshold">Llindar</string>
     <string name="smooth_toon">Toon suau</string>
@@ -278,13 +272,10 @@
     <string name="surface">Superfície</string>
     <string name="grant">Atorga</string>
     <string name="permission_sub">L\'aplicació necessita accés al vostre emmagatzematge per tal que es pugui desar imatges. Si us plau, concediu el permís en el quadre de diàleg que s\'obrirà ara.</string>
-    <string name="sequence_num">númSeqüència</string>
-    <string name="original_filename">nomFitxerOriginal</string>
     <string name="explicit_description">Força cada imatge pels paràmetres d\'amplada i alçada - pot canviar la relació d\'aspecte</string>
     <string name="contrast">Contrast</string>
     <string name="tint">Tint</string>
     <string name="loading">S\'està carregant…</string>
-    <string name="image_too_large_preview">La imatge és massa grossa per a previsualitzar-la, però es provarà de desar igualment</string>
     <string name="secondary_customization">Personalització secundària</string>
     <string name="screenshot">Captura de pantalla</string>
     <string name="fallback_option">Opció de reserva</string>
@@ -297,8 +288,6 @@
     <string name="wait">Espera</string>
     <string name="saving_almost_complete">S\'ha desat gairebé completament. Si ho cancel·leu ara, caldrà tornar-ho a desar.</string>
     <string name="updates">Actualitzacions</string>
-    <string name="draw_arrows">Dibuixa fletxes</string>
-    <string name="draw_arrows_sub">Si està activat, el camí de dibuix es representarà com a fletxa apuntant</string>
     <string name="images_order">Ordre d\'imatges</string>
     <string name="enhanced_circle_pixelation">Pixelació del cercle millorada</string>
     <string name="check_for_updates">Buscar actualitzacions</string>
@@ -314,7 +303,6 @@
     <string name="fabs_shadow">FABs</string>
     <string name="app_bars_shadow">Barres d\'aplicacions</string>
     <string name="app_bars_shadow_sub">Habilita el dibuix d\'ombres darrere de les barres d\'aplicacions</string>
-    <string name="value_in_range">Valor en l\'interval %1$s - %2$s</string>
     <string name="auto_rotate_limits">Rotació automàtica</string>
     <string name="double_line_arrow">Fletxa de doble línia</string>
     <string name="double_arrow">Doble fletxa</string>
@@ -335,11 +323,9 @@
     <string name="repeat_watermark">Repetiu la marca d\'aigua</string>
     <string name="offset_x">Desplaçament X</string>
     <string name="gif_type_to_image">GIF a imatges</string>
-    <string name="use_lasso_sub">Utilitza Lasso com en el mode de dibuix per esborrar</string>
     <string name="preview_closing">Si deixeu la vista prèvia ara, haureu d\'afegir les imatges de nou</string>
     <string name="stucki_dithering">Stucki Dithering</string>
     <string name="burkes_dithering">Burkes Dithering</string>
-    <string name="b_spline">B Spline</string>
     <string name="glitch">Glitch</string>
     <string name="enhanced_glitch">Glitch millorat</string>
     <string name="aces_filmic_tone_mapping">ACES Filmic Tone Mapping</string>
@@ -367,9 +353,7 @@
     <string name="auto_cache_clearing">Esborrada automàtica de la memòria cau</string>
     <string name="create">Crear</string>
     <string name="tools">Eines</string>
-    <string name="group_options_by_type">Agrupa les opcions per tipus</string>
     <string name="edit_screenshot">Edita la captura de pantalla</string>
-    <string name="group_options_by_type_sub">Agrupa les opcions de la pantalla principal pel seu tipus en lloc d\'una disposició de llista personalitzada</string>
     <string name="cannot_change_arrangement_while_options_grouping_enabled">No es pot canviar la disposició mentre l\'agrupació d\'opcions està activada</string>
     <string name="skip">Omet</string>
     <string name="copy">Copia</string>
@@ -422,7 +406,6 @@
     <string name="pipette">Pipeta</string>
     <string name="draw_mode">Mode dibuix</string>
     <string name="create_issue">Crea un problema</string>
-    <string name="something_went_wrong_emphasis">Vaja… S\'ha produït un error. Podeu escriure\'m mitjançant les opcions següents i intentaré trobar una solució</string>
     <string name="resize_and_convert">Canviar la mida i convertir</string>
     <string name="resize_and_convert_sub">Canvia la mida de les imatges donades o converteix-les a altres formats. Les metadades EXIF també es poden editar aquí si trieu una sola imatge.</string>
     <string name="max_colors_count">Recompte màxim de colors</string>
@@ -438,7 +421,6 @@
     <string name="pick_at_least_two_images">Trieu almenys 2 imatges</string>
     <string name="image_stitching_sub">Combina les imatges donades per obtenir-ne una de gran</string>
     <string name="output_image_scale">Escala d\'imatge de sortida</string>
-    <string name="image_orientation">Orientació de la imatge</string>
     <string name="horizontal">Horitzontal</string>
     <string name="vertical">Vertical</string>
     <string name="scale_small_images_to_large">Escala imatges petites a grans</string>
@@ -575,7 +557,6 @@
     <string name="hermite_sub">Tècnica d\'interpolació matemàtica que utilitza els valors i les derivades als extrems d\'un segment de corba per generar una corba suau i contínua</string>
     <string name="lanczos_sub">Mètode de mostreig que manté una interpolació d\'alta qualitat aplicant una funció de sincronització ponderada als valors de píxels</string>
     <string name="mitchell_sub">Mètode de remostreig que utilitza un filtre de convolució amb paràmetres ajustables per aconseguir un equilibri entre la nitidesa i l\'antialiàsing a la imatge escalada</string>
-    <string name="spline_sub">Utilitza funcions polinomials definides per trossos per interpolar i aproximar suaument una corba o una representació de forma flexible i contínua.</string>
     <string name="only_clip">Només Clip</string>
     <string name="only_clip_sub">No es realitzarà l\'emmagatzematge i només s\'intentarà posar la imatge al porta-retalls</string>
     <string name="restore_background_sub">El pinzell restaurarà el fons en lloc d\'esborrar-lo</string>
@@ -589,10 +570,8 @@
     <string name="best">El millor</string>
     <string name="no_data">No hi ha dades</string>
     <string name="download_description">Per al bon funcionament de Tesseract OCR, les dades d\'entrenament addicionals (%1$s) s\'han de baixar al vostre dispositiu. \nVoleu baixar %2$s dades?</string>
-    <string name="no_connection">No hi ha connexió, comproveu-ho i torneu-ho a provar per descarregar models de tren</string>
     <string name="available_languages">Idiomes disponibles</string>
     <string name="segmentation_mode">Mode de segmentació</string>
-    <string name="use_pixel_switch">Utilitza Pixel Switch</string>
     <string name="use_pixel_switch_sub">S\'utilitzarà un commutador semblant a un píxel en lloc del material de Google que has basat</string>
     <string name="saved_to_original">Fitxer sobreescrit amb el nom %1$s a la destinació original</string>
     <string name="magnifier">Lupa</string>
@@ -660,9 +639,7 @@
     <string name="use_size_of_first_frame_sub">Substituïu la mida especificada per les dimensions del primer marc</string>
     <string name="repeat_count">Repetiu el recompte</string>
     <string name="frame_delay">Retard de fotograma</string>
-    <string name="millis">milis</string>
     <string name="fps">FPS</string>
-    <string name="use_lasso">Utilitzeu Lasso</string>
     <string name="original_image_preview_alpha">Vista prèvia de la imatge original Alpha</string>
     <string name="confetti">Confeti</string>
     <string name="confetti_sub">Es mostrarà confeti en desar, compartir i altres accions principals</string>
@@ -689,7 +666,6 @@
     <string name="sigma">Sigma</string>
     <string name="spatial_sigma">Sigma espacial</string>
     <string name="median_blur">Difuminat mitjà</string>
-    <string name="b_spline_sub">Utilitza funcions polinomials bicúbiques definides a trossos per interpolar i aproximar suaument una corba o una representació de forma flexible i contínua</string>
     <string name="native_stack_blur">Difuminat de pila natiu</string>
     <string name="tilt_shift">Canvi de inclinació</string>
     <string name="amount">Import</string>
@@ -810,13 +786,10 @@
     <string name="apng_type_to_apng">Imatges a APNG</string>
     <string name="select_apng_image_to_start">Trieu la imatge APNG per començar</string>
     <string name="motion_blur">Difuminat de moviment</string>
-    <string name="zip">Zip</string>
-    <string name="zip_sub">Creeu un fitxer Zip a partir de fitxers o imatges donats</string>
     <string name="drag_handle_width">Arrossegueu l\'amplada del mànec</string>
     <string name="fast_gaussian_blur_2d">Difuminat gaussià ràpid en 2D</string>
     <string name="fast_gaussian_blur_4d">Difuminat gaussià ràpid en 4D</string>
     <string name="fast_gaussian_blur_3d">Difuminat gaussià ràpid en 3D</string>
-    <string name="lanczos_bessel_sub">Mètode de remostreig que manté la interpolació d\'alta qualitat aplicant una funció de Bessel (jinc) als valors dels píxels</string>
     <string name="confetti_type">Tipus de confeti</string>
     <string name="festive">Festiu</string>
     <string name="explode">Explotar</string>
@@ -833,7 +806,6 @@
     <string name="auto_paste_sub">Permet que l\'aplicació enganxi automàticament les dades del porta-retalls, de manera que apareixeran a la pantalla principal i les podreu processar</string>
     <string name="harmonization_color">Color d\'harmonització</string>
     <string name="harmonization_level">Nivell d\'harmonització</string>
-    <string name="lanczos_bessel">Lanczos Bessel</string>
     <string name="gif_type_to_jxl">GIF a JXL</string>
     <string name="gif_type_to_jxl_sub">Converteix imatges GIF en imatges animades JXL</string>
     <string name="apng_type_to_jxl">APNG a JXL</string>
@@ -852,8 +824,6 @@
     <string name="compression_type">Tipus de compressió</string>
     <string name="speed_sub">Controla la velocitat de descodificació de la imatge resultant, això hauria d\'ajudar a obrir la imatge resultant més ràpidament, el valor de %1$s significa la descodificació més lenta, mentre que %2$s - la més ràpida, aquesta configuració pot augmentar la mida de la imatge de sortida.</string>
     <string name="sorting">Classificació</string>
-    <string name="sort_by_date">Data</string>
-    <string name="sort_by_date_reversed">Data (invertida)</string>
     <string name="sort_by_name">Nom</string>
     <string name="sort_by_name_reversed">Nom (invertit)</string>
     <string name="channels_configuration">Configuració de canals</string>
@@ -903,8 +873,6 @@
     <string name="legacy">Llegat</string>
     <string name="lstm_network">Xarxa LSTM</string>
     <string name="legacy_and_lstm">Llegat i LSTM</string>
-    <string name="convert">Converteix</string>
-    <string name="convert_sub">Converteix lots d\'imatges al format donat</string>
     <string name="add_new_folder">Afegeix una carpeta nova</string>
     <string name="tag_bits_per_sample">Bits per mostra</string>
     <string name="tag_compression">Compressió</string>
@@ -1072,7 +1040,6 @@
     <string name="draw_regular_star">Dibuixa una estrella regular</string>
     <string name="draw_regular_star_sub">Dibuixa una estrella que serà regular en lloc de lliure</string>
     <string name="antialias">Antiàlies</string>
-    <string name="antialias_sub">Habilita l\'antialiasing per evitar vores afilades</string>
     <string name="open_edit_instead_of_preview">Obriu Edita en lloc de previsualitzar</string>
     <string name="open_edit_instead_of_preview_sub">Quan seleccioneu la imatge per obrir (visualització prèvia) a ImageToolbox, s\'obrirà el full de selecció d\'edició en lloc de previsualitzar</string>
     <string name="document_scanner">Escàner de documents</string>
@@ -1087,7 +1054,6 @@
     <string name="enter_percentage">Introduïu un percentatge</string>
     <string name="allow_enter_by_text_field">Permet l\'entrada per camp de text</string>
     <string name="allow_enter_by_text_field_sub">Activa el camp de text darrere de la selecció de valors predefinits per introduir-los sobre la marxa</string>
-    <string name="scale_color_space">Escala l\'espai de color</string>
     <string name="linear">Lineal</string>
     <string name="equalize_histogram_pixelation">Igualar la pixelació de l\'histograma</string>
     <string name="grid_size_x">Mida de la quadrícula X</string>
@@ -1105,7 +1071,6 @@
     <string name="no_template_filters">No s\'han afegit filtres de plantilla</string>
     <string name="create_new">Crea nou</string>
     <string name="scanned_qr_code_isnt_filter_template">El codi QR escanejat no és una plantilla de filtre vàlida</string>
-    <string name="scan_qr_code">Escaneja el codi QR</string>
     <string name="opened_file_have_no_filter_template">El fitxer seleccionat no té dades de plantilla de filtre</string>
     <string name="create_template">Crea plantilla</string>
     <string name="template_name">Nom de la plantilla</string>
@@ -1120,7 +1085,6 @@
     <string name="added_filter_template">S\'ha afegit una plantilla de filtre amb el nom \"%1$s\" (%2$s)</string>
     <string name="filter_preview">Vista prèvia del filtre</string>
     <string name="qr_code">QR i codi de barres</string>
-    <string name="qr_code_sub">Escaneja el codi QR i obtén el seu contingut o enganxa la cadena per generar-ne una de nova</string>
     <string name="code_content">Contingut del codi</string>
     <string name="scan_qr_code_to_replace_content">Escaneja qualsevol codi de barres per substituir el contingut del camp o escriviu alguna cosa per generar un codi de barres nou amb el tipus seleccionat</string>
     <string name="qr_description">Descripció QR</string>
@@ -1255,7 +1219,6 @@
     <string name="fit_to_bounds">Ajust als límits</string>
     <string name="fit_to_bounds_sub">Combina el mode de canvi de mida retallat amb aquest paràmetre per aconseguir el comportament desitjat (retalla/ajust a la relació d\'aspecte)</string>
     <string name="languages_imported">Idiomes importats correctament</string>
-    <string name="backup_ocr_models">Còpia de seguretat dels models OCR</string>
     <string name="import_word">Importar</string>
     <string name="export">Exporta</string>
     <string name="position">Posició</string>
@@ -1275,7 +1238,6 @@
     <string name="hdr">HDR</string>
     <string name="gotham">Gotham</string>
     <string name="simple_sketch">Esbós simple</string>
-    <string name="soft_glow">Lluentor suau</string>
     <string name="color_poster">Cartell de colors</string>
     <string name="tri_tone">Tri Ton</string>
     <string name="third_color">Tercer color</string>
@@ -1382,7 +1344,6 @@
     <string name="noise_generation_sub">Genera diferents sorolls com Perlin o altres tipus</string>
     <string name="frequency">Freqüència</string>
     <string name="noise_type">Tipus de soroll</string>
-    <string name="rotation_type">Tipus de rotació</string>
     <string name="fractal_type">Tipus fractal</string>
     <string name="octaves">Octaves</string>
     <string name="lacunarity">Lacunaritat</string>
@@ -1466,8 +1427,6 @@
     <string name="grant_camera_permission_to_capture_image">Doneu permís a la càmera a la configuració per capturar la imatge</string>
     <string name="layout">Disseny</string>
     <string name="main_screen_title">Títol de la pantalla principal</string>
-    <string name="constant_rate_factor">Factor de taxa constant (CRF)</string>
-    <string name="crf_sub">Un valor de %1$s significa una compressió lenta, que resulta en una mida de fitxer relativament petita. %2$s significa una compressió més ràpida, donant lloc a un fitxer gran.</string>
     <string name="lut_library">Biblioteca Lut</string>
     <string name="lut_library_sub">Baixeu la col·lecció de LUT, que podeu aplicar després de descarregar</string>
     <string name="lut_library_update_sub">Actualitzeu la col·lecció de LUT (només es posaran a la cua les noves), que podeu aplicar després de descarregar</string>
@@ -1506,7 +1465,6 @@
     <string name="settings_group_visibility_visible">El grup de configuració \"%1$s\" s\'ampliarà de manera predeterminada</string>
     <string name="base_64_tools">Eines Base64</string>
     <string name="base_64_tools_sub">Descodifiqueu la cadena Base64 a la imatge o codifiqueu la imatge al format Base64</string>
-    <string name="base_64">Base 64</string>
     <string name="not_a_valid_base_64">El valor proporcionat no és una cadena Base64 vàlida</string>
     <string name="copy_not_a_valid_base_64">No es pot copiar la cadena Base64 buida o no vàlida</string>
     <string name="paste_base_64">Enganxa la base 64</string>
@@ -1514,8 +1472,6 @@
     <string name="base_64_tips">Carregueu la imatge per copiar o desar la cadena Base64. Si teniu la cadena en si, podeu enganxar-la a dalt per obtenir la imatge</string>
     <string name="save_base_64">Desa Base64</string>
     <string name="share_base_64">Comparteix Base64</string>
-    <string name="options">Opcions</string>
-    <string name="actions">Accions</string>
     <string name="import_base_64">Importa Base64</string>
     <string name="base_64_actions">Accions Base64</string>
     <string name="add_outline">Afegeix un esquema</string>
@@ -1544,8 +1500,6 @@
     <string name="mesh_gradients">Gradients de malla</string>
     <string name="collection_mesh_gradients_sub">Mireu la col·lecció en línia de Mesh Gradients</string>
     <string name="wrong_font">Només es poden importar tipus de lletra TTF i OTF</string>
-    <string name="import_font">Importa el tipus de lletra (TTF/OTF)</string>
-    <string name="export_fonts">Exportar tipus de lletra</string>
     <string name="imported_fonts">Tipus de lletra importats</string>
     <string name="error_while_saving">S\'ha produït un error en desar l\'intent, prova de canviar la carpeta de sortida</string>
     <string name="filename_is_not_set">El nom del fitxer no està definit</string>
@@ -1582,8 +1536,6 @@
     <string name="gradient_maker_type_image_mesh_sub">Composa el degradat de malla de la part superior de les imatges donades</string>
     <string name="points_customization">Personalització de punts</string>
     <string name="grid_size">Mida de la graella</string>
-    <string name="resolution_x">Resolució X</string>
-    <string name="resolution_y">Resolució Y</string>
     <string name="resolution">Resolució</string>
     <string name="pixel_by_pixel">Píxel a Píxel</string>
     <string name="highlight_color">Ressaltar el color</string>
@@ -1591,8 +1543,6 @@
     <string name="scan_barcode">Escaneja el codi de barres</string>
     <string name="height_ratio">Relació d\'altura</string>
     <string name="barcode_type">Tipus de codi de barres</string>
-    <string name="enforce_bw">Aplicar en B/N</string>
-    <string name="enforce_bw_sub">La imatge del codi de barres serà completament en blanc i negre i no tindran color pel tema de l\'aplicació</string>
     <string name="barcodes_sub">Escaneja qualsevol codi de barres (QR, EAN, AZTEC, …) i obtén el seu contingut o enganxa el teu text per generar-ne un de nou</string>
     <string name="no_barcode_found">No s\'ha trobat cap codi de barres</string>
     <string name="generated_barcode_will_be_here">El codi de barres generat estarà aquí</string>
@@ -1722,8 +1672,6 @@
     <string name="target_lens_profile">Fitxer de perfil de la lent objectiu en format JSON</string>
     <string name="download_ready_lens_profiles">Baixeu perfils de lents preparats</string>
     <string name="part_percents">Percentatges de part</string>
-    <string name="export_as_json">Exporta com a JSON</string>
-    <string name="export_as_json_sub">Copieu la cadena amb dades de paleta com a representació JSON</string>
     <string name="seam_carving">Talla de costures</string>
     <string name="home_screen">Pantalla d\'inici</string>
     <string name="lock_screen">Pantalla de bloqueig</string>
@@ -1744,7 +1692,6 @@
     <string name="processing_screenshot">S\'està processant la captura de pantalla</string>
     <string name="screenshot_not_captured_try_again">La captura de pantalla no s\'ha capturat, torna-ho a provar</string>
     <string name="skipped_saving">S\'ha omès l\'estalvi</string>
-    <string name="skipped_saving_multiple">S\'han omès %1$s fitxers</string>
     <string name="allow_skip_if_larger">Permet ometre si és més gran</string>
     <string name="allow_skip_if_larger_sub">Algunes eines podran saltar-se desar imatges si la mida del fitxer resultant és més gran que l\'original</string>
     <string name="qr_type_calendar_event">Esdeveniment del calendari</string>
@@ -1796,7 +1743,6 @@
     <string name="add_address">Afegeix una adreça</string>
     <string name="website">Lloc web</string>
     <string name="add_website">Afegeix un lloc web</string>
-    <string name="formatted_name">Nom amb format</string>
     <string name="qr_code_top_image">Aquesta imatge s\'utilitzarà per col·locar-la a sobre del codi de barres</string>
     <string name="code_customization">Personalització del codi</string>
     <string name="qr_logo_image">Aquesta imatge s\'utilitzarà com a logotip al centre del codi QR</string>
@@ -1804,8 +1750,6 @@
     <string name="logo_padding">Encoixinat de logotip</string>
     <string name="logo_size">Mida del logotip</string>
     <string name="logo_corners">Cantonades del logotip</string>
-    <string name="fourth_eye">Quart ull</string>
-    <string name="fourth_eye_description">Afegeix simetria ocular al codi qr afegint un quart ull a l\'extrem inferior</string>
     <string name="pixel_shape">Forma de píxel</string>
     <string name="frame_shape">Forma de marc</string>
     <string name="ball_shape">Forma de bola</string>
@@ -1816,7 +1760,6 @@
     <string name="hyper_os_sub">Estil semblant a Xiaomi HyperOS</string>
     <string name="mask_pattern">Patró de màscara</string>
     <string name="code_may_be_not_scannable">És possible que aquest codi no es pugui escanejar, canvieu els paràmetres d\'aparença per fer-lo llegible amb tots els dispositius</string>
-    <string name="not_scannable">No escanejable</string>
     <string name="launcher_mode_sub">Les eines semblaran el llançador d\'aplicacions de la pantalla d\'inici per ser més compactes</string>
     <string name="launcher_mode">Mode d\'inici</string>
     <string name="flood_fill_sub">Omple una àrea amb el pinzell i l\'estil seleccionats</string>
@@ -1893,22 +1836,14 @@
     <string name="model_scunet_gray_15_fp16">Soroll general, imatges en escala de grisos</string>
     <string name="model_scunet_gray_25_fp16">Soroll general, imatges en escala de grisos, més fort</string>
     <string name="model_scunet_gray_50_fp16">Soroll general, imatges en escala de grisos, més fort</string>
-    <string name="model_jpeg_destroyer">Compressió general</string>
-    <string name="model_jaywreck">Compressió general</string>
-    <string name="model_h264">Texturització, compressió h264</string>
-    <string name="model_vhs">Compressió VHS</string>
     <string name="model_cinepak">Compressió no estàndard (cinepak, msvideo1, roq)</string>
     <string name="model_debink_v4">Compressió Bink, millor en geometria</string>
     <string name="model_debink_v5">Compressió Bink, més forta</string>
     <string name="model_debink_v6">Compressió Bink, suau, conserva el detall</string>
     <string name="model_antialias">Eliminació de l\'efecte de l\'escala, suavització</string>
-    <string name="model_kdm_scans">Art/dibuixos escanejats, compressió suau, moiré</string>
-    <string name="model_bandage">Bandes de color</string>
-    <string name="model_halftone">Lenta, eliminant mitges tintes</string>
     <string name="model_colorizer">Coloritzador general per a imatges en escala de grisos/bw, per obtenir millors resultats utilitzeu DDColor</string>
     <string name="model_deedge">Eliminació de vora</string>
     <string name="model_desharpen">Elimina el sobreafilat</string>
-    <string name="model_dither">Lenta, distorsionada</string>
     <string name="model_gainres">Anti-aliasing, artefactes generals, CGI</string>
     <string name="model_kdm003_scans">Processament d\'exploracions KDM003</string>
     <string name="model_nmkd_jaywreck3_lite">Model lleuger de millora de la imatge</string>
@@ -1920,7 +1855,6 @@
     <string name="model_jpeg_destroyer_v2">Eliminació d\'artefactes JPEG V2</string>
     <string name="model_nmkd_h264_texturize">Millora de la textura H.264</string>
     <string name="model_vhs_sharpen">Afilat i millora de VHS</string>
-    <string name="merging">Fusió</string>
     <string name="chunk_size">Mida del tros</string>
     <string name="overlap_size">Mida de superposició</string>
     <string name="note_chunk_info">Les imatges de més de %1$s px es tallaran i es processaran en trossos, la superposició les combina per evitar costures visibles.</string>
@@ -1960,7 +1894,6 @@
     <string name="model_spongecolor_lite">Colorització senzilla i ràpida, dibuixos animats, no ideals</string>
     <string name="model_deblr">Redueix lleugerament el desenfocament de la imatge, millorant la nitidesa sense introduir artefactes.</string>
     <string name="processing_channel">Operacions de llarga durada</string>
-    <string name="processing_image">Tractament de la imatge</string>
     <string name="processing">Tramitació</string>
     <string name="model_artifacts_jpg_0_20">Elimina els grans artefactes de compressió JPEG en imatges de molt baixa qualitat (0–20%).</string>
     <string name="model_artifacts_jpg_20_40">Redueix els forts artefactes JPEG en imatges altament comprimides (20–40%).</string>
@@ -1968,7 +1901,6 @@
     <string name="model_artifacts_jpg_60_80">Refina els artefactes JPEG lleugers en imatges d\'alta qualitat (60–80%).</string>
     <string name="model_artifacts_jpg_80_100">Redueix subtilment els artefactes JPEG menors en imatges gairebé sense pèrdues (80–100%).</string>
     <string name="model_redetail_v2">Millora els detalls i les textures fins, millorant la nitidesa percebuda sense artefactes pesats.</string>
-    <string name="processing_finished">Processament acabat</string>
     <string name="processing_failed">Ha fallat el processament</string>
     <string name="model_itf_skin_diffdetail_lite">Millora les textures i els detalls de la pell mantenint un aspecte natural, optimitzat per a la velocitat.</string>
     <string name="model_sbdv_dejpeg">Elimina els artefactes de compressió JPEG i restaura la qualitat de la imatge de les fotos comprimides.</string>
@@ -2002,7 +1934,6 @@
     </plurals>
     <string name="current_model_not_chunkable">El model actual no admet la fragmentació, la imatge es processarà a les dimensions originals, això pot provocar un gran consum de memòria i problemes amb els dispositius de gamma baixa</string>
     <string name="chunking_disabled">La fragmentació està desactivada, la imatge es processarà a les dimensions originals; això pot provocar un gran consum de memòria i problemes amb els dispositius de gamma baixa, però pot donar millors resultats en la inferència.</string>
-    <string name="chunking">En trossos</string>
     <string name="model_u2net">Model de segmentació d\'imatges d\'alta precisió per eliminar fons</string>
     <string name="model_u2netp">Versió lleugera d\'U2Net per a una eliminació més ràpida de fons amb un ús de memòria més petit.</string>
     <string name="model_ddcolor">El model DDColor complet ofereix una coloració d\'alta qualitat per a imatges generals amb un mínim d\'artefactes. La millor opció de tots els models de coloració.</string>
@@ -2035,7 +1966,6 @@
     <string name="start_drop">Inicia Drop</string>
     <string name="end_drop">Finalitza la caiguda</string>
     <string name="downloading">Descàrrega</string>
-    <string name="smooth_shapes">Formes llises</string>
     <string name="smooth_shapes_sub">Utilitzeu superel·lipses en lloc de rectangles arrodonits estàndard per obtenir formes més suaus i naturals</string>
     <string name="shape_type">Tipus de forma</string>
     <string name="cut">Tallar</string>
@@ -2153,7 +2083,6 @@
     <string name="cant_remove_all">No es poden eliminar totes les pàgines</string>
     <string name="remove_pages_pdf">Elimina les pàgines PDF</string>
     <string name="remove_pages_pdf_sub">Elimina pàgines específiques del document PDF</string>
-    <string name="tap_to_remove">Toqueu Per eliminar</string>
     <string name="manually">Manualment</string>
     <string name="crop_pdf">Retalla PDF</string>
     <string name="crop_pdf_sub">Retalla les pàgines del document fins a qualsevol límit</string>
@@ -2222,7 +2151,6 @@
     <string name="annotation_markup">Marcatge</string>
     <string name="annotation_unknown">Desconegut</string>
     <string name="annotations">Anotacions</string>
-    <string name="ungroup">Desagrupar</string>
     <string name="add_shadow_sub">Afegeix ombra borrosa darrere de la capa amb color i desplaçaments configurables</string>
     <string name="distortion_filter">Distorsió conscient del contingut</string>
     <string name="oom_description">No hi ha prou memòria per completar aquesta acció. Prova d\'utilitzar una imatge més petita, tanca altres aplicacions o reinicia l\'aplicació.</string>
@@ -2336,24 +2264,19 @@
     <string name="paddle_ocr_model_tamil">Tamil</string>
     <string name="paddle_ocr_model_telugu">Telugu</string>
     <string name="shader">Shader</string>
-    <string name="shader_preset">Sombreador predefinit</string>
     <string name="no_shader_selected">No s\'ha seleccionat cap ombrejat</string>
     <string name="shader_studio">Shader Studio</string>
     <string name="shader_studio_sub">Creeu, editeu, valideu, importeu i exporteu shaders de fragments personalitzats</string>
     <string name="saved_shaders">Shaders guardats</string>
     <string name="shader_library_sub">Obre els ombrejats desats, duplica, exporta, comparteix o suprimeix</string>
-    <string name="new_shader">Nou shader</string>
     <string name="shader_file">Fitxer shader</string>
-    <string name="itshader_json">.itshader JSON</string>
     <string name="shader_params_count">Paràmetres: %1$d</string>
-    <string name="shader_source">Font d\'ombra</string>
     <string name="shader_main_body_info">Escriu només el cos de void main(). Utilitzeu textureCoordinate per a les coordenades UV i inputImageTexture com a mostrador d\'origen.</string>
     <string name="shader_helper_code">Funcions</string>
     <string name="shader_helper_code_info">Funcions d\'ajuda opcionals, constants i estructures inserides abans de void main(). Els uniformes es generen a partir de paràmetres.</string>
     <string name="shader_no_parameters">Afegiu uniformes aquí quan el shader necessiti valors editables.</string>
     <string name="reset_shader">Restableix l\'ombrador</string>
     <string name="reset_shader_sub">S\'esborrarà l\'esborrany actual de l\'ombra</string>
-    <string name="invalid_shader">Shader no vàlid</string>
     <string name="shader_error_unsupported_version">Versió d\'ombrejat no compatible %1$d. Versió compatible: %2$d.</string>
     <string name="shader_error_blank_name">El nom de l\'ombra no ha de quedar en blanc.</string>
     <string name="shader_error_blank_source">La font de l\'ombra no ha d\'estar en blanc.</string>
@@ -2403,7 +2326,6 @@
     <string name="always_clear_exif">Netegeu sempre EXIF</string>
     <string name="always_clear_exif_sub">Elimineu les dades EXIF d\'imatge en desar, fins i tot quan una eina sol·liciti conservar les metadades</string>
     <string name="help_tips">Ajuda i consells</string>
-    <string name="tutorials_count">%1$d tutorials</string>
     <string name="open_tool">Eina oberta</string>
     <string name="help_tips_settings_sub">Conegueu les eines principals, les opcions d\'exportació, els fluxos PDF, les utilitats de color i les solucions per a problemes habituals</string>
     <string name="help_category_getting_started">Per començar</string>
@@ -2875,9 +2797,6 @@
     <string name="help_tip_tool_arrangement_title">Organitzar les eines</string>
     <string name="help_tip_tool_arrangement_subtitle">Agrupa, ordena, cerca i fixa les eines perquè la pantalla principal coincideixi amb el teu flux de treball real</string>
     <string name="help_tip_tool_arrangement_page_title">Feu que la pantalla principal sigui més ràpida</string>
-    <string name="help_tip_tool_arrangement_description">Val la pena ajustar la configuració de la disposició de les eines un cop sàpigues quines eines fas servir més. L\'agrupació ajuda a l\'exploració, l\'ordre personalitzat ajuda a la memòria muscular i els preferits mantenen les eines diàries accessibles fins i tot quan la llista completa es fa gran.</string>
-    <string name="help_tip_tool_arrangement_step_1">Utilitzeu el mode agrupat mentre apreneu l\'aplicació o quan preferiu les eines organitzades per tipus de tasca.</string>
-    <string name="help_tip_tool_arrangement_step_2">Canvieu a l\'ordre personalitzat quan ja coneixeu les vostres eines freqüents i voleu menys desplaçaments.</string>
     <string name="help_tip_tool_arrangement_step_3">Utilitzeu la configuració de cerca i els preferits junts per a eines rares que recordeu pel nom però que no voleu que es vegin tot el temps.</string>
     <string name="help_tip_large_files_title">Manejar fitxers grans</string>
     <string name="help_tip_large_files_subtitle">Eviteu les exportacions lentes, la pressió de la memòria i la producció inesperadament gran</string>
@@ -3216,7 +3135,6 @@
     <string name="help_tip_wallpaper_export_step_3">Si falta un fons de pantalla o la funció no està disponible, normalment es tracta d\'una limitació de sistema, permís o variant de compilació en lloc d\'una configuració d\'edició.</string>
     <string name="shape_by_interaction_throttle">Corners Animació Acelerador</string>
     <string name="copy_color_as">Copia el color com a</string>
-    <string name="hex_and_name">HEX + nom</string>
     <string name="model_modnet">Model d\'estora retrat per a retalls ràpids de persones amb cabells més suaus i manipulació de vores.</string>
     <string name="model_zero_dcepp">Millora ràpida amb poca llum mitjançant l\'estimació de la corba Zero-DCE++.</string>
     <string name="model_restormer_deraining">Model de restauració d\'imatges Restormer per reduir les ratlles de pluja i els artefactes de temps humit.</string>
@@ -3379,14 +3297,12 @@
     <string name="time">Temps</string>
     <string name="shine">Brilla</string>
     <string name="dispersion">Dispersió</string>
-    <string name="samples">Mostres</string>
     <string name="angle_coefficient">Coeficient d\'angle</string>
     <string name="gradient_coefficient">Coeficient de gradient</string>
     <string name="grid_type">Tipus de quadrícula</string>
     <string name="distance_power">Potència de distància</string>
     <string name="scale_y">Escala Y</string>
     <string name="fuzziness">Borrosa</string>
-    <string name="basis_type">Tipus de base</string>
     <string name="turbulence_factor">Factor de turbulència</string>
     <string name="scaling">Escalat</string>
     <string name="iterations">Iteracions</string>
@@ -3405,9 +3321,6 @@
     <string name="grid_hexagonal">Hexagonal</string>
     <string name="grid_octagonal">Octagonal</string>
     <string name="grid_triangular">Triangular</string>
-    <string name="fbm_ridged">Crestada</string>
-    <string name="fbm_vl_noise">VL Soroll</string>
-    <string name="fbm_sc_noise">SC Soroll</string>
     <string name="recent">Recent</string>
     <string name="no_recent_filters">Encara no hi ha cap filtre utilitzat recentment</string>
     <string name="search_keywords_texture_generation">textura generador metall raspallat càustics cel·lular tauler d\'escacs marbre plasma edredó fusta maó camuflatge cel·lular núvol esquerdar teixit fullatge bresca gel lava nebulosa paper rovell sorra fum pedra terreny topografia aigua ondulació</string>
@@ -3738,7 +3651,6 @@
     <string name="uuid_pattern_description">Genera un identificador únic universal (UUID) aleatori per garantir la singularitat del nom del fitxer.</string>
     <string name="rename_cannot_undone">El canvi de nom dels fitxers no es pot desfer. Assegureu-vos que els noms nous siguin correctes abans de continuar.</string>
     <string name="confirm_rename_title">Confirmeu el canvi de nom</string>
-    <string name="markup_layers_side_menu_settings">Configuració del menú lateral</string>
     <string name="markup_layers_side_menu_scale">Escala del menú</string>
     <string name="markup_layers_side_menu_alpha">Menú alfa</string>
     <string name="auto_white_balance">Balanç de blancs automàtic</string>
@@ -3998,10 +3910,8 @@
     <string name="duplicate_keep_oldest">El més antic</string>
     <string name="duplicate_keep_first_selected">Primer seleccionat</string>
     <string name="keep">Mantenir</string>
-    <string name="texture_category_nature">Natura</string>
     <string name="texture_category_materials">Materials</string>
     <string name="texture_category_space">Espai</string>
-    <string name="texture_category_patterns">Patrons</string>
     <string name="texture_category_abstract">Art abstracte</string>
     <string name="texture_category_ornaments">Ornaments</string>
     <string name="texture_category_botany">Botànica</string>
@@ -4052,7 +3962,6 @@
     <string name="storage_is_read_only">Aquesta ubicació d\'emmagatzematge és només de lectura. Tria una altra ubicació i torna-ho a provar</string>
     <string name="file_is_too_large">El fitxer és massa gran per a aquesta ubicació o operació d\'emmagatzematge</string>
     <string name="file_io_error">El fitxer no s\'ha pogut llegir ni escriure. Torneu a connectar l\'emmagatzematge i torneu-ho a provar</string>
-    <string name="results_preview">Previsualització de resultats</string>
     <string name="raw_development">Desenvolupament RAW</string>
     <string name="raw_output_color_space">Espai de color de sortida</string>
     <string name="raw_highlight_recovery">Ressaltar la recuperació</string>
@@ -4609,7 +4518,6 @@
     <string name="model_aesfa_style_transfer">Un model de transferència d\'estil conscient de les característiques estètiques que captura pinzellades, textures, tons i característiques espacials locals de la imatge de referència.</string>
     <string name="model_vgg19_optimization_style_transfer">Un model de transferència d\'estil neuronal basat en l\'optimització que utilitza funcions VGG19 i matrius Gram per recrear els colors, textures i pinzellades de la imatge de referència.</string>
     <string name="built_in_export_profiles">Perfils integrats</string>
-    <string name="custom_export_profiles">Perfils personalitzats</string>
     <string name="export_profile_web_optimized">Web optimitzada</string>
     <string name="export_profile_web_thumbnail">Miniatura web</string>
     <string name="export_profile_instagram_square">Publicació quadrada d\'Instagram</string>
@@ -4784,7 +4692,6 @@
     <string name="gmic_param_metal">Metall</string>
     <string name="gmic_param_minimum_brightness">Lluminositat mínima</string>
     <string name="gmic_param_minimum_red_blue_ratio_in_the_fringe">Proporció mínima vermella:blau al serrell</string>
-    <string name="gmic_param_mixer">Mesclador</string>
     <string name="gmic_param_mixer_mode">Mode mesclador</string>
     <string name="gmic_param_morph_radius">Radi Morf</string>
     <string name="gmic_param_noon_for_midnight">Migdia per mitjanit</string>
@@ -5531,7 +5438,6 @@
     <string name="progressive_scaling">Escalat progressiu</string>
     <string name="procedural_dampening">Amortiment</string>
     <string name="random_color_dispersion">Dispersió de colors aleatòria</string>
-    <string name="lama_model_link">Descarrega el model LaMa</string>
     <string name="only_lama_litert_model">Només es poden importar models .tflite LaMa</string>
     <string name="delete_lama_model_sub">Vols suprimir el model LaMa? Podeu descarregar-lo o importar-lo de nou més tard</string>
     <string name="crop_preset_summary">Marges: esquerre %1$d%%, superior %2$d%%, dret %3$d%%, inferior %4$d%%</string>
@@ -5581,15 +5487,12 @@
     <string name="help_tip_gallery_search_step_2">Permet l\'accés a les fotos que vols cercar. A Android 14 i versions posteriors, només podeu permetre l\'accés a les fotos seleccionades. Per trobar més fotos, doneu-hi accés a l\'aplicació també.</string>
     <string name="help_tip_gallery_search_step_3">La primera configuració baixa uns 227 MB de fitxers per reconèixer el contingut de les fotos. Després d\'això, la preparació i la cerca funcionen al dispositiu sense Internet. Les vostres fotos i consultes de cerca no s\'envien a un servidor.</string>
     <string name="help_tip_gallery_search_page_2_title">Cerca per nom o descripció</string>
-    <string name="help_tip_gallery_search_page_2_description">La cerca de noms de fitxer sempre funciona. Amb la cerca semàntica de fotos activada, també podeu descriure el que voleu trobar al mateix camp. Les coincidències de nom de fitxer apareixen primer, seguides de les fotos que coincideixen millor amb la vostra descripció. Cada foto només apareix una vegada.</string>
     <string name="help_tip_gallery_search_page_2_step_1">Per cercar continguts fotogràfics, utilitzeu una descripció breu i específica, com ara \"un gat al sofà\" o \"un cotxe vermell a la neu\". La cerca semàntica admet més de 50 idiomes, inclosos l\'anglès i el rus. Si els resultats no són els que esperaves, prova amb paraules diferents.</string>
     <string name="help_tip_gallery_search_page_2_step_2">La cerca de noms de fitxer ignora majúscules i minúscules i troba text a qualsevol part del nom. Utilitzeu IMG* per als noms que comencen per IMG, o *.jpg per als noms que acaben en .jpg. Una consulta amb un asterisc a l\'inici o al final només cerca noms de fitxers.</string>
     <string name="help_tip_gallery_search_page_2_step_3">La cerca busca dins de l\'àlbum actual i la categoria seleccionada. Trieu Tot a la fila de l\'àlbum per cercar totes les fotos disponibles. La cerca de noms de fitxer funciona fins i tot mentre es descarreguen fitxers o s\'estan preparant fotos. Netegeu el camp de cerca per tornar a la navegació.</string>
     <string name="help_tip_gallery_search_page_3_title">Prepara fotos per a la cerca semàntica</string>
     <string name="help_tip_gallery_search_page_3_description">L\'aplicació analitza el contingut de les fotografies i desa dades per a la cerca semàntica i les categories automàtiques al dispositiu. Una biblioteca gran pot trigar temps a preparar-se. La cerca per contingut està disponible a mesura que es preparen les fotos; La cerca de noms de fitxer funciona a tot arreu. Les dades desades es conserven entre els llançaments de l\'aplicació.</string>
-    <string name="help_tip_gallery_search_page_3_step_1">Obriu la configuració de cerca per veure el progrés de la preparació i el nombre de fotos preparades. Durant la descàrrega, un indicador de progrés substitueix l\'interruptor; toqueu-lo per cancel·lar-lo. Les fotos i les descàrregues completades es conserven. Torneu a activar la cerca semàntica de fotos per continuar amb la configuració.</string>
     <string name="help_tip_gallery_search_page_3_step_2">Mentre la cerca semàntica de fotos està activada, les fotos noves i modificades es preparen automàticament en segon pla. Les fotos no canviades utilitzen les dades de cerca desades. No cal que comenceu la preparació manualment cada vegada.</string>
-    <string name="help_tip_gallery_search_page_3_step_3">Android pot retardar la preparació quan la bateria o l\'emmagatzematge són baixes. Si apareix un error, comproveu l\'accés a la foto i l\'espai lliure. També es necessita una connexió a Internet mentre es descarreguen els fitxers. A continuació, toqueu Torna-ho a provar; es conserven les dades de les fotos ja preparades.</string>
     <string name="help_tip_gallery_search_page_4_title">Navega per categories automàtiques</string>
     <string name="help_tip_gallery_search_page_4_description">Els grups de cerca semàntica de fotos van preparar fotos segons el seu contingut en 16 categories integrades: Persones, Animals, Natura, Menjar, Documents, Captures de pantalla, Vehicles, Viatges, Arquitectura, Art, Esports, Esdeveniments, Nit, Platja, Muntanyes i Posta de sol. Les categories poden cometre errors o perdre algunes fotos.</string>
     <string name="help_tip_gallery_search_page_4_step_1">Les categories apareixen a sota dels àlbums, al costat de la icona del cervell, i es mantenen visibles durant la cerca. Les categories integrades es mostren quan tenen coincidències a l\'àlbum actual o estan seleccionades. Les vostres pròpies categories romanen visibles fins i tot sense coincidències. El recompte mostra les fotos de la categoria i l\'àlbum actual, independentment de la vostra consulta de cerca.</string>
@@ -5687,9 +5590,7 @@
     <string name="gallery_search_download_hint">La cerca de contingut fotogràfic requereix una baixada única d\'uns 227 MB.</string>
     <string name="gallery_search_description">Cerqueu fotos segons el que hi ha dins i navegueu per categories automàtiques. La cerca de noms de fitxer sempre funciona.</string>
     <string name="gallery_search_hint">Nom del fitxer o descripció</string>
-    <string name="gallery_search_downloading">S\'estan baixant fitxers per a l\'anàlisi de fotos…</string>
     <string name="gallery_search_indexing">S\'estan preparant fotos: %1$d de %2$d</string>
-    <string name="gallery_search_indexed">Fotos preparades: %1$d</string>
     <string name="gallery_search_searching">S\'està cercant contingut de la foto…</string>
     <string name="gallery_search_clear">Suprimeix les dades de cerca</string>
     <string name="gallery_search_clear_description">Vols desactivar la cerca semàntica de fotos i eliminar els fitxers baixats i les dades de cerca desades? Les teves fotos, categories i la configuració del llindar es conservaran. La cerca de noms de fitxers continuarà funcionant.</string>
@@ -5724,7 +5625,6 @@
     <string name="gallery_people_threshold_description">Augmenteu aquest valor si un grup conté persones diferents. Baixeu-lo si una persona es divideix en diversos grups. Els canvis s\'apliquen quan deseu.</string>
     <string name="gallery_people_cover">Cares en grup</string>
     <string name="gallery_people_cover_description">Toca una cara per triar la portada. Exclou cares que pertanyen a algú altre; les fotos es guarden.</string>
-    <string name="gallery_people_exclude">Exclou del grup</string>
     <string name="gallery_people_merge">Fusionar</string>
     <string name="gallery_people_hide">Amaga el grup</string>
     <string name="gallery_people_hide_description">Amaga aquest grup de la llista principal. Les fotos es guarden.</string>
@@ -6133,7 +6033,6 @@
     <string name="assistant_model_not_installed">Model no instal·lat</string>
     <string name="assistant_stop">Atureu-vos</string>
     <string name="assistant_regenerate">Regenerar</string>
-    <string name="assistant_cancelled">Cancel·lat</string>
     <string name="assistant_send">Enviar</string>
     <string name="assistant_model_unavailable">Model no disponible en aquest dispositiu</string>
     <string name="assistant_generation_error">No s\'ha pogut generar una resposta</string>
@@ -8143,10 +8042,6 @@
     <string name="assistant_gallery_no_search">Inicieu una cerca de fotos abans de limitar-la o demanar més resultats.</string>
     <string name="assistant_gallery_parse_error">Si us plau, aclareix quines fotos trobaràs: descriu el contingut, anomena persones, dates, un àlbum o un nom de fitxer. També puc ajudar amb les eines i la configuració d\'ImageToolbox.</string>
     <string name="assistant_gallery_open">Galeria oberta</string>
-    <string name="assistant_gallery_invalid_date">Aclariu la data o l\'interval, per exemple, \"juliol de 2026\" o \"2026-07-01 a 2026-07-31\". Comproveu que existeixin les dates i que l\'interval s\'acabi un cop comenci.</string>
-    <string name="assistant_gallery_missing_literal">Especifiqueu un àlbum o un nom de fitxer després del nom del filtre. Posa els noms que continguin espais entre cometes.</string>
-    <string name="assistant_gallery_unsupported_condition">Aquesta cerca admet contingut visible, persones amb nom, dates, un àlbum i un nom de fitxer. Encara no s\'admeten les exclusions, el text exacte o la concordança GPS, diversos formats de fitxer i un recompte de resultats sol·licitats. Si us plau, ajusteu aquestes condicions.</string>
-    <string name="assistant_gallery_ambiguous_name">Diverses persones amb nom coincideixen amb aquesta redacció. Si us plau, utilitzeu el nom complet que es mostra a la galeria.</string>
     <string name="assistant_gallery_closest">Sense coincidències exactes. Aquí teniu les fotos disponibles més properes; els vostres filtres de persones, data, àlbum i nom de fitxer encara s\'apliquen.</string>
     <string name="short_side">Cara curta</string>
     <string name="long_side">Costat llarg</string>
@@ -9925,7 +9820,6 @@
     <string name="texture_quarter_turns">Quarts de volta</string>
     <string name="replace_exif">Substitueix EXIF</string>
     <string name="exif_camera_profile">Perfil de la càmera</string>
-    <string name="exif_profile_smartphone">Smartphone</string>
     <string name="exif_profile_dslr">DSLR</string>
     <string name="exif_profile_mirrorless">Sense mirall</string>
     <string name="exif_profile_compact">Càmera compacta</string>
@@ -10050,7 +9944,6 @@
     <string name="copy_palette_hex_sub">Copieu tots els colors al porta-retalls, un codi HEX per línia</string>
     <string name="select_text">Seleccioneu el text</string>
     <string name="select_text_sub">Copia el text directament de la imatge</string>
-    <string name="markup_reset_text_box">Restableix la mida del quadre de text</string>
     <string name="default_paint_alpha">Paint Alpha predeterminat</string>
     <string name="text_spacing">Espaiat del text</string>
     <string name="line_spacing">Interlineat</string>
@@ -10719,8 +10612,6 @@
     <string name="video_filter_field">Camp que es conservarà</string>
     <string name="video_filter_top_field">Superior</string>
     <string name="video_filter_bottom_field">Inferior</string>
-    <string name="video_filter_focus">Zona enfocada</string>
-    <string name="video_filter_fps">Fotogrames per segon</string>
     <string name="video_filter_selection">Aplica a l\'interval</string>
     <string name="video_filter_edit_interval">Arrossegueu les nanses a la línia de temps</string>
     <string name="video_filter_teal_orange">Verd blavós i taronja</string>
@@ -10741,7 +10632,6 @@
     <string name="video_filter_help_motion_difference">Mostra els canvis entre fotogrames adjacents. Les zones estacionàries es tornen negres.</string>
     <string name="video_filter_help_strobe">Manté els fotogrames a la velocitat escollida sense canviar la durada del vídeo o l\'àudio.</string>
     <string name="video_filter_help_scanlines">Afegeix línies horitzontals mòbils com una pantalla CRT. Ajusteu l\'espaiat i la intensitat.</string>
-    <string name="video_filter_help_cube_lut">Trieu un fitxer .cube o una LUT instal·lada. La força controla quant de la nova graduació de color es barreja al vídeo.</string>
     <string name="video_silence_none">No s\'ha trobat cap silenci amb aquesta configuració</string>
     <string name="video_silence_all">Tota la pista està per sota del llindar. Baixeu-lo per mantenir una mica d\'àudio.</string>
     <string name="video_silence_result">Silenci per eliminar: %1$s\nDurada del vídeo després de retallar: %2$s</string>

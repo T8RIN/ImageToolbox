@@ -57,7 +57,7 @@
         android:fillColor="#A95E47" />
     <path
         android:pathData="M54 22 60 26 54 30 48 26ZM43 24.9 45.6 27 43 29.1 40.4 27ZM65 24.9 67.6 27 65 29.1 62.4 27Z"
-        android:fillColor="@color/it_colonnade_gradient_2" />
+        android:fillColor="@color/it_bright_gold_gradient" />
     <group
         android:scaleX="0.8"
         android:scaleY="0.8"

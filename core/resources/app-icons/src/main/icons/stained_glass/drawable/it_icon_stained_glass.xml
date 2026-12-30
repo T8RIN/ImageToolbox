@@ -66,7 +66,7 @@
         android:fillColor="#263650" />
     <path
         android:pathData="M12 78H96M24 83H84M39 88H69"
-        android:strokeColor="@color/it_stained_glass_gradient_2"
+        android:strokeColor="@color/it_antique_gold_gradient"
         android:strokeWidth="1.1"
         android:strokeLineJoin="round"
         android:strokeLineCap="round" />

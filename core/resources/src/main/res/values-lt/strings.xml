@@ -19,12 +19,10 @@
     <string name="smth_went_wrong">Kažkas nutiko ne taip: %1$s.</string>
     <string name="size">%1$s dydis</string>
     <string name="loading">Įkeliama…</string>
-    <string name="image_too_large_preview">Vaizdas per didelis, kad būtų galima peržiūrėti, bet vis tiek bus bandoma išsaugoti.</string>
     <string name="pick_image">Pasirinkite vaizdą, kad pradėtumėte</string>
     <string name="width">%1$s plotis</string>
     <string name="height">%1$s aukštis</string>
     <string name="quality">Kokybė</string>
-    <string name="extension">Plėtinys</string>
     <string name="single_edit_sub">Modifikuokite, keiskite dydį ir redaguokite vieną vaizdą.</string>
     <string name="update">Atnaujinti</string>
     <string name="check_updates">Tikrinti naujinimus</string>
@@ -81,7 +79,6 @@
     <string name="something_went_wrong">Kažkas nutiko</string>
     <string name="restart_app">Paleisti programą iš naujo</string>
     <string name="copied">Nukopijuota į iškarpinę.</string>
-    <string name="exception">Išimtis</string>
     <string name="edit_exif">Redaguoti EXIF</string>
     <string name="ok">Gerai</string>
     <string name="no_exif">EXIF duomenų nerasta.</string>
@@ -183,25 +180,20 @@
     <string name="photo_picker_sub">„Android“ modernus nuotraukų rinkiklis, kuris rodomas ekrano apačioje, gali veikti tik 12 ir naujesnėse versijose „Android“. Iškilo problemų gaunant EXIF metaduomenis</string>
     <string name="gallery_picker_sub">Paprastas galerijos vaizdų rinkiklis. Tai veiks tik tuo atveju, jei turite programą, kuri teikia medijos rinkimą</string>
     <string name="file_explorer_picker_sub">Norėdami pasirinkti vaizdą, naudokite „GetContent“ tikslą. Veikia visur, tačiau žinoma, kad kai kuriuose įrenginiuose kyla problemų gaunant pasirinktus vaizdus. Tai ne mano kaltė.</string>
-    <string name="options_arrangement">Pasirinkimų išdėstymas</string>
     <string name="edit">Redaguoti</string>
     <string name="order">Užsakyti</string>
     <string name="order_sub">Nustato įrankių tvarką pagrindiniame ekrane</string>
     <string name="emojis_count">Jaustukų skaičius</string>
-    <string name="sequence_num">sekaNum</string>
-    <string name="original_filename">originalus failo pavadinimas</string>
     <string name="add_original_filename">Pridėkite originalų failo pavadinimą</string>
     <string name="add_original_filename_sub">Jei įjungta, į išvesties vaizdo pavadinimą įtraukiamas originalus failo pavadinimas</string>
     <string name="replace_sequence_number">Pakeiskite eilės numerį</string>
     <string name="replace_sequence_number_sub">Jei įjungta, standartinė laiko žyma pakeičiama vaizdo sekos numeriu, jei naudojate paketinį apdorojimą</string>
-    <string name="filename_not_work_with_photopicker">Pradinio failo pavadinimo pridėjimas neveiks, jei pasirinktas nuotraukų rinkiklio vaizdo šaltinis</string>
     <string name="load_image_from_net">Interneto vaizdo įkėlimas</string>
     <string name="load_image_from_net_sub">Jei norite, įkelkite bet kurį vaizdą iš interneto, kad galėtumėte peržiūrėti, keisti mastelį, redaguoti ir išsaugoti.</string>
     <string name="no_image">Nėra vaizdo</string>
     <string name="image_link">Vaizdo nuoroda</string>
     <string name="fill">Užpildykite</string>
     <string name="fit">Tinka</string>
-    <string name="content_scale">Turinio skalė</string>
     <string name="explicit_description">Pakeičia vaizdų dydį iki nurodyto aukščio ir pločio. Vaizdų formato santykis gali keistis.</string>
     <string name="flexible_description">Pakeičia ilgos kraštinės vaizdų dydį iki nurodyto aukščio arba pločio. Visi dydžio skaičiavimai bus atlikti po išsaugojimo. Vaizdų formato santykis bus išsaugotas.</string>
     <string name="brightness">Ryškumas</string>
@@ -261,7 +253,6 @@
     <string name="sphere_refraction">Sferos refrakcija</string>
     <string name="refractive_index">Lūžio rodiklis</string>
     <string name="glass_sphere_refraction">Stiklo sferos refrakcija</string>
-    <string name="color_matrix">Spalvų matrica</string>
     <string name="opacity">Neskaidrumas</string>
     <string name="limits_resize">Keisti dydį pagal ribas</string>
     <string name="limits_resize_sub">Pakeiskite vaizdų dydį iki nurodyto aukščio ir pločio, išlaikydami formato santykį</string>
@@ -323,8 +314,6 @@
     <string name="auto_cache_clearing">Automatinis talpyklos išvalymas</string>
     <string name="create">Sukurti</string>
     <string name="tools">Įrankiai</string>
-    <string name="group_options_by_type">Grupuokite parinktis pagal tipą</string>
-    <string name="group_options_by_type_sub">Grupuoja pagrindinio ekrano parinktis pagal jų tipą, o ne tinkintą sąrašo išdėstymą</string>
     <string name="cannot_change_arrangement_while_options_grouping_enabled">Negalima pakeisti išdėstymo, kai įjungtas parinkčių grupavimas</string>
     <string name="edit_screenshot">Redaguoti ekrano kopiją</string>
     <string name="secondary_customization">Antrinis pritaikymas</string>
@@ -378,7 +367,6 @@
     <string name="pipette">Pipete</string>
     <string name="draw_mode">Piešimo režimas</string>
     <string name="create_issue">Sukurti problemą</string>
-    <string name="something_went_wrong_emphasis">Oi… Kažkas ne taip. Galite parašyti man naudodami toliau pateiktas parinktis ir aš pabandysiu rasti sprendimą</string>
     <string name="resize_and_convert">Keisti dydį ir konvertuoti</string>
     <string name="resize_and_convert_sub">Pakeiskite pateiktų vaizdų dydį arba konvertuokite juos į kitus formatus. Čia taip pat galima redaguoti EXIF metaduomenis, jei pasirenkamas vienas vaizdas.</string>
     <string name="max_colors_count">Maksimalus spalvų skaičius</string>
@@ -390,15 +378,12 @@
     <string name="effort_sub">%1$s reikšmė reiškia greitą suspaudimą, dėl kurio failas yra gana didelis. %2$s reiškia lėtesnį glaudinimą, todėl failas bus mažesnis.</string>
     <string name="wait">Palauk</string>
     <string name="saving_almost_complete">Išsaugojimas beveik baigtas. Atšaukus dabar, reikės dar kartą išsaugoti.</string>
-    <string name="draw_arrows">Nubrėžkite rodykles</string>
-    <string name="draw_arrows_sub">Jei įjungta, piešimo kelias bus rodomas kaip rodyklė</string>
     <string name="brush_softness">Šepetėlio minkštumas</string>
     <string name="crop_description">Nuotraukos bus apkarpytos centre iki įvesto dydžio. Drobė bus išplėsta naudojant nurodytą fono spalvą, jei vaizdas bus mažesnis nei įvesti matmenys.</string>
     <string name="image_stitching">Vaizdo susiuvimas</string>
     <string name="image_stitching_sub">Sujunkite pateiktus vaizdus, kad gautumėte vieną didelį</string>
     <string name="pick_at_least_two_images">Pasirinkite bent 2 vaizdus</string>
     <string name="output_image_scale">Išvesties vaizdo skalė</string>
-    <string name="image_orientation">Vaizdo orientacija</string>
     <string name="horizontal">Horizontaliai</string>
     <string name="vertical">Vertikalus</string>
     <string name="scale_small_images_to_large">Pakeiskite mažus vaizdus į didelius</string>
@@ -493,7 +478,6 @@
     <string name="buttons_shadow_sub">Nubrėžkite šešėlį už mygtukų</string>
     <string name="app_bars_shadow">Programų juostos</string>
     <string name="app_bars_shadow_sub">Nubrėžkite šešėlį už programos juostų</string>
-    <string name="value_in_range">Vertė diapazone %1$s - %2$s</string>
     <string name="auto_rotate_limits">Automatinis pasukimas</string>
     <string name="auto_rotate_limits_sub">Leidžia naudoti ribinį langelį vaizdo orientacijai</string>
     <string name="draw_path_mode">Nubrėžti kelią</string>
@@ -557,7 +541,6 @@
     <string name="hermite_sub">Matematinės interpoliacijos metodas, kuris naudoja vertes ir išvestines kreivės segmento galiniuose taškuose, kad būtų sukurta lygi ir ištisinė kreivė</string>
     <string name="lanczos_sub">Pakartotinio atrankos metodas, užtikrinantis aukštos kokybės interpoliaciją, pikselių reikšmėms taikant svertinę sinc funkciją</string>
     <string name="mitchell_sub">Pakartotinio atrankos metodas, kai naudojamas konvoliucijos filtras su reguliuojamais parametrais, kad būtų pasiekta pusiausvyra tarp ryškumo ir pakeitimo mastelio vaizde.</string>
-    <string name="spline_sub">Naudoja dalimis apibrėžtas daugianario funkcijas, kad sklandžiai interpoliuotų ir aproksimuotų kreivę arba paviršių, užtikrinant lankstų ir nuolatinį formos vaizdavimą</string>
     <string name="only_clip">Tik klipas</string>
     <string name="only_clip_sub">Išsaugojimas saugykloje nebus vykdomas, o vaizdas bus bandomas įdėti tik į mainų sritį</string>
     <string name="restore_background_sub">Teptukas atkurs foną, o ne ištrins</string>
@@ -572,11 +555,9 @@
     <string name="no_data">Nėra duomenų</string>
     <string name="download_description">Kad Tesseract OCR tinkamai veiktų, į įrenginį reikia atsisiųsti papildomus mokymo duomenis (%1$s).\nAr norite atsisiųsti %2$s duomenis?</string>
     <string name="download">Atsisiųsti</string>
-    <string name="no_connection">Nėra ryšio, patikrinkite ir bandykite dar kartą, kad atsisiųstumėte traukinių modelius</string>
     <string name="downloaded_languages">Atsisiųstos kalbos</string>
     <string name="available_languages">Galimos kalbos</string>
     <string name="segmentation_mode">Segmentavimo režimas</string>
-    <string name="use_pixel_switch">Naudokite Pixel Switch</string>
     <string name="use_pixel_switch_sub">Naudojamas į Google Pixel panašus jungiklis</string>
     <string name="saved_to_original">Perrašytas failas pavadinimu %1$s pradinėje paskirties vietoje</string>
     <string name="magnifier">Didintuvas</string>
@@ -652,10 +633,7 @@
     <string name="use_size_of_first_frame_sub">Nurodytą dydį pakeiskite pirmojo rėmo matmenimis</string>
     <string name="repeat_count">Pakartokite skaičių</string>
     <string name="frame_delay">Kadro delsa</string>
-    <string name="millis">mln</string>
     <string name="fps">FPS</string>
-    <string name="use_lasso">Naudokite Lasso</string>
-    <string name="use_lasso_sub">Naudoja Lasso kaip piešimo režimu, kad atliktų trynimą</string>
     <string name="original_image_preview_alpha">Originalaus vaizdo peržiūra Alpha</string>
     <string name="confetti">Konfeti</string>
     <string name="confetti_sub">Konfeti bus rodomi taupant, dalijantis ir atliekant kitus pagrindinius veiksmus</string>
@@ -685,8 +663,6 @@
     <string name="sigma">Sigma</string>
     <string name="spatial_sigma">Erdvinė sigma</string>
     <string name="median_blur">Vidutinis suliejimas</string>
-    <string name="b_spline">B Spline</string>
-    <string name="b_spline_sub">Naudoja dalimis apibrėžtas dvikubines daugianario funkcijas, kad sklandžiai interpoliuotų ir aproksimuotų kreivę arba paviršių, lankstų ir ištisinį formos vaizdavimą</string>
     <string name="native_stack_blur">Native Stack Blur</string>
     <string name="tilt_shift">Tilt Shift</string>
     <string name="glitch">Gedimas</string>
@@ -824,8 +800,6 @@
     <string name="apng_type_to_apng">Vaizdai į APNG</string>
     <string name="select_apng_image_to_start">Norėdami pradėti, pasirinkite APNG vaizdą</string>
     <string name="motion_blur">Judesio suliejimas</string>
-    <string name="zip">Zip</string>
-    <string name="zip_sub">Sukurkite ZIP failą iš pateiktų failų ar vaizdų</string>
     <string name="drag_handle_width">Vilkimo rankenos plotis</string>
     <string name="confetti_type">Konfeti tipas</string>
     <string name="festive">Šventinis</string>
@@ -846,8 +820,6 @@
     <string name="auto_paste_sub">Leidžia programai automatiškai įklijuoti mainų srities duomenis, kad jie būtų rodomi pagrindiniame ekrane ir galėsite juos apdoroti</string>
     <string name="harmonization_color">Harmonizavimo spalva</string>
     <string name="harmonization_level">Harmonizavimo lygis</string>
-    <string name="lanczos_bessel">Lanczos Bessel</string>
-    <string name="lanczos_bessel_sub">Pakartotinis atrankos metodas, užtikrinantis aukštos kokybės interpoliaciją pikselių reikšmėms taikant Beselio (jinc) funkciją</string>
     <string name="gif_type_to_jxl">GIF į JXL</string>
     <string name="gif_type_to_jxl_sub">Konvertuokite GIF vaizdus į JXL animacinius paveikslėlius</string>
     <string name="apng_type_to_jxl">APNG į JXL</string>
@@ -866,8 +838,6 @@
     <string name="compression_type">Suspaudimo tipas</string>
     <string name="speed_sub">Valdo vaizdo dekodavimo greitį, tai turėtų padėti greičiau atidaryti gautą vaizdą, %1$s reikšmė reiškia lėčiausią dekodavimą, o %2$s - greičiausią, šis nustatymas gali padidinti išvesties vaizdo dydį</string>
     <string name="sorting">Rūšiavimas</string>
-    <string name="sort_by_date">Data</string>
-    <string name="sort_by_date_reversed">Data (atvirkščiai)</string>
     <string name="sort_by_name">Vardas</string>
     <string name="sort_by_name_reversed">Vardas (atvirkščias)</string>
     <string name="channels_configuration">Kanalų konfigūracija</string>
@@ -917,8 +887,6 @@
     <string name="legacy">Palikimas</string>
     <string name="lstm_network">LSTM tinklas</string>
     <string name="legacy_and_lstm">Legacy &amp; LSTM</string>
-    <string name="convert">Konvertuoti</string>
-    <string name="convert_sub">Konvertuoti vaizdų paketus į nurodytą formatą</string>
     <string name="add_new_folder">Pridėti naują aplanką</string>
     <string name="tag_bits_per_sample">Bitai vienam mėginiui</string>
     <string name="tag_compression">Suspaudimas</string>
@@ -1086,7 +1054,6 @@
     <string name="draw_regular_star">Nupieškite įprastą žvaigždę</string>
     <string name="draw_regular_star_sub">Nubrėžkite žvaigždę, kuri bus įprasta, o ne laisvos formos</string>
     <string name="antialias">Antialias</string>
-    <string name="antialias_sub">Įgalina antialiasing, kad būtų išvengta aštrių kraštų</string>
     <string name="open_edit_instead_of_preview">Atidarykite Redaguoti, o ne peržiūrą</string>
     <string name="open_edit_instead_of_preview_sub">Pasirinkus vaizdą, kurį norite atidaryti (peržiūrėti) „ImageToolbox“, bus atidarytas redagavimo pasirinkimo lapas, o ne peržiūra</string>
     <string name="document_scanner">Dokumentų skaitytuvas</string>
@@ -1101,7 +1068,6 @@
     <string name="enter_percentage">Įveskite procentą</string>
     <string name="allow_enter_by_text_field">Leisti įvesti teksto lauke</string>
     <string name="allow_enter_by_text_field_sub">Įgalina teksto lauką už išankstinių nustatymų pasirinkimo, kad juos būtų galima įvesti iškart</string>
-    <string name="scale_color_space">Spalvų erdvės skalė</string>
     <string name="linear">Linijinis</string>
     <string name="equalize_histogram_pixelation">Išlyginkite histogramos pikseliavimą</string>
     <string name="grid_size_x">Tinklelio dydis X</string>
@@ -1119,7 +1085,6 @@
     <string name="no_template_filters">Nepridėta jokių šablonų filtrų</string>
     <string name="create_new">Sukurti naują</string>
     <string name="scanned_qr_code_isnt_filter_template">Nuskaitytas QR kodas nėra tinkamas filtro šablonas</string>
-    <string name="scan_qr_code">Nuskaitykite QR kodą</string>
     <string name="opened_file_have_no_filter_template">Pasirinktame faile nėra filtro šablono duomenų</string>
     <string name="create_template">Sukurti šabloną</string>
     <string name="template_name">Šablono pavadinimas</string>
@@ -1134,7 +1099,6 @@
     <string name="added_filter_template">Pridėtas filtro šablonas pavadinimu \"%1$s\" (%2$s)</string>
     <string name="filter_preview">Filtro peržiūra</string>
     <string name="qr_code">QR ir brūkšninis kodas</string>
-    <string name="qr_code_sub">Nuskaitykite QR kodą ir gaukite jo turinį arba įklijuokite eilutę, kad sukurtumėte naują</string>
     <string name="code_content">Kodo turinys</string>
     <string name="scan_qr_code_to_replace_content">Nuskaitykite bet kokį brūkšninį kodą, kad pakeistumėte turinį lauke, arba įveskite ką nors, kad sugeneruotumėte naują pasirinkto tipo brūkšninį kodą</string>
     <string name="qr_description">QR aprašymas</string>
@@ -1269,7 +1233,6 @@
     <string name="fit_to_bounds">Tinka riboms</string>
     <string name="fit_to_bounds_sub">Sujunkite apkarpymo dydžio keitimo režimą su šiuo parametru, kad pasiektumėte pageidaujamą elgseną (apkarpyti / pritaikyti formatui)</string>
     <string name="languages_imported">Kalbos sėkmingai importuotos</string>
-    <string name="backup_ocr_models">Atsarginiai OCR modeliai</string>
     <string name="import_word">Importuoti</string>
     <string name="export">Eksportuoti</string>
     <string name="position">Padėtis</string>
@@ -1289,7 +1252,6 @@
     <string name="hdr">HDR</string>
     <string name="gotham">Gotemas</string>
     <string name="simple_sketch">Paprastas eskizas</string>
-    <string name="soft_glow">Minkštas švytėjimas</string>
     <string name="color_poster">Spalvotas plakatas</string>
     <string name="tri_tone">Tri tonas</string>
     <string name="third_color">Trečia spalva</string>
@@ -1391,7 +1353,6 @@
     <string name="noise_generation_sub">Sukurkite įvairius garsus, pvz., Perlin ar kitų tipų garsus</string>
     <string name="frequency">Dažnis</string>
     <string name="noise_type">Triukšmo tipas</string>
-    <string name="rotation_type">Sukimosi tipas</string>
     <string name="fractal_type">Fraktalų tipas</string>
     <string name="octaves">oktavos</string>
     <string name="lacunarity">Lacuariškumas</string>
@@ -1474,8 +1435,6 @@
     <string name="grant_camera_permission_to_capture_image">Nustatymuose suteikite fotoaparato leidimą fotografuoti</string>
     <string name="layout">Išdėstymas</string>
     <string name="main_screen_title">Pagrindinio ekrano pavadinimas</string>
-    <string name="constant_rate_factor">Pastovios normos koeficientas (CRF)</string>
-    <string name="crf_sub">%1$s reikšmė reiškia lėtą glaudinimą, dėl kurio failo dydis yra palyginti mažas. %2$s reiškia greitesnį suspaudimą, todėl failas yra didelis.</string>
     <string name="lut_library">Lut biblioteka</string>
     <string name="lut_library_sub">Atsisiųskite LUT kolekciją, kurią galėsite pritaikyti atsisiuntę</string>
     <string name="filter_preview_image_sub">Pakeiskite numatytąją filtrų vaizdo peržiūrą</string>
@@ -1513,7 +1472,6 @@
     <string name="settings_group_visibility_visible">Nustatymų grupė \"%1$s\" bus išplėsta pagal numatytuosius nustatymus</string>
     <string name="base_64_tools">„Base64“ įrankiai</string>
     <string name="base_64_tools_sub">Iššifruokite „Base64“ eilutę į vaizdą arba užkoduokite vaizdą į „Base64“ formatą</string>
-    <string name="base_64">Bazė64</string>
     <string name="not_a_valid_base_64">Pateikta vertė nėra tinkama Base64 eilutė</string>
     <string name="copy_not_a_valid_base_64">Negalima nukopijuoti tuščios arba netinkamos Base64 eilutės</string>
     <string name="paste_base_64">Įklijuoti pagrindą64</string>
@@ -1521,8 +1479,6 @@
     <string name="base_64_tips">Įkelkite vaizdą, kad nukopijuotumėte arba išsaugotumėte Base64 eilutę. Jei turite pačią eilutę, galite ją įklijuoti aukščiau, kad gautumėte vaizdą</string>
     <string name="save_base_64">Išsaugoti bazę64</string>
     <string name="share_base_64">Bendrinti bazę64</string>
-    <string name="options">Parinktys</string>
-    <string name="actions">Veiksmai</string>
     <string name="import_base_64">Importavimo bazė64</string>
     <string name="base_64_actions">„Base64“ veiksmai</string>
     <string name="add_outline">Pridėti kontūrą</string>
@@ -1551,8 +1507,6 @@
     <string name="mesh_gradients">Tinklelio gradientai</string>
     <string name="collection_mesh_gradients_sub">Peržiūrėkite internetinę tinklelio gradientų kolekciją</string>
     <string name="wrong_font">Galima importuoti tik TTF ir OTF šriftus</string>
-    <string name="import_font">Importuoti šriftą (TTF / OTF)</string>
-    <string name="export_fonts">Eksportuoti šriftus</string>
     <string name="imported_fonts">Importuoti šriftai</string>
     <string name="error_while_saving">Išsaugant bandymą įvyko klaida, pabandykite pakeisti išvesties aplanką</string>
     <string name="filename_is_not_set">Failo pavadinimas nenustatytas</string>
@@ -1585,8 +1539,6 @@
     <string name="gradient_maker_type_image_mesh_sub">Sukurkite pateiktų vaizdų viršaus tinklinį gradientą</string>
     <string name="points_customization">Taškų pritaikymas</string>
     <string name="grid_size">Tinklelio dydis</string>
-    <string name="resolution_x">X rezoliucija</string>
-    <string name="resolution_y">Rezoliucija Y</string>
     <string name="resolution">Rezoliucija</string>
     <string name="pixel_by_pixel">Pixel By Pixel</string>
     <string name="highlight_color">Paryškinkite spalvą</string>
@@ -1594,8 +1546,6 @@
     <string name="scan_barcode">Nuskaityti brūkšninį kodą</string>
     <string name="height_ratio">Aukščio santykis</string>
     <string name="barcode_type">Brūkšninio kodo tipas</string>
-    <string name="enforce_bw">Įgyvendinti nespalvotą</string>
-    <string name="enforce_bw_sub">Brūkšninio kodo vaizdas bus visiškai nespalvotas ir nenuspalvintas pagal programos temą</string>
     <string name="barcodes_sub">Nuskaitykite bet kokį brūkšninį kodą (QR, EAN, AZTEC ir kt.) ir gaukite jo turinį arba įklijuokite tekstą, kad sukurtumėte naują</string>
     <string name="no_barcode_found">Brūkšninio kodo nerasta</string>
     <string name="generated_barcode_will_be_here">Sugeneruotas brūkšninis kodas bus čia</string>
@@ -1722,8 +1672,6 @@
     <string name="target_lens_profile">Tikslinio objektyvo profilio failas JSON formatu</string>
     <string name="download_ready_lens_profiles">Atsisiųskite paruoštus objektyvo profilius</string>
     <string name="part_percents">Dalies procentai</string>
-    <string name="export_as_json">Eksportuoti kaip JSON</string>
-    <string name="export_as_json_sub">Nukopijuokite eilutę su paletės duomenimis kaip JSON atvaizdą</string>
     <string name="seam_carving">Siūlių drožyba</string>
     <string name="home_screen">Pagrindinis ekranas</string>
     <string name="lock_screen">Užrakinimo ekranas</string>
@@ -1744,7 +1692,6 @@
     <string name="processing_screenshot">Apdorojama ekrano kopija</string>
     <string name="screenshot_not_captured_try_again">Ekrano kopija neužfiksuota, bandykite dar kartą</string>
     <string name="skipped_saving">Išsaugojimas praleistas</string>
-    <string name="skipped_saving_multiple">%1$s failai praleisti</string>
     <string name="allow_skip_if_larger">Leisti praleisti, jei didesnis</string>
     <string name="allow_skip_if_larger_sub">Kai kuriems įrankiams bus leidžiama praleisti vaizdų įrašymą, jei gautas failo dydis būtų didesnis nei originalas</string>
     <string name="qr_type_calendar_event">Kalendoriaus įvykis</string>
@@ -1796,7 +1743,6 @@
     <string name="add_address">Pridėti adresą</string>
     <string name="website">Svetainė</string>
     <string name="add_website">Pridėti svetainę</string>
-    <string name="formatted_name">Suformatuotas pavadinimas</string>
     <string name="qr_code_top_image">Šis vaizdas bus naudojamas virš brūkšninio kodo įdėti</string>
     <string name="code_customization">Kodo pritaikymas</string>
     <string name="qr_logo_image">Šis vaizdas bus naudojamas kaip logotipas QR kodo centre</string>
@@ -1804,8 +1750,6 @@
     <string name="logo_padding">Logotipo pamušalas</string>
     <string name="logo_size">Logotipo dydis</string>
     <string name="logo_corners">Logotipo kampai</string>
-    <string name="fourth_eye">Ketvirtoji akis</string>
-    <string name="fourth_eye_description">Prideda akių simetriją prie qr kodo pridedant ketvirtą akį apatiniame galo kampe</string>
     <string name="pixel_shape">Pikselio forma</string>
     <string name="frame_shape">Rėmo forma</string>
     <string name="ball_shape">Rutulio forma</string>
@@ -1816,7 +1760,6 @@
     <string name="hyper_os_sub">Xiaomi HyperOS stilius</string>
     <string name="mask_pattern">Kaukės raštas</string>
     <string name="code_may_be_not_scannable">Šio kodo gali nepavykti nuskaityti, pakeiskite išvaizdos parametrus, kad jį būtų galima nuskaityti visuose įrenginiuose</string>
-    <string name="not_scannable">Nenuskaitoma</string>
     <string name="launcher_mode_sub">Įrankiai atrodys kaip pradinio ekrano programų paleidimo priemonė, kad būtų kompaktiškesni</string>
     <string name="launcher_mode">Paleidimo režimas</string>
     <string name="flood_fill_sub">Užpildo sritį pasirinktu teptuku ir stiliumi</string>
@@ -1893,22 +1836,14 @@
     <string name="model_scunet_gray_15_fp16">Bendras triukšmas, pilkos spalvos vaizdai</string>
     <string name="model_scunet_gray_25_fp16">Bendras triukšmas, pilkų atspalvių vaizdai, stipresni</string>
     <string name="model_scunet_gray_50_fp16">Bendras triukšmas, pilkos spalvos vaizdai, stipriausi</string>
-    <string name="model_jpeg_destroyer">Bendras suspaudimas</string>
-    <string name="model_jaywreck">Bendras suspaudimas</string>
-    <string name="model_h264">Tekstūravimas, h264 suspaudimas</string>
-    <string name="model_vhs">VHS suspaudimas</string>
     <string name="model_cinepak">Nestandartinis glaudinimas (cinepak, msvideo1, roq)</string>
     <string name="model_debink_v4">Bink suspaudimas, geriau geometrijoje</string>
     <string name="model_debink_v5">Bink suspaudimas, stipresnis</string>
     <string name="model_debink_v6">Bink suspaudimas, minkštas, išlaiko detales</string>
     <string name="model_antialias">Laiptų efekto pašalinimas, išlyginimas</string>
-    <string name="model_kdm_scans">Nuskaityti meno kūriniai/piešiniai, švelnus suspaudimas, muare</string>
-    <string name="model_bandage">Spalvų juostos</string>
-    <string name="model_halftone">Lėtas, pašalinantis pustonius</string>
     <string name="model_colorizer">Bendras pilkos spalvos / juodos spalvos vaizdų spalvinimas, geresniems rezultatams naudokite DDColor</string>
     <string name="model_deedge">Kraštų pašalinimas</string>
     <string name="model_desharpen">Pašalina perdėtą galandimą</string>
-    <string name="model_dither">Lėtas, niūrus</string>
     <string name="model_gainres">Anti-aliasing, bendrieji artefaktai, CGI</string>
     <string name="model_kdm003_scans">KDM003 nuskaito apdorojimas</string>
     <string name="model_nmkd_jaywreck3_lite">Lengvas vaizdo pagerinimo modelis</string>
@@ -1920,7 +1855,6 @@
     <string name="model_jpeg_destroyer_v2">JPEG artefaktų pašalinimas V2</string>
     <string name="model_nmkd_h264_texturize">H.264 tekstūros pagerinimas</string>
     <string name="model_vhs_sharpen">VHS ryškinimas ir tobulinimas</string>
-    <string name="merging">Sujungimas</string>
     <string name="chunk_size">Dalies dydis</string>
     <string name="overlap_size">Persidengimo dydis</string>
     <string name="note_chunk_info">Didesni nei %1$s px vaizdai bus supjaustomi ir apdorojami gabalais, juos perdengiant, kad nebūtų matomų siūlių.</string>
@@ -1960,7 +1894,6 @@
     <string name="model_spongecolor_lite">Paprastas ir greitas spalvinimas, animaciniai filmukai, ne idealu</string>
     <string name="model_deblr">Šiek tiek sumažina vaizdo susiliejimą, pagerina ryškumą, neįvedant artefaktų.</string>
     <string name="processing_channel">Ilgos operacijos</string>
-    <string name="processing_image">Apdorojamas vaizdas</string>
     <string name="processing">Apdorojimas</string>
     <string name="model_artifacts_jpg_0_20">Pašalina sunkius JPEG glaudinimo artefaktus iš labai žemos kokybės vaizdų (0–20 %).</string>
     <string name="model_artifacts_jpg_20_40">Sumažina stiprius JPEG artefaktus labai suspaustuose vaizduose (20–40 %).</string>
@@ -1968,7 +1901,6 @@
     <string name="model_artifacts_jpg_60_80">Patobulina šviesius JPEG artefaktus gana aukštos kokybės vaizduose (60–80 %).</string>
     <string name="model_artifacts_jpg_80_100">Subtiliai sumažina smulkius JPEG artefaktus beveik neprarandant vaizdus (80–100 %).</string>
     <string name="model_redetail_v2">Paryškina smulkias detales ir tekstūras, pagerina suvokiamą ryškumą be sunkių artefaktų.</string>
-    <string name="processing_finished">Apdorojimas baigtas</string>
     <string name="processing_failed">Apdoroti nepavyko</string>
     <string name="model_itf_skin_diffdetail_lite">Pagerina odos tekstūrą ir detales išlaikant natūralią išvaizdą, optimizuotą greitumui.</string>
     <string name="model_sbdv_dejpeg">Pašalina JPEG glaudinimo artefaktus ir atkuria suglaudintų nuotraukų vaizdo kokybę.</string>
@@ -2003,7 +1935,6 @@
     </plurals>
     <string name="current_model_not_chunkable">Dabartinis modelis nepalaiko smulkinimo, vaizdas bus apdorojamas originaliais matmenimis, todėl gali sunaudoti daug atminties ir kilti problemų su žemos klasės įrenginiais</string>
     <string name="chunking_disabled">Dalijimas išjungtas, vaizdas bus apdorojamas originalių matmenų, todėl gali sunaudoti daug atminties ir gali kilti problemų su žemos klasės įrenginiais, bet gali duoti geresnių išvadų rezultatų</string>
-    <string name="chunking">Susmulkinti</string>
     <string name="model_u2net">Didelio tikslumo vaizdo segmentavimo modelis, skirtas fono pašalinimui</string>
     <string name="model_u2netp">Lengva U2Net versija, skirta greičiau pašalinti foną naudojant mažiau atminties.</string>
     <string name="model_ddcolor">Visas DDColor modelis užtikrina aukštos kokybės bendrų vaizdų spalvinimą su minimaliais artefaktais. Geriausias pasirinkimas iš visų spalvinimo modelių.</string>
@@ -2036,7 +1967,6 @@
     <string name="start_drop">Pradėti Drop</string>
     <string name="end_drop">Pabaigos kritimas</string>
     <string name="downloading">Atsisiunčiama</string>
-    <string name="smooth_shapes">Lygios formos</string>
     <string name="smooth_shapes_sub">Naudokite superelipses, o ne standartinius suapvalintus stačiakampius, kad gautumėte lygesnes, natūralesnes formas</string>
     <string name="shape_type">Formos tipas</string>
     <string name="cut">Iškirpti</string>
@@ -2154,7 +2084,6 @@
     <string name="cant_remove_all">Negalima pašalinti visų puslapių</string>
     <string name="remove_pages_pdf">Pašalinti PDF puslapius</string>
     <string name="remove_pages_pdf_sub">Pašalinkite konkrečius puslapius iš PDF dokumento</string>
-    <string name="tap_to_remove">Bakstelėkite Norėdami pašalinti</string>
     <string name="manually">Rankiniu būdu</string>
     <string name="crop_pdf">Apkarpyti PDF</string>
     <string name="crop_pdf_sub">Apkarpykite dokumento puslapius iki bet kokių ribų</string>
@@ -2223,7 +2152,6 @@
     <string name="annotation_markup">Žymėjimas</string>
     <string name="annotation_unknown">Nežinoma</string>
     <string name="annotations">Anotacijos</string>
-    <string name="ungroup">Išgrupuoti</string>
     <string name="add_shadow_sub">Už sluoksnio pridėkite neryškų šešėlį su konfigūruojama spalva ir poslinkiais</string>
     <string name="distortion_filter">Turinio suvokimo iškraipymas</string>
     <string name="oom_description">Nepakanka atminties šiam veiksmui atlikti. Pabandykite naudoti mažesnį vaizdą, uždaryti kitas programas arba iš naujo paleisti programą.</string>
@@ -2337,24 +2265,19 @@
     <string name="paddle_ocr_model_tamil">tamilų</string>
     <string name="paddle_ocr_model_telugu">telugų</string>
     <string name="shader">Shader</string>
-    <string name="shader_preset">Shader iš anksto nustatytas</string>
     <string name="no_shader_selected">Nepasirinktas atspalvis</string>
     <string name="shader_studio">Shader studija</string>
     <string name="shader_studio_sub">Kurkite, redaguokite, patvirtinkite, importuokite ir eksportuokite pasirinktinius fragmentų atspalvius</string>
     <string name="saved_shaders">Išsaugoti šešėliai</string>
     <string name="shader_library_sub">Atidarykite išsaugotus šešėlius, kopijuokite, eksportuokite, bendrinkite arba ištrinkite</string>
-    <string name="new_shader">Naujas šešėliuotojas</string>
     <string name="shader_file">Shader failas</string>
-    <string name="itshader_json">.itshader JSON</string>
     <string name="shader_params_count">Parametrai: %1$d</string>
-    <string name="shader_source">Shader šaltinis</string>
     <string name="shader_main_body_info">Parašykite tik void main() turinį. Naudokite textureCoordinate UV koordinatėms ir inputImageTexture kaip šaltinio mėginių ėmimo priemonę.</string>
     <string name="shader_helper_code">Funkcijos</string>
     <string name="shader_helper_code_info">Pasirenkamos pagalbinės funkcijos, konstantos ir struktūros, įterptos prieš void main(). Uniformos generuojamos iš parametrų.</string>
     <string name="shader_no_parameters">Pridėkite uniformas čia, kai šešėliui reikia redaguojamų verčių.</string>
     <string name="reset_shader">Iš naujo nustatyti šešėlį</string>
     <string name="reset_shader_sub">Dabartinis šešėlio juodraštis bus išvalytas</string>
-    <string name="invalid_shader">Netinkamas šešėliuotojas</string>
     <string name="shader_error_unsupported_version">Nepalaikoma šešėlių versija %1$d. Palaikoma versija: %2$d.</string>
     <string name="shader_error_blank_name">Shader pavadinimo laukas negali būti tuščias.</string>
     <string name="shader_error_blank_source">Shader šaltinio laukas negali būti tuščias.</string>
@@ -2404,7 +2327,6 @@
     <string name="always_clear_exif">Visada išvalykite EXIF</string>
     <string name="always_clear_exif_sub">Išsaugodami pašalinkite vaizdo EXIF duomenis, net kai įrankis prašo išsaugoti metaduomenis</string>
     <string name="help_tips">Pagalba ir patarimai</string>
-    <string name="tutorials_count">%1$d vadovėliai</string>
     <string name="open_tool">Atidarykite įrankį</string>
     <string name="help_tips_settings_sub">Sužinokite apie pagrindinius įrankius, eksporto parinktis, PDF srautus, spalvų paslaugų programas ir dažniausiai pasitaikančių problemų pataisymus</string>
     <string name="help_category_getting_started">Darbo pradžia</string>
@@ -2877,9 +2799,6 @@
     <string name="help_tip_tool_arrangement_title">Sutvarkyti įrankius</string>
     <string name="help_tip_tool_arrangement_subtitle">Grupuokite, užsakykite, ieškokite ir prisekite įrankius, kad pagrindinis ekranas atitiktų jūsų tikrąją darbo eigą</string>
     <string name="help_tip_tool_arrangement_page_title">Padarykite pagrindinį ekraną greičiau</string>
-    <string name="help_tip_tool_arrangement_description">Įrankių išdėstymo nustatymus verta reguliuoti, kai žinote, kuriuos įrankius naudojate dažniausiai. Grupavimas padeda tyrinėti, tinkinta tvarka padeda raumenų atmintims, o mėgstamiausios leidžia kasdienius įrankius pasiekti net tada, kai visas sąrašas tampa didelis.</string>
-    <string name="help_tip_tool_arrangement_step_1">Naudokite sugrupuotą režimą mokydamiesi programos arba kai pageidaujate įrankių, suskirstytų pagal užduoties tipą.</string>
-    <string name="help_tip_tool_arrangement_step_2">Perjunkite į tinkintą tvarką, kai jau žinote dažnai naudojamus įrankius ir norite mažiau slinkti.</string>
     <string name="help_tip_tool_arrangement_step_3">Kartu naudokite paieškos nustatymus ir mėgstamiausius retus įrankius, kuriuos prisimenate pagal pavadinimą, bet nenorite, kad jie būtų matomi visą laiką.</string>
     <string name="help_tip_large_files_title">Tvarkykite didelius failus</string>
     <string name="help_tip_large_files_subtitle">Venkite lėto eksporto, atminties spaudimo ir netikėtai didelės išvesties</string>
@@ -3218,7 +3137,6 @@
     <string name="help_tip_wallpaper_export_step_3">Jei trūksta ekrano fono arba funkcija nepasiekiama, tai dažniausiai yra sistemos, leidimo arba versijos varianto apribojimas, o ne redagavimo nustatymas.</string>
     <string name="shape_by_interaction_throttle">Corners Animacija Droselis</string>
     <string name="copy_color_as">Kopijuoti spalvą kaip</string>
-    <string name="hex_and_name">HEX + vardas</string>
     <string name="model_modnet">Portretinis matinis modelis greitam žmonių iškirpimui su švelnesniais plaukais ir kraštų valdymu.</string>
     <string name="model_zero_dcepp">Greitas pagerinimas esant silpnam apšvietimui naudojant Zero-DCE++ kreivės įvertinimą.</string>
     <string name="model_restormer_deraining">Restormer vaizdo atkūrimo modelis, skirtas sumažinti lietaus juosteles ir šlapio oro artefaktus.</string>
@@ -3381,14 +3299,12 @@
     <string name="time">Laikas</string>
     <string name="shine">Blizgesys</string>
     <string name="dispersion">Sklaida</string>
-    <string name="samples">Mėginiai</string>
     <string name="angle_coefficient">Kampo koeficientas</string>
     <string name="gradient_coefficient">Gradiento koeficientas</string>
     <string name="grid_type">Tinklelio tipas</string>
     <string name="distance_power">Atstumo galia</string>
     <string name="scale_y">Y skalė</string>
     <string name="fuzziness">Neryškumas</string>
-    <string name="basis_type">Pagrindo tipas</string>
     <string name="turbulence_factor">Turbulencijos faktorius</string>
     <string name="scaling">Mastelio keitimas</string>
     <string name="iterations">Iteracijos</string>
@@ -3407,9 +3323,6 @@
     <string name="grid_hexagonal">Šešiakampis</string>
     <string name="grid_octagonal">Aštuonkampis</string>
     <string name="grid_triangular">Trikampis</string>
-    <string name="fbm_ridged">Rieduotas</string>
-    <string name="fbm_vl_noise">VL triukšmas</string>
-    <string name="fbm_sc_noise">SC triukšmas</string>
     <string name="recent">Neseniai</string>
     <string name="no_recent_filters">Dar nėra neseniai naudotų filtrų</string>
     <string name="search_keywords_texture_generation">tekstūros generatorius šlifuotas metalas kaustinės medžiagos korinis šachmatų lenta marmuras plazminis antklodė medžio plyta kamufliažas ląstelių debesis įtrūkimai audinys lapija korio ledas lavos ūkas popierius rūdys smėlio dūmai akmuo vietovė topografija vandens bangavimas</string>
@@ -3740,7 +3653,6 @@
     <string name="uuid_pattern_description">Sugeneruoja atsitiktinį universalų unikalų identifikatorių (UUID), kad užtikrintų failo pavadinimo unikalumą.</string>
     <string name="rename_cannot_undone">Failų pervadinimo anuliuoti negalima. Prieš tęsdami įsitikinkite, kad nauji pavadinimai yra teisingi.</string>
     <string name="confirm_rename_title">Patvirtinkite pervadinimą</string>
-    <string name="markup_layers_side_menu_settings">Šoninio meniu nustatymai</string>
     <string name="markup_layers_side_menu_scale">Meniu skalė</string>
     <string name="markup_layers_side_menu_alpha">Alfa meniu</string>
     <string name="auto_white_balance">Automatinis baltos spalvos balansas</string>
@@ -4000,10 +3912,8 @@
     <string name="duplicate_keep_oldest">Seniausias</string>
     <string name="duplicate_keep_first_selected">Pirma pasirinkta</string>
     <string name="keep">Laikyti</string>
-    <string name="texture_category_nature">Gamta</string>
     <string name="texture_category_materials">Medžiagos</string>
     <string name="texture_category_space">Kosmosas</string>
-    <string name="texture_category_patterns">Raštai</string>
     <string name="texture_category_abstract">Abstraktus</string>
     <string name="texture_category_ornaments">Ornamentai</string>
     <string name="texture_category_botany">Botanika</string>
@@ -4054,7 +3964,6 @@
     <string name="storage_is_read_only">Ši saugojimo vieta yra tik skaitoma. Pasirinkite kitą vietą ir bandykite dar kartą</string>
     <string name="file_is_too_large">Failas per didelis šiai saugojimo vietai arba operacijai</string>
     <string name="file_io_error">Failo nepavyko nuskaityti ar įrašyti. Iš naujo prijunkite saugyklą ir bandykite dar kartą</string>
-    <string name="results_preview">Rezultatų peržiūra</string>
     <string name="raw_development">RAW plėtra</string>
     <string name="raw_output_color_space">Išvesties spalvų erdvė</string>
     <string name="raw_highlight_recovery">Pabrėžkite atkūrimą</string>
@@ -4611,7 +4520,6 @@
     <string name="model_aesfa_style_transfer">Estetinių ypatybių stiliaus perkėlimo modelis, fiksuojantis vietinius teptuko potėpius, tekstūras, tonus ir erdvines pamatinio vaizdo ypatybes.</string>
     <string name="model_vgg19_optimization_style_transfer">Optimizavimu pagrįstas neuroninio stiliaus perdavimo modelis, kuris naudoja VGG19 funkcijas ir Gram matricas, kad atkurtų pamatinio vaizdo spalvas, tekstūras ir teptuku.</string>
     <string name="built_in_export_profiles">Integruoti profiliai</string>
-    <string name="custom_export_profiles">Individualūs profiliai</string>
     <string name="export_profile_web_optimized">Optimizuotas žiniatinklis</string>
     <string name="export_profile_web_thumbnail">Žiniatinklio miniatiūra</string>
     <string name="export_profile_instagram_square">Instagram kvadrato įrašas</string>
@@ -4786,7 +4694,6 @@
     <string name="gmic_param_metal">Metalas</string>
     <string name="gmic_param_minimum_brightness">Minimalus ryškumas</string>
     <string name="gmic_param_minimum_red_blue_ratio_in_the_fringe">Mažiausias raudonos: mėlynos spalvos santykis pakraštyje</string>
-    <string name="gmic_param_mixer">Maišytuvas</string>
     <string name="gmic_param_mixer_mode">Maišytuvo režimas</string>
     <string name="gmic_param_morph_radius">Morfo spindulys</string>
     <string name="gmic_param_noon_for_midnight">Vidurnaktis iki vidurnakčio</string>
@@ -5533,7 +5440,6 @@
     <string name="progressive_scaling">Progresyvus mastelio keitimas</string>
     <string name="procedural_dampening">Slopinimas</string>
     <string name="random_color_dispersion">Atsitiktinė spalvų dispersija</string>
-    <string name="lama_model_link">Atsisiųskite LaMa modelį</string>
     <string name="only_lama_litert_model">Galima importuoti tik .tflite LaMa modelius</string>
     <string name="delete_lama_model_sub">Ištrinti LaMa modelį? Vėliau galėsite atsisiųsti arba importuoti dar kartą</string>
     <string name="crop_preset_summary">Paraštės: kairėje %1$d%%, viršuje %2$d%%, dešinėje %3$d%%, apačioje %4$d%%</string>
@@ -5583,15 +5489,12 @@
     <string name="help_tip_gallery_search_step_2">Suteikite prieigą prie nuotraukų, kurių norite ieškoti. 14 ir naujesnėse versijose „Android“ galite leisti pasiekti tik pasirinktas nuotraukas. Jei norite rasti daugiau nuotraukų, suteikite programai prieigą prie jų.</string>
     <string name="help_tip_gallery_search_step_3">Pirmosios sąrankos metu atsisiunčiama apie 227 MB failų, skirtų nuotraukų turiniui atpažinti. Po to paruošimas ir paieška dirba jūsų įrenginyje be interneto. Jūsų nuotraukos ir paieškos užklausos nesiunčiamos į serverį.</string>
     <string name="help_tip_gallery_search_page_2_title">Ieškokite pagal pavadinimą arba aprašymą</string>
-    <string name="help_tip_gallery_search_page_2_description">Failų vardų paieška visada veikia. Įjungę semantinę nuotraukų paiešką, taip pat galite aprašyti, ką norite rasti tame pačiame lauke. Pirmiausia rodomi failo pavadinimo atitikmenys, o tada nuotraukos, kurios geriausiai atitinka aprašymą. Kiekviena nuotrauka rodoma tik vieną kartą.</string>
     <string name="help_tip_gallery_search_page_2_step_1">Norėdami ieškoti nuotraukų turinio, naudokite trumpą, konkretų aprašymą, pvz., „katė ant sofos“ arba „raudonas automobilis sniege“. Semantinė paieška palaiko daugiau nei 50 kalbų, įskaitant anglų ir rusų kalbas. Jei rezultatai nėra tokie, kokių tikėjotės, pabandykite kitus žodžius.</string>
     <string name="help_tip_gallery_search_page_2_step_2">Failo vardo paieška ignoruoja didžiąsias ir mažąsias raides ir randa tekstą bet kurioje pavadinimo vietoje. Naudokite IMG* vardams, prasidedantiems IMG, arba *.jpg pavadinimams, kurie baigiasi .jpg. Užklausa, kurios pradžioje arba pabaigoje yra žvaigždutė, ieško tik failų pavadinimų.</string>
     <string name="help_tip_gallery_search_page_2_step_3">Paieška atrodo dabartiniame albume ir pasirinktoje kategorijoje. Norėdami ieškoti visose galimose nuotraukose, albumo eilutėje pasirinkite Viskas. Failų pavadinimų paieška veikia net tada, kai failai atsisiunčiami arba ruošiamos nuotraukos. Išvalykite paieškos laukelį, kad grįžtumėte į naršymą.</string>
     <string name="help_tip_gallery_search_page_3_title">Paruoškite nuotraukas semantinei paieškai</string>
     <string name="help_tip_gallery_search_page_3_description">Programėlė analizuoja nuotraukų turinį ir išsaugo duomenis semantinei paieškai bei automatinėms kategorijoms jūsų įrenginyje. Didelės bibliotekos paruošimas gali užtrukti. Ieškoti pagal turinį tampa prieinama ruošiant nuotraukas; failo vardų paieška veikia visoje. Išsaugoti duomenys saugomi tarp programos paleidimo.</string>
-    <string name="help_tip_gallery_search_page_3_step_1">Atidarykite Paieškos nustatymus, kad pamatytumėte paruošimo eigą ir paruoštų nuotraukų skaičių. Atsisiunčiant jungiklį pakeičia eigos indikatorius; bakstelėkite jį, kad atšauktumėte. Nuotraukos ir baigti atsisiuntimai saugomi. Norėdami tęsti sąranką, vėl įjunkite semantinę nuotraukų paiešką.</string>
     <string name="help_tip_gallery_search_page_3_step_2">Kai įjungta Semantinė nuotraukų paieška, naujos ir pakeistos nuotraukos automatiškai paruošiamos fone. Nepakeistose nuotraukose naudojami išsaugoti paieškos duomenys. Jums nereikia kiekvieną kartą pradėti ruošimo rankiniu būdu.</string>
-    <string name="help_tip_gallery_search_page_3_step_3">„Android“ gali atidėti pasiruošimą, kai išsenka akumuliatoriaus energija ar saugykla. Jei pasirodo klaida, patikrinkite prieigą prie nuotraukos ir laisvos vietos. Atsisiunčiant failus taip pat reikalingas interneto ryšys. Tada bakstelėkite Bandyti dar kartą; saugomi jau paruoštų nuotraukų duomenys.</string>
     <string name="help_tip_gallery_search_page_4_title">Naršykite automatines kategorijas</string>
     <string name="help_tip_gallery_search_page_4_description">Semantinės nuotraukų paieškos grupės paruošė nuotraukas pagal jų turinį į 16 integruotų kategorijų: Žmonės, Gyvūnai, Gamta, Maistas, Dokumentai, Ekrano nuotraukos, Transporto priemonės, Kelionės, Architektūra, Menas, Sportas, Renginiai, Naktis, Paplūdimys, Kalnai ir Saulėlydis. Kategorijos gali padaryti klaidų arba praleisti kai kurias nuotraukas.</string>
     <string name="help_tip_gallery_search_page_4_step_1">Kategorijos rodomos po albumais, šalia smegenų piktogramos ir lieka matomos ieškant. Integruotos kategorijos rodomos, kai jos turi atitikčių dabartiniame albume arba yra pasirinktos. Jūsų kategorijos išlieka matomos net ir be atitikmenų. Skaičius rodo nuotraukas kategorijoje ir dabartiniame albume, neatsižvelgiant į jūsų paieškos užklausą.</string>
@@ -5689,9 +5592,7 @@
     <string name="gallery_search_download_hint">Norint ieškoti nuotraukų turinio, reikia vieną kartą atsisiųsti apie 227 MB.</string>
     <string name="gallery_search_description">Raskite nuotraukas pagal tai, kas jose yra, ir naršykite automatines kategorijas. Failų vardų paieška visada veikia.</string>
     <string name="gallery_search_hint">Failo pavadinimas arba aprašymas</string>
-    <string name="gallery_search_downloading">Atsisiunčiami failai nuotraukų analizei…</string>
     <string name="gallery_search_indexing">Ruošiamos nuotraukos: %1$d iš %2$d</string>
-    <string name="gallery_search_indexed">Nuotraukos paruoštos: %1$d</string>
     <string name="gallery_search_searching">Ieškoma nuotraukų turinio…</string>
     <string name="gallery_search_clear">Ištrinkite paieškos duomenis</string>
     <string name="gallery_search_clear_description">Išjungti semantinę nuotraukų paiešką ir ištrinti jos atsisiųstus failus bei išsaugotus paieškos duomenis? Jūsų nuotraukos, kategorijos ir slenksčio nustatymai bus išsaugoti. Failų pavadinimų paieška vis tiek veiks.</string>
@@ -5726,7 +5627,6 @@
     <string name="gallery_people_threshold_description">Padidinkite šią reikšmę, jei grupėje yra skirtingų žmonių. Sumažinkite, jei vienas asmuo yra suskirstytas į kelias grupes. Pakeitimai taikomi išsaugojus.</string>
     <string name="gallery_people_cover">Veidai grupėje</string>
     <string name="gallery_people_cover_description">Palieskite veidą, kad pasirinktumėte viršelį. Išskirkite veidus, kurie priklauso kažkam kitam; nuotraukos saugomos.</string>
-    <string name="gallery_people_exclude">Pašalinti iš grupės</string>
     <string name="gallery_people_merge">Sujungti</string>
     <string name="gallery_people_hide">Slėpti grupę</string>
     <string name="gallery_people_hide_description">Slėpti šią grupę pagrindiniame sąraše. Nuotraukos saugomos.</string>
@@ -6136,7 +6036,6 @@
     <string name="assistant_model_not_installed">Modelis neįdiegtas</string>
     <string name="assistant_stop">Sustok</string>
     <string name="assistant_regenerate">Regeneruoti</string>
-    <string name="assistant_cancelled">Atšaukta</string>
     <string name="assistant_send">Siųsti</string>
     <string name="assistant_model_unavailable">Modelis nepasiekiamas šiame įrenginyje</string>
     <string name="assistant_generation_error">Nepavyko sugeneruoti atsakymo</string>
@@ -8146,10 +8045,6 @@
     <string name="assistant_gallery_no_search">Pradėkite nuotraukų paiešką prieš ją susiaurindami arba prašydami daugiau rezultatų.</string>
     <string name="assistant_gallery_parse_error">Paaiškinkite, kokias nuotraukas rasite: aprašykite turinį, įvardinkite žmones, datas, albumą ar failo pavadinimą. Taip pat galiu padėti su ImageToolbox įrankiais ir nustatymais.</string>
     <string name="assistant_gallery_open">Atidaryti galeriją</string>
-    <string name="assistant_gallery_invalid_date">Patikslinkite datą arba intervalą, pvz., „2026 m. liepos mėn.“ arba „2026-07-01 iki 2026-07-31“. Patikrinkite, ar datos yra ir diapazonas baigiasi jam prasidėjus.</string>
-    <string name="assistant_gallery_missing_literal">Po filtro pavadinimo nurodykite albumo arba failo pavadinimą. Pavadinimus, kuriuose yra tarpų, įrašykite kabutėse.</string>
-    <string name="assistant_gallery_unsupported_condition">Ši paieška palaiko matomą turinį, pavadintus žmones, datas, vieną albumą ir failo pavadinimą. Išskyrimai, tiksli teksto arba GPS atitiktis, keli failų formatai ir pageidaujamas rezultatų skaičius dar nepalaikomi. Pakoreguokite šias sąlygas.</string>
-    <string name="assistant_gallery_ambiguous_name">Keletas įvardytų žmonių atitinka šią formuluotę. Prašome naudoti visą pavadinimą, pateiktą galerijoje.</string>
     <string name="assistant_gallery_closest">Tikslių atitikmenų nėra. Čia yra artimiausios turimos nuotraukos; jūsų žmonių, datos, albumo ir failo pavadinimų filtrai vis dar taikomi.</string>
     <string name="short_side">Trumpoji pusė</string>
     <string name="long_side">Ilgoji pusė</string>
@@ -9928,7 +9823,6 @@
     <string name="texture_quarter_turns">Ketvirčio apsisukimai</string>
     <string name="replace_exif">Pakeiskite EXIF</string>
     <string name="exif_camera_profile">Kameros profilis</string>
-    <string name="exif_profile_smartphone">Išmanusis telefonas</string>
     <string name="exif_profile_dslr">DSLR</string>
     <string name="exif_profile_mirrorless">Be veidrodžio</string>
     <string name="exif_profile_compact">Kompaktiška kamera</string>
@@ -10053,7 +9947,6 @@
     <string name="copy_palette_hex_sub">Nukopijuokite visas spalvas į mainų sritį, po vieną HEX kodą eilutėje</string>
     <string name="select_text">Pasirinkite tekstą</string>
     <string name="select_text_sub">Nukopijuokite tekstą tiesiai iš paveikslėlio</string>
-    <string name="markup_reset_text_box">Iš naujo nustatyti teksto laukelio dydį</string>
     <string name="default_paint_alpha">Numatytoji dažų alfa</string>
     <string name="text_spacing">Teksto tarpai</string>
     <string name="line_spacing">Tarpai tarp eilučių</string>
@@ -10720,8 +10613,6 @@
     <string name="video_filter_field">Paliekamas puskadris</string>
     <string name="video_filter_top_field">Viršutinis</string>
     <string name="video_filter_bottom_field">Apatinis</string>
-    <string name="video_filter_focus">Fokusavimo sritis</string>
-    <string name="video_filter_fps">Kadrai per sekundę</string>
     <string name="video_filter_selection">Taikyti intervalui</string>
     <string name="video_filter_edit_interval">Vilkite rankenas laiko juostoje</string>
     <string name="video_filter_teal_orange">Žalsvai mėlyna ir oranžinė</string>
@@ -10742,7 +10633,6 @@
     <string name="video_filter_help_motion_difference">Rodo gretimų kadrų pasikeitimus. Stacionarios vietos pajuoduoja.</string>
     <string name="video_filter_help_strobe">Sulaiko kadrus pasirinktu greičiu, nekeičiant vaizdo ar garso trukmės.</string>
     <string name="video_filter_help_scanlines">Prideda judančias horizontalias linijas kaip CRT ekranas. Sureguliuokite atstumą ir intensyvumą.</string>
-    <string name="video_filter_help_cube_lut">Pasirinkite .cube failą arba įdiegtą LUT lentelę. Stiprumas lemia, kiek pasikeis vaizdo įrašo spalvos.</string>
     <string name="video_silence_none">Naudojant šiuos nustatymus tylos nerasta</string>
     <string name="video_silence_all">Viso takelio garsumas nesiekia slenksčio. Sumažinkite slenkstį, kad liktų dalis garso.</string>
     <string name="video_silence_result">Šalinama tyla: %1$s\nVaizdo įrašo trukmė po kirpimo: %2$s</string>

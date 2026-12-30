@@ -20,12 +20,10 @@
     <string name="smth_went_wrong">Niečo sa pokazilo: %1$s</string>
     <string name="size">Veľkosť %1$s</string>
     <string name="loading">Načítava sa…</string>
-    <string name="image_too_large_preview">Obrázok je príliš veľký na zobrazenie náhľadu, ale aj tak sa ho pokúsime uložiť</string>
     <string name="pick_image">Začnite výberom obrázka</string>
     <string name="width">Šírka %1$s</string>
     <string name="height">Výška %1$s</string>
     <string name="quality">Kvalita</string>
-    <string name="extension">Rozšírenie</string>
     <string name="resize_type">Zmena typu veľkosti</string>
     <string name="explicit">Explicitné</string>
     <string name="flexible">Flexibilné</string>
@@ -41,7 +39,6 @@
     <string name="something_went_wrong">Niečo sa pokazilo</string>
     <string name="restart_app">Reštartovať aplikáciu</string>
     <string name="copied">Skopírované do schránky</string>
-    <string name="exception">Výnimka</string>
     <string name="edit_exif">Upraviť EXIF</string>
     <string name="ok">OK</string>
     <string name="no_exif">Neboli nájdené žiadne údaje EXIF</string>
@@ -191,12 +188,9 @@
     <string name="add_file_size_sub">Ak je povolené, pridá k názvu výstupného súboru šírku a výšku uloženého obrázka</string>
     <string name="delete_exif_sub">Odstráňte alebo nahraďte metadáta EXIF v dávke obrázkov</string>
     <string name="file_explorer_picker_sub">Použite zámer GetContent na výber obrázka, funguje všade, ale môže mať problémy s prijímaním vybratých obrázkov na niektorých zariadeniach, nie je to moja chyba</string>
-    <string name="options_arrangement">Usporiadanie možností</string>
     <string name="edit">Upraviť</string>
     <string name="order">Poradie</string>
     <string name="order_sub">Určuje poradie nástrojov na hlavnej obrazovke</string>
-    <string name="sequence_num">poradové číslo</string>
-    <string name="original_filename">pôvodný názov súboru</string>
     <string name="replace_sequence_number_sub">Ak je povolené, nahradí štandardnú časovú pečiatku poradovým číslom obrázka, ak používate dávkové spracovanie</string>
     <string name="load_image_from_net_sub">Načítajte ľubovoľný obrázok z internetu, zobrazte jeho ukážku, priblížte ho a ak chcete, uložte ho alebo upravte</string>
     <string name="image_link">Odkaz na obrázok</string>
@@ -233,7 +227,6 @@
     <string name="sphere_refraction">Sférický lom</string>
     <string name="refractive_index">Index lomu</string>
     <string name="glass_sphere_refraction">Lom sklenenej gule</string>
-    <string name="color_matrix">Farebná matrica</string>
     <string name="opacity">Nepriehľadnosť</string>
     <string name="quantizationLevels">Úrovne kvantovania</string>
     <string name="smooth_toon">Hladký toon</string>
@@ -254,11 +247,9 @@
     <string name="load_image_from_net">Načítať obrázok z internetu</string>
     <string name="no_image">Žiadny obrázok</string>
     <string name="explicit_description">Vynúti každý obrázok na obrázok daný parametrom Šírka a Výška – môže sa zmeniť pomer strán</string>
-    <string name="content_scale">Obsahová mierka</string>
     <string name="emojis_count">Počet emodži</string>
     <string name="add_original_filename">Pridajte pôvodný názov súboru</string>
     <string name="add_original_filename_sub">Ak je povolené, pridá pôvodný názov súboru do názvu výstupného obrázka</string>
-    <string name="filename_not_work_with_photopicker">Pridanie pôvodného názvu súboru nefunguje, ak je vybratý zdroj obrázka na výber fotografií</string>
     <string name="replace_sequence_number">Nahraďte poradové číslo</string>
     <string name="draw_on_image">Nakreslite na obrázok</string>
     <string name="file_size">Veľkosť súboru</string>
@@ -303,8 +294,6 @@
     <string name="compatibility">Kompatibilita</string>
     <string name="file_proceed">Súbor spracovaný</string>
     <string name="tools">Nástroje</string>
-    <string name="group_options_by_type">Zoskupte možnosti podľa typu</string>
-    <string name="group_options_by_type_sub">Možnosti skupín na hlavnej obrazovke ich typu namiesto vlastného usporiadania zoznamu</string>
     <string name="create">Vytvoriť</string>
     <string name="email">E-mail</string>
     <string name="enhanced_pixelation">Vylepšené pixelovanie</string>
@@ -397,7 +386,6 @@
     <string name="pipette">Pipeta</string>
     <string name="draw_mode">Režim kreslenia</string>
     <string name="create_issue">Vytvoriť problém</string>
-    <string name="something_went_wrong_emphasis">Ups… Niečo sa pokazilo. Môžete mi napísať pomocou nižšie uvedených možností a ja sa pokúsim nájsť riešenie</string>
     <string name="resize_and_convert_sub">Zmeňte veľkosť daných obrázkov alebo ich konvertujte do iných formátov. Ak vyberiete jeden obrázok, môžete tu tiež upravovať metadáta EXIF.</string>
     <string name="max_colors_count">Maximálny počet farieb</string>
     <string name="analytics_sub">Povoliť zbieranie anonymných štatistík o používaní aplikácie</string>
@@ -449,7 +437,6 @@
     <string name="hermite_sub">Matematická interpolačná technika, ktorá využíva hodnoty a derivácie v koncových bodoch úseku krivky na vytvorenie hladkej a spojitej krivky</string>
     <string name="lanczos_sub">Metóda prevzorkovania, ktorá zachováva vysokú kvalitu interpolácie pomocou aplikácie váhovej sincovej funkcie na hodnoty pixelov</string>
     <string name="mitchell_sub">Metóda prevzorkovania, ktorá využíva konvolučný filter s nastaviteľnými parametrami na dosiahnutie rovnováhy medzi ostrosťou a vyhladzovaním v zmenšenom obrázku</string>
-    <string name="spline_sub">Využívajú po častiach definované polynómové funkcie na plynulú interpoláciu a aproximáciu krivky alebo plochy, čím poskytujú flexibilné a spojité znázornenie tvaru</string>
     <string name="segmentation_mode_single_column">Jeden stĺpec</string>
     <string name="segmentation_mode_single_block">Jeden blok</string>
     <string name="segmentation_mode_single_line">Jeden riadok</string>
@@ -629,7 +616,6 @@
     <string name="spline">Spline</string>
     <string name="basic">Základný</string>
     <string name="default_value">Predvolená hodnota</string>
-    <string name="value_in_range">Hodnota v rozsahu %1$s - %2$s</string>
     <string name="sigma">Sigma</string>
     <string name="spatial_sigma">Priestorová Sigma</string>
     <string name="median_blur">Stredné rozostrenie</string>
@@ -650,7 +636,6 @@
     <string name="camera_sub">Vyfoťte sa fotoaparátom. Upozorňujeme, že z tohto zdroja je možné získať len jeden obrázok</string>
     <string name="pick_at_least_two_images">Vyberte aspoň 2 obrázky</string>
     <string name="output_image_scale">Mierka výstupného obrázku</string>
-    <string name="image_orientation">Orientácia obrázku</string>
     <string name="horizontal">Vodorovne</string>
     <string name="grain">Obilie</string>
     <string name="unsharp">Neostrý</string>
@@ -685,10 +670,7 @@
     <string name="use_size_of_first_frame_sub">Nahraďte zadanú veľkosť rozmermi prvého snímku</string>
     <string name="repeat_count">Počet opakovaní</string>
     <string name="frame_delay">Oneskorenie snímky</string>
-    <string name="millis">millis</string>
     <string name="fps">FPS</string>
-    <string name="use_lasso">Použiť Lasso</string>
-    <string name="use_lasso_sub">Používa nástroj Lasso podobne ako v režime kreslenia na vymazávanie</string>
     <string name="original_image_preview_alpha">Náhľad pôvodného obrázka Alpha</string>
     <string name="mask_filter">Filter masky</string>
     <string name="mask_filter_sub">Použiť reťazce filtrov na dané maskované oblasti, každá maskovaná oblasť môže určiť vlastnú sadu filtrov.</string>
@@ -703,7 +685,6 @@
     <string name="randomize_filename">Náhodné pomenovanie súboru</string>
     <string name="tg_chat">Telegramový chat</string>
     <string name="allow_betas_sub">Kontrola aktualizácií bude zahŕňať beta verzie aplikácií, ak je táto funkcia povolená</string>
-    <string name="draw_arrows">Kresliť šípky</string>
     <string name="old_tv">Stará televízia</string>
     <string name="shuffle_blur">Náhodné rozmazanie</string>
     <string name="recognize_text">OCR (rozpoznávanie textu)</string>
@@ -717,7 +698,6 @@
     <string name="no_data">Žiadne údaje</string>
     <string name="download_description">Aby aplikácia Tesseract OCR správne fungovala, je potrebné do vášho zariadenia stiahnuť ďalšie trénovacie dáta (%1$s).\nChcete stiahnuť dáta %2$s?</string>
     <string name="download">Stiahnuť</string>
-    <string name="no_connection">Nie je pripojenie, skontrolujte ho a skúste to znova, aby ste mohli stiahnuť modely vlakov</string>
     <string name="downloaded_languages">Stiahnuté jazyky</string>
     <string name="available_languages">Dostupné jazyky</string>
     <string name="segmentation_mode">Režim segmentácie</string>
@@ -727,7 +707,6 @@
     <string name="stitch_mode">Režim stehu</string>
     <string name="rows_count">Počet riadkov</string>
     <string name="columns_count">Počet stĺpcov</string>
-    <string name="use_pixel_switch">Použiť prepínač Pixel</string>
     <string name="use_pixel_switch_sub">Používa prepínač podobný tomu v telefóne Google Pixel</string>
     <string name="slide">Sklz</string>
     <string name="side_by_side">Vedľa seba</string>
@@ -741,8 +720,6 @@
     <string name="allow_multiple_languages">Povoliť viacero jazykov</string>
     <string name="favorite">Obľúbené</string>
     <string name="no_favorite_filters">Zatiaľ neboli pridané žiadne obľúbené filtre</string>
-    <string name="b_spline">B Spline</string>
-    <string name="b_spline_sub">Využíva po častiach definované bikubické polynómové funkcie na plynulú interpoláciu a aproximáciu krivky alebo plochy, čo umožňuje flexibilné a spojité znázornenie tvaru</string>
     <string name="native_stack_blur">Pôvodné rozostrenie</string>
     <string name="tilt_shift">Zmena sklonu</string>
     <string name="regular">Pravidelný</string>
@@ -753,7 +730,6 @@
     <string name="confetti_sub">Pri ukladaní, zdieľaní a ďalších základných akciách sa zobrazí konfety</string>
     <string name="secure_mode">Bezpečný režim</string>
     <string name="secure_mode_sub">Skryje obsah aplikácie v zozname nedávno používaných aplikácií. Nedá sa zachytiť ani nahrať.</string>
-    <string name="draw_arrows_sub">Ak je táto funkcia povolená, kresliaca dráha bude znázornená ako smerová šípka</string>
     <string name="vertical">Vertikálne</string>
     <string name="scale_small_images_to_large">Zväčšovanie malých obrázkov na veľké</string>
     <string name="images_order">Poradie obrázkov</string>
@@ -812,8 +788,6 @@
     <string name="motion_blur">Pohybový efekt</string>
     <string name="apng_type_to_image">APNG k obrázkom</string>
     <string name="select_apng_image_to_start">Začnite výberom obrázka APNG</string>
-    <string name="zip">Zip</string>
-    <string name="zip_sub">Vytvoriť súbor ZIP zo zvolených súborov alebo obrázkov</string>
     <string name="drag_handle_width">Šírka ovládacieho prvku na presun</string>
     <string name="confetti_type">Typ konfiet</string>
     <string name="festive">Slávnostné</string>
@@ -821,8 +795,6 @@
     <string name="embedded_picker">Vstavaný výberový nástroj</string>
     <string name="fullscreen_settings">Nastavenia na celú obrazovku</string>
     <string name="apng_type_to_jxl_sub">Konvertujte APNG obrázky na animované JXL obrázky</string>
-    <string name="sort_by_date_reversed">Dátum (obrátené poradie)</string>
-    <string name="sort_by_date">Dátum</string>
     <string name="pick_multiple_media">Vybrať viacero médií</string>
     <string name="material_you_switch_sub">Používa prepínač Material You založený na View, tento vyzerá lepšie ako ostatné a má pekné animácie.</string>
     <string name="fast_gaussian_blur_3d">Rýchle Gaussovo rozostrenie 3D</string>
@@ -869,8 +841,6 @@
     <string name="auto_paste">Automatické prilepenie</string>
     <string name="harmonization_color">Harmonizačná farba</string>
     <string name="harmonization_level">Úroveň harmonizácie</string>
-    <string name="lanczos_bessel">Lanczos Bessel</string>
-    <string name="lanczos_bessel_sub">Metóda prevzorkovania, ktorá zachováva vysokokvalitnú interpoláciu použitím Besselovej (jinc) funkcie na hodnoty pixelov</string>
     <string name="gif_type_to_jxl">GIF na JXL</string>
     <string name="gif_type_to_jxl_sub">Konvertujte GIF obrázky na animované JXL obrázky</string>
     <string name="apng_type_to_jxl">APNG na JXL</string>
@@ -904,8 +874,6 @@
     <string name="lstm_network">LSTM sieť</string>
     <string name="legacy">Zastarané</string>
     <string name="legacy_and_lstm">Zastarané a LSTM</string>
-    <string name="convert">Konvertovať</string>
-    <string name="convert_sub">Konvertovať dávky obrázkov do zadaného formátu</string>
     <string name="add_new_folder">Pridať nový priečinok</string>
     <string name="downscale_image_sub">Obrázok bude pred spracovaním zmenšený na menšie rozmery, čo pomáha nástroju pracovať rýchlejšie a bezpečnejšie</string>
     <string name="tag_bits_per_sample">Bitov na vzorku</string>
@@ -1074,7 +1042,6 @@
     <string name="draw_regular_star">Nakreslite pravidelnú hviezdu</string>
     <string name="draw_regular_star_sub">Nakreslite hviezdu, ktorá bude pravidelná namiesto voľnej formy</string>
     <string name="antialias">Antialias</string>
-    <string name="antialias_sub">Umožňuje antialiasing, aby sa zabránilo ostrým hranám</string>
     <string name="open_edit_instead_of_preview">Namiesto ukážky otvorte Upraviť</string>
     <string name="open_edit_instead_of_preview_sub">Keď v ImageToolbox vyberiete obrázok na otvorenie (ukážka), namiesto náhľadu sa otvorí hárok s výberom úprav</string>
     <string name="document_scanner">Skener dokumentov</string>
@@ -1089,7 +1056,6 @@
     <string name="enter_percentage">Zadajte percento</string>
     <string name="allow_enter_by_text_field">Povoliť zadávanie textovým poľom</string>
     <string name="allow_enter_by_text_field_sub">Povolí textové pole za výberom predvolieb, aby ste ich mohli zadávať za behu</string>
-    <string name="scale_color_space">Mierka farebného priestoru</string>
     <string name="linear">Lineárne</string>
     <string name="equalize_histogram_pixelation">Vyrovnať pixeláciu histogramu</string>
     <string name="grid_size_x">Veľkosť mriežky X</string>
@@ -1107,7 +1073,6 @@
     <string name="no_template_filters">Neboli pridané žiadne filtre šablón</string>
     <string name="create_new">Vytvoriť nový</string>
     <string name="scanned_qr_code_isnt_filter_template">Naskenovaný QR kód nie je platnou šablónou filtra</string>
-    <string name="scan_qr_code">Naskenujte QR kód</string>
     <string name="opened_file_have_no_filter_template">Vybratý súbor nemá žiadne údaje šablóny filtra</string>
     <string name="create_template">Vytvoriť šablónu</string>
     <string name="template_name">Názov šablóny</string>
@@ -1122,7 +1087,6 @@
     <string name="added_filter_template">Pridaná šablóna filtra s názvom \"%1$s\" (%2$s)</string>
     <string name="filter_preview">Ukážka filtra</string>
     <string name="qr_code">QR a čiarový kód</string>
-    <string name="qr_code_sub">Naskenujte QR kód a získajte jeho obsah alebo prilepte svoj reťazec a vygenerujte nový</string>
     <string name="code_content">Obsah kódu</string>
     <string name="scan_qr_code_to_replace_content">Naskenujte ľubovoľný čiarový kód, aby ste nahradili obsah v poli, alebo napíšte niečo a vygenerujte nový čiarový kód s vybraným typom</string>
     <string name="qr_description">Popis QR</string>
@@ -1257,7 +1221,6 @@
     <string name="fit_to_bounds">Fit To Bounds</string>
     <string name="fit_to_bounds_sub">Skombinujte režim zmeny veľkosti orezania s týmto parametrom, aby ste dosiahli požadované správanie (orezať/prispôsobiť pomeru strán)</string>
     <string name="languages_imported">Jazyky boli úspešne importované</string>
-    <string name="backup_ocr_models">Záložné modely OCR</string>
     <string name="import_word">Importovať</string>
     <string name="export">Exportovať</string>
     <string name="position">Poloha</string>
@@ -1277,7 +1240,6 @@
     <string name="hdr">HDR</string>
     <string name="gotham">Gotham</string>
     <string name="simple_sketch">Jednoduchá skica</string>
-    <string name="soft_glow">Mäkká žiara</string>
     <string name="color_poster">Farebný plagát</string>
     <string name="tri_tone">Tri Tone</string>
     <string name="third_color">Tretia farba</string>
@@ -1384,7 +1346,6 @@
     <string name="noise_generation_sub">Generujte rôzne zvuky ako Perlin alebo iné typy</string>
     <string name="frequency">Frekvencia</string>
     <string name="noise_type">Typ hluku</string>
-    <string name="rotation_type">Typ rotácie</string>
     <string name="fractal_type">Fraktálny typ</string>
     <string name="octaves">Oktávy</string>
     <string name="lacunarity">Lacunárnosť</string>
@@ -1468,8 +1429,6 @@
     <string name="grant_camera_permission_to_capture_image">V nastaveniach udeľte fotoaparátu povolenie na snímanie obrázka</string>
     <string name="layout">Rozloženie</string>
     <string name="main_screen_title">Názov hlavnej obrazovky</string>
-    <string name="constant_rate_factor">Faktor konštantnej rýchlosti (CRF)</string>
-    <string name="crf_sub">Hodnota %1$s znamená pomalú kompresiu, výsledkom čoho je relatívne malá veľkosť súboru. %2$s znamená rýchlejšiu kompresiu, výsledkom čoho je veľký súbor.</string>
     <string name="lut_library">Knižnica Lut</string>
     <string name="lut_library_sub">Stiahnite si kolekciu LUT, ktorú môžete použiť po stiahnutí</string>
     <string name="lut_library_update_sub">Aktualizujte kolekciu LUT (do fronty budú zaradené iba nové), ktoré môžete použiť po stiahnutí</string>
@@ -1508,7 +1467,6 @@
     <string name="settings_group_visibility_visible">Skupina nastavení \"%1$s\" bude predvolene rozbalená</string>
     <string name="base_64_tools">Nástroje Base64</string>
     <string name="base_64_tools_sub">Dekódujte reťazec Base64 na obrázok alebo zakódujte obrázok do formátu Base64</string>
-    <string name="base_64">Základ 64</string>
     <string name="not_a_valid_base_64">Poskytnutá hodnota nie je platný reťazec Base64</string>
     <string name="copy_not_a_valid_base_64">Nie je možné skopírovať prázdny alebo neplatný reťazec Base64</string>
     <string name="paste_base_64">Prilepte základ 64</string>
@@ -1516,8 +1474,6 @@
     <string name="base_64_tips">Načítať obrázok na skopírovanie alebo uloženie reťazca Base64. Ak máte samotný reťazec, môžete ho vložiť vyššie, aby ste získali obrázok</string>
     <string name="save_base_64">Uložiť Base64</string>
     <string name="share_base_64">Zdieľať Base64</string>
-    <string name="options">Možnosti</string>
-    <string name="actions">Akcie</string>
     <string name="import_base_64">Importovať Base64</string>
     <string name="base_64_actions">Akcie Base64</string>
     <string name="add_outline">Pridať obrys</string>
@@ -1546,8 +1502,6 @@
     <string name="mesh_gradients">Sieťové prechody</string>
     <string name="collection_mesh_gradients_sub">Pozrite sa na online kolekciu sieťových prechodov</string>
     <string name="wrong_font">Importovať je možné iba písma TTF a OTF</string>
-    <string name="import_font">Importovať písmo (TTF/OTF)</string>
-    <string name="export_fonts">Exportujte písma</string>
     <string name="imported_fonts">Importované písma</string>
     <string name="error_while_saving">Chyba pri pokuse o ukladanie, skúste zmeniť výstupný priečinok</string>
     <string name="filename_is_not_set">Názov súboru nie je nastavený</string>
@@ -1584,8 +1538,6 @@
     <string name="gradient_maker_type_image_mesh_sub">Vytvorte sieťový prechod v hornej časti zvolených obrázkov</string>
     <string name="points_customization">Prispôsobenie bodov</string>
     <string name="grid_size">Veľkosť mriežky</string>
-    <string name="resolution_x">Rozlíšenie X</string>
-    <string name="resolution_y">Uznesenie Y</string>
     <string name="resolution">Rozlíšenie</string>
     <string name="pixel_by_pixel">Pixel za pixelom</string>
     <string name="highlight_color">Farba zvýraznenia</string>
@@ -1593,8 +1545,6 @@
     <string name="scan_barcode">Naskenujte čiarový kód</string>
     <string name="height_ratio">Výškový pomer</string>
     <string name="barcode_type">Typ čiarového kódu</string>
-    <string name="enforce_bw">Vynútiť Č/B</string>
-    <string name="enforce_bw_sub">Obrázok čiarového kódu bude úplne čiernobiely a nebude zafarbený témou aplikácie</string>
     <string name="barcodes_sub">Naskenujte ľubovoľný čiarový kód (QR, EAN, AZTEC, …) a získajte jeho obsah alebo prilepte svoj text a vygenerujte nový</string>
     <string name="no_barcode_found">Nenašiel sa žiadny čiarový kód</string>
     <string name="generated_barcode_will_be_here">Vygenerovaný čiarový kód bude tu</string>
@@ -1724,8 +1674,6 @@
     <string name="target_lens_profile">Cieľový súbor profilu objektívu vo formáte JSON</string>
     <string name="download_ready_lens_profiles">Stiahnite si hotové profily šošoviek</string>
     <string name="part_percents">Čiastkové percentá</string>
-    <string name="export_as_json">Exportovať ako JSON</string>
-    <string name="export_as_json_sub">Skopírujte reťazec s údajmi palety ako reprezentáciu json</string>
     <string name="seam_carving">Vyrezávanie švíkov</string>
     <string name="home_screen">Domovská obrazovka</string>
     <string name="lock_screen">Uzamknúť obrazovku</string>
@@ -1746,7 +1694,6 @@
     <string name="processing_screenshot">Spracovanie snímky obrazovky</string>
     <string name="screenshot_not_captured_try_again">Snímka obrazovky nebola zachytená, skúste to znova</string>
     <string name="skipped_saving">Ukladanie bolo preskočené</string>
-    <string name="skipped_saving_multiple">%1$s súbory boli preskočené</string>
     <string name="allow_skip_if_larger">Povoliť preskočenie, ak je väčšie</string>
     <string name="allow_skip_if_larger_sub">Niektoré nástroje budú môcť preskočiť ukladanie obrázkov, ak by výsledná veľkosť súboru bola väčšia ako originál</string>
     <string name="qr_type_calendar_event">Udalosť kalendára</string>
@@ -1798,7 +1745,6 @@
     <string name="add_address">Pridať adresu</string>
     <string name="website">webové stránky</string>
     <string name="add_website">Pridať webovú stránku</string>
-    <string name="formatted_name">Formátovaný názov</string>
     <string name="qr_code_top_image">Tento obrázok sa použije na umiestnenie nad čiarový kód</string>
     <string name="code_customization">Prispôsobenie kódu</string>
     <string name="qr_logo_image">Tento obrázok bude použitý ako logo v strede QR kódu</string>
@@ -1806,8 +1752,6 @@
     <string name="logo_padding">Výplň loga</string>
     <string name="logo_size">Veľkosť loga</string>
     <string name="logo_corners">Rohy loga</string>
-    <string name="fourth_eye">Štvrté oko</string>
-    <string name="fourth_eye_description">Pridá do qr kódu symetriu oka pridaním štvrtého oka do dolného rohu</string>
     <string name="pixel_shape">Tvar pixelov</string>
     <string name="frame_shape">Tvar rámu</string>
     <string name="ball_shape">Tvar lopty</string>
@@ -1818,7 +1762,6 @@
     <string name="hyper_os_sub">Štýl podobný Xiaomi HyperOS</string>
     <string name="mask_pattern">Vzor masky</string>
     <string name="code_may_be_not_scannable">Tento kód sa nemusí dať naskenovať, zmeňte parametre vzhľadu, aby bol čitateľný na všetkých zariadeniach</string>
-    <string name="not_scannable">Nedá sa skenovať</string>
     <string name="launcher_mode_sub">Nástroje budú vyzerať ako spúšťač aplikácií na domovskej obrazovke, aby boli kompaktnejšie</string>
     <string name="launcher_mode">Režim domovskej obrazovky</string>
     <string name="flood_fill_sub">Vyplní oblasť vybraným štetcom a štýlom</string>
@@ -1895,22 +1838,14 @@
     <string name="model_scunet_gray_15_fp16">Všeobecný šum, obrázky v odtieňoch šedej</string>
     <string name="model_scunet_gray_25_fp16">Všeobecný šum, obrázky v odtieňoch šedej, silnejšie</string>
     <string name="model_scunet_gray_50_fp16">Všeobecný šum, obrázky v odtieňoch šedej, najsilnejší</string>
-    <string name="model_jpeg_destroyer">Všeobecná kompresia</string>
-    <string name="model_jaywreck">Všeobecná kompresia</string>
-    <string name="model_h264">Texturizácia, kompresia h264</string>
-    <string name="model_vhs">VHS kompresia</string>
     <string name="model_cinepak">Neštandardná kompresia (cinepak, msvideo1, roq)</string>
     <string name="model_debink_v4">Bink kompresia, lepšia na geometrii</string>
     <string name="model_debink_v5">Bink kompresia, silnejšia</string>
     <string name="model_debink_v6">Bink kompresia, mäkká, zachováva detaily</string>
     <string name="model_antialias">Eliminácia schodového efektu, vyhladenie</string>
-    <string name="model_kdm_scans">Naskenované umenie/kresby, mierna kompresia, moaré</string>
-    <string name="model_bandage">Farebné pruhovanie</string>
-    <string name="model_halftone">Pomaly, odstraňuje poltóny</string>
     <string name="model_colorizer">Všeobecný kolorizér pre obrázky v odtieňoch šedej/č. pre lepšie výsledky použite DDColor</string>
     <string name="model_deedge">Odstránenie okrajov</string>
     <string name="model_desharpen">Odstraňuje nadmerné ostrenie</string>
-    <string name="model_dither">Pomaly, váhavo</string>
     <string name="model_gainres">Anti-aliasing, všeobecné artefakty, CGI</string>
     <string name="model_kdm003_scans">Spracovanie skenov KDM003</string>
     <string name="model_nmkd_jaywreck3_lite">Ľahký model na vylepšenie obrazu</string>
@@ -1922,7 +1857,6 @@
     <string name="model_jpeg_destroyer_v2">Odstránenie artefaktov JPEG V2</string>
     <string name="model_nmkd_h264_texturize">Vylepšenie textúry H.264</string>
     <string name="model_vhs_sharpen">Zostrenie a vylepšenie VHS</string>
-    <string name="merging">Zlučovanie</string>
     <string name="chunk_size">Veľkosť kúska</string>
     <string name="overlap_size">Veľkosť prekrytia</string>
     <string name="note_chunk_info">Obrázky väčšie ako %1$s pixlov budú rozrezané a spracované na kúsky, pričom sa tieto prekrývajú, aby sa predišlo viditeľným švom.</string>
@@ -1962,7 +1896,6 @@
     <string name="model_spongecolor_lite">Jednoduché a rýchle kolorovanie, kreslené, nie ideálne</string>
     <string name="model_deblr">Mierne znižuje rozmazanie obrazu a zlepšuje ostrosť bez vnášania artefaktov.</string>
     <string name="processing_channel">Dlhobežné operácie</string>
-    <string name="processing_image">Spracovanie obrázka</string>
     <string name="processing">Spracovanie</string>
     <string name="model_artifacts_jpg_0_20">Odstraňuje ťažké artefakty kompresie JPEG na obrázkoch s veľmi nízkou kvalitou (0 – 20 %).</string>
     <string name="model_artifacts_jpg_20_40">Znižuje silné JPEG artefakty vo vysoko komprimovaných obrázkoch (20–40%).</string>
@@ -1970,7 +1903,6 @@
     <string name="model_artifacts_jpg_60_80">Zjemňuje svetlé JPEG artefakty v pomerne vysokej kvalite obrázkov (60–80%).</string>
     <string name="model_artifacts_jpg_80_100">Jemne redukuje drobné JPEG artefakty v takmer bezstratových obrázkoch (80 – 100 %).</string>
     <string name="model_redetail_v2">Zlepšuje jemné detaily a textúry a zlepšuje vnímanú ostrosť bez ťažkých artefaktov.</string>
-    <string name="processing_finished">Spracovanie ukončené</string>
     <string name="processing_failed">Spracovanie zlyhalo</string>
     <string name="model_itf_skin_diffdetail_lite">Zlepšuje textúry a detaily pokožky, pričom zachováva prirodzený vzhľad, optimalizovaný pre rýchlosť.</string>
     <string name="model_sbdv_dejpeg">Odstraňuje artefakty kompresie JPEG a obnovuje kvalitu obrazu pre komprimované fotografie.</string>
@@ -2005,7 +1937,6 @@
     </plurals>
     <string name="current_model_not_chunkable">Aktuálny model nepodporuje chunking, obraz bude spracovaný v pôvodných rozmeroch, čo môže spôsobiť vysokú spotrebu pamäte a problémy s low-end zariadeniami</string>
     <string name="chunking_disabled">Chunking deaktivovaný, obrázok bude spracovaný v pôvodných rozmeroch, čo môže spôsobiť vysokú spotrebu pamäte a problémy s lacnejšími zariadeniami, ale môže poskytnúť lepšie výsledky pri odvodzovaní</string>
-    <string name="chunking">Chunking</string>
     <string name="model_u2net">Vysoko presný model segmentácie obrazu na odstránenie pozadia</string>
     <string name="model_u2netp">Odľahčená verzia U2Net pre rýchlejšie odstraňovanie pozadia s menšou spotrebou pamäte.</string>
     <string name="model_ddcolor">Úplný model DDColor poskytuje vysokokvalitné zafarbenie pre bežné obrázky s minimálnymi artefaktmi. Najlepšia voľba zo všetkých farebných modelov.</string>
@@ -2038,7 +1969,6 @@
     <string name="start_drop">Spustite aplikáciu Drop</string>
     <string name="end_drop">End Drop</string>
     <string name="downloading">Sťahovanie</string>
-    <string name="smooth_shapes">Hladké tvary</string>
     <string name="smooth_shapes_sub">Pre hladšie a prirodzenejšie tvary použite superelipsy namiesto štandardných zaoblených obdĺžnikov</string>
     <string name="shape_type">Typ tvaru</string>
     <string name="cut">Vystrihnúť</string>
@@ -2156,7 +2086,6 @@
     <string name="cant_remove_all">Nie je možné odstrániť všetky stránky</string>
     <string name="remove_pages_pdf">Odstráňte stránky PDF</string>
     <string name="remove_pages_pdf_sub">Odstráňte konkrétne strany z dokumentu PDF</string>
-    <string name="tap_to_remove">Klepnite na Odstrániť</string>
     <string name="manually">Manuálne</string>
     <string name="crop_pdf">Orezať PDF</string>
     <string name="crop_pdf_sub">Orezanie stránok dokumentu na ľubovoľné rozmery</string>
@@ -2225,7 +2154,6 @@
     <string name="annotation_markup">značkovanie</string>
     <string name="annotation_unknown">Neznámy</string>
     <string name="annotations">Anotácie</string>
-    <string name="ungroup">Zrušiť zoskupenie</string>
     <string name="add_shadow_sub">Pridajte tieň rozostrenia za vrstvu s konfigurovateľnou farbou a posunmi</string>
     <string name="distortion_filter">Content Aware Distortion</string>
     <string name="oom_description">Nedostatok pamäte na dokončenie tejto akcie. Skúste použiť menší obrázok, zatvorte ostatné aplikácie alebo reštartujte aplikáciu.</string>
@@ -2339,24 +2267,19 @@
     <string name="paddle_ocr_model_tamil">tamilčina</string>
     <string name="paddle_ocr_model_telugu">telugčina</string>
     <string name="shader">Shader</string>
-    <string name="shader_preset">Prednastavený shader</string>
     <string name="no_shader_selected">Nie je vybratý žiadny shader</string>
     <string name="shader_studio">Shader Studio</string>
     <string name="shader_studio_sub">Vytvárajte, upravujte, overujte, importujte a exportujte vlastné shadery fragmentov</string>
     <string name="saved_shaders">Uložené shadery</string>
     <string name="shader_library_sub">Otvárajte uložené shadery, duplikujte, exportujte, zdieľajte alebo odstráňte</string>
-    <string name="new_shader">Nový shader</string>
     <string name="shader_file">Shader súbor</string>
-    <string name="itshader_json">.itshader JSON</string>
     <string name="shader_params_count">Parametre: %1$d</string>
-    <string name="shader_source">Shader zdroj</string>
     <string name="shader_main_body_info">Napíšte iba telo funkcie void main(). Použite textureCoordinate pre UV súradnice a inputImageTexture ako zdrojový vzorkovač.</string>
     <string name="shader_helper_code">Funkcie</string>
     <string name="shader_helper_code_info">Voliteľné pomocné funkcie, konštanty a štruktúry vložené pred void main(). Uniformy sú generované z parametrov.</string>
     <string name="shader_no_parameters">Tu pridajte uniformy, keď shader potrebuje upraviteľné hodnoty.</string>
     <string name="reset_shader">Resetovať shader</string>
     <string name="reset_shader_sub">Aktuálny koncept shadera bude vymazaný</string>
-    <string name="invalid_shader">Neplatný shader</string>
     <string name="shader_error_unsupported_version">Nepodporovaná verzia shadera %1$d. Podporovaná verzia: %2$d.</string>
     <string name="shader_error_blank_name">Názov tieňovača nesmie byť prázdny.</string>
     <string name="shader_error_blank_source">Zdroj tieňovania nesmie byť prázdny.</string>
@@ -2406,7 +2329,6 @@
     <string name="always_clear_exif">Vždy vymažte EXIF</string>
     <string name="always_clear_exif_sub">Odstráňte EXIF údaje obrázka pri uložení, aj keď nástroj vyžaduje uchovanie metadát</string>
     <string name="help_tips">Pomocník a tipy</string>
-    <string name="tutorials_count">%1$d návodov</string>
     <string name="open_tool">Otvorte nástroj</string>
     <string name="help_tips_settings_sub">Naučte sa hlavné nástroje, možnosti exportu, toky PDF, nástroje pre farby a opravy bežných problémov</string>
     <string name="help_category_getting_started">Začíname</string>
@@ -2885,9 +2807,6 @@
     <string name="help_tip_tool_arrangement_title">Usporiadajte nástroje</string>
     <string name="help_tip_tool_arrangement_subtitle">Zoskupujte, usporadúvajte, vyhľadávajte a pripínajte nástroje tak, aby hlavná obrazovka zodpovedala vášmu skutočnému pracovnému postupu</string>
     <string name="help_tip_tool_arrangement_page_title">Zrýchlite hlavnú obrazovku</string>
-    <string name="help_tip_tool_arrangement_description">Nastavenia usporiadania nástrojov sa oplatí vyladiť, keď viete, ktoré nástroje používate najčastejšie. Zoskupovanie pomáha skúmať, vlastné poradie pomáha svalovej pamäti a obľúbené položky udržujú každodenné nástroje dostupné, aj keď sa celý zoznam zväčší.</string>
-    <string name="help_tip_tool_arrangement_step_1">Použite skupinový režim pri učení sa aplikácie alebo keď uprednostňujete nástroje usporiadané podľa typu úlohy.</string>
-    <string name="help_tip_tool_arrangement_step_2">Prepnite na vlastné poradie, keď už poznáte svoje časté nástroje a chcete menej zvitkov.</string>
     <string name="help_tip_tool_arrangement_step_3">Nastavenia vyhľadávania a obľúbené položky používajte spolu pre zriedkavé nástroje, ktoré si pamätáte podľa názvu, ale nechcete, aby boli stále viditeľné.</string>
     <string name="help_tip_large_files_title">Manipulujte s veľkými súbormi</string>
     <string name="help_tip_large_files_subtitle">Vyhnite sa pomalému exportu, zaťaženiu pamäte a neočakávane veľkému výstupu</string>
@@ -3229,7 +3148,6 @@
     <string name="help_tip_wallpaper_export_step_3">Ak tapeta chýba alebo funkcia nie je k dispozícii, je to zvyčajne obmedzenie systému, povolenia alebo variantu zostavenia, a nie nastavenie úprav.</string>
     <string name="shape_by_interaction_throttle">Ovládanie animácie rohov</string>
     <string name="copy_color_as">Kopírovať farbu ako</string>
-    <string name="hex_and_name">HEX + meno</string>
     <string name="model_modnet">Model rohože na výšku pre rýchle vystrihovanie osôb s jemnejším vlasom a hranami.</string>
     <string name="model_zero_dcepp">Rýchle vylepšenie pri slabom osvetlení pomocou odhadu krivky Zero-DCE++.</string>
     <string name="model_restormer_deraining">Restormer model obnovy obrazu na zníženie dažďových pruhov a artefaktov z vlhkého počasia.</string>
@@ -3392,14 +3310,12 @@
     <string name="time">Čas</string>
     <string name="shine">Lesknite sa</string>
     <string name="dispersion">Disperzia</string>
-    <string name="samples">Vzorky</string>
     <string name="angle_coefficient">Koeficient uhla</string>
     <string name="gradient_coefficient">Gradientový koeficient</string>
     <string name="grid_type">Typ mriežky</string>
     <string name="distance_power">Výkon na diaľku</string>
     <string name="scale_y">Mierka Y</string>
     <string name="fuzziness">Fuzziness</string>
-    <string name="basis_type">Typ základu</string>
     <string name="turbulence_factor">Faktor turbulencie</string>
     <string name="scaling">Škálovanie</string>
     <string name="iterations">Iterácie</string>
@@ -3418,9 +3334,6 @@
     <string name="grid_hexagonal">Šesťhranné</string>
     <string name="grid_octagonal">Osemhranné</string>
     <string name="grid_triangular">Trojuholníkový</string>
-    <string name="fbm_ridged">Ridged</string>
-    <string name="fbm_vl_noise">Hluk VL</string>
-    <string name="fbm_sc_noise">SC Hluk</string>
     <string name="recent">Nedávne</string>
     <string name="no_recent_filters">Zatiaľ žiadne nedávno použité filtre</string>
     <string name="search_keywords_texture_generation">generátor textúr kartáčovaný kov žieraviny bunkový šachovnica mramor plazma deka drevo tehla maskovanie bunka oblak prasklina tkanina lístie voštinový ľad láva hmlovina papier hrdza piesok dym kameň terén topografia vlnenie vody</string>
@@ -3751,7 +3664,6 @@
     <string name="uuid_pattern_description">Generuje náhodný univerzálny jedinečný identifikátor (UUID), aby sa zabezpečila jedinečnosť súboru.</string>
     <string name="rename_cannot_undone">Premenovanie súborov nie je možné vrátiť späť. Pred pokračovaním sa uistite, že sú nové názvy správne.</string>
     <string name="confirm_rename_title">Potvrďte premenovanie</string>
-    <string name="markup_layers_side_menu_settings">Nastavenia bočnej ponuky</string>
     <string name="markup_layers_side_menu_scale">Menu mierka</string>
     <string name="markup_layers_side_menu_alpha">Menu alfa</string>
     <string name="auto_white_balance">Automatické vyváženie bielej</string>
@@ -4011,10 +3923,8 @@
     <string name="duplicate_keep_oldest">Najstaršie</string>
     <string name="duplicate_keep_first_selected">Najprv vybrané</string>
     <string name="keep">Ponechať</string>
-    <string name="texture_category_nature">Príroda</string>
     <string name="texture_category_materials">Materiály</string>
     <string name="texture_category_space">Vesmír</string>
-    <string name="texture_category_patterns">Vzory</string>
     <string name="texture_category_abstract">Abstraktné</string>
     <string name="texture_category_ornaments">Ornamenty</string>
     <string name="texture_category_botany">Botanika</string>
@@ -4065,7 +3975,6 @@
     <string name="storage_is_read_only">Toto úložisko je len na čítanie. Vyberte iné miesto a skúste to znova</string>
     <string name="file_is_too_large">Súbor je príliš veľký pre toto miesto uloženia alebo operáciu</string>
     <string name="file_io_error">Súbor sa nedal čítať ani zapisovať. Znova pripojte úložisko a skúste to znova</string>
-    <string name="results_preview">Ukážka výsledkov</string>
     <string name="raw_development">Úprava RAW</string>
     <string name="raw_output_color_space">Výstupný farebný priestor</string>
     <string name="raw_highlight_recovery">Zvýraznite obnovu</string>
@@ -4623,7 +4532,6 @@
     <string name="model_aesfa_style_transfer">Estetický model prenosu štýlu, ktorý zachytáva miestne ťahy štetcom, textúry, tóny a priestorové prvky z referenčného obrázku.</string>
     <string name="model_vgg19_optimization_style_transfer">Model prenosu neurónového štýlu založený na optimalizácii, ktorý využíva funkcie VGG19 a Gramove matice na opätovné vytvorenie farieb, textúr a štetca na referenčnom obrázku.</string>
     <string name="built_in_export_profiles">Vstavané profily</string>
-    <string name="custom_export_profiles">Vlastné profily</string>
     <string name="export_profile_web_optimized">Web optimalizovaný</string>
     <string name="export_profile_web_thumbnail">Webová miniatúra</string>
     <string name="export_profile_instagram_square">štvorcový príspevok na Instagrame</string>
@@ -4798,7 +4706,6 @@
     <string name="gmic_param_metal">Kovové</string>
     <string name="gmic_param_minimum_brightness">Minimálny jas</string>
     <string name="gmic_param_minimum_red_blue_ratio_in_the_fringe">Minimálny pomer červenej:modrej v ofine</string>
-    <string name="gmic_param_mixer">Miešačka</string>
     <string name="gmic_param_mixer_mode">Režim mixéra</string>
     <string name="gmic_param_morph_radius">Polomer morfu</string>
     <string name="gmic_param_noon_for_midnight">Poludnie na polnoc</string>
@@ -5545,7 +5452,6 @@
     <string name="progressive_scaling">Progresívne škálovanie</string>
     <string name="procedural_dampening">Tlmenie</string>
     <string name="random_color_dispersion">Náhodná disperzia farieb</string>
-    <string name="lama_model_link">Stiahnite si model LaMa</string>
     <string name="only_lama_litert_model">Importovať je možné iba modely .tflite LaMa</string>
     <string name="delete_lama_model_sub">Odstrániť model LaMa? Neskôr si ho môžete stiahnuť alebo importovať znova</string>
     <string name="crop_preset_summary">Okraje: vľavo %1$d%%, hore %2$d%%, vpravo %3$d%%, dole %4$d%%</string>
@@ -5595,15 +5501,12 @@
     <string name="help_tip_gallery_search_step_2">Povoľte prístup k fotografiám, ktoré chcete vyhľadať. V systéme Android 14 a novšom môžete povoliť prístup iba k vybraným fotografiám. Ak chcete nájsť viac fotiek, poskytnite aplikácii prístup aj k nim.</string>
     <string name="help_tip_gallery_search_step_3">Prvé nastavenie stiahne približne 227 MB súborov na rozpoznanie obsahu fotografií. Potom bude príprava a vyhľadávanie fungovať na vašom zariadení bez internetu. Vaše fotografie a vyhľadávacie dopyty sa neodosielajú na server.</string>
     <string name="help_tip_gallery_search_page_2_title">Hľadajte podľa názvu alebo popisu</string>
-    <string name="help_tip_gallery_search_page_2_description">Vyhľadávanie názvu súboru vždy funguje. Keď je sémantické vyhľadávanie fotografií zapnuté, môžete tiež opísať, čo chcete nájsť v rovnakom poli. Najprv sa zobrazia zhodné názvy súborov a potom fotografie, ktoré najlepšie zodpovedajú vášmu popisu. Každá fotografia sa zobrazí iba raz.</string>
     <string name="help_tip_gallery_search_page_2_step_1">Ak chcete vyhľadať obsah fotografie, použite krátky, špecifický popis, napríklad „mačka na pohovke“ alebo „červené auto na snehu“. Sémantické vyhľadávanie podporuje viac ako 50 jazykov vrátane angličtiny a ruštiny. Ak výsledky nie sú také, aké ste očakávali, skúste iné slová.</string>
     <string name="help_tip_gallery_search_page_2_step_2">Vyhľadávanie názvu súboru ignoruje malé a veľké písmená a nájde text kdekoľvek v názve. Použite IMG* pre mená začínajúce na IMG alebo *.jpg pre mená končiace na .jpg. Dotaz s hviezdičkou na začiatku alebo konci vyhľadáva iba názvy súborov.</string>
     <string name="help_tip_gallery_search_page_2_step_3">Vyhľadá sa v rámci aktuálneho albumu a vybranej kategórie. Ak chcete vyhľadať všetky dostupné fotografie, vyberte položku Všetky v riadku albumu. Vyhľadávanie názvu súboru funguje aj počas sťahovania súborov alebo prípravy fotografií. Ak sa chcete vrátiť k prehliadaniu, vymažte vyhľadávacie pole.</string>
     <string name="help_tip_gallery_search_page_3_title">Pripravte fotografie na sémantické vyhľadávanie</string>
     <string name="help_tip_gallery_search_page_3_description">Aplikácia analyzuje obsah fotografií a ukladá údaje pre sémantické vyhľadávanie a automatické kategórie vo vašom zariadení. Príprava veľkej knižnice môže chvíľu trvať. Vyhľadávanie podľa obsahu bude dostupné po príprave fotografií; vyhľadávanie názvu súboru funguje v celom rozsahu. Uložené údaje sa uchovávajú medzi spustením aplikácie.</string>
-    <string name="help_tip_gallery_search_page_3_step_1">Otvorte nastavenia vyhľadávania a pozrite si priebeh prípravy a počet pripravených fotografií. Počas sťahovania prepínač nahradí indikátor priebehu; klepnutím naň zrušíte. Fotografie a dokončené sťahovanie sa uchovávajú. Ak chcete pokračovať v nastavovaní, znova zapnite sémantické vyhľadávanie fotografií.</string>
     <string name="help_tip_gallery_search_page_3_step_2">Keď je sémantické vyhľadávanie fotografií zapnuté, na pozadí sa automaticky pripravujú nové a zmenené fotografie. Nezmenené fotografie používajú uložené údaje vyhľadávania. Prípravu nemusíte zakaždým spustiť manuálne.</string>
-    <string name="help_tip_gallery_search_page_3_step_3">Android môže oneskoriť prípravu, keď je batéria alebo úložisko nízke. Ak sa zobrazí chyba, skontrolujte prístup k fotografii a voľné miesto. Počas sťahovania súborov je potrebné aj internetové pripojenie. Potom klepnite na Skúsiť znova; údaje pre už pripravené fotografie sa uchovávajú.</string>
     <string name="help_tip_gallery_search_page_4_title">Prehľadávať automatické kategórie</string>
     <string name="help_tip_gallery_search_page_4_description">Skupiny sémantického vyhľadávania fotografií pripravili fotografie podľa ich obsahu do 16 vstavaných kategórií: Ľudia, Zvieratá, Príroda, Jedlo, Dokumenty, Snímky obrazovky, Vozidlá, Cestovanie, Architektúra, Umenie, Šport, Udalosti, Noc, Pláž, Hory a Západ slnka. Kategórie môžu robiť chyby alebo môžu vynechať niektoré fotografie.</string>
     <string name="help_tip_gallery_search_page_4_step_1">Kategórie sa zobrazujú pod albumami vedľa ikony mozgu a zostávajú viditeľné pri vyhľadávaní. Vstavané kategórie sa zobrazia, keď majú zhody v aktuálnom albume alebo sú vybraté. Vaše vlastné kategórie zostávajú viditeľné aj bez zhôd. Počet zobrazuje fotografie v kategórii a aktuálnom albume bez ohľadu na váš vyhľadávací dopyt.</string>
@@ -5701,9 +5604,7 @@
     <string name="gallery_search_download_hint">Vyhľadávanie obsahu fotografií vyžaduje jednorazové stiahnutie približne 227 MB.</string>
     <string name="gallery_search_description">Nájdite fotografie podľa toho, čo je v nich, a prehliadajte automatické kategórie. Vyhľadávanie názvu súboru vždy funguje.</string>
     <string name="gallery_search_hint">Názov súboru alebo popis</string>
-    <string name="gallery_search_downloading">Sťahujú sa súbory na analýzu fotografií…</string>
     <string name="gallery_search_indexing">Pripravujú sa fotografie: %1$d z %2$d</string>
-    <string name="gallery_search_indexed">Pripravené fotografie: %1$d</string>
     <string name="gallery_search_searching">Hľadá sa obsah fotografie…</string>
     <string name="gallery_search_clear">Odstrániť údaje vyhľadávania</string>
     <string name="gallery_search_clear_description">Vypnúť sémantické vyhľadávanie fotografií a odstrániť stiahnuté súbory a uložené údaje vyhľadávania? Vaše fotografie, kategórie a nastavenia prahu sa zachovajú. Vyhľadávanie názvu súboru bude stále fungovať.</string>
@@ -5738,7 +5639,6 @@
     <string name="gallery_people_threshold_description">Zvýšte túto hodnotu, ak skupina obsahuje rôznych ľudí. Znížte ju, ak je jedna osoba rozdelená do niekoľkých skupín. Zmeny sa prejavia pri uložení.</string>
     <string name="gallery_people_cover">Tváre v skupine</string>
     <string name="gallery_people_cover_description">Klepnutím na tvár vyberte kryt. Vylúčte tváre, ktoré patria niekomu inému; fotografie sa uchovávajú.</string>
-    <string name="gallery_people_exclude">Vylúčiť zo skupiny</string>
     <string name="gallery_people_merge">Zlúčiť</string>
     <string name="gallery_people_hide">Skryť skupinu</string>
     <string name="gallery_people_hide_description">Skryť túto skupinu z hlavného zoznamu. Fotografie sa uchovávajú.</string>
@@ -6156,7 +6056,6 @@
     <string name="assistant_model_not_installed">Model nie je nainštalovaný</string>
     <string name="assistant_stop">Stop</string>
     <string name="assistant_regenerate">Regenerovať</string>
-    <string name="assistant_cancelled">Zrušené</string>
     <string name="assistant_send">Odoslať</string>
     <string name="assistant_model_unavailable">Model nie je v tomto zariadení k dispozícii</string>
     <string name="assistant_generation_error">Nepodarilo sa vygenerovať odpoveď</string>
@@ -8176,10 +8075,6 @@
     <string name="assistant_gallery_no_search">Pred zúžením alebo požiadaním o ďalšie výsledky spustite vyhľadávanie fotografií.</string>
     <string name="assistant_gallery_parse_error">Ujasnite si, aké fotografie nájdete: popíšte obsah, mená ľudí, dátumy, album alebo názov súboru. Môžem tiež pomôcť s nástrojmi a nastaveniami ImageToolbox.</string>
     <string name="assistant_gallery_open">Otvoriť galériu</string>
-    <string name="assistant_gallery_invalid_date">Upresnite dátum alebo rozsah, napríklad „Júl 2026“ alebo „2026-07-01 až 2026-07-31“. Skontrolujte, či existujú dátumy a či rozsah končí po jeho začatí.</string>
-    <string name="assistant_gallery_missing_literal">Za názvom filtra zadajte album alebo názov súboru. Názvy obsahujúce medzery vložte do úvodzoviek.</string>
-    <string name="assistant_gallery_unsupported_condition">Toto vyhľadávanie podporuje viditeľný obsah, pomenované osoby, dátumy, jeden album a názov súboru. Vylúčenia, presné zhody textu alebo GPS, viaceré formáty súborov a požadovaný počet výsledkov zatiaľ nie sú podporované. Upravte tieto podmienky.</string>
-    <string name="assistant_gallery_ambiguous_name">Viaceré menované osoby zodpovedajú tejto formulácii. Prosím, použite celé meno zobrazené v galérii.</string>
     <string name="assistant_gallery_closest">Žiadne presné zhody. Tu sú najbližšie dostupné fotografie; filtre ľudí, dátumu, albumov a súborov sú stále použité.</string>
     <string name="short_side">Krátka strana</string>
     <string name="long_side">Dlhá strana</string>
@@ -9972,7 +9867,6 @@
     <string name="texture_quarter_turns">Štvrť otáčky</string>
     <string name="replace_exif">Nahradiť EXIF</string>
     <string name="exif_camera_profile">Profil fotoaparátu</string>
-    <string name="exif_profile_smartphone">Smartfón</string>
     <string name="exif_profile_dslr">DSLR</string>
     <string name="exif_profile_mirrorless">Bez zrkadla</string>
     <string name="exif_profile_compact">Kompaktný fotoaparát</string>
@@ -10097,7 +9991,6 @@
     <string name="copy_palette_hex_sub">Skopírujte všetky farby do schránky, jeden HEX kód na riadok</string>
     <string name="select_text">Vyberte text</string>
     <string name="select_text_sub">Skopírujte text priamo z obrázka</string>
-    <string name="markup_reset_text_box">Obnoviť veľkosť textového poľa</string>
     <string name="default_paint_alpha">Predvolená farba Alpha</string>
     <string name="text_spacing">Medzery textu</string>
     <string name="line_spacing">Riadkovanie</string>
@@ -10722,8 +10615,6 @@
     <string name="video_filter_field">Polsnímka na zachovanie</string>
     <string name="video_filter_top_field">Horná</string>
     <string name="video_filter_bottom_field">Dolná</string>
-    <string name="video_filter_focus">Oblasť zaostrenia</string>
-    <string name="video_filter_fps">Počet snímok za sekundu</string>
     <string name="video_filter_selection">Použiť na interval</string>
     <string name="video_filter_edit_interval">Potiahnite rukoväte na časovej osi</string>
     <string name="video_filter_teal_orange">Tyrkysová a oranžová</string>
@@ -10744,7 +10635,6 @@
     <string name="video_filter_help_motion_difference">Zobrazuje zmeny medzi susednými snímkami. Stacionárne oblasti sčernejú.</string>
     <string name="video_filter_help_strobe">Podrží snímky zvolenou rýchlosťou bez zmeny trvania videa alebo zvuku.</string>
     <string name="video_filter_help_scanlines">Pridáva pohyblivé horizontálne čiary ako na CRT obrazovke. Upravte rozstup a intenzitu.</string>
-    <string name="video_filter_help_cube_lut">Vyberte súbor .cube alebo nainštalovanú tabuľku LUT. Intenzita určuje mieru úpravy farieb vo videu.</string>
     <string name="video_silence_none">Pri týchto nastaveniach sa nenašlo žiadne ticho</string>
     <string name="video_silence_all">Hlasitosť celej stopy je pod prahom. Znížte prah, aby ste zachovali časť zvuku.</string>
     <string name="video_silence_result">Ticho na odstránenie: %1$s\nDĺžka videa po orezaní: %2$s</string>

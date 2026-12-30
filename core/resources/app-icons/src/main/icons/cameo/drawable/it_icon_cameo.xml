@@ -24,10 +24,10 @@
         android:fillColor="@color/it_cameo_background" />
     <path
         android:pathData="M15 0L38 28L30 40L0 15ZM93 0L70 28L78 40L108 15ZM30 70L0 94V104L46 85ZM78 70L108 94V104L62 85Z"
-        android:fillColor="@color/it_cameo_gradient_2" />
+        android:fillColor="@color/it_bright_gold_gradient" />
     <path
         android:pathData="M22 52C22 5 86 5 86 52C86 102 22 102 22 52Z"
-        android:fillColor="@color/it_cameo_gradient_2" />
+        android:fillColor="@color/it_bright_gold_gradient" />
     <path
         android:pathData="M25 52C25 10 83 10 83 52C83 97 25 97 25 52Z"
         android:fillColor="#F6D3B8" />

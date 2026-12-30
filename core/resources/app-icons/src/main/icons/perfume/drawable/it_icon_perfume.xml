@@ -33,7 +33,7 @@
         android:fillColor="#FFF9EA" />
     <path
         android:pathData="M45 31V26H63V31Z"
-        android:fillColor="@color/it_perfume_gradient_2" />
+        android:fillColor="@color/it_bright_gold_gradient" />
     <path
         android:pathData="M42 22L46 19H62L66 22L61 27H47Z"
         android:fillColor="#98325D" />
@@ -60,7 +60,7 @@
         android:strokeLineCap="round" />
     <path
         android:pathData="M54 76.4 60.8 81 54 85.6 47.2 81ZM40 78 43 81 40 84 37 81ZM68 78 71 81 68 84 65 81Z"
-        android:fillColor="@color/it_perfume_gradient_2" />
+        android:fillColor="@color/it_bright_gold_gradient" />
     <path
         android:pathData="M54 78.1 58.1 81 54 83.9 49.9 81Z"
         android:fillColor="#A73055" />

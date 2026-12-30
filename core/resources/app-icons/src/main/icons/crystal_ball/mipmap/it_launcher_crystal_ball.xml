@@ -39,7 +39,7 @@
             android:fillColor="#352539" />
         <path
             android:pathData="M25 65q8 11 18 13l22 0q14-3 19-13q0 13-13 16l1.84 3.68c-2.09 1.29-4.33 2.37-6.68 3.22L61 82L46 82l-4.91 5.61c-2.18-.83-4.25-1.87-6.2-3.09L37 81Q25 77 25 65Z"
-            android:fillColor="@color/it_crystal_ball_gradient_3" />
+            android:fillColor="@color/it_antique_gold_gradient" />
         <path
             android:pathData="M53.95 18q-2.11 4.53-.74 7.41Q54.91 28.99 62 30q-6.21 3.72-10.1 2.05Q49.52 31.03 48 28q-1.53-3.05-.87-5.52q.65-2.45 3.44-4.32c1.11-.1 2.24-.16 3.38-.16Z"
             android:fillColor="#FFF1C9" />

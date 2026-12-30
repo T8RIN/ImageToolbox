@@ -19,14 +19,12 @@
     <string name="width">Leveys %1$s</string>
     <string name="height">Korkeus %1$s</string>
     <string name="quality">Laatu</string>
-    <string name="extension">Lisäosa</string>
     <string name="resize_type">Koon muunto tyyppi</string>
     <string name="explicit">Selkeää</string>
     <string name="pick_image_alt">Valitse kuva</string>
     <string name="stay">Pysy</string>
     <string name="smth_went_wrong">Jokin meni väärin: %1$s</string>
     <string name="size">Koko %1$s</string>
-    <string name="image_too_large_preview">"Kuva on liian iso esikatseltavaksi, mutta tallennusta yritetään  joka tapauksessa"</string>
     <string name="pick_image">Valitse kuva aloittaaksesi</string>
     <string name="flexible">Joustava</string>
     <string name="reset_image">Palauta kuva</string>
@@ -42,7 +40,6 @@
     <string name="restart_app">Käynnistä sovellus uudelleen</string>
     <string name="edit_exif">Muokkaa EXIF</string>
     <string name="ok" tools:ignore="ButtonCase,Typos">Ok</string>
-    <string name="exception">Poikkeus</string>
     <string name="loading">Ladataan…</string>
     <string name="add_tag">Lisää tagi</string>
     <string name="save">Tallenna</string>
@@ -157,25 +154,20 @@
     <string name="photo_picker_sub">Androidin moderni kuvan valitsin mikä ilmestyy näytön alareunaan, voi toimia vain Android 12+ . Siinä on ongelmia EXIF metadatan vastaanottamisessa</string>
     <string name="gallery_picker_sub">Yksinkertainen galleria kuvan valitsin. Toimii vain jos sinulla on sovellus mikä tarjoaa median valintaa</string>
     <string name="file_explorer_picker_sub">Käytä GetContent tarkoituksena valita kuva. Toimii missä vain, mutta siinä tiedetään olevan ongelmia kuvien valinnassa joillakin laitteilla. Se ei ole minun vikani.</string>
-    <string name="options_arrangement">Vaihtoehtojen järjestely</string>
     <string name="edit">Muokkaa</string>
     <string name="order">Järjestys</string>
     <string name="order_sub">Päättää työkalujen järjestyksen päänäytöllä</string>
     <string name="emojis_count">Emojien lukumäärä</string>
-    <string name="sequence_num">SekvenssiNum</string>
-    <string name="original_filename">AlkuperäinenTiedostonimi</string>
     <string name="add_original_filename">Lisää alkuperäinen tiedostonimi</string>
     <string name="add_original_filename_sub">Jos käytössä, lisää alkuperäisen tiedostonimen tuloskuvan nimeen</string>
     <string name="replace_sequence_number">Korvaa sekvenssi numero</string>
     <string name="replace_sequence_number_sub">Jos käytössä, korvaa standardin aikaleiman kuvan sekvenssi numerolla, jos käytät eräkäsittelyä</string>
-    <string name="filename_not_work_with_photopicker">Alkuperäisen tiedostonimen lisääminen ei toimi, jos kuvan valitsin lähde on valittuna</string>
     <string name="load_image_from_net">Verkko Kuva Lataus</string>
     <string name="load_image_from_net_sub">Lataa joku kuva verkosta esikatseluun, zoomaa, editoi ja tallenna se jos haluat.</string>
     <string name="no_image">Ei kuvaa</string>
     <string name="image_link">Kuvan linkki</string>
     <string name="fill">Täytä</string>
     <string name="fit">Sovita</string>
-    <string name="content_scale">Sisällön skaalaus</string>
     <string name="explicit_description">Muuta kuvan kokoa annettuun leveyteen ja pituuteen. Kuvan kuvasuhde voi muuttua.</string>
     <string name="flexible_description">Muokkaa leveiden kuvien kokoa annettuun leveyteen tai pituuteen. Kaikki koon laskennat tehdään tallennuksen jälkeen. Kuvien kuvasuhde säilytetään</string>
     <string name="brightness">Kirkkaus</string>
@@ -235,7 +227,6 @@
     <string name="sphere_refraction">Ympyrätaittuminen</string>
     <string name="refractive_index">taitekerroin</string>
     <string name="glass_sphere_refraction">Lasiympyrän taittuminen</string>
-    <string name="color_matrix">Värimatrix</string>
     <string name="opacity">Läpinäkymättömyys</string>
     <string name="limits_resize">Muokkaa rajoissa</string>
     <string name="limits_resize_sub">Muokkaa kuvia annettuun leveyteen ja pituuteen säilyttäen silti kuvasuhteen</string>
@@ -297,8 +288,6 @@
     <string name="auto_cache_clearing">Automaattinen välimuistin tyhjennys</string>
     <string name="create">Luo</string>
     <string name="tools">Työkalut</string>
-    <string name="group_options_by_type">Ryhmitä vaihtoehdot tyypin mukaan</string>
-    <string name="group_options_by_type_sub">Ryhmittää vaihtoehdot päänäytöllä niiden tyypin mukaan, muokatun lista järjestelyn sijaan</string>
     <string name="cannot_change_arrangement_while_options_grouping_enabled">Listausta ei voida muuttaa kun ryhmitys vaihtoehto on käytössä</string>
     <string name="edit_screenshot">Muokkaa kuvankaapausta</string>
     <string name="secondary_customization">Toissijainen muokkaus</string>
@@ -358,7 +347,6 @@
     <string name="pipette">Pipetti</string>
     <string name="draw_mode">Piirostila</string>
     <string name="create_issue">Luo julkaisu</string>
-    <string name="something_went_wrong_emphasis">Hupsis… Jotain meni pieleen. Voit kirjoittaa minulle käyttäen vaihtoehtoja alhaalla ja yritän löytää ratkaisun</string>
     <string name="resize_and_convert">Muokkaa Ja Muunna</string>
     <string name="resize_and_convert_sub">Muokkaa annettujen kuvien kokoa tai muunna ne muihin formaateihin. EXIF metatietoa voidaan myös muokata täällä jos valitaan yksittäinen kuva.</string>
     <string name="max_colors_count">Suurin väri määrä</string>
@@ -373,8 +361,6 @@
     <string name="updates">Päivitykset</string>
     <string name="allow_betas">Salli beetat</string>
     <string name="allow_betas_sub">Päivitysten tarkastus tulee sisältämään beetaversiot, jos kytketty päälle</string>
-    <string name="draw_arrows">Piirrä nuolia</string>
-    <string name="draw_arrows_sub">Jos käytössä, polkujen piirtäminen tullaan näyttämään osoittavina nuolina</string>
     <string name="brush_softness">Pensselin pehmeys</string>
     <string name="crop_description">Kuvat tulevat olemaan keskitettyjä määritettyyn kokoon. Kankaat laajennetaan annetulla taustavärillä jos kuva on pienempi kun annetut mitat.</string>
     <string name="donation">Lahjoitus</string>
@@ -382,7 +368,6 @@
     <string name="image_stitching_sub">Yhdistä annetut kuvat saadaksesi yhden ison kuvan</string>
     <string name="pick_at_least_two_images">Valitse ainakin 2 kuvaa</string>
     <string name="output_image_scale">Tuloskuvan skaalaus</string>
-    <string name="image_orientation">Kuvan suunta</string>
     <string name="horizontal">Horisontaalinen</string>
     <string name="vertical">Vertikaalinen</string>
     <string name="scale_small_images_to_large">Skaalaa pienet kuvat suuriksi</string>
@@ -481,7 +466,6 @@
     <string name="buttons_shadow_sub">Piirrä varjo painikkeiden taakse</string>
     <string name="app_bars_shadow">Sovelluspalkit</string>
     <string name="app_bars_shadow_sub">Piirrä varjo sovelluspalkkien taakse</string>
-    <string name="value_in_range">Arvo välillä %1$s - %2$s</string>
     <string name="auto_rotate_limits">Automaattinen kierto</string>
     <string name="auto_rotate_limits_sub">Mahdollistaa rajaruudun käyttöönoton kuvan suunnassa</string>
     <string name="draw_path_mode">Piirrä polkutila</string>
@@ -545,7 +529,6 @@
     <string name="hermite_sub">Matemaattinen interpolointitekniikka, joka käyttää arvoja ja johdannaisia käyräsegmentin päätepisteissä luomaan tasaisen ja jatkuvan käyrän</string>
     <string name="lanczos_sub">Uudelleennäytteistysmenetelmä, joka ylläpitää korkealaatuista interpolaatiota käyttämällä painotettua sinc-funktiota pikseliarvoihin</string>
     <string name="mitchell_sub">Uudelleennäytteenottomenetelmä, joka käyttää konvoluutiosuodatinta säädettävillä parametreilla saavuttaakseen tasapainon terävyyden ja anti-aliasoinnin välillä skaalatussa kuvassa</string>
-    <string name="spline_sub">Käyttää paloittain määriteltyjä polynomifunktioita käyrän tai pinnan sujuvaan interpoloimiseen ja approksimoimiseen, mikä tarjoaa joustavan ja jatkuvan muodon esityksen</string>
     <string name="only_clip">Vain klippi</string>
     <string name="only_clip_sub">Tallennusta tallennustilaan ei suoriteta, vaan kuvaa yritetään laittaa vain leikepöydälle</string>
     <string name="restore_background_sub">Sivellin palauttaa taustan poistamisen sijaan</string>
@@ -560,11 +543,9 @@
     <string name="no_data">Ei dataa</string>
     <string name="download_description">Jotta Tesseract OCR toimisi oikein, laitteellesi on ladattava lisää harjoitustietoja (%1$s).\nHaluatko ladata %2$s-tiedot?</string>
     <string name="download">Lataa</string>
-    <string name="no_connection">Ei yhteyttä, tarkista se ja yritä uudelleen ladataksesi junamallit</string>
     <string name="downloaded_languages">Ladatut kielet</string>
     <string name="available_languages">Saatavilla olevat kielet</string>
     <string name="segmentation_mode">Segmentointitila</string>
-    <string name="use_pixel_switch">Käytä Pixel Switchiä</string>
     <string name="use_pixel_switch_sub">Käyttää Google Pixelin kaltaista kytkintä</string>
     <string name="saved_to_original">Ylikirjoitettu tiedosto nimellä %1$s alkuperäisessä kohteessa</string>
     <string name="magnifier">Suurennuslasi</string>
@@ -640,10 +621,7 @@
     <string name="use_size_of_first_frame_sub">Korvaa määritetty koko ensimmäisen kehyksen mitoilla</string>
     <string name="repeat_count">Toista Count</string>
     <string name="frame_delay">Kehyksen viive</string>
-    <string name="millis">millis</string>
     <string name="fps">FPS</string>
-    <string name="use_lasso">Käytä Lassoa</string>
-    <string name="use_lasso_sub">Käyttää Lassoa kuten piirustustilassa pyyhkimiseen</string>
     <string name="original_image_preview_alpha">Alkuperäisen kuvan esikatselu Alpha</string>
     <string name="confetti">Konfetti</string>
     <string name="confetti_sub">Konfettia näytetään tallennuksen, jakamisen ja muiden ensisijaisten toimien yhteydessä</string>
@@ -673,8 +651,6 @@
     <string name="sigma">Sigma</string>
     <string name="spatial_sigma">Spatiaalinen Sigma</string>
     <string name="median_blur">Mediaani sumeus</string>
-    <string name="b_spline">B Spline</string>
-    <string name="b_spline_sub">Käyttää paloittain määriteltyjä bikuutiopolynomifunktioita käyrän tai pinnan sujuvaan interpoloimiseen ja approksimoimiseen, joustavaan ja jatkuvaan muodon esitykseen</string>
     <string name="native_stack_blur">Alkuperäinen pinon sumennus</string>
     <string name="tilt_shift">Tilt Shift</string>
     <string name="glitch">Virhe</string>
@@ -812,8 +788,6 @@
     <string name="apng_type_to_apng">Kuvat APNG:hen</string>
     <string name="select_apng_image_to_start">Aloita valitsemalla APNG-kuva</string>
     <string name="motion_blur">Liikesumennus</string>
-    <string name="zip">Postinumero</string>
-    <string name="zip_sub">Luo Zip-tiedosto annetuista tiedostoista tai kuvista</string>
     <string name="drag_handle_width">Vedä kahvan leveys</string>
     <string name="confetti_type">Konfetti tyyppi</string>
     <string name="festive">Juhlava</string>
@@ -834,8 +808,6 @@
     <string name="auto_paste_sub">Sallii sovelluksen liittää leikepöydän tiedot automaattisesti, joten ne näkyvät päänäytössä ja voit käsitellä niitä</string>
     <string name="harmonization_color">Harmonisointiväri</string>
     <string name="harmonization_level">Harmonisointitaso</string>
-    <string name="lanczos_bessel">Lanczos Bessel</string>
-    <string name="lanczos_bessel_sub">Uudelleennäytteenottomenetelmä, joka ylläpitää korkealaatuista interpolointia käyttämällä Bessel-funktiota (jinc) pikseliarvoihin</string>
     <string name="gif_type_to_jxl">GIF JXL:ään</string>
     <string name="gif_type_to_jxl_sub">Muunna GIF-kuvat JXL-animoiduiksi kuviksi</string>
     <string name="apng_type_to_jxl">APNG - JXL</string>
@@ -854,8 +826,6 @@
     <string name="compression_type">Pakkaustyyppi</string>
     <string name="speed_sub">Säätää tuloksena olevan kuvan dekoodausnopeutta, tämän pitäisi auttaa avaamaan tuloksena olevaa kuvaa nopeammin, arvo %1$s tarkoittaa hitainta dekoodausta, kun taas %2$s - nopein, tämä asetus voi suurentaa ulostulokuvan kokoa</string>
     <string name="sorting">Lajittelu</string>
-    <string name="sort_by_date">Päivämäärä</string>
-    <string name="sort_by_date_reversed">Päivämäärä (käännetty)</string>
     <string name="sort_by_name">Nimi</string>
     <string name="sort_by_name_reversed">Nimi (käänteinen)</string>
     <string name="channels_configuration">Kanavien asetukset</string>
@@ -905,8 +875,6 @@
     <string name="legacy">Legacy</string>
     <string name="lstm_network">LSTM verkko</string>
     <string name="legacy_and_lstm">Legacy &amp; LSTM</string>
-    <string name="convert">Muuntaa</string>
-    <string name="convert_sub">Muunna kuvaerät annettuun muotoon</string>
     <string name="add_new_folder">Lisää uusi kansio</string>
     <string name="tag_bits_per_sample">Bittiä näytettä kohti</string>
     <string name="tag_compression">Puristus</string>
@@ -1074,7 +1042,6 @@
     <string name="draw_regular_star">Piirrä tavallinen tähti</string>
     <string name="draw_regular_star_sub">Piirrä tähti, joka on tavallinen vapaamuotoisen sijaan</string>
     <string name="antialias">Antialias</string>
-    <string name="antialias_sub">Mahdollistaa antialiasoinnin terävien reunojen estämiseksi</string>
     <string name="open_edit_instead_of_preview">Avaa Muokkaa esikatselun sijaan</string>
     <string name="open_edit_instead_of_preview_sub">Kun valitset avattavan (esikatselun) kuvan ImageToolboxissa, muokkausvalintasivu avautuu esikatselun sijaan</string>
     <string name="document_scanner">Asiakirjan skanneri</string>
@@ -1089,7 +1056,6 @@
     <string name="enter_percentage">Anna prosentti</string>
     <string name="allow_enter_by_text_field">Salli kirjoittaminen tekstikenttään</string>
     <string name="allow_enter_by_text_field_sub">Ottaa käyttöön tekstikentän esiasetusten valinnan takana, jotta ne syötetään lennossa</string>
-    <string name="scale_color_space">Skaalaa väriavaruutta</string>
     <string name="linear">Lineaarinen</string>
     <string name="equalize_histogram_pixelation">Tasaa histogrammin pikselaus</string>
     <string name="grid_size_x">Ruudukon koko X</string>
@@ -1107,7 +1073,6 @@
     <string name="no_template_filters">Mallisuodattimia ei ole lisätty</string>
     <string name="create_new">Luo uusi</string>
     <string name="scanned_qr_code_isnt_filter_template">Skannattu QR-koodi ei ole kelvollinen suodatinmalli</string>
-    <string name="scan_qr_code">Skannaa QR-koodi</string>
     <string name="opened_file_have_no_filter_template">Valitussa tiedostossa ei ole suodatinmallitietoja</string>
     <string name="create_template">Luo malli</string>
     <string name="template_name">Mallin nimi</string>
@@ -1122,7 +1087,6 @@
     <string name="added_filter_template">Lisätty suodatinmalli, jonka nimi on \"%1$s\" (%2$s)</string>
     <string name="filter_preview">Suodattimen esikatselu</string>
     <string name="qr_code">QR &amp; Viivakoodi</string>
-    <string name="qr_code_sub">Skannaa QR-koodi ja hae sen sisältö tai liitä merkkijonosi luodaksesi uuden koodin</string>
     <string name="code_content">Koodin sisältö</string>
     <string name="scan_qr_code_to_replace_content">Skannaa mikä tahansa viivakoodi korvataksesi kentän sisällön tai kirjoita jotain luodaksesi uuden viivakoodin valitulla tyypillä</string>
     <string name="qr_description">QR Kuvaus</string>
@@ -1257,7 +1221,6 @@
     <string name="fit_to_bounds">Sovita rajoihin</string>
     <string name="fit_to_bounds_sub">Yhdistä rajauksen koonmuutostila tähän parametriin halutun toiminnan saavuttamiseksi (Rajaa/Sovita kuvasuhteeseen)</string>
     <string name="languages_imported">Kielten tuonti onnistui</string>
-    <string name="backup_ocr_models">Varmuuskopioi OCR-malleja</string>
     <string name="import_word">Tuoda</string>
     <string name="export">Viedä</string>
     <string name="position">asema</string>
@@ -1277,7 +1240,6 @@
     <string name="hdr">HDR</string>
     <string name="gotham">Gotham</string>
     <string name="simple_sketch">Yksinkertainen Sketch</string>
-    <string name="soft_glow">Pehmeä hehku</string>
     <string name="color_poster">Värillinen juliste</string>
     <string name="tri_tone">Tri Tone</string>
     <string name="third_color">Kolmas väri</string>
@@ -1384,7 +1346,6 @@
     <string name="noise_generation_sub">Luo erilaisia ääniä, kuten Perlin tai muita ääniä</string>
     <string name="frequency">Taajuus</string>
     <string name="noise_type">Melun tyyppi</string>
-    <string name="rotation_type">Kiertotyyppi</string>
     <string name="fractal_type">Fraktaalityyppi</string>
     <string name="octaves">Oktaavia</string>
     <string name="lacunarity">Tyhjyys</string>
@@ -1468,8 +1429,6 @@
     <string name="grant_camera_permission_to_capture_image">Myönnä kameralle lupa asetuksista ottaa kuvia</string>
     <string name="layout">Layout</string>
     <string name="main_screen_title">Päänäytön otsikko</string>
-    <string name="constant_rate_factor">Vakionopeustekijä (CRF)</string>
-    <string name="crf_sub">Arvo %1$s tarkoittaa hidasta pakkausta, joka johtaa suhteellisen pieneen tiedostokokoon. %2$s tarkoittaa nopeampaa pakkausta, joka johtaa suureen tiedostoon.</string>
     <string name="lut_library">Lut kirjasto</string>
     <string name="lut_library_sub">Lataa LUT-kokoelma, jota voit käyttää lataamisen jälkeen</string>
     <string name="lut_library_update_sub">Päivitä LUT-kokoelma (vain uudet ovat jonossa), joita voit käyttää lataamisen jälkeen</string>
@@ -1508,7 +1467,6 @@
     <string name="settings_group_visibility_visible">Asetusryhmä \"%1$s\" laajennetaan oletuksena</string>
     <string name="base_64_tools">Base64 työkalut</string>
     <string name="base_64_tools_sub">Pura Base64-merkkijono kuvaksi tai koodaa kuva Base64-muotoon</string>
-    <string name="base_64">Perus64</string>
     <string name="not_a_valid_base_64">Annettu arvo ei ole kelvollinen Base64-merkkijono</string>
     <string name="copy_not_a_valid_base_64">Tyhjää tai virheellistä Base64-merkkijonoa ei voi kopioida</string>
     <string name="paste_base_64">Liitä pohja64</string>
@@ -1516,8 +1474,6 @@
     <string name="base_64_tips">Lataa kuva kopioidaksesi tai tallentaaksesi Base64-merkkijonon. Jos sinulla on itse merkkijono, voit liittää sen yllä saadaksesi kuvan</string>
     <string name="save_base_64">Tallenna Base64</string>
     <string name="share_base_64">Share Base64</string>
-    <string name="options">Vaihtoehdot</string>
-    <string name="actions">Toiminnot</string>
     <string name="import_base_64">Tuo Base64</string>
     <string name="base_64_actions">Base64-toiminnot</string>
     <string name="add_outline">Lisää ääriviivat</string>
@@ -1546,8 +1502,6 @@
     <string name="mesh_gradients">Mesh gradientit</string>
     <string name="collection_mesh_gradients_sub">Katso verkkogradienttikokoelmaa</string>
     <string name="wrong_font">Vain TTF- ja OTF-fontteja voidaan tuoda</string>
-    <string name="import_font">Tuo fontti (TTF/OTF)</string>
-    <string name="export_fonts">Vie fontit</string>
     <string name="imported_fonts">Tuodut fontit</string>
     <string name="error_while_saving">Virhe tallennettaessa yritystä, yritä vaihtaa tulostuskansiota</string>
     <string name="filename_is_not_set">Tiedostonimeä ei ole asetettu</string>
@@ -1584,8 +1538,6 @@
     <string name="gradient_maker_type_image_mesh_sub">Luo mesh-gradientti annettujen kuvien yläreunasta</string>
     <string name="points_customization">Pisteiden räätälöinti</string>
     <string name="grid_size">Ruudukon koko</string>
-    <string name="resolution_x">Päätös X</string>
-    <string name="resolution_y">Päätös Y</string>
     <string name="resolution">Resoluutio</string>
     <string name="pixel_by_pixel">Pixel By Pixel</string>
     <string name="highlight_color">Korosta Väri</string>
@@ -1593,8 +1545,6 @@
     <string name="scan_barcode">Skannaa viivakoodi</string>
     <string name="height_ratio">Korkeussuhde</string>
     <string name="barcode_type">Viivakoodin tyyppi</string>
-    <string name="enforce_bw">Täytä mustavalkoinen</string>
-    <string name="enforce_bw_sub">Viivakoodikuva on täysin mustavalkoinen, eikä sitä väritä sovelluksen teema</string>
     <string name="barcodes_sub">Skannaa mikä tahansa viivakoodi (QR, EAN, AZTEC,…) ja hanki sen sisältö tai liitä tekstisi luodaksesi uuden</string>
     <string name="no_barcode_found">Viivakoodia ei löydy</string>
     <string name="generated_barcode_will_be_here">Luotu viivakoodi on täällä</string>
@@ -1724,8 +1674,6 @@
     <string name="target_lens_profile">Kohdeobjektiivin profiilitiedosto JSON-muodossa</string>
     <string name="download_ready_lens_profiles">Lataa valmiit linssiprofiilit</string>
     <string name="part_percents">Osaprosentit</string>
-    <string name="export_as_json">Vie JSON-muodossa</string>
-    <string name="export_as_json_sub">Kopioi merkkijono, jossa on palettitiedot json-muodossa</string>
     <string name="seam_carving">Sauman veistäminen</string>
     <string name="home_screen">Kotinäyttö</string>
     <string name="lock_screen">Lukitusnäyttö</string>
@@ -1746,7 +1694,6 @@
     <string name="processing_screenshot">Käsitellään kuvakaappausta</string>
     <string name="screenshot_not_captured_try_again">Kuvakaappausta ei otettu, yritä uudelleen</string>
     <string name="skipped_saving">Tallennus ohitettu</string>
-    <string name="skipped_saving_multiple">%1$s tiedostoa ohitettiin</string>
     <string name="allow_skip_if_larger">Salli Ohita, jos suurempi</string>
     <string name="allow_skip_if_larger_sub">Jotkut työkalut voivat ohittaa kuvien tallentamisen, jos tuloksena oleva tiedostokoko on suurempi kuin alkuperäinen</string>
     <string name="qr_type_calendar_event">Kalenteri Tapahtuma</string>
@@ -1798,7 +1745,6 @@
     <string name="add_address">Lisää osoite</string>
     <string name="website">Verkkosivusto</string>
     <string name="add_website">Lisää verkkosivusto</string>
-    <string name="formatted_name">Muotoiltu nimi</string>
     <string name="qr_code_top_image">Tätä kuvaa käytetään viivakoodin yläpuolelle sijoittamiseen</string>
     <string name="code_customization">Koodin mukauttaminen</string>
     <string name="qr_logo_image">Tätä kuvaa käytetään logona QR-koodin keskellä</string>
@@ -1806,8 +1752,6 @@
     <string name="logo_padding">Logo pehmuste</string>
     <string name="logo_size">Logon koko</string>
     <string name="logo_corners">Logon kulmat</string>
-    <string name="fourth_eye">Neljäs silmä</string>
-    <string name="fourth_eye_description">Lisää silmäsymmetriaa qr-koodiin lisäämällä neljännen silmän alareunaan</string>
     <string name="pixel_shape">Pikselin muoto</string>
     <string name="frame_shape">Kehyksen muoto</string>
     <string name="ball_shape">Pallon muoto</string>
@@ -1818,7 +1762,6 @@
     <string name="hyper_os_sub">Xiaomi HyperOS:n kaltainen tyyli</string>
     <string name="mask_pattern">Maski kuvio</string>
     <string name="code_may_be_not_scannable">Tätä koodia ei ehkä voi skannata. Muuta ulkoasuparametreja, jotta se on luettavissa kaikilla laitteilla</string>
-    <string name="not_scannable">Ei skannattavissa</string>
     <string name="launcher_mode_sub">Työkalut näyttävät aloitusnäytön sovellusten käynnistysohjelmalta, jotta ne olisivat kompaktimpia</string>
     <string name="launcher_mode">Käynnistystila</string>
     <string name="flood_fill_sub">Täyttää alueen valitulla siveltimellä ja tyylillä</string>
@@ -1895,22 +1838,14 @@
     <string name="model_scunet_gray_15_fp16">Yleinen kohina, harmaasävykuvat</string>
     <string name="model_scunet_gray_25_fp16">Yleinen kohina, harmaasävykuvat, vahvempi</string>
     <string name="model_scunet_gray_50_fp16">Yleinen kohina, harmaasävykuvat, voimakkain</string>
-    <string name="model_jpeg_destroyer">Yleinen pakkaus</string>
-    <string name="model_jaywreck">Yleinen pakkaus</string>
-    <string name="model_h264">Teksturointi, h264-pakkaus</string>
-    <string name="model_vhs">VHS-pakkaus</string>
     <string name="model_cinepak">Epätyypillinen pakkaus (cinepak, msvideo1, roq)</string>
     <string name="model_debink_v4">Bink-pakkaus, parempi geometriassa</string>
     <string name="model_debink_v5">Bink-puristus, vahvempi</string>
     <string name="model_debink_v6">Bink-pakkaus, pehmeä, säilyttää yksityiskohdat</string>
     <string name="model_antialias">Poistaa portaikkovaikutuksen, tasoittaa</string>
-    <string name="model_kdm_scans">Skannattu taide/piirustukset, lievä pakkaus, moire</string>
-    <string name="model_bandage">Värinauha</string>
-    <string name="model_halftone">Hidasta, puolisävyjä poistavaa</string>
     <string name="model_colorizer">Yleisväriaine harmaasävy-/bw-kuville, parempien tulosten saamiseksi käytä DDColoria</string>
     <string name="model_deedge">Reunojen poisto</string>
     <string name="model_desharpen">Poistaa yliteroittumisen</string>
-    <string name="model_dither">Hidasta, hämmentävää</string>
     <string name="model_gainres">Anti-aliasing, yleiset artefaktit, CGI</string>
     <string name="model_kdm003_scans">KDM003 skannaa käsittelyä</string>
     <string name="model_nmkd_jaywreck3_lite">Kevyt kuvanparannusmalli</string>
@@ -1922,7 +1857,6 @@
     <string name="model_jpeg_destroyer_v2">JPEG-artefaktin poisto V2</string>
     <string name="model_nmkd_h264_texturize">H.264 tekstuurin parannus</string>
     <string name="model_vhs_sharpen">VHS-terästys ja parannus</string>
-    <string name="merging">Yhdistäminen</string>
     <string name="chunk_size">Palan koko</string>
     <string name="overlap_size">Päällekkäisyyden koko</string>
     <string name="note_chunk_info">Kuvat, joiden koko on yli %1$s px, leikataan ja käsitellään paloina, ja ne sekoitetaan päällekkäin, jotta vältetään näkyviä saumoja.</string>
@@ -1962,7 +1896,6 @@
     <string name="model_spongecolor_lite">Yksinkertainen ja nopea väritys, sarjakuvia, ei ihanteellinen</string>
     <string name="model_deblr">Vähentää hieman kuvan epäterävyyttä ja parantaa terävyyttä ilman artefakteja.</string>
     <string name="processing_channel">Pitkät toiminnot</string>
-    <string name="processing_image">Käsitellään kuvaa</string>
     <string name="processing">Käsittely</string>
     <string name="model_artifacts_jpg_0_20">Poistaa raskaat JPEG-pakkausartefaktit erittäin huonolaatuisista kuvista (0–20 %).</string>
     <string name="model_artifacts_jpg_20_40">Vähentää vahvoja JPEG-artefakteja erittäin pakatuissa kuvissa (20–40 %).</string>
@@ -1970,7 +1903,6 @@
     <string name="model_artifacts_jpg_60_80">Tarkoittaa kevyitä JPEG-artefakteja melko korkealaatuisissa kuvissa (60–80 %).</string>
     <string name="model_artifacts_jpg_80_100">Vähentää hienovaraisesti pieniä JPEG-virheitä lähes häviöttömissä kuvissa (80–100 %).</string>
     <string name="model_redetail_v2">Korostaa hienoja yksityiskohtia ja tekstuureja parantaen havaittua terävyyttä ilman raskaita esineitä.</string>
-    <string name="processing_finished">Käsittely valmis</string>
     <string name="processing_failed">Käsittely epäonnistui</string>
     <string name="model_itf_skin_diffdetail_lite">Parantaa ihon tekstuuria ja yksityiskohtia säilyttäen luonnollisen ulkonäön, optimoituna nopeuteen.</string>
     <string name="model_sbdv_dejpeg">Poistaa JPEG-pakkausartefaktit ja palauttaa kuvanlaadun pakatuista valokuvista.</string>
@@ -2003,7 +1935,6 @@
     </plurals>
     <string name="current_model_not_chunkable">Nykyinen malli ei tue paloittelua, kuva käsitellään alkuperäisissä mitoissa, mikä voi aiheuttaa suurta muistinkulutusta ja ongelmia halvempien laitteiden kanssa</string>
     <string name="chunking_disabled">Sirpalointi poistettu käytöstä, kuva käsitellään alkuperäisissä mitoissa. Tämä voi aiheuttaa suurta muistinkulutusta ja ongelmia halvempien laitteiden kanssa, mutta voi antaa parempia tuloksia pääteltäessä</string>
-    <string name="chunking">Murskaavaa</string>
     <string name="model_u2net">Erittäin tarkka kuvan segmentointimalli taustan poistamiseen</string>
     <string name="model_u2netp">U2Netin kevyt versio nopeampaan taustan poistamiseen pienemmällä muistinkäytöllä.</string>
     <string name="model_ddcolor">Full DDColor -malli tarjoaa korkealaatuisen värityksen yleisille kuville minimaalisilla artefakteilla. Paras valinta kaikista väritysmalleista.</string>
@@ -2036,7 +1967,6 @@
     <string name="start_drop">Käynnistä pudotus</string>
     <string name="end_drop">Lopeta pudotus</string>
     <string name="downloading">Ladataan</string>
-    <string name="smooth_shapes">Sileät muodot</string>
     <string name="smooth_shapes_sub">Käytä superellipsiä tavallisten pyöristetyn suorakulmion sijaan saadaksesi pehmeämpiä ja luonnollisempia muotoja</string>
     <string name="shape_type">Muototyyppi</string>
     <string name="cut">Leikata</string>
@@ -2154,7 +2084,6 @@
     <string name="cant_remove_all">Kaikkia sivuja ei voi poistaa</string>
     <string name="remove_pages_pdf">Poista PDF-sivut</string>
     <string name="remove_pages_pdf_sub">Poista tietyt sivut PDF-dokumentista</string>
-    <string name="tap_to_remove">Poista napauttamalla</string>
     <string name="manually">Käsin</string>
     <string name="crop_pdf">Rajaa PDF</string>
     <string name="crop_pdf_sub">Rajaa asiakirjan sivut mihin tahansa reunaan</string>
@@ -2223,7 +2152,6 @@
     <string name="annotation_markup">Merkintä</string>
     <string name="annotation_unknown">Tuntematon</string>
     <string name="annotations">Huomautukset</string>
-    <string name="ungroup">Pura ryhmittely</string>
     <string name="add_shadow_sub">Lisää sumea varjo tason taakse konfiguroitavilla väreillä ja poikkeamilla</string>
     <string name="distortion_filter">Sisältötietoinen vääristyminen</string>
     <string name="oom_description">Muisti ei riitä tämän toiminnon suorittamiseen. Yritä käyttää pienempää kuvaa, sulkea muita sovelluksia tai käynnistää sovellus uudelleen.</string>
@@ -2337,24 +2265,19 @@
     <string name="paddle_ocr_model_tamil">tamili</string>
     <string name="paddle_ocr_model_telugu">telugu</string>
     <string name="shader">Shader</string>
-    <string name="shader_preset">Varjostimen esiasetus</string>
     <string name="no_shader_selected">Varjostajaa ei ole valittu</string>
     <string name="shader_studio">Shader Studio</string>
     <string name="shader_studio_sub">Luo, muokkaa, vahvista, tuo ja vie mukautettuja fragmenttivarjostimia</string>
     <string name="saved_shaders">Varjostimet tallennettu</string>
     <string name="shader_library_sub">Avaa tallennetut varjostimet, kopioi, vie, jaa tai poista</string>
-    <string name="new_shader">Uusi varjostin</string>
     <string name="shader_file">Shader-tiedosto</string>
-    <string name="itshader_json">.itshader JSON</string>
     <string name="shader_params_count">Parametrit: %1$d</string>
-    <string name="shader_source">Varjostimen lähde</string>
     <string name="shader_main_body_info">Kirjoita vain void main() -teksti. Käytä textureCoordinatea UV-koordinaateille ja inputImageTexture lähdenäytteenottimena.</string>
     <string name="shader_helper_code">Toiminnot</string>
     <string name="shader_helper_code_info">Valinnaiset apufunktiot, vakiot ja rakenteet lisätään ennen void main(). Univormut luodaan parametreista.</string>
     <string name="shader_no_parameters">Lisää univormut tähän, kun varjostin tarvitsee muokattavia arvoja.</string>
     <string name="reset_shader">Palauta varjostin</string>
     <string name="reset_shader_sub">Nykyinen varjostimen luonnos tyhjennetään</string>
-    <string name="invalid_shader">Virheellinen varjostin</string>
     <string name="shader_error_unsupported_version">Shader-versiota %1$d ei tueta. Tuettu versio: %2$d.</string>
     <string name="shader_error_blank_name">Varjostimen nimi ei saa olla tyhjä.</string>
     <string name="shader_error_blank_source">Varjostimen lähde ei saa olla tyhjä.</string>
@@ -2404,7 +2327,6 @@
     <string name="always_clear_exif">Tyhjennä aina EXIF</string>
     <string name="always_clear_exif_sub">Poista kuvan EXIF-tiedot tallennuksen yhteydessä, vaikka työkalu pyytää säilyttämään metatiedot</string>
     <string name="help_tips">Ohjeita ja vinkkejä</string>
-    <string name="tutorials_count">%1$d opetusohjelmia</string>
     <string name="open_tool">Avaa työkalu</string>
     <string name="help_tips_settings_sub">Opi tärkeimmät työkalut, vientiasetukset, PDF-virrat, väriapuohjelmat ja korjaukset yleisiin ongelmiin</string>
     <string name="help_category_getting_started">Aloittaminen</string>
@@ -2876,9 +2798,6 @@
     <string name="help_tip_tool_arrangement_title">Järjestä työkalut</string>
     <string name="help_tip_tool_arrangement_subtitle">Ryhmittele, tilaa, hae ja kiinnitä työkalut, jotta päänäyttö vastaa todellista työnkulkuasi</string>
     <string name="help_tip_tool_arrangement_page_title">Tee päänäytöstä nopeampi</string>
-    <string name="help_tip_tool_arrangement_description">Työkalujen järjestelyasetuksia kannattaa säätää, kun tietää, mitä työkaluja käytät eniten. Ryhmittely helpottaa tutkimista, mukautettu järjestys auttaa lihasmuistia ja suosikit pitävät päivittäiset työkalut tavoitettavissa, vaikka koko lista kasvaisi suureksi.</string>
-    <string name="help_tip_tool_arrangement_step_1">Käytä ryhmitettyä tilaa opitessasi sovellusta tai kun haluat mieluummin työkaluja, jotka on järjestetty tehtävätyypin mukaan.</string>
-    <string name="help_tip_tool_arrangement_step_2">Vaihda mukautettuun järjestykseen, kun tiedät jo usein käyttämäsi työkalut ja haluat vähemmän rullauksia.</string>
     <string name="help_tip_tool_arrangement_step_3">Käytä hakuasetuksia ja suosikkeja yhdessä harvoille työkaluille, jotka muistat nimellä, mutta et halua näkyvän koko ajan.</string>
     <string name="help_tip_large_files_title">Käsittele suuria tiedostoja</string>
     <string name="help_tip_large_files_subtitle">Vältä hidasta vientiä, muistin painetta ja odottamattoman suurta tulostusta</string>
@@ -3217,7 +3136,6 @@
     <string name="help_tip_wallpaper_export_step_3">Jos taustakuva puuttuu tai ominaisuus ei ole käytettävissä, se on yleensä järjestelmän, luvan tai koontiversion rajoitus eikä muokkausasetus.</string>
     <string name="shape_by_interaction_throttle">Corners Animaatio Kaasu</string>
     <string name="copy_color_as">Kopioi väri muodossa</string>
-    <string name="hex_and_name">HEX + nimi</string>
     <string name="model_modnet">Muotokuva mattamalli nopeaan henkilöleikkaukseen pehmeämmällä hiuksilla ja reunojen käsittelyllä.</string>
     <string name="model_zero_dcepp">Nopea parannus hämärässä Zero-DCE++ käyräestimaatiolla.</string>
     <string name="model_restormer_deraining">Restormer-kuvanpalautusmalli saderaitojen ja märän sään esineiden vähentämiseen.</string>
@@ -3380,14 +3298,12 @@
     <string name="time">Aika</string>
     <string name="shine">Loistaa</string>
     <string name="dispersion">Dispersio</string>
-    <string name="samples">Näytteitä</string>
     <string name="angle_coefficient">Kulmakerroin</string>
     <string name="gradient_coefficient">Gradienttikerroin</string>
     <string name="grid_type">Ruudukkotyyppi</string>
     <string name="distance_power">Etäisyys teho</string>
     <string name="scale_y">Asteikko Y</string>
     <string name="fuzziness">Sumeus</string>
-    <string name="basis_type">Perustyyppi</string>
     <string name="turbulence_factor">Turbulenssitekijä</string>
     <string name="scaling">Skaalaus</string>
     <string name="iterations">Iteraatiot</string>
@@ -3406,9 +3322,6 @@
     <string name="grid_hexagonal">Kuusikulmainen</string>
     <string name="grid_octagonal">Kahdeksankulmainen</string>
     <string name="grid_triangular">Kolmion muotoinen</string>
-    <string name="fbm_ridged">Uurteinen</string>
-    <string name="fbm_vl_noise">VL Melu</string>
-    <string name="fbm_sc_noise">SC Melu</string>
     <string name="recent">Viimeaikaiset</string>
     <string name="no_recent_filters">Ei vielä äskettäin käytettyjä suodattimia</string>
     <string name="search_keywords_texture_generation">tekstuurigeneraattori harjattu metalli kaustiikka solu shakkilauta marmori plasmapeitto puutiili naamiointi solupilvi halkeama kangas lehdet hunajakenno jäälaava sumu paperi ruoste hiekka savu kivi maasto topografia vesi aaltoilu</string>
@@ -3739,7 +3652,6 @@
     <string name="uuid_pattern_description">Luo satunnaisen UUID-tunnisteen (Universally Unique Identifier) varmistaakseen tiedostonimen ainutlaatuisuuden.</string>
     <string name="rename_cannot_undone">Tiedostojen uudelleennimeämistä ei voi kumota. Varmista, että uudet nimet ovat oikein ennen kuin jatkat.</string>
     <string name="confirm_rename_title">Vahvista uudelleennimeäminen</string>
-    <string name="markup_layers_side_menu_settings">Sivuvalikon asetukset</string>
     <string name="markup_layers_side_menu_scale">Valikko asteikko</string>
     <string name="markup_layers_side_menu_alpha">Valikko alfa</string>
     <string name="auto_white_balance">Automaattinen valkotasapaino</string>
@@ -3999,10 +3911,8 @@
     <string name="duplicate_keep_oldest">Vanhin</string>
     <string name="duplicate_keep_first_selected">Ensin valittu</string>
     <string name="keep">Pitää</string>
-    <string name="texture_category_nature">Luonto</string>
     <string name="texture_category_materials">Materiaalit</string>
     <string name="texture_category_space">Avaruus</string>
-    <string name="texture_category_patterns">kuvioita</string>
     <string name="texture_category_abstract">Abstrakti</string>
     <string name="texture_category_ornaments">Ornamentit</string>
     <string name="texture_category_botany">Kasvitiede</string>
@@ -4053,7 +3963,6 @@
     <string name="storage_is_read_only">Tämä tallennuspaikka on vain luku -tilassa. Valitse toinen sijainti ja yritä uudelleen</string>
     <string name="file_is_too_large">Tiedosto on liian suuri tähän tallennuspaikkaan tai toimintoon</string>
     <string name="file_io_error">Tiedostoa ei voitu lukea tai kirjoittaa. Yhdistä tallennustila uudelleen ja yritä uudelleen</string>
-    <string name="results_preview">Tulosten esikatselu</string>
     <string name="raw_development">RAW-kehitys</string>
     <string name="raw_output_color_space">Tulostusväriavaruus</string>
     <string name="raw_highlight_recovery">Korosta palautuminen</string>
@@ -4610,7 +4519,6 @@
     <string name="model_aesfa_style_transfer">Esteettinen ominaisuustietoinen tyylinsiirtomalli, joka vangitsee paikalliset siveltimen vedot, tekstuurit, sävyt ja tilapiirteet viitekuvasta.</string>
     <string name="model_vgg19_optimization_style_transfer">Optimointiin perustuva hermotyylin siirtomalli, joka käyttää VGG19-ominaisuuksia ja Gram-matriiseja referenssikuvan värien, tekstuurien ja siveltimen luomiseen.</string>
     <string name="built_in_export_profiles">Sisäänrakennetut profiilit</string>
-    <string name="custom_export_profiles">Mukautetut profiilit</string>
     <string name="export_profile_web_optimized">Web-optimoitu</string>
     <string name="export_profile_web_thumbnail">Web-pikkukuva</string>
     <string name="export_profile_instagram_square">Instagram neliön postaus</string>
@@ -4785,7 +4693,6 @@
     <string name="gmic_param_metal">Metalli</string>
     <string name="gmic_param_minimum_brightness">Minimi kirkkaus</string>
     <string name="gmic_param_minimum_red_blue_ratio_in_the_fringe">Minimi punainen:sininen suhde hapsoissa</string>
-    <string name="gmic_param_mixer">Mikseri</string>
     <string name="gmic_param_mixer_mode">Mikseritila</string>
     <string name="gmic_param_morph_radius">Morph Säde</string>
     <string name="gmic_param_noon_for_midnight">Keskipäivällä keskiyöhön</string>
@@ -5532,7 +5439,6 @@
     <string name="progressive_scaling">Progressiivinen skaalaus</string>
     <string name="procedural_dampening">Vaimennus</string>
     <string name="random_color_dispersion">Satunnainen väridispersio</string>
-    <string name="lama_model_link">Lataa LaMa-malli</string>
     <string name="only_lama_litert_model">Vain .tflite LaMa -malleja voidaan tuoda</string>
     <string name="delete_lama_model_sub">Poistetaanko LaMa-malli? Voit ladata tai tuoda sen myöhemmin uudelleen</string>
     <string name="crop_preset_summary">Marginaalit: vasen %1$d%%, ylhäällä %2$d%%, oikea %3$d%%, alhaalla %4$d%%</string>
@@ -5582,15 +5488,12 @@
     <string name="help_tip_gallery_search_step_2">Salli pääsy kuviin, joita haluat hakea. Android 14:ssä ja sitä uudemmissa versioissa voit sallia pääsyn vain valittuihin kuviin. Jos haluat löytää lisää kuvia, anna sovellukselle myös niiden käyttöoikeus.</string>
     <string name="help_tip_gallery_search_step_3">Ensimmäinen asennus lataa noin 227 Mt tiedostoja valokuvien sisällön tunnistamista varten. Sen jälkeen valmistelu ja haku toimivat laitteellasi ilman Internetiä. Valokuviasi ja hakukyselyjäsi ei lähetetä palvelimelle.</string>
     <string name="help_tip_gallery_search_page_2_title">Hae nimellä tai kuvauksella</string>
-    <string name="help_tip_gallery_search_page_2_description">Tiedostonimien haku toimii aina. Kun semanttinen valokuvahaku on käytössä, voit myös kuvata, mitä haluat löytää samasta kentästä. Tiedostonimien osumat näkyvät ensin ja niiden jälkeen kuvat, jotka vastaavat parhaiten kuvaustasi. Jokainen valokuva näkyy vain kerran.</string>
     <string name="help_tip_gallery_search_page_2_step_1">Hae kuvien sisällöstä lyhyttä tarkkaa kuvausta, kuten \"kissa sohvalla\" tai \"punainen auto lumessa\". Semanttinen haku tukee yli 50 kieltä, mukaan lukien englanti ja venäjä. Jos tulokset eivät ole sitä, mitä odotit, kokeile muita sanoja.</string>
     <string name="help_tip_gallery_search_page_2_step_2">Tiedostonimen haku jättää kirjainkoon huomiotta ja löytää tekstin mistä tahansa nimestä. Käytä IMG:tä* IMG-kirjaimella alkaville nimille tai *.jpg-merkille .jpg-päätteisille nimille. Kysely, jonka alussa tai lopussa on tähti, etsii vain tiedostonimiä.</string>
     <string name="help_tip_gallery_search_page_2_step_3">Haku näyttää nykyisestä albumista ja valitusta luokasta. Hae kaikista saatavilla olevista kuvista valitsemalla albumiriviltä Kaikki. Tiedostonimien haku toimii, vaikka tiedostoja ladataan tai valokuvia valmistellaan. Tyhjennä hakukenttä palataksesi selailuun.</string>
     <string name="help_tip_gallery_search_page_3_title">Valmistele valokuvat semanttista hakua varten</string>
     <string name="help_tip_gallery_search_page_3_description">Sovellus analysoi kuvien sisältöä ja tallentaa tietoja semanttista hakua ja automaattisia luokkia varten laitteellesi. Suuren kirjaston valmistelu voi viedä aikaa. Sisällön mukainen haku tulee saataville, kun valokuvia valmistellaan; tiedostonimihaku toimii kaikkialla. Tallennetut tiedot säilytetään sovellusten käynnistysten välillä.</string>
-    <string name="help_tip_gallery_search_page_3_step_1">Avaa Hakuasetukset nähdäksesi valmistelun edistymisen ja valmistettujen kuvien määrän. Latauksen aikana edistymisen ilmaisin korvaa kytkimen. peruuta napauttamalla sitä. Valokuvat ja valmiit lataukset säilytetään. Ota semanttinen valokuvahaku takaisin käyttöön jatkaaksesi määritystä.</string>
     <string name="help_tip_gallery_search_page_3_step_2">Kun semanttinen valokuvahaku on päällä, uudet ja muutetut kuvat valmistetaan automaattisesti taustalla. Muuttumattomat valokuvat käyttävät tallennettuja hakutietoja. Valmistelua ei tarvitse aloittaa manuaalisesti joka kerta.</string>
-    <string name="help_tip_gallery_search_page_3_step_3">Android saattaa viivästyttää valmistelua, kun akku tai tallennustila on vähissä. Jos näyttöön tulee virhe, tarkista kuvien käyttöoikeus ja vapaa tila. Internet-yhteyttä tarvitaan myös tiedostojen lataamisen aikana. Napauta sitten Yritä uudelleen; valmiiden kuvien tiedot säilytetään.</string>
     <string name="help_tip_gallery_search_page_4_title">Selaa automaattisia luokkia</string>
     <string name="help_tip_gallery_search_page_4_description">Semanttiset valokuvahakuryhmät valmistivat kuvat sisällön perusteella 16 sisäänrakennettuun luokkaan: Ihmiset, Eläimet, Luonto, Ruoka, Asiakirjat, Kuvakaappaukset, Ajoneuvot, Matkailu, Arkkitehtuuri, Taide, Urheilu, Tapahtumat, Yö, Ranta, Vuoret ja Auringonlasku. Luokat voivat tehdä virheitä tai jättää huomiotta joitakin kuvia.</string>
     <string name="help_tip_gallery_search_page_4_step_1">Luokat näkyvät albumien alla, aivokuvakkeen vieressä ja pysyvät näkyvissä haun aikana. Sisäänrakennetut luokat näytetään, kun niillä on osumia nykyisessä albumissa tai kun ne on valittu. Omat kategoriasi pysyvät näkyvissä myös ilman osumia. Laskuri näyttää kuvat kategoriassa ja nykyisessä albumissa hakukyselystäsi riippumatta.</string>
@@ -5688,9 +5591,7 @@
     <string name="gallery_search_download_hint">Valokuvasisällön etsiminen vaatii noin 227 Mt:n kertalatauksen.</string>
     <string name="gallery_search_description">Etsi kuvia niiden sisällöstä ja selaa automaattisia luokkia. Tiedostonimien haku toimii aina.</string>
     <string name="gallery_search_hint">Tiedoston nimi tai kuvaus</string>
-    <string name="gallery_search_downloading">Ladataan tiedostoja valokuva-analyysiä varten…</string>
     <string name="gallery_search_indexing">Valmistellaan kuvia: %1$d/%2$d</string>
-    <string name="gallery_search_indexed">Valokuvia valmisteltu: %1$d</string>
     <string name="gallery_search_searching">Haetaan valokuvan sisältöä…</string>
     <string name="gallery_search_clear">Poista hakutiedot</string>
     <string name="gallery_search_clear_description">Poistetaanko semanttinen valokuvahaku ja poistetaanko sen ladatut tiedostot ja tallennetut hakutiedot? Valokuvasi, luokat ja kynnysasetukset säilyvät. Tiedostonimien haku toimii edelleen.</string>
@@ -5725,7 +5626,6 @@
     <string name="gallery_people_threshold_description">Suurenna tätä arvoa, jos ryhmässä on erilaisia ihmisiä. Pienennä sitä, jos yksi henkilö on jaettu useisiin ryhmiin. Muutokset tulevat voimaan, kun tallennat.</string>
     <string name="gallery_people_cover">Kasvot ryhmässä</string>
     <string name="gallery_people_cover_description">Valitse kansi napauttamalla kasvoja. Sulje pois kasvot, jotka kuuluvat jollekin muulle; valokuvat säilytetään.</string>
-    <string name="gallery_people_exclude">Sulje pois ryhmästä</string>
     <string name="gallery_people_merge">Yhdistää</string>
     <string name="gallery_people_hide">Piilota ryhmä</string>
     <string name="gallery_people_hide_description">Piilota tämä ryhmä pääluettelosta. Valokuvat säilytetään.</string>
@@ -6134,7 +6034,6 @@
     <string name="assistant_model_not_installed">Mallia ei ole asennettu</string>
     <string name="assistant_stop">Stop</string>
     <string name="assistant_regenerate">Luo uudelleen</string>
-    <string name="assistant_cancelled">Peruutettu</string>
     <string name="assistant_send">Lähetä</string>
     <string name="assistant_model_unavailable">Malli ei ole saatavilla tälle laitteelle</string>
     <string name="assistant_generation_error">Vastausta ei voitu luoda</string>
@@ -8125,10 +8024,6 @@
     <string name="assistant_gallery_no_search">Aloita valokuvahaku ennen kuin rajaat sitä tai pyydät lisää tuloksia.</string>
     <string name="assistant_gallery_parse_error">Selvennä, mitä kuvia löytää: kuvaile sisältöä, nimeä ihmisiä, päivämäärät, albumi tai tiedostonimi. Voin myös auttaa ImageToolboxin työkalujen ja asetusten kanssa.</string>
     <string name="assistant_gallery_open">Avaa galleria</string>
-    <string name="assistant_gallery_invalid_date">Selvennä päivämäärä tai ajanjakso, esimerkiksi \"heinäkuu 2026\" tai \"2026-07-01 – 2026-07-31\". Tarkista, että päivämäärät ovat olemassa ja että ajanjakso päättyy sen alkamisen jälkeen.</string>
-    <string name="assistant_gallery_missing_literal">Määritä albumin tai tiedoston nimi suodattimen nimen jälkeen. Laita välilyönnit sisältävät nimet lainausmerkkeihin.</string>
-    <string name="assistant_gallery_unsupported_condition">Tämä haku tukee näkyvää sisältöä, nimettyjä ihmisiä, päivämääriä, yhtä albumia ja tiedostonimeä. Poissulkemisia, tarkkaa teksti- tai GPS-vastaavuutta, useita tiedostomuotoja ja pyydettyä tulosten määrää ei vielä tueta. Muokkaa näitä ehtoja.</string>
-    <string name="assistant_gallery_ambiguous_name">Useat nimetyt henkilöt vastaavat tätä sanamuotoa. Käytä galleriassa näkyvää koko nimeä.</string>
     <string name="assistant_gallery_closest">Ei tarkkoja osumia. Tässä ovat lähimmät saatavilla olevat kuvat; henkilö-, päivämäärä-, albumi- ja tiedostonimisuodattimet ovat edelleen käytössä.</string>
     <string name="short_side">Lyhyt puoli</string>
     <string name="long_side">Pitkä sivu</string>
@@ -9926,7 +9821,6 @@
     <string name="texture_quarter_turns">Neljännesvuorot</string>
     <string name="replace_exif">Vaihda EXIF</string>
     <string name="exif_camera_profile">Kameran profiili</string>
-    <string name="exif_profile_smartphone">Älypuhelin</string>
     <string name="exif_profile_dslr">DSLR</string>
     <string name="exif_profile_mirrorless">Peilitön</string>
     <string name="exif_profile_compact">Kompakti kamera</string>
@@ -10051,7 +9945,6 @@
     <string name="copy_palette_hex_sub">Kopioi kaikki värit leikepöydälle, yksi HEX-koodi riviä kohden</string>
     <string name="select_text">Valitse teksti</string>
     <string name="select_text_sub">Kopioi teksti suoraan kuvasta</string>
-    <string name="markup_reset_text_box">Palauta tekstikentän koko</string>
     <string name="default_paint_alpha">Oletusmaali Alpha</string>
     <string name="text_spacing">Tekstin väli</string>
     <string name="line_spacing">Rivivälit</string>
@@ -10720,8 +10613,6 @@
     <string name="video_filter_field">Säilytettävä kenttä</string>
     <string name="video_filter_top_field">Ylempi</string>
     <string name="video_filter_bottom_field">Alempi</string>
-    <string name="video_filter_focus">Tarkennusalue</string>
-    <string name="video_filter_fps">Kuvaa sekunnissa</string>
     <string name="video_filter_selection">Käytä aikavälillä</string>
     <string name="video_filter_edit_interval">Vedä aikajanan kahvoja</string>
     <string name="video_filter_teal_orange">Sinivihreä ja oranssi</string>
@@ -10742,7 +10633,6 @@
     <string name="video_filter_help_motion_difference">Näyttää peräkkäisten videoruutujen väliset muutokset. Liikkumattomat alueet näkyvät mustina.</string>
     <string name="video_filter_help_strobe">Säilyttää kuvat valitulla nopeudella muuttamatta videon tai äänen kestoa.</string>
     <string name="video_filter_help_scanlines">Lisää liikkuvia vaakaviivoja kuten CRT-näyttö. Säädä väliä ja voimakkuutta.</string>
-    <string name="video_filter_help_cube_lut">Valitse .cube-tiedosto tai asennettu LUT. Voimakkuus määrää, kuinka paljon uusi värimäärittely vaikuttaa videoon.</string>
     <string name="video_silence_none">Näillä asetuksilla ei löytynyt hiljaisuutta</string>
     <string name="video_silence_all">Koko ääniraita jää kynnysarvon alle. Laske kynnysarvoa, jotta osa äänestä säilyy.</string>
     <string name="video_silence_result">Poistettava hiljaisuus: %1$s\nVideon kesto leikkaamisen jälkeen: %2$s</string>

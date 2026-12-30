@@ -37,12 +37,10 @@
     <string name="smth_went_wrong">เกิดข้อผิดพลาด: %1$s</string>
     <string name="size">ขนาด %1$s</string>
     <string name="loading">กำลังโหลด…</string>
-    <string name="image_too_large_preview">รูปภาพมีขนาดใหญ่เกินไปที่จะดูตัวอย่าง แต่จะพยายามบันทึกต่อไป</string>
     <string name="pick_image">เลือกรูปภาพเพื่อเริ่มต้น</string>
     <string name="width">ความกว้าง %1$s</string>
     <string name="height">ความสูง %1$s</string>
     <string name="quality">คุณภาพ</string>
-    <string name="extension">ส่วนขยาย</string>
     <string name="resize_type">ประเภทการปรับขนาด</string>
     <string name="explicit">ชัดเจน</string>
     <string name="flexible">ยืดหยุ่นได้</string>
@@ -54,7 +52,6 @@
     <string name="something_went_wrong">บางอย่างผิดพลาด</string>
     <string name="restart_app">รีสตาร์ทแอป</string>
     <string name="copied">คัดลอกไปที่คลิปบอร์ดแล้ว</string>
-    <string name="exception">ข้อยกเว้น</string>
     <string name="edit_exif">แก้ไข EXIF</string>
     <string name="ok">ตกลง</string>
     <string name="no_exif">ไม่พบข้อมูล EXIF</string>
@@ -176,7 +173,6 @@
     <string name="file_explorer_picker">ตัวสำรวจไฟล์</string>
     <string name="photo_picker_sub">เครื่องมือเลือกรูปภาพที่ทันสมัยของ Android ซึ่งปรากฏที่ด้านล่างของหน้าจอ อาจใช้งานได้กับ Android 12+ เท่านั้น และยังมีปัญหาเกี่ยวกับการรับข้อมูลเมตา EXIF</string>
     <string name="gallery_picker_sub">เครื่องมือเลือกรูปภาพในแกลเลอรีอย่างง่ายจะทำงานได้ก็ต่อเมื่อคุณมีแอปนั้น</string>
-    <string name="options_arrangement">การจัดตัวเลือก</string>
     <string name="edit">แก้ไข</string>
     <string name="order">คำสั่ง</string>
     <string name="order_sub">กำหนดลำดับของตัวเลือกบนหน้าจอหลัก</string>
@@ -226,7 +222,6 @@
     <string name="sphere_refraction">การหักเหของทรงกลม</string>
     <string name="refractive_index">ดัชนีหักเห</string>
     <string name="glass_sphere_refraction">การหักเหของทรงกลมแก้ว</string>
-    <string name="color_matrix">เมทริกซ์สี</string>
     <string name="opacity">ความทึบ</string>
     <string name="limits_resize_sub">ปรับขนาดรูปภาพที่กำหนดตามขีดจำกัดความกว้างและความสูงที่กำหนดพร้อมบันทึกอัตราส่วนภาพ</string>
     <string name="sketch">ร่าง</string>
@@ -253,13 +248,9 @@
     <string name="photo_picker">เครื่องมือเลือกรูปภาพ</string>
     <string name="gallery_picker">แกลลอรี่</string>
     <string name="file_explorer_picker_sub">ใช้ความตั้งใจของ GetContent ในการเลือกภาพ ทำงานได้ทุกที่ แต่อาจมีปัญหาในการรับภาพที่เลือกบนอุปกรณ์บางอย่าง นั่นไม่ใช่ความผิดของฉัน</string>
-    <string name="content_scale">ขนาดเนื้อหา</string>
     <string name="emojis_count">อิโมจินับ</string>
-    <string name="sequence_num">ลำดับหมายเลข</string>
-    <string name="original_filename">ชื่อไฟล์ต้นฉบับ</string>
     <string name="add_original_filename">เพิ่มชื่อไฟล์ต้นฉบับ</string>
     <string name="add_original_filename_sub">หากเปิดใช้งาน ให้เพิ่มชื่อไฟล์ต้นฉบับในชื่อของภาพที่ส่งออก</string>
-    <string name="filename_not_work_with_photopicker">การเพิ่มชื่อไฟล์ต้นฉบับไม่ทำงานหากเลือกแหล่งที่มาของรูปภาพในเครื่องมือเลือกรูปภาพ</string>
     <string name="compatibility">ความเข้ากันได้</string>
     <string name="found_s">พบ %1$s</string>
     <string name="draw_sub">วาดภาพเหมือนในสมุดสเก็ตช์หรือวาดบนพื้นหลังเอง</string>
@@ -301,8 +292,6 @@
     <string name="features_sub">การเข้ารหัสไฟล์โดยใช้รหัสผ่าน ไฟล์ที่ดำเนินการแล้วสามารถเก็บไว้ในไดเร็กทอรีที่เลือกหรือใช้ร่วมกัน สามารถเปิดไฟล์ที่ถอดรหัสได้โดยตรง</string>
     <string name="file_proceed">ประมวลผลไฟล์แล้ว</string>
     <string name="tools">เครื่องมือ</string>
-    <string name="group_options_by_type">จัดกลุ่มตัวเลือกตามประเภท</string>
-    <string name="group_options_by_type_sub">ตัวเลือกการจัดกลุ่มบนหน้าจอหลักของประเภทแทนการจัดเรียงรายการแบบกำหนดเอง</string>
     <string name="cannot_change_arrangement_while_options_grouping_enabled">ไม่สามารถเปลี่ยนการจัดเรียงในขณะที่เปิดใช้งานการจัดกลุ่มตัวเลือก</string>
     <string name="create">สร้าง</string>
     <string name="edit_screenshot">แก้ไขภาพหน้าจอ</string>
@@ -312,7 +301,6 @@
     <string name="enhanced_glitch">ความผิดพลาดที่เพิ่มขึ้น</string>
     <string name="channel_shift_y">การเปลี่ยนช่อง Y</string>
     <string name="side_fade">ซีดข้าง</string>
-    <string name="draw_arrows">วาดลูกศร</string>
     <string name="brush_softness">ความนุ่มนวลของแปรง</string>
     <string name="analytics_sub">อนุญาตให้รวบรวมสถิติการใช้งานแอปที่ไม่ระบุชื่อ</string>
     <string name="saved_to">บันทึกไปยัง %1$s โฟลเดอร์ชื่อ %2$s</string>
@@ -377,7 +365,6 @@
     <string name="blur_radius">รัศมีเบลอ</string>
     <string name="draw_mode">โหมดการวาด</string>
     <string name="create_issue">สร้างประเด็น</string>
-    <string name="something_went_wrong_emphasis">อ๊ะ… มีบางอย่างผิดพลาด คุณสามารถเขียนถึงฉันโดยใช้ตัวเลือกด้านล่าง แล้วฉันจะพยายามหาทางแก้ไข</string>
     <string name="resize_and_convert_sub">เปลี่ยนขนาดของรูปภาพที่กำหนดหรือแปลงเป็นรูปแบบอื่น ข้อมูลเมตา EXIF สามารถแก้ไขได้ที่นี่หากเลือกภาพเดียว</string>
     <string name="max_colors_count">จำนวนสีสูงสุด</string>
     <string name="crashlytics_sub">ซึ่งช่วยให้แอปรวบรวมรายงานข้อขัดข้องด้วยตนเอง</string>
@@ -388,7 +375,6 @@
     <string name="saving_almost_complete">ออมทรัพย์ใกล้จะสมบูรณ์แล้ว การยกเลิกตอนนี้จะต้องบันทึกอีกครั้ง</string>
     <string name="allow_betas">อนุญาตเบต้า</string>
     <string name="allow_betas_sub">การตรวจสอบการอัปเดตจะรวมแอปเวอร์ชันเบต้าด้วยหากเปิดใช้งาน</string>
-    <string name="draw_arrows_sub">หากเปิดใช้งานเส้นทางการวาดภาพจะแสดงเป็นลูกศรชี้</string>
     <string name="crop_description">รูปภาพจะถูกครอบตัดตรงกลางตามขนาดที่ป้อน แคนวาสจะถูกขยายด้วยสีพื้นหลังที่กำหนดหากรูปภาพมีขนาดเล็กกว่าขนาดที่ป้อน</string>
     <string name="scale_small_images_to_large">ปรับขนาดภาพเล็กให้เป็นภาพใหญ่</string>
     <string name="scale_small_images_to_large_sub">รูปภาพขนาดเล็กจะถูกปรับขนาดให้ใหญ่ที่สุดตามลำดับหากเปิดใช้งาน</string>
@@ -456,7 +442,6 @@
     <string name="watermark_type">ประเภทลายน้ำ</string>
     <string name="watermarking_image_sub">รูปภาพนี้จะถูกใช้เป็นรูปแบบสำหรับลายน้ำ</string>
     <string name="frame_delay">ความล่าช้าของเฟรม</string>
-    <string name="millis">มิลลิวินาที</string>
     <string name="fps">เฟรมต่อวินาที</string>
     <string name="bayer_two_dithering">ไบเออร์สองต่อสอง Dithering</string>
     <string name="bayer_three_dithering">ไบเออร์สามต่อสาม Dithering</string>
@@ -470,7 +455,6 @@
     <string name="atkinson_dithering">แอตกินสัน ไดเทอร์ริ่ง</string>
     <string name="burkes_dithering">เบิร์กส์ ดิเธอริง</string>
     <string name="median_blur">ค่ามัธยฐานเบลอ</string>
-    <string name="b_spline_sub">ใช้ฟังก์ชันพหุนาม bicubic ที่กำหนดเป็นชิ้นๆ เพื่อประมาณค่าเส้นโค้งหรือพื้นผิวได้อย่างราบรื่น การแสดงรูปร่างที่ยืดหยุ่นและต่อเนื่อง</string>
     <string name="seed">เมล็ดพันธุ์</string>
     <string name="channel_shift_x">ช่อง Shift X</string>
     <string name="corruption_size">ขนาดคอร์รัปชั่น</string>
@@ -639,7 +623,6 @@
     <string name="spline">เส้นโค้ง</string>
     <string name="basic">ขั้นพื้นฐาน</string>
     <string name="default_value">ค่าเริ่มต้น</string>
-    <string name="value_in_range">ค่าในช่วง %1$s - %2$s</string>
     <string name="sigma">ซิกมา</string>
     <string name="spatial_sigma">ซิกม่าเชิงพื้นที่</string>
     <string name="catmull">แคทมัล</string>
@@ -647,7 +630,6 @@
     <string name="catmull_sub">วิธีการแก้ไขและสุ่มชุดจุดควบคุมใหม่อย่างราบรื่น ซึ่งใช้กันทั่วไปในคอมพิวเตอร์กราฟิกส์เพื่อสร้างเส้นโค้งที่ราบรื่น</string>
     <string name="lanczos_sub">วิธีการสุ่มตัวอย่างที่รักษาการประมาณค่าคุณภาพสูงโดยการใช้ฟังก์ชัน Weighted Sinc กับค่าพิกเซล</string>
     <string name="mitchell_sub">วิธีการสุ่มตัวอย่างที่ใช้ตัวกรองแบบบิดพร้อมพารามิเตอร์ที่ปรับได้เพื่อให้เกิดความสมดุลระหว่างความคมชัดและการลดรอยหยักในภาพที่ปรับขนาด</string>
-    <string name="spline_sub">ใช้ฟังก์ชันพหุนามที่กำหนดเป็นชิ้นๆ เพื่อประมาณค่าเส้นโค้งหรือพื้นผิวได้อย่างราบรื่น การแสดงรูปร่างที่ยืดหยุ่นและต่อเนื่อง</string>
     <string name="only_clip">คลิปเท่านั้น</string>
     <string name="only_clip_sub">การบันทึกลงพื้นที่เก็บข้อมูลจะไม่ดำเนินการ และจะพยายามใส่รูปภาพลงในคลิปบอร์ดเท่านั้น</string>
     <string name="icon_shape">รูปร่างไอคอน</string>
@@ -662,7 +644,6 @@
     <string name="camera_sub">ใช้กล้องในการถ่ายภาพ โปรดทราบว่าสามารถรับได้เพียงภาพเดียวจากแหล่งภาพนี้</string>
     <string name="pick_at_least_two_images">เลือกอย่างน้อย 2 ภาพ</string>
     <string name="output_image_scale">ขนาดภาพที่ส่งออก</string>
-    <string name="image_orientation">การวางแนวรูปภาพ</string>
     <string name="horizontal">แนวนอน</string>
     <string name="vertical">แนวตั้ง</string>
     <string name="grain">ธัญพืช</string>
@@ -700,8 +681,6 @@
     <string name="use_size_of_first_frame">ใช้ขนาดของเฟรมแรก</string>
     <string name="use_size_of_first_frame_sub">แทนที่ขนาดที่ระบุด้วยขนาดเฟรมแรก</string>
     <string name="repeat_count">นับซ้ำ</string>
-    <string name="use_lasso">ใช้ Lasso</string>
-    <string name="use_lasso_sub">ใช้ Lasso เช่นเดียวกับในโหมดการวาดภาพเพื่อทำการลบ</string>
     <string name="original_image_preview_alpha">ภาพตัวอย่างต้นฉบับอัลฟ่า</string>
     <string name="mask_filter">แผ่นกรองหน้ากาก</string>
     <string name="mask_filter_sub">ใช้ห่วงโซ่ตัวกรองกับพื้นที่ที่มาสก์ที่กำหนด แต่ละพื้นที่ของมาส์กสามารถกำหนดชุดตัวกรองของตัวเองได้</string>
@@ -728,7 +707,6 @@
     <string name="no_data">ไม่มีข้อมูล</string>
     <string name="download_description">เพื่อให้การทำงานที่เหมาะสมของ Tesseract OCR ต้องดาวน์โหลดข้อมูลการฝึกอบรมเพิ่มเติม (%1$s) ลงในอุปกรณ์ของคุณ \nคุณต้องการดาวน์โหลดข้อมูล %2$s หรือไม่?</string>
     <string name="download">ดาวน์โหลด</string>
-    <string name="no_connection">ไม่มีการเชื่อมต่อ โปรดตรวจสอบแล้วลองอีกครั้งเพื่อดาวน์โหลดโมเดลรถไฟ</string>
     <string name="downloaded_languages">ภาษาที่ดาวน์โหลด</string>
     <string name="available_languages">ภาษาที่ใช้ได้</string>
     <string name="segmentation_mode">โหมดการแบ่งส่วน</string>
@@ -738,7 +716,6 @@
     <string name="stitch_mode">โหมดการเย็บร้อย</string>
     <string name="rows_count">จำนวนแถว</string>
     <string name="columns_count">จำนวนคอลัมน์</string>
-    <string name="use_pixel_switch">ใช้สวิตช์พิกเซล</string>
     <string name="use_pixel_switch_sub">สวิตช์แบบพิกเซลจะถูกใช้แทนเนื้อหาของ Google ที่คุณใช้</string>
     <string name="slide">สไลด์</string>
     <string name="side_by_side">เคียงบ่าเคียงไหล่</string>
@@ -746,7 +723,6 @@
     <string name="transparency">ความโปร่งใส</string>
     <string name="favorite">ที่ชื่นชอบ</string>
     <string name="no_favorite_filters">ยังไม่มีการเพิ่มตัวกรองที่ชื่นชอบ</string>
-    <string name="b_spline">บี สไปลน์</string>
     <string name="native_stack_blur">Native Stack Blur</string>
     <string name="tilt_shift">เอียงกะ</string>
     <string name="regular">ปกติ</string>
@@ -811,8 +787,6 @@
     <string name="apng_type_to_apng_sub">แปลงชุดรูปภาพเป็นไฟล์ APNG</string>
     <string name="apng_type_to_apng">รูปภาพไปยัง APNG</string>
     <string name="motion_blur">โมชั่นเบลอ</string>
-    <string name="zip">ซิป</string>
-    <string name="zip_sub">สร้างไฟล์ Zip จากไฟล์หรือรูปภาพที่กำหนด</string>
     <string name="select_apng_image_to_start">เลือกรูปภาพ APNG เพื่อเริ่มต้น</string>
     <string name="drag_handle_width">ลากความกว้างของที่จับ</string>
     <string name="confetti_type">ประเภทกระดาษโปรย</string>
@@ -834,8 +808,6 @@
     <string name="auto_paste_sub">อนุญาตให้แอปวางข้อมูลคลิปบอร์ดโดยอัตโนมัติ ดังนั้นข้อมูลจะปรากฏบนหน้าจอหลักและคุณจะสามารถดำเนินการได้</string>
     <string name="harmonization_color">สีที่ประสานกัน</string>
     <string name="harmonization_level">ระดับการประสานกัน</string>
-    <string name="lanczos_bessel">แลนซอส เบสเซล</string>
-    <string name="lanczos_bessel_sub">วิธีการสุ่มตัวอย่างที่รักษาการประมาณค่าคุณภาพสูงโดยใช้ฟังก์ชัน Bessel (jinc) กับค่าพิกเซล</string>
     <string name="gif_type_to_jxl">GIF เป็น JXL</string>
     <string name="gif_type_to_jxl_sub">แปลงภาพ GIF เป็นภาพเคลื่อนไหว JXL</string>
     <string name="apng_type_to_jxl">APNG เป็น JXL</string>
@@ -854,8 +826,6 @@
     <string name="compression_type">ประเภทการบีบอัด</string>
     <string name="speed_sub">ควบคุมความเร็วในการถอดรหัสรูปภาพผลลัพธ์ ซึ่งจะช่วยให้เปิดรูปภาพผลลัพธ์ได้เร็วขึ้น ค่า %1$s หมายถึงการถอดรหัสช้าที่สุด ในขณะที่ %2$s - เร็วที่สุด การตั้งค่านี้อาจเพิ่มขนาดรูปภาพเอาต์พุต</string>
     <string name="sorting">การเรียงลำดับ</string>
-    <string name="sort_by_date">วันที่</string>
-    <string name="sort_by_date_reversed">วันที่ (กลับด้าน)</string>
     <string name="sort_by_name">ชื่อ</string>
     <string name="sort_by_name_reversed">ชื่อ (กลับรายการ)</string>
     <string name="channels_configuration">การกำหนดค่าช่องสัญญาณ</string>
@@ -905,8 +875,6 @@
     <string name="legacy">มรดก</string>
     <string name="lstm_network">เครือข่ายแอลเอสทีเอ็ม</string>
     <string name="legacy_and_lstm">มรดกและ LSTM</string>
-    <string name="convert">แปลง</string>
-    <string name="convert_sub">แปลงชุดรูปภาพเป็นรูปแบบที่กำหนด</string>
     <string name="add_new_folder">เพิ่มโฟลเดอร์ใหม่</string>
     <string name="tag_bits_per_sample">บิตต่อตัวอย่าง</string>
     <string name="tag_compression">การบีบอัด</string>
@@ -1074,7 +1042,6 @@
     <string name="draw_regular_star">วาดดาวปกติ</string>
     <string name="draw_regular_star_sub">วาดดาวซึ่งจะสม่ำเสมอแทนที่จะเป็นรูปแบบอิสระ</string>
     <string name="antialias">แอนติเลียส</string>
-    <string name="antialias_sub">เปิดใช้งานการลดรอยหยักเพื่อป้องกันขอบคม</string>
     <string name="open_edit_instead_of_preview">เปิดแก้ไขแทนการแสดงตัวอย่าง</string>
     <string name="open_edit_instead_of_preview_sub">เมื่อคุณเลือกภาพที่จะเปิด (ดูตัวอย่าง) ใน ImageToolbox แผ่นแก้ไขการเลือกจะถูกเปิดแทนการดูตัวอย่าง</string>
     <string name="document_scanner">เครื่องสแกนเอกสาร</string>
@@ -1089,7 +1056,6 @@
     <string name="enter_percentage">ป้อนเปอร์เซ็นต์</string>
     <string name="allow_enter_by_text_field">อนุญาตให้ป้อนโดยช่องข้อความ</string>
     <string name="allow_enter_by_text_field_sub">เปิดใช้งานช่องข้อความด้านหลังการเลือกค่าที่ตั้งล่วงหน้า เพื่อป้อนได้ทันที</string>
-    <string name="scale_color_space">สเกลปริภูมิสี</string>
     <string name="linear">เชิงเส้น</string>
     <string name="equalize_histogram_pixelation">ปรับพิกเซลฮิสโตแกรมให้เท่ากัน</string>
     <string name="grid_size_x">ตารางขนาด X</string>
@@ -1107,7 +1073,6 @@
     <string name="no_template_filters">ไม่มีการเพิ่มตัวกรองเทมเพลต</string>
     <string name="create_new">สร้างใหม่</string>
     <string name="scanned_qr_code_isnt_filter_template">รหัส QR ที่สแกนไม่ใช่เทมเพลตตัวกรองที่ถูกต้อง</string>
-    <string name="scan_qr_code">สแกนรหัส QR</string>
     <string name="opened_file_have_no_filter_template">ไฟล์ที่เลือกไม่มีข้อมูลเทมเพลตตัวกรอง</string>
     <string name="create_template">สร้างเทมเพลต</string>
     <string name="template_name">ชื่อเทมเพลต</string>
@@ -1122,7 +1087,6 @@
     <string name="added_filter_template">เพิ่มเทมเพลตตัวกรองชื่อ \"%1$s\" (%2$s)</string>
     <string name="filter_preview">ดูตัวอย่างตัวกรอง</string>
     <string name="qr_code">คิวอาร์และบาร์โค้ด</string>
-    <string name="qr_code_sub">สแกนโค้ด QR และรับเนื้อหาหรือวางสตริงของคุณเพื่อสร้างโค้ดใหม่</string>
     <string name="code_content">เนื้อหาโค้ด</string>
     <string name="scan_qr_code_to_replace_content">สแกนบาร์โค้ดเพื่อแทนที่เนื้อหาในช่อง หรือพิมพ์บางอย่างเพื่อสร้างบาร์โค้ดใหม่ตามประเภทที่เลือก</string>
     <string name="qr_description">คำอธิบาย QR</string>
@@ -1257,7 +1221,6 @@
     <string name="fit_to_bounds">พอดีกับขอบเขต</string>
     <string name="fit_to_bounds_sub">รวมโหมดการปรับขนาดครอบตัดเข้ากับพารามิเตอร์นี้เพื่อให้ได้ลักษณะการทำงานที่ต้องการ (ครอบตัด/ปรับให้พอดีกับอัตราส่วนภาพ)</string>
     <string name="languages_imported">นำเข้าภาษาเรียบร้อยแล้ว</string>
-    <string name="backup_ocr_models">โมเดล OCR สำรอง</string>
     <string name="import_word">นำเข้า</string>
     <string name="export">ส่งออก</string>
     <string name="position">ตำแหน่ง</string>
@@ -1277,7 +1240,6 @@
     <string name="hdr">เอชดีอาร์</string>
     <string name="gotham">ก็อตแธม</string>
     <string name="simple_sketch">ร่างที่เรียบง่าย</string>
-    <string name="soft_glow">โกลว์นุ่มนวล</string>
     <string name="color_poster">โปสเตอร์สี</string>
     <string name="tri_tone">ไตรโทน</string>
     <string name="third_color">สีที่สาม</string>
@@ -1384,7 +1346,6 @@
     <string name="noise_generation_sub">สร้างเสียงต่างๆ เช่น เสียงเพอร์ลินหรือเสียงประเภทอื่นๆ</string>
     <string name="frequency">ความถี่</string>
     <string name="noise_type">ประเภทเสียงรบกวน</string>
-    <string name="rotation_type">ประเภทการหมุน</string>
     <string name="fractal_type">ประเภทแฟร็กทัล</string>
     <string name="octaves">อ็อกเทฟ</string>
     <string name="lacunarity">ความไม่ชัดเจน</string>
@@ -1468,8 +1429,6 @@
     <string name="grant_camera_permission_to_capture_image">ให้สิทธิ์กล้องในการตั้งค่าเพื่อจับภาพ</string>
     <string name="layout">เค้าโครง</string>
     <string name="main_screen_title">ชื่อหน้าจอหลัก</string>
-    <string name="constant_rate_factor">ปัจจัยอัตราคงที่ (CRF)</string>
-    <string name="crf_sub">ค่า %1$s หมายถึงการบีบอัดที่ช้า ส่งผลให้ขนาดไฟล์ค่อนข้างเล็ก %2$s หมายถึงการบีบอัดที่เร็วขึ้น ส่งผลให้ไฟล์มีขนาดใหญ่</string>
     <string name="lut_library">ห้องสมุดลุต</string>
     <string name="lut_library_sub">ดาวน์โหลดชุด LUT ซึ่งคุณสามารถสมัครได้หลังจากดาวน์โหลด</string>
     <string name="lut_library_update_sub">อัปเดตคอลเลกชันของ LUT (เฉพาะรายการใหม่เท่านั้นที่จะถูกจัดคิว) ซึ่งคุณสามารถใช้ได้หลังจากดาวน์โหลด</string>
@@ -1508,7 +1467,6 @@
     <string name="settings_group_visibility_visible">การตั้งค่ากลุ่ม \"%1$s\" จะถูกขยายตามค่าเริ่มต้น</string>
     <string name="base_64_tools">เครื่องมือ Base64</string>
     <string name="base_64_tools_sub">ถอดรหัสสตริง Base64 เป็นรูปภาพ หรือเข้ารหัสรูปภาพเป็นรูปแบบ Base64</string>
-    <string name="base_64">ฐาน64</string>
     <string name="not_a_valid_base_64">ค่าที่ระบุไม่ใช่สตริง Base64 ที่ถูกต้อง</string>
     <string name="copy_not_a_valid_base_64">ไม่สามารถคัดลอกสตริง Base64 ที่ว่างเปล่าหรือไม่ถูกต้อง</string>
     <string name="paste_base_64">วางฐาน64</string>
@@ -1516,8 +1474,6 @@
     <string name="base_64_tips">โหลดรูปภาพเพื่อคัดลอกหรือบันทึกสตริง Base64 หากคุณมีสตริง คุณสามารถวางที่ด้านบนเพื่อรับรูปภาพได้</string>
     <string name="save_base_64">บันทึก Base64</string>
     <string name="share_base_64">แบ่งปัน Base64</string>
-    <string name="options">ตัวเลือก</string>
-    <string name="actions">การดำเนินการ</string>
     <string name="import_base_64">นำเข้า Base64</string>
     <string name="base_64_actions">การกระทำ Base64</string>
     <string name="add_outline">เพิ่มโครงร่าง</string>
@@ -1546,8 +1502,6 @@
     <string name="mesh_gradients">การไล่ระดับสีแบบตาข่าย</string>
     <string name="collection_mesh_gradients_sub">ดูคอลเลกชันออนไลน์ของการไล่ระดับสีแบบตาข่าย</string>
     <string name="wrong_font">สามารถนำเข้าได้เฉพาะแบบอักษร TTF และ OTF เท่านั้น</string>
-    <string name="import_font">นำเข้าแบบอักษร (TTF/OTF)</string>
-    <string name="export_fonts">ส่งออกแบบอักษร</string>
     <string name="imported_fonts">แบบอักษรที่นำเข้า</string>
     <string name="error_while_saving">เกิดข้อผิดพลาดขณะบันทึกความพยายาม พยายามเปลี่ยนโฟลเดอร์เอาต์พุต</string>
     <string name="filename_is_not_set">ไม่ได้ตั้งชื่อไฟล์</string>
@@ -1584,8 +1538,6 @@
     <string name="gradient_maker_type_image_mesh_sub">เขียนการไล่ระดับสีแบบตาข่ายที่ด้านบนของรูปภาพที่กำหนด</string>
     <string name="points_customization">การปรับแต่งคะแนน</string>
     <string name="grid_size">ขนาดตาราง</string>
-    <string name="resolution_x">ความละเอียด X</string>
-    <string name="resolution_y">ความละเอียด Y</string>
     <string name="resolution">ปณิธาน</string>
     <string name="pixel_by_pixel">พิกเซลต่อพิกเซล</string>
     <string name="highlight_color">ไฮไลท์สี</string>
@@ -1593,8 +1545,6 @@
     <string name="scan_barcode">สแกนบาร์โค้ด</string>
     <string name="height_ratio">อัตราส่วนความสูง</string>
     <string name="barcode_type">ประเภทบาร์โค้ด</string>
-    <string name="enforce_bw">บังคับใช้ขาวดำ</string>
-    <string name="enforce_bw_sub">รูปภาพบาร์โค้ดจะเป็นสีขาวดำทั้งหมด และไม่มีสีตามธีมของแอป</string>
     <string name="barcodes_sub">สแกนบาร์โค้ด (QR, EAN, AZTEC, …) และรับเนื้อหาหรือวางข้อความของคุณเพื่อสร้างใหม่</string>
     <string name="no_barcode_found">ไม่พบบาร์โค้ด</string>
     <string name="generated_barcode_will_be_here">บาร์โค้ดที่สร้างขึ้นจะอยู่ที่นี่</string>
@@ -1724,8 +1674,6 @@
     <string name="target_lens_profile">ไฟล์โปรไฟล์เลนส์เป้าหมายในรูปแบบ JSON</string>
     <string name="download_ready_lens_profiles">ดาวน์โหลดโปรไฟล์เลนส์พร้อม</string>
     <string name="part_percents">เปอร์เซ็นต์ส่วนหนึ่ง</string>
-    <string name="export_as_json">ส่งออกเป็น JSON</string>
-    <string name="export_as_json_sub">คัดลอกสตริงที่มีข้อมูลจานสีเป็นตัวแทน json</string>
     <string name="seam_carving">การแกะสลักตะเข็บ</string>
     <string name="home_screen">หน้าจอหลัก</string>
     <string name="lock_screen">ล็อคหน้าจอ</string>
@@ -1746,7 +1694,6 @@
     <string name="processing_screenshot">กำลังประมวลผลภาพหน้าจอ</string>
     <string name="screenshot_not_captured_try_again">ไม่ได้จับภาพหน้าจอ โปรดลองอีกครั้ง</string>
     <string name="skipped_saving">ข้ามการบันทึกแล้ว</string>
-    <string name="skipped_saving_multiple">%1$s ไฟล์ถูกข้าม</string>
     <string name="allow_skip_if_larger">อนุญาตให้ข้ามหากใหญ่กว่านี้</string>
     <string name="allow_skip_if_larger_sub">เครื่องมือบางอย่างจะได้รับอนุญาตให้ข้ามการบันทึกรูปภาพได้ หากขนาดไฟล์ที่ได้จะใหญ่กว่าต้นฉบับ</string>
     <string name="qr_type_calendar_event">กิจกรรมในปฏิทิน</string>
@@ -1798,7 +1745,6 @@
     <string name="add_address">เพิ่มที่อยู่</string>
     <string name="website">เว็บไซต์</string>
     <string name="add_website">เพิ่มเว็บไซต์</string>
-    <string name="formatted_name">ชื่อที่จัดรูปแบบ</string>
     <string name="qr_code_top_image">รูปภาพนี้จะถูกนำมาใช้เพื่อวางไว้เหนือบาร์โค้ด</string>
     <string name="code_customization">การปรับแต่งโค้ด</string>
     <string name="qr_logo_image">รูปภาพนี้จะใช้เป็นโลโก้ตรงกลางโค้ด QR</string>
@@ -1806,8 +1752,6 @@
     <string name="logo_padding">การขยายโลโก้</string>
     <string name="logo_size">ขนาดโลโก้</string>
     <string name="logo_corners">มุมโลโก้</string>
-    <string name="fourth_eye">ตาที่สี่</string>
-    <string name="fourth_eye_description">เพิ่มความสมมาตรของดวงตาให้กับโค้ด QR โดยเพิ่มตาที่สี่ที่มุมล่างสุด</string>
     <string name="pixel_shape">รูปร่างพิกเซล</string>
     <string name="frame_shape">รูปร่างกรอบ</string>
     <string name="ball_shape">รูปร่างลูก</string>
@@ -1818,7 +1762,6 @@
     <string name="hyper_os_sub">Xiaomi HyperOS ชอบสไตล์</string>
     <string name="mask_pattern">รูปแบบหน้ากาก</string>
     <string name="code_may_be_not_scannable">รหัสนี้อาจสแกนไม่ได้ โปรดเปลี่ยนพารามิเตอร์ลักษณะที่ปรากฏเพื่อให้สามารถอ่านได้กับทุกอุปกรณ์</string>
-    <string name="not_scannable">สแกนไม่ได้.</string>
     <string name="launcher_mode_sub">เครื่องมือจะมีลักษณะเหมือนเครื่องเรียกใช้งานแอปบนหน้าจอหลักเพื่อให้มีขนาดกะทัดรัดมากขึ้น</string>
     <string name="launcher_mode">โหมดตัวเรียกใช้</string>
     <string name="flood_fill_sub">เติมพื้นที่ด้วยแปรงและสไตล์ที่เลือก</string>
@@ -1895,22 +1838,14 @@
     <string name="model_scunet_gray_15_fp16">สัญญาณรบกวนทั่วไป, ภาพระดับสีเทา</string>
     <string name="model_scunet_gray_25_fp16">สัญญาณรบกวนทั่วไป ภาพระดับสีเทา เข้มกว่า</string>
     <string name="model_scunet_gray_50_fp16">สัญญาณรบกวนทั่วไป ภาพระดับสีเทา เข้มที่สุด</string>
-    <string name="model_jpeg_destroyer">การบีบอัดทั่วไป</string>
-    <string name="model_jaywreck">การบีบอัดทั่วไป</string>
-    <string name="model_h264">การสร้างพื้นผิว การบีบอัด h264</string>
-    <string name="model_vhs">การบีบอัดวีเอชเอส</string>
     <string name="model_cinepak">การบีบอัดที่ไม่ได้มาตรฐาน (cinepak, msvideo1, roq)</string>
     <string name="model_debink_v4">การบีบอัด Bink ดีกว่าในเรขาคณิต</string>
     <string name="model_debink_v5">การบีบอัด Bink แข็งแกร่งขึ้น</string>
     <string name="model_debink_v6">การบีบอัด Bink นุ่มนวล คงรายละเอียด</string>
     <string name="model_antialias">ขจัดเอฟเฟกต์ขั้นบันไดให้เรียบ</string>
-    <string name="model_kdm_scans">งานศิลปะ/ภาพวาดที่สแกน การบีบอัดแบบอ่อน ลายมัวร์</string>
-    <string name="model_bandage">แถบสี</string>
-    <string name="model_halftone">ช้า กำลังลบฮาล์ฟโทน</string>
     <string name="model_colorizer">โปรแกรมปรับสีทั่วไปสำหรับภาพระดับสีเทา/bw เพื่อผลลัพธ์ที่ดีกว่า ให้ใช้ DDColor</string>
     <string name="model_deedge">การกำจัดขอบ</string>
     <string name="model_desharpen">ลบการเหลามากเกินไป</string>
-    <string name="model_dither">ช้า, น่าเบื่อ</string>
     <string name="model_gainres">การต่อต้านนามแฝง, สิ่งประดิษฐ์ทั่วไป, CGI</string>
     <string name="model_kdm003_scans">KDM003 สแกนการประมวลผล</string>
     <string name="model_nmkd_jaywreck3_lite">รุ่นปรับปรุงภาพน้ำหนักเบา</string>
@@ -1922,7 +1857,6 @@
     <string name="model_jpeg_destroyer_v2">การลบสิ่งประดิษฐ์ JPEG V2</string>
     <string name="model_nmkd_h264_texturize">การปรับปรุงพื้นผิว H.264</string>
     <string name="model_vhs_sharpen">การเหลาและการเพิ่มประสิทธิภาพ VHS</string>
-    <string name="merging">การผสาน</string>
     <string name="chunk_size">ขนาดก้อน</string>
     <string name="overlap_size">ขนาดที่ทับซ้อนกัน</string>
     <string name="note_chunk_info">รูปภาพที่มีขนาดเกิน %1$s พิกเซลจะถูกแบ่งและประมวลผลเป็นชิ้นๆ โดยจะซ้อนทับกันเพื่อป้องกันไม่ให้เกิดรอยต่อที่มองเห็นได้</string>
@@ -1962,7 +1896,6 @@
     <string name="model_spongecolor_lite">การระบายสีการ์ตูนที่ง่ายและรวดเร็วไม่เหมาะ</string>
     <string name="model_deblr">ลดความเบลอของภาพลงเล็กน้อย ปรับปรุงความคมชัดโดยไม่ทำให้เกิดสิ่งแปลกปลอม</string>
     <string name="processing_channel">การดำเนินงานที่ยาวนาน</string>
-    <string name="processing_image">กำลังประมวลผลภาพ</string>
     <string name="processing">กำลังประมวลผล</string>
     <string name="model_artifacts_jpg_0_20">ลบสิ่งแปลกปลอมในการบีบอัด JPEG จำนวนมากในภาพคุณภาพต่ำมาก (0–20%)</string>
     <string name="model_artifacts_jpg_20_40">ลดข้อผิดพลาด JPEG ที่แข็งแกร่งในภาพที่มีการบีบอัดสูง (20–40%)</string>
@@ -1970,7 +1903,6 @@
     <string name="model_artifacts_jpg_60_80">ปรับแต่งสิ่งประดิษฐ์ JPEG แบบแสงในภาพคุณภาพสูงพอสมควร (60–80%)</string>
     <string name="model_artifacts_jpg_80_100">ลดขนาดภาพ JPEG เล็กน้อยในภาพที่ไม่มีการสูญเสียข้อมูล (80–100%) อย่างละเอียด</string>
     <string name="model_redetail_v2">ปรับปรุงรายละเอียดและพื้นผิวที่ละเอียดอ่อน ปรับปรุงความคมชัดในการรับรู้โดยไม่มีสิ่งแปลกปลอมที่หนักหน่วง</string>
-    <string name="processing_finished">การประมวลผลเสร็จสิ้น</string>
     <string name="processing_failed">การประมวลผลล้มเหลว</string>
     <string name="model_itf_skin_diffdetail_lite">ปรับปรุงพื้นผิวและรายละเอียดในขณะที่ยังคงรูปลักษณ์ที่เป็นธรรมชาติ ปรับให้เหมาะสมเพื่อความเร็ว</string>
     <string name="model_sbdv_dejpeg">ลบสิ่งแปลกปลอมในการบีบอัด JPEG และคืนคุณภาพของภาพสำหรับภาพถ่ายที่ถูกบีบอัด</string>
@@ -2002,7 +1934,6 @@
     </plurals>
     <string name="current_model_not_chunkable">รุ่นปัจจุบันไม่รองรับการรวมเป็นก้อน รูปภาพจะถูกประมวลผลในขนาดดั้งเดิม ซึ่งอาจทำให้เกิดการใช้หน่วยความจำสูงและมีปัญหากับอุปกรณ์ระดับล่าง</string>
     <string name="chunking_disabled">ปิดใช้งานการแบ่งส่วน รูปภาพจะถูกประมวลผลในขนาดดั้งเดิม ซึ่งอาจทำให้ใช้หน่วยความจำสูงและมีปัญหากับอุปกรณ์ระดับล่าง แต่อาจให้ผลลัพธ์ที่ดีกว่าในการอนุมาน</string>
-    <string name="chunking">ก้อน</string>
     <string name="model_u2net">โมเดลการแบ่งส่วนภาพที่มีความแม่นยำสูงสำหรับการลบพื้นหลัง</string>
     <string name="model_u2netp">U2Net เวอร์ชันน้ำหนักเบาเพื่อการลบพื้นหลังที่รวดเร็วขึ้นโดยใช้หน่วยความจำน้อยลง</string>
     <string name="model_ddcolor">โมเดล DDColor เต็มรูปแบบมอบการปรับสีคุณภาพสูงสำหรับภาพทั่วไปที่มีจุดบกพร่องน้อยที่สุด ตัวเลือกที่ดีที่สุดของโมเดลการปรับสีทั้งหมด</string>
@@ -2035,7 +1966,6 @@
     <string name="start_drop">เริ่มดรอป</string>
     <string name="end_drop">สิ้นสุดดรอป</string>
     <string name="downloading">กำลังดาวน์โหลด</string>
-    <string name="smooth_shapes">รูปร่างเรียบเนียน</string>
     <string name="smooth_shapes_sub">ใช้ซูเปอร์รีลิปส์แทนสี่เหลี่ยมมนมาตรฐานเพื่อให้รูปทรงเรียบเนียนและเป็นธรรมชาติยิ่งขึ้น</string>
     <string name="shape_type">ประเภทรูปร่าง</string>
     <string name="cut">ตัด</string>
@@ -2153,7 +2083,6 @@
     <string name="cant_remove_all">ไม่สามารถลบหน้าทั้งหมดได้</string>
     <string name="remove_pages_pdf">ลบหน้า PDF</string>
     <string name="remove_pages_pdf_sub">ลบหน้าเฉพาะออกจากเอกสาร PDF</string>
-    <string name="tap_to_remove">แตะเพื่อลบ</string>
     <string name="manually">ด้วยตนเอง</string>
     <string name="crop_pdf">ครอบตัด PDF</string>
     <string name="crop_pdf_sub">ครอบตัดหน้าเอกสารเป็นขอบเขตใดก็ได้</string>
@@ -2222,7 +2151,6 @@
     <string name="annotation_markup">มาร์กอัป</string>
     <string name="annotation_unknown">ไม่ทราบ</string>
     <string name="annotations">คำอธิบายประกอบ</string>
-    <string name="ungroup">ยกเลิกการจัดกลุ่ม</string>
     <string name="add_shadow_sub">เพิ่มเงาเบลอด้านหลังเลเยอร์ด้วยสีและออฟเซ็ตที่กำหนดค่าได้</string>
     <string name="distortion_filter">ความผิดเพี้ยนของการรับรู้เนื้อหา</string>
     <string name="oom_description">หน่วยความจำไม่เพียงพอที่จะดำเนินการนี้ให้เสร็จสิ้น โปรดลองใช้รูปภาพที่เล็กลง ปิดแอปอื่นๆ หรือรีสตาร์ทแอป</string>
@@ -2336,24 +2264,19 @@
     <string name="paddle_ocr_model_tamil">ทมิฬ</string>
     <string name="paddle_ocr_model_telugu">เตลูกู</string>
     <string name="shader">เฉดเดอร์</string>
-    <string name="shader_preset">ตั้งค่าล่วงหน้าของ Shader</string>
     <string name="no_shader_selected">ไม่ได้เลือกเชเดอร์</string>
     <string name="shader_studio">เชเดอร์ สตูดิโอ</string>
     <string name="shader_studio_sub">สร้าง แก้ไข ตรวจสอบ นำเข้า และส่งออกเชเดอร์ส่วนที่กำหนดเอง</string>
     <string name="saved_shaders">เชเดอร์ที่บันทึกไว้</string>
     <string name="shader_library_sub">เปิดเชเดอร์ที่บันทึกไว้ ทำซ้ำ ส่งออก แชร์ หรือลบ</string>
-    <string name="new_shader">เชเดอร์ใหม่</string>
     <string name="shader_file">ไฟล์เชเดอร์</string>
-    <string name="itshader_json">.itshader JSON</string>
     <string name="shader_params_count">%1$d พารามิเตอร์</string>
-    <string name="shader_source">แหล่งที่มาของเชเดอร์</string>
     <string name="shader_main_body_info">เขียนเฉพาะส่วนเนื้อหาของ void main() ใช้ textureCoordinate สำหรับพิกัด UV และ inputImageTexture เป็นตัวเก็บตัวอย่างแหล่งที่มา</string>
     <string name="shader_helper_code">ฟังก์ชั่น</string>
     <string name="shader_helper_code_info">ฟังก์ชันตัวช่วยเสริม ค่าคงที่ และโครงสร้างที่แทรกไว้หน้า void main() เครื่องแบบถูกสร้างขึ้นจากพารามิเตอร์</string>
     <string name="shader_no_parameters">เพิ่มเครื่องแบบที่นี่เมื่อเชเดอร์ต้องการค่าที่แก้ไขได้</string>
     <string name="reset_shader">รีเซ็ตเชเดอร์</string>
     <string name="reset_shader_sub">ร่างเชเดอร์ปัจจุบันจะถูกล้าง</string>
-    <string name="invalid_shader">เชเดอร์ไม่ถูกต้อง</string>
     <string name="shader_error_unsupported_version">ไม่รองรับเชเดอร์เวอร์ชัน %1$d เวอร์ชันที่รองรับ: %2$d</string>
     <string name="shader_error_blank_name">ชื่อเชเดอร์ต้องไม่เว้นว่าง</string>
     <string name="shader_error_blank_source">แหล่งที่มาของเชเดอร์ต้องไม่เว้นว่าง</string>
@@ -2403,7 +2326,6 @@
     <string name="always_clear_exif">ล้าง EXIF เสมอ</string>
     <string name="always_clear_exif_sub">ลบข้อมูล EXIF ของรูปภาพเมื่อบันทึก แม้ว่าเครื่องมือจะร้องขอให้เก็บข้อมูลเมตาก็ตาม</string>
     <string name="help_tips">ช่วยเหลือและเคล็ดลับ</string>
-    <string name="tutorials_count">%1$d บทช่วยสอน</string>
     <string name="open_tool">เปิดเครื่องมือ</string>
     <string name="help_tips_settings_sub">เรียนรู้เครื่องมือหลัก ตัวเลือกการส่งออก โฟลว์ PDF ยูทิลิตี้สี และการแก้ไขปัญหาทั่วไป</string>
     <string name="help_category_getting_started">เริ่มต้นใช้งาน</string>
@@ -2875,9 +2797,6 @@
     <string name="help_tip_tool_arrangement_title">จัดเตรียมเครื่องมือ</string>
     <string name="help_tip_tool_arrangement_subtitle">จัดกลุ่ม สั่งซื้อ ค้นหา และปักหมุดเครื่องมือเพื่อให้หน้าจอหลักตรงกับขั้นตอนการทำงานจริงของคุณ</string>
     <string name="help_tip_tool_arrangement_page_title">ทำให้หน้าจอหลักเร็วขึ้น</string>
-    <string name="help_tip_tool_arrangement_description">การตั้งค่าการจัดเรียงเครื่องมือนั้นคุ้มค่าที่จะปรับเมื่อคุณทราบว่าคุณใช้เครื่องมือใดมากที่สุด การจัดกลุ่มช่วยในการสำรวจ ลำดับที่กำหนดเองช่วยให้ความจำของกล้ามเนื้อ และรายการโปรดช่วยให้เข้าถึงเครื่องมือประจำวันได้แม้ว่ารายการทั้งหมดจะมีจำนวนมากก็ตาม</string>
-    <string name="help_tip_tool_arrangement_step_1">ใช้โหมดจัดกลุ่มในขณะที่เรียนรู้แอปหรือเมื่อคุณต้องการเครื่องมือที่จัดตามประเภทงาน</string>
-    <string name="help_tip_tool_arrangement_step_2">สลับไปใช้ลำดับที่กำหนดเองเมื่อคุณรู้จักเครื่องมือที่ใช้บ่อยอยู่แล้วและต้องการการเลื่อนน้อยลง</string>
     <string name="help_tip_tool_arrangement_step_3">ใช้การตั้งค่าการค้นหาและรายการโปรดร่วมกันสำหรับเครื่องมือหายากที่คุณจำชื่อได้ แต่ไม่ต้องการให้มองเห็นตลอดเวลา</string>
     <string name="help_tip_large_files_title">จัดการไฟล์ขนาดใหญ่</string>
     <string name="help_tip_large_files_subtitle">หลีกเลี่ยงการส่งออกที่ช้า ความกดดันของหน่วยความจำ และเอาต์พุตขนาดใหญ่โดยไม่คาดคิด</string>
@@ -3216,7 +3135,6 @@
     <string name="help_tip_wallpaper_export_step_3">หากวอลเปเปอร์หายไปหรือฟีเจอร์ไม่พร้อมใช้งาน โดยปกติจะเป็นข้อจำกัดของระบบ สิทธิ์ หรือเวอร์ชันบิวด์ ไม่ใช่การตั้งค่าการแก้ไข</string>
     <string name="shape_by_interaction_throttle">มุมแอนิเมชั่นเค้น</string>
     <string name="copy_color_as">คัดลอกสีเป็น</string>
-    <string name="hex_and_name">เลขฐานสิบหก + ชื่อ</string>
     <string name="model_modnet">โมเดลการจัดวางแนวตั้งสำหรับการตัดบุคคลอย่างรวดเร็วด้วยเส้นผมที่นุ่มนวลและการจัดการขอบ</string>
     <string name="model_zero_dcepp">การปรับปรุงสภาพแสงน้อยอย่างรวดเร็วโดยใช้การประมาณค่าเส้นโค้ง Zero-DCE++</string>
     <string name="model_restormer_deraining">แบบจำลองการฟื้นฟูอิมเมจ Restormer เพื่อลดเส้นสายฝนและสิ่งผิดปกติจากสภาพอากาศเปียก</string>
@@ -3379,14 +3297,12 @@
     <string name="time">เวลา</string>
     <string name="shine">ส่องแสง</string>
     <string name="dispersion">การกระจายตัว</string>
-    <string name="samples">ตัวอย่าง</string>
     <string name="angle_coefficient">ค่าสัมประสิทธิ์มุม</string>
     <string name="gradient_coefficient">ค่าสัมประสิทธิ์การไล่ระดับสี</string>
     <string name="grid_type">ประเภทกริด</string>
     <string name="distance_power">พลังระยะทาง</string>
     <string name="scale_y">สเกล Y</string>
     <string name="fuzziness">ความคลุมเครือ</string>
-    <string name="basis_type">ประเภทพื้นฐาน</string>
     <string name="turbulence_factor">ปัจจัยความปั่นป่วน</string>
     <string name="scaling">การปรับขนาด</string>
     <string name="iterations">การวนซ้ำ</string>
@@ -3405,9 +3321,6 @@
     <string name="grid_hexagonal">หกเหลี่ยม</string>
     <string name="grid_octagonal">แปดเหลี่ยม</string>
     <string name="grid_triangular">สามเหลี่ยม</string>
-    <string name="fbm_ridged">สัน</string>
-    <string name="fbm_vl_noise">เสียง VL</string>
-    <string name="fbm_sc_noise">เอสซี นอยส์</string>
     <string name="recent">ล่าสุด</string>
     <string name="no_recent_filters">ยังไม่มีตัวกรองที่ใช้ล่าสุด</string>
     <string name="search_keywords_texture_generation">พื้นผิว เครื่องกำเนิดไฟฟ้า แปรง โลหะ โซดาไฟ เซลล์ ตารางหมากรุก หินอ่อน พลาสม่า ผ้าห่ม ไม้ อิฐ อำพราง เซลล์ เมฆ รอยแตก, รอยแยก ผ้า ผ้า สิ่งทอ ใบไม้ รวงผึ้ง น้ำแข็ง ลาวา เนบิวลา กระดาษ สนิม ทราย ควัน หิน ภูมิประเทศ ภูมิประเทศ กระเพื่อมน้ำ</string>
@@ -3738,7 +3651,6 @@
     <string name="uuid_pattern_description">สร้าง Universally Unique Identifier (UUID) แบบสุ่มเพื่อให้แน่ใจว่าชื่อไฟล์ไม่ซ้ำกัน</string>
     <string name="rename_cannot_undone">การเปลี่ยนชื่อไฟล์ไม่สามารถยกเลิกได้ ตรวจสอบให้แน่ใจว่าชื่อใหม่ถูกต้องก่อนดำเนินการต่อ</string>
     <string name="confirm_rename_title">ยืนยันการเปลี่ยนชื่อ</string>
-    <string name="markup_layers_side_menu_settings">การตั้งค่าเมนูด้านข้าง</string>
     <string name="markup_layers_side_menu_scale">ขนาดเมนู</string>
     <string name="markup_layers_side_menu_alpha">เมนูอัลฟ่า</string>
     <string name="auto_white_balance">สมดุลสีขาวอัตโนมัติ</string>
@@ -3998,10 +3910,8 @@
     <string name="duplicate_keep_oldest">เก่าแก่ที่สุด</string>
     <string name="duplicate_keep_first_selected">อันดับแรกเลือก</string>
     <string name="keep">เก็บ</string>
-    <string name="texture_category_nature">ธรรมชาติ</string>
     <string name="texture_category_materials">วัสดุ</string>
     <string name="texture_category_space">อวกาศ</string>
-    <string name="texture_category_patterns">รูปแบบ</string>
     <string name="texture_category_abstract">เชิงนามธรรม</string>
     <string name="texture_category_ornaments">ลวดลายประดับ</string>
     <string name="texture_category_botany">พฤกษศาสตร์</string>
@@ -4052,7 +3962,6 @@
     <string name="storage_is_read_only">ตำแหน่งที่เก็บข้อมูลนี้เป็นแบบอ่านอย่างเดียว เลือกสถานที่อื่นแล้วลองอีกครั้ง</string>
     <string name="file_is_too_large">ไฟล์มีขนาดใหญ่เกินไปสำหรับตำแหน่งที่เก็บข้อมูลหรือการดำเนินการนี้</string>
     <string name="file_io_error">ไม่สามารถอ่านหรือเขียนไฟล์ได้ เชื่อมต่อที่เก็บข้อมูลอีกครั้งแล้วลองอีกครั้ง</string>
-    <string name="results_preview">ดูตัวอย่างผลลัพธ์</string>
     <string name="raw_development">การพัฒนาไฟล์ดิบ</string>
     <string name="raw_output_color_space">พื้นที่สีเอาท์พุต</string>
     <string name="raw_highlight_recovery">ไฮไลท์การฟื้นตัว</string>
@@ -4609,7 +4518,6 @@
     <string name="model_aesfa_style_transfer">โมเดลการถ่ายโอนสไตล์ที่คำนึงถึงสุนทรียภาพซึ่งจับฝีแปรง พื้นผิว โทนสี และคุณสมบัติเชิงพื้นที่ในท้องถิ่นจากรูปภาพอ้างอิง</string>
     <string name="model_vgg19_optimization_style_transfer">โมเดลการถ่ายโอนสไตล์ประสาทตามการปรับให้เหมาะสมซึ่งใช้คุณสมบัติ VGG19 และเมทริกซ์แกรมเพื่อสร้างสี พื้นผิว และงานพู่กันของรูปภาพอ้างอิงขึ้นมาใหม่</string>
     <string name="built_in_export_profiles">โปรไฟล์ในตัว</string>
-    <string name="custom_export_profiles">โปรไฟล์ที่กำหนดเอง</string>
     <string name="export_profile_web_optimized">ปรับเว็บให้เหมาะสม</string>
     <string name="export_profile_web_thumbnail">ภาพขนาดย่อของเว็บ</string>
     <string name="export_profile_instagram_square">โพสต์สี่เหลี่ยม Instagram</string>
@@ -4784,7 +4692,6 @@
     <string name="gmic_param_metal">โลหะ</string>
     <string name="gmic_param_minimum_brightness">ความสว่างขั้นต่ำ</string>
     <string name="gmic_param_minimum_red_blue_ratio_in_the_fringe">อัตราส่วนสีแดง:สีน้ำเงินขั้นต่ำอยู่ที่ขอบ</string>
-    <string name="gmic_param_mixer">มิกเซอร์</string>
     <string name="gmic_param_mixer_mode">โหมดมิกเซอร์</string>
     <string name="gmic_param_morph_radius">รัศมีมอร์ฟ</string>
     <string name="gmic_param_noon_for_midnight">เที่ยงวันสำหรับเที่ยงคืน</string>
@@ -5531,7 +5438,6 @@
     <string name="progressive_scaling">การปรับขนาดแบบก้าวหน้า</string>
     <string name="procedural_dampening">การทำให้หมาด ๆ</string>
     <string name="random_color_dispersion">การกระจายสีแบบสุ่ม</string>
-    <string name="lama_model_link">ดาวน์โหลดโมเดลลามะ</string>
     <string name="only_lama_litert_model">สามารถนำเข้าได้เฉพาะรุ่น .tflite LaMa เท่านั้น</string>
     <string name="delete_lama_model_sub">ลบโมเดลลามะ? คุณสามารถดาวน์โหลดหรือนำเข้าอีกครั้งในภายหลังได้</string>
     <string name="crop_preset_summary">ขอบ: ซ้าย %1$d%%, บน %2$d%%, ขวา %3$d%%, ล่าง %4$d%%</string>
@@ -5581,15 +5487,12 @@
     <string name="help_tip_gallery_search_step_2">อนุญาตให้เข้าถึงรูปภาพที่คุณต้องการค้นหา ใน Android 14 ขึ้นไป คุณจะอนุญาตให้เข้าถึงรูปภาพที่เลือกได้เท่านั้น หากต้องการค้นหารูปภาพเพิ่มเติม โปรดให้สิทธิ์แอปเข้าถึงรูปภาพเหล่านั้นด้วย</string>
     <string name="help_tip_gallery_search_step_3">การตั้งค่าครั้งแรกจะดาวน์โหลดไฟล์ประมาณ 227 MB เพื่อจดจำเนื้อหาภาพถ่าย หลังจากนั้น การเตรียมการและการค้นหาจะทำงานบนอุปกรณ์ของคุณโดยไม่ใช้อินเทอร์เน็ต รูปภาพและคำค้นหาของคุณไม่ได้ถูกส่งไปยังเซิร์ฟเวอร์</string>
     <string name="help_tip_gallery_search_page_2_title">ค้นหาตามชื่อหรือคำอธิบาย</string>
-    <string name="help_tip_gallery_search_page_2_description">การค้นหาชื่อไฟล์จะทำงานเสมอ เมื่อเปิดการค้นหารูปภาพเชิงความหมาย คุณยังสามารถอธิบายสิ่งที่คุณต้องการค้นหาในช่องเดียวกันได้ ชื่อไฟล์ที่ตรงกันจะปรากฏก่อน ตามด้วยรูปภาพที่ตรงกับคำอธิบายของคุณมากที่สุด แต่ละภาพจะปรากฏเพียงครั้งเดียว</string>
     <string name="help_tip_gallery_search_page_2_step_1">หากต้องการค้นหาเนื้อหารูปภาพ ให้ใช้คำอธิบายสั้นๆ เฉพาะเจาะจง เช่น “แมวบนโซฟา” หรือ “รถสีแดงในหิมะ” การค้นหาความหมายรองรับมากกว่า 50 ภาษา รวมถึงภาษาอังกฤษและรัสเซีย หากผลลัพธ์ไม่เป็นไปตามที่คุณคาดหวัง ให้ลองใช้คำอื่น</string>
     <string name="help_tip_gallery_search_page_2_step_2">การค้นหาชื่อไฟล์จะละเว้นตัวพิมพ์และค้นหาข้อความที่ใดก็ได้ในชื่อ ใช้ IMG* สำหรับชื่อที่ขึ้นต้นด้วย IMG หรือใช้ *.jpg สำหรับชื่อที่ลงท้ายด้วย .jpg แบบสอบถามที่มีเครื่องหมายดอกจันที่จุดเริ่มต้นหรือสิ้นสุดการค้นหาชื่อไฟล์เท่านั้น</string>
     <string name="help_tip_gallery_search_page_2_step_3">การค้นหาจะดูภายในอัลบั้มปัจจุบันและหมวดหมู่ที่เลือก เลือก ทั้งหมด ในแถวอัลบั้มเพื่อค้นหารูปภาพที่มีอยู่ทั้งหมด การค้นหาชื่อไฟล์ทำงานได้แม้ในขณะที่กำลังดาวน์โหลดไฟล์หรือกำลังเตรียมภาพถ่าย ล้างช่องค้นหาเพื่อกลับสู่การเรียกดู</string>
     <string name="help_tip_gallery_search_page_3_title">เตรียมภาพถ่ายสำหรับการค้นหาความหมาย</string>
     <string name="help_tip_gallery_search_page_3_description">แอปจะวิเคราะห์เนื้อหารูปภาพและบันทึกข้อมูลสำหรับการค้นหาความหมายและหมวดหมู่อัตโนมัติบนอุปกรณ์ของคุณ ห้องสมุดขนาดใหญ่อาจต้องใช้เวลาในการจัดเตรียม ค้นหาตามเนื้อหาได้ในขณะที่เตรียมภาพถ่าย การค้นหาชื่อไฟล์ทำงานได้ตลอด ข้อมูลที่บันทึกไว้จะถูกเก็บไว้ระหว่างการเปิดตัวแอป</string>
-    <string name="help_tip_gallery_search_page_3_step_1">เปิดการตั้งค่าการค้นหาเพื่อดูความคืบหน้าในการเตรียมการและจำนวนภาพที่เตรียมไว้ ขณะดาวน์โหลด ตัวบ่งชี้ความคืบหน้าจะแทนที่สวิตช์ แตะเพื่อยกเลิก รูปภาพและการดาวน์โหลดที่เสร็จสมบูรณ์จะถูกเก็บไว้ เปิดการค้นหารูปภาพเชิงความหมายอีกครั้งเพื่อตั้งค่าต่อ</string>
     <string name="help_tip_gallery_search_page_3_step_2">ขณะที่เปิดการค้นหารูปภาพตามความหมาย รูปภาพใหม่และรูปภาพที่เปลี่ยนแปลงจะถูกเตรียมในเบื้องหลังโดยอัตโนมัติ ภาพถ่ายที่ไม่เปลี่ยนแปลงจะใช้ข้อมูลการค้นหาที่บันทึกไว้ คุณไม่จำเป็นต้องเริ่มเตรียมการด้วยตนเองในแต่ละครั้ง</string>
-    <string name="help_tip_gallery_search_page_3_step_3">Android อาจชะลอการจัดเตรียมเมื่อแบตเตอรี่หรือพื้นที่เก็บข้อมูลเหลือน้อย หากเกิดข้อผิดพลาด ให้ตรวจสอบการเข้าถึงรูปภาพและพื้นที่ว่าง จำเป็นต้องมีการเชื่อมต่ออินเทอร์เน็ตในขณะที่กำลังดาวน์โหลดไฟล์ จากนั้นแตะลองอีกครั้ง ข้อมูลสำหรับภาพถ่ายที่เตรียมไว้จะถูกเก็บไว้</string>
     <string name="help_tip_gallery_search_page_4_title">เรียกดูหมวดหมู่อัตโนมัติ</string>
     <string name="help_tip_gallery_search_page_4_description">กลุ่มการค้นหารูปภาพเชิงความหมายเตรียมรูปภาพตามเนื้อหาเป็น 16 หมวดหมู่ในตัว: ผู้คน สัตว์ ธรรมชาติ อาหาร เอกสาร ภาพหน้าจอ ยานพาหนะ การเดินทาง สถาปัตยกรรม ศิลปะ กีฬา กิจกรรม กลางคืน ชายหาด ภูเขา และพระอาทิตย์ตก หมวดหมู่อาจผิดพลาดหรือพลาดบางภาพได้</string>
     <string name="help_tip_gallery_search_page_4_step_1">หมวดหมู่จะปรากฏใต้อัลบั้ม ข้างไอคอนสมอง และยังคงมองเห็นได้ในขณะที่ค้นหา หมวดหมู่ที่มีอยู่แล้วจะแสดงเมื่อมีรายการที่ตรงกันในอัลบั้มปัจจุบันหรือถูกเลือก หมวดหมู่ของคุณยังคงปรากฏให้เห็นแม้ว่าจะไม่มีรายการที่ตรงกันก็ตาม จำนวนนี้จะแสดงรูปภาพในหมวดหมู่และอัลบั้มปัจจุบัน โดยไม่คำนึงถึงคำค้นหาของคุณ</string>
@@ -5687,9 +5590,7 @@
     <string name="gallery_search_download_hint">การค้นหาเนื้อหาภาพถ่ายจำเป็นต้องดาวน์โหลดครั้งเดียวประมาณ 227 MB</string>
     <string name="gallery_search_description">ค้นหารูปภาพตามสิ่งที่อยู่ในรูปภาพและเรียกดูหมวดหมู่อัตโนมัติ การค้นหาชื่อไฟล์จะทำงานเสมอ</string>
     <string name="gallery_search_hint">ชื่อไฟล์หรือคำอธิบาย</string>
-    <string name="gallery_search_downloading">กำลังดาวน์โหลดไฟล์สำหรับการวิเคราะห์ภาพถ่าย…</string>
     <string name="gallery_search_indexing">กำลังเตรียมรูปภาพ: %1$d จาก %2$d</string>
-    <string name="gallery_search_indexed">เตรียมรูปถ่าย: %1$d</string>
     <string name="gallery_search_searching">กำลังค้นหาเนื้อหารูปภาพ…</string>
     <string name="gallery_search_clear">ลบข้อมูลการค้นหา</string>
     <string name="gallery_search_clear_description">ปิดการค้นหารูปภาพเชิงความหมายและลบไฟล์ที่ดาวน์โหลดและข้อมูลการค้นหาที่บันทึกไว้หรือไม่ รูปภาพ หมวดหมู่ และการตั้งค่าเกณฑ์ของคุณจะถูกเก็บไว้ การค้นหาชื่อไฟล์จะยังคงทำงาน</string>
@@ -5724,7 +5625,6 @@
     <string name="gallery_people_threshold_description">เพิ่มค่านี้หากกลุ่มประกอบด้วยบุคคลที่แตกต่างกัน ลดระดับลงหากบุคคลหนึ่งถูกแบ่งออกเป็นหลายกลุ่ม การเปลี่ยนแปลงจะมีผลเมื่อคุณบันทึก</string>
     <string name="gallery_people_cover">ใบหน้าในกลุ่ม</string>
     <string name="gallery_people_cover_description">แตะใบหน้าเพื่อเลือกหน้าปก ยกเว้นใบหน้าที่เป็นของบุคคลอื่น ภาพถ่ายจะถูกเก็บไว้</string>
-    <string name="gallery_people_exclude">แยกออกจากกลุ่ม</string>
     <string name="gallery_people_merge">ผสาน</string>
     <string name="gallery_people_hide">ซ่อนกลุ่ม</string>
     <string name="gallery_people_hide_description">ซ่อนกลุ่มนี้จากรายการหลัก ภาพถ่ายจะถูกเก็บไว้</string>
@@ -6133,7 +6033,6 @@
     <string name="assistant_model_not_installed">ไม่ได้ติดตั้งโมเดล</string>
     <string name="assistant_stop">หยุด</string>
     <string name="assistant_regenerate">สร้างใหม่</string>
-    <string name="assistant_cancelled">ยกเลิก</string>
     <string name="assistant_send">ส่ง</string>
     <string name="assistant_model_unavailable">รุ่นไม่พร้อมใช้งานบนอุปกรณ์นี้</string>
     <string name="assistant_generation_error">ไม่สามารถสร้างคำตอบได้</string>
@@ -8113,10 +8012,6 @@
     <string name="assistant_gallery_no_search">เริ่มการค้นหารูปภาพก่อนที่จะจำกัดให้แคบลงหรือขอผลลัพธ์เพิ่มเติม</string>
     <string name="assistant_gallery_parse_error">โปรดระบุรูปภาพที่จะค้นหา: อธิบายเนื้อหา ชื่อบุคคล วันที่ อัลบั้ม หรือชื่อไฟล์ ฉันยังสามารถช่วยเหลือเกี่ยวกับเครื่องมือและการตั้งค่า ImageToolbox ได้ด้วย</string>
     <string name="assistant_gallery_open">เปิดแกลเลอรี</string>
-    <string name="assistant_gallery_invalid_date">โปรดชี้แจงวันที่หรือช่วง เช่น “กรกฎาคม 2026” หรือ “2026-07-01 ถึง 2026-07-31” ตรวจสอบว่ามีวันที่อยู่และช่วงสิ้นสุดหลังจากวันที่เริ่มต้น</string>
-    <string name="assistant_gallery_missing_literal">ระบุอัลบั้มหรือชื่อไฟล์หลังชื่อตัวกรอง ใส่ชื่อที่มีการเว้นวรรคในเครื่องหมายคำพูด</string>
-    <string name="assistant_gallery_unsupported_condition">การค้นหานี้รองรับเนื้อหาที่มองเห็นได้ บุคคลที่ระบุชื่อ วันที่ หนึ่งอัลบั้ม และชื่อไฟล์ ยังไม่รองรับการยกเว้น ข้อความที่ตรงทั้งหมดหรือการจับคู่ GPS รูปแบบไฟล์หลายรูปแบบ และจำนวนผลลัพธ์ที่ร้องขอ โปรดปรับเงื่อนไขเหล่านี้</string>
-    <string name="assistant_gallery_ambiguous_name">ผู้ที่มีชื่อหลายคนตรงกับข้อความนี้ โปรดใช้ชื่อเต็มที่แสดงในแกลเลอรี</string>
     <string name="assistant_gallery_closest">ไม่มีการจับคู่ที่ตรงกันทุกประการ นี่คือรูปถ่ายที่ใกล้เคียงที่สุดที่มีอยู่ ตัวกรองผู้คน วันที่ อัลบั้ม และชื่อไฟล์ของคุณยังคงใช้อยู่</string>
     <string name="short_side">ด้านสั้น</string>
     <string name="long_side">ด้านยาว</string>
@@ -9925,7 +9820,6 @@
     <string name="texture_quarter_turns">เทิร์นควอเตอร์</string>
     <string name="replace_exif">แทนที่ EXIF</string>
     <string name="exif_camera_profile">โปรไฟล์กล้อง</string>
-    <string name="exif_profile_smartphone">สมาร์ทโฟน</string>
     <string name="exif_profile_dslr">กล้อง DSLR</string>
     <string name="exif_profile_mirrorless">มิเรอร์เลส</string>
     <string name="exif_profile_compact">กล้องคอมแพ็ค</string>
@@ -10050,7 +9944,6 @@
     <string name="copy_palette_hex_sub">คัดลอกสีทั้งหมดไปยังคลิปบอร์ด รหัส HEX หนึ่งรหัสต่อบรรทัด</string>
     <string name="select_text">เลือกข้อความ</string>
     <string name="select_text_sub">คัดลอกข้อความโดยตรงจากรูปภาพ</string>
-    <string name="markup_reset_text_box">รีเซ็ตขนาดกล่องข้อความ</string>
     <string name="default_paint_alpha">เริ่มต้นสีอัลฟ่า</string>
     <string name="text_spacing">ระยะห่างข้อความ</string>
     <string name="line_spacing">ระยะห่างระหว่างบรรทัด</string>
@@ -10719,8 +10612,6 @@
     <string name="video_filter_field">ฟิลด์ที่ต้องการเก็บ</string>
     <string name="video_filter_top_field">บน</string>
     <string name="video_filter_bottom_field">ล่าง</string>
-    <string name="video_filter_focus">พื้นที่อยู่ในโฟกัส</string>
-    <string name="video_filter_fps">เฟรมต่อวินาที</string>
     <string name="video_filter_selection">นำไปใช้กับช่วงเวลา</string>
     <string name="video_filter_edit_interval">ลากขอบจับบนไทม์ไลน์</string>
     <string name="video_filter_teal_orange">สีเขียวอมฟ้าและสีส้ม</string>
@@ -10741,7 +10632,6 @@
     <string name="video_filter_help_motion_difference">แสดงการเปลี่ยนแปลงระหว่างเฟรมที่อยู่ติดกัน พื้นที่นิ่งจะเปลี่ยนเป็นสีดำ</string>
     <string name="video_filter_help_strobe">เก็บเฟรมในอัตราที่เลือกโดยไม่เปลี่ยนระยะเวลาของวิดีโอหรือเสียง</string>
     <string name="video_filter_help_scanlines">เพิ่มเส้นแนวนอนที่เคลื่อนไหวเช่นหน้าจอ CRT ปรับระยะห่างและความเข้ม</string>
-    <string name="video_filter_help_cube_lut">เลือกไฟล์ .cube หรือ LUT ที่ติดตั้งไว้ แล้วปรับระดับการใช้โทนสีใหม่กับวิดีโอ</string>
     <string name="video_silence_none">ไม่พบความเงียบในการตั้งค่าเหล่านี้</string>
     <string name="video_silence_all">ระดับเสียงทั้งแทร็กต่ำกว่าเกณฑ์ ลดค่าเกณฑ์เพื่อเก็บเสียงบางส่วนไว้</string>
     <string name="video_silence_result">ช่วงเงียบที่จะตัดออก: %1$s\nความยาววิดีโอหลังตัด: %2$s</string>

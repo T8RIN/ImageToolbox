@@ -19,12 +19,10 @@
     <string name="smth_went_wrong">Có gì đó sai: %1$s</string>
     <string name="size">Kích thước %1$s</string>
     <string name="loading">Đang tải…</string>
-    <string name="image_too_large_preview">Hình ảnh quá lớn để xem trước nhưng vẫn sẽ cố lưu lại</string>
     <string name="pick_image">Chọn hình ảnh để bắt đầu</string>
     <string name="width">Chiều rộng %1$s</string>
     <string name="height">Chiều cao %1$s</string>
     <string name="quality">Chất lượng</string>
-    <string name="extension">Tiện ích mở rộng</string>
     <string name="resize_type">Kiểu thay đổi kích thước</string>
     <string name="explicit">Minh bạch</string>
     <string name="flexible">Linh hoạt</string>
@@ -40,7 +38,6 @@
     <string name="something_went_wrong">Đã xảy ra lỗi</string>
     <string name="restart_app">Khởi động lại ứng dụng</string>
     <string name="copied">Đã sao chép vào khay nhớ tạm</string>
-    <string name="exception">Ngoại lệ</string>
     <string name="edit_exif">Chỉnh sửa EXIF</string>
     <string name="ok" tools:ignore="ButtonCase,Typos">Ok</string>
     <string name="no_exif">Không tìm thấy dữ liệu EXIF</string>
@@ -157,25 +154,20 @@
     <string name="photo_picker_sub">Bộ chọn ảnh hiện đại của Android xuất hiện ở cuối màn hình, chỉ có thể hoạt động trên Android 12+. Có vấn đề khi nhận siêu dữ liệu EXIF</string>
     <string name="gallery_picker_sub">Bộ chọn hình ảnh thư viện đơn giản. Nó sẽ chỉ hoạt động nếu bạn có ứng dụng cung cấp tính năng chọn phương tiện</string>
     <string name="file_explorer_picker_sub">Sử dụng mục đích GetContent để chọn hình ảnh. Hoạt động ở mọi nơi nhưng được biết là có vấn đề khi nhận hình ảnh được chọn trên một số thiết bị. Đó không phải lỗi của tôi.</string>
-    <string name="options_arrangement">Sắp xếp tùy chọn</string>
     <string name="edit">Chỉnh sửa</string>
     <string name="order">Thứ tự</string>
     <string name="order_sub">Xác định thứ tự các tùy chọn trên màn hình chính</string>
     <string name="emojis_count">Số lượng biểu tượng cảm xúc</string>
-    <string name="sequence_num">số thứ tự</string>
-    <string name="original_filename">tên tập tin gốc</string>
     <string name="add_original_filename">Thêm tên tệp gốc</string>
     <string name="add_original_filename_sub">Nếu được bật, sẽ thêm tên tệp gốc vào tên của hình ảnh đầu ra</string>
     <string name="replace_sequence_number">Thay thế số thứ tự</string>
     <string name="replace_sequence_number_sub">Nếu được bật sẽ thay thế dấu thời gian tiêu chuẩn thành số thứ tự hình ảnh nếu bạn sử dụng xử lý hàng loạt</string>
-    <string name="filename_not_work_with_photopicker">Việc thêm tên tệp gốc không hoạt động nếu nguồn hình ảnh của bộ chọn ảnh được chọn</string>
     <string name="load_image_from_net">Tải hình ảnh từ mạng</string>
     <string name="load_image_from_net_sub">Tải bất kỳ hình ảnh nào từ internet để xem trước, thu phóng, chỉnh sửa và lưu nó nếu bạn muốn.</string>
     <string name="no_image">Không có hình ảnh</string>
     <string name="image_link">Liên kết hình ảnh</string>
     <string name="fill">Lấp đầy</string>
     <string name="fit">Phù hợp</string>
-    <string name="content_scale">Tỷ lệ nội dung</string>
     <string name="explicit_description">Buộc mọi hình ảnh vào một hình ảnh được cung cấp bởi tham số Chiều rộng và Chiều cao - có thể thay đổi tỷ lệ khung hình</string>
     <string name="flexible_description">Thay đổi kích thước hình ảnh thành hình ảnh có cạnh dài được cung cấp bởi tham số Chiều rộng hoặc Chiều cao, mọi tính toán kích thước sẽ được thực hiện sau khi lưu - giữ nguyên tỷ lệ khung hình</string>
     <string name="brightness">Độ sáng</string>
@@ -235,7 +227,6 @@
     <string name="sphere_refraction">Khúc xạ hình cầu</string>
     <string name="refractive_index">Chỉ số khúc xạ</string>
     <string name="glass_sphere_refraction">Khúc xạ cầu thủy tinh</string>
-    <string name="color_matrix">Ma trận màu</string>
     <string name="opacity">Độ trong suốt</string>
     <string name="limits_resize">Giới hạn thay đổi kích thước</string>
     <string name="limits_resize_sub">Thay đổi kích thước hình ảnh đã chọn để tuân theo giới hạn chiều rộng và chiều cao nhất định trong khi lưu tỷ lệ khung hình</string>
@@ -297,8 +288,6 @@
     <string name="auto_cache_clearing">Tự động xóa bộ nhớ đệm</string>
     <string name="create">Tạo</string>
     <string name="tools">Công cụ</string>
-    <string name="group_options_by_type">Nhóm tùy chọn theo loại</string>
-    <string name="group_options_by_type_sub">Nhóm các tùy chọn trên màn hình chính theo loại thay vì sắp xếp danh sách tùy chỉnh</string>
     <string name="cannot_change_arrangement_while_options_grouping_enabled">Không thể thay đổi cách sắp xếp khi nhóm tùy chọn được bật</string>
     <string name="edit_screenshot">Chỉnh sửa ảnh chụp màn hình</string>
     <string name="secondary_customization">Tùy chỉnh phụ</string>
@@ -358,7 +347,6 @@
     <string name="pipette">Pipet</string>
     <string name="draw_mode">Chế độ vẽ</string>
     <string name="create_issue">Tạo vấn đề</string>
-    <string name="something_went_wrong_emphasis">Rất tiếc… Đã xảy ra lỗi. Bạn có thể viết thư cho tôi bằng các tùy chọn bên dưới và tôi sẽ cố gắng tìm giải pháp</string>
     <string name="resize_and_convert">Thay đổi kích thước và chuyển đổi</string>
     <string name="resize_and_convert_sub">Thay đổi kích thước của hình ảnh nhất định hoặc chuyển đổi chúng sang các định dạng khác. Siêu dữ liệu EXIF cũng có thể được chỉnh sửa tại đây nếu chọn một hình ảnh.</string>
     <string name="max_colors_count">Số màu tối đa</string>
@@ -373,8 +361,6 @@
     <string name="updates">Cập nhật</string>
     <string name="allow_betas">Cho phép beta</string>
     <string name="allow_betas_sub">Kiểm tra cập nhật sẽ bao gồm các phiên bản ứng dụng beta nếu được bật</string>
-    <string name="draw_arrows">Vẽ mũi tên</string>
-    <string name="draw_arrows_sub">Nếu kích hoạt đường vẽ sẽ được biểu diễn dưới dạng mũi tên trỏ</string>
     <string name="brush_softness">Độ mềm của cọ</string>
     <string name="crop_description">Hình ảnh sẽ được cắt ở giữa theo kích thước đã nhập. Canvas sẽ được mở rộng với màu nền nhất định nếu hình ảnh nhỏ hơn kích thước đã nhập.</string>
     <string name="donation">Quyên góp</string>
@@ -382,7 +368,6 @@
     <string name="image_stitching_sub">Kết hợp các hình ảnh đã cho để có được một hình ảnh lớn</string>
     <string name="pick_at_least_two_images">Chọn ít nhất 2 hình ảnh</string>
     <string name="output_image_scale">Tỷ lệ hình ảnh đầu ra</string>
-    <string name="image_orientation">Hướng hình ảnh</string>
     <string name="horizontal">Ngang</string>
     <string name="vertical">Dọc</string>
     <string name="scale_small_images_to_large">Chia tỷ lệ hình ảnh nhỏ thành lớn</string>
@@ -481,7 +466,6 @@
     <string name="buttons_shadow_sub">Cho phép vẽ bóng phía sau các nút mặc định</string>
     <string name="app_bars_shadow">Thanh ứng dụng</string>
     <string name="app_bars_shadow_sub">Cho phép vẽ bóng phía sau thanh ứng dụng</string>
-    <string name="value_in_range">Giá trị trong phạm vi %1$s - %2$s</string>
     <string name="auto_rotate_limits">Tự động xoay</string>
     <string name="auto_rotate_limits_sub">Cho phép sử dụng hộp giới hạn để định hướng hình ảnh</string>
     <string name="draw_path_mode">Chế độ vẽ đường dẫn</string>
@@ -545,7 +529,6 @@
     <string name="hermite_sub">Kỹ thuật nội suy toán học sử dụng các giá trị và đạo hàm tại điểm cuối của một đoạn đường cong để tạo ra một đường cong trơn tru và liên tục</string>
     <string name="lanczos_sub">Phương pháp lấy mẫu lại duy trì phép nội suy chất lượng cao bằng cách áp dụng hàm chân trọng có trọng số cho các giá trị pixel</string>
     <string name="mitchell_sub">Phương pháp lấy mẫu lại sử dụng bộ lọc tích chập với các tham số có thể điều chỉnh để đạt được sự cân bằng giữa độ sắc nét và khử răng cưa trong hình ảnh được chia tỷ lệ</string>
-    <string name="spline_sub">Sử dụng các hàm đa thức được xác định theo từng phần để nội suy và xấp xỉ một cách mượt mà một đường cong hoặc bề mặt, biểu diễn hình dạng linh hoạt và liên tục</string>
     <string name="only_clip">Chỉ Clip</string>
     <string name="only_clip_sub">Việc lưu vào bộ nhớ sẽ không được thực hiện và hình ảnh sẽ chỉ được cố gắng đưa vào clipboard</string>
     <string name="restore_background_sub">Brush sẽ khôi phục nền thay vì xóa</string>
@@ -560,11 +543,9 @@
     <string name="no_data">Không có dữ liệu</string>
     <string name="download_description">Để Tesseract OCR hoạt động bình thường, dữ liệu đào tạo bổ sung (%1$s) cần được tải xuống thiết bị của bạn.\nBạn có muốn tải xuống dữ liệu %2$s không?</string>
     <string name="download">Tải xuống</string>
-    <string name="no_connection">Không có kết nối, hãy kiểm tra và thử lại để tải xuống mô hình đào tạo</string>
     <string name="downloaded_languages">Ngôn ngữ đã tải xuống</string>
     <string name="available_languages">Ngôn ngữ có sẵn</string>
     <string name="segmentation_mode">Chế độ phân đoạn</string>
-    <string name="use_pixel_switch">Sử dụng Pixel Switch</string>
     <string name="use_pixel_switch_sub">Công tắc giống pixel sẽ được sử dụng thay cho tài liệu của Google mà bạn dựa trên</string>
     <string name="saved_to_original">Tệp bị ghi đè có tên %1$s tại đích ban đầu</string>
     <string name="magnifier">Kính lúp</string>
@@ -640,10 +621,7 @@
     <string name="use_size_of_first_frame_sub">Thay thế kích thước được chỉ định bằng kích thước khung đầu tiên</string>
     <string name="repeat_count">Số lần lặp lại</string>
     <string name="frame_delay">Độ trễ khung hình</string>
-    <string name="millis">mili giây</string>
     <string name="fps">FPS</string>
-    <string name="use_lasso">Sử dụng Lasso</string>
-    <string name="use_lasso_sub">Sử dụng Lasso giống như trong chế độ vẽ để thực hiện xóa</string>
     <string name="original_image_preview_alpha">Bản xem trước ảnh gốc Alpha</string>
     <string name="confetti">Hoa giấy</string>
     <string name="confetti_sub">Hoa giấy sẽ được hiển thị khi lưu, chia sẻ và các hành động chính khác</string>
@@ -673,8 +651,6 @@
     <string name="sigma">Sigma</string>
     <string name="spatial_sigma">Sigma không gian</string>
     <string name="median_blur">Độ mờ trung bình</string>
-    <string name="b_spline">Đường trục B</string>
-    <string name="b_spline_sub">Sử dụng các hàm đa thức hai khối được xác định từng phần để nội suy và xấp xỉ một cách mượt mà một đường cong hoặc bề mặt, biểu diễn hình dạng linh hoạt và liên tục</string>
     <string name="native_stack_blur">Làm mờ ngăn xếp gốc</string>
     <string name="tilt_shift">Dịch chuyển nghiêng</string>
     <string name="glitch">Trục trặc</string>
@@ -812,8 +788,6 @@
     <string name="apng_type_to_apng">Hình ảnh sang APNG</string>
     <string name="select_apng_image_to_start">Chọn hình ảnh APNG để bắt đầu</string>
     <string name="motion_blur">Làm mờ chuyển động</string>
-    <string name="zip">Zip</string>
-    <string name="zip_sub">Tạo tệp Zip từ các tệp hoặc hình ảnh nhất định</string>
     <string name="drag_handle_width">Chiều rộng tay cầm kéo</string>
     <string name="confetti_type">Loại hoa giấy</string>
     <string name="festive">Lễ hội</string>
@@ -834,8 +808,6 @@
     <string name="auto_paste_sub">Cho phép ứng dụng tự động dán dữ liệu clipboard để nó sẽ xuất hiện trên màn hình chính và bạn có thể xử lý nó</string>
     <string name="harmonization_color">Màu hài hòa</string>
     <string name="harmonization_level">Mức độ hài hòa</string>
-    <string name="lanczos_bessel">Lanczos Bessel</string>
-    <string name="lanczos_bessel_sub">Phương pháp lấy mẫu lại duy trì phép nội suy chất lượng cao bằng cách áp dụng hàm Bessel (jinc) cho các giá trị pixel</string>
     <string name="gif_type_to_jxl">GIF sang JXL</string>
     <string name="gif_type_to_jxl_sub">Chuyển đổi ảnh GIF thành ảnh động JXL</string>
     <string name="apng_type_to_jxl">APNG tới JXL</string>
@@ -854,8 +826,6 @@
     <string name="compression_type">Kiểu nén</string>
     <string name="speed_sub">Kiểm soát tốc độ giải mã hình ảnh thu được, điều này sẽ giúp mở hình ảnh thu được nhanh hơn, giá trị %1$s có nghĩa là giải mã chậm nhất, trong khi %2$s - nhanh nhất, cài đặt này có thể tăng kích thước hình ảnh đầu ra</string>
     <string name="sorting">Sắp xếp</string>
-    <string name="sort_by_date">Sắp xếp theo ngày</string>
-    <string name="sort_by_date_reversed">Sắp xếp theo ngày (Đảo ngược)</string>
     <string name="sort_by_name">Sắp xếp theo tên</string>
     <string name="sort_by_name_reversed">Sắp xếp theo tên (Đảo ngược)</string>
     <string name="channels_configuration">Cấu hình kênh</string>
@@ -905,8 +875,6 @@
     <string name="legacy">Di sản</string>
     <string name="lstm_network">Mạng LSTM</string>
     <string name="legacy_and_lstm">Legacy &amp; LSTM</string>
-    <string name="convert">Chuyển đổi</string>
-    <string name="convert_sub">Chuyển đổi hàng loạt hình ảnh sang định dạng nhất định</string>
     <string name="add_new_folder">Thêm thư mục mới</string>
     <string name="tag_bits_per_sample">Số bit trên mỗi mẫu</string>
     <string name="tag_compression">Nén</string>
@@ -1074,7 +1042,6 @@
     <string name="draw_regular_star">Vẽ ngôi sao thông thường</string>
     <string name="draw_regular_star_sub">Vẽ ngôi sao sẽ có dạng thông thường thay vì dạng tự do</string>
     <string name="antialias">Khử răng cưa</string>
-    <string name="antialias_sub">Cho phép khử răng cưa để tránh các cạnh sắc nét</string>
     <string name="open_edit_instead_of_preview">Mở Chỉnh sửa thay vì Xem trước</string>
     <string name="open_edit_instead_of_preview_sub">Khi bạn chọn hình ảnh để mở (xem trước) trong ImageToolbox, bảng lựa chọn chỉnh sửa sẽ được mở thay vì xem trước</string>
     <string name="document_scanner">Máy quét tài liệu</string>
@@ -1089,7 +1056,6 @@
     <string name="enter_percentage">Nhập phần trăm</string>
     <string name="allow_enter_by_text_field">Cho phép nhập theo trường văn bản</string>
     <string name="allow_enter_by_text_field_sub">Bật Trường văn bản phía sau lựa chọn đặt trước để nhập chúng nhanh chóng</string>
-    <string name="scale_color_space">Không gian màu tỷ lệ</string>
     <string name="linear">Tuyến tính</string>
     <string name="equalize_histogram_pixelation">Cân bằng pixel biểu đồ</string>
     <string name="grid_size_x">Kích thước lưới X</string>
@@ -1107,7 +1073,6 @@
     <string name="no_template_filters">Không có bộ lọc mẫu nào được thêm vào</string>
     <string name="create_new">Tạo mới</string>
     <string name="scanned_qr_code_isnt_filter_template">Mã QR được quét không phải là mẫu bộ lọc hợp lệ</string>
-    <string name="scan_qr_code">Quét mã QR</string>
     <string name="opened_file_have_no_filter_template">Tệp đã chọn không có dữ liệu mẫu bộ lọc</string>
     <string name="create_template">Tạo mẫu</string>
     <string name="template_name">Tên mẫu</string>
@@ -1122,7 +1087,6 @@
     <string name="added_filter_template">Đã thêm mẫu bộ lọc có tên \"%1$s\" (%2$s)</string>
     <string name="filter_preview">Xem trước bộ lọc</string>
     <string name="qr_code">Mã QR</string>
-    <string name="qr_code_sub">Quét mã QR và lấy nội dung hoặc dán chuỗi của bạn để tạo mã mới</string>
     <string name="code_content">Nội dung mã</string>
     <string name="scan_qr_code_to_replace_content">Quét bất kỳ mã vạch nào để thay thế nội dung trong trường, hoặc nhập nội dung để tạo mã vạch mới với loại đã chọn</string>
     <string name="qr_description">Mô tả QR</string>
@@ -1257,7 +1221,6 @@
     <string name="fit_to_bounds">Phù hợp với giới hạn</string>
     <string name="fit_to_bounds_sub">Kết hợp chế độ thay đổi kích thước cắt xén với tham số này để đạt được hành vi mong muốn (Cắt/Vừa với tỷ lệ khung hình)</string>
     <string name="languages_imported">Ngôn ngữ được nhập thành công</string>
-    <string name="backup_ocr_models">Sao lưu mô hình OCR</string>
     <string name="import_word">Nhập khẩu</string>
     <string name="export">Xuất khẩu</string>
     <string name="position">Chức vụ</string>
@@ -1277,7 +1240,6 @@
     <string name="hdr">HDR</string>
     <string name="gotham">Gotham</string>
     <string name="simple_sketch">Phác thảo đơn giản</string>
-    <string name="soft_glow">Ánh sáng mềm mại</string>
     <string name="color_poster">Áp phích màu</string>
     <string name="tri_tone">Tri giai điệu</string>
     <string name="third_color">Màu thứ ba</string>
@@ -1384,7 +1346,6 @@
     <string name="noise_generation_sub">Tạo ra các tiếng ồn khác nhau như Perlin hoặc các loại khác</string>
     <string name="frequency">Tính thường xuyên</string>
     <string name="noise_type">Loại tiếng ồn</string>
-    <string name="rotation_type">Kiểu xoay</string>
     <string name="fractal_type">Loại phân dạng</string>
     <string name="octaves">Quãng tám</string>
     <string name="lacunarity">Thiếu sót</string>
@@ -1468,8 +1429,6 @@
     <string name="grant_camera_permission_to_capture_image">Cấp quyền cho máy ảnh trong cài đặt để chụp ảnh</string>
     <string name="layout">Cách trình bày</string>
     <string name="main_screen_title">Tiêu đề màn hình chính</string>
-    <string name="constant_rate_factor">Hệ số tỷ lệ không đổi (CRF)</string>
-    <string name="crf_sub">Giá trị %1$s có nghĩa là nén chậm, dẫn đến kích thước tệp tương đối nhỏ. %2$s có nghĩa là nén nhanh hơn, tạo ra tệp lớn.</string>
     <string name="lut_library">Thư viện Lut</string>
     <string name="lut_library_sub">Tải xuống bộ sưu tập LUT mà bạn có thể áp dụng sau khi tải xuống</string>
     <string name="lut_library_update_sub">Cập nhật bộ sưu tập LUT (chỉ những cái mới sẽ được xếp hàng đợi) mà bạn có thể áp dụng sau khi tải xuống</string>
@@ -1508,7 +1467,6 @@
     <string name="settings_group_visibility_visible">Nhóm cài đặt \"%1$s\" sẽ được mở rộng theo mặc định</string>
     <string name="base_64_tools">Công cụ Base64</string>
     <string name="base_64_tools_sub">Giải mã chuỗi Base64 thành hình ảnh hoặc mã hóa hình ảnh sang định dạng Base64</string>
-    <string name="base_64">cơ sở64</string>
     <string name="not_a_valid_base_64">Giá trị được cung cấp không phải là chuỗi Base64 hợp lệ</string>
     <string name="copy_not_a_valid_base_64">Không thể sao chép chuỗi Base64 trống hoặc không hợp lệ</string>
     <string name="paste_base_64">Dán Base64</string>
@@ -1516,8 +1474,6 @@
     <string name="base_64_tips">Tải hình ảnh để sao chép hoặc lưu chuỗi Base64. Nếu bạn có chính chuỗi đó, bạn có thể dán nó lên trên để có được hình ảnh</string>
     <string name="save_base_64">Lưu Base64</string>
     <string name="share_base_64">Chia sẻ Base64</string>
-    <string name="options">Tùy chọn</string>
-    <string name="actions">hành động</string>
     <string name="import_base_64">Cơ sở nhập khẩu64</string>
     <string name="base_64_actions">Hành động Base64</string>
     <string name="add_outline">Thêm Đề cương</string>
@@ -1546,8 +1502,6 @@
     <string name="mesh_gradients">Độ dốc lưới</string>
     <string name="collection_mesh_gradients_sub">Xem bộ sưu tập trực tuyến của Mesh Gradents</string>
     <string name="wrong_font">Chỉ có thể nhập phông chữ TTF và OTF</string>
-    <string name="import_font">Nhập phông chữ (TTF/OTF)</string>
-    <string name="export_fonts">Xuất phông chữ</string>
     <string name="imported_fonts">Phông chữ đã nhập</string>
     <string name="error_while_saving">Lỗi khi lưu lần thử, hãy thử thay đổi thư mục đầu ra</string>
     <string name="filename_is_not_set">Tên tệp chưa được đặt</string>
@@ -1584,8 +1538,6 @@
     <string name="gradient_maker_type_image_mesh_sub">Soạn gradient lưới ở trên cùng của hình ảnh đã cho</string>
     <string name="points_customization">Tùy chỉnh điểm</string>
     <string name="grid_size">Kích thước lưới</string>
-    <string name="resolution_x">Độ phân giải X</string>
-    <string name="resolution_y">Độ phân giải Y</string>
     <string name="resolution">Nghị quyết</string>
     <string name="pixel_by_pixel">Pixel theo pixel</string>
     <string name="highlight_color">Màu nổi bật</string>
@@ -1593,8 +1545,6 @@
     <string name="scan_barcode">Quét mã vạch</string>
     <string name="height_ratio">Tỷ lệ chiều cao</string>
     <string name="barcode_type">Loại mã vạch</string>
-    <string name="enforce_bw">Thực thi B/W</string>
-    <string name="enforce_bw_sub">Hình ảnh mã vạch sẽ có màu đen trắng hoàn toàn và không được tô màu theo chủ đề của ứng dụng</string>
     <string name="barcodes_sub">Quét bất kỳ Mã vạch nào (QR, EAN, AZTEC, …) và lấy nội dung của nó hoặc dán văn bản của bạn để tạo mã mới</string>
     <string name="no_barcode_found">Không tìm thấy mã vạch</string>
     <string name="generated_barcode_will_be_here">Mã vạch được tạo sẽ ở đây</string>
@@ -1724,8 +1674,6 @@
     <string name="target_lens_profile">Tệp hồ sơ ống kính mục tiêu ở định dạng JSON</string>
     <string name="download_ready_lens_profiles">Tải xuống hồ sơ ống kính sẵn sàng</string>
     <string name="part_percents">Phần phần trăm</string>
-    <string name="export_as_json">Xuất dưới dạng JSON</string>
-    <string name="export_as_json_sub">Sao chép chuỗi có dữ liệu bảng màu dưới dạng biểu diễn json</string>
     <string name="seam_carving">Khắc đường may</string>
     <string name="home_screen">Màn hình chính</string>
     <string name="lock_screen">Màn hình khóa</string>
@@ -1746,7 +1694,6 @@
     <string name="processing_screenshot">Đang xử lý ảnh chụp màn hình</string>
     <string name="screenshot_not_captured_try_again">Chưa chụp được ảnh màn hình, hãy thử lại</string>
     <string name="skipped_saving">Đã bỏ qua quá trình lưu</string>
-    <string name="skipped_saving_multiple">%1$s tệp bị bỏ qua</string>
     <string name="allow_skip_if_larger">Cho phép bỏ qua nếu lớn hơn</string>
     <string name="allow_skip_if_larger_sub">Một số công cụ sẽ được phép bỏ qua việc lưu hình ảnh nếu kích thước tệp kết quả lớn hơn bản gốc</string>
     <string name="qr_type_calendar_event">Sự kiện lịch</string>
@@ -1798,7 +1745,6 @@
     <string name="add_address">Thêm địa chỉ</string>
     <string name="website">Trang web</string>
     <string name="add_website">Thêm trang web</string>
-    <string name="formatted_name">Tên được định dạng</string>
     <string name="qr_code_top_image">Hình ảnh này sẽ được sử dụng để đặt phía trên mã vạch</string>
     <string name="code_customization">Tùy chỉnh mã</string>
     <string name="qr_logo_image">Hình ảnh này sẽ được dùng làm logo ở giữa mã QR</string>
@@ -1806,8 +1752,6 @@
     <string name="logo_padding">Phần đệm logo</string>
     <string name="logo_size">Kích thước biểu tượng</string>
     <string name="logo_corners">Góc logo</string>
-    <string name="fourth_eye">Con mắt thứ tư</string>
-    <string name="fourth_eye_description">Thêm tính đối xứng của mắt vào mã qr bằng cách thêm con mắt thứ tư ở góc cuối cùng</string>
     <string name="pixel_shape">Hình dạng pixel</string>
     <string name="frame_shape">Hình dạng khung</string>
     <string name="ball_shape">Hình dạng quả bóng</string>
@@ -1818,7 +1762,6 @@
     <string name="hyper_os_sub">Phong cách giống Xiaomi HyperOS</string>
     <string name="mask_pattern">Mẫu mặt nạ</string>
     <string name="code_may_be_not_scannable">Mã này có thể không quét được, hãy thay đổi các thông số về giao diện để có thể đọc được trên tất cả các thiết bị</string>
-    <string name="not_scannable">Không thể quét được</string>
     <string name="launcher_mode_sub">Công cụ sẽ trông giống như trình khởi chạy ứng dụng trên màn hình chính để nhỏ gọn hơn</string>
     <string name="launcher_mode">Chế độ trình khởi chạy</string>
     <string name="flood_fill_sub">Đổ đầy vùng bằng cọ và kiểu đã chọn</string>
@@ -1895,22 +1838,14 @@
     <string name="model_scunet_gray_15_fp16">Nhiễu chung, hình ảnh thang độ xám</string>
     <string name="model_scunet_gray_25_fp16">Nhiễu chung, hình ảnh thang độ xám, mạnh hơn</string>
     <string name="model_scunet_gray_50_fp16">Nhiễu chung, hình ảnh thang độ xám, mạnh nhất</string>
-    <string name="model_jpeg_destroyer">Nén chung</string>
-    <string name="model_jaywreck">Nén chung</string>
-    <string name="model_h264">Kết cấu, nén h264</string>
-    <string name="model_vhs">nén VHS</string>
     <string name="model_cinepak">Nén không chuẩn (cinepak, msvideo1, roq)</string>
     <string name="model_debink_v4">Nén Bink, tốt hơn về hình học</string>
     <string name="model_debink_v5">Nén Bink, mạnh mẽ hơn</string>
     <string name="model_debink_v6">Nén Bink, mềm mại, giữ lại chi tiết</string>
     <string name="model_antialias">Loại bỏ hiệu ứng bậc thang, làm mịn</string>
-    <string name="model_kdm_scans">Nghệ thuật/bản vẽ được quét, nén nhẹ, moire</string>
-    <string name="model_bandage">Dải màu</string>
-    <string name="model_halftone">Chậm, loại bỏ ảnh bán sắc</string>
     <string name="model_colorizer">Bộ tạo màu chung cho hình ảnh thang độ xám/bw, để có kết quả tốt hơn, hãy sử dụng DDColor</string>
     <string name="model_deedge">Loại bỏ cạnh</string>
     <string name="model_desharpen">Loại bỏ hiện tượng sắc nét quá mức</string>
-    <string name="model_dither">Chậm, phối màu</string>
     <string name="model_gainres">Khử răng cưa, tạo tác chung, CGI</string>
     <string name="model_kdm003_scans">Xử lý quét KDM003</string>
     <string name="model_nmkd_jaywreck3_lite">Mô hình nâng cao hình ảnh nhẹ</string>
@@ -1922,7 +1857,6 @@
     <string name="model_jpeg_destroyer_v2">Loại bỏ tạo tác JPEG V2</string>
     <string name="model_nmkd_h264_texturize">Cải tiến kết cấu H.264</string>
     <string name="model_vhs_sharpen">Làm sắc nét và nâng cao VHS</string>
-    <string name="merging">Sáp nhập</string>
     <string name="chunk_size">Kích thước đoạn</string>
     <string name="overlap_size">Kích thước chồng chéo</string>
     <string name="note_chunk_info">Hình ảnh trên %1$s px sẽ được cắt và xử lý thành nhiều phần, chồng chéo các phần này để tránh nhìn thấy các đường nối.</string>
@@ -1962,7 +1896,6 @@
     <string name="model_spongecolor_lite">Tô màu đơn giản và nhanh chóng, phim hoạt hình, không lý tưởng</string>
     <string name="model_deblr">Giảm nhẹ độ mờ của hình ảnh, cải thiện độ sắc nét mà không gây hiện tượng giả tạo.</string>
     <string name="processing_channel">Hoạt động chạy dài</string>
-    <string name="processing_image">Đang xử lý hình ảnh</string>
     <string name="processing">Xử lý</string>
     <string name="model_artifacts_jpg_0_20">Loại bỏ các thành phần nén JPEG nặng ở hình ảnh có chất lượng rất thấp (0–20%).</string>
     <string name="model_artifacts_jpg_20_40">Giảm hiện vật JPEG mạnh ở hình ảnh có độ nén cao (20–40%).</string>
@@ -1970,7 +1903,6 @@
     <string name="model_artifacts_jpg_60_80">Tinh chỉnh các tạo tác JPEG nhẹ ở hình ảnh chất lượng khá cao (60–80%).</string>
     <string name="model_artifacts_jpg_80_100">Giảm một cách tinh tế các hiện vật JPEG nhỏ trong hình ảnh gần như không mất dữ liệu (80–100%).</string>
     <string name="model_redetail_v2">Tăng cường các chi tiết và kết cấu đẹp mắt, cải thiện độ sắc nét cảm nhận được mà không tạo ra hiện tượng giả tạo nặng nề.</string>
-    <string name="processing_finished">Xử lý xong</string>
     <string name="processing_failed">Xử lý không thành công</string>
     <string name="model_itf_skin_diffdetail_lite">Tăng cường kết cấu và chi tiết da trong khi vẫn giữ vẻ tự nhiên, tối ưu hóa tốc độ.</string>
     <string name="model_sbdv_dejpeg">Loại bỏ các thành phần nén JPEG và khôi phục chất lượng hình ảnh cho ảnh nén.</string>
@@ -2002,7 +1934,6 @@
     </plurals>
     <string name="current_model_not_chunkable">Model hiện tại không hỗ trợ chunking, hình ảnh sẽ được xử lý ở kích thước gốc, điều này có thể gây ra mức tiêu thụ bộ nhớ cao và sự cố với các thiết bị cấp thấp</string>
     <string name="chunking_disabled">Tính năng phân đoạn bị tắt, hình ảnh sẽ được xử lý ở kích thước ban đầu, điều này có thể gây ra mức tiêu thụ bộ nhớ cao và sự cố với các thiết bị cấp thấp nhưng có thể cho kết quả suy luận tốt hơn</string>
-    <string name="chunking">Cắt nhỏ</string>
     <string name="model_u2net">Mô hình phân đoạn hình ảnh có độ chính xác cao để loại bỏ nền</string>
     <string name="model_u2netp">Phiên bản nhẹ của U2Net giúp xóa nền nhanh hơn với mức sử dụng bộ nhớ nhỏ hơn.</string>
     <string name="model_ddcolor">Mô hình DDColor đầy đủ mang lại màu sắc chất lượng cao cho hình ảnh thông thường với ít hiện tượng giả mạo nhất. Sự lựa chọn tốt nhất trong tất cả các mô hình tô màu.</string>
@@ -2035,7 +1966,6 @@
     <string name="start_drop">Bắt đầu thả</string>
     <string name="end_drop">Thả cuối</string>
     <string name="downloading">Đang tải xuống</string>
-    <string name="smooth_shapes">Hình dạng mượt mà</string>
     <string name="smooth_shapes_sub">Sử dụng hình siêu elip thay vì hình chữ nhật bo tròn tiêu chuẩn để có hình dạng mượt mà, tự nhiên hơn</string>
     <string name="shape_type">Loại hình dạng</string>
     <string name="cut">Cắt</string>
@@ -2153,7 +2083,6 @@
     <string name="cant_remove_all">Không thể xóa tất cả các trang</string>
     <string name="remove_pages_pdf">Xóa các trang PDF</string>
     <string name="remove_pages_pdf_sub">Xóa các trang cụ thể khỏi tài liệu PDF</string>
-    <string name="tap_to_remove">Nhấn để xóa</string>
     <string name="manually">thủ công</string>
     <string name="crop_pdf">Cắt PDF</string>
     <string name="crop_pdf_sub">Cắt các trang tài liệu theo bất kỳ giới hạn nào</string>
@@ -2222,7 +2151,6 @@
     <string name="annotation_markup">Đánh dấu</string>
     <string name="annotation_unknown">Không xác định</string>
     <string name="annotations">Chú thích</string>
-    <string name="ungroup">Ungroup</string>
     <string name="add_shadow_sub">Thêm bóng mờ phía sau lớp với màu sắc và độ lệch có thể định cấu hình</string>
     <string name="distortion_filter">Biến dạng nhận thức nội dung</string>
     <string name="oom_description">Không đủ bộ nhớ để hoàn thành hành động này. Vui lòng thử sử dụng hình ảnh nhỏ hơn, đóng các ứng dụng khác hoặc khởi động lại ứng dụng.</string>
@@ -2336,24 +2264,19 @@
     <string name="paddle_ocr_model_tamil">Tiếng Tamil</string>
     <string name="paddle_ocr_model_telugu">tiếng Telugu</string>
     <string name="shader">đổ bóng</string>
-    <string name="shader_preset">Shader cài sẵn</string>
     <string name="no_shader_selected">Không có trình đổ bóng nào được chọn</string>
     <string name="shader_studio">Studio đổ bóng</string>
     <string name="shader_studio_sub">Tạo, chỉnh sửa, xác thực, nhập và xuất các trình đổ bóng phân đoạn tùy chỉnh</string>
     <string name="saved_shaders">Trình đổ bóng đã lưu</string>
     <string name="shader_library_sub">Mở các shader đã lưu, sao chép, xuất, chia sẻ hoặc xóa</string>
-    <string name="new_shader">Trình đổ bóng mới</string>
     <string name="shader_file">Tập tin đổ bóng</string>
-    <string name="itshader_json">.itshader JSON</string>
     <string name="shader_params_count">%1$d thông số</string>
-    <string name="shader_source">Nguồn đổ bóng</string>
     <string name="shader_main_body_info">Chỉ viết phần thân của void main(). Sử dụng textureCoordinate cho tọa độ UV và inputImageTexture làm bộ lấy mẫu nguồn.</string>
     <string name="shader_helper_code">Chức năng</string>
     <string name="shader_helper_code_info">Các hàm trợ giúp, hằng số và cấu trúc tùy chọn được chèn trước void main(). Đồng phục được tạo từ params.</string>
     <string name="shader_no_parameters">Thêm đồng phục vào đây khi trình đổ bóng cần các giá trị có thể chỉnh sửa.</string>
     <string name="reset_shader">Đặt lại trình đổ bóng</string>
     <string name="reset_shader_sub">Bản nháp đổ bóng hiện tại sẽ bị xóa</string>
-    <string name="invalid_shader">Trình đổ bóng không hợp lệ</string>
     <string name="shader_error_unsupported_version">Phiên bản đổ bóng không được hỗ trợ %1$d. Phiên bản được hỗ trợ: %2$d.</string>
     <string name="shader_error_blank_name">Tên shader không được để trống.</string>
     <string name="shader_error_blank_source">Nguồn Shader không được để trống.</string>
@@ -2403,7 +2326,6 @@
     <string name="always_clear_exif">Luôn xóa EXIF</string>
     <string name="always_clear_exif_sub">Xóa dữ liệu EXIF hình ảnh khi lưu, ngay cả khi công cụ yêu cầu giữ lại siêu dữ liệu</string>
     <string name="help_tips">Trợ giúp &amp; Mẹo</string>
-    <string name="tutorials_count">%1$d hướng dẫn</string>
     <string name="open_tool">Mở công cụ</string>
     <string name="help_tips_settings_sub">Tìm hiểu các công cụ chính, tùy chọn xuất, luồng PDF, tiện ích màu sắc và cách khắc phục các sự cố thường gặp</string>
     <string name="help_category_getting_started">Bắt đầu</string>
@@ -2875,9 +2797,6 @@
     <string name="help_tip_tool_arrangement_title">Sắp xếp dụng cụ</string>
     <string name="help_tip_tool_arrangement_subtitle">Các công cụ nhóm, sắp xếp, tìm kiếm và ghim để màn hình chính phù hợp với quy trình làm việc thực tế của bạn</string>
     <string name="help_tip_tool_arrangement_page_title">Làm cho màn hình chính nhanh hơn</string>
-    <string name="help_tip_tool_arrangement_description">Cài đặt sắp xếp công cụ đáng được điều chỉnh khi bạn biết mình sử dụng công cụ nào nhiều nhất. Việc nhóm giúp khám phá, thứ tự tùy chỉnh giúp trí nhớ cơ bắp và các mục yêu thích giúp bạn có thể truy cập các công cụ hàng ngày ngay cả khi danh sách đầy đủ trở nên lớn.</string>
-    <string name="help_tip_tool_arrangement_step_1">Sử dụng chế độ nhóm trong khi tìm hiểu ứng dụng hoặc khi bạn thích các công cụ được sắp xếp theo loại nhiệm vụ.</string>
-    <string name="help_tip_tool_arrangement_step_2">Chuyển sang thứ tự tùy chỉnh khi bạn đã biết các công cụ thường dùng của mình và muốn có ít cuộn hơn.</string>
     <string name="help_tip_tool_arrangement_step_3">Sử dụng cùng lúc cài đặt tìm kiếm và mục yêu thích cho các công cụ hiếm mà bạn nhớ theo tên nhưng không muốn lúc nào cũng hiển thị.</string>
     <string name="help_tip_large_files_title">Xử lý các tập tin lớn</string>
     <string name="help_tip_large_files_subtitle">Tránh xuất chậm, áp lực bộ nhớ và sản lượng lớn bất ngờ</string>
@@ -3216,7 +3135,6 @@
     <string name="help_tip_wallpaper_export_step_3">Nếu hình nền bị thiếu hoặc tính năng này không khả dụng thì đó thường là giới hạn hệ thống, quyền hoặc biến thể bản dựng chứ không phải là cài đặt chỉnh sửa.</string>
     <string name="shape_by_interaction_throttle">Van tiết lưu góc hoạt hình</string>
     <string name="copy_color_as">Sao chép màu như</string>
-    <string name="hex_and_name">HEX + tên</string>
     <string name="model_modnet">Mẫu thảm chân dung giúp cắt nhanh người với mái tóc mềm hơn và khả năng xử lý cạnh.</string>
     <string name="model_zero_dcepp">Cải thiện nhanh trong điều kiện ánh sáng yếu bằng cách sử dụng ước tính đường cong Zero-DCE++.</string>
     <string name="model_restormer_deraining">Mô hình phục hồi hình ảnh Restormer để giảm các vệt mưa và hiện tượng thời tiết ẩm ướt.</string>
@@ -3379,14 +3297,12 @@
     <string name="time">Thời gian</string>
     <string name="shine">Chiếu sáng</string>
     <string name="dispersion">phân tán</string>
-    <string name="samples">Mẫu</string>
     <string name="angle_coefficient">hệ số góc</string>
     <string name="gradient_coefficient">hệ số độ dốc</string>
     <string name="grid_type">Loại lưới</string>
     <string name="distance_power">Khoảng cách điện</string>
     <string name="scale_y">Thang đo Y</string>
     <string name="fuzziness">Hơi quăn</string>
-    <string name="basis_type">Loại cơ sở</string>
     <string name="turbulence_factor">Hệ số nhiễu loạn</string>
     <string name="scaling">Chia tỷ lệ</string>
     <string name="iterations">Lặp lại</string>
@@ -3405,9 +3321,6 @@
     <string name="grid_hexagonal">lục giác</string>
     <string name="grid_octagonal">hình bát giác</string>
     <string name="grid_triangular">tam giác</string>
-    <string name="fbm_ridged">có đường gờ</string>
-    <string name="fbm_vl_noise">Tiếng ồn VL</string>
-    <string name="fbm_sc_noise">SC tiếng ồn</string>
     <string name="recent">Gần đây</string>
     <string name="no_recent_filters">Chưa có bộ lọc nào được sử dụng gần đây</string>
     <string name="search_keywords_texture_generation">kết cấu máy phát điện chải kim loại chất ăn da di động bàn cờ đá cẩm thạch plasma chăn gỗ gạch ngụy trang di động đám mây vết nứt vải tán lá tổ ong băng dung nham tinh vân giấy gỉ cát khói đá địa hình địa hình nước gợn sóng</string>
@@ -3738,7 +3651,6 @@
     <string name="uuid_pattern_description">Tạo Mã định danh duy nhất toàn cầu (UUID) ngẫu nhiên để đảm bảo tính duy nhất của tên tệp.</string>
     <string name="rename_cannot_undone">Việc đổi tên tập tin không thể hoàn tác được. Đảm bảo tên mới là chính xác trước khi tiếp tục.</string>
     <string name="confirm_rename_title">Xác nhận đổi tên</string>
-    <string name="markup_layers_side_menu_settings">Cài đặt menu bên</string>
     <string name="markup_layers_side_menu_scale">quy mô thực đơn</string>
     <string name="markup_layers_side_menu_alpha">Thực đơn alpha</string>
     <string name="auto_white_balance">Cân bằng trắng tự động</string>
@@ -3998,10 +3910,8 @@
     <string name="duplicate_keep_oldest">Cũ nhất</string>
     <string name="duplicate_keep_first_selected">Được chọn đầu tiên</string>
     <string name="keep">Giữ</string>
-    <string name="texture_category_nature">Thiên nhiên</string>
     <string name="texture_category_materials">Nguyên vật liệu</string>
     <string name="texture_category_space">Vũ trụ</string>
-    <string name="texture_category_patterns">mẫu</string>
     <string name="texture_category_abstract">Trừu tượng</string>
     <string name="texture_category_ornaments">Hoa văn trang trí</string>
     <string name="texture_category_botany">Thực vật học</string>
@@ -4052,7 +3962,6 @@
     <string name="storage_is_read_only">Vị trí lưu trữ này ở chế độ chỉ đọc. Hãy chọn một vị trí khác và thử lại</string>
     <string name="file_is_too_large">Tệp quá lớn đối với vị trí hoặc thao tác lưu trữ này</string>
     <string name="file_io_error">Không thể đọc hoặc ghi tập tin. Hãy kết nối lại bộ nhớ và thử lại</string>
-    <string name="results_preview">Xem trước kết quả</string>
     <string name="raw_development">Phát triển RAW</string>
     <string name="raw_output_color_space">Không gian màu đầu ra</string>
     <string name="raw_highlight_recovery">Làm nổi bật sự phục hồi</string>
@@ -4609,7 +4518,6 @@
     <string name="model_aesfa_style_transfer">Một mô hình chuyển giao phong cách nhận biết tính năng thẩm mỹ giúp ghi lại các nét vẽ, kết cấu, tông màu và đặc điểm không gian cục bộ từ hình ảnh tham chiếu.</string>
     <string name="model_vgg19_optimization_style_transfer">Mô hình chuyển kiểu thần kinh dựa trên tối ưu hóa sử dụng các tính năng VGG19 và ma trận Gram để tái tạo màu sắc, kết cấu và nét vẽ của hình ảnh tham chiếu.</string>
     <string name="built_in_export_profiles">Hồ sơ tích hợp</string>
-    <string name="custom_export_profiles">Hồ sơ tùy chỉnh</string>
     <string name="export_profile_web_optimized">Tối ưu hóa web</string>
     <string name="export_profile_web_thumbnail">Hình thu nhỏ của web</string>
     <string name="export_profile_instagram_square">Bài đăng hình vuông trên Instagram</string>
@@ -4784,7 +4692,6 @@
     <string name="gmic_param_metal">Kim loại</string>
     <string name="gmic_param_minimum_brightness">Độ sáng tối thiểu</string>
     <string name="gmic_param_minimum_red_blue_ratio_in_the_fringe">Tỷ lệ đỏ:xanh tối thiểu ở rìa</string>
-    <string name="gmic_param_mixer">Máy trộn</string>
     <string name="gmic_param_mixer_mode">Chế độ trộn</string>
     <string name="gmic_param_morph_radius">Bán kính biến hình</string>
     <string name="gmic_param_noon_for_midnight">Trưa cho nửa đêm</string>
@@ -5531,7 +5438,6 @@
     <string name="progressive_scaling">Chia tỷ lệ lũy tiến</string>
     <string name="procedural_dampening">Giảm chấn</string>
     <string name="random_color_dispersion">Phân tán màu ngẫu nhiên</string>
-    <string name="lama_model_link">Tải xuống mô hình LaMa</string>
     <string name="only_lama_litert_model">Chỉ có thể nhập các mô hình .tflite LaMa</string>
     <string name="delete_lama_model_sub">Xóa mô hình LaMa? Bạn có thể tải xuống hoặc nhập lại sau</string>
     <string name="crop_preset_summary">Lề: trái %1$d%%, trên cùng %2$d%%, phải %3$d%%, dưới %4$d%%</string>
@@ -5581,15 +5487,12 @@
     <string name="help_tip_gallery_search_step_2">Cho phép truy cập vào những bức ảnh bạn muốn tìm kiếm. Trên Android 14 trở lên, bạn chỉ có thể cho phép truy cập vào những ảnh đã chọn. Để tìm thêm ảnh, hãy cấp cho ứng dụng quyền truy cập vào chúng.</string>
     <string name="help_tip_gallery_search_step_3">Thiết lập đầu tiên tải xuống khoảng 227 MB tệp để nhận dạng nội dung ảnh. Sau đó, quá trình chuẩn bị và tìm kiếm sẽ diễn ra trên thiết bị của bạn mà không cần internet. Ảnh và truy vấn tìm kiếm của bạn không được gửi đến máy chủ.</string>
     <string name="help_tip_gallery_search_page_2_title">Tìm kiếm theo tên hoặc mô tả</string>
-    <string name="help_tip_gallery_search_page_2_description">Tìm kiếm tên tập tin luôn hoạt động. Khi bật tính năng tìm kiếm ảnh theo ngữ nghĩa, bạn cũng có thể mô tả những gì bạn muốn tìm trong cùng một trường. Tên tệp phù hợp xuất hiện đầu tiên, theo sau là ảnh phù hợp nhất với mô tả của bạn. Mỗi bức ảnh chỉ xuất hiện một lần.</string>
     <string name="help_tip_gallery_search_page_2_step_1">Để tìm kiếm nội dung ảnh, hãy sử dụng mô tả ngắn gọn, cụ thể, chẳng hạn như “con mèo trên ghế sofa” hoặc “chiếc ô tô màu đỏ trong tuyết”. Tìm kiếm ngữ nghĩa hỗ trợ hơn 50 ngôn ngữ, bao gồm tiếng Anh và tiếng Nga. Nếu kết quả không như bạn mong đợi, hãy thử dùng những từ khác.</string>
     <string name="help_tip_gallery_search_page_2_step_2">Tìm kiếm tên tệp bỏ qua chữ hoa chữ thường và tìm văn bản ở bất kỳ đâu trong tên. Sử dụng IMG* cho các tên bắt đầu bằng IMG hoặc *.jpg cho các tên kết thúc bằng .jpg. Truy vấn có dấu hoa thị ở đầu hoặc cuối chỉ tìm kiếm tên tệp.</string>
     <string name="help_tip_gallery_search_page_2_step_3">Tìm kiếm sẽ tìm trong album hiện tại và danh mục đã chọn. Chọn Tất cả trong hàng album để tìm kiếm tất cả ảnh có sẵn. Tính năng tìm kiếm tên tệp hoạt động ngay cả khi tệp đang được tải xuống hoặc ảnh đang được chuẩn bị. Xóa trường tìm kiếm để quay lại duyệt.</string>
     <string name="help_tip_gallery_search_page_3_title">Chuẩn bị ảnh để tìm kiếm ngữ nghĩa</string>
     <string name="help_tip_gallery_search_page_3_description">Ứng dụng phân tích nội dung ảnh và lưu dữ liệu cho tìm kiếm ngữ nghĩa và danh mục tự động trên thiết bị của bạn. Một thư viện lớn có thể mất thời gian để chuẩn bị. Tìm kiếm theo nội dung sẽ khả dụng khi ảnh được chuẩn bị; tìm kiếm tên tập tin hoạt động xuyên suốt. Dữ liệu đã lưu được lưu giữ giữa các lần khởi chạy ứng dụng.</string>
-    <string name="help_tip_gallery_search_page_3_step_1">Mở cài đặt Tìm kiếm để xem tiến độ chuẩn bị và số lượng ảnh đã chuẩn bị. Trong khi tải xuống, chỉ báo tiến trình sẽ thay thế công tắc; nhấn vào nó để hủy. Hình ảnh và nội dung tải xuống hoàn tất sẽ được lưu giữ. Bật lại tính năng tìm kiếm ảnh theo ngữ nghĩa để tiếp tục thiết lập.</string>
     <string name="help_tip_gallery_search_page_3_step_2">Khi tính năng tìm kiếm ảnh theo ngữ nghĩa được bật, các ảnh mới và ảnh đã thay đổi sẽ tự động được chuẩn bị ở chế độ nền. Những bức ảnh không thay đổi sẽ sử dụng dữ liệu tìm kiếm đã lưu. Bạn không cần phải bắt đầu chuẩn bị thủ công mỗi lần.</string>
-    <string name="help_tip_gallery_search_page_3_step_3">Android có thể trì hoãn việc chuẩn bị khi pin hoặc bộ nhớ sắp hết. Nếu lỗi xuất hiện, hãy kiểm tra quyền truy cập ảnh và dung lượng trống. Cũng cần có kết nối internet trong khi tải xuống tệp. Sau đó nhấn Thử lại; dữ liệu cho các bức ảnh đã chuẩn bị sẵn sẽ được lưu giữ.</string>
     <string name="help_tip_gallery_search_page_4_title">Duyệt các danh mục tự động</string>
     <string name="help_tip_gallery_search_page_4_description">Các nhóm tìm kiếm ảnh ngữ nghĩa đã chuẩn bị ảnh theo nội dung của chúng thành 16 danh mục cài sẵn: Con người, Động vật, Thiên nhiên, Thực phẩm, Tài liệu, Ảnh chụp màn hình, Xe cộ, Du lịch, Kiến trúc, Nghệ thuật, Thể thao, Sự kiện, Đêm, Bãi biển, Núi và Hoàng hôn. Danh mục có thể mắc lỗi hoặc bỏ sót một số ảnh.</string>
     <string name="help_tip_gallery_search_page_4_step_1">Các danh mục xuất hiện bên dưới album, bên cạnh biểu tượng bộ não và luôn hiển thị trong khi tìm kiếm. Các danh mục tích hợp được hiển thị khi chúng phù hợp với album hiện tại hoặc được chọn. Danh mục của riêng bạn vẫn hiển thị ngay cả khi không có kết quả phù hợp. Số lượng hiển thị ảnh trong danh mục và album hiện tại, bất kể truy vấn tìm kiếm của bạn là gì.</string>
@@ -5687,9 +5590,7 @@
     <string name="gallery_search_download_hint">Tìm kiếm nội dung ảnh yêu cầu tải xuống một lần khoảng 227 MB.</string>
     <string name="gallery_search_description">Tìm ảnh theo nội dung trong đó và duyệt các danh mục tự động. Tìm kiếm tên tập tin luôn hoạt động.</string>
     <string name="gallery_search_hint">Tên tệp hoặc mô tả</string>
-    <string name="gallery_search_downloading">Đang tải xuống tệp để phân tích ảnh…</string>
     <string name="gallery_search_indexing">Đang chuẩn bị ảnh: %1$d trong tổng số %2$d</string>
-    <string name="gallery_search_indexed">Ảnh đã chuẩn bị: %1$d</string>
     <string name="gallery_search_searching">Đang tìm kiếm nội dung ảnh…</string>
     <string name="gallery_search_clear">Xóa dữ liệu tìm kiếm</string>
     <string name="gallery_search_clear_description">Tắt tìm kiếm ảnh theo ngữ nghĩa và xóa các tệp đã tải xuống cũng như dữ liệu tìm kiếm đã lưu? Cài đặt ảnh, danh mục và ngưỡng của bạn sẽ được giữ nguyên. Tìm kiếm tên tệp sẽ vẫn hoạt động.</string>
@@ -5724,7 +5625,6 @@
     <string name="gallery_people_threshold_description">Tăng giá trị này nếu một nhóm chứa những người khác nhau. Hạ thấp nó nếu một người được chia thành nhiều nhóm. Các thay đổi sẽ được áp dụng khi bạn lưu.</string>
     <string name="gallery_people_cover">Khuôn mặt trong nhóm</string>
     <string name="gallery_people_cover_description">Nhấn vào một khuôn mặt để chọn ảnh bìa. Loại trừ các khuôn mặt thuộc về người khác; ảnh được lưu giữ.</string>
-    <string name="gallery_people_exclude">Loại trừ khỏi nhóm</string>
     <string name="gallery_people_merge">Hợp nhất</string>
     <string name="gallery_people_hide">Ẩn nhóm</string>
     <string name="gallery_people_hide_description">Ẩn nhóm này khỏi danh sách chính. Hình ảnh được lưu giữ.</string>
@@ -6133,7 +6033,6 @@
     <string name="assistant_model_not_installed">Mô hình chưa được cài đặt</string>
     <string name="assistant_stop">Dừng lại</string>
     <string name="assistant_regenerate">tái sinh</string>
-    <string name="assistant_cancelled">Đã hủy</string>
     <string name="assistant_send">Gửi</string>
     <string name="assistant_model_unavailable">Model không có sẵn trên thiết bị này</string>
     <string name="assistant_generation_error">Không thể tạo ra câu trả lời</string>
@@ -8143,10 +8042,6 @@
     <string name="assistant_gallery_no_search">Bắt đầu tìm kiếm ảnh trước khi thu hẹp hoặc yêu cầu thêm kết quả.</string>
     <string name="assistant_gallery_parse_error">Vui lòng làm rõ những ảnh cần tìm: mô tả nội dung, nêu tên người, ngày tháng, album hoặc tên tệp. Tôi cũng có thể trợ giúp về các công cụ và cài đặt của ImageToolbox.</string>
     <string name="assistant_gallery_open">Mở thư viện</string>
-    <string name="assistant_gallery_invalid_date">Vui lòng làm rõ ngày hoặc phạm vi, ví dụ: “Tháng 7 năm 2026” hoặc “2026-07-01 đến 2026-07-31”. Kiểm tra xem ngày có tồn tại không và phạm vi kết thúc sau khi nó bắt đầu.</string>
-    <string name="assistant_gallery_missing_literal">Chỉ định album hoặc tên tệp sau tên bộ lọc. Đặt tên chứa dấu cách trong dấu ngoặc kép.</string>
-    <string name="assistant_gallery_unsupported_condition">Tìm kiếm này hỗ trợ nội dung hiển thị, người được đặt tên, ngày tháng, một album và tên tệp. Các loại trừ, kết hợp văn bản hoặc GPS chính xác, nhiều định dạng tệp và số kết quả được yêu cầu chưa được hỗ trợ. Hãy điều chỉnh các điều kiện này.</string>
-    <string name="assistant_gallery_ambiguous_name">Một số người được nêu tên phù hợp với từ ngữ này. Vui lòng sử dụng tên đầy đủ hiển thị trong thư viện.</string>
     <string name="assistant_gallery_closest">Không có kết quả trùng khớp chính xác. Dưới đây là những bức ảnh có sẵn gần nhất; các bộ lọc người, ngày, album và tên tệp của bạn vẫn được áp dụng.</string>
     <string name="short_side">Bên ngắn</string>
     <string name="long_side">cạnh dài</string>
@@ -9925,7 +9820,6 @@
     <string name="texture_quarter_turns">lượt quý</string>
     <string name="replace_exif">Thay thế EXIF</string>
     <string name="exif_camera_profile">Hồ sơ máy ảnh</string>
-    <string name="exif_profile_smartphone">Điện thoại thông minh</string>
     <string name="exif_profile_dslr">máy ảnh DSLR</string>
     <string name="exif_profile_mirrorless">Không gương lật</string>
     <string name="exif_profile_compact">Máy ảnh nhỏ gọn</string>
@@ -10050,7 +9944,6 @@
     <string name="copy_palette_hex_sub">Sao chép tất cả các màu vào bảng tạm, một mã HEX trên mỗi dòng</string>
     <string name="select_text">Chọn văn bản</string>
     <string name="select_text_sub">Sao chép văn bản trực tiếp từ hình ảnh</string>
-    <string name="markup_reset_text_box">Đặt lại kích thước hộp văn bản</string>
     <string name="default_paint_alpha">Sơn Alpha mặc định</string>
     <string name="text_spacing">Giãn cách văn bản</string>
     <string name="line_spacing">Khoảng cách dòng</string>
@@ -10719,8 +10612,6 @@
     <string name="video_filter_field">Trường hình cần giữ lại</string>
     <string name="video_filter_top_field">Trên</string>
     <string name="video_filter_bottom_field">Dưới</string>
-    <string name="video_filter_focus">Vùng lấy nét</string>
-    <string name="video_filter_fps">Số khung hình trên giây</string>
     <string name="video_filter_selection">Áp dụng cho khoảng đã chọn</string>
     <string name="video_filter_edit_interval">Kéo các điểm điều chỉnh trên dòng thời gian</string>
     <string name="video_filter_teal_orange">Xanh ngọc và cam</string>
@@ -10741,7 +10632,6 @@
     <string name="video_filter_help_motion_difference">Hiển thị thay đổi giữa các khung hình liên tiếp. Các vùng đứng yên chuyển sang màu đen.</string>
     <string name="video_filter_help_strobe">Giữ khung hình ở tốc độ đã chọn mà không thay đổi thời lượng của video hoặc âm thanh.</string>
     <string name="video_filter_help_scanlines">Thêm các đường ngang chuyển động giống như màn hình CRT. Điều chỉnh khoảng cách và cường độ.</string>
-    <string name="video_filter_help_cube_lut">Chọn tệp .cube hoặc LUT đã cài đặt. Điều chỉnh cường độ để thay đổi mức áp dụng màu mới cho video.</string>
     <string name="video_silence_none">Không tìm thấy khoảng lặng nào với các cài đặt này</string>
     <string name="video_silence_all">Âm lượng của toàn bộ luồng đều dưới ngưỡng. Hãy giảm ngưỡng để giữ lại một phần âm thanh.</string>
     <string name="video_silence_result">Khoảng lặng cần xóa: %1$s\nThời lượng video sau khi cắt: %2$s</string>

@@ -27,7 +27,6 @@
     <string name="fast_blur">வேகமான மங்கல்</string>
     <string name="draw">வரை</string>
     <string name="cipher">மறைக்குறியீடு</string>
-    <string name="group_options_by_type">வகையின்படி குழு விருப்பங்கள்</string>
     <string name="enable_emoji">ஈமோஜியை இயக்கு</string>
     <string name="effort">முயற்சி</string>
     <string name="color_to_replace">மாற்ற வேண்டிய வண்ணம்</string>
@@ -53,12 +52,10 @@
     <string name="smth_went_wrong">ஏதோ தவறாகிவிட்டது: %1$s</string>
     <string name="size">அளவு %1$s</string>
     <string name="loading">ஏற்றுகிறது…</string>
-    <string name="image_too_large_preview">படம் முன்னோட்டமிட மிகப் பெரியது, ஆனால் சேமிப்பு எப்படியும் முயற்சிக்கப்படும்</string>
     <string name="width">அகலம் %1$s</string>
     <string name="height">உயரம் %1$s</string>
     <string name="quality">தரம்</string>
     <string name="pick_image_alt">படத்தை தேர்ந்தெடு</string>
-    <string name="extension">நீட்டிப்பு</string>
     <string name="resize_type">மறுஅளவிடுதல் வகை</string>
     <string name="explicit">வெளிப்படையானது</string>
     <string name="app_closing_sub">பயன்பாட்டை மூட விரும்புகிறீர்களா?</string>
@@ -70,7 +67,6 @@
     <string name="something_went_wrong">ஏதோ தவறு நடந்துவிட்டது</string>
     <string name="restart_app">பயன்பாட்டை மறுதொடக்கம் செய்யுங்கள்</string>
     <string name="copied">கிளிப்போர்டுக்கு நகலெடுக்கப்பட்டது</string>
-    <string name="exception">விதிவிலக்கு</string>
     <string name="edit_exif">EXIF ஐ திருத்து</string>
     <string name="ok" tools:ignore="ButtonCase,Typos">சரி</string>
     <string name="no_exif">EXIF தரவு எதுவும் இல்லை</string>
@@ -184,25 +180,20 @@
     <string name="gallery_picker_sub">எளிய கேலரி படத் தேர்வி. மீடியா பிக்கிங் வழங்கும் ஆப்ஸ் உங்களிடம் இருந்தால் மட்டுமே அது வேலை செய்யும்</string>
     <string name="photo_picker_sub">திரையின் அடிப்பகுதியில் தோன்றும் Android நவீன புகைப்படத் தேர்வி, android 12+ இல் மட்டுமே வேலை செய்யும். EXIF மெட்டாடேட்டாவைப் பெறுவதில் சிக்கல்கள் உள்ளன</string>
     <string name="file_explorer_picker_sub">படத்தை எடுக்க GetContent நோக்கத்தைப் பயன்படுத்தவும். எல்லா இடங்களிலும் வேலை செய்யும், ஆனால் சில சாதனங்களில் தேர்ந்தெடுக்கப்பட்ட படங்களைப் பெறுவதில் சிக்கல்கள் இருப்பதாக அறியப்படுகிறது. அது என் தவறு அல்ல.</string>
-    <string name="options_arrangement">விருப்பங்கள் ஏற்பாடு</string>
     <string name="edit">தொகு</string>
     <string name="order">ஆர்டர்</string>
     <string name="order_sub">பிரதான திரையில் உள்ள விருப்பங்களின் வரிசையை தீர்மானிக்கிறது</string>
     <string name="emojis_count">எமோஜிகள் எண்ணிக்கை</string>
-    <string name="sequence_num">வரிசை எண்</string>
-    <string name="original_filename">அசல் கோப்பு பெயர்</string>
     <string name="replace_sequence_number_sub">இயக்கப்பட்டால், நீங்கள் தொகுதி செயலாக்கத்தைப் பயன்படுத்தினால், நிலையான நேர முத்திரையை பட வரிசை எண்ணுக்கு மாற்றும்</string>
     <string name="add_original_filename">அசல் கோப்பு பெயரைச் சேர்க்கவும்</string>
     <string name="add_original_filename_sub">இயக்கப்பட்டால், வெளியீட்டுப் படத்தின் பெயரில் அசல் கோப்புப் பெயரைச் சேர்க்கும்</string>
     <string name="replace_sequence_number">வரிசை எண்ணை மாற்றவும்</string>
-    <string name="filename_not_work_with_photopicker">ஃபோட்டோ பிக்கர் பட மூலத்தைத் தேர்ந்தெடுத்தால் அசல் கோப்புப் பெயரைச் சேர்ப்பது வேலை செய்யாது</string>
     <string name="load_image_from_net">வலை பட ஏற்றுதல்</string>
     <string name="load_image_from_net_sub">நீங்கள் விரும்பினால், முன்னோட்டம், பெரிதாக்க, திருத்த மற்றும் சேமிக்க இணையத்திலிருந்து எந்தப் படத்தையும் ஏற்றவும்.</string>
     <string name="no_image">உருவம் இல்லை</string>
     <string name="image_link">பட இணைப்பு</string>
     <string name="fill">நிரப்பவும்</string>
     <string name="fit">பொருத்தம்</string>
-    <string name="content_scale">உள்ளடக்க அளவு</string>
     <string name="explicit_description">கொடுக்கப்பட்ட உயரத்திற்கும் அகலத்திற்கும் படத்தை மறுஅளவிடுங்கள். படங்களின் விகித விகிதம் மாறக்கூடும்.</string>
     <string name="flexible_description">கொடுக்கப்பட்ட உயரம் அல்லது அகலத்திற்கு நீண்ட பக்கத்துடன் படத்தை மறுஅளவிடுங்கள். சேமித்த பிறகு அனைத்து அளவுகள் கணக்கீடு செய்யப்படும். படங்களின் விகித விகிதம் பாதுகாக்கப்படும்.</string>
     <string name="brightness">பிரகாசம்</string>
@@ -262,7 +253,6 @@
     <string name="sphere_refraction">கோள ஒளிவிலகல்</string>
     <string name="refractive_index">ஒளிவிலகல்</string>
     <string name="glass_sphere_refraction">கண்ணாடி கோள ஒளிவிலகல்</string>
-    <string name="color_matrix">வண்ண அணி</string>
     <string name="opacity">ஒளிபுகாநிலை</string>
     <string name="limits_resize">வரம்புகளால் மறுஅளவிடுங்கள்</string>
     <string name="limits_resize_sub">விகித விகிதத்தை வைத்திருக்கும் போது கொடுக்கப்பட்ட உயரத்திற்கும் அகலத்திற்கும் படங்களை மறுஅளவிடுங்கள்</string>
@@ -323,7 +313,6 @@
     <string name="auto_cache_clearing">தானியங்கு கேச் அழிக்கும்</string>
     <string name="create">உருவாக்கு</string>
     <string name="tools">கருவிகள்</string>
-    <string name="group_options_by_type_sub">தனிப்பயன் பட்டியல் ஏற்பாட்டிற்குப் பதிலாக முதன்மைத் திரையில் அவற்றின் வகையின்படி குழுக்கள் விருப்பங்கள்</string>
     <string name="cannot_change_arrangement_while_options_grouping_enabled">விருப்பக் குழுவாக்கம் இயக்கப்பட்டிருக்கும் போது ஏற்பாட்டை மாற்ற முடியாது</string>
     <string name="edit_screenshot">ஸ்கிரீன்ஷாட்டைத் திருத்து</string>
     <string name="secondary_customization">இரண்டாம் நிலை தனிப்பயனாக்கம்</string>
@@ -382,7 +371,6 @@
     <string name="pipette">குழாய்</string>
     <string name="draw_mode">வரைதல் முறை</string>
     <string name="create_issue">சிக்கலை உருவாக்கவும்</string>
-    <string name="something_went_wrong_emphasis">அச்சச்சோ… ஏதோ தவறாகிவிட்டது. கீழே உள்ள விருப்பங்களைப் பயன்படுத்தி நீங்கள் எனக்கு எழுதலாம், நான் தீர்வு காண முயற்சிப்பேன்</string>
     <string name="resize_and_convert">அளவை மாற்றி மாற்றவும்</string>
     <string name="resize_and_convert_sub">கொடுக்கப்பட்ட படங்களின் அளவை மாற்றவும் அல்லது வேறு வடிவங்களுக்கு மாற்றவும். ஒரு படத்தை எடுத்தால் EXIF மெட்டாடேட்டாவையும் இங்கே திருத்தலாம்.</string>
     <string name="max_colors_count">அதிகபட்ச வண்ண எண்ணிக்கை</string>
@@ -413,7 +401,6 @@
     <string name="hermite_sub">ஒரு மென்மையான மற்றும் தொடர்ச்சியான வளைவை உருவாக்க ஒரு வளைவுப் பிரிவின் இறுதிப் புள்ளிகளில் மதிப்புகள் மற்றும் வழித்தோன்றல்களைப் பயன்படுத்தும் கணித இடைக்கணிப்பு நுட்பம்</string>
     <string name="lanczos_sub">பிக்சல் மதிப்புகளுக்கு எடையுள்ள சின்க் செயல்பாட்டைப் பயன்படுத்துவதன் மூலம் உயர்தர இடைக்கணிப்பைப் பராமரிக்கும் மறு மாதிரி முறை</string>
     <string name="mitchell_sub">அளவிடப்பட்ட படத்தில் கூர்மை மற்றும் மாற்றுப்பெயர்ப்புக்கு இடையில் சமநிலையை அடைய சரிசெய்யக்கூடிய அளவுருக்கள் கொண்ட கன்வல்யூஷன் ஃபில்டரைப் பயன்படுத்தும் மறு மாதிரி முறை</string>
-    <string name="spline_sub">ஒரு வளைவு அல்லது மேற்பரப்பை சீராக இடைக்கணிக்கவும் தோராயமாகவும், நெகிழ்வான மற்றும் தொடர்ச்சியான வடிவ பிரதிநிதித்துவத்தை வழங்குகிறது</string>
     <string name="only_clip">கிளிப் மட்டும்</string>
     <string name="only_clip_sub">சேமிப்பகத்தில் சேமிக்கப்படாது, மேலும் படம் கிளிப்போர்டில் மட்டும் வைக்க முயற்சிக்கும்</string>
     <string name="restore_background_sub">அழிப்பதற்கு பதிலாக பின்னணியை தூரிகை மீட்டெடுக்கும்</string>
@@ -428,11 +415,9 @@
     <string name="no_data">தகவல் இல்லை</string>
     <string name="download_description">Tesseract OCR சரியாகச் செயல்பட, கூடுதல் பயிற்சித் தரவு (%1$s) உங்கள் சாதனத்தில் பதிவிறக்கம் செய்யப்பட வேண்டும். \nநீங்கள் %2$s தரவைப் பதிவிறக்க விரும்புகிறீர்களா?</string>
     <string name="download">பதிவிறக்க Tamil</string>
-    <string name="no_connection">இணைப்பு இல்லை, அதைச் சரிபார்த்து, ரயில் மாடல்களைப் பதிவிறக்க மீண்டும் முயற்சிக்கவும்</string>
     <string name="downloaded_languages">பதிவிறக்கம் செய்யப்பட்ட மொழிகள்</string>
     <string name="available_languages">கிடைக்கும் மொழிகள்</string>
     <string name="segmentation_mode">பிரிவு முறை</string>
-    <string name="use_pixel_switch">பிக்சல் சுவிட்சைப் பயன்படுத்தவும்</string>
     <string name="use_pixel_switch_sub">கூகிள் படப்புள்ளி போன்ற சுவிட்சைப் பயன்படுத்துகிறது</string>
     <string name="saved_to_original">அசல் இலக்கில் %1$s என்ற பெயரில் மேலெழுதப்பட்ட கோப்பு</string>
     <string name="magnifier">உருப்பெருக்கி</string>
@@ -501,10 +486,7 @@
     <string name="use_size_of_first_frame_sub">குறிப்பிட்ட அளவை முதல் சட்ட பரிமாணங்களுடன் மாற்றவும்</string>
     <string name="repeat_count">மீண்டும் எண்ணிக்கை</string>
     <string name="frame_delay">பிரேம் தாமதம்</string>
-    <string name="millis">மில்லி</string>
     <string name="fps">Fps</string>
-    <string name="use_lasso">லாசோவைப் பயன்படுத்தவும்</string>
-    <string name="use_lasso_sub">அழிப்பதைச் செய்ய வரைதல் முறையில் Lassoவைப் பயன்படுத்துகிறது</string>
     <string name="original_image_preview_alpha">அசல் பட முன்னோட்டம் ஆல்பா</string>
     <string name="confetti">கான்ஃபெட்டி</string>
     <string name="confetti_sub">கான்ஃபெட்டி சேமிப்பு, பகிர்தல் மற்றும் பிற முதன்மை செயல்களில் காட்டப்படும்</string>
@@ -532,9 +514,7 @@
     <string name="sigma">சிக்மா</string>
     <string name="spatial_sigma">இடஞ்சார்ந்த சிக்மா</string>
     <string name="median_blur">சராசரி தெளிவின்மை</string>
-    <string name="b_spline">பி ஸ்ப்லைன்</string>
     <string name="native_stack_blur">நேட்டிவ் ஸ்டாக் மங்கலானது</string>
-    <string name="b_spline_sub">ஒரு வளைவு அல்லது மேற்பரப்பை, நெகிழ்வான மற்றும் தொடர்ச்சியான வடிவ பிரதிநிதித்துவத்தை சீராக இடைக்கணித்து தோராயமாக்க, துண்டு துண்டாக வரையறுக்கப்பட்ட பைகுபிக் பல்லுறுப்புக்கோவை செயல்பாடுகளைப் பயன்படுத்துகிறது.</string>
     <string name="tilt_shift">டில்ட் ஷிப்ட்</string>
     <string name="glitch">தடுமாற்றம்</string>
     <string name="amount">தொகை</string>
@@ -659,8 +639,6 @@
     <string name="updates">புதுப்பிப்புகள்</string>
     <string name="allow_betas">பீட்டாக்களை அனுமதிக்கவும்</string>
     <string name="allow_betas_sub">இயக்கப்பட்டால், புதுப்பிப்புச் சரிபார்ப்பில் பீட்டா ஆப்ஸ் பதிப்புகள் இருக்கும்</string>
-    <string name="draw_arrows">அம்புகளை வரையவும்</string>
-    <string name="draw_arrows_sub">செயல்படுத்தப்பட்டால், வரைதல் பாதை சுட்டிக்காட்டும் அம்புக்குறியாகக் காட்டப்படும்</string>
     <string name="brush_softness">தூரிகை மென்மை</string>
     <string name="crop_description">உள்ளிடப்பட்ட அளவிற்கு படங்கள் மையச் செதுக்கப்படும். உள்ளிடப்பட்ட பரிமாணங்களை விட படம் சிறியதாக இருந்தால், கொடுக்கப்பட்ட பின்னணி வண்ணத்துடன் கேன்வாஸ் விரிவாக்கப்படும்.</string>
     <string name="donation">தானம்</string>
@@ -668,7 +646,6 @@
     <string name="image_stitching_sub">ஒரு பெரிய படத்தைப் பெற கொடுக்கப்பட்ட படங்களை இணைக்கவும்</string>
     <string name="pick_at_least_two_images">குறைந்தது 2 படங்களைத் தேர்ந்தெடுக்கவும்</string>
     <string name="output_image_scale">வெளியீட்டு பட அளவு</string>
-    <string name="image_orientation">பட நோக்குநிலை</string>
     <string name="horizontal">கிடைமட்ட</string>
     <string name="vertical">செங்குத்து</string>
     <string name="scale_small_images_to_large">சிறிய படங்களை பெரியதாக அளவிடவும்</string>
@@ -758,7 +735,6 @@
     <string name="buttons_shadow_sub">பொத்தான்களுக்குப் பின்னால் ஒரு நிழலை வரையவும்</string>
     <string name="app_bars_shadow">பயன்பாட்டு பார்கள்</string>
     <string name="app_bars_shadow_sub">பயன்பாட்டு பார்களுக்குப் பின்னால் ஒரு நிழலை வரையவும்</string>
-    <string name="value_in_range">வரம்பில் உள்ள மதிப்பு %1$s - %2$s</string>
     <string name="auto_rotate_limits">தானாக சுழற்று</string>
     <string name="auto_rotate_limits_sub">பட நோக்குநிலைக்கு வரம்புப் பெட்டியை ஏற்றுக்கொள்ள அனுமதிக்கிறது</string>
     <string name="draw_path_mode">பாதை பயன்முறையை வரையவும்</string>
@@ -812,8 +788,6 @@
     <string name="apng_type_to_image_sub">APNG கோப்பை படங்களின் தொகுப்பாக மாற்றவும்</string>
     <string name="select_apng_image_to_start">தொடங்குவதற்கு APNG படத்தைத் தேர்ந்தெடுக்கவும்</string>
     <string name="motion_blur">மோஷன் மங்கல்</string>
-    <string name="zip">ஜிப்</string>
-    <string name="zip_sub">கொடுக்கப்பட்ட கோப்புகள் அல்லது படங்களிலிருந்து ஜிப் கோப்பை உருவாக்கவும்</string>
     <string name="drag_handle_width">கைப்பிடி அகலத்தை இழுக்கவும்</string>
     <string name="kaiser">கைசர்</string>
     <string name="ewa_robidoux">ராபிடோக்ச் ஈவா</string>
@@ -910,7 +884,6 @@
     <string name="corners">மூலைகள்</string>
     <string name="jxl_tools">JXL கருவிகள்</string>
     <string name="fit_to_bounds">எல்லைக்கு பொருந்தும்</string>
-    <string name="backup_ocr_models">காப்புப்பிரதி OCR மாதிரிகள்</string>
     <string name="jxl_tools_sub">தர இழப்பு இல்லாமல் JXL ~ JPEG டிரான்ச்கோடிங்கைச் செய்யுங்கள், அல்லது GIF/APNG ஐ JXL அனிமேசனாக மாற்றவும்</string>
     <string name="jpeg_type_to_jxl_sub">JPEG இலிருந்து JXL க்கு இழப்பற்ற டிரான்ச்கோடிங்கைச் செய்யுங்கள்</string>
     <string name="jpeg_type_to_jxl">Jpeg பெறுநர் jxl</string>
@@ -919,7 +892,6 @@
     <string name="fast_gaussian_blur_3d">ஃபாச்ட் காசியன் மங்கலான 3D</string>
     <string name="fast_gaussian_blur_4d">ஃபாச்ட் காசியன் மங்கலான 4 டி</string>
     <string name="auto_paste_sub">இடைநிலைப்பலகை தரவை தானாக பேச்ட் செய்ய பயன்பாட்டை அனுமதிக்கிறது, எனவே இது முதன்மையான திரையில் தோன்றும், மேலும் நீங்கள் அதை செயலாக்க முடியும்</string>
-    <string name="lanczos_bessel">லான்சோச் பெசெல்</string>
     <string name="no_favorite_options_selected">பிடித்த விருப்பங்கள் எதுவும் தேர்ந்தெடுக்கப்படவில்லை, அவற்றை கருவிகள் பக்கத்தில் சேர்க்கவும்</string>
     <string name="add_favorites">பிடித்தவைகளைச் சேர்க்கவும்</string>
     <string name="harmony_complementary">நிரப்பு</string>
@@ -977,7 +949,6 @@
     <string name="zigzag_sub">அலை அலையான சிக்சாக் பாதையில் ஈர்க்கிறது</string>
     <string name="create_shortcut">குறுக்குவழியை உருவாக்கவும்</string>
     <string name="create_shortcut_title">முள் செய்ய கருவியைத் தேர்வுசெய்க</string>
-    <string name="lanczos_bessel_sub">படப்புள்ளி மதிப்புகளுக்கு பெசல் (சின்க்) செயல்பாட்டைப் பயன்படுத்துவதன் மூலம் உயர்தர இடைக்கணிப்பை பராமரிக்கும் மறுசீரமைப்பு முறை</string>
     <string name="gif_type_to_jxl">Gif பெறுநர் jxl</string>
     <string name="gif_type_to_jxl_sub">GIF படங்களை JXL அனிமேசன் படங்களாக மாற்றவும்</string>
     <string name="apng_type_to_jxl_sub">APNG படங்களை JXL அனிமேசன் படங்களாக மாற்றவும்</string>
@@ -1088,7 +1059,6 @@
     <string name="enter_percentage">சதவீதத்தை உள்ளிடவும்</string>
     <string name="allow_enter_by_text_field">உரை புலத்தால் உள்ளிட அனுமதிக்கவும்</string>
     <string name="allow_enter_by_text_field_sub">முன்னமைவுகள் தேர்வுக்கு பின்னால் உரை புலத்தை செயல்படுத்துகிறது, அவற்றை பறக்கும்போது உள்ளிடவும்</string>
-    <string name="scale_color_space">அளவிலான வண்ண இடம்</string>
     <string name="linear">நேரியல்</string>
     <string name="grid_size_x">கட்டம் அளவு ஃச்</string>
     <string name="equalize_histogram_pixelation">இச்டோகிராம் பிக்சலேசனை சமப்படுத்தவும்</string>
@@ -1126,8 +1096,6 @@
     <string name="compact_selectors_sub">சில தேர்வுக் கட்டுப்பாடுகள் குறைந்த இடத்தை எடுக்க ஒரு சிறிய தளவமைப்பைப் பயன்படுத்தும்</string>
     <string name="grant_camera_permission_to_capture_image">படத்தைப் பிடிக்க அமைப்புகளில் கேமரா இசைவு வழங்கவும்</string>
     <string name="layout">மனையமைவு</string>
-    <string name="constant_rate_factor">நிலையான வீத காரணி (சிஆர்எஃப்)</string>
-    <string name="crf_sub">%1$s இன் மதிப்பு மெதுவான சுருக்கத்தைக் குறிக்கிறது, இதன் விளைவாக ஒப்பீட்டளவில் சிறிய கோப்பு அளவு ஏற்படுகிறது. %2$s என்பது வேகமான சுருக்கத்தைக் குறிக்கிறது, இதன் விளைவாக ஒரு பெரிய கோப்பு.</string>
     <string name="lut_library">LUT நூலகம்</string>
     <string name="main_screen_title">முதன்மையான திரை தலைப்பு</string>
     <string name="lut_library_sub">பதிவிறக்கிய பிறகு நீங்கள் விண்ணப்பிக்கக்கூடிய LUTS இன் சேகரிப்பைப் பதிவிறக்குக</string>
@@ -1185,7 +1153,6 @@
     <string name="frame_color">சட்ட நிறம்</string>
     <string name="ewa_hanning">ஆன் நிங் இ வா</string>
     <string name="ewa_lanczos3_jinc_sub">லான்சோச் 3 சின்க் வடிகட்டியின் நீள்வட்ட எடையுள்ள சராசரி (ஈ.டபிள்யூ.ஏ) மாறுபாடு குறைக்கப்பட்ட மாற்றியுடன் உயர்தர மறுசீரமைப்பிற்கு</string>
-    <string name="convert_sub">கொடுக்கப்பட்ட வடிவத்திற்கு பட தொகுதிகளை மாற்றவும்</string>
     <string name="header_yesterday">நேற்று</string>
     <string name="stamped_sub">குறிப்பிட்ட இடைவெளியுடன் பாதையில் தேர்ந்தெடுக்கப்பட்ட வடிவங்களை ஈர்க்கிறது</string>
     <string name="fancy">ஆடம்பரமான</string>
@@ -1229,8 +1196,6 @@
     <string name="import_word">இறக்குமதி</string>
     <string name="checksum_as_filename_sub">வெளியீட்டு படங்களுக்கு அவற்றின் தரவு செக்சமுக்கு ஒத்த பெயர் இருக்கும்</string>
     <string name="share_base_64">பகிர்வு BASE64</string>
-    <string name="options">விருப்பங்கள்</string>
-    <string name="actions">செயல்கள்</string>
     <string name="import_base_64">இறக்குமதி BASE64</string>
     <string name="base_64_actions">அடிப்படை 64 செயல்கள்</string>
     <string name="add_outline">அவுட்லைன் சேர்க்கவும்</string>
@@ -1293,7 +1258,6 @@
     <string name="draw_regular_star">வழக்கமான நட்சத்திரத்தை வரையவும்</string>
     <string name="draw_regular_star_sub">இலவச படிவத்திற்கு பதிலாக வழக்கமானதாக இருக்கும் நட்சத்திரத்தை வரையவும்</string>
     <string name="antialias">ஆன்டிஆசா</string>
-    <string name="antialias_sub">கூர்மையான விளிம்புகளைத் தடுக்க ஆன்டிலியாசிங்கை செயல்படுத்துகிறது</string>
     <string name="open_edit_instead_of_preview">முன்னோட்டத்திற்கு பதிலாக திருத்து திறக்கவும்</string>
     <string name="open_edit_instead_of_preview_sub">இமேசெட்டூல் பாக்சில் திறக்க (முன்னோட்டம்) படத்தைத் தேர்ந்தெடுக்கும்போது, முன்னோட்டத்திற்கு பதிலாக தேர்வுத் தாள் திறக்கப்படும்</string>
     <string name="document_scanner">ஆவண ச்கேனர்</string>
@@ -1302,12 +1266,10 @@
     <string name="no_template_filters">வார்ப்புரு வடிப்பான்கள் எதுவும் சேர்க்கப்படவில்லை</string>
     <string name="create_new">புதியதை உருவாக்கவும்</string>
     <string name="scanned_qr_code_isnt_filter_template">வருடு செய்யப்பட்ட QR குறியீடு சரியான வடிகட்டி வார்ப்புரு அல்ல</string>
-    <string name="scan_qr_code">QR குறியீட்டை வருடு செய்யுங்கள்</string>
     <string name="template_filter">வார்ப்புரு வடிகட்டி</string>
     <string name="added_filter_template">\"%1$s\" (%2$s) என்ற பெயருடன் வடிகட்டி வார்ப்புரு சேர்க்கப்பட்டது</string>
     <string name="filter_preview">வடிகட்டி முன்னோட்டம்</string>
     <string name="qr_code">QR &amp; பார்கோடு</string>
-    <string name="qr_code_sub">QR குறியீட்டை வருடு செய்து அதன் உள்ளடக்கத்தைப் பெறுங்கள் அல்லது புதிய ஒன்றை உருவாக்க உங்கள் சரத்தை ஒட்டவும்</string>
     <string name="scan_qr_code_to_replace_content">புலத்தில் உள்ளடக்கத்தை மாற்ற எந்த பார்கோடையும் வருடு செய்யுங்கள் அல்லது தேர்ந்தெடுக்கப்பட்ட வகையுடன் புதிய பார்கோடு உருவாக்க ஏதாவது தட்டச்சு செய்க</string>
     <string name="qr_description">QR விளக்கம்</string>
     <string name="min">மணித்துளி</string>
@@ -1348,7 +1310,6 @@
     <string name="hdr">எச்.டி.ஆர்</string>
     <string name="gotham">கோதம்</string>
     <string name="simple_sketch">எளிய ச்கெட்ச்</string>
-    <string name="soft_glow">மென்மையான பளபளப்பு</string>
     <string name="color_poster">வண்ண சுவரொட்டி</string>
     <string name="tri_tone">ட்ரை டோன்</string>
     <string name="third_color">மூன்றாவது நிறம்</string>
@@ -1382,8 +1343,6 @@
     <string name="tag_photographic_sensitivity">புகைப்பட உணர்திறன்</string>
     <string name="speed_sub">இதன் விளைவாக பட டிகோடிங் வேகத்தை கட்டுப்படுத்துகிறது, இது விளைந்த படத்தை வேகமாக திறக்க உதவும், %1$s இன் மதிப்பு மெதுவான டிகோடிங் என்று பொருள், அதேசமயம் %2$s - வேகமாக, இந்த அமைப்பு வெளியீட்டு பட அளவை அதிகரிக்கக்கூடும்</string>
     <string name="sorting">வரிசைப்படுத்துதல்</string>
-    <string name="sort_by_date">திகதி</string>
-    <string name="sort_by_date_reversed">தேதி (தலைகீழ்)</string>
     <string name="sort_by_name">பெயர்</string>
     <string name="sort_by_name_reversed">பெயர் (தலைகீழ்)</string>
     <string name="channels_configuration">சேனல்கள் உள்ளமைவு</string>
@@ -1416,7 +1375,6 @@
     <string name="legacy">மரபு</string>
     <string name="lstm_network">எல்.எச்.டி.எம் பிணையம்</string>
     <string name="legacy_and_lstm">லெகசி &amp; எல்.எச்.டி.எம்</string>
-    <string name="convert">மாற்றவும்</string>
     <string name="tag_bits_per_sample">ஒரு மாதிரிக்கு பிட்கள்</string>
     <string name="tag_compression">சுருக்க</string>
     <string name="tag_photometric_interpretation">ஃபோட்டோமெட்ரிக் விளக்கம்</string>
@@ -1492,7 +1450,6 @@
     <string name="noise_generation_sub">பெர்லின் அல்லது பிற வகைகள் போன்ற வெவ்வேறு சத்தங்களை உருவாக்குங்கள்</string>
     <string name="frequency">மீடிறன், மீள்திறன், நிகழ்வெண், நிகழ்வு</string>
     <string name="noise_type">இரைச்சல் வகை</string>
-    <string name="rotation_type">சுழற்சி வகை</string>
     <string name="fractal_type">பின்னல் வகை</string>
     <string name="collage_maker">படத்தொகுப்பு தயாரிப்பாளர்</string>
     <string name="collage_maker_sub">100 படங்கள் வரை படத்தொகுப்புகளை உருவாக்குங்கள்</string>
@@ -1518,7 +1475,6 @@
     <string name="settings_group_visibility_visible">குழு \"%1$s\" அமைப்பது இயல்பாக விரிவாக்கப்படும்</string>
     <string name="base_64_tools">அடிப்படை 64 கருவிகள்</string>
     <string name="base_64_tools_sub">BASE64 சரத்தை படத்திற்கு டிகோட் செய்யுங்கள், அல்லது படத்தை BASE64 வடிவத்திற்கு குறியாக்கவும்</string>
-    <string name="base_64">அடிப்படை 64</string>
     <string name="not_a_valid_base_64">வழங்கப்பட்ட மதிப்பு சரியான அடிப்படை 64 சரம் அல்ல</string>
     <string name="copy_not_a_valid_base_64">வெற்று அல்லது தவறான BASE64 சரத்தை நகலெடுக்க முடியாது</string>
     <string name="paste_base_64">பேச் 64 ஐ ஒட்டவும்</string>
@@ -1546,8 +1502,6 @@
     <string name="mesh_gradients">கண்ணி சாய்வு</string>
     <string name="collection_mesh_gradients_sub">கண்ணி சாய்வுகளின் நிகழ்நிலை தொகுப்பைப் பாருங்கள்</string>
     <string name="wrong_font">TTF மற்றும் OTF எழுத்துருக்களை மட்டுமே இறக்குமதி செய்ய முடியும்</string>
-    <string name="import_font">இறக்குமதி எழுத்துரு (TTF/OTF)</string>
-    <string name="export_fonts">எழுத்துருக்கள் ஏற்றுமதி</string>
     <string name="imported_fonts">இறக்குமதி செய்யப்பட்ட எழுத்துருக்கள்</string>
     <string name="error_while_saving">முயற்சியைச் சேமிக்கும் போது பிழை, வெளியீட்டு கோப்புறையை மாற்ற முயற்சிக்கவும்</string>
     <string name="filename_is_not_set">கோப்பு பெயர் அமைக்கப்படவில்லை</string>
@@ -1584,8 +1538,6 @@
     <string name="gradient_maker_type_image_mesh_sub">கொடுக்கப்பட்ட படங்களின் மேல் கண்ணி சாய்வை எழுதுங்கள்</string>
     <string name="points_customization">புள்ளிகள் தனிப்பயனாக்கம்</string>
     <string name="grid_size">கட்டம் அளவு</string>
-    <string name="resolution_x">தீர்மானம் ஃச்</string>
-    <string name="resolution_y">தீர்மானம் ஒய்</string>
     <string name="resolution">பகுத்தல்</string>
     <string name="pixel_by_pixel">படப்புள்ளி படப்புள்ளியாக</string>
     <string name="highlight_color">வண்ணத்தை முன்னிலைப்படுத்தவும்</string>
@@ -1593,8 +1545,6 @@
     <string name="scan_barcode">வருடு பார்கோடு</string>
     <string name="height_ratio">உயர விகிதம்</string>
     <string name="barcode_type">பார்கோடு வகை</string>
-    <string name="enforce_bw">B/w ஐ செயல்படுத்தவும்</string>
-    <string name="enforce_bw_sub">பார்கோடு படம் முழுமையாக கருப்பு மற்றும் வெள்ளை நிறமாக இருக்கும், மேலும் பயன்பாட்டின் கருப்பொருளால் வண்ணமயமாக்காது</string>
     <string name="barcodes_sub">எந்த பார்கோடு (qr, ean, aztec,…) வருடு செய்து அதன் உள்ளடக்கத்தைப் பெறுங்கள் அல்லது புதிய ஒன்றை உருவாக்க உங்கள் உரையை ஒட்டவும்</string>
     <string name="no_barcode_found">பார்கோடு எதுவும் கிடைக்கவில்லை</string>
     <string name="generated_barcode_will_be_here">உருவாக்கப்பட்ட பார்கோடு இங்கே இருக்கும்</string>
@@ -1724,8 +1674,6 @@
     <string name="target_lens_profile">சாதொபொகு வடிவத்தில் இலக்கு லென்ச் சுயவிவர கோப்பு</string>
     <string name="download_ready_lens_profiles">தயாராக லென்ச் சுயவிவரங்களைப் பதிவிறக்கவும்</string>
     <string name="part_percents">பகுதி பெர்சென்ட்</string>
-    <string name="export_as_json">சாதொபொகு ஆக ஏற்றுமதி</string>
-    <string name="export_as_json_sub">சாதொபொகு பிரதிநிதித்துவமாக ஒரு தட்டு தரவுடன் சரத்தை நகலெடுக்கவும்</string>
     <string name="seam_carving">மடிப்பு செதுக்குதல்</string>
     <string name="home_screen">முகப்புத் திரை</string>
     <string name="lock_screen">பூட்டுத் திரை</string>
@@ -1746,7 +1694,6 @@
     <string name="processing_screenshot">திரைக்காட்சி செயலாக்க</string>
     <string name="screenshot_not_captured_try_again">திரைக்காட்சி பிடிக்கப்படவில்லை, மீண்டும் முயற்சிக்கவும்</string>
     <string name="skipped_saving">சேமிப்பு தவிர்க்கப்பட்டது</string>
-    <string name="skipped_saving_multiple">%1$s கோப்புகள் தவிர்க்கப்பட்டன</string>
     <string name="allow_skip_if_larger">பெரியதாக இருந்தால் தவிர்க்க அனுமதிக்கவும்</string>
     <string name="allow_skip_if_larger_sub">இதன் விளைவாக கோப்பு அளவு அசலை விட பெரியதாக இருந்தால் சில கருவிகள் படங்களை சேமிப்பதைத் தவிர்க்க அனுமதிக்கப்படும்</string>
     <string name="qr_type_calendar_event">காலண்டர் நிகழ்வு</string>
@@ -1798,7 +1745,6 @@
     <string name="add_address">முகவரியைச் சேர்க்கவும்</string>
     <string name="website">இணையதளம்</string>
     <string name="add_website">இணையதளத்தைச் சேர்க்கவும்</string>
-    <string name="formatted_name">வடிவமைக்கப்பட்ட பெயர்</string>
     <string name="qr_code_top_image">பார்கோடு மேலே வைக்க இந்தப் படம் பயன்படுத்தப்படும்</string>
     <string name="code_customization">குறியீடு தனிப்பயனாக்கம்</string>
     <string name="qr_logo_image">இந்தப் படம் QR குறியீட்டின் மையத்தில் லோகோவாகப் பயன்படுத்தப்படும்</string>
@@ -1806,8 +1752,6 @@
     <string name="logo_padding">லோகோ திணிப்பு</string>
     <string name="logo_size">லோகோ அளவு</string>
     <string name="logo_corners">லோகோ மூலைகள்</string>
-    <string name="fourth_eye">நான்காவது கண்</string>
-    <string name="fourth_eye_description">கீழ் முனை மூலையில் நான்காவது கண்ணைச் சேர்ப்பதன் மூலம் qr குறியீட்டில் கண் சமச்சீர் சேர்க்கிறது</string>
     <string name="pixel_shape">படப்புள்ளி வடிவம்</string>
     <string name="frame_shape">சட்ட வடிவம்</string>
     <string name="ball_shape">பந்து வடிவம்</string>
@@ -1818,7 +1762,6 @@
     <string name="hyper_os_sub">Xiaomi HyperOS போன்ற பாணி</string>
     <string name="mask_pattern">முகமூடி முறை</string>
     <string name="code_may_be_not_scannable">இந்தக் குறியீட்டை ஸ்கேன் செய்ய முடியாமல் போகலாம், எல்லாச் சாதனங்களிலும் இதைப் படிக்கக்கூடிய வகையில் தோற்ற அளவுருக்களை மாற்றவும்</string>
-    <string name="not_scannable">ஸ்கேன் செய்ய முடியாது</string>
     <string name="launcher_mode_sub">கருவிகள் மிகவும் கச்சிதமாக இருக்க முகப்புத் திரை ஆப் லாஞ்சர் போல இருக்கும்</string>
     <string name="launcher_mode">துவக்கி பயன்முறை</string>
     <string name="flood_fill_sub">தேர்ந்தெடுக்கப்பட்ட தூரிகை மற்றும் பாணியுடன் ஒரு பகுதியை நிரப்புகிறது</string>
@@ -1895,22 +1838,14 @@
     <string name="model_scunet_gray_15_fp16">பொது இரைச்சல், கிரேஸ்கேல் படங்கள்</string>
     <string name="model_scunet_gray_25_fp16">பொதுவான சத்தம், கிரேஸ்கேல் படங்கள், வலிமையானது</string>
     <string name="model_scunet_gray_50_fp16">பொதுவான சத்தம், கிரேஸ்கேல் படங்கள், வலிமையானது</string>
-    <string name="model_jpeg_destroyer">பொது சுருக்கம்</string>
-    <string name="model_jaywreck">பொது சுருக்கம்</string>
-    <string name="model_h264">டெக்ஸ்டுரைசேஷன், h264 சுருக்கம்</string>
-    <string name="model_vhs">VHS சுருக்கம்</string>
     <string name="model_cinepak">தரமற்ற சுருக்கம் (சினிபாக், எம்எஸ்வீடியோ1, ரோக்)</string>
     <string name="model_debink_v4">பிங்க் சுருக்கம், வடிவவியலில் சிறந்தது</string>
     <string name="model_debink_v5">பிங்க் சுருக்கம், வலுவானது</string>
     <string name="model_debink_v6">பிங்க் சுருக்க, மென்மையானது, விவரங்களைத் தக்கவைக்கிறது</string>
     <string name="model_antialias">படிக்கட்டு-படி விளைவை நீக்குதல், மென்மையாக்குதல்</string>
-    <string name="model_kdm_scans">ஸ்கேன் செய்யப்பட்ட கலை/வரைபடங்கள், லேசான சுருக்கம், மோயர்</string>
-    <string name="model_bandage">கலர் பேண்டிங்</string>
-    <string name="model_halftone">மெதுவாக, ஹால்ஃப்டோன்களை நீக்குகிறது</string>
     <string name="model_colorizer">கிரேஸ்கேல்/பிடபிள்யூ படங்களுக்கான ஜெனரல் கலரைசர், சிறந்த முடிவுகளுக்கு DDColor ஐப் பயன்படுத்தவும்</string>
     <string name="model_deedge">விளிம்பு அகற்றுதல்</string>
     <string name="model_desharpen">அதிகப்படியான கூர்மையை நீக்குகிறது</string>
-    <string name="model_dither">மெதுவான, சலிப்பு</string>
     <string name="model_gainres">மாற்று மாற்று, பொது கலைப்பொருட்கள், CGI</string>
     <string name="model_kdm003_scans">KDM003 செயலாக்கத்தை ஸ்கேன் செய்கிறது</string>
     <string name="model_nmkd_jaywreck3_lite">இலகுரக படத்தை மேம்படுத்தும் மாதிரி</string>
@@ -1922,7 +1857,6 @@
     <string name="model_jpeg_destroyer_v2">JPEG கலைப்பொருள் அகற்றுதல் V2</string>
     <string name="model_nmkd_h264_texturize">H.264 அமைப்பு விரிவாக்கம்</string>
     <string name="model_vhs_sharpen">VHS கூர்மைப்படுத்துதல் மற்றும் மேம்படுத்துதல்</string>
-    <string name="merging">இணைத்தல்</string>
     <string name="chunk_size">துண்டு அளவு</string>
     <string name="overlap_size">ஒன்றுடன் ஒன்று அளவு</string>
     <string name="note_chunk_info">%1$s pxக்கு மேலான படங்கள் வெட்டப்பட்டு, துண்டுகளாகச் செயலாக்கப்படும், காணக்கூடிய சீம்களைத் தடுக்க இவற்றை ஒன்றுடன் ஒன்று இணைக்கும்.</string>
@@ -1962,7 +1896,6 @@
     <string name="model_spongecolor_lite">எளிய மற்றும் வேகமான வண்ணமயமாக்கல், கார்ட்டூன்கள், சிறந்தவை அல்ல</string>
     <string name="model_deblr">கலைப்பொருட்களை அறிமுகப்படுத்தாமல், பட மங்கலை சிறிது குறைக்கிறது, கூர்மையை மேம்படுத்துகிறது.</string>
     <string name="processing_channel">நீண்ட கால செயல்பாடுகள்</string>
-    <string name="processing_image">படத்தை செயலாக்குகிறது</string>
     <string name="processing">செயலாக்கம்</string>
     <string name="model_artifacts_jpg_0_20">மிகக் குறைந்த தரமான படங்களில் (0–20%) கனமான JPEG சுருக்கக் கலைப்பொருட்களை நீக்குகிறது.</string>
     <string name="model_artifacts_jpg_20_40">மிகவும் சுருக்கப்பட்ட படங்களில் (20–40%) வலுவான JPEG கலைப்பொருட்களைக் குறைக்கிறது.</string>
@@ -1970,7 +1903,6 @@
     <string name="model_artifacts_jpg_60_80">ஒளி JPEG கலைப்பொருட்களை மிகவும் உயர்தர படங்களில் (60–80%) செம்மைப்படுத்துகிறது.</string>
     <string name="model_artifacts_jpg_80_100">சிறிய JPEG கலைப்பொருட்களை கிட்டத்தட்ட இழப்பற்ற படங்களில் (80–100%) நுட்பமாகக் குறைக்கிறது.</string>
     <string name="model_redetail_v2">சிறந்த விவரங்கள் மற்றும் அமைப்புகளை மேம்படுத்துகிறது, கனமான கலைப்பொருட்கள் இல்லாமல் உணரப்பட்ட கூர்மையை மேம்படுத்துகிறது.</string>
-    <string name="processing_finished">செயலாக்கம் முடிந்தது</string>
     <string name="processing_failed">செயலாக்கம் தோல்வியடைந்தது</string>
     <string name="model_itf_skin_diffdetail_lite">வேகத்திற்கு உகந்ததாக, இயற்கையான தோற்றத்தை வைத்து, தோல் அமைப்புகளையும் விவரங்களையும் மேம்படுத்துகிறது.</string>
     <string name="model_sbdv_dejpeg">JPEG சுருக்க கலைப்பொருட்களை நீக்குகிறது மற்றும் சுருக்கப்பட்ட புகைப்படங்களுக்கான படத்தின் தரத்தை மீட்டெடுக்கிறது.</string>
@@ -2003,7 +1935,6 @@
     </plurals>
     <string name="current_model_not_chunkable">தற்போதைய மாடல் துண்டிப்பதை ஆதரிக்காது, படம் அசல் பரிமாணங்களில் செயலாக்கப்படும், இது அதிக நினைவக நுகர்வு மற்றும் குறைந்த-இறுதி சாதனங்களில் சிக்கல்களை ஏற்படுத்தலாம்</string>
     <string name="chunking_disabled">துண்டிப்பு முடக்கப்பட்டது, படம் அசல் பரிமாணங்களில் செயலாக்கப்படும், இது அதிக நினைவக நுகர்வு மற்றும் குறைந்த-இறுதி சாதனங்களில் சிக்கல்களை ஏற்படுத்தலாம் ஆனால் அனுமானத்தில் சிறந்த முடிவுகளை அளிக்கலாம்</string>
-    <string name="chunking">துண்டித்தல்</string>
     <string name="model_u2net">பின்னணியை அகற்றுவதற்கான உயர் துல்லியமான படப் பிரிவு மாதிரி</string>
     <string name="model_u2netp">U2Net இன் இலகுரக பதிப்பு, சிறிய நினைவகப் பயன்பாட்டுடன் வேகமான பின்னணியை அகற்றும்.</string>
     <string name="model_ddcolor">முழு DDColor மாதிரியானது குறைந்தபட்ச கலைப்பொருட்கள் கொண்ட பொதுவான படங்களுக்கு உயர்தர வண்ணமயமாக்கலை வழங்குகிறது. அனைத்து வண்ணமயமாக்கல் மாதிரிகளின் சிறந்த தேர்வு.</string>
@@ -2036,7 +1967,6 @@
     <string name="start_drop">துளியைத் தொடங்கு</string>
     <string name="end_drop">என்ட் டிராப்</string>
     <string name="downloading">பதிவிறக்குகிறது</string>
-    <string name="smooth_shapes">மென்மையான வடிவங்கள்</string>
     <string name="smooth_shapes_sub">மென்மையான, இயற்கையான வடிவங்களுக்கு நிலையான வட்டமான செவ்வகங்களுக்குப் பதிலாக சூப்பர் எலிப்ஸைப் பயன்படுத்தவும்</string>
     <string name="shape_type">வடிவ வகை</string>
     <string name="cut">வெட்டு</string>
@@ -2154,7 +2084,6 @@
     <string name="cant_remove_all">எல்லா பக்கங்களையும் அகற்ற முடியாது</string>
     <string name="remove_pages_pdf">PDF பக்கங்களை அகற்று</string>
     <string name="remove_pages_pdf_sub">PDF ஆவணத்திலிருந்து குறிப்பிட்ட பக்கங்களை அகற்றவும்</string>
-    <string name="tap_to_remove">அகற்ற தட்டவும்</string>
     <string name="manually">கைமுறையாக</string>
     <string name="crop_pdf">செதுக்கு PDF</string>
     <string name="crop_pdf_sub">ஆவணப் பக்கங்களை எந்த எல்லைக்கும் செதுக்குங்கள்</string>
@@ -2223,7 +2152,6 @@
     <string name="annotation_markup">மார்க்அப்</string>
     <string name="annotation_unknown">தெரியவில்லை</string>
     <string name="annotations">சிறுகுறிப்புகள்</string>
-    <string name="ungroup">குழுவிலக்கு</string>
     <string name="add_shadow_sub">கட்டமைக்கக்கூடிய வண்ணம் மற்றும் ஆஃப்செட்களுடன் லேயருக்குப் பின்னால் மங்கலான நிழலைச் சேர்க்கவும்</string>
     <string name="distortion_filter">உள்ளடக்க விழிப்புணர்வு சிதைவு</string>
     <string name="oom_description">இந்த செயலை முடிக்க போதுமான நினைவகம் இல்லை. சிறிய படத்தைப் பயன்படுத்தவும், பிற பயன்பாடுகளை மூடவும் அல்லது பயன்பாட்டை மறுதொடக்கம் செய்யவும்.</string>
@@ -2337,24 +2265,19 @@
     <string name="paddle_ocr_model_tamil">தமிழ்</string>
     <string name="paddle_ocr_model_telugu">தெலுங்கு</string>
     <string name="shader">ஷேடர்</string>
-    <string name="shader_preset">ஷேடர் முன்னமைவு</string>
     <string name="no_shader_selected">ஷேடர் எதுவும் தேர்ந்தெடுக்கப்படவில்லை</string>
     <string name="shader_studio">ஷேடர் ஸ்டுடியோ</string>
     <string name="shader_studio_sub">தனிப்பயன் துண்டு ஷேடர்களை உருவாக்கவும், திருத்தவும், சரிபார்க்கவும், இறக்குமதி செய்யவும் மற்றும் ஏற்றுமதி செய்யவும்</string>
     <string name="saved_shaders">சேமித்த ஷேடர்கள்</string>
     <string name="shader_library_sub">சேமித்த ஷேடர்களைத் திறக்கவும், நகல் செய்யவும், ஏற்றுமதி செய்யவும், பகிரவும் அல்லது நீக்கவும்</string>
-    <string name="new_shader">புதிய ஷேடர்</string>
     <string name="shader_file">ஷேடர் கோப்பு</string>
-    <string name="itshader_json">.itshader JSON</string>
     <string name="shader_params_count">அளவுருக்கள்: %1$d</string>
-    <string name="shader_source">ஷேடர் ஆதாரம்</string>
     <string name="shader_main_body_info">void main() இன் உடலை மட்டும் எழுதவும். UV ஆயத்தொலைவுகளுக்கு textureCoordinate மற்றும் மூல மாதிரியாக inputImageTexture ஐப் பயன்படுத்தவும்.</string>
     <string name="shader_helper_code">செயல்பாடுகள்</string>
     <string name="shader_helper_code_info">விருப்ப உதவி செயல்பாடுகள், மாறிலிகள் மற்றும் கட்டமைப்புகள் void main()க்கு முன் செருகப்பட்டன. சீருடைகள் பாராக்களிலிருந்து உருவாக்கப்படுகின்றன.</string>
     <string name="shader_no_parameters">ஷேடருக்கு திருத்தக்கூடிய மதிப்புகள் தேவைப்படும்போது சீருடைகளை இங்கே சேர்க்கவும்.</string>
     <string name="reset_shader">ஷேடரை மீட்டமைக்கவும்</string>
     <string name="reset_shader_sub">தற்போதைய ஷேடர் வரைவு அழிக்கப்படும்</string>
-    <string name="invalid_shader">தவறான ஷேடர்</string>
     <string name="shader_error_unsupported_version">ஆதரிக்கப்படாத ஷேடர் பதிப்பு %1$d. ஆதரிக்கப்படும் பதிப்பு: %2$d.</string>
     <string name="shader_error_blank_name">ஷேடர் பெயர் காலியாக இருக்கக்கூடாது.</string>
     <string name="shader_error_blank_source">ஷேடர் ஆதாரம் காலியாக இருக்கக்கூடாது.</string>
@@ -2404,7 +2327,6 @@
     <string name="always_clear_exif">எப்பொழுதும் EXIFஐ அழிக்கவும்</string>
     <string name="always_clear_exif_sub">ஒரு கருவி மெட்டாடேட்டாவை வைத்திருக்கும் போது கூட, பட EXIF தரவை சேமிப்பதில் அகற்றவும்</string>
     <string name="help_tips">உதவி &amp; குறிப்புகள்</string>
-    <string name="tutorials_count">%1$d பயிற்சிகள்</string>
     <string name="open_tool">திறந்த கருவி</string>
     <string name="help_tips_settings_sub">முக்கிய கருவிகள், ஏற்றுமதி விருப்பங்கள், PDF ஓட்டங்கள், வண்ண பயன்பாடுகள் மற்றும் பொதுவான சிக்கல்களுக்கான தீர்வுகள் ஆகியவற்றைக் கற்றுக்கொள்ளுங்கள்</string>
     <string name="help_category_getting_started">தொடங்குதல்</string>
@@ -2876,9 +2798,6 @@
     <string name="help_tip_tool_arrangement_title">கருவிகளை ஏற்பாடு செய்யுங்கள்</string>
     <string name="help_tip_tool_arrangement_subtitle">குழு, ஆர்டர், தேடல் மற்றும் பின் கருவிகள், எனவே பிரதான திரை உங்கள் உண்மையான பணிப்பாய்வுக்கு பொருந்தும்</string>
     <string name="help_tip_tool_arrangement_page_title">பிரதான திரையை வேகமாக்குங்கள்</string>
-    <string name="help_tip_tool_arrangement_description">நீங்கள் எந்தக் கருவிகளை அதிகமாகப் பயன்படுத்துகிறீர்கள் என்பதை அறிந்தவுடன், கருவி ஏற்பாட்டு அமைப்புகளைச் சரிசெய்வது மதிப்பு. குழுவாக்கம் ஆய்வுக்கு உதவுகிறது, தனிப்பயன் வரிசை தசை நினைவகத்திற்கு உதவுகிறது, மேலும் பிடித்தவைகள் முழு பட்டியல் பெரியதாக இருந்தாலும் கூட தினசரி கருவிகளை அணுகக்கூடியதாக இருக்கும்.</string>
-    <string name="help_tip_tool_arrangement_step_1">பயன்பாட்டைக் கற்கும் போது அல்லது பணி வகையின்படி ஒழுங்கமைக்கப்பட்ட கருவிகளை நீங்கள் விரும்பும் போது குழுவான பயன்முறையைப் பயன்படுத்தவும்.</string>
-    <string name="help_tip_tool_arrangement_step_2">நீங்கள் அடிக்கடி பயன்படுத்தும் கருவிகளை நீங்கள் ஏற்கனவே அறிந்திருந்தால் மற்றும் குறைவான ஸ்க்ரோல்களை விரும்பினால் தனிப்பயன் வரிசைக்கு மாறவும்.</string>
     <string name="help_tip_tool_arrangement_step_3">பெயர் மூலம் நீங்கள் நினைவில் வைத்திருக்கும் ஆனால் எல்லா நேரத்திலும் பார்க்க விரும்பாத அரிய கருவிகளுக்கு தேடல் அமைப்புகளையும் விருப்பங்களையும் ஒன்றாகப் பயன்படுத்தவும்.</string>
     <string name="help_tip_large_files_title">பெரிய கோப்புகளை கையாளவும்</string>
     <string name="help_tip_large_files_subtitle">மெதுவான ஏற்றுமதி, நினைவக அழுத்தம் மற்றும் எதிர்பாராத பெரிய வெளியீடு ஆகியவற்றைத் தவிர்க்கவும்</string>
@@ -3217,7 +3136,6 @@
     <string name="help_tip_wallpaper_export_step_3">வால்பேப்பர் காணவில்லை அல்லது அம்சம் கிடைக்கவில்லை என்றால், இது பொதுவாக எடிட்டிங் அமைப்பைக் காட்டிலும் அமைப்பு, அனுமதி அல்லது உருவாக்க-மாறுபாடு வரம்பு.</string>
     <string name="shape_by_interaction_throttle">கார்னர்ஸ் அனிமேஷன் த்ரோட்டில்</string>
     <string name="copy_color_as">வண்ணத்தை நகலெடுக்கவும்</string>
-    <string name="hex_and_name">ஹெக்ஸ் + பெயர்</string>
     <string name="model_modnet">மென்மையான முடி மற்றும் விளிம்பு கையாளுதலுடன் கூடிய வேகமான நபர் கட்அவுட்களுக்கான போர்ட்ரெய்ட் மேட்டிங் மாடல்.</string>
     <string name="model_zero_dcepp">ஜீரோ-டிசிஇ++ வளைவு மதிப்பீட்டைப் பயன்படுத்தி வேகமான குறைந்த-ஒளி மேம்பாடு.</string>
     <string name="model_restormer_deraining">மழைக் கோடுகள் மற்றும் ஈரமான வானிலை கலைப்பொருட்களைக் குறைப்பதற்கான ரெஸ்டார்மர் பட மறுசீரமைப்பு மாதிரி.</string>
@@ -3380,14 +3298,12 @@
     <string name="time">நேரம்</string>
     <string name="shine">பிரகாசிக்கவும்</string>
     <string name="dispersion">சிதறல்</string>
-    <string name="samples">மாதிரிகள்</string>
     <string name="angle_coefficient">கோண குணகம்</string>
     <string name="gradient_coefficient">சாய்வு குணகம்</string>
     <string name="grid_type">கட்டம் வகை</string>
     <string name="distance_power">தூர சக்தி</string>
     <string name="scale_y">அளவு Y</string>
     <string name="fuzziness">தெளிவின்மை</string>
-    <string name="basis_type">அடிப்படை வகை</string>
     <string name="turbulence_factor">கொந்தளிப்பு காரணி</string>
     <string name="scaling">அளவிடுதல்</string>
     <string name="iterations">மறு செய்கைகள்</string>
@@ -3406,9 +3322,6 @@
     <string name="grid_hexagonal">அறுகோணமானது</string>
     <string name="grid_octagonal">எண்கோணமானது</string>
     <string name="grid_triangular">முக்கோணமானது</string>
-    <string name="fbm_ridged">முகடு</string>
-    <string name="fbm_vl_noise">VL சத்தம்</string>
-    <string name="fbm_sc_noise">எஸ்சி சத்தம்</string>
     <string name="recent">சமீபத்திய</string>
     <string name="no_recent_filters">இதுவரை எந்த வடிப்பான்களும் சமீபத்தில் பயன்படுத்தப்படவில்லை</string>
     <string name="search_keywords_texture_generation">டெக்ஸ்ச்சர் ஜெனரேட்டர் பிரஷ்டு மெட்டல் காஸ்டிக்ஸ் செல்லுலார் செக்கர்போர்டு மார்பிள் பிளாஸ்மா க்வில்ட் மர செங்கல் உருமறைப்பு செல் மேகம் விரிசல் துணி பசுமையாக தேன்கூடு பனி எரிமலை நெபுலா காகித துரு மணல் புகை கல் நிலப்பரப்பு நிலப்பரப்பு நீர் சிற்றலை</string>
@@ -3739,7 +3652,6 @@
     <string name="uuid_pattern_description">கோப்புப் பெயரின் தனித்துவத்தை உறுதிப்படுத்த, ஒரு சீரற்ற உலகளாவிய தனித்துவ அடையாளங்காட்டியை (UUID) உருவாக்குகிறது.</string>
     <string name="rename_cannot_undone">கோப்புகளை மறுபெயரிடுவதை செயல்தவிர்க்க முடியாது. தொடர்வதற்கு முன் புதிய பெயர்கள் சரியாக உள்ளதா என்பதை உறுதி செய்து கொள்ளவும்.</string>
     <string name="confirm_rename_title">மறுபெயரை உறுதிப்படுத்தவும்</string>
-    <string name="markup_layers_side_menu_settings">பக்க மெனு அமைப்புகள்</string>
     <string name="markup_layers_side_menu_scale">மெனு அளவு</string>
     <string name="markup_layers_side_menu_alpha">மெனு ஆல்பா</string>
     <string name="auto_white_balance">ஆட்டோ ஒயிட் பேலன்ஸ்</string>
@@ -3999,10 +3911,8 @@
     <string name="duplicate_keep_oldest">பழமையானது</string>
     <string name="duplicate_keep_first_selected">முதலில் தேர்ந்தெடுக்கப்பட்டது</string>
     <string name="keep">வைத்துக்கொள்</string>
-    <string name="texture_category_nature">இயற்கை</string>
     <string name="texture_category_materials">பொருட்கள்</string>
     <string name="texture_category_space">விண்வெளி</string>
-    <string name="texture_category_patterns">வடிவங்கள்</string>
     <string name="texture_category_abstract">அரூபக் கலை</string>
     <string name="texture_category_ornaments">அலங்கார வடிவங்கள்</string>
     <string name="texture_category_botany">தாவரவியல்</string>
@@ -4053,7 +3963,6 @@
     <string name="storage_is_read_only">இந்த சேமிப்பக இருப்பிடம் படிக்க மட்டுமே. வேறொரு இடத்தைத் தேர்ந்தெடுத்து மீண்டும் முயற்சிக்கவும்</string>
     <string name="file_is_too_large">இந்த சேமிப்பக இருப்பிடம் அல்லது செயல்பாட்டிற்கு கோப்பு மிகவும் பெரியதாக உள்ளது</string>
     <string name="file_io_error">கோப்பை படிக்கவோ எழுதவோ முடியவில்லை. சேமிப்பகத்தை மீண்டும் இணைத்து மீண்டும் முயற்சிக்கவும்</string>
-    <string name="results_preview">முடிவுகள் முன்னோட்டம்</string>
     <string name="raw_development">ரா வளர்ச்சி</string>
     <string name="raw_output_color_space">வெளியீடு வண்ண இடம்</string>
     <string name="raw_highlight_recovery">மீட்டெடுப்பை முன்னிலைப்படுத்தவும்</string>
@@ -4610,7 +4519,6 @@
     <string name="model_aesfa_style_transfer">ஒரு அழகியல் அம்சம்-விழிப்புணர்வு பாணி பரிமாற்ற மாதிரி, இது குறிப்புப் படத்திலிருந்து உள்ளூர் தூரிகைகள், இழைமங்கள், டோன்கள் மற்றும் இடஞ்சார்ந்த அம்சங்களைப் பிடிக்கும்.</string>
     <string name="model_vgg19_optimization_style_transfer">குறிப்புப் படத்தின் வண்ணங்கள், கட்டமைப்புகள் மற்றும் தூரிகைகளை மீண்டும் உருவாக்க VGG19 அம்சங்கள் மற்றும் கிராம் மெட்ரிக்குகளைப் பயன்படுத்தும் மேம்படுத்தல் அடிப்படையிலான நரம்பியல் பாணி பரிமாற்ற மாதிரி.</string>
     <string name="built_in_export_profiles">உள்ளமைக்கப்பட்ட சுயவிவரங்கள்</string>
-    <string name="custom_export_profiles">தனிப்பயன் சுயவிவரங்கள்</string>
     <string name="export_profile_web_optimized">இணையம் மேம்படுத்தப்பட்டது</string>
     <string name="export_profile_web_thumbnail">இணைய சிறுபடம்</string>
     <string name="export_profile_instagram_square">Instagram சதுர இடுகை</string>
@@ -4785,7 +4693,6 @@
     <string name="gmic_param_metal">உலோகம்</string>
     <string name="gmic_param_minimum_brightness">குறைந்தபட்ச பிரகாசம்</string>
     <string name="gmic_param_minimum_red_blue_ratio_in_the_fringe">விளிம்பில் குறைந்தபட்ச சிவப்பு: நீல விகிதம்</string>
-    <string name="gmic_param_mixer">கலவை</string>
     <string name="gmic_param_mixer_mode">கலவை முறை</string>
     <string name="gmic_param_morph_radius">மார்ப் ஆரம்</string>
     <string name="gmic_param_noon_for_midnight">நள்ளிரவுக்கு நண்பகல்</string>
@@ -5532,7 +5439,6 @@
     <string name="progressive_scaling">முற்போக்கான அளவிடுதல்</string>
     <string name="procedural_dampening">தணித்தல்</string>
     <string name="random_color_dispersion">சீரற்ற வண்ண பரவல்</string>
-    <string name="lama_model_link">லாமா மாதிரியைப் பதிவிறக்கவும்</string>
     <string name="only_lama_litert_model">.tflite LaMa மாடல்களை மட்டுமே இறக்குமதி செய்ய முடியும்</string>
     <string name="delete_lama_model_sub">லாமா மாதிரியை நீக்கவா? பின்னர் மீண்டும் பதிவிறக்கம் செய்யலாம் அல்லது இறக்குமதி செய்யலாம்</string>
     <string name="crop_preset_summary">ஓரங்கள்: இடது %1$d%%, மேல் %2$d%%, வலது %3$d%%, கீழே %4$d%%</string>
@@ -5582,15 +5488,12 @@
     <string name="help_tip_gallery_search_step_2">நீங்கள் தேட விரும்பும் புகைப்படங்களுக்கான அணுகலை அனுமதிக்கவும். ஆண்ட்ராய்டு 14 மற்றும் அதற்குப் பிறகு, தேர்ந்தெடுக்கப்பட்ட புகைப்படங்களை மட்டுமே அணுக அனுமதிக்க முடியும். மேலும் படங்களைக் கண்டறிய, பயன்பாட்டிற்கு அவற்றுக்கான அணுகலையும் வழங்கவும்.</string>
     <string name="help_tip_gallery_search_step_3">முதல் அமைப்பானது, புகைப்பட உள்ளடக்கங்களை அங்கீகரிப்பதற்காக சுமார் 227 MB கோப்புகளைப் பதிவிறக்குகிறது. அதன் பிறகு, இணையம் இல்லாமல் உங்கள் சாதனத்தில் தயாரிப்பு மற்றும் தேடல் வேலை. உங்கள் புகைப்படங்கள் மற்றும் தேடல் வினவல்கள் சேவையகத்திற்கு அனுப்பப்படவில்லை.</string>
     <string name="help_tip_gallery_search_page_2_title">பெயர் அல்லது விளக்கம் மூலம் தேடவும்</string>
-    <string name="help_tip_gallery_search_page_2_description">கோப்பு பெயர் தேடல் எப்போதும் வேலை செய்யும். செமாண்டிக் புகைப்படத் தேடலை இயக்கினால், அதே துறையில் நீங்கள் எதைக் கண்டறிய விரும்புகிறீர்கள் என்பதையும் விவரிக்கலாம். கோப்பின் பெயர் பொருத்தங்கள் முதலில் தோன்றும், அதைத் தொடர்ந்து உங்கள் விளக்கத்துடன் பொருந்தக்கூடிய படங்கள் தோன்றும். ஒவ்வொரு புகைப்படமும் ஒரு முறை மட்டுமே தோன்றும்.</string>
     <string name="help_tip_gallery_search_page_2_step_1">புகைப்பட உள்ளடக்கங்களைத் தேட, \"சோபாவில் ஒரு பூனை\" அல்லது \"பனியில் ஒரு சிவப்பு கார்\" போன்ற சிறிய, குறிப்பிட்ட விளக்கத்தைப் பயன்படுத்தவும். சொற்பொருள் தேடல் ஆங்கிலம் மற்றும் ரஷ்யன் உட்பட 50 க்கும் மேற்பட்ட மொழிகளை ஆதரிக்கிறது. நீங்கள் எதிர்பார்த்தபடி முடிவுகள் இல்லை என்றால், வேறு வார்த்தைகளை முயற்சிக்கவும்.</string>
     <string name="help_tip_gallery_search_page_2_step_2">கோப்பு பெயர் தேடல் வழக்கைப் புறக்கணித்து, பெயரில் எங்கும் உரையைக் கண்டறியும். IMG இல் தொடங்கும் பெயர்களுக்கு IMG* அல்லது .jpg இல் முடியும் பெயர்களுக்கு *.jpg ஐப் பயன்படுத்தவும். தொடக்கத்திலோ அல்லது முடிவிலோ நட்சத்திரக் குறியீடு கொண்ட வினவல் கோப்புப் பெயர்களை மட்டுமே தேடுகிறது.</string>
     <string name="help_tip_gallery_search_page_2_step_3">தற்போதைய ஆல்பம் மற்றும் தேர்ந்தெடுக்கப்பட்ட வகைக்குள் தேடல் தெரிகிறது. கிடைக்கக்கூடிய அனைத்து புகைப்படங்களையும் தேட, ஆல்பம் வரிசையில் உள்ள அனைத்தையும் தேர்வு செய்யவும். கோப்புகள் பதிவிறக்கம் செய்யும் போது அல்லது புகைப்படங்கள் தயாராகும் போது கூட கோப்பு பெயர் தேடல் வேலை செய்யும். உலாவலுக்குத் திரும்ப, தேடல் புலத்தை அழிக்கவும்.</string>
     <string name="help_tip_gallery_search_page_3_title">சொற்பொருள் தேடலுக்கான புகைப்படங்களைத் தயாரிக்கவும்</string>
     <string name="help_tip_gallery_search_page_3_description">பயன்பாடு புகைப்பட உள்ளடக்கங்களை பகுப்பாய்வு செய்து, உங்கள் சாதனத்தில் சொற்பொருள் தேடல் மற்றும் தானியங்கு வகைகளுக்கான தரவைச் சேமிக்கிறது. ஒரு பெரிய நூலகம் தயார் செய்ய நேரம் எடுக்கலாம். புகைப்படங்கள் தயாராகும் போது உள்ளடக்கத்தின் அடிப்படையில் தேடுதல் கிடைக்கும்; கோப்பு பெயர் தேடல் முழுவதும் வேலை செய்கிறது. ஆப்ஸ் துவக்கங்களுக்கு இடையே சேமிக்கப்பட்ட தரவு சேமிக்கப்படும்.</string>
-    <string name="help_tip_gallery_search_page_3_step_1">தயாரிப்பு முன்னேற்றம் மற்றும் தயாரிக்கப்பட்ட புகைப்படங்களின் எண்ணிக்கையைப் பார்க்க தேடல் அமைப்புகளைத் திறக்கவும். பதிவிறக்கும் போது, ஒரு முன்னேற்றம் காட்டி சுவிட்சை மாற்றுகிறது; ரத்து செய்ய அதைத் தட்டவும். புகைப்படங்கள் மற்றும் முடிக்கப்பட்ட பதிவிறக்கங்கள் சேமிக்கப்படும். அமைவைத் தொடர, செமாண்டிக் புகைப்படத் தேடலை மீண்டும் இயக்கவும்.</string>
     <string name="help_tip_gallery_search_page_3_step_2">செமாண்டிக் புகைப்படத் தேடல் இயக்கத்தில் இருக்கும்போது, புதிய மற்றும் மாற்றப்பட்ட புகைப்படங்கள் பின்னணியில் தானாகத் தயாராகும். மாறாத படங்கள் சேமிக்கப்பட்ட தேடல் தரவைப் பயன்படுத்துகின்றன. ஒவ்வொரு முறையும் கைமுறையாக தயாரிப்பைத் தொடங்க வேண்டிய அவசியமில்லை.</string>
-    <string name="help_tip_gallery_search_page_3_step_3">பேட்டரி அல்லது சேமிப்பகம் குறைவாக இருக்கும்போது ஆண்ட்ராய்டு தயாரிப்பை தாமதப்படுத்தலாம். பிழை தோன்றினால், புகைப்பட அணுகல் மற்றும் இலவச இடத்தை சரிபார்க்கவும். கோப்புகளைப் பதிவிறக்கும் போது இணைய இணைப்பும் தேவை. பின்னர் மீண்டும் முயற்சி என்பதைத் தட்டவும்; ஏற்கனவே தயாரிக்கப்பட்ட புகைப்படங்களுக்கான தரவு சேமிக்கப்படுகிறது.</string>
     <string name="help_tip_gallery_search_page_4_title">தானியங்கு வகைகளை உலாவுக</string>
     <string name="help_tip_gallery_search_page_4_description">சொற்பொருள் படத் தேடல் குழுக்கள், அவற்றின் உள்ளடக்கத்தின் மூலம் புகைப்படங்களை 16 உள்ளமைக்கப்பட்ட வகைகளாகத் தயாரித்தன: மக்கள், விலங்குகள், இயற்கை, உணவு, ஆவணங்கள், திரைக்காட்சிகள், வாகனங்கள், பயணம், கட்டிடக்கலை, கலை, விளையாட்டு, நிகழ்வுகள், இரவு, கடற்கரை, மலைகள் மற்றும் சூரிய அஸ்தமனம். வகைகள் தவறு செய்யலாம் அல்லது சில புகைப்படங்களைத் தவறவிடலாம்.</string>
     <string name="help_tip_gallery_search_page_4_step_1">வகைகள் ஆல்பங்களின் கீழே, மூளை ஐகானுக்கு அருகில் தோன்றும், மேலும் தேடும் போது தெரியும். தற்போதைய ஆல்பத்தில் பொருத்தங்கள் இருக்கும்போது அல்லது தேர்ந்தெடுக்கப்பட்டால் உள்ளமைக்கப்பட்ட வகைகள் காட்டப்படும். உங்கள் சொந்த வகைகள் பொருத்தங்கள் இல்லாமல் கூட தெரியும். உங்கள் தேடல் வினவலைப் பொருட்படுத்தாமல், வகை மற்றும் தற்போதைய ஆல்பத்தில் உள்ள புகைப்படங்களை எண்ணிக்கை காட்டுகிறது.</string>
@@ -5688,9 +5591,7 @@
     <string name="gallery_search_download_hint">புகைப்பட உள்ளடக்கங்களைத் தேட, ஒரு முறை பதிவிறக்கம் சுமார் 227 எம்பி தேவை.</string>
     <string name="gallery_search_description">அவற்றில் உள்ளவற்றின் மூலம் புகைப்படங்களைக் கண்டறிந்து, தானியங்கு வகைகளை உலாவவும். கோப்பு பெயர் தேடல் எப்போதும் வேலை செய்யும்.</string>
     <string name="gallery_search_hint">கோப்பு பெயர் அல்லது விளக்கம்</string>
-    <string name="gallery_search_downloading">புகைப்பட பகுப்பாய்விற்கான கோப்புகளைப் பதிவிறக்குகிறது…</string>
     <string name="gallery_search_indexing">புகைப்படங்களைத் தயாரிக்கிறது: %1$d / %2$d</string>
-    <string name="gallery_search_indexed">தயாரிக்கப்பட்ட புகைப்படங்கள்: %1$d</string>
     <string name="gallery_search_searching">பட உள்ளடக்கங்களைத் தேடுகிறது…</string>
     <string name="gallery_search_clear">தேடல் தரவை நீக்கு</string>
     <string name="gallery_search_clear_description">செமாண்டிக் புகைப்படத் தேடலை முடக்கி, பதிவிறக்கிய கோப்புகள் மற்றும் சேமித்த தேடல் தரவை நீக்கவா? உங்கள் புகைப்படங்கள், வகைகள் மற்றும் த்ரெஷோல்ட் அமைப்புகள் வைக்கப்படும். கோப்பு பெயர் தேடல் இன்னும் வேலை செய்யும்.</string>
@@ -5725,7 +5626,6 @@
     <string name="gallery_people_threshold_description">ஒரு குழுவில் வெவ்வேறு நபர்கள் இருந்தால் இந்த மதிப்பை அதிகரிக்கவும். ஒருவர் பல குழுக்களாகப் பிரிந்திருந்தால் அதைக் குறைக்கவும். நீங்கள் சேமிக்கும் போது மாற்றங்கள் பொருந்தும்.</string>
     <string name="gallery_people_cover">குழுவில் முகங்கள்</string>
     <string name="gallery_people_cover_description">அட்டையைத் தேர்வுசெய்ய ஒரு முகத்தைத் தட்டவும். வேறொருவருக்குச் சொந்தமான முகங்களை விலக்கு; புகைப்படங்கள் வைக்கப்பட்டுள்ளன.</string>
-    <string name="gallery_people_exclude">குழுவிலிருந்து விலக்கு</string>
     <string name="gallery_people_merge">ஒன்றிணைக்கவும்</string>
     <string name="gallery_people_hide">குழுவை மறை</string>
     <string name="gallery_people_hide_description">இந்த குழுவை பிரதான பட்டியலில் இருந்து மறைக்கவும். புகைப்படங்கள் வைக்கப்பட்டுள்ளன.</string>
@@ -6134,7 +6034,6 @@
     <string name="assistant_model_not_installed">மாதிரி நிறுவப்படவில்லை</string>
     <string name="assistant_stop">நிறுத்து</string>
     <string name="assistant_regenerate">மீண்டும் உருவாக்கு</string>
-    <string name="assistant_cancelled">ரத்து செய்யப்பட்டது</string>
     <string name="assistant_send">அனுப்பு</string>
     <string name="assistant_model_unavailable">இந்தச் சாதனத்தில் மாடல் இல்லை</string>
     <string name="assistant_generation_error">பதிலை உருவாக்க முடியவில்லை</string>
@@ -8144,10 +8043,6 @@
     <string name="assistant_gallery_no_search">படத்தைக் குறைக்கும் முன் அல்லது கூடுதல் முடிவுகளைக் கேட்பதற்கு முன் ஒரு புகைப்படத் தேடலைத் தொடங்கவும்.</string>
     <string name="assistant_gallery_parse_error">எந்த புகைப்படங்களைக் கண்டறிய வேண்டும் என்பதைத் தெளிவுபடுத்தவும்: உள்ளடக்கம், நபர்களின் பெயர், தேதிகள், ஆல்பம் அல்லது கோப்புப் பெயரை விவரிக்கவும். ImageToolbox கருவிகள் மற்றும் அமைப்புகளிலும் என்னால் உதவ முடியும்.</string>
     <string name="assistant_gallery_open">கேலரியைத் திறக்கவும்</string>
-    <string name="assistant_gallery_invalid_date">தேதி அல்லது வரம்பை தெளிவுபடுத்தவும், உதாரணமாக \"ஜூலை 2026\" அல்லது \"2026-07-01 முதல் 2026-07-31 வரை\". தேதிகள் உள்ளனவா என்பதைச் சரிபார்க்கவும், அது தொடங்கிய பிறகு வரம்பு முடிவடைகிறது.</string>
-    <string name="assistant_gallery_missing_literal">வடிகட்டி பெயருக்குப் பிறகு ஆல்பம் அல்லது கோப்பு பெயரைக் குறிப்பிடவும். மேற்கோள்களில் இடைவெளிகளைக் கொண்ட பெயர்களை வைக்கவும்.</string>
-    <string name="assistant_gallery_unsupported_condition">இந்தத் தேடல் புலப்படும் உள்ளடக்கம், பெயரிடப்பட்ட நபர்கள், தேதிகள், ஒரு ஆல்பம் மற்றும் கோப்புப் பெயரை ஆதரிக்கிறது. விதிவிலக்குகள், சரியான உரை அல்லது GPS பொருத்தம், பல கோப்பு வடிவங்கள் மற்றும் கோரப்பட்ட முடிவு எண்ணிக்கை இன்னும் ஆதரிக்கப்படவில்லை. இந்த நிபந்தனைகளை சரிசெய்யவும்.</string>
-    <string name="assistant_gallery_ambiguous_name">பெயரிடப்பட்ட பலர் இந்த வார்த்தையுடன் பொருந்துகிறார்கள். கேலரியில் காட்டப்பட்டுள்ள முழுப் பெயரைப் பயன்படுத்தவும்.</string>
     <string name="assistant_gallery_closest">சரியான பொருத்தங்கள் இல்லை. மிக அருகில் இருக்கும் புகைப்படங்கள் இங்கே உள்ளன; உங்கள் நபர்கள், தேதி, ஆல்பம் மற்றும் கோப்புப்பெயர் வடிப்பான்கள் இன்னும் பயன்படுத்தப்படுகின்றன.</string>
     <string name="short_side">குறுகிய பக்கம்</string>
     <string name="long_side">நீண்ட பக்கம்</string>
@@ -9926,7 +9821,6 @@
     <string name="texture_quarter_turns">காலாண்டு திருப்பங்கள்</string>
     <string name="replace_exif">EXIF ஐ மாற்றவும்</string>
     <string name="exif_camera_profile">கேமரா சுயவிவரம்</string>
-    <string name="exif_profile_smartphone">ஸ்மார்ட்போன்</string>
     <string name="exif_profile_dslr">டி.எஸ்.எல்.ஆர்</string>
     <string name="exif_profile_mirrorless">கண்ணாடியற்றது</string>
     <string name="exif_profile_compact">சிறிய கேமரா</string>
@@ -10051,7 +9945,6 @@
     <string name="copy_palette_hex_sub">எல்லா வண்ணங்களையும் கிளிப்போர்டுக்கு நகலெடுக்கவும், ஒரு வரிக்கு ஒரு ஹெக்ஸ் குறியீடு</string>
     <string name="select_text">உரையைத் தேர்ந்தெடுக்கவும்</string>
     <string name="select_text_sub">படத்திலிருந்து நேரடியாக உரையை நகலெடுக்கவும்</string>
-    <string name="markup_reset_text_box">உரை பெட்டியின் அளவை மீட்டமைக்கவும்</string>
     <string name="default_paint_alpha">இயல்புநிலை பெயிண்ட் ஆல்பா</string>
     <string name="text_spacing">உரை இடைவெளி</string>
     <string name="line_spacing">வரி இடைவெளி</string>
@@ -10720,8 +10613,6 @@
     <string name="video_filter_field">தக்கவைக்க வேண்டிய புலம்</string>
     <string name="video_filter_top_field">மேல்</string>
     <string name="video_filter_bottom_field">கீழ்</string>
-    <string name="video_filter_focus">தெளிவான பகுதி</string>
-    <string name="video_filter_fps">வினாடிக்கு பிரேம்கள்</string>
     <string name="video_filter_selection">தேர்ந்தெடுத்த நேர இடைவெளியில் பயன்படுத்தவும்</string>
     <string name="video_filter_edit_interval">காலவரிசையில் கைப்பிடிகளை இழுக்கவும்</string>
     <string name="video_filter_teal_orange">டீல் மற்றும் ஆரஞ்சு</string>
@@ -10742,7 +10633,6 @@
     <string name="video_filter_help_motion_difference">அருகிலுள்ள பிரேம்களுக்கு இடையில் மாற்றங்களைக் காட்டுகிறது. நிலையான பகுதிகள் கருப்பு நிறமாக மாறும்.</string>
     <string name="video_filter_help_strobe">வீடியோ அல்லது ஆடியோவின் கால அளவை மாற்றாமல் தேர்ந்தெடுக்கப்பட்ட விகிதத்தில் ஃப்ரேம்களை வைத்திருக்கிறது.</string>
     <string name="video_filter_help_scanlines">CRT திரை போன்ற நகரும் கிடைமட்டக் கோடுகளைச் சேர்க்கிறது. இடைவெளி மற்றும் தீவிரத்தை சரிசெய்யவும்.</string>
-    <string name="video_filter_help_cube_lut">.cube கோப்பை அல்லது நிறுவப்பட்ட LUTஐத் தேர்ந்தெடுக்கவும். வீடியோவில் புதிய வண்ணத் தரப்படுத்தல் எவ்வளவு கலக்கப்பட்டுள்ளது என்பதை வலிமை கட்டுப்படுத்துகிறது.</string>
     <string name="video_silence_none">இந்த அமைப்புகளில் ஒலியற்ற பகுதிகள் எதுவும் கிடைக்கவில்லை</string>
     <string name="video_silence_all">டிராக் முழுவதும் ஒலியளவு வரம்புக்குக் கீழே உள்ளது. சிறிதாவது ஒலியைத் தக்கவைக்க வரம்பைக் குறைக்கவும்.</string>
     <string name="video_silence_result">நீக்கப்படும் ஒலியற்ற நேரம்: %1$s\nவெட்டிய பின் வீடியோ நீளம்: %2$s</string>

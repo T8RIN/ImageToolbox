@@ -60,7 +60,7 @@
             android:fillColor="#263650" />
         <path
             android:pathData="M27.67 78.55c-.34-.36-.66-.73-.99-1.1l54.64 0c-.33 .37-.65 .74-.99 1.1l-52.66 0ZM33.43 83.55c-.51-.35-1-.72-1.49-1.1l44.12 0c-.49 .38-.98 .75-1.49 1.1l-41.14 0ZM43.85 88.55c-1.08-.32-2.14-.69-3.18-1.1l26.66 0c-1.04 .41-2.1 .78-3.18 1.1l-20.3 0Z"
-            android:fillColor="@color/it_stained_glass_gradient_2" />
+            android:fillColor="@color/it_antique_gold_gradient" />
         <group
             android:scaleX="0.8"
             android:scaleY="0.8"

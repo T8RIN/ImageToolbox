@@ -30,12 +30,10 @@
     <string name="smth_went_wrong">حدث خطأ ما: %1$s</string>
     <string name="size">الحجم %1$s</string>
     <string name="loading">تحميل…</string>
-    <string name="image_too_large_preview">الصورة أكبر من تُعايَن، ولكن ستُحفَظ بأي حال.</string>
     <string name="pick_image">اختر صورة للبدء</string>
     <string name="width">العرض %1$s</string>
     <string name="height">الارتفاع %1$s</string>
     <string name="quality">الجودة</string>
-    <string name="extension">الصيغة</string>
     <string name="resize_type">نوع إعادة التحجيم</string>
     <string name="explicit">واضح</string>
     <string name="flexible">مرن</string>
@@ -51,7 +49,6 @@
     <string name="something_went_wrong">حدث خطأ ما</string>
     <string name="restart_app">أعد تشغيل التطبيق</string>
     <string name="copied">نُسخ إلى الحافظة</string>
-    <string name="exception">إستثناء</string>
     <string name="edit_exif">حرِّر البيانات الوصفية</string>
     <string name="ok">حسنًا</string>
     <string name="no_exif">لم يُعثر على بيانات وصفية</string>
@@ -150,11 +147,8 @@
     <string name="image_preview">معاينة الصورة</string>
     <string name="image_source">مصدر الصورة</string>
     <string name="file_explorer_picker_sub">استخدم نية GetContent لاختيار صورة. تعمل في كل مكان، لكن من المعروف أن بها مشاكل في استقبال الصور المختارة على بعض الأجهزة. هذا ليس خطئي.</string>
-    <string name="options_arrangement">ترتيب الخيارات</string>
     <string name="order">رتب</string>
     <string name="emojis_count">عدد الرموز التعبيرية</string>
-    <string name="sequence_num">تسلسل</string>
-    <string name="original_filename">originalFilename</string>
     <string name="add_original_filename">أضف اسم الملف الأصلي</string>
     <string name="add_original_filename_sub">إذا فُعّل، يضيف اسم الملف الأصلي في اسم صورة المخرجات</string>
     <string name="image_preview_sub">معاينة أي نوع من الصور: GIF و SVG وما إلى ذلك</string>
@@ -165,7 +159,6 @@
     <string name="gallery_picker_sub">منتقي صور المعرض البسيط، لن تعمل إلا إذا كان لديك تطبيق يوفر خاصية إنتقاء الوسائط</string>
     <string name="edit">حرِّر</string>
     <string name="order_sub">يحدد ترتيب الأدوات على الشاشة الرئيسية</string>
-    <string name="filename_not_work_with_photopicker">إضافة اسم الملف الأصلي لا تعمل إذا تم تحديد مصدر صورة منتقي الصور</string>
     <string name="brightness">سطوع</string>
     <string name="contrast">مقابلة</string>
     <string name="hue">مسحة</string>
@@ -235,7 +228,6 @@
     <string name="sphere_refraction">انكسار الكرة</string>
     <string name="refractive_index">معامل الانكسار</string>
     <string name="glass_sphere_refraction">انكسار الكرة الزجاجية</string>
-    <string name="color_matrix">مصفوفة الألوان</string>
     <string name="opacity">التعتيم</string>
     <string name="limits_resize">تغيير الحجم بحدود الصورة</string>
     <string name="limits_resize_sub">غيّر حجم الصور المحدّدة لتتبع حدود العرض والارتفاع المحددة مع حفظ نسبة العرض إلى الارتفاع</string>
@@ -243,7 +235,6 @@
     <string name="smooth_toon">السلس تون</string>
     <string name="toon">تون</string>
     <string name="posterize">تتالي</string>
-    <string name="content_scale">مقياس المحتوى</string>
     <string name="convolution3x3">التفاف 3x3</string>
     <string name="rgb_filter">تصفية RGB</string>
     <string name="color_balance">توازن الالوان</string>
@@ -288,12 +279,10 @@
     <string name="features_sub">تشفير الملفات على أساس كلمة المرور. يمكن تخزين الملفات التي تمت متابعتها في دليل Crypto أو مشاركتها. يمكن أيضًا فتح الملفات التي تم فك تشفيرها مباشرة.</string>
     <string name="file_size">حجم الملف</string>
     <string name="file_size_sub">الحد الأقصى لحجم الملف مقيد بنظام التشغيل أندرويد والذاكرة المتاحة، والتي تعتمد بشكل واضح على جهازك. \nيُرجى ملاحظة: الذاكرة ليست تخزين.</string>
-    <string name="group_options_by_type_sub">خيارات المجموعات على الشاشة الرئيسية من نوعها بدلاً من ترتيب القائمة المخصص</string>
     <string name="create">أنشئ</string>
     <string name="image_size_warning">محاولة حفظ الصورة بالعرض والارتفاع المحددين قد تتسبب في حدوث خطأ في الذاكرة. قم بذلك على مسؤوليتك الخاصة.</string>
     <string name="tools">أدوات</string>
     <string name="screenshot">لقطة شاشة</string>
-    <string name="group_options_by_type">خيارات المجموعة حسب النوع</string>
     <string name="cache_size">حجم ذاكرة التخزين المؤقت</string>
     <string name="found_s">عُثر %1$s</string>
     <string name="auto_cache_clearing">مسح ذاكرة التخزين المؤقت التلقائي</string>
@@ -372,7 +361,6 @@
     <string name="free">حر</string>
     <string name="images_overwritten">كُتب فوق الصور في الوجهة الأصلية</string>
     <string name="activities">أنشطة</string>
-    <string name="draw_arrows_sub">إذا فُعِّل مسار الرسم فسيتم تمثيله كسهم يشير</string>
     <string name="crop_description">سيتم اقتصاص الصور من المنتصف حسب الحجم الذي تم إدخاله. سيتم توسيع اللوحة القماشية بلون الخلفية المحدد إذا كانت الصورة أصغر من الأبعاد المدخلة.</string>
     <string name="donation">تبرع</string>
     <string name="horizontal">أفقي</string>
@@ -450,7 +438,6 @@
     <string name="hermite_sub">تقنية الاستيفاء الرياضي التي تستخدم القيم والمشتقات عند نقاط نهاية مقطع المنحنى لتوليد منحنى سلس ومستمر</string>
     <string name="lanczos_sub">طريقة إعادة التشكيل التي تحافظ على الاستيفاء عالي الجودة من خلال تطبيق دالة المزامنة الموزونة على قيم البكسل</string>
     <string name="mitchell_sub">طريقة إعادة التشكيل التي تستخدم تصفية التفاف مع معلمات قابلة للتضبيط لتحقيق التوازن بين الحدة والصقل في الصورة ذات الحجم الكبير</string>
-    <string name="spline_sub">يستخدم الدوال متعددة الحدود المحددة لاستكمال وتقريب المنحنى أو السطح بسلاسة، وتمثيل الشكل المرن والمستمر</string>
     <string name="only_clip_sub">لن يتم إجراء الحفظ في وحدة التخزين، وستتم محاولة وضع الصورة في الحافظة فقط</string>
     <string name="no_data">لا يوجد بيانات</string>
     <string name="use_pixel_switch_sub">يستخدم مفتاحًا يشبه Google Pixel</string>
@@ -491,7 +478,6 @@
     <string name="use_size_of_first_frame_sub">استبدل الحجم المحدد بأبعاد الإطار الأول</string>
     <string name="repeat_count">تكرار العد</string>
     <string name="frame_delay">تأخير الإطار</string>
-    <string name="millis">ملي</string>
     <string name="fps">إطارا في الثانية</string>
     <string name="confetti">قصاصات ورق ملون</string>
     <string name="confetti_sub">سيتم عرض قصاصات الورق عند الحفظ والمشاركة والإجراءات الأساسية الأخرى</string>
@@ -506,7 +492,6 @@
     <string name="left_to_right_dithering">التردد من اليسار إلى اليمين</string>
     <string name="random_dithering">ثبات عشوائي</string>
     <string name="simple_threshold_dithering">ثبات العتبة البسيطة</string>
-    <string name="b_spline_sub">يستخدم وظائف متعددة الحدود ثنائية التكعيبية لاستكمال وتقريب المنحنى أو السطح بسلاسة، وتمثيل الشكل المرن والمستمر</string>
     <string name="native_stack_blur">طمس المكدس الأصلي</string>
     <string name="anaglyph">النقش</string>
     <string name="noise">ضوضاء</string>
@@ -668,7 +653,6 @@
     <string name="nearest">الأقرب</string>
     <string name="basic">أساسي</string>
     <string name="default_value">القيمة الافتراضية</string>
-    <string name="value_in_range">القيمة في النطاق %1$s - %2$s</string>
     <string name="sigma">سيجما</string>
     <string name="spatial_sigma">سيجما المكانية</string>
     <string name="median_blur">طمس متوسط</string>
@@ -687,7 +671,6 @@
     <string name="camera_sub">يستخدم الكاميرا لالتقاط الصورة، لاحظ أنه من الممكن الحصول على صورة واحدة فقط من مصدر الصورة هذا</string>
     <string name="pick_at_least_two_images">اختر صورتين على الأقل</string>
     <string name="output_image_scale">مقياس صورة الإخراج</string>
-    <string name="image_orientation">اتجاه الصورة</string>
     <string name="scale_small_images_to_large">تحجيم الصور الصغيرة إلى كبيرة</string>
     <string name="images_order">ترتيب الصور</string>
     <string name="grain">قمح</string>
@@ -715,8 +698,6 @@
     <string name="lock_draw_orientation">قفل اتجاه الرسم</string>
     <string name="effort_sub">القيمة %1$s تعني ضغطًا سريعًا، مما يؤدي إلى حجم ملف كبير نسبيًا. %2$s يعني ضغطًا أبطأ، مما يؤدي إلى ملف أصغر.</string>
     <string name="bokeh">خوخه</string>
-    <string name="use_lasso">استخدم لاسو</string>
-    <string name="use_lasso_sub">يستخدم Lasso كما هو الحال في وضع الرسم لإجراء المسح</string>
     <string name="original_image_preview_alpha">معاينة الصورة الأصلية ألفا</string>
     <string name="mask_filter">تصفية القناع</string>
     <string name="mask_filter_sub">طبّق سلاسل التصفية على المناطق المقنعة المعطاة، حيث يمكن لكل منطقة قناع تحديد مجموعة التصفيات الخاصة بها.</string>
@@ -737,7 +718,6 @@
     <string name="erase_background">محو الخلفية</string>
     <string name="blur_radius">طمس نصف قطرها</string>
     <string name="create_issue">أنشئ علة</string>
-    <string name="something_went_wrong_emphasis">عفوًا… حدث خطأ ما. يمكنك الكتابة إليَّ باستخدام الخيارات أدناه وسأحاول إيجاد حل</string>
     <string name="resize_and_convert">تغيير الحجم والتحويل</string>
     <string name="resize_and_convert_sub">غيّر حجم الصور المعينة أو تحويلها إلى تنسيقات أخرى. يمكن أيضًا تحرير بيانات EXIF التعريفية هنا في حالة اختيار صورة واحدة.</string>
     <string name="max_colors_count">الحد الأقصى لعدد الألوان</string>
@@ -756,26 +736,22 @@
     <string name="best">أفضل</string>
     <string name="download_description">للحصول على أداء سليم لـ Tesseract OCR، يجب تنزيل بيانات التدريب الإضافية (%1$s) على جهازك. \nأتريد تنزيل %2$s بيانات؟</string>
     <string name="download">نزّل</string>
-    <string name="no_connection">لا يوجد اتصال، تحقق منه وحاول مرة أخرى لتنزيل نماذج القطارات</string>
     <string name="downloaded_languages">اللغات المُنزلة</string>
     <string name="available_languages">اللغات المتوفرة</string>
     <string name="segmentation_mode">وضع التجزئة</string>
     <string name="restore_background_sub">ستقوم الفرشاة باستعادة الخلفية بدلاً من مسحها</string>
     <string name="horizontal_grid">الشبكة الأفقية</string>
     <string name="vertical_grid">الشبكة العمودية</string>
-    <string name="use_pixel_switch">استخدم مفتاح البكسل</string>
     <string name="toggle_tap">تبديل اضغط</string>
     <string name="transparency">الشفافية</string>
     <string name="magnifier">المكبر</string>
     <string name="favorite">مفضل</string>
     <string name="no_favorite_filters">لم تتم إضافة أي تصفيات مفضلة حتى الآن</string>
-    <string name="b_spline">ب سبلين</string>
     <string name="tilt_shift">التحول الميل</string>
     <string name="regular">عادي</string>
     <string name="blur_edges">طمس الحواف</string>
     <string name="pixelation">البكسل</string>
     <string name="inverse_fill_type">نوع التعبئة العكسية</string>
-    <string name="draw_arrows">ارسم السهام</string>
     <string name="brush_softness">نعومة الفرشاة</string>
     <string name="masks">أقنعة</string>
     <string name="mask_indexed">قناع %d</string>
@@ -810,10 +786,8 @@
     <string name="apng_type_to_apng">الصور إلى APNG</string>
     <string name="select_apng_image_to_start">اختر صورة APNG للبدء</string>
     <string name="motion_blur">ضبابية الحركة</string>
-    <string name="zip_sub">أنشئ ملف مضغوط من ملفات أو صور معينة</string>
     <string name="apng_tools_sub">تحويل الصور إلى صورة APNG أو استخراج الإطارات من صورة APNG معينة</string>
     <string name="apng_type_to_apng_sub">تحويل مجموعة من الصور إلى ملف APNG</string>
-    <string name="zip">مضغوط</string>
     <string name="drag_handle_width">عرض مقبض السحب</string>
     <string name="confetti_type">نوع قصاصات الورق</string>
     <string name="festive">احتفالي</string>
@@ -834,8 +808,6 @@
     <string name="auto_paste_sub">يسمح للتطبيق بلصق بيانات الحافظة تلقائيًا، بحيث تظهر على الشاشة الرئيسية وستتمكن من معالجتها</string>
     <string name="harmonization_color">وحدة تنسيق</string>
     <string name="harmonization_level">مستوى المواءمة</string>
-    <string name="lanczos_bessel">لانكزوس بيسل</string>
-    <string name="lanczos_bessel_sub">طريقة إعادة التشكيل التي تحافظ على الاستيفاء عالي الجودة من خلال تطبيق دالة Bessel (jinc) على قيم البكسل</string>
     <string name="gif_type_to_jxl">GIF إلى JXL</string>
     <string name="gif_type_to_jxl_sub">تحويل صور GIF إلى صور متحركة JXL</string>
     <string name="apng_type_to_jxl">APNG الى JXL</string>
@@ -854,8 +826,6 @@
     <string name="generate_previews_sub">يفعّل إنشاء المعاينة، وقد يساعد هذا في تجنب الأعطال على بعض الأجهزة، كما يؤدي هذا أيضًا إلى تعطيل بعض وظائف التحرير ضمن خيار تحرير واحد</string>
     <string name="speed_sub">يتحكم في سرعة فك تشفير الصورة الناتجة، وهذا من شأنه أن يساعد في فتح الصورة الناتجة بشكل أسرع، قيمة %1$s تعني أبطأ عملية فك تشفير، بينما %2$s - الأسرع، قد يؤدي هذا الإعداد إلى زيادة حجم الصورة الناتجة</string>
     <string name="sorting">الفرز</string>
-    <string name="sort_by_date">رتب حسب التاريخ</string>
-    <string name="sort_by_date_reversed">رتب حسب التاريخ(معكوس)</string>
     <string name="sort_by_name">فرز حسب الاسم</string>
     <string name="sort_by_name_reversed">فرز حسب الاسم (معكوس)</string>
     <string name="channels_configuration">إعداد القنوات</string>
@@ -905,8 +875,6 @@
     <string name="legacy">قياسي</string>
     <string name="lstm_network">شبكة LSTM</string>
     <string name="legacy_and_lstm">قياسي &amp; LSTM</string>
-    <string name="convert">تحويل</string>
-    <string name="convert_sub">تحويل دفعات الصور إلى تنسيق معين</string>
     <string name="add_new_folder">أضف مجلد جديد</string>
     <string name="tag_compression">الضغط</string>
     <string name="tag_photometric_interpretation">التفسير الضوئي</string>
@@ -1074,7 +1042,6 @@
     <string name="draw_regular_star">ارسم نجمة عادية</string>
     <string name="draw_regular_star_sub">ارسم النجمة التي ستكون منتظمة بدلاً من الشكل الحر</string>
     <string name="antialias">الحواف</string>
-    <string name="antialias_sub">يفعّل الحواف لمنع الحواف الحادة</string>
     <string name="open_edit_instead_of_preview">افتح تحرير بدلاً من المعاينة</string>
     <string name="open_edit_instead_of_preview_sub">عند تحديد صورة لفتحها (معاينة) في ImageToolbox، سيتم فتح ورقة تحديد التحرير بدلاً من المعاينة</string>
     <string name="document_scanner">ماسح ضوئي للمستندات</string>
@@ -1089,7 +1056,6 @@
     <string name="enter_percentage">أدخل النسبة المئوية</string>
     <string name="allow_enter_by_text_field">السماح بالدخول عن طريق حقل النص</string>
     <string name="allow_enter_by_text_field_sub">يفعّل حقل النص خلف تحديد الإعدادات المسبقة، لإدخالها بسرعة</string>
-    <string name="scale_color_space">مقياس مساحة اللون</string>
     <string name="linear">خطي</string>
     <string name="equalize_histogram_pixelation">معادلة بكسل الرسم البياني</string>
     <string name="grid_size_x">حجم الشبكة X</string>
@@ -1107,7 +1073,6 @@
     <string name="no_template_filters">لم تتم إضافة تصفيات القالب</string>
     <string name="create_new">أنشئ جديد</string>
     <string name="scanned_qr_code_isnt_filter_template">رمز QR الممسوح ضوئيًا ليس قالب تصفية صالحًا</string>
-    <string name="scan_qr_code">امسح رمز QR</string>
     <string name="opened_file_have_no_filter_template">الملف المحدد لا يحتوي على بيانات قالب التصفية</string>
     <string name="create_template">أنشئ قالب</string>
     <string name="template_name">اسم القالب</string>
@@ -1122,7 +1087,6 @@
     <string name="added_filter_template">أُضيف قالب تصفية بالاسم \"%1$s\" (%2$s)</string>
     <string name="filter_preview">معاينة التصفية</string>
     <string name="qr_code">QR والرمز الشريطي</string>
-    <string name="qr_code_sub">امسح رمز QR ضوئيًا واحصل على محتواه أو الصق سلسلتك لتوليد واحدة جديدة</string>
     <string name="code_content">محتوى الكود</string>
     <string name="scan_qr_code_to_replace_content">امسح أي رمز شريطي لاستبدال المحتوى الموجود في الحقل، أو اكتب شيئًا لتوليد رمز شريطي جديد بالنوع المحدد</string>
     <string name="qr_description">وصف QR</string>
@@ -1257,7 +1221,6 @@
     <string name="fit_to_bounds">صالح للحدود</string>
     <string name="fit_to_bounds_sub">ادمج وضع تغيير حجم الاقتصاص مع هذه المعلمة لتحقيق السلوك المطلوب (اقتصاص/ملاءمة نسبة العرض إلى الارتفاع)</string>
     <string name="languages_imported">استوردت اللغات بنجاح</string>
-    <string name="backup_ocr_models">النسخ الاحتياطي لنماذج التعرف الضوئي على الحروف</string>
     <string name="import_word">استورد</string>
     <string name="export">صدِّر</string>
     <string name="position">موضع</string>
@@ -1277,7 +1240,6 @@
     <string name="hdr">تقرير التنمية البشرية</string>
     <string name="gotham">جوثام</string>
     <string name="simple_sketch">رسم بسيط</string>
-    <string name="soft_glow">توهج ناعم</string>
     <string name="color_poster">ملصق ملون</string>
     <string name="tri_tone">ثلاثي النغمة</string>
     <string name="third_color">اللون الثالث</string>
@@ -1384,7 +1346,6 @@
     <string name="noise_generation_sub">ولّد أصوات مختلفة مثل بيرلين أو أنواع أخرى</string>
     <string name="frequency">تكرار</string>
     <string name="noise_type">نوع الضوضاء</string>
-    <string name="rotation_type">نوع التناوب</string>
     <string name="fractal_type">نوع كسورية</string>
     <string name="octaves">أوكتافات</string>
     <string name="lacunarity">نقص</string>
@@ -1468,8 +1429,6 @@
     <string name="grant_camera_permission_to_capture_image">منح إذن الكاميرا في الإعدادات لالتقاط الصورة</string>
     <string name="layout">تَخطِيط</string>
     <string name="main_screen_title">عنوان الشاشة الرئيسية</string>
-    <string name="constant_rate_factor">عامل المعدل الثابت (CRF)</string>
-    <string name="crf_sub">القيمة %1$s تعني ضغطًا بطيئًا، مما يؤدي إلى حجم ملف صغير نسبيًا. %2$s يعني ضغطًا أسرع، مما يؤدي إلى ملف كبير.</string>
     <string name="lut_library">مكتبة لوط</string>
     <string name="lut_library_sub">نزّل مجموعة LUTs، والتي يمكنك تطبيقها بعد التنزيل</string>
     <string name="lut_library_update_sub">حدِّث مجموعة جداول البحث (سيتم وضع العناصر الجديدة فقط في قائمة الانتظار)، والتي يمكنك تطبيقها بعد التنزيل</string>
@@ -1508,7 +1467,6 @@
     <string name="settings_group_visibility_visible">سيتم توسيع مجموعة الإعدادات \"%1$s\" بشكل افتراضي</string>
     <string name="base_64_tools">أدوات Base64</string>
     <string name="base_64_tools_sub">فك ترميز سلسلة Base64 إلى صورة، أو رمّز الصورة إلى تنسيق Base64</string>
-    <string name="base_64">قاعدة64</string>
     <string name="not_a_valid_base_64">القيمة المقدمة ليست سلسلة Base64 صالحة</string>
     <string name="copy_not_a_valid_base_64">لا يمكن نسخ سلسلة Base64 فارغة أو غير صالحة</string>
     <string name="paste_base_64">لصق Base64</string>
@@ -1516,8 +1474,6 @@
     <string name="base_64_tips">حمّل الصورة لنسخ أو حفظ سلسلة Base64. إذا كان لديك السلسلة نفسها، يمكنك لصقها أعلاه للحصول على الصورة</string>
     <string name="save_base_64">احفظ Base64</string>
     <string name="share_base_64">شارك Base64</string>
-    <string name="options">خيارات</string>
-    <string name="actions">الإجراءات</string>
     <string name="import_base_64">استورد Base64</string>
     <string name="base_64_actions">إجراءات Base64</string>
     <string name="add_outline">أضف مخطط تفصيلي</string>
@@ -1546,8 +1502,6 @@
     <string name="mesh_gradients">التدرجات شبكة</string>
     <string name="collection_mesh_gradients_sub">انظر إلى مجموعة Mesh Gradients عبر الإنترنت</string>
     <string name="wrong_font">يمكن استيراد خطوط TTF وOTF فقط</string>
-    <string name="import_font">استورد خط (TTF/OTF)</string>
-    <string name="export_fonts">صدِّر الخطوط</string>
     <string name="imported_fonts">الخطوط المستوردة</string>
     <string name="error_while_saving">حدث خطأ أثناء حفظ المحاولة، حاول تغيير مجلد الإخراج</string>
     <string name="filename_is_not_set">لم يتم تعيين اسم الملف</string>
@@ -1584,8 +1538,6 @@
     <string name="gradient_maker_type_image_mesh_sub">إنشاء تدرج شبكي أعلى الصور المعطاة</string>
     <string name="points_customization">تخصيص النقاط</string>
     <string name="grid_size">حجم الشبكة</string>
-    <string name="resolution_x">القرار العاشر</string>
-    <string name="resolution_y">القرار ص</string>
     <string name="resolution">دقة</string>
     <string name="pixel_by_pixel">بكسل بواسطة بكسل</string>
     <string name="highlight_color">تسليط الضوء على اللون</string>
@@ -1593,8 +1545,6 @@
     <string name="scan_barcode">امسح الرمز الشريطي</string>
     <string name="height_ratio">نسبة الارتفاع</string>
     <string name="barcode_type">نوع الرمز الشريطي</string>
-    <string name="enforce_bw">فرض B/W</string>
-    <string name="enforce_bw_sub">ستكون صورة الرمز الشريطي باللونين الأبيض والأسود بالكامل ولن يتم تلوينها حسب سمة التطبيق</string>
     <string name="barcodes_sub">امسح أي رمز شريطي (QR، EAN، AZTEC، …) واحصل على محتواه أو الصق نصك لتوليد واحد جديد</string>
     <string name="no_barcode_found">لم يُعثر على رمز الشريطي</string>
     <string name="generated_barcode_will_be_here">سيكون الرمز الشريطي المولّد هنا</string>
@@ -1724,8 +1674,6 @@
     <string name="target_lens_profile">ملف تعريف العدسة المستهدفة بتنسيق JSON</string>
     <string name="download_ready_lens_profiles">نزّل ملفات تعريف العدسة الجاهزة</string>
     <string name="part_percents">النسب المئوية للجزء</string>
-    <string name="export_as_json">صدِّر كـ JSON</string>
-    <string name="export_as_json_sub">انسخ السلسلة باستخدام بيانات لوحة الألوان كتمثيل json</string>
     <string name="seam_carving">نحت التماس</string>
     <string name="home_screen">الشاشة الرئيسية</string>
     <string name="lock_screen">قفل الشاشة</string>
@@ -1746,7 +1694,6 @@
     <string name="processing_screenshot">معالجة لقطة الشاشة</string>
     <string name="screenshot_not_captured_try_again">لم يتم التقاط لقطة الشاشة، حاول مرة أخرى</string>
     <string name="skipped_saving">تم تخطي الحفظ</string>
-    <string name="skipped_saving_multiple">تم تخطي %1$s الملفات</string>
     <string name="allow_skip_if_larger">السماح بالتخطي إذا كان أكبر</string>
     <string name="allow_skip_if_larger_sub">سيتم السماح لبعض الأدوات بتخطي حفظ الصور إذا كان حجم الملف الناتج أكبر من الحجم الأصلي</string>
     <string name="qr_type_calendar_event">حدث التقويم</string>
@@ -1798,7 +1745,6 @@
     <string name="add_address">أضف عنوانًا</string>
     <string name="website">موقع إلكتروني</string>
     <string name="add_website">أضف موقعًا إلكترونيًا</string>
-    <string name="formatted_name">اسم منسق</string>
     <string name="qr_code_top_image">سيتم استخدام هذه الصورة لوضعها فوق الرمز شريطي</string>
     <string name="code_customization">تخصيص الكود</string>
     <string name="qr_logo_image">سيتم استخدام هذه الصورة كشعار في وسط رمز الاستجابة السريعة</string>
@@ -1806,8 +1752,6 @@
     <string name="logo_padding">حشوة الشعار</string>
     <string name="logo_size">حجم الشعار</string>
     <string name="logo_corners">زوايا الشعار</string>
-    <string name="fourth_eye">العين الرابعة</string>
-    <string name="fourth_eye_description">يضيف تماثل العين إلى رمز QR عن طريق إضافة العين الرابعة في الزاوية السفلية</string>
     <string name="pixel_shape">شكل بكسل</string>
     <string name="frame_shape">شكل الإطار</string>
     <string name="ball_shape">شكل الكرة</string>
@@ -1818,7 +1762,6 @@
     <string name="hyper_os_sub">Xiaomi HyperOS مثل الأسلوب</string>
     <string name="mask_pattern">نمط القناع</string>
     <string name="code_may_be_not_scannable">قد لا يكون هذا الرمز قابلاً للمسح الضوئي، غيّر معلمات المظهر لجعله قابلاً للقراءة على جميع الأجهزة</string>
-    <string name="not_scannable">غير قابل للمسح الضوئي</string>
     <string name="launcher_mode_sub">ستبدو الأدوات مثل مشغل تطبيقات الشاشة الرئيسية لتكون أكثر إحكاما</string>
     <string name="launcher_mode">وضع المشغل</string>
     <string name="flood_fill_sub">يملأ المنطقة بالفرشاة والأسلوب المحددين</string>
@@ -1895,22 +1838,14 @@
     <string name="model_scunet_gray_15_fp16">الضوضاء العامة والصور ذات التدرج الرمادي</string>
     <string name="model_scunet_gray_25_fp16">الضوضاء العامة، الصور ذات التدرج الرمادي، أقوى</string>
     <string name="model_scunet_gray_50_fp16">الضوضاء العامة، الصور ذات التدرج الرمادي، الأقوى</string>
-    <string name="model_jpeg_destroyer">ضغط عام</string>
-    <string name="model_jaywreck">ضغط عام</string>
-    <string name="model_h264">التركيب، ضغط h264</string>
-    <string name="model_vhs">ضغط VHS</string>
     <string name="model_cinepak">الضغط غير القياسي (cinepak، msvideo1، roq)</string>
     <string name="model_debink_v4">ضغط بينك، أفضل في الهندسة</string>
     <string name="model_debink_v5">ضغط بينك، أقوى</string>
     <string name="model_debink_v6">ضغط بينك، ناعم، يحتفظ بالتفاصيل</string>
     <string name="model_antialias">القضاء على تأثير خطوة الدرج، والتنعيم</string>
-    <string name="model_kdm_scans">الأعمال الفنية/الرسومات الممسوحة ضوئيًا، والضغط الخفيف، والتموج في النسيج</string>
-    <string name="model_bandage">النطاقات اللونية</string>
-    <string name="model_halftone">بطيئة، وإزالة الألوان النصفية</string>
     <string name="model_colorizer">أداة تلوين عامة للصور ذات التدرج الرمادي/الأبيض والأسود، للحصول على نتائج أفضل استخدم DDColor</string>
     <string name="model_deedge">إزالة الحافة</string>
     <string name="model_desharpen">يزيل الحدة الزائدة</string>
-    <string name="model_dither">بطيء، متردد</string>
     <string name="model_gainres">تنعيم، التحف العامة، CGI</string>
     <string name="model_kdm003_scans">معالجة المسح الضوئي KDM003</string>
     <string name="model_nmkd_jaywreck3_lite">نموذج تحسين الصورة خفيف الوزن</string>
@@ -1922,7 +1857,6 @@
     <string name="model_jpeg_destroyer_v2">إزالة آثار JPEG V2</string>
     <string name="model_nmkd_h264_texturize">تحسين نسيج H.264</string>
     <string name="model_vhs_sharpen">شحذ وتعزيز VHS</string>
-    <string name="merging">دمج</string>
     <string name="chunk_size">حجم القطعة</string>
     <string name="overlap_size">حجم التداخل</string>
     <string name="note_chunk_info">سيتم تقطيع الصور التي يزيد حجمها عن %1$s بكسل إلى شرائح ومعالجتها إلى أجزاء، ويتم مزجها بشكل متداخل لمنع ظهور طبقات مرئية.</string>
@@ -1962,7 +1896,6 @@
     <string name="model_spongecolor_lite">تلوين بسيط وسريع، رسوم متحركة، ليست مثالية</string>
     <string name="model_deblr">يقلل من ضبابية الصورة قليلاً، ويحسن الحدة دون إدخال أي تشويش.</string>
     <string name="processing_channel">عمليات تشغيل طويلة</string>
-    <string name="processing_image">معالجة الصورة</string>
     <string name="processing">يعالج</string>
     <string name="model_artifacts_jpg_0_20">يزيل آثار ضغط JPEG الثقيلة في الصور ذات الجودة المنخفضة جدًا (0–20%).</string>
     <string name="model_artifacts_jpg_20_40">يقلل من آثار JPEG القوية في الصور المضغوطة للغاية (20–40%).</string>
@@ -1970,7 +1903,6 @@
     <string name="model_artifacts_jpg_60_80">ينقي عناصر JPEG الخفيفة في صور ذات جودة عالية إلى حد ما (60–80%).</string>
     <string name="model_artifacts_jpg_80_100">يقلل بمهارة من آثار JPEG البسيطة في الصور التي لا تفقد البيانات تقريبًا (80–100%).</string>
     <string name="model_redetail_v2">يعزز التفاصيل الدقيقة والأنسجة، مما يحسن الحدة الملموسة دون المؤثرات الثقيلة.</string>
-    <string name="processing_finished">انتهت المعالجة</string>
     <string name="processing_failed">فشلت المعالجة</string>
     <string name="model_itf_skin_diffdetail_lite">يعزز نسيج البشرة وتفاصيلها مع الحفاظ على المظهر الطبيعي، الأمثل للسرعة.</string>
     <string name="model_sbdv_dejpeg">يزيل آثار ضغط JPEG ويستعيد جودة الصورة للصور المضغوطة.</string>
@@ -2007,7 +1939,6 @@
     </plurals>
     <string name="current_model_not_chunkable">النموذج الحالي لا يدعم التقطيع، ستتم معالجة الصورة بالأبعاد الأصلية، وقد يتسبب ذلك في استهلاك كبير للذاكرة ومشكلات مع الأجهزة المنخفضة الجودة</string>
     <string name="chunking_disabled">عُطّل التقطيع، ستتم معالجة الصورة بالأبعاد الأصلية، وقد يتسبب ذلك في استهلاك كبير للذاكرة ومشكلات مع الأجهزة المنخفضة الجودة ولكنه قد يعطي نتائج أفضل عند الاستدلال</string>
-    <string name="chunking">التقطيع</string>
     <string name="model_u2net">نموذج تجزئة الصور عالي الدقة لإزالة الخلفية</string>
     <string name="model_u2netp">إصدار خفيف الوزن من U2Net لإزالة الخلفية بشكل أسرع مع استخدام ذاكرة أصغر.</string>
     <string name="model_ddcolor">يوفر نموذج DDColor الكامل تلوينًا عالي الجودة للصور العامة مع الحد الأدنى من الشوائب. أفضل خيار لجميع نماذج التلوين.</string>
@@ -2040,7 +1971,6 @@
     <string name="start_drop">ابدأ بالاسقاط</string>
     <string name="end_drop">نهاية السقوط</string>
     <string name="downloading">يُنزّل</string>
-    <string name="smooth_shapes">الأشكال السلسة</string>
     <string name="smooth_shapes_sub">استخدم القطع الناقص الفائق بدلاً من المستطيلات المستديرة القياسية للحصول على أشكال أكثر سلاسة وطبيعية</string>
     <string name="shape_type">نوع الشكل</string>
     <string name="cut">يقطع</string>
@@ -2158,7 +2088,6 @@
     <string name="cant_remove_all">لا يمكن إزالة كل الصفحات</string>
     <string name="remove_pages_pdf">أزِل صفحات PDF</string>
     <string name="remove_pages_pdf_sub">أزِل صفحات محدّدة من مستند PDF</string>
-    <string name="tap_to_remove">انقر لإزالة</string>
     <string name="manually">يدويا</string>
     <string name="crop_pdf">قص ملف PDF</string>
     <string name="crop_pdf_sub">قص صفحات المستند إلى أي حدود</string>
@@ -2227,7 +2156,6 @@
     <string name="annotation_markup">العلامات</string>
     <string name="annotation_unknown">مجهول</string>
     <string name="annotations">الشروح</string>
-    <string name="ungroup">فك التجميع</string>
     <string name="add_shadow_sub">أضف ظلًا ضبابيًا خلف الطبقة مع لون وإزاحات قابلة للتكوين</string>
     <string name="distortion_filter">تشويه المحتوى المدرك</string>
     <string name="oom_description">لا توجد ذاكرة كافية لإكمال هذا الإجراء. يُرجى محاولة استخدام صورة أصغر أو إغلاق التطبيقات الأخرى أو إعادة تشغيل التطبيق.</string>
@@ -2341,24 +2269,19 @@
     <string name="paddle_ocr_model_tamil">التاميل</string>
     <string name="paddle_ocr_model_telugu">التيلجو</string>
     <string name="shader">شادر</string>
-    <string name="shader_preset">تظليل مسبقا</string>
     <string name="no_shader_selected">لم يتم تحديد تظليل</string>
     <string name="shader_studio">ستوديو شادر</string>
     <string name="shader_studio_sub">أنشئ وحرِّر والتحقق من صحة واستيراد وتصدير تظليل الأجزاء المخصّصة</string>
     <string name="saved_shaders">تظليل المحفوظة</string>
     <string name="shader_library_sub">افتح التظليلات المحفوظة أو قم بتكرارها أو تصديرها أو مشاركتها أو حذفها</string>
-    <string name="new_shader">تظليل جديد</string>
     <string name="shader_file">ملف شادر</string>
-    <string name="itshader_json">.itshader JSON</string>
     <string name="shader_params_count">المعلمات: %1$d</string>
-    <string name="shader_source">مصدر شادر</string>
     <string name="shader_main_body_info">اكتب فقط نص void main(). استخدم textureCoordinate لإحداثيات الأشعة فوق البنفسجية وinputImageTexture كعينة مصدر.</string>
     <string name="shader_helper_code">وظائف</string>
     <string name="shader_helper_code_info">يتم إدراج الوظائف المساعدة الاختيارية والثوابت والبنيات قبل void main(). يتم إنشاء الزي الرسمي من المعلمات.</string>
     <string name="shader_no_parameters">أضف الزي الرسمي هنا عندما يحتاج التظليل إلى قيم قابلة للتحرير.</string>
     <string name="reset_shader">إعادة تعيين التظليل</string>
     <string name="reset_shader_sub">سيتم مسح مسودة التظليل الحالية</string>
-    <string name="invalid_shader">تظليل غير صالح</string>
     <string name="shader_error_unsupported_version">إصدار تظليل غير مدعوم %1$d. الإصدار المدعوم: %2$d.</string>
     <string name="shader_error_blank_name">يجب ألا يكون اسم التظليل فارغًا.</string>
     <string name="shader_error_blank_source">يجب ألا يكون مصدر التظليل فارغًا.</string>
@@ -2408,7 +2331,6 @@
     <string name="always_clear_exif">امسح ملف EXIF دائمًا</string>
     <string name="always_clear_exif_sub">أزِل بيانات EXIF الخاصة بالصورة عند الحفظ، حتى عندما تطلب الأداة الاحتفاظ بالبيانات التعريفية</string>
     <string name="help_tips">مساعدة ونصائح</string>
-    <string name="tutorials_count">%1$d برامج تعليمية</string>
     <string name="open_tool">أداة مفتوحة</string>
     <string name="help_tips_settings_sub">تعرف على الأدوات الرئيسية وخيارات التصدير وتدفقات PDF وأدوات الألوان المساعدة وإصلاحات المشكلات الشائعة</string>
     <string name="help_category_getting_started">ابدء</string>
@@ -2880,9 +2802,6 @@
     <string name="help_tip_tool_arrangement_title">ترتيب الأدوات</string>
     <string name="help_tip_tool_arrangement_subtitle">أدوات التجميع والترتيب والبحث والتثبيت بحيث تتوافق الشاشة الرئيسية مع سير عملك الحقيقي</string>
     <string name="help_tip_tool_arrangement_page_title">جعل الشاشة الرئيسية أسرع</string>
-    <string name="help_tip_tool_arrangement_description">تستحق إعدادات ترتيب الأدوات الضبط بمجرد معرفة الأدوات التي تستخدمها أكثر من غيرها. يساعد التجميع على الاستكشاف، والترتيب المخصص يساعد على الذاكرة العضلية، والمفضلات تجعل الأدوات اليومية قابلة للوصول حتى عندما تصبح القائمة الكاملة كبيرة.</string>
-    <string name="help_tip_tool_arrangement_step_1">استخدم الوضع المجمع أثناء تعلم التطبيق أو عندما تفضل الأدوات المنظمة حسب نوع المهمة.</string>
-    <string name="help_tip_tool_arrangement_step_2">قم بالتبديل إلى الترتيب المخصص عندما تعرف بالفعل أدواتك المتكررة وتريد عددًا أقل من التمريرات.</string>
     <string name="help_tip_tool_arrangement_step_3">استخدم إعدادات البحث والمفضلة معًا للحصول على الأدوات النادرة التي تتذكرها بالاسم ولكنك لا تريد أن تكون مرئية طوال الوقت.</string>
     <string name="help_tip_large_files_title">التعامل مع الملفات الكبيرة</string>
     <string name="help_tip_large_files_subtitle">تجنب عمليات التصدير البطيئة وضغط الذاكرة والإنتاج الكبير بشكل غير متوقع</string>
@@ -3221,7 +3140,6 @@
     <string name="help_tip_wallpaper_export_step_3">إذا كانت خلفية الشاشة مفقودة أو كانت الميزة غير متوفرة، فعادةً ما يكون ذلك عبارة عن قيود على النظام أو الإذن أو متغير البناء بدلاً من إعداد التحرير.</string>
     <string name="shape_by_interaction_throttle">زوايا الرسوم المتحركة خنق</string>
     <string name="copy_color_as">انسخ اللون كـ</string>
-    <string name="hex_and_name">HEX + الاسم</string>
     <string name="model_modnet">نموذج حصيرة بورتريه لقواطع سريعة للأشخاص مع شعر أكثر نعومة ومعالجة للحواف.</string>
     <string name="model_zero_dcepp">تحسين سريع للإضاءة المنخفضة باستخدام تقدير منحنى Zero-DCE++.</string>
     <string name="model_restormer_deraining">نموذج استعادة الصورة Restormer لتقليل خطوط المطر وتحف الطقس الرطب.</string>
@@ -3384,14 +3302,12 @@
     <string name="time">وقت</string>
     <string name="shine">يشرق</string>
     <string name="dispersion">تشتت</string>
-    <string name="samples">عينات</string>
     <string name="angle_coefficient">معامل الزاوية</string>
     <string name="gradient_coefficient">معامل التدرج</string>
     <string name="grid_type">نوع الشبكة</string>
     <string name="distance_power">قوة المسافة</string>
     <string name="scale_y">مقياس Y</string>
     <string name="fuzziness">ضبابي</string>
-    <string name="basis_type">نوع الأساس</string>
     <string name="turbulence_factor">عامل الاضطراب</string>
     <string name="scaling">التحجيم</string>
     <string name="iterations">التكرارات</string>
@@ -3410,9 +3326,6 @@
     <string name="grid_hexagonal">سداسية</string>
     <string name="grid_octagonal">مثمنة</string>
     <string name="grid_triangular">الثلاثي</string>
-    <string name="fbm_ridged">مخفف</string>
-    <string name="fbm_vl_noise">الضوضاء VL</string>
-    <string name="fbm_sc_noise">الضوضاء SC</string>
     <string name="recent">مؤخرًا</string>
     <string name="no_recent_filters">لا توجد مرشحات مستخدمة مؤخرًا حتى الآن</string>
     <string name="search_keywords_texture_generation">مولد الملمس المعدن المصقول المواد الكاوية الخلوية الشطرنج الرخام البلازما لحاف الخشب الطوب التمويه خلية سحابة الكراك النسيج أوراق الشجر العسل الجليد سديم الحمم البركانية ورقة الصدأ الرمال الدخان الحجر التضاريس التضاريس تموج الماء</string>
@@ -3743,7 +3656,6 @@
     <string name="uuid_pattern_description">ينشئ معرفًا فريدًا عالميًا عشوائيًا (UUID) لضمان تفرد اسم الملف.</string>
     <string name="rename_cannot_undone">لا يمكن التراجع عن إعادة تسمية الملفات. تأكد من صحة الأسماء الجديدة قبل المتابعة.</string>
     <string name="confirm_rename_title">تأكيد إعادة التسمية</string>
-    <string name="markup_layers_side_menu_settings">إعدادات القائمة الجانبية</string>
     <string name="markup_layers_side_menu_scale">مقياس القائمة</string>
     <string name="markup_layers_side_menu_alpha">القائمة ألفا</string>
     <string name="auto_white_balance">توازن اللون الأبيض التلقائي</string>
@@ -4003,10 +3915,8 @@
     <string name="duplicate_keep_oldest">الأقدم</string>
     <string name="duplicate_keep_first_selected">تم اختياره أولاً</string>
     <string name="keep">يحفظ</string>
-    <string name="texture_category_nature">طبيعة</string>
     <string name="texture_category_materials">مواد</string>
     <string name="texture_category_space">فضاء</string>
-    <string name="texture_category_patterns">أنماط</string>
     <string name="texture_category_abstract">فن تجريدي</string>
     <string name="texture_category_ornaments">الزخارف</string>
     <string name="texture_category_botany">علم النبات</string>
@@ -4057,7 +3967,6 @@
     <string name="storage_is_read_only">موقع التخزين هذا للقراءة فقط. اختر موقعًا آخر وحاول مرة أخرى</string>
     <string name="file_is_too_large">الملف كبير جدًا بالنسبة لموقع التخزين أو العملية</string>
     <string name="file_io_error">لا يمكن قراءة الملف أو كتابته. أعد توصيل وحدة التخزين وحاول مرة أخرى</string>
-    <string name="results_preview">معاينة النتائج</string>
     <string name="raw_development">تطوير الخام</string>
     <string name="raw_output_color_space">مساحة اللون الناتج</string>
     <string name="raw_highlight_recovery">تسليط الضوء على الانتعاش</string>
@@ -4614,7 +4523,6 @@
     <string name="model_aesfa_style_transfer">نموذج نقل نمطي مدرك للميزات الجمالية يلتقط ضربات الفرشاة والأنسجة والألوان والميزات المكانية المحلية من الصورة المرجعية.</string>
     <string name="model_vgg19_optimization_style_transfer">نموذج نقل نمط عصبي قائم على التحسين يستخدم ميزات VGG19 ومصفوفات جرام لإعادة إنشاء ألوان الصورة المرجعية وأنسجةها وفرشاة عملها.</string>
     <string name="built_in_export_profiles">ملفات التعريف المضمنة</string>
-    <string name="custom_export_profiles">ملفات تعريف مخصصة</string>
     <string name="export_profile_web_optimized">الأمثل للويب</string>
     <string name="export_profile_web_thumbnail">الصورة المصغرة للويب</string>
     <string name="export_profile_instagram_square">مشاركة ساحة الانستغرام</string>
@@ -4789,7 +4697,6 @@
     <string name="gmic_param_metal">معدن</string>
     <string name="gmic_param_minimum_brightness">الحد الأدنى من السطوع</string>
     <string name="gmic_param_minimum_red_blue_ratio_in_the_fringe">الحد الأدنى من نسبة اللون الأحمر إلى اللون الأزرق في الهامش</string>
-    <string name="gmic_param_mixer">خلاط</string>
     <string name="gmic_param_mixer_mode">وضع الخلاط</string>
     <string name="gmic_param_morph_radius">نصف قطر مورف</string>
     <string name="gmic_param_noon_for_midnight">الظهر لمنتصف الليل</string>
@@ -5536,7 +5443,6 @@
     <string name="progressive_scaling">التحجيم التدريجي</string>
     <string name="procedural_dampening">التلطيف</string>
     <string name="random_color_dispersion">تشتت اللون العشوائي</string>
-    <string name="lama_model_link">تحميل نموذج لاما</string>
     <string name="only_lama_litert_model">يمكن استيراد نماذج .tflite LaMa فقط</string>
     <string name="delete_lama_model_sub">هل تريد حذف نموذج LaMa؟ ويمكنك تنزيله أو استيراده مرة أخرى لاحقًا</string>
     <string name="crop_preset_summary">الهوامش: يسار %1$d%%، أعلى %2$d%%، يمين %3$d%%، أسفل %4$d%%</string>
@@ -5586,15 +5492,12 @@
     <string name="help_tip_gallery_search_step_2">السماح بالوصول إلى الصور التي تريد البحث عنها. في نظام التشغيل Android 14 والإصدارات الأحدث، يمكنك السماح بالوصول إلى الصور المحددة فقط. للعثور على المزيد من الصور، امنح التطبيق إمكانية الوصول إليها أيضًا.</string>
     <string name="help_tip_gallery_search_step_3">يقوم الإعداد الأول بتنزيل حوالي 227 ميغابايت من الملفات للتعرف على محتويات الصورة. بعد ذلك يتم عمل التحضير والبحث على جهازك بدون انترنت. لا يتم إرسال الصور واستعلامات البحث الخاصة بك إلى الخادم.</string>
     <string name="help_tip_gallery_search_page_2_title">البحث بالاسم أو الوصف</string>
-    <string name="help_tip_gallery_search_page_2_description">البحث عن اسم الملف يعمل دائمًا. مع تشغيل البحث الدلالي عن الصور، يمكنك أيضًا وصف ما تريد العثور عليه في نفس الحقل. تظهر مطابقات اسم الملف أولاً، تليها الصور التي تتطابق بشكل أفضل مع الوصف الخاص بك. كل صورة تظهر مرة واحدة فقط.</string>
     <string name="help_tip_gallery_search_page_2_step_1">للبحث في محتويات الصورة، استخدم وصفًا قصيرًا ومحددًا، مثل \"قطة على أريكة\" أو \"سيارة حمراء في الثلج\". يدعم البحث الدلالي أكثر من 50 لغة، بما في ذلك الإنجليزية والروسية. إذا لم تكن النتائج كما توقعت، فجرّب كلمات مختلفة.</string>
     <string name="help_tip_gallery_search_page_2_step_2">يتجاهل البحث عن اسم الملف حالة الأحرف ويبحث عن النص في أي مكان في الاسم. استخدم IMG* للأسماء التي تبدأ بـ IMG، أو *.jpg للأسماء التي تنتهي بـ .jpg. استعلام بعلامة النجمة في البداية أو النهاية يبحث في أسماء الملفات فقط.</string>
     <string name="help_tip_gallery_search_page_2_step_3">يبدو البحث ضمن الألبوم الحالي والفئة المحددة. اختر الكل في صف الألبوم للبحث في جميع الصور المتاحة. يعمل البحث عن اسم الملف حتى أثناء تنزيل الملفات أو تحضير الصور. امسح حقل البحث للعودة إلى التصفح.</string>
     <string name="help_tip_gallery_search_page_3_title">تحضير الصور للبحث الدلالي</string>
     <string name="help_tip_gallery_search_page_3_description">يقوم التطبيق بتحليل محتويات الصورة وحفظ البيانات للبحث الدلالي والفئات التلقائية على جهازك. قد تستغرق المكتبة الكبيرة وقتًا للتحضير. يصبح البحث حسب المحتويات متاحًا أثناء إعداد الصور؛ يعمل البحث عن اسم الملف طوال الوقت. يتم الاحتفاظ بالبيانات المحفوظة بين عمليات تشغيل التطبيق.</string>
-    <string name="help_tip_gallery_search_page_3_step_1">افتح إعدادات البحث لمعرفة مدى التقدم في التحضير وعدد الصور المعدة. أثناء التنزيل، يحل مؤشر التقدم محل المفتاح؛ اضغط عليه للإلغاء. يتم الاحتفاظ بالصور والتنزيلات المكتملة. قم بتشغيل البحث الدلالي عن الصور مرة أخرى لمواصلة الإعداد.</string>
     <string name="help_tip_gallery_search_page_3_step_2">أثناء تشغيل البحث الدلالي عن الصور، يتم إعداد الصور الجديدة والمتغيرة تلقائيًا في الخلفية. تستخدم الصور التي لم يتم تغييرها بيانات البحث المحفوظة. لا تحتاج لبدء التحضير يدويًا في كل مرة.</string>
-    <string name="help_tip_gallery_search_page_3_step_3">قد يؤخر Android عملية الإعداد عندما تكون البطارية أو مساحة التخزين منخفضة. إذا ظهر خطأ، فتحقق من إمكانية الوصول إلى الصور والمساحة الحرة. يلزم أيضًا الاتصال بالإنترنت أثناء تنزيل الملفات. ثم اضغط على حاول مرة أخرى؛ يتم الاحتفاظ ببيانات الصور المعدة بالفعل.</string>
     <string name="help_tip_gallery_search_page_4_title">تصفح الفئات التلقائية</string>
     <string name="help_tip_gallery_search_page_4_description">قامت مجموعات البحث عن الصور الدلالية بإعداد الصور حسب محتوياتها في 16 فئة مدمجة: الأشخاص، الحيوانات، الطبيعة، الطعام، المستندات، لقطات الشاشة، المركبات، السفر، الهندسة المعمارية، الفن، الرياضة، الأحداث، الليل، الشاطئ، الجبال، وغروب الشمس. يمكن أن ترتكب الفئات أخطاء أو تفوت بعض الصور.</string>
     <string name="help_tip_gallery_search_page_4_step_1">تظهر الفئات أسفل الألبومات، بجوار أيقونة الدماغ، وتظل مرئية أثناء البحث. يتم عرض الفئات المضمنة عندما تكون متطابقة في الألبوم الحالي أو عندما يتم تحديدها. تظل الفئات الخاصة بك مرئية حتى بدون وجود تطابقات. يعرض العدد الصور الموجودة في الفئة والألبوم الحالي، بغض النظر عن استعلام البحث الخاص بك.</string>
@@ -5692,9 +5595,7 @@
     <string name="gallery_search_download_hint">يتطلب البحث في محتويات الصور تنزيلًا لمرة واحدة يبلغ حجمه حوالي 227 ميجابايت.</string>
     <string name="gallery_search_description">ابحث عن الصور حسب ما تحتويه وتصفح الفئات التلقائية. البحث عن اسم الملف يعمل دائمًا.</string>
     <string name="gallery_search_hint">اسم الملف أو الوصف</string>
-    <string name="gallery_search_downloading">جارٍ تنزيل الملفات لتحليل الصور…</string>
     <string name="gallery_search_indexing">جارٍ تحضير الصور: %1$d من %2$d</string>
-    <string name="gallery_search_indexed">الصور المعدة: %1$d</string>
     <string name="gallery_search_searching">جارٍ البحث في محتويات الصورة…</string>
     <string name="gallery_search_clear">حذف بيانات البحث</string>
     <string name="gallery_search_clear_description">هل تريد إيقاف البحث عن الصور الدلالية وحذف الملفات التي تم تنزيلها وبيانات البحث المحفوظة؟ سيتم الاحتفاظ بالصور والفئات وإعدادات العتبة. سيظل البحث عن اسم الملف يعمل.</string>
@@ -5729,7 +5630,6 @@
     <string name="gallery_people_threshold_description">قم بزيادة هذه القيمة إذا كانت المجموعة تحتوي على أشخاص مختلفين. قم بخفضها إذا تم تقسيم شخص واحد إلى عدة مجموعات. تنطبق التغييرات عند الحفظ.</string>
     <string name="gallery_people_cover">وجوه في المجموعة</string>
     <string name="gallery_people_cover_description">اضغط على الوجه لاختيار الغلاف. استبعاد الوجوه التي تنتمي إلى شخص آخر؛ يتم الاحتفاظ بالصور.</string>
-    <string name="gallery_people_exclude">استبعاد من المجموعة</string>
     <string name="gallery_people_merge">دمج</string>
     <string name="gallery_people_hide">إخفاء المجموعة</string>
     <string name="gallery_people_hide_description">إخفاء هذه المجموعة من القائمة الرئيسية. يتم الاحتفاظ بالصور.</string>
@@ -6138,7 +6038,6 @@
     <string name="assistant_model_not_installed">النموذج غير مثبت</string>
     <string name="assistant_stop">قف</string>
     <string name="assistant_regenerate">تجديد</string>
-    <string name="assistant_cancelled">تم الإلغاء</string>
     <string name="assistant_send">يرسل</string>
     <string name="assistant_model_unavailable">الموديل غير متوفر على هذا الجهاز</string>
     <string name="assistant_generation_error">لا يمكن توليد إجابة</string>
@@ -8153,10 +8052,6 @@
     <string name="assistant_gallery_no_search">ابدأ البحث عن الصور قبل تضييق نطاقه أو طلب المزيد من النتائج.</string>
     <string name="assistant_gallery_parse_error">يرجى توضيح الصور التي يجب العثور عليها: وصف المحتوى، أو تسمية الأشخاص، أو التواريخ، أو الألبوم، أو اسم الملف. يمكنني أيضًا المساعدة في أدوات وإعدادات ImageToolbox.</string>
     <string name="assistant_gallery_open">افتح المعرض</string>
-    <string name="assistant_gallery_invalid_date">يرجى توضيح التاريخ أو النطاق، على سبيل المثال \"يوليو 2026\" أو \"01-07-2026 إلى 31-07-2026\". تأكد من وجود التواريخ وأن النطاق ينتهي بعد أن يبدأ.</string>
-    <string name="assistant_gallery_missing_literal">حدد الألبوم أو اسم الملف بعد اسم الفلتر. ضع الأسماء التي تحتوي على مسافات بين علامتي الاقتباس.</string>
-    <string name="assistant_gallery_unsupported_condition">يدعم هذا البحث المحتوى المرئي والأشخاص المحددين والتواريخ وألبومًا واحدًا واسم ملف. الاستثناءات والنص الدقيق أو مطابقة نظام تحديد المواقع العالمي (GPS) وتنسيقات الملفات المتعددة وعدد النتائج المطلوبة غير مدعومة حتى الآن. يرجى تعديل هذه الشروط.</string>
-    <string name="assistant_gallery_ambiguous_name">العديد من الأشخاص المذكورين يتطابقون مع هذه الصياغة. الرجاء استخدام الاسم الكامل الموضح في المعرض.</string>
     <string name="assistant_gallery_closest">لا توجد تطابقات تامة. إليكم أقرب الصور المتوفرة؛ لا تزال مرشحات الأشخاص والتاريخ والألبوم واسم الملف مطبقة.</string>
     <string name="short_side">الجانب القصير</string>
     <string name="long_side">الجانب الطويل</string>
@@ -9930,7 +9825,6 @@
     <string name="texture_quarter_turns">ربع دورة</string>
     <string name="replace_exif">استبدال EXIF</string>
     <string name="exif_camera_profile">ملف تعريف الكاميرا</string>
-    <string name="exif_profile_smartphone">الهاتف الذكي</string>
     <string name="exif_profile_dslr">DSLR</string>
     <string name="exif_profile_mirrorless">كاميرا دون مرآة</string>
     <string name="exif_profile_compact">كاميرا مدمجة</string>
@@ -10055,7 +9949,6 @@
     <string name="copy_palette_hex_sub">انسخ جميع الألوان إلى الحافظة، رمز HEX واحد في كل سطر</string>
     <string name="select_text">حدد النص</string>
     <string name="select_text_sub">نسخ النص مباشرة من الصورة</string>
-    <string name="markup_reset_text_box">إعادة ضبط حجم مربع النص</string>
     <string name="default_paint_alpha">الرسام الافتراضي ألفا</string>
     <string name="text_spacing">تباعد النص</string>
     <string name="line_spacing">تباعد الأسطر</string>
@@ -10724,8 +10617,6 @@
     <string name="video_filter_field">الحقل المراد الاحتفاظ به</string>
     <string name="video_filter_top_field">العلوي</string>
     <string name="video_filter_bottom_field">السفلي</string>
-    <string name="video_filter_focus">منطقة التركيز</string>
-    <string name="video_filter_fps">إطارات في الثانية</string>
     <string name="video_filter_selection">تطبيق على فترة زمنية</string>
     <string name="video_filter_edit_interval">اسحب المقابض على المخطط الزمني</string>
     <string name="video_filter_teal_orange">أزرق مخضر وبرتقالي</string>
@@ -10746,7 +10637,6 @@
     <string name="video_filter_help_motion_difference">يظهر التغييرات بين الإطارات المجاورة. تتحول المناطق الثابتة إلى اللون الأسود.</string>
     <string name="video_filter_help_strobe">يثبّت الإطارات بالمعدل المحدد دون تغيير مدة الفيديو أو الصوت.</string>
     <string name="video_filter_help_scanlines">يضيف خطوطًا أفقية متحركة كما في شاشات CRT. اضبط التباعد والشدة.</string>
-    <string name="video_filter_help_cube_lut">اختر ملف ‎.cube أو جدول ألوان LUT مثبّتًا. تتحكم الشدة في مقدار مزج الألوان الجديدة بألوان الفيديو.</string>
     <string name="video_silence_none">لم يُعثر على فترات صمت بهذه الإعدادات</string>
     <string name="video_silence_all">مستوى الصوت في المسار بأكمله أقل من العتبة. اخفض العتبة للاحتفاظ بجزء من الصوت.</string>
     <string name="video_silence_result">مدة الصمت المراد حذفه: %1$s\nمدة الفيديو بعد القص: %2$s</string>

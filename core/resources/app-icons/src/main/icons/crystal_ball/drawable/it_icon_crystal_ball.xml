@@ -36,7 +36,7 @@
         android:fillColor="#352539" />
     <path
         android:pathData="M25 65Q33 76 43 78H65Q79 75 84 65Q84 78 71 81L76 91L68 90L61 82H46L39 90L31 91L37 81Q25 77 25 65Z"
-        android:fillColor="@color/it_crystal_ball_gradient_3" />
+        android:fillColor="@color/it_antique_gold_gradient" />
     <path
         android:pathData="M55 16Q48 28 62 30Q52 36 48 28Q44 20 55 16Z"
         android:fillColor="#FFF1C9" />

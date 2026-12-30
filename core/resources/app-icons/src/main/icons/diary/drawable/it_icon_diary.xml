@@ -48,7 +48,7 @@
         android:fillColor="#284C53" />
     <path
         android:pathData="M64 97Q78 80 88 55"
-        android:strokeColor="@color/it_diary_gradient_2"
+        android:strokeColor="@color/it_antique_gold_gradient"
         android:strokeWidth="1.45"
         android:strokeLineJoin="round"
         android:strokeLineCap="round" />
@@ -60,7 +60,7 @@
         android:strokeLineCap="round" />
     <path
         android:pathData="M15 58H25M15 64H25M15 70H25"
-        android:strokeColor="@color/it_diary_gradient_2"
+        android:strokeColor="@color/it_antique_gold_gradient"
         android:strokeWidth="1.5"
         android:strokeLineJoin="round"
         android:strokeLineCap="round" />

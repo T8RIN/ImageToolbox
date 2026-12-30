@@ -25,11 +25,9 @@
     <string name="pick_image">ప్రారంభించడానికి చిత్రాన్ని ఎంచుకోండి</string>
     <string name="flexible">అనువైన</string>
     <string name="width">వెడల్పు %1$s</string>
-    <string name="extension">పొడిగింపు</string>
     <string name="stay">ఉండు</string>
     <string name="smth_went_wrong">ఏదో తప్పు జరిగింది: %1$s</string>
     <string name="quality">నాణ్యత</string>
-    <string name="image_too_large_preview">ప్రివ్యూ చేయడానికి చిత్రం చాలా పెద్దదిగా ఉంది, అయితే దీన్ని ఎలాగైనా సేవ్ చేయడానికి ప్రయత్నించబడుతుంది</string>
     <string name="resize_type">రీసైజ్ రకం</string>
     <string name="clear">చెరిపి వేయి</string>
     <string name="image_not_saved_sub">మీరు ఇప్పుడు నిష్క్రమిస్తే, నిల్వ చేయని మార్పులు అన్నీ కోల్పోతారు</string>
@@ -70,7 +68,6 @@
     <string name="values_reset">విలువలు సరిగ్గా మార్చబడతాయి</string>
     <string name="reset">పూర్వ స్థితి</string>
     <string name="copied">క్లిప్ బోర్డుకు నకలు చేయండి</string>
-    <string name="exception">మినహాయింపు</string>
     <string name="edit_exif">EXIFను సవరించండి</string>
     <string name="ok" tools:ignore="ButtonCase,Typos">సరే</string>
     <string name="no_exif">EXIF సమాచారం దొరకలేదు</string>
@@ -173,20 +170,16 @@
     <string name="order">ఆర్డర్ చేయండి</string>
     <string name="order_sub">ప్రధాన స్క్రీన్‌పై ఎంపికల క్రమాన్ని నిర్ణయిస్తుంది</string>
     <string name="emojis_count">ఎమోజీల లెక్క</string>
-    <string name="sequence_num">క్రమం సంఖ్య</string>
-    <string name="original_filename">అసలు ఫైల్ పేరు</string>
     <string name="add_original_filename">అసలు ఫైల్ పేరును జోడించండి</string>
     <string name="replace_sequence_number">క్రమం సంఖ్యను భర్తీ చేయండి</string>
     <string name="add_original_filename_sub">ప్రారంభించబడితే, అవుట్‌పుట్ చిత్రం పేరులో అసలు ఫైల్ పేరును జోడిస్తుంది</string>
     <string name="replace_sequence_number_sub">ప్రారంభించబడితే, మీరు బ్యాచ్ ప్రాసెసింగ్‌ని ఉపయోగిస్తే, స్టాండర్డ్ టైమ్‌స్టాంప్‌ని ఇమేజ్ సీక్వెన్స్ నంబర్‌కి భర్తీ చేస్తుంది</string>
-    <string name="filename_not_work_with_photopicker">ఫోటో పికర్ ఇమేజ్ సోర్స్ ఎంచుకుంటే అసలు ఫైల్ పేరుని జోడించడం పని చేయదు</string>
     <string name="load_image_from_net">నెట్ నుండి చిత్రాన్ని లోడ్ చేయండి</string>
     <string name="load_image_from_net_sub">మీకు కావాలంటే ప్రివ్యూ చేయడానికి, జూమ్ చేయడానికి, సవరించడానికి మరియు సేవ్ చేయడానికి ఇంటర్నెట్ నుండి ఏదైనా చిత్రాన్ని లోడ్ చేయండి.</string>
     <string name="no_image">చిత్రం లేదు</string>
     <string name="image_link">చిత్రం లింక్</string>
     <string name="fill">పూరించండి</string>
     <string name="fit">ఫిట్</string>
-    <string name="content_scale">కంటెంట్ స్కేల్</string>
     <string name="explicit_description">వెడల్పు మరియు ఎత్తు పరామితి ద్వారా అందించబడిన ఇమేజ్‌కి ప్రతి చిత్రాన్ని బలవంతం చేస్తుంది - కారక నిష్పత్తిని మార్చవచ్చు</string>
     <string name="flexible_description">వెడల్పు లేదా ఎత్తు పరామితి ద్వారా అందించబడిన పొడవాటి వైపు ఉన్న చిత్రాలకు చిత్రాల పరిమాణాన్ని మారుస్తుంది, సేవ్ చేసిన తర్వాత అన్ని పరిమాణ గణనలు చేయబడతాయి - కారక నిష్పత్తిని ఉంచుతుంది</string>
     <string name="brightness">ప్రకాశం</string>
@@ -245,7 +238,6 @@
     <string name="sphere_refraction">గోళ వక్రీభవనం</string>
     <string name="refractive_index">వక్రీభవన సూచిక</string>
     <string name="glass_sphere_refraction">గ్లాస్ స్పియర్ వక్రీభవనం</string>
-    <string name="color_matrix">రంగు మాతృక</string>
     <string name="opacity">అస్పష్టత</string>
     <string name="limits_resize">పరిమితుల పరిమాణాన్ని మార్చండి</string>
     <string name="sketch">స్కెచ్</string>
@@ -304,8 +296,6 @@
     <string name="auto_cache_clearing">ఆటో కాష్ క్లియరింగ్</string>
     <string name="create">సృష్టించు</string>
     <string name="tools">ఉపకరణాలు</string>
-    <string name="group_options_by_type">రకం ద్వారా సమూహ ఎంపికలు</string>
-    <string name="group_options_by_type_sub">కస్టమ్ జాబితా అమరికకు బదులుగా వాటి రకాన్ని బట్టి ప్రధాన స్క్రీన్‌పై సమూహాల ఎంపికలు</string>
     <string name="cannot_change_arrangement_while_options_grouping_enabled">ఎంపిక సమూహీకరణ ప్రారంభించబడినప్పుడు అమరికను మార్చలేరు</string>
     <string name="edit_screenshot">స్క్రీన్‌షాట్‌ని సవరించండి</string>
     <string name="secondary_customization">ద్వితీయ అనుకూలీకరణ</string>
@@ -350,7 +340,6 @@
     <string name="blur_radius">బ్లర్ వ్యాసార్థం</string>
     <string name="draw_mode">డ్రా మోడ్</string>
     <string name="create_issue">సమస్యను సృష్టించండి</string>
-    <string name="something_went_wrong_emphasis">అయ్యో… ఏదో తప్పు జరిగింది. దిగువ ఎంపికలను ఉపయోగించి మీరు నాకు వ్రాయవచ్చు మరియు నేను పరిష్కారాన్ని కనుగొనడానికి ప్రయత్నిస్తాను</string>
     <string name="resize_and_convert">పరిమాణాన్ని మార్చండి మరియు మార్చండి</string>
     <string name="resize_and_convert_sub">ఇచ్చిన చిత్రాల పరిమాణాన్ని మార్చండి లేదా వాటిని ఇతర ఫార్మాట్‌లకు మార్చండి. ఒకే చిత్రాన్ని ఎంచుకుంటే EXIF మెటాడేటా కూడా ఇక్కడ సవరించబడుతుంది.</string>
     <string name="crashlytics_sub">ఇది క్రాష్ నివేదికలను మాన్యువల్‌గా సేకరించడానికి యాప్‌ని అనుమతిస్తుంది</string>
@@ -369,7 +358,6 @@
     <string name="pick_at_least_two_images">కనీసం 2 చిత్రాలను ఎంచుకోండి</string>
     <string name="output_image_scale">అవుట్‌పుట్ ఇమేజ్ స్కేల్</string>
     <string name="scale_small_images_to_large">చిన్న చిత్రాలను పెద్దదిగా స్కేల్ చేయండి</string>
-    <string name="image_orientation">చిత్రం ఓరియంటేషన్</string>
     <string name="horizontal">అడ్డంగా</string>
     <string name="vertical">నిలువుగా</string>
     <string name="scale_small_images_to_large_sub">ప్రారంభించబడితే, చిన్న చిత్రాలు వరుసగా పెద్దదానికి స్కేల్ చేయబడతాయి</string>
@@ -410,7 +398,6 @@
     <string name="pixelation_sub">గోప్యత బ్లర్ లాగానే ఉంటుంది, కానీ బ్లర్ చేయడానికి బదులుగా పిక్సెల్‌లు</string>
     <string name="app_bars_shadow">యాప్ బార్‌లు</string>
     <string name="app_bars_shadow_sub">యాప్ బార్‌ల వెనుక షాడో డ్రాయింగ్‌ను ప్రారంభిస్తుంది</string>
-    <string name="value_in_range">%1$s - %2$s పరిధిలో విలువ</string>
     <string name="auto_rotate_limits">ఆటో రొటేట్</string>
     <string name="auto_rotate_limits_sub">ఇమేజ్ ఓరియంటేషన్ కోసం పరిమితి పెట్టెని స్వీకరించడానికి అనుమతిస్తుంది</string>
     <string name="auto_pin_sub">ప్రారంభించబడితే, స్వయంచాలకంగా సేవ్ చేయబడిన చిత్రాన్ని క్లిప్‌బోర్డ్‌కు జోడిస్తుంది</string>
@@ -436,7 +423,6 @@
     <string name="hermite_sub">గణిత ఇంటర్‌పోలేషన్ టెక్నిక్ ఒక మృదువైన మరియు నిరంతర వక్రతను రూపొందించడానికి ఒక వక్ర భాగపు ముగింపు బిందువుల వద్ద విలువలు మరియు ఉత్పన్నాలను ఉపయోగిస్తుంది</string>
     <string name="lanczos_sub">పిక్సెల్ విలువలకు వెయిటెడ్ సింక్ ఫంక్షన్‌ని వర్తింపజేయడం ద్వారా అధిక-నాణ్యత ఇంటర్‌పోలేషన్‌ను నిర్వహించే రీసాంప్లింగ్ పద్ధతి</string>
     <string name="mitchell_sub">స్కేల్ చేయబడిన ఇమేజ్‌లో షార్ప్‌నెస్ మరియు యాంటీ-అలియాసింగ్ మధ్య సమతుల్యతను సాధించడానికి సర్దుబాటు చేయగల పారామితులతో కన్వల్యూషన్ ఫిల్టర్‌ని ఉపయోగించే రీసాంప్లింగ్ పద్ధతి</string>
-    <string name="spline_sub">వక్రరేఖ లేదా ఉపరితలం, అనువైన మరియు నిరంతర ఆకార ప్రాతినిధ్యాన్ని సజావుగా ఇంటర్‌పోలేట్ చేయడానికి మరియు అంచనా వేయడానికి పీస్‌వైస్-డిఫైన్డ్ పాలినోమియల్ ఫంక్షన్‌లను ఉపయోగిస్తుంది</string>
     <string name="saved_to_original">అసలు గమ్యస్థానంలో %1$s పేరుతో ఓవర్‌రైట్ చేయబడిన ఫైల్</string>
     <string name="magnifier">మాగ్నిఫైయర్</string>
     <string name="magnifier_sub">మెరుగైన ప్రాప్యత కోసం డ్రాయింగ్ మోడ్‌లలో వేలు ఎగువన మాగ్నిఫైయర్‌ని ప్రారంభిస్తుంది</string>
@@ -480,7 +466,6 @@
     <string name="false_floyd_steinberg_dithering">ఫాల్స్ ఫ్లాయిడ్ స్టెయిన్‌బర్గ్ డిథరింగ్</string>
     <string name="random_dithering">రాండమ్ డిథరింగ్</string>
     <string name="simple_threshold_dithering">సాధారణ థ్రెషోల్డ్ డైథరింగ్</string>
-    <string name="b_spline_sub">ఒక వక్రత లేదా ఉపరితలం, అనువైన మరియు నిరంతర ఆకార ప్రాతినిధ్యాన్ని సజావుగా ఇంటర్‌పోలేట్ చేయడానికి మరియు అంచనా వేయడానికి పీస్‌వైస్-డిఫైన్డ్ బైక్యూబిక్ బహుపది ఫంక్షన్‌లను ఉపయోగిస్తుంది</string>
     <string name="native_stack_blur">స్థానిక స్టాక్ బ్లర్</string>
     <string name="tilt_shift">టిల్ట్ షిఫ్ట్</string>
     <string name="anaglyph">అనాగ్లిఫ్</string>
@@ -573,8 +558,6 @@
     <string name="max_colors_count">గరిష్ట రంగుల సంఖ్య</string>
     <string name="updates">నవీకరణలు</string>
     <string name="allow_betas">బీటాలను అనుమతించండి</string>
-    <string name="draw_arrows">బాణాలు గీయండి</string>
-    <string name="draw_arrows_sub">ప్రారంభించబడితే డ్రాయింగ్ మార్గం పాయింటింగ్ బాణం వలె సూచించబడుతుంది</string>
     <string name="enhanced_circle_pixelation">మెరుగైన సర్కిల్ పిక్సెలేషన్</string>
     <string name="remove_color">రంగును తీసివేయండి</string>
     <string name="recode">రీకోడ్ చేయండి</string>
@@ -701,10 +684,7 @@
     <string name="use_size_of_first_frame_sub">పేర్కొన్న పరిమాణాన్ని మొదటి ఫ్రేమ్ కొలతలతో భర్తీ చేయండి</string>
     <string name="repeat_count">రిపీట్ కౌంట్</string>
     <string name="frame_delay">ఫ్రేమ్ ఆలస్యం</string>
-    <string name="millis">మిల్లీస్</string>
     <string name="fps">FPS</string>
-    <string name="use_lasso">లాస్సో ఉపయోగించండి</string>
-    <string name="use_lasso_sub">ఎరేసింగ్ చేయడానికి డ్రాయింగ్ మోడ్‌లో లాస్సోని ఉపయోగిస్తుంది</string>
     <string name="original_image_preview_alpha">ఒరిజినల్ ఇమేజ్ ప్రివ్యూ ఆల్ఫా</string>
     <string name="masks">ముసుగులు</string>
     <string name="add_mask">మాస్క్ జోడించండి</string>
@@ -712,7 +692,6 @@
     <string name="mask_filter">మాస్క్ ఫిల్టర్</string>
     <string name="mask_filter_sub">ఇచ్చిన మాస్క్‌డ్ ఏరియాల్లో ఫిల్టర్ చైన్‌లను వర్తింపజేయండి, ప్రతి మాస్క్ ఏరియా దాని స్వంత ఫిల్టర్‌ల సెట్‌ను గుర్తించగలదు</string>
     <string name="explicit">స్పష్టమైన</string>
-    <string name="options_arrangement">ఎంపికల అమరిక</string>
     <string name="shadows">నీడలు</string>
     <string name="lookup">పైకి చూడు</string>
     <string name="donation">దానం</string>
@@ -740,7 +719,6 @@
     <string name="no_data">సమాచారం లేదు</string>
     <string name="download_description">Tesseract OCR యొక్క సరైన పనితీరు కోసం అదనపు శిక్షణ డేటా (%1$s) మీ పరికరానికి డౌన్‌లోడ్ చేయబడాలి. \nమీరు %2$s డేటాను డౌన్‌లోడ్ చేయాలనుకుంటున్నారా?</string>
     <string name="download">డౌన్‌లోడ్ చేయండి</string>
-    <string name="no_connection">కనెక్షన్ లేదు, రైలు నమూనాలను డౌన్‌లోడ్ చేయడానికి దాన్ని తనిఖీ చేసి, మళ్లీ ప్రయత్నించండి</string>
     <string name="downloaded_languages">డౌన్‌లోడ్ చేయబడిన భాషలు</string>
     <string name="available_languages">అందుబాటులో ఉన్న భాషలు</string>
     <string name="segmentation_mode">సెగ్మెంటేషన్ మోడ్</string>
@@ -750,7 +728,6 @@
     <string name="stitch_mode">స్టిచ్ మోడ్</string>
     <string name="rows_count">వరుసల కౌంట్</string>
     <string name="columns_count">నిలువు వరుసల సంఖ్య</string>
-    <string name="use_pixel_switch">పిక్సెల్ స్విచ్ ఉపయోగించండి</string>
     <string name="use_pixel_switch_sub">మీరు ఆధారితమైన Google మెటీరియల్‌కు బదులుగా పిక్సెల్ లాంటి స్విచ్ ఉపయోగించబడుతుంది</string>
     <string name="slide">స్లయిడ్</string>
     <string name="side_by_side">పక్కపక్కన</string>
@@ -758,7 +735,6 @@
     <string name="transparency">పారదర్శకత</string>
     <string name="favorite">ఇష్టమైన</string>
     <string name="no_favorite_filters">ఇంకా ఇష్టమైన ఫిల్టర్‌లు ఏవీ జోడించబడలేదు</string>
-    <string name="b_spline">బి స్ప్లైన్</string>
     <string name="regular">రెగ్యులర్</string>
     <string name="blur_edges">అంచులను అస్పష్టం చేయండి</string>
     <string name="blur_edges_sub">ప్రారంభించబడితే దాని చుట్టూ ఉన్న ఖాళీలను ఒకే రంగుకు బదులుగా పూరించడానికి అసలైన చిత్రం కింద అస్పష్టమైన అంచులను గీస్తుంది</string>
@@ -812,8 +788,6 @@
     <string name="apng_type_to_image">చిత్రాలకు APNG</string>
     <string name="apng_type_to_image_sub">APNG ఫైల్‌ను చిత్రాల బ్యాచ్‌గా మార్చండి</string>
     <string name="apng_type_to_apng_sub">చిత్రాల బ్యాచ్‌ని APNG ఫైల్‌గా మార్చండి</string>
-    <string name="zip">జిప్</string>
-    <string name="zip_sub">ఇచ్చిన ఫైల్‌లు లేదా చిత్రాల నుండి జిప్ ఫైల్‌ను సృష్టించండి</string>
     <string name="drag_handle_width">హ్యాండిల్ వెడల్పును లాగండి</string>
     <string name="confetti_type">కాన్ఫెట్టి రకం</string>
     <string name="festive">పండుగ</string>
@@ -834,8 +808,6 @@
     <string name="auto_paste_sub">క్లిప్‌బోర్డ్ డేటాను ఆటోమేటిక్‌గా అతికించడానికి యాప్‌ని అనుమతిస్తుంది, కనుక ఇది ప్రధాన స్క్రీన్‌పై కనిపిస్తుంది మరియు మీరు దీన్ని ప్రాసెస్ చేయగలరు</string>
     <string name="harmonization_color">హార్మోనైజేషన్ రంగు</string>
     <string name="harmonization_level">హార్మోనైజేషన్ స్థాయి</string>
-    <string name="lanczos_bessel">లాంజోస్ బెస్సెల్</string>
-    <string name="lanczos_bessel_sub">పిక్సెల్ విలువలకు బెస్సెల్ (జింక్) ఫంక్షన్‌ని వర్తింపజేయడం ద్వారా అధిక-నాణ్యత ఇంటర్‌పోలేషన్‌ను నిర్వహించే రీసాంప్లింగ్ పద్ధతి</string>
     <string name="gif_type_to_jxl">GIF నుండి JXL</string>
     <string name="gif_type_to_jxl_sub">GIF చిత్రాలను JXL యానిమేటెడ్ చిత్రాలుగా మార్చండి</string>
     <string name="apng_type_to_jxl">APNG నుండి JXL</string>
@@ -854,8 +826,6 @@
     <string name="compression_type">కుదింపు రకం</string>
     <string name="speed_sub">ఫలితంగా ఇమేజ్ డీకోడింగ్ వేగాన్ని నియంత్రిస్తుంది, ఇది ఫలిత చిత్రాన్ని వేగంగా తెరవడంలో సహాయపడుతుంది, %1$s విలువ అంటే నెమ్మదిగా డీకోడింగ్ అవుతుంది, అయితే %2$s - వేగంగా, ఈ సెట్టింగ్ అవుట్‌పుట్ చిత్ర పరిమాణాన్ని పెంచుతుంది</string>
     <string name="sorting">క్రమబద్ధీకరణ</string>
-    <string name="sort_by_date">తేదీ</string>
-    <string name="sort_by_date_reversed">తేదీ (రివర్స్డ్)</string>
     <string name="sort_by_name">పేరు</string>
     <string name="sort_by_name_reversed">పేరు (రివర్స్డ్)</string>
     <string name="channels_configuration">ఛానెల్‌ల కాన్ఫిగరేషన్</string>
@@ -905,8 +875,6 @@
     <string name="legacy">వారసత్వం</string>
     <string name="lstm_network">LSTM నెట్‌వర్క్</string>
     <string name="legacy_and_lstm">లెగసీ &amp; LSTM</string>
-    <string name="convert">మార్చు</string>
-    <string name="convert_sub">ఇమేజ్ బ్యాచ్‌లను ఇచ్చిన ఆకృతికి మార్చండి</string>
     <string name="add_new_folder">కొత్త ఫోల్డర్‌ని జోడించండి</string>
     <string name="tag_bits_per_sample">ప్రతి నమూనాకు బిట్స్</string>
     <string name="tag_compression">కుదింపు</string>
@@ -1074,7 +1042,6 @@
     <string name="draw_regular_star">రెగ్యులర్ స్టార్ గీయండి</string>
     <string name="draw_regular_star_sub">ఉచిత ఫారమ్‌కు బదులుగా రెగ్యులర్‌గా ఉండే నక్షత్రాన్ని గీయండి</string>
     <string name="antialias">యాంటిలియాస్</string>
-    <string name="antialias_sub">పదునైన అంచులను నిరోధించడానికి యాంటీఅలియాసింగ్‌ని ప్రారంభిస్తుంది</string>
     <string name="open_edit_instead_of_preview">ప్రివ్యూకి బదులుగా సవరణను తెరవండి</string>
     <string name="open_edit_instead_of_preview_sub">మీరు ImageToolboxలో తెరవడానికి (ప్రివ్యూ) చిత్రాన్ని ఎంచుకున్నప్పుడు, ప్రివ్యూకి బదులుగా సవరణ ఎంపిక షీట్ తెరవబడుతుంది</string>
     <string name="document_scanner">డాక్యుమెంట్ స్కానర్</string>
@@ -1089,7 +1056,6 @@
     <string name="enter_percentage">శాతాన్ని నమోదు చేయండి</string>
     <string name="allow_enter_by_text_field">టెక్స్ట్ ఫీల్డ్ ద్వారా నమోదు చేయడానికి అనుమతించండి</string>
     <string name="allow_enter_by_text_field_sub">ప్రీసెట్‌ల ఎంపిక వెనుక ఉన్న టెక్స్ట్ ఫీల్డ్‌ను ఎనేబుల్ చేస్తుంది, వాటిని ఫ్లైలో నమోదు చేయండి</string>
-    <string name="scale_color_space">స్కేల్ కలర్ స్పేస్</string>
     <string name="linear">లీనియర్</string>
     <string name="equalize_histogram_pixelation">హిస్టోగ్రాం పిక్సెలేషన్‌ను సమం చేయండి</string>
     <string name="grid_size_x">గ్రిడ్ పరిమాణం X</string>
@@ -1107,7 +1073,6 @@
     <string name="no_template_filters">టెంప్లేట్ ఫిల్టర్‌లు జోడించబడలేదు</string>
     <string name="create_new">క్రొత్తదాన్ని సృష్టించండి</string>
     <string name="scanned_qr_code_isnt_filter_template">స్కాన్ చేయబడిన QR కోడ్ చెల్లుబాటు అయ్యే ఫిల్టర్ టెంప్లేట్ కాదు</string>
-    <string name="scan_qr_code">QR కోడ్‌ని స్కాన్ చేయండి</string>
     <string name="opened_file_have_no_filter_template">ఎంచుకున్న ఫైల్‌లో ఫిల్టర్ టెంప్లేట్ డేటా లేదు</string>
     <string name="create_template">టెంప్లేట్ సృష్టించండి</string>
     <string name="template_name">టెంప్లేట్ పేరు</string>
@@ -1122,7 +1087,6 @@
     <string name="added_filter_template">\"%1$s\" (%2$s) పేరుతో ఫిల్టర్ టెంప్లేట్ జోడించబడింది</string>
     <string name="filter_preview">ఫిల్టర్ ప్రివ్యూ</string>
     <string name="qr_code">QR &amp; బార్‌కోడ్</string>
-    <string name="qr_code_sub">QR కోడ్‌ని స్కాన్ చేయండి మరియు దాని కంటెంట్‌ను పొందండి లేదా కొత్తదాన్ని రూపొందించడానికి మీ స్ట్రింగ్‌ను అతికించండి</string>
     <string name="code_content">కోడ్ కంటెంట్</string>
     <string name="scan_qr_code_to_replace_content">ఫీల్డ్‌లోని కంటెంట్‌ని భర్తీ చేయడానికి ఏదైనా బార్‌కోడ్‌ని స్కాన్ చేయండి లేదా ఎంచుకున్న రకంతో కొత్త బార్‌కోడ్‌ను రూపొందించడానికి ఏదైనా టైప్ చేయండి</string>
     <string name="qr_description">QR వివరణ</string>
@@ -1257,7 +1221,6 @@
     <string name="fit_to_bounds">హద్దులకు సరిపోతాయి</string>
     <string name="fit_to_bounds_sub">కావలసిన ప్రవర్తనను సాధించడానికి ఈ పరామితితో క్రాప్ రీసైజ్ మోడ్‌ను కలపండి (క్రాప్/ఫిట్ టు యాస్పెక్ట్ రేషియో)</string>
     <string name="languages_imported">భాషలు విజయవంతంగా దిగుమతి అయ్యాయి</string>
-    <string name="backup_ocr_models">OCR మోడల్‌లను బ్యాకప్ చేయండి</string>
     <string name="import_word">దిగుమతి</string>
     <string name="export">ఎగుమతి చేయండి</string>
     <string name="position">స్థానం</string>
@@ -1277,7 +1240,6 @@
     <string name="hdr">HDR</string>
     <string name="gotham">గోతం</string>
     <string name="simple_sketch">సాధారణ స్కెచ్</string>
-    <string name="soft_glow">సాఫ్ట్ గ్లో</string>
     <string name="color_poster">రంగు పోస్టర్</string>
     <string name="tri_tone">ట్రై టోన్</string>
     <string name="third_color">మూడవ రంగు</string>
@@ -1384,7 +1346,6 @@
     <string name="noise_generation_sub">పెర్లిన్ లేదా ఇతర రకాల వంటి విభిన్న శబ్దాలను రూపొందించండి</string>
     <string name="frequency">ఫ్రీక్వెన్సీ</string>
     <string name="noise_type">శబ్దం రకం</string>
-    <string name="rotation_type">భ్రమణ రకం</string>
     <string name="fractal_type">ఫ్రాక్టల్ రకం</string>
     <string name="octaves">అష్టపదులు</string>
     <string name="lacunarity">లాకునారిటీ</string>
@@ -1468,8 +1429,6 @@
     <string name="grant_camera_permission_to_capture_image">చిత్రాన్ని క్యాప్చర్ చేయడానికి సెట్టింగ్‌లలో కెమెరా అనుమతిని మంజూరు చేయండి</string>
     <string name="layout">లేఅవుట్</string>
     <string name="main_screen_title">ప్రధాన స్క్రీన్ శీర్షిక</string>
-    <string name="constant_rate_factor">స్థిరమైన రేటు కారకం (CRF)</string>
-    <string name="crf_sub">%1$s విలువ అంటే స్లో కంప్రెషన్, ఫలితంగా ఫైల్ పరిమాణం చాలా తక్కువగా ఉంటుంది. %2$s అంటే వేగవంతమైన కుదింపు, ఫలితంగా పెద్ద ఫైల్ ఏర్పడుతుంది.</string>
     <string name="lut_library">లట్ లైబ్రరీ</string>
     <string name="lut_library_sub">LUTల సేకరణను డౌన్‌లోడ్ చేయండి, మీరు డౌన్‌లోడ్ చేసిన తర్వాత దరఖాస్తు చేసుకోవచ్చు</string>
     <string name="lut_library_update_sub">LUTల సేకరణను నవీకరించండి (కొత్తవి మాత్రమే క్యూలో ఉంచబడతాయి), వీటిని డౌన్‌లోడ్ చేసిన తర్వాత మీరు దరఖాస్తు చేసుకోవచ్చు</string>
@@ -1508,7 +1467,6 @@
     <string name="settings_group_visibility_visible">\"%1$s\" సమూహాన్ని సెట్ చేయడం డిఫాల్ట్‌గా విస్తరించబడుతుంది</string>
     <string name="base_64_tools">Base64 సాధనాలు</string>
     <string name="base_64_tools_sub">Base64 స్ట్రింగ్‌ని ఇమేజ్‌కి డీకోడ్ చేయండి లేదా ఇమేజ్‌ని Base64 ఫార్మాట్‌కి ఎన్‌కోడ్ చేయండి</string>
-    <string name="base_64">బేస్64</string>
     <string name="not_a_valid_base_64">అందించిన విలువ చెల్లుబాటు అయ్యే Base64 స్ట్రింగ్ కాదు</string>
     <string name="copy_not_a_valid_base_64">ఖాళీ లేదా చెల్లని Base64 స్ట్రింగ్‌ను కాపీ చేయడం సాధ్యపడదు</string>
     <string name="paste_base_64">బేస్ 64ని అతికించండి</string>
@@ -1516,8 +1474,6 @@
     <string name="base_64_tips">Base64 స్ట్రింగ్‌ను కాపీ చేయడానికి లేదా సేవ్ చేయడానికి చిత్రాన్ని లోడ్ చేయండి. మీరు స్ట్రింగ్‌ను కలిగి ఉన్నట్లయితే, చిత్రాన్ని పొందేందుకు మీరు దానిని పైన అతికించవచ్చు</string>
     <string name="save_base_64">బేస్ 64ని సేవ్ చేయండి</string>
     <string name="share_base_64">Share Base64</string>
-    <string name="options">ఎంపికలు</string>
-    <string name="actions">చర్యలు</string>
     <string name="import_base_64">దిగుమతి బేస్64</string>
     <string name="base_64_actions">బేస్ 64 చర్యలు</string>
     <string name="add_outline">అవుట్‌లైన్ జోడించండి</string>
@@ -1546,8 +1502,6 @@
     <string name="mesh_gradients">మెష్ గ్రేడియంట్స్</string>
     <string name="collection_mesh_gradients_sub">మెష్ గ్రేడియంట్స్ యొక్క ఆన్‌లైన్ సేకరణను చూడండి</string>
     <string name="wrong_font">TTF మరియు OTF ఫాంట్‌లను మాత్రమే దిగుమతి చేసుకోవచ్చు</string>
-    <string name="import_font">ఫాంట్‌ను దిగుమతి చేయండి (TTF/OTF)</string>
-    <string name="export_fonts">ఫాంట్‌లను ఎగుమతి చేయండి</string>
     <string name="imported_fonts">దిగుమతి చేసుకున్న ఫాంట్‌లు</string>
     <string name="error_while_saving">ప్రయత్నాన్ని సేవ్ చేస్తున్నప్పుడు లోపం, అవుట్‌పుట్ ఫోల్డర్‌ని మార్చడానికి ప్రయత్నించండి</string>
     <string name="filename_is_not_set">ఫైల్ పేరు సెట్ చేయబడలేదు</string>
@@ -1584,8 +1538,6 @@
     <string name="gradient_maker_type_image_mesh_sub">ఇచ్చిన చిత్రాల పైభాగంలో మెష్ గ్రేడియంట్‌ని కంపోజ్ చేయండి</string>
     <string name="points_customization">పాయింట్ల అనుకూలీకరణ</string>
     <string name="grid_size">గ్రిడ్ పరిమాణం</string>
-    <string name="resolution_x">రిజల్యూషన్ X</string>
-    <string name="resolution_y">రిజల్యూషన్ Y</string>
     <string name="resolution">రిజల్యూషన్</string>
     <string name="pixel_by_pixel">పిక్సెల్ ద్వారా పిక్సెల్</string>
     <string name="highlight_color">హైలైట్ రంగు</string>
@@ -1593,8 +1545,6 @@
     <string name="scan_barcode">బార్‌కోడ్‌ని స్కాన్ చేయండి</string>
     <string name="height_ratio">ఎత్తు నిష్పత్తి</string>
     <string name="barcode_type">బార్‌కోడ్ రకం</string>
-    <string name="enforce_bw">B/W అమలు చేయండి</string>
-    <string name="enforce_bw_sub">బార్‌కోడ్ చిత్రం పూర్తిగా నలుపు మరియు తెలుపు రంగులో ఉంటుంది మరియు యాప్ యొక్క థీమ్ ద్వారా రంగు వేయబడదు</string>
     <string name="barcodes_sub">ఏదైనా బార్‌కోడ్‌ని (QR, EAN, AZTEC, …) స్కాన్ చేయండి మరియు దాని కంటెంట్‌ను పొందండి లేదా కొత్తదాన్ని రూపొందించడానికి మీ వచనాన్ని అతికించండి</string>
     <string name="no_barcode_found">బార్‌కోడ్ కనుగొనబడలేదు</string>
     <string name="generated_barcode_will_be_here">రూపొందించిన బార్‌కోడ్ ఇక్కడ ఉంటుంది</string>
@@ -1724,8 +1674,6 @@
     <string name="target_lens_profile">JSON ఫార్మాట్‌లో టార్గెట్ లెన్స్ ప్రొఫైల్ ఫైల్</string>
     <string name="download_ready_lens_profiles">సిద్ధంగా ఉన్న లెన్స్ ప్రొఫైల్‌లను డౌన్‌లోడ్ చేయండి</string>
     <string name="part_percents">పార్ట్ శాతాలు</string>
-    <string name="export_as_json">JSONగా ఎగుమతి చేయండి</string>
-    <string name="export_as_json_sub">json ప్రాతినిధ్యంగా పాలెట్ డేటాతో స్ట్రింగ్‌ను కాపీ చేయండి</string>
     <string name="seam_carving">సీమ్ కార్వింగ్</string>
     <string name="home_screen">హోమ్ స్క్రీన్</string>
     <string name="lock_screen">లాక్ స్క్రీన్</string>
@@ -1746,7 +1694,6 @@
     <string name="processing_screenshot">స్క్రీన్‌షాట్‌ను ప్రాసెస్ చేస్తోంది</string>
     <string name="screenshot_not_captured_try_again">స్క్రీన్‌షాట్ క్యాప్చర్ చేయబడలేదు, మళ్లీ ప్రయత్నించండి</string>
     <string name="skipped_saving">సేవ్ చేయడం దాటవేయబడింది</string>
-    <string name="skipped_saving_multiple">%1$s ఫైల్‌లు దాటవేయబడ్డాయి</string>
     <string name="allow_skip_if_larger">పెద్దది అయితే దాటవేయడాన్ని అనుమతించండి</string>
     <string name="allow_skip_if_larger_sub">ఫలితంగా ఫైల్ పరిమాణం అసలైన దానికంటే పెద్దదిగా ఉంటే, కొన్ని సాధనాలు చిత్రాలను సేవ్ చేయడాన్ని దాటవేయడానికి అనుమతించబడతాయి</string>
     <string name="qr_type_calendar_event">క్యాలెండర్ ఈవెంట్</string>
@@ -1798,7 +1745,6 @@
     <string name="add_address">చిరునామాను జోడించండి</string>
     <string name="website">వెబ్సైట్</string>
     <string name="add_website">వెబ్‌సైట్‌ని జోడించండి</string>
-    <string name="formatted_name">ఫార్మాట్ చేయబడిన పేరు</string>
     <string name="qr_code_top_image">బార్‌కోడ్ పైన ఉంచడానికి ఈ చిత్రం ఉపయోగించబడుతుంది</string>
     <string name="code_customization">కోడ్ అనుకూలీకరణ</string>
     <string name="qr_logo_image">ఈ చిత్రం QR కోడ్ మధ్యలో లోగోగా ఉపయోగించబడుతుంది</string>
@@ -1806,8 +1752,6 @@
     <string name="logo_padding">లోగో పాడింగ్</string>
     <string name="logo_size">లోగో పరిమాణం</string>
     <string name="logo_corners">లోగో మూలలు</string>
-    <string name="fourth_eye">నాల్గవ కన్ను</string>
-    <string name="fourth_eye_description">దిగువ చివర మూలలో నాల్గవ కన్ను జోడించడం ద్వారా qr కోడ్‌కు కంటి సమరూపతను జోడిస్తుంది</string>
     <string name="pixel_shape">పిక్సెల్ ఆకారం</string>
     <string name="frame_shape">ఫ్రేమ్ ఆకారం</string>
     <string name="ball_shape">బంతి ఆకారం</string>
@@ -1818,7 +1762,6 @@
     <string name="hyper_os_sub">Xiaomi HyperOS వంటి శైలి</string>
     <string name="mask_pattern">ముసుగు నమూనా</string>
     <string name="code_may_be_not_scannable">ఈ కోడ్ స్కాన్ చేయలేకపోవచ్చు, అన్ని పరికరాలతో చదవగలిగేలా రూపాన్ని మార్చండి</string>
-    <string name="not_scannable">స్కాన్ చేయలేము</string>
     <string name="launcher_mode_sub">సాధనాలు మరింత కాంపాక్ట్‌గా ఉండటానికి హోమ్ స్క్రీన్ యాప్ లాంచర్ లాగా కనిపిస్తాయి</string>
     <string name="launcher_mode">లాంచర్ మోడ్</string>
     <string name="flood_fill_sub">ఎంచుకున్న బ్రష్ మరియు శైలితో ప్రాంతాన్ని నింపుతుంది</string>
@@ -1895,22 +1838,14 @@
     <string name="model_scunet_gray_15_fp16">సాధారణ శబ్దం, గ్రేస్కేల్ చిత్రాలు</string>
     <string name="model_scunet_gray_25_fp16">సాధారణ శబ్దం, గ్రేస్కేల్ చిత్రాలు, బలమైనవి</string>
     <string name="model_scunet_gray_50_fp16">సాధారణ శబ్దం, గ్రేస్కేల్ చిత్రాలు, బలమైనవి</string>
-    <string name="model_jpeg_destroyer">సాధారణ కుదింపు</string>
-    <string name="model_jaywreck">సాధారణ కుదింపు</string>
-    <string name="model_h264">టెక్స్చరైజేషన్, h264 కుదింపు</string>
-    <string name="model_vhs">VHS కుదింపు</string>
     <string name="model_cinepak">ప్రామాణికం కాని కుదింపు (సినిపాక్, msvideo1, roq)</string>
     <string name="model_debink_v4">బింక్ కంప్రెషన్, జ్యామితిపై ఉత్తమం</string>
     <string name="model_debink_v5">బింక్ కంప్రెషన్, బలమైనది</string>
     <string name="model_debink_v6">బింక్ కంప్రెషన్, మృదువైన, వివరాలను కలిగి ఉంటుంది</string>
     <string name="model_antialias">మెట్ల-దశ ప్రభావాన్ని తొలగించడం, సున్నితంగా చేయడం</string>
-    <string name="model_kdm_scans">స్కాన్ చేసిన కళ/డ్రాయింగ్‌లు, తేలికపాటి కంప్రెషన్, మోయిర్</string>
-    <string name="model_bandage">రంగు బ్యాండింగ్</string>
-    <string name="model_halftone">నెమ్మదిగా, హాఫ్‌టోన్‌లను తొలగిస్తుంది</string>
     <string name="model_colorizer">గ్రేస్కేల్/బిడబ్ల్యు చిత్రాల కోసం సాధారణ కలర్‌రైజర్, మెరుగైన ఫలితాల కోసం DDColorని ఉపయోగించండి</string>
     <string name="model_deedge">అంచు తొలగింపు</string>
     <string name="model_desharpen">ఓవర్‌షార్పెనింగ్‌ను తొలగిస్తుంది</string>
-    <string name="model_dither">నెమ్మది, క్షీణించడం</string>
     <string name="model_gainres">యాంటీ-అలియాసింగ్, సాధారణ కళాఖండాలు, CGI</string>
     <string name="model_kdm003_scans">KDM003 స్కాన్ ప్రాసెసింగ్</string>
     <string name="model_nmkd_jaywreck3_lite">తేలికపాటి ఇమేజ్ మెరుగుదల మోడల్</string>
@@ -1922,7 +1857,6 @@
     <string name="model_jpeg_destroyer_v2">JPEG ఆర్టిఫ్యాక్ట్ రిమూవల్ V2</string>
     <string name="model_nmkd_h264_texturize">H.264 ఆకృతి మెరుగుదల</string>
     <string name="model_vhs_sharpen">VHS పదునుపెట్టడం మరియు మెరుగుదల</string>
-    <string name="merging">విలీనం</string>
     <string name="chunk_size">భాగం పరిమాణం</string>
     <string name="overlap_size">అతివ్యాప్తి పరిమాణం</string>
     <string name="note_chunk_info">%1$s px కంటే ఎక్కువ ఉన్న చిత్రాలు ముక్కలుగా చేసి, భాగాలుగా ప్రాసెస్ చేయబడతాయి, కనిపించే సీమ్‌లను నిరోధించడానికి వీటిని అతివ్యాప్తి చేస్తాయి.</string>
@@ -1962,7 +1896,6 @@
     <string name="model_spongecolor_lite">సాధారణ మరియు వేగవంతమైన రంగులు, కార్టూన్లు, ఆదర్శం కాదు</string>
     <string name="model_deblr">చిత్ర అస్పష్టతను కొద్దిగా తగ్గిస్తుంది, కళాఖండాలను పరిచయం చేయకుండా పదును మెరుగుపరుస్తుంది.</string>
     <string name="processing_channel">దీర్ఘకాలిక కార్యకలాపాలు</string>
-    <string name="processing_image">చిత్రాన్ని ప్రాసెస్ చేస్తోంది</string>
     <string name="processing">ప్రాసెసింగ్</string>
     <string name="model_artifacts_jpg_0_20">చాలా తక్కువ నాణ్యత గల చిత్రాలలో (0–20%) భారీ JPEG కంప్రెషన్ కళాఖండాలను తొలగిస్తుంది.</string>
     <string name="model_artifacts_jpg_20_40">అత్యంత కుదించబడిన చిత్రాలలో (20–40%) బలమైన JPEG కళాఖండాలను తగ్గిస్తుంది.</string>
@@ -1970,7 +1903,6 @@
     <string name="model_artifacts_jpg_60_80">తేలికపాటి JPEG కళాఖండాలను అధిక నాణ్యత గల చిత్రాలలో (60–80%) మెరుగుపరుస్తుంది.</string>
     <string name="model_artifacts_jpg_80_100">దాదాపు నష్టం లేని చిత్రాలలో (80–100%) చిన్న JPEG కళాఖండాలను సూక్ష్మంగా తగ్గిస్తుంది.</string>
     <string name="model_redetail_v2">చక్కటి వివరాలు మరియు అల్లికలను మెరుగుపరుస్తుంది, భారీ కళాఖండాలు లేకుండా గ్రహించిన పదును మెరుగుపరుస్తుంది.</string>
-    <string name="processing_finished">ప్రాసెసింగ్ పూర్తయింది</string>
     <string name="processing_failed">ప్రాసెసింగ్ విఫలమైంది</string>
     <string name="model_itf_skin_diffdetail_lite">సహజమైన రూపాన్ని, వేగం కోసం ఆప్టిమైజ్‌గా ఉంచుతూ చర్మ ఆకృతిని మరియు వివరాలను మెరుగుపరుస్తుంది.</string>
     <string name="model_sbdv_dejpeg">JPEG కంప్రెషన్ కళాఖండాలను తీసివేస్తుంది మరియు కంప్రెస్ చేయబడిన ఫోటోల కోసం చిత్ర నాణ్యతను పునరుద్ధరిస్తుంది.</string>
@@ -2003,7 +1935,6 @@
     </plurals>
     <string name="current_model_not_chunkable">ప్రస్తుత మోడల్ చంకింగ్‌కు మద్దతు ఇవ్వదు, చిత్రం అసలు కొలతలలో ప్రాసెస్ చేయబడుతుంది, ఇది అధిక మెమరీ వినియోగం మరియు తక్కువ-ముగింపు పరికరాలతో సమస్యలను కలిగిస్తుంది</string>
     <string name="chunking_disabled">చంకింగ్ డిజేబుల్ చేయబడింది, ఇమేజ్ అసలు కొలతల్లో ప్రాసెస్ చేయబడుతుంది, ఇది అధిక మెమరీ వినియోగం మరియు తక్కువ-ముగింపు పరికరాలతో సమస్యలకు కారణం కావచ్చు కానీ అనుమితిపై మెరుగైన ఫలితాలను ఇవ్వవచ్చు</string>
-    <string name="chunking">చంకింగ్</string>
     <string name="model_u2net">బ్యాక్‌గ్రౌండ్ రిమూవల్ కోసం హై-కచ్చితత్వంతో కూడిన ఇమేజ్ సెగ్మెంటేషన్ మోడల్</string>
     <string name="model_u2netp">తక్కువ మెమరీ వినియోగంతో వేగవంతమైన నేపథ్య తొలగింపు కోసం U2Net యొక్క తేలికపాటి వెర్షన్.</string>
     <string name="model_ddcolor">పూర్తి DDColor మోడల్ కనీస కళాఖండాలతో సాధారణ చిత్రాల కోసం అధిక-నాణ్యత రంగులను అందిస్తుంది. అన్ని రంగుల నమూనాల ఉత్తమ ఎంపిక.</string>
@@ -2036,7 +1967,6 @@
     <string name="start_drop">డ్రాప్ ప్రారంభించండి</string>
     <string name="end_drop">ఎండ్ డ్రాప్</string>
     <string name="downloading">డౌన్‌లోడ్ చేస్తోంది</string>
-    <string name="smooth_shapes">స్మూత్ ఆకారాలు</string>
     <string name="smooth_shapes_sub">మృదువైన, మరింత సహజమైన ఆకారాల కోసం ప్రామాణిక గుండ్రని దీర్ఘచతురస్రాలకు బదులుగా సూపర్‌ఎల్లిప్స్‌లను ఉపయోగించండి</string>
     <string name="shape_type">ఆకార రకం</string>
     <string name="cut">కట్</string>
@@ -2154,7 +2084,6 @@
     <string name="cant_remove_all">అన్ని పేజీలను తీసివేయలేరు</string>
     <string name="remove_pages_pdf">PDF పేజీలను తీసివేయండి</string>
     <string name="remove_pages_pdf_sub">PDF పత్రం నుండి నిర్దిష్ట పేజీలను తీసివేయండి</string>
-    <string name="tap_to_remove">తీసివేయడానికి నొక్కండి</string>
     <string name="manually">మాన్యువల్‌గా</string>
     <string name="crop_pdf">PDFని కత్తిరించండి</string>
     <string name="crop_pdf_sub">డాక్యుమెంట్ పేజీలను ఏదైనా హద్దులకు కత్తిరించండి</string>
@@ -2223,7 +2152,6 @@
     <string name="annotation_markup">మార్కప్</string>
     <string name="annotation_unknown">తెలియదు</string>
     <string name="annotations">ఉల్లేఖనాలు</string>
-    <string name="ungroup">సమూహాన్ని తీసివేయండి</string>
     <string name="add_shadow_sub">కాన్ఫిగర్ చేయగల రంగు మరియు ఆఫ్‌సెట్‌లతో లేయర్ వెనుక బ్లర్ షాడోని జోడించండి</string>
     <string name="distortion_filter">కంటెంట్ అవేర్ వక్రీకరణ</string>
     <string name="oom_description">ఈ చర్యను పూర్తి చేయడానికి తగినంత మెమరీ లేదు. దయచేసి చిన్న చిత్రాన్ని ఉపయోగించడం, ఇతర యాప్‌లను మూసివేయడం లేదా యాప్‌ని పునఃప్రారంభించడం ప్రయత్నించండి.</string>
@@ -2337,24 +2265,19 @@
     <string name="paddle_ocr_model_tamil">తమిళం</string>
     <string name="paddle_ocr_model_telugu">తెలుగు</string>
     <string name="shader">షేడర్</string>
-    <string name="shader_preset">షేడర్ ప్రీసెట్</string>
     <string name="no_shader_selected">షేడర్ ఏదీ ఎంచుకోబడలేదు</string>
     <string name="shader_studio">షేడర్ స్టూడియో</string>
     <string name="shader_studio_sub">అనుకూల ఫ్రాగ్మెంట్ షేడర్‌లను సృష్టించండి, సవరించండి, ధృవీకరించండి, దిగుమతి చేయండి మరియు ఎగుమతి చేయండి</string>
     <string name="saved_shaders">సేవ్ చేసిన షేడర్‌లు</string>
     <string name="shader_library_sub">సేవ్ చేసిన షేడర్‌లను తెరవండి, డూప్లికేట్ చేయండి, ఎగుమతి చేయండి, షేర్ చేయండి లేదా తొలగించండి</string>
-    <string name="new_shader">కొత్త షేడర్</string>
     <string name="shader_file">షేడర్ ఫైల్</string>
-    <string name="itshader_json">.itshader JSON</string>
     <string name="shader_params_count">పారామితులు: %1$d</string>
-    <string name="shader_source">షేడర్ మూలం</string>
     <string name="shader_main_body_info">void main() బాడీని మాత్రమే వ్రాయండి. UV కోఆర్డినేట్‌ల కోసం textureCoordinate మరియు సోర్స్ శాంప్లర్‌గా inputImageTextureని ఉపయోగించండి.</string>
     <string name="shader_helper_code">విధులు</string>
     <string name="shader_helper_code_info">ఐచ్ఛిక సహాయక విధులు, స్థిరాంకాలు మరియు నిర్మాణాలు void main()కు ముందు చొప్పించబడ్డాయి. పారామ్‌ల నుండి యూనిఫాంలు ఉత్పత్తి చేయబడతాయి.</string>
     <string name="shader_no_parameters">షేడర్‌కి సవరించగలిగే విలువలు అవసరమైనప్పుడు యూనిఫారాలను ఇక్కడ జోడించండి.</string>
     <string name="reset_shader">షేడర్‌ని రీసెట్ చేయండి</string>
     <string name="reset_shader_sub">ప్రస్తుత షేడర్ డ్రాఫ్ట్ క్లియర్ చేయబడుతుంది</string>
-    <string name="invalid_shader">చెల్లని షేడర్</string>
     <string name="shader_error_unsupported_version">మద్దతు లేని షేడర్ వెర్షన్ %1$d. మద్దతు ఉన్న సంస్కరణ: %2$d.</string>
     <string name="shader_error_blank_name">షేడర్ పేరు తప్పనిసరిగా ఖాళీగా ఉండకూడదు.</string>
     <string name="shader_error_blank_source">షేడర్ మూలం ఖాళీగా ఉండకూడదు.</string>
@@ -2404,7 +2327,6 @@
     <string name="always_clear_exif">ఎల్లప్పుడూ EXIF ని క్లియర్ చేయండి</string>
     <string name="always_clear_exif_sub">మెటాడేటాను ఉంచాలని సాధనం అభ్యర్థించినప్పటికీ, సేవ్‌లో ఇమేజ్ EXIF డేటాను తీసివేయండి</string>
     <string name="help_tips">సహాయం &amp; చిట్కాలు</string>
-    <string name="tutorials_count">%1$d ట్యుటోరియల్స్</string>
     <string name="open_tool">సాధనాన్ని తెరవండి</string>
     <string name="help_tips_settings_sub">ప్రధాన సాధనాలు, ఎగుమతి ఎంపికలు, PDF ఫ్లోలు, రంగు వినియోగాలు మరియు సాధారణ సమస్యల పరిష్కారాలను తెలుసుకోండి</string>
     <string name="help_category_getting_started">ప్రారంభించడం</string>
@@ -2876,9 +2798,6 @@
     <string name="help_tip_tool_arrangement_title">సాధనాలను అమర్చండి</string>
     <string name="help_tip_tool_arrangement_subtitle">సమూహం, ఆర్డర్, శోధన మరియు పిన్ సాధనాలు కాబట్టి ప్రధాన స్క్రీన్ మీ నిజమైన వర్క్‌ఫ్లోతో సరిపోలుతుంది</string>
     <string name="help_tip_tool_arrangement_page_title">ప్రధాన స్క్రీన్‌ను వేగంగా చేయండి</string>
-    <string name="help_tip_tool_arrangement_description">మీరు ఏ సాధనాలను ఎక్కువగా ఉపయోగిస్తున్నారో తెలుసుకున్న తర్వాత సాధన అమరిక సెట్టింగ్‌లు ట్యూన్ చేయడం విలువైనది. గ్రూపింగ్ అనేది అన్వేషణలో సహాయపడుతుంది, కస్టమ్ ఆర్డర్ కండరాల జ్ఞాపకశక్తికి సహాయపడుతుంది మరియు ఇష్టమైనవి పూర్తి జాబితా పెద్దదైనప్పటికీ రోజువారీ సాధనాలను అందుబాటులో ఉంచుతాయి.</string>
-    <string name="help_tip_tool_arrangement_step_1">యాప్‌ను నేర్చుకునేటప్పుడు లేదా టాస్క్ రకం ద్వారా ఆర్గనైజ్ చేయబడిన సాధనాలను మీరు ఇష్టపడుతున్నప్పుడు సమూహ మోడ్‌ని ఉపయోగించండి.</string>
-    <string name="help_tip_tool_arrangement_step_2">మీ తరచుగా ఉపయోగించే సాధనాలు మీకు ఇప్పటికే తెలిసినప్పుడు మరియు తక్కువ స్క్రోల్‌లు కావాలనుకున్నప్పుడు అనుకూల క్రమానికి మారండి.</string>
     <string name="help_tip_tool_arrangement_step_3">మీరు పేరుతో గుర్తుపెట్టుకునే అరుదైన సాధనాల కోసం శోధన సెట్టింగ్‌లు మరియు ఇష్టమైనవి కలిసి ఉపయోగించండి, కానీ అన్ని సమయాలలో కనిపించకూడదనుకోండి.</string>
     <string name="help_tip_large_files_title">పెద్ద ఫైళ్లను నిర్వహించండి</string>
     <string name="help_tip_large_files_subtitle">నెమ్మదిగా ఎగుమతులు, మెమరీ ఒత్తిడి మరియు ఊహించని విధంగా పెద్ద అవుట్‌పుట్‌ను నివారించండి</string>
@@ -3217,7 +3136,6 @@
     <string name="help_tip_wallpaper_export_step_3">వాల్‌పేపర్ లేకుంటే లేదా ఫీచర్ అందుబాటులో లేకుంటే, ఇది సాధారణంగా ఎడిటింగ్ సెట్టింగ్ కాకుండా సిస్టమ్, అనుమతి లేదా బిల్డ్-వేరియంట్ పరిమితి.</string>
     <string name="shape_by_interaction_throttle">కార్నర్స్ యానిమేషన్ థొరెటల్</string>
     <string name="copy_color_as">రంగును ఇలా కాపీ చేయండి</string>
-    <string name="hex_and_name">HEX + పేరు</string>
     <string name="model_modnet">మృదువైన జుట్టు మరియు అంచు నిర్వహణతో వేగవంతమైన వ్యక్తి కటౌట్‌ల కోసం పోర్ట్రెయిట్ మ్యాటింగ్ మోడల్.</string>
     <string name="model_zero_dcepp">జీరో-DCE++ కర్వ్ అంచనాను ఉపయోగించి వేగవంతమైన తక్కువ-కాంతి మెరుగుదల.</string>
     <string name="model_restormer_deraining">వర్షపు చారికలు మరియు తడి-వాతావరణ కళాఖండాలను తగ్గించడం కోసం రీస్టోర్మర్ ఇమేజ్ రీస్టోరేషన్ మోడల్.</string>
@@ -3380,14 +3298,12 @@
     <string name="time">సమయం</string>
     <string name="shine">ప్రకాశించు</string>
     <string name="dispersion">చెదరగొట్టడం</string>
-    <string name="samples">నమూనాలు</string>
     <string name="angle_coefficient">కోణ గుణకం</string>
     <string name="gradient_coefficient">గ్రేడియంట్ కోఎఫీషియంట్</string>
     <string name="grid_type">గ్రిడ్ రకం</string>
     <string name="distance_power">దూర శక్తి</string>
     <string name="scale_y">స్కేల్ Y</string>
     <string name="fuzziness">అస్పష్టత</string>
-    <string name="basis_type">ఆధార రకం</string>
     <string name="turbulence_factor">టర్బులెన్స్ ఫ్యాక్టర్</string>
     <string name="scaling">స్కేలింగ్</string>
     <string name="iterations">పునరావృత్తులు</string>
@@ -3406,9 +3322,6 @@
     <string name="grid_hexagonal">షట్కోణాకారం</string>
     <string name="grid_octagonal">అష్టభుజి</string>
     <string name="grid_triangular">త్రిభుజాకారం</string>
-    <string name="fbm_ridged">రిడ్జ్డ్</string>
-    <string name="fbm_vl_noise">VL శబ్దం</string>
-    <string name="fbm_sc_noise">SC శబ్దం</string>
     <string name="recent">ఇటీవలి</string>
     <string name="no_recent_filters">ఇంకా ఇటీవల ఉపయోగించిన ఫిల్టర్‌లు లేవు</string>
     <string name="search_keywords_texture_generation">ఆకృతి జనరేటర్ బ్రష్డ్ మెటల్ కాస్టిక్స్ సెల్యులార్ చెకర్‌బోర్డ్ మార్బుల్ ప్లాస్మా మెత్తని బొంత చెక్క ఇటుక మభ్యపెట్టే సెల్ క్లౌడ్ క్రాక్ ఫాబ్రిక్ ఆకులు తేనెగూడు మంచు లావా నెబ్యులా కాగితం తుప్పు ఇసుక పొగ రాతి భూభాగం స్థలాకృతి నీటి అలల</string>
@@ -3739,7 +3652,6 @@
     <string name="uuid_pattern_description">ఫైల్ పేరు ప్రత్యేకతను నిర్ధారించడానికి యాదృచ్ఛికంగా యూనివర్సల్లీ యూనిక్ ఐడెంటిఫైయర్ (UUID)ని రూపొందిస్తుంది.</string>
     <string name="rename_cannot_undone">ఫైల్‌ల పేరు మార్చడం రద్దు చేయబడదు. కొనసాగించడానికి ముందు కొత్త పేర్లు సరైనవని నిర్ధారించుకోండి.</string>
     <string name="confirm_rename_title">పేరు మార్చడాన్ని నిర్ధారించండి</string>
-    <string name="markup_layers_side_menu_settings">సైడ్ మెను సెట్టింగ్‌లు</string>
     <string name="markup_layers_side_menu_scale">మెనూ స్కేల్</string>
     <string name="markup_layers_side_menu_alpha">మెనూ ఆల్ఫా</string>
     <string name="auto_white_balance">ఆటో వైట్ బ్యాలెన్స్</string>
@@ -3999,10 +3911,8 @@
     <string name="duplicate_keep_oldest">అతి పురాతనమైనది</string>
     <string name="duplicate_keep_first_selected">మొదట ఎంపికైంది</string>
     <string name="keep">ఉంచండి</string>
-    <string name="texture_category_nature">ప్రకృతి</string>
     <string name="texture_category_materials">మెటీరియల్స్</string>
     <string name="texture_category_space">అంతరిక్షం</string>
-    <string name="texture_category_patterns">నమూనాలు</string>
     <string name="texture_category_abstract">వియుక్త</string>
     <string name="texture_category_ornaments">అలంకార నమూనాలు</string>
     <string name="texture_category_botany">వృక్షశాస్త్రం</string>
@@ -4053,7 +3963,6 @@
     <string name="storage_is_read_only">ఈ నిల్వ స్థానం చదవడానికి మాత్రమే. మరొక స్థానాన్ని ఎంచుకుని, మళ్లీ ప్రయత్నించండి</string>
     <string name="file_is_too_large">ఈ నిల్వ స్థానం లేదా ఆపరేషన్ కోసం ఫైల్ చాలా పెద్దదిగా ఉంది</string>
     <string name="file_io_error">ఫైల్ చదవడం లేదా వ్రాయడం సాధ్యం కాదు. నిల్వను మళ్లీ కనెక్ట్ చేసి, మళ్లీ ప్రయత్నించండి</string>
-    <string name="results_preview">ఫలితాల ప్రివ్యూ</string>
     <string name="raw_development">రా అభివృద్ధి</string>
     <string name="raw_output_color_space">అవుట్‌పుట్ కలర్ స్పేస్</string>
     <string name="raw_highlight_recovery">రికవరీని హైలైట్ చేయండి</string>
@@ -4610,7 +4519,6 @@
     <string name="model_aesfa_style_transfer">రిఫరెన్స్ ఇమేజ్ నుండి స్థానిక బ్రష్‌స్ట్రోక్‌లు, అల్లికలు, టోన్‌లు మరియు ప్రాదేశిక లక్షణాలను క్యాప్చర్ చేసే సౌందర్య ఫీచర్-అవేర్ స్టైల్ బదిలీ మోడల్.</string>
     <string name="model_vgg19_optimization_style_transfer">రిఫరెన్స్ ఇమేజ్ యొక్క రంగులు, అల్లికలు మరియు బ్రష్‌వర్క్‌లను పునఃసృష్టి చేయడానికి VGG19 ఫీచర్లు మరియు గ్రామ్ మ్యాట్రిక్‌లను ఉపయోగించే ఆప్టిమైజేషన్-ఆధారిత న్యూరల్ స్టైల్ బదిలీ మోడల్.</string>
     <string name="built_in_export_profiles">అంతర్నిర్మిత ప్రొఫైల్‌లు</string>
-    <string name="custom_export_profiles">అనుకూల ప్రొఫైల్‌లు</string>
     <string name="export_profile_web_optimized">వెబ్ ఆప్టిమైజ్ చేయబడింది</string>
     <string name="export_profile_web_thumbnail">వెబ్ సూక్ష్మచిత్రం</string>
     <string name="export_profile_instagram_square">Instagram చదరపు పోస్ట్</string>
@@ -4785,7 +4693,6 @@
     <string name="gmic_param_metal">మెటల్</string>
     <string name="gmic_param_minimum_brightness">కనిష్ట ప్రకాశం</string>
     <string name="gmic_param_minimum_red_blue_ratio_in_the_fringe">అంచులో కనిష్ట ఎరుపు:నీలం నిష్పత్తి</string>
-    <string name="gmic_param_mixer">మిక్సర్</string>
     <string name="gmic_param_mixer_mode">మిక్సర్ మోడ్</string>
     <string name="gmic_param_morph_radius">మార్ఫ్ వ్యాసార్థం</string>
     <string name="gmic_param_noon_for_midnight">అర్ధరాత్రికి మధ్యాహ్నం</string>
@@ -5532,7 +5439,6 @@
     <string name="progressive_scaling">ప్రోగ్రెసివ్ స్కేలింగ్</string>
     <string name="procedural_dampening">డంపింగ్</string>
     <string name="random_color_dispersion">యాదృచ్ఛిక రంగు వ్యాప్తి</string>
-    <string name="lama_model_link">లామా మోడల్‌ని డౌన్‌లోడ్ చేయండి</string>
     <string name="only_lama_litert_model">.tflite LaMa మోడల్‌లను మాత్రమే దిగుమతి చేసుకోవచ్చు</string>
     <string name="delete_lama_model_sub">లామా మోడల్‌ను తొలగించాలా? మీరు దీన్ని తర్వాత మళ్లీ డౌన్‌లోడ్ చేసుకోవచ్చు లేదా దిగుమతి చేసుకోవచ్చు</string>
     <string name="crop_preset_summary">అంచులు: ఎడమ %1$d%%, ఎగువ %2$d%%, కుడి %3$d%%, దిగువ %4$d%%</string>
@@ -5582,15 +5488,12 @@
     <string name="help_tip_gallery_search_step_2">మీరు శోధించాలనుకుంటున్న ఫోటోలకు ప్రాప్యతను అనుమతించండి. Android 14 మరియు తర్వాతి వెర్షన్‌లలో, మీరు ఎంచుకున్న ఫోటోలకు మాత్రమే యాక్సెస్‌ను అనుమతించగలరు. మరిన్ని ఫోటోలను కనుగొనడానికి, వాటికి కూడా యాప్ యాక్సెస్ ఇవ్వండి.</string>
     <string name="help_tip_gallery_search_step_3">మొదటి సెటప్ ఫోటో కంటెంట్‌లను గుర్తించడం కోసం దాదాపు 227 MB ఫైల్‌లను డౌన్‌లోడ్ చేస్తుంది. ఆ తర్వాత, ఇంటర్నెట్ లేకుండా మీ పరికరంలో తయారీ మరియు శోధన పని చేస్తుంది. మీ ఫోటోలు మరియు శోధన ప్రశ్నలు సర్వర్‌కు పంపబడవు.</string>
     <string name="help_tip_gallery_search_page_2_title">పేరు లేదా వివరణ ద్వారా శోధించండి</string>
-    <string name="help_tip_gallery_search_page_2_description">ఫైల్ పేరు శోధన ఎల్లప్పుడూ పని చేస్తుంది. సెమాంటిక్ ఫోటో శోధన ఆన్‌తో, మీరు అదే ఫీల్డ్‌లో ఏమి కనుగొనాలనుకుంటున్నారో కూడా వివరించవచ్చు. మొదట ఫైల్ పేరు సరిపోలికలు కనిపిస్తాయి, తర్వాత మీ వివరణకు బాగా సరిపోయే ఫోటోలు కనిపిస్తాయి. ప్రతి ఫోటో ఒక్కసారి మాత్రమే కనిపిస్తుంది.</string>
     <string name="help_tip_gallery_search_page_2_step_1">ఫోటో కంటెంట్‌లను శోధించడానికి, \"సోఫాపై పిల్లి\" లేదా \"మంచులో ఎర్రటి కారు\" వంటి చిన్న, నిర్దిష్ట వివరణను ఉపయోగించండి. సెమాంటిక్ శోధన ఇంగ్లీష్ మరియు రష్యన్‌తో సహా 50 కంటే ఎక్కువ భాషలకు మద్దతు ఇస్తుంది. ఫలితాలు మీరు ఊహించిన విధంగా లేకుంటే, వేరే పదాలను ప్రయత్నించండి.</string>
     <string name="help_tip_gallery_search_page_2_step_2">ఫైల్ పేరు శోధన కేసును విస్మరిస్తుంది మరియు పేరులో ఎక్కడైనా వచనాన్ని కనుగొంటుంది. IMGతో మొదలయ్యే పేర్లకు IMG*ని లేదా .jpgతో ముగిసే పేర్ల కోసం *.jpgని ఉపయోగించండి. ప్రారంభం లేదా ముగింపులో నక్షత్రం గుర్తు ఉన్న ప్రశ్న ఫైల్ పేర్లను మాత్రమే శోధిస్తుంది.</string>
     <string name="help_tip_gallery_search_page_2_step_3">శోధన ప్రస్తుత ఆల్బమ్ మరియు ఎంచుకున్న వర్గంలో కనిపిస్తుంది. అందుబాటులో ఉన్న అన్ని ఫోటోలను శోధించడానికి ఆల్బమ్ వరుసలోని అన్నింటినీ ఎంచుకోండి. ఫైల్‌లు డౌన్‌లోడ్ అవుతున్నప్పుడు లేదా ఫోటోలు సిద్ధం అవుతున్నప్పుడు కూడా ఫైల్ పేరు శోధన పని చేస్తుంది. బ్రౌజింగ్‌కు తిరిగి రావడానికి శోధన ఫీల్డ్‌ను క్లియర్ చేయండి.</string>
     <string name="help_tip_gallery_search_page_3_title">అర్థ శోధన కోసం ఫోటోలను సిద్ధం చేయండి</string>
     <string name="help_tip_gallery_search_page_3_description">యాప్ ఫోటో కంటెంట్‌లను విశ్లేషిస్తుంది మరియు మీ పరికరంలో సెమాంటిక్ సెర్చ్ మరియు ఆటోమేటిక్ కేటగిరీల కోసం డేటాను సేవ్ చేస్తుంది. పెద్ద లైబ్రరీని సిద్ధం చేయడానికి సమయం పట్టవచ్చు. ఫోటోలు సిద్ధమైనప్పుడు విషయాల ద్వారా శోధన అందుబాటులోకి వస్తుంది; ఫైల్ పేరు శోధన అంతటా పనిచేస్తుంది. యాప్ లాంచ్‌ల మధ్య సేవ్ చేయబడిన డేటా ఉంచబడుతుంది.</string>
-    <string name="help_tip_gallery_search_page_3_step_1">ప్రిపరేషన్ పురోగతిని మరియు సిద్ధం చేసిన ఫోటోల సంఖ్యను చూడటానికి శోధన సెట్టింగ్‌లను తెరవండి. డౌన్‌లోడ్ చేస్తున్నప్పుడు, పురోగతి సూచిక స్విచ్‌ను భర్తీ చేస్తుంది; రద్దు చేయడానికి దాన్ని నొక్కండి. ఫోటోలు మరియు పూర్తయిన డౌన్‌లోడ్‌లు ఉంచబడతాయి. సెటప్‌ను కొనసాగించడానికి సెమాంటిక్ ఫోటో శోధనను తిరిగి ఆన్ చేయండి.</string>
     <string name="help_tip_gallery_search_page_3_step_2">సెమాంటిక్ ఫోటో శోధన ఆన్‌లో ఉన్నప్పుడు, కొత్త మరియు మార్చబడిన ఫోటోలు నేపథ్యంలో స్వయంచాలకంగా సిద్ధం చేయబడతాయి. మారని ఫోటోలు సేవ్ చేయబడిన శోధన డేటాను ఉపయోగిస్తాయి. మీరు ప్రతిసారీ మాన్యువల్‌గా ప్రిపరేషన్ ప్రారంభించాల్సిన అవసరం లేదు.</string>
-    <string name="help_tip_gallery_search_page_3_step_3">బ్యాటరీ లేదా నిల్వ తక్కువగా ఉన్నప్పుడు Android తయారీని ఆలస్యం చేయవచ్చు. లోపం కనిపిస్తే, ఫోటో యాక్సెస్ మరియు ఖాళీ స్థలాన్ని తనిఖీ చేయండి. ఫైల్‌లు డౌన్‌లోడ్ అవుతున్నప్పుడు ఇంటర్నెట్ కనెక్షన్ కూడా అవసరం. ఆపై మళ్లీ ప్రయత్నించండి నొక్కండి; ఇప్పటికే సిద్ధం చేసిన ఫోటోల కోసం డేటా ఉంచబడుతుంది.</string>
     <string name="help_tip_gallery_search_page_4_title">స్వయంచాలక వర్గాలను బ్రౌజ్ చేయండి</string>
     <string name="help_tip_gallery_search_page_4_description">సెమాంటిక్ ఫోటో శోధన సమూహాలు వాటి కంటెంట్‌ల ద్వారా ఫోటోలను 16 అంతర్నిర్మిత కేటగిరీలుగా సిద్ధం చేశాయి: వ్యక్తులు, జంతువులు, ప్రకృతి, ఆహారం, పత్రాలు, స్క్రీన్‌షాట్‌లు, వాహనాలు, ప్రయాణం, ఆర్కిటెక్చర్, కళ, క్రీడలు, ఈవెంట్‌లు, రాత్రి, బీచ్, పర్వతాలు మరియు సూర్యాస్తమయం. వర్గాలు పొరపాట్లు చేయవచ్చు లేదా కొన్ని ఫోటోలను మిస్ చేయవచ్చు.</string>
     <string name="help_tip_gallery_search_page_4_step_1">వర్గాలు ఆల్బమ్‌ల క్రింద, మెదడు చిహ్నం పక్కన కనిపిస్తాయి మరియు శోధిస్తున్నప్పుడు కనిపిస్తాయి. అంతర్నిర్మిత వర్గాలు ప్రస్తుత ఆల్బమ్‌లో సరిపోలికలు ఉన్నప్పుడు లేదా ఎంపిక చేయబడినప్పుడు చూపబడతాయి. సరిపోలికలు లేకుండా కూడా మీ స్వంత వర్గాలు కనిపిస్తాయి. గణన మీ శోధన ప్రశ్నతో సంబంధం లేకుండా వర్గం మరియు ప్రస్తుత ఆల్బమ్‌లోని ఫోటోలను చూపుతుంది.</string>
@@ -5688,9 +5591,7 @@
     <string name="gallery_search_download_hint">ఫోటో కంటెంట్‌లను శోధించడానికి దాదాపు 227 MB వన్-టైమ్ డౌన్‌లోడ్ అవసరం.</string>
     <string name="gallery_search_description">వాటిలో ఉన్న వాటి ద్వారా ఫోటోలను కనుగొనండి మరియు ఆటోమేటిక్ వర్గాలను బ్రౌజ్ చేయండి. ఫైల్ పేరు శోధన ఎల్లప్పుడూ పని చేస్తుంది.</string>
     <string name="gallery_search_hint">ఫైల్ పేరు లేదా వివరణ</string>
-    <string name="gallery_search_downloading">ఫోటో విశ్లేషణ కోసం ఫైల్‌లను డౌన్‌లోడ్ చేస్తోంది…</string>
     <string name="gallery_search_indexing">ఫోటోలను సిద్ధం చేస్తోంది: %1$dలో %2$d</string>
-    <string name="gallery_search_indexed">ఫోటోలు సిద్ధం చేయబడ్డాయి: %1$d</string>
     <string name="gallery_search_searching">ఫోటో కంటెంట్‌లను శోధిస్తోంది…</string>
     <string name="gallery_search_clear">శోధన డేటాను తొలగించండి</string>
     <string name="gallery_search_clear_description">సెమాంటిక్ ఫోటో శోధనను ఆఫ్ చేసి, దాని డౌన్‌లోడ్ చేసిన ఫైల్‌లను మరియు సేవ్ చేసిన శోధన డేటాను తొలగించాలా? మీ ఫోటోలు, వర్గాలు మరియు థ్రెషోల్డ్ సెట్టింగ్‌లు ఉంచబడతాయి. ఫైల్ పేరు శోధన ఇప్పటికీ పని చేస్తుంది.</string>
@@ -5725,7 +5626,6 @@
     <string name="gallery_people_threshold_description">సమూహం వేర్వేరు వ్యక్తులను కలిగి ఉంటే ఈ విలువను పెంచండి. ఒక వ్యక్తి అనేక సమూహాలుగా విభజించబడితే దానిని తగ్గించండి. మీరు సేవ్ చేసినప్పుడు మార్పులు వర్తిస్తాయి.</string>
     <string name="gallery_people_cover">గుంపులో ముఖాలు</string>
     <string name="gallery_people_cover_description">కవర్‌ను ఎంచుకోవడానికి ముఖాన్ని నొక్కండి. వేరొకరికి చెందిన ముఖాలను మినహాయించండి; ఫోటోలు ఉంచబడ్డాయి.</string>
-    <string name="gallery_people_exclude">సమూహం నుండి మినహాయించండి</string>
     <string name="gallery_people_merge">విలీనం చేయండి</string>
     <string name="gallery_people_hide">సమూహాన్ని దాచు</string>
     <string name="gallery_people_hide_description">ప్రధాన జాబితా నుండి ఈ సమూహాన్ని దాచండి. ఫోటోలు ఉంచబడ్డాయి.</string>
@@ -6134,7 +6034,6 @@
     <string name="assistant_model_not_installed">మోడల్ ఇన్‌స్టాల్ చేయబడలేదు</string>
     <string name="assistant_stop">ఆపు</string>
     <string name="assistant_regenerate">పునరుత్పత్తి చేయండి</string>
-    <string name="assistant_cancelled">రద్దు చేయబడింది</string>
     <string name="assistant_send">పంపండి</string>
     <string name="assistant_model_unavailable">ఈ పరికరంలో మోడల్ అందుబాటులో లేదు</string>
     <string name="assistant_generation_error">సమాధానాన్ని రూపొందించడం సాధ్యపడలేదు</string>
@@ -8144,10 +8043,6 @@
     <string name="assistant_gallery_no_search">ఫోటోను కుదించడానికి లేదా మరిన్ని ఫలితాల కోసం అడగడానికి ముందు ఫోటో శోధనను ప్రారంభించండి.</string>
     <string name="assistant_gallery_parse_error">దయచేసి ఏ ఫోటోలను కనుగొనాలో స్పష్టం చేయండి: కంటెంట్, వ్యక్తుల పేరు, తేదీలు, ఆల్బమ్ లేదా ఫైల్ పేరును వివరించండి. నేను ImageToolbox సాధనాలు మరియు సెట్టింగ్‌లతో కూడా సహాయం చేయగలను.</string>
     <string name="assistant_gallery_open">గ్యాలరీని తెరవండి</string>
-    <string name="assistant_gallery_invalid_date">దయచేసి తేదీ లేదా పరిధిని స్పష్టం చేయండి, ఉదాహరణకు \"జూలై 2026\" లేదా \"2026-07-01 నుండి 2026-07-31 వరకు\". తేదీలు ఉన్నాయో లేదో తనిఖీ చేయండి మరియు పరిధి ప్రారంభమైన తర్వాత ముగుస్తుంది.</string>
-    <string name="assistant_gallery_missing_literal">ఫిల్టర్ పేరు తర్వాత ఆల్బమ్ లేదా ఫైల్ పేరును పేర్కొనండి. కోట్‌లలో ఖాళీలు ఉన్న పేర్లను ఉంచండి.</string>
-    <string name="assistant_gallery_unsupported_condition">ఈ శోధన కనిపించే కంటెంట్, పేరున్న వ్యక్తులు, తేదీలు, ఒక ఆల్బమ్ మరియు ఫైల్ పేరుకు మద్దతు ఇస్తుంది. మినహాయింపులు, ఖచ్చితమైన వచనం లేదా GPS సరిపోలిక, బహుళ ఫైల్ ఫార్మాట్‌లు మరియు అభ్యర్థించిన ఫలితాల గణనకు ఇంకా మద్దతు లేదు. దయచేసి ఈ పరిస్థితులను సర్దుబాటు చేయండి.</string>
-    <string name="assistant_gallery_ambiguous_name">అనేక మంది వ్యక్తులు ఈ పదానికి సరిపోలుతున్నారు. దయచేసి గ్యాలరీలో చూపిన పూర్తి పేరును ఉపయోగించండి.</string>
     <string name="assistant_gallery_closest">ఖచ్చితమైన సరిపోలికలు లేవు. అందుబాటులో ఉన్న అత్యంత సన్నిహిత ఫోటోలు ఇక్కడ ఉన్నాయి; మీ వ్యక్తులు, తేదీ, ఆల్బమ్ మరియు ఫైల్ పేరు ఫిల్టర్‌లు ఇప్పటికీ వర్తింపజేయబడతాయి.</string>
     <string name="short_side">చిన్న వైపు</string>
     <string name="long_side">లాంగ్ సైడ్</string>
@@ -9926,7 +9821,6 @@
     <string name="texture_quarter_turns">క్వార్టర్ మలుపులు</string>
     <string name="replace_exif">EXIFని భర్తీ చేయండి</string>
     <string name="exif_camera_profile">కెమెరా ప్రొఫైల్</string>
-    <string name="exif_profile_smartphone">స్మార్ట్ఫోన్</string>
     <string name="exif_profile_dslr">DSLR</string>
     <string name="exif_profile_mirrorless">అద్దం లేని</string>
     <string name="exif_profile_compact">కాంపాక్ట్ కెమెరా</string>
@@ -10051,7 +9945,6 @@
     <string name="copy_palette_hex_sub">క్లిప్‌బోర్డ్‌కి అన్ని రంగులను కాపీ చేయండి, ఒక్కో పంక్తికి ఒక HEX కోడ్</string>
     <string name="select_text">వచనాన్ని ఎంచుకోండి</string>
     <string name="select_text_sub">చిత్రం నుండి నేరుగా వచనాన్ని కాపీ చేయండి</string>
-    <string name="markup_reset_text_box">టెక్స్ట్ బాక్స్ పరిమాణాన్ని రీసెట్ చేయండి</string>
     <string name="default_paint_alpha">డిఫాల్ట్ పెయింట్ ఆల్ఫా</string>
     <string name="text_spacing">వచన అంతరం</string>
     <string name="line_spacing">లైన్ అంతరం</string>
@@ -10720,8 +10613,6 @@
     <string name="video_filter_field">ఉంచాల్సిన ఫీల్డ్</string>
     <string name="video_filter_top_field">ఎగువ</string>
     <string name="video_filter_bottom_field">దిగువ</string>
-    <string name="video_filter_focus">ఇన్-ఫోకస్ ప్రాంతం</string>
-    <string name="video_filter_fps">సెకనుకు ఫ్రేమ్‌లు</string>
     <string name="video_filter_selection">ఎంచుకున్న సమయ పరిధికి వర్తింపజేయండి</string>
     <string name="video_filter_edit_interval">టైమ్‌లైన్‌లో హ్యాండిల్‌లను లాగండి</string>
     <string name="video_filter_teal_orange">టీల్ మరియు నారింజ</string>
@@ -10742,7 +10633,6 @@
     <string name="video_filter_help_motion_difference">ప్రక్కనే ఉన్న ఫ్రేమ్‌ల మధ్య మార్పులను చూపుతుంది. నిశ్చల ప్రాంతాలు నల్లగా మారుతాయి.</string>
     <string name="video_filter_help_strobe">వీడియో లేదా ఆడియో వ్యవధిని మార్చకుండా ఎంచుకున్న రేటుతో ఫ్రేమ్‌లను కలిగి ఉంటుంది.</string>
     <string name="video_filter_help_scanlines">CRT స్క్రీన్ వంటి కదిలే క్షితిజ సమాంతర రేఖలను జోడిస్తుంది. అంతరం మరియు తీవ్రతను సర్దుబాటు చేయండి.</string>
-    <string name="video_filter_help_cube_lut">.cube ఫైల్ లేదా ఇన్‌స్టాల్ చేయబడిన LUTని ఎంచుకోండి. వీడియోలో ఎంత కొత్త రంగు గ్రేడింగ్ కలపబడిందో బలం నియంత్రిస్తుంది.</string>
     <string name="video_silence_none">ఈ సెట్టింగ్‌లతో నిశ్శబ్దం కనుగొనబడలేదు</string>
     <string name="video_silence_all">ట్రాక్ అంతటా శబ్ద స్థాయి పరిమితి కంటే తక్కువగా ఉంది. కొంత ఆడియో ఉంచడానికి పరిమితిని తగ్గించండి.</string>
     <string name="video_silence_result">తీసివేసే నిశ్శబ్దం: %1$s\nకత్తిరించిన తర్వాత వీడియో వ్యవధి: %2$s</string>

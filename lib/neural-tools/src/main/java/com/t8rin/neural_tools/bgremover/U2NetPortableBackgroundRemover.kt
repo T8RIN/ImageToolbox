@@ -17,11 +17,14 @@
 
 package com.t8rin.neural_tools.bgremover
 
+import android.util.AtomicFile
+import androidx.core.util.tryWrite
 import com.t8rin.neural_tools.DownloadProgress
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.update
-import java.io.FileOutputStream
+import java.io.DataInputStream
+import java.io.OutputStream
 
 internal object U2NetPortableBackgroundRemover : GenericBackgroundRemover(
     path = "bgremove/u2netp.tflite",
@@ -43,12 +46,36 @@ internal object U2NetPortableBackgroundRemover : GenericBackgroundRemover(
         return super.checkModel()
     }
 
+    @Synchronized
     private fun extract() {
-        if (!modelFile.exists() || modelFile.length() <= 0) {
-            context.assets.open("u2netp.tflite").use { input ->
-                FileOutputStream(modelFile).use { output -> input.copyTo(output) }
+        val file = modelFile
+        if (file.length() == 0L) {
+            DataInputStream(context.assets.open("u2netp.pack")).use { input ->
+                AtomicFile(file).tryWrite { output ->
+                    unpack(input, output)
+                }
             }
         }
         downloadState.update { true }
+    }
+
+    private fun unpack(input: DataInputStream, output: OutputStream) {
+        val packed = ByteArray(input.readInt())
+        val block = ByteArray(packed.size)
+        var remaining = input.available()
+        while (remaining > 0) {
+            val size = minOf(remaining, packed.size)
+            input.readFully(packed, 0, size)
+            val count = size / Float.SIZE_BYTES
+            for (index in 0 until count) {
+                val offset = index * Float.SIZE_BYTES
+                block[offset] = packed[index]
+                block[offset + 1] = packed[count + index]
+                block[offset + 2] = packed[2 * count + index]
+                block[offset + 3] = packed[3 * count + index]
+            }
+            output.write(block, 0, size)
+            remaining -= size
+        }
     }
 }

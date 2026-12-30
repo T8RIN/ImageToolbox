@@ -17,7 +17,6 @@
     <string name="size">Formaat %1$s</string>
     <string name="loading">Laden…</string>
     <string name="pick_image">Kies afbeelding om te starten</string>
-    <string name="extension">Extensie</string>
     <string name="resize_type">Type formaatswijziging</string>
     <string name="explicit">Expliciet</string>
     <string name="flexible">Flexibel</string>
@@ -64,7 +63,6 @@
     <string name="by_bytes_resize">Formaat wijzigen op gewicht</string>
     <string name="max_bytes">Max. Grootte in KB</string>
     <string name="smth_went_wrong">Er is iets misgegaan:%1$s</string>
-    <string name="image_too_large_preview">Afbeelding is te groot om een voorbeeld te bekijken, maar opslaan wordt toch geprobeerd</string>
     <string name="width">Breedte %1$s</string>
     <string name="close">Sluiten</string>
     <string name="reset_image">Afbeelding terugzetten</string>
@@ -74,7 +72,6 @@
     <string name="copied">Gekopieerd naar klembord</string>
     <string name="quality">Kwaliteit</string>
     <string name="restart_app">App opnieuw starten</string>
-    <string name="exception">Uitzondering</string>
     <string name="edit_exif">EXIF bewerken</string>
     <string name="ok" tools:ignore="ButtonCase,Typos">Ok</string>
     <string name="single_edit_sub">Specificaties wijzigen van een enkele afbeelding</string>
@@ -98,13 +95,10 @@
     <string name="photo_picker_sub">De moderne Android-fotokiezer die onderaan het scherm verschijnt, werkt mogelijk alleen op Android 12+ en heeft problemen met EXIF-metagegevens</string>
     <string name="gallery_picker_sub">Eenvoudige afbeeldingsgalerij-kiezer. Het werkt alleen als je een app hebt die mediaselectie mogelijk maakt</string>
     <string name="file_explorer_picker_sub">Gebruik de GetContent-intentie om een afbeelding te kiezen. Werkt overal, maar kan op sommige apparaten problemen geven met het verwerken van geselecteerde afbeeldingen. Dat is niet mijn schuld.</string>
-    <string name="options_arrangement">Opties arrangement</string>
     <string name="edit">Bewerken</string>
     <string name="order">Volgorde</string>
     <string name="order_sub">Bepaalt de volgorde van de hulpmiddelen op het hoofdscherm</string>
     <string name="emojis_count">Emoji\'s tellen</string>
-    <string name="sequence_num">reeksNum</string>
-    <string name="original_filename">origineleBestandsnaam</string>
     <string name="flexible_description">Wijzigt het formaat van afbeeldingen naar afbeeldingen met een lange zijde, gegeven door de breedte- of hoogteparameter. Alle grootteberekeningen worden uitgevoerd na het opslaan - behoudt de beeldverhouding</string>
     <string name="tint">Tint</string>
     <string name="monochrome">Monochroom</string>
@@ -230,14 +224,12 @@
     <string name="add_original_filename_sub">Indien ingeschakeld, wordt de originele bestandsnaam toegevoegd aan de naam van de uitvoerafbeelding</string>
     <string name="replace_sequence_number">Volgnummer vervangen</string>
     <string name="replace_sequence_number_sub">Indien ingeschakeld, wordt de standaardtijdstempel vervangen door het volgnummer van de afbeelding als je reeksverwerking gebruikt</string>
-    <string name="filename_not_work_with_photopicker">Het toevoegen van de originele bestandsnaam werkt niet als de afbeeldingsbron van de fotokiezer is geselecteerd</string>
     <string name="load_image_from_net">Afbeelding laden van net</string>
     <string name="load_image_from_net_sub">Laad elke afbeelding van internet om deze te bekijken, in te zoomen, te bewerken en op te slaan.</string>
     <string name="no_image">Geen afbeelding</string>
     <string name="image_link">Afbeeldingslink</string>
     <string name="fill">Vullen</string>
     <string name="fit">Passend</string>
-    <string name="content_scale">Inhoud schaal</string>
     <string name="explicit_description">Forceert elke afbeelding in een afbeelding die wordt gegeven door de parameter Breedte en Hoogte - kan de beeldverhouding veranderen</string>
     <string name="brightness">Helderheid</string>
     <string name="contrast">Contrast</string>
@@ -284,7 +276,6 @@
     <string name="scale">Schaal</string>
     <string name="distortion">Vervorming</string>
     <string name="angle">Hoek</string>
-    <string name="color_matrix">Kleurmatrix</string>
     <string name="opacity">Dekking</string>
     <string name="limits_resize">Grootte van limieten wijzigen</string>
     <string name="blur_center_x">Vervaging midden x</string>
@@ -343,8 +334,6 @@
     <string name="auto_cache_clearing">Automatisch cache wissen</string>
     <string name="create">Creëren</string>
     <string name="tools">Hulpmiddelen</string>
-    <string name="group_options_by_type">Groepeer opties op type</string>
-    <string name="group_options_by_type_sub">Groepeert opties op het hoofdscherm op type in plaats van een aangepaste lijstindeling</string>
     <string name="secondary_customization">Secundair maatwerk</string>
     <string name="screenshot">Schermopname</string>
     <string name="fallback_option">Terugval optie</string>
@@ -396,7 +385,6 @@
     <string name="auto_erase_background">Achtergrond automatisch wissen</string>
     <string name="restore_image">Afbeelding herstellen</string>
     <string name="erase_mode">Wismodus</string>
-    <string name="something_went_wrong_emphasis">Oeps… Er is iets misgegaan. Je kunt me schrijven met behulp van de onderstaande opties en ik zal proberen een oplossing te vinden</string>
     <string name="resize_and_convert">Formaat wijzigen en converteren</string>
     <string name="resize_and_convert_sub">Wijzig de grootte van bepaalde afbeeldingen of converteer ze naar andere formaten. EXIF-metagegevens kunnen hier ook worden bewerkt als u een enkele afbeelding kiest.</string>
     <string name="max_colors_count">Maximaal aantal kleuren</string>
@@ -411,8 +399,6 @@
     <string name="updates">Updates</string>
     <string name="allow_betas">Bèta\'s toestaan</string>
     <string name="allow_betas_sub">Updatecontrole omvat bèta-app-versies, indien ingeschakeld</string>
-    <string name="draw_arrows">Teken pijlen</string>
-    <string name="draw_arrows_sub">Indien ingeschakeld, wordt het tekenpad weergegeven als een wijzende pijl</string>
     <string name="brush_softness">Zachtheid van de borstel</string>
     <string name="crop_description">Foto\'s worden in het midden bijgesneden tot het ingevoerde formaat. Canvas wordt uitgebreid met de opgegeven achtergrondkleur als de afbeelding kleiner is dan de ingevoerde afmetingen.</string>
     <string name="donation">Bijdrage</string>
@@ -420,7 +406,6 @@
     <string name="image_stitching_sub">Combineer de gegeven afbeeldingen om één grote te krijgen</string>
     <string name="pick_at_least_two_images">Kies minimaal 2 afbeeldingen</string>
     <string name="output_image_scale">Uitvoer afbeeldingsschaal</string>
-    <string name="image_orientation">Beeldoriëntatie</string>
     <string name="horizontal">Horizontaal</string>
     <string name="vertical">Verticaal</string>
     <string name="scale_small_images_to_large">Schaal kleine afbeeldingen naar groot</string>
@@ -515,7 +500,6 @@
     <string name="buttons_shadow_sub">Schakelt schaduwtekening achter standaardknoppen in</string>
     <string name="app_bars_shadow">App-balken</string>
     <string name="app_bars_shadow_sub">Maakt schaduwtekenen achter app-balken mogelijk</string>
-    <string name="value_in_range">Waarde binnen bereik %1$s - %2$s</string>
     <string name="auto_rotate_limits">Automatisch draaien</string>
     <string name="auto_rotate_limits_sub">Maakt het mogelijk om een limietvak te gebruiken voor de beeldoriëntatie</string>
     <string name="draw_path_mode">Tekenpadmodus</string>
@@ -564,7 +548,6 @@
     <string name="hermite_sub">Wiskundige interpolatietechniek die de waarden en afgeleiden aan de eindpunten van een curvesegment gebruikt om een vloeiende en continue curve te genereren</string>
     <string name="lanczos_sub">Resamplingmethode die interpolatie van hoge kwaliteit handhaaft door een gewogen sinc-functie op de pixelwaarden toe te passen</string>
     <string name="mitchell_sub">Resampling-methode die gebruik maakt van een convolutiefilter met aanpasbare parameters om een balans te bereiken tussen scherpte en anti-aliasing in het geschaalde beeld</string>
-    <string name="spline_sub">Maakt gebruik van stuksgewijs gedefinieerde polynomiale functies om een curve of oppervlak soepel te interpoleren en te benaderen, een flexibele en continue vormrepresentatie</string>
     <string name="only_clip_sub">Opslaan naar opslag wordt niet uitgevoerd en er wordt alleen geprobeerd de afbeelding op het klembord te plaatsen</string>
     <string name="restore_background_sub">Penseel herstelt de achtergrond in plaats van te wissen</string>
     <string name="recognize_text">OCR (tekst herkennen)</string>
@@ -578,11 +561,9 @@
     <string name="no_data">Geen gegevens</string>
     <string name="download_description">Voor een goede werking van Tesseract OCR moeten aanvullende trainingsgegevens (%1$s) naar je apparaat worden gedownload. \nWil je %2$s gegevens downloaden?</string>
     <string name="download">Downloaden</string>
-    <string name="no_connection">Geen verbinding, controleer dit en probeer het opnieuw om trainingsmodellen te downloaden</string>
     <string name="downloaded_languages">Gedownloade talen</string>
     <string name="available_languages">Beschikbare talen</string>
     <string name="segmentation_mode">Segmentatiemodus</string>
-    <string name="use_pixel_switch">Gebruik Pixelswitch</string>
     <string name="use_pixel_switch_sub">Pixel-achtige schakelaar wordt gebruikt in plaats van een schakelaar gebaseerd op Google\'s Material You</string>
     <string name="saved_to_original">Overschreven bestand met naam %1$s op oorspronkelijke bestemming</string>
     <string name="magnifier">Vergrootglas</string>
@@ -659,10 +640,7 @@
     <string name="original_image_preview_alpha">Origineel afbeeldingsvoorbeeld Alpha</string>
     <string name="repeat_count">Herhaal telling</string>
     <string name="frame_delay">Framevertraging</string>
-    <string name="millis">milli</string>
     <string name="fps">FPS</string>
-    <string name="use_lasso">Gebruik lasso</string>
-    <string name="use_lasso_sub">Gebruikt Lasso zoals in de tekenmodus om te wissen</string>
     <string name="confetti">Confetti</string>
     <string name="confetti_sub">Er wordt confetti getoond over opslaan, delen en andere primaire acties</string>
     <string name="secure_mode">Veilige modus</string>
@@ -691,8 +669,6 @@
     <string name="sigma">Sigma</string>
     <string name="spatial_sigma">Ruimtelijke Sigma</string>
     <string name="median_blur">Mediane vervaging</string>
-    <string name="b_spline">B Splijn</string>
-    <string name="b_spline_sub">Maakt gebruik van stuksgewijs gedefinieerde bicubische polynoomfuncties om een curve of oppervlak soepel te interpoleren en te benaderen, een flexibele en continue vormrepresentatie</string>
     <string name="native_stack_blur">Native stapelvervaging</string>
     <string name="tilt_shift">Focus verleggen</string>
     <string name="glitch">Hapering</string>
@@ -810,8 +786,6 @@
     <string name="apng_type_to_image_sub">Converteer een APNG-bestand naar een reeks afbeeldingen</string>
     <string name="apng_type_to_apng_sub">Converteer een reeks afbeeldingen naar een APNG-bestand</string>
     <string name="apng_type_to_apng">Afbeeldingen naar APNG</string>
-    <string name="zip">ZIP-hulpmiddelen</string>
-    <string name="zip_sub">Maak een zip-bestand van bepaalde bestanden of afbeeldingen</string>
     <string name="drag_handle_width">Sleep handvatbreedte</string>
     <string name="confetti_type">Confetti-type</string>
     <string name="festive">Feestelijk</string>
@@ -873,7 +847,6 @@
     <string name="gif_type_to_jxl_sub">Converteer GIF-afbeeldingen naar JXL-geanimeerde afbeeldingen</string>
     <string name="switch_type">Schakeltype</string>
     <string name="auto_paste_sub">Hiermee kan de app klembordgegevens automatisch plakken, zodat deze op het hoofdscherm verschijnen en je deze kunt verwerken</string>
-    <string name="lanczos_bessel_sub">Resampling-methode die interpolatie van hoge kwaliteit handhaaft door een Bessel (jinc) -functie toe te passen op de pixelwaarden</string>
     <string name="generate_previews_sub">Maakt het maken van voorbeelden mogelijk, wat crashes op sommige apparaten kan helpen voorkomen, maar dit schakelt ook enkele framebewerkingsfuncties uit</string>
     <string name="lossy_compression">Verliesgevende compressie</string>
     <string name="lossy_compression_sub">Gebruikt verliesgevende compressie om de bestandsgrootte te verkleinen</string>
@@ -904,22 +877,17 @@
     <string name="auto_paste">Automatisch plakken</string>
     <string name="harmonization_color">Kleurharmonisatie</string>
     <string name="harmonization_level">Harmonisatieniveau</string>
-    <string name="convert_sub">Converteer reeksen afbeeldingen naar een bepaald formaat</string>
-    <string name="convert">Converteren</string>
     <string name="apng_type_to_jxl">APNG naar JXL</string>
     <string name="apng_type_to_jxl_sub">Converteer APNG-afbeeldingen naar JXL-animaties</string>
     <string name="jxl_type_to_images">JXL naar afbeeldingen</string>
     <string name="jxl_type_to_images_sub">Converteer JXL-animatie naar reeks fotoreeks</string>
     <string name="jxl_type_to_jxl">Afbeeldingen naar JXL</string>
-    <string name="lanczos_bessel">Lanczos Bessel</string>
     <string name="behavior">Gedrag</string>
     <string name="skip_file_picking">Bestandskeuze overslaan</string>
     <string name="generate_previews">Voorbeeldweergaven genereren</string>
     <string name="skip_file_picking_sub">Indien mogelijk wordt de bestandenkiezer automatisch geopend</string>
     <string name="jxl_tools_sub">JXL ~ JPEG-transcodering uitvoeren zonder kwaliteitsverlies, of converteer GIF/APNG naar JXL-animatie</string>
     <string name="compression_type">Compressietype</string>
-    <string name="sort_by_date">Sortering op datum</string>
-    <string name="sort_by_date_reversed">Sortering op datum (omgekeerd)</string>
     <string name="sort_by_name">Sortering op naam</string>
     <string name="sort_by_name_reversed">Sortering op naam (omgekeerd)</string>
     <string name="images_to_svg">Afbeeldingen naar SVG</string>
@@ -1083,11 +1051,9 @@
     <string name="tag_subsec_time_digitized">Sub Sec-tijd gedigitaliseerd</string>
     <string name="allow_enter_by_text_field_sub">Maakt tekstveld achter de selectie van voorinstellingen mogelijk om deze direct in te voeren</string>
     <string name="engine_mode">Machine-modus</string>
-    <string name="antialias_sub">Maakt anti-aliasing mogelijk om scherpe randen te voorkomen</string>
     <string name="antialias">Anti-alias</string>
     <string name="open_edit_instead_of_preview_sub">Wanneer je een afbeelding selecteert om te openen (preview) in ImageToolbox, wordt het selectieblad voor bewerken geopend in plaats van een voorbeeld te bekijken</string>
     <string name="open_edit_instead_of_preview">Open Bewerken in plaats van Voorbeeld</string>
-    <string name="scale_color_space">Kleurruimte-schaal</string>
     <string name="linear">Lineair</string>
     <string name="equalize_histogram_pixelation">Pixelvorming-histogram vereffenen</string>
     <string name="equalize_histogram_adaptive_luv">Histogram adaptief vereffenen LUV</string>
@@ -1111,14 +1077,12 @@
     <string name="added_filter_template">Filtersjabloon toegevoegd met naam \"%1$s\" (%2$s)</string>
     <string name="filter_preview">Filtervoorbeeld</string>
     <string name="qr_code">QR-code</string>
-    <string name="qr_code_sub">Scan QR-code voor de inhoud of plak de tekenreeks om een nieuwe te genereren</string>
     <string name="code_content">Inhoudscode</string>
     <string name="template">Sjabloon</string>
     <string name="no_template_filters">Geen filtersjabloon toegevoegd</string>
     <string name="create_new">Nieuw aanmaken</string>
     <string name="scanned_qr_code_isnt_filter_template">De gescande QR-code is geen geldig filtersjabloon</string>
     <string name="create_template">Sjabloon aanmaken</string>
-    <string name="scan_qr_code">QR-code scannen</string>
     <string name="opened_file_have_no_filter_template">Geselecteerd bestand bevat geen filtersjabloongegevens</string>
     <string name="template_name">Sjabloonnaam</string>
     <string name="select_template_preview">Deze afbeelding wordt gebruikt als voorbeeld voor het filtersjabloon</string>
@@ -1252,7 +1216,6 @@
     <string name="image_splitting">Afbeelding splitsen</string>
     <string name="image_splitting_sub">Splits een enkele afbeelding in rijen en kolommen</string>
     <string name="languages_imported">Talen met succes geïmporteerd</string>
-    <string name="backup_ocr_models">Back-up OCR-modellen</string>
     <string name="import_word">Importeren</string>
     <string name="export">Exporteren</string>
     <string name="position">Positie</string>
@@ -1274,7 +1237,6 @@
     <string name="gotham">Gotham</string>
     <string name="palette_transfer">Palet overzetten</string>
     <string name="simple_sketch">Eenvoudige schets</string>
-    <string name="soft_glow">Zachte gloed</string>
     <string name="color_poster">Kleurenposter</string>
     <string name="tri_tone">Driekleur</string>
     <string name="third_color">Derde kleur</string>
@@ -1381,7 +1343,6 @@
     <string name="noise_generation_sub">Genereer verschillende varianten ruis zoals Perlin of andere typen</string>
     <string name="frequency">Frequentie</string>
     <string name="noise_type">Type ruis</string>
-    <string name="rotation_type">Rotatie</string>
     <string name="fractal_type">Fractal</string>
     <string name="octaves">Octaven</string>
     <string name="lacunarity">Lacunariteit</string>
@@ -1462,8 +1423,6 @@
     <string name="layout">Opmaak</string>
     <string name="main_screen_title">Titel van het hoofdscherm</string>
     <string name="compact_selectors">Compacte keuzeschakelaars</string>
-    <string name="constant_rate_factor">Constant Rate Factor (CRF)</string>
-    <string name="crf_sub">Een waarde %1$s betekent een langzame compressie, resulterend in een relatief kleine bestandsgrootte. %2$s betekent een snellere compressie, resulterend in een groot bestand.</string>
     <string name="lut_library">Lut-bilbiotheek</string>
     <string name="lut_library_sub">Download een verzameling LUT\'s die je vervolgens kunt toepassen</string>
     <string name="lut_library_update_sub">Collectie LUT\'s bijwerken (alleen nieuwe worden in de wachtrij geplaatst), die je vervolgens kunt toepassen</string>
@@ -1499,13 +1458,10 @@
     <string name="fast_settings_side_sub">Voeg een zwevende strook toe aan de gekozen kant tijdens het bewerken van afbeeldingen, die snelle instellingen opent als erop wordt geklikt</string>
     <string name="clear_selection">Selectie wissen</string>
     <string name="settings_group_visibility_visible">In te stellen groep \"%1$s\" wordt standaard uitgevouwen</string>
-    <string name="base_64">Base64</string>
     <string name="not_a_valid_base_64">De opgegeven waarde is geen geldige Base64-tekenreeks</string>
     <string name="paste_base_64">Base64 plakken</string>
     <string name="copy_base_64">Base64 kopiëren</string>
     <string name="base_64_tips">Laad de afbeelding om de Base64-tekenreeks te kopiëren of op te slaan, als je die hebt, kun je deze hierboven plakken om de afbeelding te verkrijgen</string>
-    <string name="options">Opties</string>
-    <string name="actions">Acties</string>
     <string name="import_base_64">Base64 importeren</string>
     <string name="share_base_64">Base64 delen</string>
     <string name="base_64_tools_sub">Base64-tekenreeks decoderen naar afbeelding of afbeelding coderen naar Base64-indeling</string>
@@ -1539,10 +1495,8 @@
     <string name="free_software_partner">Vrije software (Partner)</string>
     <string name="source_checksum">Bron van controlegetal</string>
     <string name="checksum_to_compare">Controlegetallen vergelijken</string>
-    <string name="import_font">Lettertype importeren (TTF/OTF)</string>
     <string name="imported_fonts">Geïmporteerde lettertypen</string>
     <string name="wrong_font">Alleen TTF-lettertypen kunnen worden geïmporteerd</string>
-    <string name="export_fonts">Lettertypen exporteren</string>
     <string name="filename_is_not_set">Geen bestandsnaam</string>
     <string name="error_while_saving">Fout tijdens poging tot opslaan, probeer de uitvoermap te wijzigen</string>
     <string name="custom_pages">Aangepaste pagina\'s</string>
@@ -1575,8 +1529,6 @@
     <string name="mesh_gradients_sub">Een maaswerk-verloop aanmaken met een aangepast aantal knopen en resolutie</string>
     <string name="collection_mesh_gradients">Verzameling van maaswerk-verlopen</string>
     <string name="gradient_maker_type_image_mesh_sub">Maaswerk-verloop samenstellen van de bovenkant van gegeven afbeeldingen</string>
-    <string name="resolution_x">Resolutie X</string>
-    <string name="resolution_y">Resolutie Y</string>
     <string name="resolution">Resolutie</string>
     <string name="gradient_maker_type_image_mesh">Maaswerk-verloop overlay</string>
     <string name="points_customization">Punten aanpassen</string>
@@ -1586,10 +1538,8 @@
     <string name="pixel_comparison_type">Pixel-vergelijking</string>
     <string name="scan_barcode">Streepjescode scannen</string>
     <string name="barcode_type">Type streepjescode</string>
-    <string name="enforce_bw_sub">De afbeelding van de streepjescode is volledig zwart-wit en niet gekleurd op het thema van de app</string>
     <string name="barcodes_sub">Scan een streepjescode (QR, EAN, AZTEC, …) om de inhoud te lezen of plak een tekst om een nieuwe te genereren</string>
     <string name="height_ratio">Hoogteverhouding</string>
-    <string name="enforce_bw">Z/W afdwingen</string>
     <string name="audio_cover_extractor_sub">Afbeeldingen van albumhoezen uit audiobestanden extraheren, de meest voorkomende formaten worden ondersteund</string>
     <string name="audio_cover_extractor">Audiohoezen extraheren</string>
     <string name="no_barcode_found">Geen barcode aangetroffen</string>
@@ -1722,8 +1672,6 @@
     <string name="target_lens_profile">Doellensprofielbestand in JSON-indeling</string>
     <string name="download_ready_lens_profiles">Download kant-en-klare lensprofielen</string>
     <string name="part_percents">Deelpercentages</string>
-    <string name="export_as_json">Exporteren als JSON</string>
-    <string name="export_as_json_sub">Kopieer de tekenreeks met paletgegevens als JSON-representatie</string>
     <string name="seam_carving">Naad snijwerk</string>
     <string name="home_screen">Startscherm</string>
     <string name="lock_screen">Vergrendelscherm</string>
@@ -1744,7 +1692,6 @@
     <string name="processing_screenshot">Schermafbeelding verwerken</string>
     <string name="screenshot_not_captured_try_again">Screenshot niet vastgelegd. Probeer het opnieuw</string>
     <string name="skipped_saving">Opslaan overgeslagen</string>
-    <string name="skipped_saving_multiple">%1$s bestanden overgeslagen</string>
     <string name="allow_skip_if_larger">Overslaan toestaan indien groter</string>
     <string name="allow_skip_if_larger_sub">Sommige tools mogen het opslaan van afbeeldingen overslaan als de resulterende bestandsgrootte groter zou zijn dan het origineel</string>
     <string name="qr_type_calendar_event">Kalender evenement</string>
@@ -1796,7 +1743,6 @@
     <string name="add_address">Adres toevoegen</string>
     <string name="website">Website</string>
     <string name="add_website">Website toevoegen</string>
-    <string name="formatted_name">Opgemaakte naam</string>
     <string name="qr_code_top_image">Deze afbeelding wordt gebruikt om boven de streepjescode te plaatsen</string>
     <string name="code_customization">Code-aanpassing</string>
     <string name="qr_logo_image">Deze afbeelding wordt gebruikt als logo in het midden van de QR-code</string>
@@ -1804,8 +1750,6 @@
     <string name="logo_padding">Logo-opvulling</string>
     <string name="logo_size">Logo-grootte</string>
     <string name="logo_corners">Logo-hoeken</string>
-    <string name="fourth_eye">Vierde oog</string>
-    <string name="fourth_eye_description">Voegt oogsymmetrie toe aan QR-code door een vierde oog toe te voegen aan de onderste eindhoek</string>
     <string name="pixel_shape">Pixelvorm</string>
     <string name="frame_shape">Framevorm</string>
     <string name="ball_shape">Bolvorm</string>
@@ -1816,7 +1760,6 @@
     <string name="hyper_os_sub">Xiaomi HyperOS-achtige stijl</string>
     <string name="mask_pattern">Maskerpatroon</string>
     <string name="code_may_be_not_scannable">Deze code is mogelijk niet scanbaar. Wijzig de uiterlijkparameters om deze op alle apparaten leesbaar te maken</string>
-    <string name="not_scannable">Niet scanbaar</string>
     <string name="launcher_mode_sub">Tools zullen er compacter uitzien als het app-opstartprogramma op het startscherm</string>
     <string name="launcher_mode">Launcher-modus</string>
     <string name="flood_fill_sub">Vult een gebied met het geselecteerde penseel en de geselecteerde stijl</string>
@@ -1893,22 +1836,14 @@
     <string name="model_scunet_gray_15_fp16">Algemene ruis, grijswaardenafbeeldingen</string>
     <string name="model_scunet_gray_25_fp16">Algemene ruis, grijswaardenafbeeldingen, sterker</string>
     <string name="model_scunet_gray_50_fp16">Algemene ruis, grijswaardenafbeeldingen, het sterkst</string>
-    <string name="model_jpeg_destroyer">Algemene compressie</string>
-    <string name="model_jaywreck">Algemene compressie</string>
-    <string name="model_h264">Texturisatie, h264-compressie</string>
-    <string name="model_vhs">VHS-compressie</string>
     <string name="model_cinepak">Niet-standaard compressie (cinepak, msvideo1, roq)</string>
     <string name="model_debink_v4">Bink-compressie, beter op het gebied van geometrie</string>
     <string name="model_debink_v5">Binkcompressie, sterker</string>
     <string name="model_debink_v6">Binkcompressie, zacht, behoudt details</string>
     <string name="model_antialias">Eliminatie van het traptrede-effect, gladmakend</string>
-    <string name="model_kdm_scans">Gescande kunst/tekeningen, milde compressie, moiré</string>
-    <string name="model_bandage">Kleur strepen</string>
-    <string name="model_halftone">Langzaam, waarbij halftonen worden verwijderd</string>
     <string name="model_colorizer">Algemene inkleurer voor grijswaarden/zwart-witafbeeldingen. Gebruik DDColor voor betere resultaten</string>
     <string name="model_deedge">Rand verwijderen</string>
     <string name="model_desharpen">Verwijdert overmatige verscherping</string>
-    <string name="model_dither">Langzaam, aarzelend</string>
     <string name="model_gainres">Anti-aliasing, algemene artefacten, CGI</string>
     <string name="model_kdm003_scans">KDM003 scanverwerking</string>
     <string name="model_nmkd_jaywreck3_lite">Lichtgewicht model voor beeldverbetering</string>
@@ -1920,7 +1855,6 @@
     <string name="model_jpeg_destroyer_v2">Verwijdering van JPEG-artefacten V2</string>
     <string name="model_nmkd_h264_texturize">Verbetering van de H.264-textuur</string>
     <string name="model_vhs_sharpen">VHS-verscherping en -verbetering</string>
-    <string name="merging">Samenvoegen</string>
     <string name="chunk_size">Brokgrootte</string>
     <string name="overlap_size">Overlapgrootte</string>
     <string name="note_chunk_info">Afbeeldingen groter dan %1$s px worden in stukken gesneden en verwerkt. Overlap vermengt deze om zichtbare naden te voorkomen.</string>
@@ -1960,7 +1894,6 @@
     <string name="model_spongecolor_lite">Eenvoudige en snelle inkleuring, tekenfilms, niet ideaal</string>
     <string name="model_deblr">Vermindert beeldonscherpte enigszins, waardoor de scherpte wordt verbeterd zonder artefacten te introduceren.</string>
     <string name="processing_channel">Langlopende operaties</string>
-    <string name="processing_image">Beeld verwerken</string>
     <string name="processing">Verwerking</string>
     <string name="model_artifacts_jpg_0_20">Verwijdert zware JPEG-compressieartefacten in afbeeldingen van zeer lage kwaliteit (0–20%).</string>
     <string name="model_artifacts_jpg_20_40">Vermindert sterke JPEG-artefacten in sterk gecomprimeerde afbeeldingen (20–40%).</string>
@@ -1968,7 +1901,6 @@
     <string name="model_artifacts_jpg_60_80">Verfijnt lichte JPEG-artefacten in afbeeldingen van redelijk hoge kwaliteit (60–80%).</string>
     <string name="model_artifacts_jpg_80_100">Vermindert op subtiele wijze kleine JPEG-artefacten in vrijwel verliesvrije beelden (80–100%).</string>
     <string name="model_redetail_v2">Verbetert fijne details en texturen, waardoor de waargenomen scherpte wordt verbeterd zonder zware artefacten.</string>
-    <string name="processing_finished">Verwerking voltooid</string>
     <string name="processing_failed">Verwerking mislukt</string>
     <string name="model_itf_skin_diffdetail_lite">Verbetert huidtexturen en details met behoud van een natuurlijke uitstraling, geoptimaliseerd voor snelheid.</string>
     <string name="model_sbdv_dejpeg">Verwijdert JPEG-compressieartefacten en herstelt de beeldkwaliteit voor gecomprimeerde foto\'s.</string>
@@ -2001,7 +1933,6 @@
     </plurals>
     <string name="current_model_not_chunkable">Het huidige model ondersteunt geen chunking, de afbeelding wordt verwerkt in de originele afmetingen, dit kan een hoog geheugengebruik en problemen met goedkope apparaten veroorzaken</string>
     <string name="chunking_disabled">Chunking uitgeschakeld, afbeelding wordt verwerkt in de oorspronkelijke afmetingen. Dit kan een hoog geheugengebruik en problemen met goedkope apparaten veroorzaken, maar kan betere resultaten opleveren bij gevolgtrekking</string>
-    <string name="chunking">Chunken</string>
     <string name="model_u2net">Zeer nauwkeurig beeldsegmentatiemodel voor het verwijderen van achtergronden</string>
     <string name="model_u2netp">Lichtgewicht versie van U2Net voor snellere achtergrondverwijdering met kleiner geheugengebruik.</string>
     <string name="model_ddcolor">Het volledige DDColor-model levert hoogwaardige inkleuring voor algemene afbeeldingen met minimale artefacten. Beste keuze van alle inkleuringsmodellen.</string>
@@ -2034,7 +1965,6 @@
     <string name="start_drop">Begin druppel</string>
     <string name="end_drop">Einde daling</string>
     <string name="downloading">Downloaden</string>
-    <string name="smooth_shapes">Gladde vormen</string>
     <string name="smooth_shapes_sub">Gebruik superellipsen in plaats van standaard afgeronde rechthoeken voor vloeiendere, natuurlijkere vormen</string>
     <string name="shape_type">Vormtype</string>
     <string name="cut">Snee</string>
@@ -2152,7 +2082,6 @@
     <string name="cant_remove_all">Kan niet alle pagina\'s verwijderen</string>
     <string name="remove_pages_pdf">Verwijder PDF-pagina\'s</string>
     <string name="remove_pages_pdf_sub">Verwijder specifieke pagina\'s uit het PDF-document</string>
-    <string name="tap_to_remove">Tik om te verwijderen</string>
     <string name="manually">Handmatig</string>
     <string name="crop_pdf">PDF bijsnijden</string>
     <string name="crop_pdf_sub">Snijd documentpagina\'s bij tot de gewenste grenzen</string>
@@ -2221,7 +2150,6 @@
     <string name="annotation_markup">Opmaak</string>
     <string name="annotation_unknown">Onbekend</string>
     <string name="annotations">Annotaties</string>
-    <string name="ungroup">Degroeperen</string>
     <string name="add_shadow_sub">Voeg vervagingsschaduw toe achter de laag met configureerbare kleuren en offsets</string>
     <string name="distortion_filter">Inhoudsbewuste vervorming</string>
     <string name="oom_description">Onvoldoende geheugen om deze actie te voltooien. Probeer een kleinere afbeelding te gebruiken, andere apps te sluiten of de app opnieuw te starten.</string>
@@ -2335,24 +2263,19 @@
     <string name="paddle_ocr_model_tamil">Tamil</string>
     <string name="paddle_ocr_model_telugu">Telugu</string>
     <string name="shader">Schaduw</string>
-    <string name="shader_preset">Voorinstelling voor arcering</string>
     <string name="no_shader_selected">Geen arcering geselecteerd</string>
     <string name="shader_studio">Schaduwstudio</string>
     <string name="shader_studio_sub">Aangepaste fragmentshaders maken, bewerken, valideren, importeren en exporteren</string>
     <string name="saved_shaders">Opgeslagen shaders</string>
     <string name="shader_library_sub">Open opgeslagen shaders, dupliceer, exporteer, deel of verwijder</string>
-    <string name="new_shader">Nieuwe schaduw</string>
     <string name="shader_file">Shader-bestand</string>
-    <string name="itshader_json">.itshader JSON</string>
     <string name="shader_params_count">Parameters: %1$d</string>
-    <string name="shader_source">Shader-bron</string>
     <string name="shader_main_body_info">Schrijf alleen de hoofdtekst van void main(). Gebruik textureCoordinate voor UV-coördinaten en inputImageTexture als bronsampler.</string>
     <string name="shader_helper_code">Functies</string>
     <string name="shader_helper_code_info">Optionele helperfuncties, constanten en structuren ingevoegd vóór void main(). Uniformen worden gegenereerd op basis van params.</string>
     <string name="shader_no_parameters">Voeg hier uniformen toe als de arcering bewerkbare waarden nodig heeft.</string>
     <string name="reset_shader">Arcering opnieuw instellen</string>
     <string name="reset_shader_sub">Het huidige shader-concept wordt gewist</string>
-    <string name="invalid_shader">Ongeldige arcering</string>
     <string name="shader_error_unsupported_version">Niet-ondersteunde shader-versie %1$d. Ondersteunde versie: %2$d.</string>
     <string name="shader_error_blank_name">De naam van de shader mag niet leeg zijn.</string>
     <string name="shader_error_blank_source">De arceringsbron mag niet leeg zijn.</string>
@@ -2402,7 +2325,6 @@
     <string name="always_clear_exif">Wis EXIF altijd</string>
     <string name="always_clear_exif_sub">Verwijder EXIF-gegevens van afbeeldingen bij het opslaan, zelfs wanneer een tool vraagt om het bewaren van metagegevens</string>
     <string name="help_tips">Hulp &amp; Tips</string>
-    <string name="tutorials_count">%1$d zelfstudies</string>
     <string name="open_tool">Gereedschap openen</string>
     <string name="help_tips_settings_sub">Leer de belangrijkste tools, exportopties, PDF-stromen, kleurhulpprogramma\'s en oplossingen voor veelvoorkomende problemen</string>
     <string name="help_category_getting_started">Aan de slag</string>
@@ -2881,9 +2803,6 @@
     <string name="help_tip_tool_arrangement_title">Gereedschap regelen</string>
     <string name="help_tip_tool_arrangement_subtitle">Groepeer, orden, zoek en pin tools zodat het hoofdscherm overeenkomt met uw echte workflow</string>
     <string name="help_tip_tool_arrangement_page_title">Maak het hoofdscherm sneller</string>
-    <string name="help_tip_tool_arrangement_description">Instellingen voor gereedschapsindeling zijn de moeite waard om af te stemmen als u eenmaal weet welke gereedschappen u het meest gebruikt. Groeperen helpt bij het verkennen, aangepaste volgorde helpt het spiergeheugen te vergroten en favorieten zorgen ervoor dat dagelijkse hulpmiddelen bereikbaar blijven, zelfs als de volledige lijst groot wordt.</string>
-    <string name="help_tip_tool_arrangement_step_1">Gebruik de gegroepeerde modus tijdens het leren van de app of wanneer u de voorkeur geeft aan tools geordend op taaktype.</string>
-    <string name="help_tip_tool_arrangement_step_2">Schakel over naar een aangepaste volgorde als u uw gebruikelijke gereedschappen al kent en minder scrollen wilt.</string>
     <string name="help_tip_tool_arrangement_step_3">Gebruik zoekinstellingen en favorieten samen voor zeldzame tools die u zich bij naam herinnert, maar die u niet altijd zichtbaar wilt hebben.</string>
     <string name="help_tip_large_files_title">Behandel grote bestanden</string>
     <string name="help_tip_large_files_subtitle">Vermijd trage export, geheugendruk en onverwacht grote output</string>
@@ -3225,7 +3144,6 @@
     <string name="help_tip_wallpaper_export_step_3">Als een achtergrond ontbreekt of de functie niet beschikbaar is, is dit meestal een systeem-, machtigings- of buildvariantbeperking en geen bewerkingsinstelling.</string>
     <string name="shape_by_interaction_throttle">Hoeken animatie gaspedaal</string>
     <string name="copy_color_as">Kopieer kleur als</string>
-    <string name="hex_and_name">HEX + naam</string>
     <string name="model_modnet">Portretmatmodel voor snelle persoonsuitsnijdingen met zachter haar en randverwerking.</string>
     <string name="model_zero_dcepp">Snelle verbetering bij weinig licht met behulp van Zero-DCE++-curveschatting.</string>
     <string name="model_restormer_deraining">Resstormer beeldherstelmodel voor het verminderen van regenstrepen en artefacten bij nat weer.</string>
@@ -3388,14 +3306,12 @@
     <string name="time">Tijd</string>
     <string name="shine">Glans</string>
     <string name="dispersion">Dispersie</string>
-    <string name="samples">Monsters</string>
     <string name="angle_coefficient">Hoekcoëfficiënt</string>
     <string name="gradient_coefficient">Gradiëntcoëfficiënt</string>
     <string name="grid_type">Rastertype</string>
     <string name="distance_power">Afstand macht</string>
     <string name="scale_y">Schaal Y</string>
     <string name="fuzziness">Wazigheid</string>
-    <string name="basis_type">Basistype</string>
     <string name="turbulence_factor">Turbulentiefactor</string>
     <string name="scaling">Schalen</string>
     <string name="iterations">Iteraties</string>
@@ -3414,9 +3330,6 @@
     <string name="grid_hexagonal">Zeshoekig</string>
     <string name="grid_octagonal">Achthoekig</string>
     <string name="grid_triangular">Driehoekig</string>
-    <string name="fbm_ridged">Geribbeld</string>
-    <string name="fbm_vl_noise">VL-ruis</string>
-    <string name="fbm_sc_noise">SC-ruis</string>
     <string name="recent">Recent</string>
     <string name="no_recent_filters">Nog geen recent gebruikte filters</string>
     <string name="search_keywords_texture_generation">structuur generator geborsteld metaal bijtende stoffen cellulair schaakbord marmer plasma quilt hout baksteen camouflage cel wolk barst stof gebladerte honingraat ijs lavanevel papier Roest zand rook steen terrein topografie water rimpeling</string>
@@ -3747,7 +3660,6 @@
     <string name="uuid_pattern_description">Genereert een willekeurige Universally Unique Identifier (UUID) om de uniciteit van de bestandsnaam te garanderen.</string>
     <string name="rename_cannot_undone">Het hernoemen van bestanden kan niet ongedaan worden gemaakt. Zorg ervoor dat de nieuwe namen correct zijn voordat u verdergaat.</string>
     <string name="confirm_rename_title">Bevestig hernoemen</string>
-    <string name="markup_layers_side_menu_settings">Instellingen zijmenu</string>
     <string name="markup_layers_side_menu_scale">Menuschaal</string>
     <string name="markup_layers_side_menu_alpha">Menu alfa</string>
     <string name="auto_white_balance">Automatische witbalans</string>
@@ -4007,10 +3919,8 @@
     <string name="duplicate_keep_oldest">Oudste</string>
     <string name="duplicate_keep_first_selected">Eerst geselecteerd</string>
     <string name="keep">Houden</string>
-    <string name="texture_category_nature">Natuur</string>
     <string name="texture_category_materials">Materialen</string>
     <string name="texture_category_space">Ruimte</string>
-    <string name="texture_category_patterns">Patronen</string>
     <string name="texture_category_abstract">Abstract</string>
     <string name="texture_category_ornaments">Ornamenten</string>
     <string name="texture_category_botany">Plantkunde</string>
@@ -4061,7 +3971,6 @@
     <string name="storage_is_read_only">Deze opslaglocatie is alleen-lezen. Kies een andere locatie en probeer het opnieuw</string>
     <string name="file_is_too_large">Het bestand is te groot voor deze opslaglocatie of bewerking</string>
     <string name="file_io_error">Het bestand kon niet worden gelezen of geschreven. Sluit de opslag opnieuw aan en probeer het opnieuw</string>
-    <string name="results_preview">Resultatenvoorbeeld</string>
     <string name="raw_development">RAW-ontwikkeling</string>
     <string name="raw_output_color_space">Uitvoerkleurruimte</string>
     <string name="raw_highlight_recovery">Markeer herstel</string>
@@ -4619,7 +4528,6 @@
     <string name="model_aesfa_style_transfer">Een esthetisch, kenmerkend stijloverdrachtsmodel dat lokale penseelstreken, texturen, tinten en ruimtelijke kenmerken van het referentiebeeld vastlegt.</string>
     <string name="model_vgg19_optimization_style_transfer">Een op optimalisatie gebaseerd model voor neurale stijloverdracht dat VGG19-functies en Gram-matrices gebruikt om de kleuren, texturen en penseelvoering van de referentieafbeelding opnieuw te creëren.</string>
     <string name="built_in_export_profiles">Ingebouwde profielen</string>
-    <string name="custom_export_profiles">Aangepaste profielen</string>
     <string name="export_profile_web_optimized">Web-geoptimaliseerd</string>
     <string name="export_profile_web_thumbnail">Webminiatuur</string>
     <string name="export_profile_instagram_square">Instagram vierkante post</string>
@@ -4794,7 +4702,6 @@
     <string name="gmic_param_metal">Metaal</string>
     <string name="gmic_param_minimum_brightness">Minimale helderheid</string>
     <string name="gmic_param_minimum_red_blue_ratio_in_the_fringe">Minimale rood:blauwverhouding in de pony</string>
-    <string name="gmic_param_mixer">Menger</string>
     <string name="gmic_param_mixer_mode">Mixer-modus</string>
     <string name="gmic_param_morph_radius">Morphing straal</string>
     <string name="gmic_param_noon_for_midnight">Middag voor middernacht</string>
@@ -5541,7 +5448,6 @@
     <string name="progressive_scaling">Progressieve schaalvergroting</string>
     <string name="procedural_dampening">Demping</string>
     <string name="random_color_dispersion">Willekeurige kleurverspreiding</string>
-    <string name="lama_model_link">LaMa-model downloaden</string>
     <string name="only_lama_litert_model">Alleen .tflite LaMa-modellen kunnen worden geïmporteerd</string>
     <string name="delete_lama_model_sub">Het LaMa-model verwijderen? Je kunt het later downloaden of opnieuw importeren</string>
     <string name="crop_preset_summary">Marges: links %1$d%%, boven %2$d%%, rechts %3$d%%, onder %4$d%%</string>
@@ -5591,15 +5497,12 @@
     <string name="help_tip_gallery_search_step_2">Geef toegang tot de foto\'s die u wilt doorzoeken. Op Android 14 en hoger kunt u alleen toegang tot geselecteerde foto\'s toestaan. Als u meer foto\'s wilt vinden, geeft u de app hier ook toegang toe.</string>
     <string name="help_tip_gallery_search_step_3">Bij de eerste installatie worden ongeveer 227 MB aan bestanden gedownload om de foto-inhoud te herkennen. Daarna voorbereiden en zoeken op je toestel zonder internet. Uw foto\'s en zoekopdrachten worden niet naar een server verzonden.</string>
     <string name="help_tip_gallery_search_page_2_title">Zoek op naam of beschrijving</string>
-    <string name="help_tip_gallery_search_page_2_description">Zoeken op bestandsnaam werkt altijd. Als Semantisch zoeken naar foto\'s is ingeschakeld, kunt u ook beschrijven wat u in hetzelfde veld wilt vinden. De bestandsnaamovereenkomsten verschijnen eerst, gevolgd door foto\'s die het beste bij uw beschrijving passen. Elke foto verschijnt slechts één keer.</string>
     <string name="help_tip_gallery_search_page_2_step_1">Als u foto-inhoud wilt zoeken, gebruikt u een korte, specifieke beschrijving, zoals \'een kat op een bank\' of \'een rode auto in de sneeuw\'. Semantisch zoeken ondersteunt meer dan 50 talen, waaronder Engels en Russisch. Als de resultaten niet zijn wat u had verwacht, probeer dan andere woorden.</string>
     <string name="help_tip_gallery_search_page_2_step_2">Zoeken op bestandsnaam negeert hoofdletters en vindt tekst overal in de naam. Gebruik IMG* voor namen die beginnen met IMG, of *.jpg voor namen die eindigen op .jpg. Een zoekopdracht met een sterretje aan het begin of einde doorzoekt alleen bestandsnamen.</string>
     <string name="help_tip_gallery_search_page_2_step_3">Zoeken zoekt binnen het huidige album en de geselecteerde categorie. Kies Alles in de albumrij om alle beschikbare foto\'s te doorzoeken. Het zoeken naar bestandsnamen werkt zelfs terwijl bestanden worden gedownload of foto\'s worden voorbereid. Wis het zoekveld om terug te keren naar browsen.</string>
     <string name="help_tip_gallery_search_page_3_title">Bereid foto\'s voor op semantisch zoeken</string>
     <string name="help_tip_gallery_search_page_3_description">De app analyseert de foto-inhoud en slaat gegevens op voor semantisch zoeken en automatische categorieën op uw apparaat. Het kan enige tijd duren om een grote bibliotheek voor te bereiden. Zoeken op inhoud wordt beschikbaar naarmate de foto\'s worden voorbereid; Zoeken op bestandsnaam werkt overal. Opgeslagen gegevens worden bewaard tussen app-lanceringen.</string>
-    <string name="help_tip_gallery_search_page_3_step_1">Open Zoekinstellingen om de voortgang van de voorbereiding en het aantal voorbereide foto\'s te zien. Tijdens het downloaden vervangt een voortgangsindicator de schakelaar; tik erop om te annuleren. Foto\'s en voltooide downloads worden bewaard. Schakel Semantisch zoeken naar foto\'s weer in om door te gaan met instellen.</string>
     <string name="help_tip_gallery_search_page_3_step_2">Terwijl Semantisch zoeken naar foto\'s is ingeschakeld, worden nieuwe en gewijzigde foto\'s automatisch op de achtergrond voorbereid. Ongewijzigde foto\'s gebruiken de opgeslagen zoekgegevens. Je hoeft de bereiding niet elke keer handmatig te starten.</string>
-    <string name="help_tip_gallery_search_page_3_step_3">Android kan de voorbereiding vertragen als de batterij of opslag bijna leeg is. Als er een fout verschijnt, controleer dan de toegang tot de foto en de vrije ruimte. Tijdens het downloaden van bestanden is ook een internetverbinding nodig. Tik vervolgens op Opnieuw proberen; gegevens van reeds gemaakte foto\'s blijven behouden.</string>
     <string name="help_tip_gallery_search_page_4_title">Blader door automatische categorieën</string>
     <string name="help_tip_gallery_search_page_4_description">Semantische fotozoekgroepen bereidden foto\'s op basis van hun inhoud voor in 16 ingebouwde categorieën: mensen, dieren, natuur, voedsel, documenten, screenshots, voertuigen, reizen, architectuur, kunst, sport, evenementen, nacht, strand, bergen en zonsondergang. Categorieën kunnen fouten maken of sommige foto\'s missen.</string>
     <string name="help_tip_gallery_search_page_4_step_1">Categorieën verschijnen onder de albums, naast het hersenpictogram, en blijven zichtbaar tijdens het zoeken. Ingebouwde categorieën worden weergegeven wanneer ze overeenkomsten hebben in het huidige album of zijn geselecteerd. Je eigen categorieën blijven ook zonder matches zichtbaar. De telling toont foto\'s in de categorie en het huidige album, ongeacht uw zoekopdracht.</string>
@@ -5697,9 +5600,7 @@
     <string name="gallery_search_download_hint">Voor het zoeken naar foto-inhoud is een eenmalige download van ongeveer 227 MB vereist.</string>
     <string name="gallery_search_description">Zoek foto\'s op basis van wat erop staat en blader door automatische categorieën. Zoeken op bestandsnaam werkt altijd.</string>
     <string name="gallery_search_hint">Bestandsnaam of beschrijving</string>
-    <string name="gallery_search_downloading">Bestanden downloaden voor fotoanalyse…</string>
     <string name="gallery_search_indexing">Foto\'s voorbereiden: %1$d van %2$d</string>
-    <string name="gallery_search_indexed">Foto\'s voorbereid: %1$d</string>
     <string name="gallery_search_searching">Foto-inhoud zoeken…</string>
     <string name="gallery_search_clear">Zoekgegevens verwijderen</string>
     <string name="gallery_search_clear_description">Semantisch zoeken naar foto\'s uitschakelen en de gedownloade bestanden en opgeslagen zoekgegevens verwijderen? Uw foto\'s, categorieën en drempelinstellingen blijven behouden. Zoeken op bestandsnaam werkt nog steeds.</string>
@@ -5734,7 +5635,6 @@
     <string name="gallery_people_threshold_description">Verhoog deze waarde als een groep uit verschillende mensen bestaat. Verlaag deze als één persoon in meerdere groepen is verdeeld. Wijzigingen zijn van toepassing wanneer u opslaat.</string>
     <string name="gallery_people_cover">Gezichten in groep</string>
     <string name="gallery_people_cover_description">Tik op een gezicht om de omslag te kiezen. Sluit gezichten uit die van iemand anders zijn; foto\'s worden bewaard.</string>
-    <string name="gallery_people_exclude">Uitsluiten van groep</string>
     <string name="gallery_people_merge">Samenvoegen</string>
     <string name="gallery_people_hide">Groep verbergen</string>
     <string name="gallery_people_hide_description">Verberg deze groep in de hoofdlijst. Foto\'s worden bewaard.</string>
@@ -6152,7 +6052,6 @@
     <string name="assistant_model_not_installed">Model niet geïnstalleerd</string>
     <string name="assistant_stop">Stop</string>
     <string name="assistant_regenerate">Regenereer</string>
-    <string name="assistant_cancelled">Geannuleerd</string>
     <string name="assistant_send">Versturen</string>
     <string name="assistant_model_unavailable">Model niet beschikbaar op dit apparaat</string>
     <string name="assistant_generation_error">Kan geen antwoord genereren</string>
@@ -8184,10 +8083,6 @@
     <string name="assistant_gallery_no_search">Start een fotozoekopdracht voordat u deze verfijnt of om meer resultaten vraagt.</string>
     <string name="assistant_gallery_parse_error">Geef duidelijk aan welke foto\'s u kunt vinden: beschrijf de inhoud, noem mensen, data, een album of een bestandsnaam. Ik kan ook helpen met de tools en instellingen van ImageToolbox.</string>
     <string name="assistant_gallery_open">Galerij openen</string>
-    <string name="assistant_gallery_invalid_date">Verduidelijk de datum of het bereik, bijvoorbeeld \'juli 2026\' of \'01-07-2026 tot 31-07-2026\'. Controleer of de datums bestaan en of het bereik eindigt nadat het is begonnen.</string>
-    <string name="assistant_gallery_missing_literal">Geef een album- of bestandsnaam op na de filternaam. Zet namen met spaties tussen aanhalingstekens.</string>
-    <string name="assistant_gallery_unsupported_condition">Deze zoekopdracht ondersteunt zichtbare inhoud, benoemde mensen, datums, één album en een bestandsnaam. Uitsluitingen, exacte tekst- of GPS-matching, meerdere bestandsformaten en een gevraagd resultaattelling worden nog niet ondersteund. Pas deze voorwaarden aan.</string>
-    <string name="assistant_gallery_ambiguous_name">Verschillende genoemde mensen komen overeen met deze bewoording. Gebruik de volledige naam die in de galerij wordt weergegeven.</string>
     <string name="assistant_gallery_closest">Geen exacte overeenkomsten. Hier zijn de dichtstbijzijnde beschikbare foto\'s; uw filters voor mensen, datum, album en bestandsnaam worden nog steeds toegepast.</string>
     <string name="short_side">Korte kant</string>
     <string name="long_side">Lange zijde</string>
@@ -9968,7 +9863,6 @@
     <string name="texture_quarter_turns">Kwartslag</string>
     <string name="replace_exif">Vervang EXIF</string>
     <string name="exif_camera_profile">Cameraprofiel</string>
-    <string name="exif_profile_smartphone">Smartphone</string>
     <string name="exif_profile_dslr">DSLR</string>
     <string name="exif_profile_mirrorless">Spiegelloos</string>
     <string name="exif_profile_compact">Compactcamera</string>
@@ -10093,7 +9987,6 @@
     <string name="copy_palette_hex_sub">Kopieer alle kleuren naar het klembord, één HEX-code per regel</string>
     <string name="select_text">Selecteer tekst</string>
     <string name="select_text_sub">Kopieer tekst rechtstreeks uit de afbeelding</string>
-    <string name="markup_reset_text_box">Grootte van tekstvak opnieuw instellen</string>
     <string name="default_paint_alpha">Standaard Paint Alpha</string>
     <string name="text_spacing">Tekstafstand</string>
     <string name="line_spacing">Regelafstand</string>
@@ -10718,8 +10611,6 @@
     <string name="video_filter_field">Veld om te behouden</string>
     <string name="video_filter_top_field">Bovenste</string>
     <string name="video_filter_bottom_field">Onderste</string>
-    <string name="video_filter_focus">Scherp gebied</string>
-    <string name="video_filter_fps">Frames per seconde</string>
     <string name="video_filter_selection">Toepassen op interval</string>
     <string name="video_filter_edit_interval">Sleep de grepen op de tijdlijn</string>
     <string name="video_filter_teal_orange">Blauwgroen en oranje</string>
@@ -10740,7 +10631,6 @@
     <string name="video_filter_help_motion_difference">Toont veranderingen tussen aangrenzende frames. Stationaire gebieden worden zwart.</string>
     <string name="video_filter_help_strobe">Houdt frames vast met de gekozen snelheid zonder de duur van de video of audio te wijzigen.</string>
     <string name="video_filter_help_scanlines">Voegt bewegende horizontale lijnen toe, zoals een CRT-scherm. Pas de afstand en intensiteit aan.</string>
-    <string name="video_filter_help_cube_lut">Kies een .cube-bestand of een geïnstalleerde LUT. De sterkte bepaalt hoeveel van de nieuwe kleurcorrectie in de video wordt gemengd.</string>
     <string name="video_silence_none">Geen stilte gevonden met deze instellingen</string>
     <string name="video_silence_all">Het hele spoor valt onder de drempel. Verlaag de drempel om een deel van het geluid te behouden.</string>
     <string name="video_silence_result">Te verwijderen stilte: %1$s\nVideoduur na inkorten: %2$s</string>
