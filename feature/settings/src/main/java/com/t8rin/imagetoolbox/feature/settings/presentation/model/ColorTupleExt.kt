@@ -20,8 +20,8 @@ package com.t8rin.imagetoolbox.feature.settings.presentation.model
 import androidx.compose.ui.graphics.toArgb
 import com.t8rin.dynamic.theme.ColorTuple
 
-internal fun ColorTuple.asString(separator: String = "*"): String = listOf(
+fun ColorTuple.asString(separator: String = "*"): String = listOf(
     primary, secondary, tertiary, surface, neutralVariant, error
 ).joinToString(separator) { it?.toArgb().toString() }
 
-internal fun List<ColorTuple>.asString(): String = joinToString("*") { it.asString("/") }
+fun List<ColorTuple>.asString(): String = joinToString("*") { it.asString("/") }

@@ -48,6 +48,7 @@ import com.t8rin.imagetoolbox.core.domain.model.IntegerSize
 import com.t8rin.imagetoolbox.core.domain.saving.io.use
 import com.t8rin.imagetoolbox.core.settings.domain.SettingsManager
 import com.t8rin.imagetoolbox.core.settings.presentation.model.UiFontFamily
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.utils.createZip
 import com.t8rin.imagetoolbox.core.utils.putEntry
 import com.t8rin.imagetoolbox.feature.markup_layers.data.AndroidMarkupLayersApplier
@@ -109,7 +110,7 @@ class MarkupProjectRegressionTest {
             try {
                 val editor = MarkupLayersComponent(
                     componentContext = DefaultComponentContext(lifecycle),
-                    initialUri = null,
+                    screen = Screen.MarkupLayers(),
                     onGoBack = {},
                     onNavigate = {},
                     dispatchersHolder = TestDispatchers,

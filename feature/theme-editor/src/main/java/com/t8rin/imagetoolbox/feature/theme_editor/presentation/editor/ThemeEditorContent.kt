@@ -17,7 +17,7 @@
 
 @file:Suppress("KotlinConstantConditions")
 
-package com.t8rin.imagetoolbox.feature.settings.presentation
+package com.t8rin.imagetoolbox.feature.theme_editor.presentation.editor
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -91,8 +91,8 @@ import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedButton
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedLoadingIndicator
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.other.TopAppBarEmoji
-import com.t8rin.imagetoolbox.feature.settings.presentation.components.ThemeEditorControls
-import com.t8rin.imagetoolbox.feature.settings.presentation.screenLogic.ThemeEditorComponent
+import com.t8rin.imagetoolbox.feature.theme_editor.presentation.editor.components.ThemeEditorControls
+import com.t8rin.imagetoolbox.feature.theme_editor.presentation.editor.screenLogic.ThemeEditorComponent
 
 @Composable
 internal fun ThemeEditorContent(

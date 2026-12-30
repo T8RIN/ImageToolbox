@@ -22,6 +22,7 @@ import android.graphics.BlurMaskFilter
 import android.graphics.PorterDuff
 import android.graphics.PorterDuffXfermode
 import android.net.Uri
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -79,10 +80,13 @@ import com.t8rin.imagetoolbox.core.ui.utils.BaseHistoryComponent
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.helper.scaleToFitCanvas
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantScreen
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.core.utils.appContext
 import com.t8rin.imagetoolbox.feature.draw.presentation.components.UiPathPaint
 import com.t8rin.imagetoolbox.feature.filters.domain.FilterMaskApplier
+import com.t8rin.imagetoolbox.feature.filters.presentation.FiltersContent
 import com.t8rin.imagetoolbox.feature.filters.presentation.components.BasicFilterState
 import com.t8rin.imagetoolbox.feature.filters.presentation.components.BasicPreviewState
 import com.t8rin.imagetoolbox.feature.filters.presentation.components.MaskPreviewState
@@ -93,7 +97,6 @@ import com.t8rin.imagetoolbox.feature.filters.presentation.components.UiFilterMa
 import com.t8rin.imagetoolbox.feature.filters.presentation.components.addEditMaskSheet.AddMaskSheetComponent
 import com.t8rin.imagetoolbox.feature.filters.presentation.screenLogic.FiltersComponent.HistorySnapshot
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -104,7 +107,7 @@ import android.graphics.Paint as NativePaint
 
 class FiltersComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted val initialType: Screen.Filter.Type?,
+    @Assisted override val screen: Screen.Filter,
     @Assisted val onGoBack: () -> Unit,
     @Assisted val onNavigate: (Screen) -> Unit,
     private val fileController: FileController,
@@ -124,7 +127,9 @@ class FiltersComponent @AssistedInject internal constructor(
 ) : BaseHistoryComponent<HistorySnapshot>(
     dispatchersHolder = dispatchersHolder,
     componentContext = componentContext
-) {
+), ScreenComponent {
+
+    val initialType get() = screen.type
 
     init {
         debounce {
@@ -1245,15 +1250,36 @@ class FiltersComponent @AssistedInject internal constructor(
         val backgroundColorForNoAlphaFormats: ColorModel = ColorModel(-0x1000000)
     )
 
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            componentContext: ComponentContext,
-            initialType: Screen.Filter.Type?,
-            onGoBack: () -> Unit,
-            onNavigate: (Screen) -> Unit,
-        ): FiltersComponent
+    override fun assistantScreen() = when (val type = filterType) {
+        is Screen.Filter.Type.Basic -> {
+            val state = basicFilterState
+            val filterKey = state.filters.singleOrNull()?.let {
+                appContext.resources.getResourceEntryName(it.title)
+            }
+            Screen.Filter(Screen.Filter.Type.Basic(state.uris, filterKey)).assistantScreen(
+                state.uris,
+                "mode" to appContext.getString(type.title),
+                "filterCount" to state.filters.size,
+                "filterNames" to state.filters.take(3)
+                    .joinToString { appContext.getString(it.title) },
+                "filterKey" to filterKey
+            )
+        }
+
+        is Screen.Filter.Type.Masking -> Screen.Assistant(
+            source = Screen.Filter(Screen.Filter.Type.Masking(maskingFilterState.uri)),
+            parameters = mapOf(
+                "mode" to appContext.getString(type.title),
+                "filterCount" to maskingFilterState.masks.size.toString()
+            ),
+            selectedUris = listOfNotNull(maskingFilterState.uri)
+        )
+
+        null -> Screen.Assistant(source = screen)
     }
+
+    @Composable
+    override fun Content() = FiltersContent(this)
 }
 
 @Serializable

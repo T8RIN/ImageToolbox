@@ -21,6 +21,7 @@ import android.graphics.Bitmap
 import android.net.Uri
 import android.provider.DocumentsContract
 import android.provider.MediaStore
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -43,14 +44,14 @@ import com.t8rin.imagetoolbox.feature.pdf_tools.domain.PdfManager
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfContactSheetCaptionField
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfContactSheetParams
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.common.BasePdfToolComponent
+import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.contact_sheet.PdfContactSheetToolContent
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import java.util.Locale
 import kotlin.math.roundToInt
 
 class PdfContactSheetToolComponent @AssistedInject internal constructor(
-    @Assisted val initialUris: List<Uri>?,
+    @Assisted override val screen: Screen.PdfTools.PdfContactSheet,
     @Assisted componentContext: ComponentContext,
     @Assisted onGoBack: () -> Unit,
     @Assisted onNavigate: (Screen) -> Unit,
@@ -65,6 +66,8 @@ class PdfContactSheetToolComponent @AssistedInject internal constructor(
     componentContext = componentContext,
     pdfManager = pdfManager
 ) {
+    val initialUris get() = screen.uris
+
     override val _haveChanges: MutableState<Boolean> = mutableStateOf(initialUris != null)
     override val haveChanges: Boolean by _haveChanges
 
@@ -226,15 +229,10 @@ class PdfContactSheetToolComponent @AssistedInject internal constructor(
         )
     }
 
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            initialUris: List<Uri>?,
-            componentContext: ComponentContext,
-            onGoBack: () -> Unit,
-            onNavigate: (Screen) -> Unit
-        ): PdfContactSheetToolComponent
-    }
+    override fun assistantScreen() = assistantScreen(uris)
+
+    @Composable
+    override fun Content() = PdfContactSheetToolContent(this)
 }
 
 private fun cameraName(make: String?, model: String?): String? {

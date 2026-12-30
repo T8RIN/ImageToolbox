@@ -28,7 +28,6 @@ dependencies {
     testImplementation(projects.lib.qrose)
     testImplementation(libs.kotlin.compiler.embeddable)
     api(projects.core.filters)
-    ksp(projects.core.ksp)
     implementation(projects.core.ksp)
     implementation(projects.feature.draw)
     implementation(projects.feature.pickColor)

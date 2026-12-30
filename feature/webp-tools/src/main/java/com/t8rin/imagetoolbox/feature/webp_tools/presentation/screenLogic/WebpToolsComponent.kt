@@ -19,6 +19,7 @@ package com.t8rin.imagetoolbox.feature.webp_tools.presentation.screenLogic
 
 import android.graphics.Bitmap
 import android.net.Uri
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -51,19 +52,22 @@ import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
 import com.t8rin.imagetoolbox.core.ui.utils.DownloadableModelHolder
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantScreen
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
+import com.t8rin.imagetoolbox.core.utils.appContext
 import com.t8rin.imagetoolbox.feature.webp_tools.domain.WebpConverter
 import com.t8rin.imagetoolbox.feature.webp_tools.domain.WebpParams
+import com.t8rin.imagetoolbox.feature.webp_tools.presentation.WebpToolsContent
 import com.t8rin.neural_tools.animation.Rife
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.onCompletion
 
 class WebpToolsComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted val initialType: Screen.WebpTools.Type?,
+    @Assisted override val screen: Screen.WebpTools,
     @Assisted val onGoBack: () -> Unit,
     @Assisted val onNavigate: (Screen) -> Unit,
     private val imageCompressor: ImageCompressor<Bitmap>,
@@ -73,7 +77,7 @@ class WebpToolsComponent @AssistedInject internal constructor(
     private val webpConverter: WebpConverter,
     private val shareProvider: ShareProvider,
     defaultDispatchersHolder: DispatchersHolder
-) : BaseComponent(defaultDispatchersHolder, componentContext) {
+) : BaseComponent(defaultDispatchersHolder, componentContext), ScreenComponent {
 
     val rifeModel = DownloadableModelHolder(componentScope, Rife.model)
 
@@ -124,7 +128,7 @@ class WebpToolsComponent @AssistedInject internal constructor(
 
     init {
         debounce {
-            initialType?.let(::setType)
+            screen.type?.let(::setType)
         }
         componentScope.launch {
             rifeModel.availability.collect {
@@ -801,14 +805,23 @@ class WebpToolsComponent @AssistedInject internal constructor(
 
     private fun mergedWebpFilename(): String = "Merged_WEBP_${timestamp()}.webp"
 
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            componentContext: ComponentContext,
-            initialType: Screen.WebpTools.Type?,
-            onGoBack: () -> Unit,
-            onNavigate: (Screen) -> Unit,
-        ): WebpToolsComponent
-    }
+    override fun assistantScreen() =
+        Screen.WebpTools(type).assistantScreen(
+            when (val type = type) {
+                is Screen.WebpTools.Type.WebpToImage -> listOfNotNull(type.webpUri)
+                is Screen.WebpTools.Type.ImageToWebp -> type.imageUris.orEmpty()
+                is Screen.WebpTools.Type.WebpToGif -> type.webpUris.orEmpty()
+                is Screen.WebpTools.Type.WebpToApng -> type.webpUris.orEmpty()
+                is Screen.WebpTools.Type.WebpToJxl -> type.webpUris.orEmpty()
+                is Screen.WebpTools.Type.MergeWebp -> type.webpUris.orEmpty()
+                null -> emptyList()
+            },
+            "mode" to type?.title?.let(appContext::getString),
+            "imageFormat" to imageFormat.title,
+            "isSaving" to isSaving
+        )
+
+    @Composable
+    override fun Content() = WebpToolsContent(this)
 
 }

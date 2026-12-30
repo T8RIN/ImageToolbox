@@ -19,6 +19,7 @@ package com.t8rin.imagetoolbox.feature.delete_exif.presentation.screenLogic
 
 import android.graphics.Bitmap
 import android.net.Uri
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -47,6 +48,7 @@ import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
 import com.t8rin.imagetoolbox.core.ui.utils.state.savable
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.core.utils.getString
@@ -55,8 +57,8 @@ import com.t8rin.imagetoolbox.feature.delete_exif.domain.model.ExifLocation
 import com.t8rin.imagetoolbox.feature.delete_exif.domain.model.ExifRemovalPreset
 import com.t8rin.imagetoolbox.feature.delete_exif.domain.model.ExifReplacementPreset
 import com.t8rin.imagetoolbox.feature.delete_exif.domain.model.ExifReplacementSettings
+import com.t8rin.imagetoolbox.feature.delete_exif.presentation.DeleteExifContent
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -67,7 +69,7 @@ import kotlin.random.Random
 
 class DeleteExifComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted val initialUris: List<Uri>?,
+    @Assisted override val screen: Screen.DeleteExif,
     @Assisted val onGoBack: () -> Unit,
     @Assisted val onNavigate: (Screen) -> Unit,
     private val fileController: FileController,
@@ -76,7 +78,9 @@ class DeleteExifComponent @AssistedInject internal constructor(
     private val shareProvider: ShareProvider,
     private val filenameCreator: FilenameCreator,
     dispatchersHolder: DispatchersHolder
-) : BaseComponent(dispatchersHolder, componentContext) {
+) : BaseComponent(dispatchersHolder, componentContext), ScreenComponent {
+
+    val initialUris get() = screen.uris
 
     init {
         debounce {
@@ -449,16 +453,14 @@ class DeleteExifComponent @AssistedInject internal constructor(
             ?.let(::updateSelectedUri)
     }
 
+    override fun assistantScreen() = Screen.Assistant(
+        source = Screen.DeleteExif(uris),
+        parameters = mapOf("removalPreset" to removalPreset.name),
+        selectedUris = uris.orEmpty()
+    )
 
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            componentContext: ComponentContext,
-            initialUris: List<Uri>?,
-            onGoBack: () -> Unit,
-            onNavigate: (Screen) -> Unit,
-        ): DeleteExifComponent
-    }
+    @Composable
+    override fun Content() = DeleteExifContent(this)
 }
 
 private data class ExifTemplates(

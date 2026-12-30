@@ -109,7 +109,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlin.math.roundToInt
 
 @Composable
-internal fun AppBackgroundSettingItem(
+fun AppBackgroundSettingItem(
     isImportingPhoto: Boolean,
     onValueChange: ((AppBackground) -> AppBackground) -> Unit,
     onPickPhoto: (Uri) -> Unit,
@@ -496,7 +496,7 @@ private fun AppBackgroundPhoto(
 }
 
 @Composable
-internal fun rememberAppBackgroundPhotoPreviews(enabled: Boolean): List<State<Painter?>> {
+fun rememberAppBackgroundPhotoPreviews(enabled: Boolean): List<State<Painter?>> {
     val context = LocalContext.current
     val previewSize = with(LocalDensity.current) { BackgroundPhotoPreviewHeight.roundToPx() }
     val previews = remember(context, previewSize) {

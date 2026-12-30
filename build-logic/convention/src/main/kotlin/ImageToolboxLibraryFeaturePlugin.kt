@@ -37,6 +37,11 @@ class ImageToolboxLibraryFeaturePlugin : Plugin<Project> {
     override fun apply(target: Project) {
         with(target) {
             configureDetekt(extensions.getByType<DetektExtension>())
+            pluginManager.withPlugin("com.google.devtools.ksp") {
+                dependencies {
+                    add("ksp", project(":core:ksp"))
+                }
+            }
             dependencies {
                 implementation(projects.core.data)
                 implementation(projects.core.ui)

@@ -19,6 +19,7 @@ package com.t8rin.imagetoolbox.feature.video_tools.presentation.trim.screenLogic
 
 import android.graphics.Bitmap
 import android.net.Uri
+import androidx.compose.runtime.Composable
 import com.arkivanov.decompose.ComponentContext
 import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
 import com.t8rin.imagetoolbox.core.domain.image.ImageShareProvider
@@ -29,8 +30,8 @@ import com.t8rin.imagetoolbox.feature.video_tools.domain.model.gaps
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.selection
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.BaseVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.VideoToolManager
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.trim.TrimVideoToolContent
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 
 class TrimVideoToolComponent @AssistedInject internal constructor(
@@ -69,13 +70,6 @@ class TrimVideoToolComponent @AssistedInject internal constructor(
 
     override val canProcess: Boolean get() = !params.remove || canRemove
 
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            screen: Screen.VideoTools.Trim,
-            componentContext: ComponentContext,
-            onGoBack: () -> Unit,
-            onNavigate: (Screen) -> Unit
-        ): TrimVideoToolComponent
-    }
+    @Composable
+    override fun Content() = TrimVideoToolContent(this)
 }

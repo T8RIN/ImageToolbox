@@ -19,6 +19,7 @@ package com.t8rin.imagetoolbox.feature.ai_tools.presentation.screenLogic
 
 import android.graphics.Bitmap
 import android.net.Uri
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
@@ -54,6 +55,8 @@ import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
 import com.t8rin.imagetoolbox.core.ui.utils.DownloadableModelHolder
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantScreen
 import com.t8rin.imagetoolbox.core.ui.utils.state.savable
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.core.ui.utils.state.updateNotNull
@@ -68,12 +71,12 @@ import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.NeuralModel
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.NeuralParams
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.SavableNeuralParams
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.withAuxiliaryImage
+import com.t8rin.imagetoolbox.feature.ai_tools.presentation.AiToolsContent
 import com.t8rin.imagetoolbox.feature.ai_tools.presentation.components.AiDetectionPreviewResult
 import com.t8rin.imagetoolbox.feature.ai_tools.presentation.components.AiToolsPreviewResult
 import com.t8rin.imagetoolbox.feature.ai_tools.presentation.components.NeuralSaveProgress
 import com.t8rin.neural_tools.diffusion.DiffusionParams
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.currentCoroutineContext
@@ -92,7 +95,7 @@ import kotlin.math.roundToInt
 
 class AiToolsComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted val initialUris: List<Uri>?,
+    @Assisted override val screen: Screen.AiTools,
     @Assisted val onGoBack: () -> Unit,
     @Assisted val onNavigate: (Screen) -> Unit,
     private val aiToolsRepository: AiToolsRepository<Bitmap>,
@@ -101,9 +104,9 @@ class AiToolsComponent @AssistedInject internal constructor(
     private val fileController: FileController,
     private val imageCompressor: ImageCompressor<Bitmap>,
     dispatchersHolder: DispatchersHolder
-) : BaseComponent(dispatchersHolder, componentContext) {
+) : BaseComponent(dispatchersHolder, componentContext), ScreenComponent {
 
-    private val _uris = mutableStateOf(initialUris)
+    private val _uris = mutableStateOf(screen.uris)
     val uris by _uris
 
     private val _saveProgress: MutableState<NeuralSaveProgress?> = mutableStateOf(null)
@@ -139,7 +142,7 @@ class AiToolsComponent @AssistedInject internal constructor(
     }
 
     fun goBack() {
-        if (!initialUris.isNullOrEmpty() || !isGenerator && uris.isNullOrEmpty()) {
+        if (!screen.uris.isNullOrEmpty() || !isGenerator && uris.isNullOrEmpty()) {
             onGoBack()
         } else {
             _uris.value = null
@@ -781,15 +784,14 @@ class AiToolsComponent @AssistedInject internal constructor(
         previewResults.singleOrNull()?.imageInfo?.imageFormat
     } else imageFormat?.takeIf { uris?.size == 1 }
 
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            componentContext: ComponentContext,
-            initialUris: List<Uri>?,
-            onGoBack: () -> Unit,
-            onNavigate: (Screen) -> Unit,
-        ): AiToolsComponent
-    }
+    override fun assistantScreen() = screen.assistantScreen(
+        uris,
+        "model" to selectedModel.value?.title,
+        "imageFormat" to imageFormat?.title
+    )
+
+    @Composable
+    override fun Content() = AiToolsContent(this)
 
 
 }

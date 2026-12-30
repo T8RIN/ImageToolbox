@@ -21,6 +21,7 @@ package com.t8rin.imagetoolbox.feature.curves.presentation.screenLogic
 
 import android.graphics.Bitmap
 import android.net.Uri
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -56,11 +57,13 @@ import com.t8rin.imagetoolbox.core.ui.transformation.ImageInfoTransformation
 import com.t8rin.imagetoolbox.core.ui.utils.BaseHistoryComponent
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantScreen
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.core.utils.appContext
+import com.t8rin.imagetoolbox.feature.curves.presentation.CurvesContent
 import com.t8rin.imagetoolbox.feature.curves.presentation.screenLogic.CurvesComponent.HistorySnapshot
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import jp.co.cyberagent.android.gpuimage.GPUImage
 import kotlinx.coroutines.Job
@@ -68,7 +71,7 @@ import kotlinx.coroutines.withContext
 
 class CurvesComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted val initialUris: List<Uri>?,
+    @Assisted override val screen: Screen.Curves,
     @Assisted val onGoBack: () -> Unit,
     @Assisted val onNavigate: (Screen) -> Unit,
     private val fileController: FileController,
@@ -82,7 +85,9 @@ class CurvesComponent @AssistedInject internal constructor(
 ) : BaseHistoryComponent<HistorySnapshot>(
     dispatchersHolder = dispatchersHolder,
     componentContext = componentContext
-) {
+), ScreenComponent {
+
+    val initialUris get() = screen.uris
 
     init {
         debounce {
@@ -497,13 +502,12 @@ class CurvesComponent @AssistedInject internal constructor(
         const val MaxPresetSizeBytes = 20 * 1024 * 1024
     }
 
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            componentContext: ComponentContext,
-            initialUris: List<Uri>?,
-            onGoBack: () -> Unit,
-            onNavigate: (Screen) -> Unit
-        ): CurvesComponent
-    }
+    override fun assistantScreen() = screen.assistantScreen(
+        uris,
+        "imageFormat" to imageInfo.imageFormat.title,
+        "keepExif" to keepExif
+    )
+
+    @Composable
+    override fun Content() = CurvesContent(this)
 }

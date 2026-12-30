@@ -17,6 +17,7 @@
 
 package com.t8rin.imagetoolbox.feature.shader_studio.presentation.screenLogic
 
+import androidx.compose.runtime.Composable
 import com.t8rin.imagetoolbox.core.filters.domain.model.Filter
 import com.t8rin.imagetoolbox.core.filters.domain.model.FilterValues
 import com.t8rin.imagetoolbox.core.filters.presentation.model.createUiFilter
@@ -47,11 +48,13 @@ import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.helper.toCoil
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.core.utils.toImageModel
+import com.t8rin.imagetoolbox.feature.shader_studio.presentation.ShaderStudioContent
 import dagger.Lazy
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -66,7 +69,9 @@ class ShaderStudioComponent @AssistedInject internal constructor(
     private val fileController: FileController,
     private val shareProvider: ImageShareProvider<Bitmap>,
     dispatchersHolder: DispatchersHolder
-) : BaseComponent(dispatchersHolder, componentContext) {
+) : BaseComponent(dispatchersHolder, componentContext), ScreenComponent {
+
+    override val screen get() = Screen.ShaderStudio
 
     val presets: StateFlow<List<ShaderPreset>> = shaderPresetRepository.getPresets()
         .stateIn(
@@ -322,12 +327,7 @@ class ShaderStudioComponent @AssistedInject internal constructor(
         }
     }
 
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            componentContext: ComponentContext,
-            onGoBack: () -> Unit
-        ): ShaderStudioComponent
-    }
+    @Composable
+    override fun Content() = ShaderStudioContent(this)
 
 }

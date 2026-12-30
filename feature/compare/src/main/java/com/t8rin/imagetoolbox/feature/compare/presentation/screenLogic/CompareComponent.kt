@@ -19,6 +19,7 @@ package com.t8rin.imagetoolbox.feature.compare.presentation.screenLogic
 
 import android.graphics.Bitmap
 import android.net.Uri
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -55,12 +56,16 @@ import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.helper.Clipboard
 import com.t8rin.imagetoolbox.core.ui.utils.helper.ImageUtils.createScaledBitmap
 import com.t8rin.imagetoolbox.core.ui.utils.helper.toCoil
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantScreen
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.core.utils.getString
 import com.t8rin.imagetoolbox.core.utils.imageSize
 import com.t8rin.imagetoolbox.feature.compare.data.CompareAnimationRenderer
 import com.t8rin.imagetoolbox.feature.compare.data.writeGif
 import com.t8rin.imagetoolbox.feature.compare.domain.CompareAnimationParams
+import com.t8rin.imagetoolbox.feature.compare.presentation.CompareContent
 import com.t8rin.imagetoolbox.feature.compare.presentation.components.CompareType
 import com.t8rin.imagetoolbox.feature.compare.presentation.components.PixelByPixelCompareState
 import com.t8rin.imagetoolbox.feature.compare.presentation.components.model.CompareData
@@ -70,7 +75,6 @@ import com.t8rin.neural_tools.compare.Lpips
 import com.t8rin.opencv_tools.image_comparison.ImageDiffTool
 import com.t8rin.opencv_tools.image_comparison.model.ComparisonType
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
@@ -83,7 +87,7 @@ import kotlin.math.roundToInt
 
 class CompareComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted val initialComparableUris: Pair<Uri, Uri>?,
+    @Assisted override val screen: Screen.Compare,
     @Assisted val onGoBack: () -> Unit,
     private val imageCompressor: ImageCompressor<Bitmap>,
     private val imageTransformer: ImageTransformer<Bitmap>,
@@ -91,7 +95,11 @@ class CompareComponent @AssistedInject internal constructor(
     private val fileController: FileController,
     private val shareProvider: ImageShareProvider<Bitmap>,
     dispatchersHolder: DispatchersHolder
-) : BaseComponent(dispatchersHolder, componentContext) {
+) : BaseComponent(dispatchersHolder, componentContext), ScreenComponent {
+
+    val initialComparableUris = screen.uris
+        ?.takeIf { it.size == 2 }
+        ?.let { it[0] to it[1] }
 
     private val _compareProgress: MutableState<Float> = mutableFloatStateOf(50f)
     val compareProgress by _compareProgress
@@ -489,13 +497,11 @@ class CompareComponent @AssistedInject internal constructor(
             }.highlightedBitmap
         }.toCoil()
 
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            componentContext: ComponentContext,
-            initialComparableUris: Pair<Uri, Uri>?,
-            onGoBack: () -> Unit,
-        ): CompareComponent
-    }
+    override fun assistantScreen() = screen.assistantScreen(
+        listOfNotNull(bitmapData?.first?.uri, bitmapData?.second?.uri)
+    )
+
+    @Composable
+    override fun Content() = CompareContent(this)
 
 }

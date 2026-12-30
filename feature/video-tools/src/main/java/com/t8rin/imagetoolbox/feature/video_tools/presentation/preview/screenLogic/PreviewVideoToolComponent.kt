@@ -18,6 +18,7 @@
 package com.t8rin.imagetoolbox.feature.video_tools.presentation.preview.screenLogic
 
 import android.net.Uri
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -29,11 +30,12 @@ import com.t8rin.imagetoolbox.core.domain.model.SortType
 import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
 import com.t8rin.imagetoolbox.core.utils.listFilesInDirectoryProgressive
 import com.t8rin.imagetoolbox.core.utils.mimeType
 import com.t8rin.imagetoolbox.core.utils.sortedByType
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.preview.PreviewVideoToolContent
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.onEach
@@ -41,13 +43,13 @@ import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.withContext
 
 class PreviewVideoToolComponent @AssistedInject internal constructor(
-    @Assisted val screen: Screen.VideoTools.Preview,
+    @Assisted override val screen: Screen.VideoTools.Preview,
     @Assisted componentContext: ComponentContext,
     @Assisted val onGoBack: () -> Unit,
     @Assisted val onNavigate: (Screen) -> Unit,
     private val shareProvider: ShareProvider,
     dispatchersHolder: DispatchersHolder
-) : BaseComponent(dispatchersHolder, componentContext) {
+) : BaseComponent(dispatchersHolder, componentContext), ScreenComponent {
 
     private val _uris = mutableStateOf(screen.uris.orEmpty())
     val uris by _uris
@@ -99,13 +101,6 @@ class PreviewVideoToolComponent @AssistedInject internal constructor(
         AppToastHost.showConfetti()
     }
 
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            screen: Screen.VideoTools.Preview,
-            componentContext: ComponentContext,
-            onGoBack: () -> Unit,
-            onNavigate: (Screen) -> Unit
-        ): PreviewVideoToolComponent
-    }
+    @Composable
+    override fun Content() = PreviewVideoToolContent(this)
 }

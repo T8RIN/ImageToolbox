@@ -19,6 +19,7 @@ package com.t8rin.imagetoolbox.feature.palette_tools.presentation.screenLogic
 
 import android.graphics.Bitmap
 import android.net.Uri
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -36,9 +37,12 @@ import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantScreen
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.core.utils.appContext
 import com.t8rin.imagetoolbox.core.utils.filename
+import com.t8rin.imagetoolbox.feature.palette_tools.presentation.PaletteToolsContent
 import com.t8rin.imagetoolbox.feature.palette_tools.presentation.components.PaletteType
 import com.t8rin.imagetoolbox.feature.palette_tools.presentation.components.model.NamedPalette
 import com.t8rin.imagetoolbox.feature.palette_tools.presentation.components.model.PaletteFormatHelper
@@ -49,13 +53,12 @@ import com.t8rin.palette.decode
 import com.t8rin.palette.getCoder
 import com.t8rin.palette.use
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.withContext
 
 class PaletteToolsComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted val initialUri: Uri?,
+    @Assisted override val screen: Screen.PaletteTools,
     @Assisted val onGoBack: () -> Unit,
     @Assisted val onNavigate: (Screen) -> Unit,
     private val imageScaler: ImageScaler<Bitmap>,
@@ -63,7 +66,9 @@ class PaletteToolsComponent @AssistedInject internal constructor(
     private val fileController: FileController,
     private val shareProvider: ShareProvider,
     dispatchersHolder: DispatchersHolder
-) : BaseComponent(dispatchersHolder, componentContext) {
+) : BaseComponent(dispatchersHolder, componentContext), ScreenComponent {
+
+    val initialUri get() = screen.uri
 
     init {
         debounce {
@@ -260,13 +265,11 @@ class PaletteToolsComponent @AssistedInject internal constructor(
         return "${name}_${timestamp()}.$extension"
     }
 
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            componentContext: ComponentContext,
-            initialUri: Uri?,
-            onGoBack: () -> Unit,
-            onNavigate: (Screen) -> Unit,
-        ): PaletteToolsComponent
-    }
+    override fun assistantScreen() = screen.assistantScreen(
+        null,
+        "paletteType" to paletteType
+    )
+
+    @Composable
+    override fun Content() = PaletteToolsContent(this)
 }

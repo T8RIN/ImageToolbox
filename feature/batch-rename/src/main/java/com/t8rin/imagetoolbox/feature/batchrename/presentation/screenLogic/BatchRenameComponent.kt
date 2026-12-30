@@ -19,6 +19,7 @@ package com.t8rin.imagetoolbox.feature.batchrename.presentation.screenLogic
 
 import android.content.IntentSender
 import android.net.Uri
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
@@ -34,6 +35,9 @@ import com.t8rin.imagetoolbox.core.resources.icons.Save
 import com.t8rin.imagetoolbox.core.settings.domain.SettingsProvider
 import com.t8rin.imagetoolbox.core.ui.utils.BaseHistoryComponent
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantScreen
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.feature.batchrename.domain.RenameManager
 import com.t8rin.imagetoolbox.feature.batchrename.domain.helper.FilenamePatternResolver
@@ -44,9 +48,9 @@ import com.t8rin.imagetoolbox.feature.batchrename.domain.model.RenameFile
 import com.t8rin.imagetoolbox.feature.batchrename.domain.model.RenameResult
 import com.t8rin.imagetoolbox.feature.batchrename.domain.model.RenameTarget
 import com.t8rin.imagetoolbox.feature.batchrename.domain.model.RenameValidationError
+import com.t8rin.imagetoolbox.feature.batchrename.presentation.BatchRenameContent
 import com.t8rin.imagetoolbox.feature.batchrename.presentation.components.RenamePreview
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.ensureActive
@@ -58,7 +62,7 @@ import kotlinx.coroutines.isActive
 
 class BatchRenameComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted val initialUris: List<Uri>?,
+    @Assisted override val screen: Screen.BatchRename,
     @Assisted val onGoBack: () -> Unit,
     private val manager: RenameManager,
     settingsProvider: SettingsProvider,
@@ -66,7 +70,9 @@ class BatchRenameComponent @AssistedInject internal constructor(
 ) : BaseHistoryComponent<BatchRenameComponent.HistorySnapshot>(
     dispatchersHolder,
     componentContext
-) {
+), ScreenComponent {
+
+    val initialUris get() = screen.uris
 
     private val settings = settingsProvider.settingsState.value
 
@@ -316,12 +322,11 @@ class BatchRenameComponent @AssistedInject internal constructor(
         val manualDate: Long
     )
 
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            componentContext: ComponentContext,
-            initialUris: List<Uri>?,
-            onGoBack: () -> Unit
-        ): BatchRenameComponent
-    }
+    override fun assistantScreen() = screen.assistantScreen(
+        files.map { it.uri.toUri() },
+        "dateSource" to dateSource
+    )
+
+    @Composable
+    override fun Content() = BatchRenameContent(this)
 }

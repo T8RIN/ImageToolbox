@@ -17,22 +17,14 @@
 
 package com.t8rin.imagetoolbox.core.ksp.processor
 
-import com.google.devtools.ksp.impl.KotlinSymbolProcessing
-import com.google.devtools.ksp.processing.KSPJvmConfig
-import com.google.devtools.ksp.processing.KSPLogger
-import com.google.devtools.ksp.symbol.KSNode
 import com.t8rin.imagetoolbox.core.ksp.annotations.FilterDefinition
-import org.jetbrains.kotlin.cli.common.ExitCode
-import org.jetbrains.kotlin.cli.jvm.K2JVMCompiler
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
-import java.io.ByteArrayOutputStream
 import java.io.File
-import java.io.PrintStream
 import java.net.URLClassLoader
 
 class FilterDefinitionProcessorTest {
@@ -42,7 +34,7 @@ class FilterDefinitionProcessorTest {
 
     @Test
     fun `generated values compile and preserve arrays nullable fields and empty values`() {
-        val fixture = Fixture()
+        val fixture = fixture()
         fixture.source(
             "Filter.kt",
             contract(
@@ -95,7 +87,7 @@ class FilterDefinitionProcessorTest {
 
     @Test
     fun `structured custom and empty contracts produce their own ui and codecs`() {
-        val fixture = Fixture()
+        val fixture = fixture()
         fixture.source(
             "Filter.kt",
             contract(
@@ -236,7 +228,7 @@ class FilterDefinitionProcessorTest {
 
     @Test
     fun `mutable value properties are rejected with the offending field name`() {
-        val fixture = Fixture()
+        val fixture = fixture()
         fixture.source(
             "Filter.kt", contract(
                 """
@@ -321,7 +313,7 @@ class FilterDefinitionProcessorTest {
         parameters: String = "",
         schema: String = "Structured",
         value: String = "Filter.ParameterValue { val amount: Float }"
-    ) = Fixture().apply {
+    ) = fixture().apply {
         source(
             "Filter.kt",
             contract(
@@ -373,7 +365,7 @@ class FilterDefinitionProcessorTest {
         )
     }
 
-    private fun sampleFixture() = Fixture().apply {
+    private fun sampleFixture() = fixture().apply {
         source(
             "Filter.kt", contract(
                 """
@@ -427,80 +419,9 @@ class FilterDefinitionProcessorTest {
         }
     """
 
-    private inner class Fixture {
-        private val root = temporary.newFolder()
-        private val sources = root.resolve("sources").apply { mkdirs() }
-        private val generated = root.resolve("generated")
-        val classes = root.resolve("classes")
-        private val errors = mutableListOf<String>()
-        private val libraries = listOf(
-            File(Unit::class.java.protectionDomain.codeSource.location.toURI()),
-            File(FilterDefinition::class.java.protectionDomain.codeSource.location.toURI())
-        )
-
-        val generatedSources
-            get() = generated.walkTopDown().filter { it.extension == "kt" }.toList()
-
-        fun source(name: String, text: String) {
-            sources.resolve(name).writeText(text.trimIndent())
-        }
-
-        fun processSuccessfully() {
-            val result = process()
-            assertEquals(errors.joinToString("\n"), KotlinSymbolProcessing.ExitCode.OK, result)
-            assertTrue(errors.joinToString("\n"), errors.isEmpty())
-        }
-
-        fun assertError(message: String) {
-            assertEquals(KotlinSymbolProcessing.ExitCode.PROCESSING_ERROR, process())
-            assertTrue(errors.joinToString("\n"), errors.any { message in it })
-        }
-
-        private fun process(): KotlinSymbolProcessing.ExitCode {
-            val config = KSPJvmConfig.Builder().apply {
-                moduleName = "filter-fixture"
-                sourceRoots = listOf(sources)
-                libraries = this@Fixture.libraries
-                projectBaseDir = root
-                outputBaseDir = generated
-                cachesDir = root.resolve("cache")
-                classOutputDir = generated.resolve("classes")
-                kotlinOutputDir = generated.resolve("kotlin")
-                javaOutputDir = generated.resolve("java")
-                resourceOutputDir = generated.resolve("resources")
-                jdkHome = File(System.getProperty("java.home"))
-                jvmTarget = "17"
-                languageVersion = KotlinVersion.CURRENT.let { "${it.major}.${it.minor}" }
-                apiVersion = languageVersion
-            }.build()
-            val logger = object : KSPLogger {
-                override fun logging(message: String, symbol: KSNode?) = Unit
-                override fun info(message: String, symbol: KSNode?) = Unit
-                override fun warn(message: String, symbol: KSNode?) = Unit
-                override fun error(message: String, symbol: KSNode?) {
-                    errors += message
-                }
-
-                override fun exception(e: Throwable) {
-                    errors += e.stackTraceToString()
-                }
-            }
-            return KotlinSymbolProcessing(
-                config,
-                listOf(FilterDefinitionProcessor()),
-                logger
-            ).execute()
-        }
-
-        fun compile(generated: List<File>) {
-            val output = ByteArrayOutputStream()
-            val args = listOf(
-                "-no-stdlib", "-no-reflect", "-jvm-target", "17",
-                "-classpath", libraries.joinToString(File.pathSeparator),
-                "-d", classes.path
-            ) + (sources.listFiles().orEmpty().toList() + generated).map(File::getPath)
-            val result = K2JVMCompiler().exec(PrintStream(output), *args.toTypedArray())
-            assertEquals(output.toString(), ExitCode.OK, result)
-        }
-    }
+    private fun fixture() = KspFixture(
+        temporary,
+        FilterDefinitionProcessor(),
+        File(FilterDefinition::class.java.protectionDomain.codeSource.location.toURI())
+    )
 }

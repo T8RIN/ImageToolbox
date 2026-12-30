@@ -19,6 +19,7 @@ package com.t8rin.imagetoolbox.feature.pdf_tools.presentation.images_to_pdf.scre
 
 import android.graphics.Bitmap
 import android.net.Uri
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -31,16 +32,17 @@ import com.t8rin.imagetoolbox.core.domain.image.model.ImageScaleDirection
 import com.t8rin.imagetoolbox.core.domain.image.model.Preset
 import com.t8rin.imagetoolbox.core.domain.saving.FileController
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantScreen
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.PdfManager
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfCreationParams
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.common.BasePdfToolComponent
+import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.images_to_pdf.ImagesToPdfToolContent
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 
 class ImagesToPdfToolComponent @AssistedInject internal constructor(
-    @Assisted val initialUris: List<Uri>?,
+    @Assisted override val screen: Screen.PdfTools.ImagesToPdf,
     @Assisted componentContext: ComponentContext,
     @Assisted onGoBack: () -> Unit,
     @Assisted onNavigate: (Screen) -> Unit,
@@ -55,6 +57,8 @@ class ImagesToPdfToolComponent @AssistedInject internal constructor(
     componentContext = componentContext,
     pdfManager = pdfManager
 ) {
+    val initialUris get() = screen.uris
+
     override val _haveChanges: MutableState<Boolean> = mutableStateOf(initialUris != null)
     override val haveChanges: Boolean by _haveChanges
 
@@ -163,13 +167,12 @@ class ImagesToPdfToolComponent @AssistedInject internal constructor(
         )
     }
 
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            initialUris: List<Uri>?,
-            componentContext: ComponentContext,
-            onGoBack: () -> Unit,
-            onNavigate: (Screen) -> Unit,
-        ): ImagesToPdfToolComponent
-    }
+    override fun assistantScreen() = screen.assistantScreen(
+        uris,
+        "quality" to quality,
+        "haveChanges" to haveChanges
+    )
+
+    @Composable
+    override fun Content() = ImagesToPdfToolContent(this)
 }

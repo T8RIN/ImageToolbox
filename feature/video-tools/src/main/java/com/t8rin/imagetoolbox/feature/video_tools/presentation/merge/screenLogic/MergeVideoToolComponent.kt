@@ -19,6 +19,7 @@ package com.t8rin.imagetoolbox.feature.video_tools.presentation.merge.screenLogi
 
 import android.graphics.Bitmap
 import android.net.Uri
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import com.arkivanov.decompose.ComponentContext
@@ -31,8 +32,8 @@ import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoTransition
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.VideoSequenceComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.VideoToolManager
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.audio.loadAudio
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.merge.MergeVideoToolContent
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 
 class MergeVideoToolComponent @AssistedInject internal constructor(
@@ -102,13 +103,6 @@ class MergeVideoToolComponent @AssistedInject internal constructor(
         updateParams(params.copy(soundtrack = VideoParams.ReplaceAudio()))
     }
 
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            screen: Screen.VideoTools.Merge,
-            componentContext: ComponentContext,
-            onGoBack: () -> Unit,
-            onNavigate: (Screen) -> Unit
-        ): MergeVideoToolComponent
-    }
+    @Composable
+    override fun Content() = MergeVideoToolContent(this)
 }

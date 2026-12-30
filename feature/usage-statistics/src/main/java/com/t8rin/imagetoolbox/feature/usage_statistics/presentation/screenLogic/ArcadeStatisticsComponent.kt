@@ -17,14 +17,16 @@
 
 package com.t8rin.imagetoolbox.feature.usage_statistics.presentation.screenLogic
 
+import androidx.compose.runtime.Composable
 import com.arkivanov.decompose.ComponentContext
 import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
 import com.t8rin.imagetoolbox.core.games.domain.ArcadeStatisticsRepository
 import com.t8rin.imagetoolbox.core.games.domain.model.ArcadeGame
 import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
+import com.t8rin.imagetoolbox.feature.usage_statistics.presentation.ArcadeStatisticsContent
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.stateIn
@@ -35,7 +37,9 @@ class ArcadeStatisticsComponent @AssistedInject internal constructor(
     @Assisted private val onNavigate: (Screen) -> Unit,
     private val repository: ArcadeStatisticsRepository,
     dispatchersHolder: DispatchersHolder
-) : BaseComponent(dispatchersHolder, componentContext) {
+) : BaseComponent(dispatchersHolder, componentContext), ScreenComponent {
+
+    override val screen get() = Screen.ArcadeStatistics
 
     val statistics = repository.statistics.stateIn(
         scope = componentScope,
@@ -49,12 +53,6 @@ class ArcadeStatisticsComponent @AssistedInject internal constructor(
         componentScope.launch { repository.resetStatistics() }
     }
 
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            componentContext: ComponentContext,
-            onGoBack: () -> Unit,
-            onNavigate: (Screen) -> Unit
-        ): ArcadeStatisticsComponent
-    }
+    @Composable
+    override fun Content() = ArcadeStatisticsContent(this)
 }

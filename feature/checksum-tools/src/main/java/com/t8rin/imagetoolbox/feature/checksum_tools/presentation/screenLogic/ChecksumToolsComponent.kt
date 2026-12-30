@@ -18,6 +18,7 @@
 package com.t8rin.imagetoolbox.feature.checksum_tools.presentation.screenLogic
 
 import android.net.Uri
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -30,26 +31,29 @@ import com.t8rin.imagetoolbox.core.domain.saving.FileController
 import com.t8rin.imagetoolbox.core.domain.utils.smartJob
 import com.t8rin.imagetoolbox.core.domain.utils.update
 import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantScreen
 import com.t8rin.imagetoolbox.core.ui.utils.state.savable
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.feature.checksum_tools.domain.ChecksumManager
 import com.t8rin.imagetoolbox.feature.checksum_tools.domain.ChecksumSource
+import com.t8rin.imagetoolbox.feature.checksum_tools.presentation.ChecksumToolsContent
 import com.t8rin.imagetoolbox.feature.checksum_tools.presentation.components.ChecksumPage
 import com.t8rin.imagetoolbox.feature.checksum_tools.presentation.components.UriWithHash
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 
 class ChecksumToolsComponent @AssistedInject constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted initialUri: Uri?,
+    @Assisted override val screen: Screen.ChecksumTools,
     @Assisted val onGoBack: () -> Unit,
     private val checksumManager: ChecksumManager,
     private val fileController: FileController,
     dispatchersHolder: DispatchersHolder
-) : BaseComponent(dispatchersHolder, componentContext) {
+) : BaseComponent(dispatchersHolder, componentContext), ScreenComponent {
 
     private val _hashingType = fileController.savable(
         scope = componentScope,
@@ -76,7 +80,7 @@ class ChecksumToolsComponent @AssistedInject constructor(
 
     init {
         debounce {
-            initialUri?.let(::setUri)
+            screen.uri?.let(::setUri)
         }
     }
 
@@ -200,13 +204,13 @@ class ChecksumToolsComponent @AssistedInject constructor(
         }
     }
 
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            componentContext: ComponentContext,
-            initialUri: Uri?,
-            onGoBack: () -> Unit,
-        ): ChecksumToolsComponent
-    }
+    override fun assistantScreen() = screen.assistantScreen(
+        listOfNotNull(calculateFromUriPage.uri, compareWithUriPage.uri) +
+                compareWithUrisPage.uris.map { it.uri },
+        "hashingType" to hashingType
+    )
+
+    @Composable
+    override fun Content() = ChecksumToolsContent(this)
 
 }

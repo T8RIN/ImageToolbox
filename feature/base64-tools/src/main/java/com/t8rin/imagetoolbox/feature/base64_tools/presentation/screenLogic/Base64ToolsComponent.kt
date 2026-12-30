@@ -19,6 +19,7 @@ package com.t8rin.imagetoolbox.feature.base64_tools.presentation.screenLogic
 
 import android.graphics.Bitmap
 import android.net.Uri
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -43,17 +44,19 @@ import com.t8rin.imagetoolbox.core.resources.icons.Base64
 import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantScreen
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.core.utils.getString
 import com.t8rin.imagetoolbox.feature.base64_tools.domain.Base64Converter
+import com.t8rin.imagetoolbox.feature.base64_tools.presentation.Base64ToolsContent
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.Job
 
 class Base64ToolsComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted initialUri: Uri?,
+    @Assisted override val screen: Screen.Base64Tools,
     @Assisted val onGoBack: () -> Unit,
     @Assisted val onNavigate: (Screen) -> Unit,
     private val imageGetter: ImageGetter<Bitmap>,
@@ -62,7 +65,7 @@ class Base64ToolsComponent @AssistedInject internal constructor(
     private val converter: Base64Converter,
     private val imageCompressor: ImageCompressor<Bitmap>,
     dispatchersHolder: DispatchersHolder,
-) : BaseComponent(dispatchersHolder, componentContext) {
+) : BaseComponent(dispatchersHolder, componentContext), ScreenComponent {
 
     private val _imageFormat = mutableStateOf(ImageFormat.Default)
     val imageFormat by _imageFormat
@@ -85,7 +88,7 @@ class Base64ToolsComponent @AssistedInject internal constructor(
 
     init {
         debounce {
-            initialUri?.let(::setUri)
+            screen.uri?.let(::setUri)
         }
     }
 
@@ -259,14 +262,13 @@ class Base64ToolsComponent @AssistedInject internal constructor(
         }
     }
 
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            componentContext: ComponentContext,
-            initialUri: Uri?,
-            onGoBack: () -> Unit,
-            onNavigate: (Screen) -> Unit,
-        ): Base64ToolsComponent
-    }
+    override fun assistantScreen() = screen.assistantScreen(
+        listOfNotNull(uri),
+        "imageFormat" to imageFormat.title,
+        "quality" to quality.qualityValue
+    )
+
+    @Composable
+    override fun Content() = Base64ToolsContent(this)
 
 }

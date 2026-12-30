@@ -19,6 +19,7 @@ package com.t8rin.imagetoolbox.feature.code_preview.presentation.screenLogic
 
 import android.graphics.Bitmap
 import android.net.Uri
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.text.AnnotatedString
@@ -39,10 +40,12 @@ import com.t8rin.imagetoolbox.core.ui.utils.BaseHistoryComponent
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.helper.toColor
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
 import com.t8rin.imagetoolbox.core.ui.utils.state.savable
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.core.ui.widget.palette_selection.GradientBackgroundPreset
 import com.t8rin.imagetoolbox.core.utils.appContext
+import com.t8rin.imagetoolbox.feature.code_preview.presentation.CodePreviewContent
 import com.t8rin.imagetoolbox.feature.code_preview.presentation.components.renderCodePreviewBitmap
 import com.t8rin.imagetoolbox.feature.code_preview.presentation.model.CodeLanguage
 import com.t8rin.imagetoolbox.feature.code_preview.presentation.model.CodePreviewParams
@@ -51,7 +54,6 @@ import com.t8rin.imagetoolbox.feature.code_preview.presentation.model.CodePrevie
 import com.t8rin.imagetoolbox.feature.code_preview.presentation.model.CodePreviewTheme
 import com.t8rin.imagetoolbox.feature.code_preview.presentation.model.toStyle
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import dev.hossain.highlight.engine.HighlightEngine
 import kotlinx.coroutines.Job
@@ -69,7 +71,9 @@ class CodePreviewComponent @AssistedInject internal constructor(
     private val shareProvider: ImageShareProvider<Bitmap>,
     private val imageCompressor: ImageCompressor<Bitmap>,
     dispatchersHolder: DispatchersHolder
-) : BaseHistoryComponent<CodePreviewParams>(dispatchersHolder, componentContext) {
+) : BaseHistoryComponent<CodePreviewParams>(dispatchersHolder, componentContext), ScreenComponent {
+
+    override val screen get() = Screen.CodePreview
 
     private val _params = mutableStateOf(CodePreviewParams.Default)
     val params: CodePreviewParams by _params
@@ -412,12 +416,6 @@ class CodePreviewComponent @AssistedInject internal constructor(
         val theme: CodePreviewTheme
     )
 
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            componentContext: ComponentContext,
-            onGoBack: () -> Unit,
-            onNavigate: (Screen) -> Unit
-        ): CodePreviewComponent
-    }
+    @Composable
+    override fun Content() = CodePreviewContent(this)
 }

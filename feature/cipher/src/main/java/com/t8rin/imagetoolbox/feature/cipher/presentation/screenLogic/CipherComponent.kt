@@ -18,6 +18,7 @@
 package com.t8rin.imagetoolbox.feature.cipher.presentation.screenLogic
 
 import android.net.Uri
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -31,24 +32,29 @@ import com.t8rin.imagetoolbox.core.domain.utils.smartJob
 import com.t8rin.imagetoolbox.core.domain.utils.update
 import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantScreen
 import com.t8rin.imagetoolbox.core.ui.utils.state.savable
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.core.utils.isEncrypted
 import com.t8rin.imagetoolbox.feature.cipher.domain.CryptographyManager
+import com.t8rin.imagetoolbox.feature.cipher.presentation.CipherContent
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.Job
 
 class CipherComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted val initialUri: Uri?,
+    @Assisted override val screen: Screen.Cipher,
     @Assisted val onGoBack: () -> Unit,
     private val cryptographyManager: CryptographyManager,
     private val shareProvider: ShareProvider,
     private val fileController: FileController,
     dispatchersHolder: DispatchersHolder
-) : BaseComponent(dispatchersHolder, componentContext) {
+) : BaseComponent(dispatchersHolder, componentContext), ScreenComponent {
+
+    val initialUri get() = screen.uri
 
     private val _cipherType = fileController.savable(
         scope = componentScope,
@@ -197,13 +203,12 @@ class CipherComponent @AssistedInject internal constructor(
         _isSaving.value = false
     }
 
+    override fun assistantScreen() = screen.assistantScreen(
+        listOfNotNull(uri),
+        "mode" to if (isEncrypt) "encrypt" else "decrypt",
+        "cipher" to cipherType
+    )
 
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            componentContext: ComponentContext,
-            initialUri: Uri?,
-            onGoBack: () -> Unit,
-        ): CipherComponent
-    }
+    @Composable
+    override fun Content() = CipherContent(this)
 }

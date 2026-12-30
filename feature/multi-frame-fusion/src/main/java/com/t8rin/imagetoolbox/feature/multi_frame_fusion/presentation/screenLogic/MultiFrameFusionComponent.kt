@@ -19,6 +19,7 @@ package com.t8rin.imagetoolbox.feature.multi_frame_fusion.presentation.screenLog
 
 import android.graphics.Bitmap
 import android.net.Uri
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -41,18 +42,20 @@ import com.t8rin.imagetoolbox.core.settings.domain.SettingsManager
 import com.t8rin.imagetoolbox.core.ui.utils.BaseHistoryComponent
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantScreen
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.feature.multi_frame_fusion.domain.FusionParams
 import com.t8rin.imagetoolbox.feature.multi_frame_fusion.domain.MultiFrameFusionProcessor
+import com.t8rin.imagetoolbox.feature.multi_frame_fusion.presentation.MultiFrameFusionContent
 import com.t8rin.imagetoolbox.feature.multi_frame_fusion.presentation.screenLogic.MultiFrameFusionComponent.HistorySnapshot
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.Job
 
 class MultiFrameFusionComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted val initialUris: List<Uri>?,
+    @Assisted override val screen: Screen.MultiFrameFusion,
     @Assisted val onGoBack: () -> Unit,
     @Assisted val onNavigate: (Screen) -> Unit,
     private val processor: MultiFrameFusionProcessor<Bitmap>,
@@ -61,7 +64,9 @@ class MultiFrameFusionComponent @AssistedInject internal constructor(
     private val shareProvider: ImageShareProvider<Bitmap>,
     private val settingsManager: SettingsManager,
     dispatchersHolder: DispatchersHolder
-) : BaseHistoryComponent<HistorySnapshot>(dispatchersHolder, componentContext) {
+) : BaseHistoryComponent<HistorySnapshot>(dispatchersHolder, componentContext), ScreenComponent {
+
+    val initialUris get() = screen.uris
 
     init {
         debounce {
@@ -293,13 +298,13 @@ class MultiFrameFusionComponent @AssistedInject internal constructor(
         originalUri = uris.firstOrNull()?.toString()
     )
 
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            componentContext: ComponentContext,
-            initialUris: List<Uri>?,
-            onGoBack: () -> Unit,
-            onNavigate: (Screen) -> Unit
-        ): MultiFrameFusionComponent
-    }
+    override fun assistantScreen() = screen.assistantScreen(
+        uris,
+        "imageFormat" to imageFormat.title,
+        "quality" to quality.qualityValue,
+        "canProcess" to canProcess
+    )
+
+    @Composable
+    override fun Content() = MultiFrameFusionContent(this)
 }

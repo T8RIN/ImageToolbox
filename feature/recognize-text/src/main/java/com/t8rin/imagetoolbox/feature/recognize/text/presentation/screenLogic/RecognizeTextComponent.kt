@@ -21,6 +21,7 @@ package com.t8rin.imagetoolbox.feature.recognize.text.presentation.screenLogic
 
 import android.graphics.Bitmap
 import android.net.Uri
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -68,7 +69,10 @@ import com.t8rin.imagetoolbox.core.settings.domain.SettingsManager
 import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantScreen
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
+import com.t8rin.imagetoolbox.core.utils.appContext
 import com.t8rin.imagetoolbox.core.utils.imageSize
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.PdfManager
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.SearchablePdfPage
@@ -83,10 +87,10 @@ import com.t8rin.imagetoolbox.feature.recognize.text.domain.RecognitionType
 import com.t8rin.imagetoolbox.feature.recognize.text.domain.SegmentationMode
 import com.t8rin.imagetoolbox.feature.recognize.text.domain.TessParams
 import com.t8rin.imagetoolbox.feature.recognize.text.domain.TextRecognitionResult
+import com.t8rin.imagetoolbox.feature.recognize.text.presentation.RecognizeTextContent
 import com.t8rin.imagetoolbox.feature.recognize.text.presentation.components.UiDownloadData
 import com.t8rin.imagetoolbox.feature.recognize.text.presentation.components.toUi
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -97,7 +101,7 @@ import coil3.transform.Transformation as CoilTransformation
 
 class RecognizeTextComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted val initialType: Screen.RecognizeText.Type?,
+    @Assisted override val screen: Screen.RecognizeText,
     @Assisted onGoBack: () -> Unit,
     private val imageGetter: ImageGetter<Bitmap>,
     private val imageTextReader: ImageTextReader,
@@ -111,7 +115,9 @@ class RecognizeTextComponent @AssistedInject internal constructor(
     private val filenameCreator: FilenameCreator,
     resourceManager: ResourceManager,
     dispatchersHolder: DispatchersHolder
-) : BaseComponent(dispatchersHolder, componentContext), ResourceManager by resourceManager {
+) : BaseComponent(dispatchersHolder, componentContext), ResourceManager by resourceManager, ScreenComponent {
+
+    val initialType get() = screen.type
 
     init {
         debounce {
@@ -1234,13 +1240,13 @@ class RecognizeTextComponent @AssistedInject internal constructor(
         val size: IntegerSize
     )
 
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            componentContext: ComponentContext,
-            initialType: Screen.RecognizeText.Type?,
-            onGoBack: () -> Unit,
-        ): RecognizeTextComponent
-    }
+    override fun assistantScreen() =
+        Screen.RecognizeText(type).assistantScreen(
+            uris.ifEmpty { listOfNotNull(currentImageUri) },
+            "mode" to type?.title?.let(appContext::getString)
+        )
+
+    @Composable
+    override fun Content() = RecognizeTextContent(this)
 
 }

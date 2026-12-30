@@ -18,6 +18,7 @@
 package com.t8rin.imagetoolbox.feature.pdf_tools.presentation.extract_images.screenLogic
 
 import android.net.Uri
+import androidx.compose.runtime.Composable
 import com.arkivanov.decompose.ComponentContext
 import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
 import com.t8rin.imagetoolbox.core.domain.image.ShareProvider
@@ -31,12 +32,12 @@ import com.t8rin.imagetoolbox.core.utils.filename
 import com.t8rin.imagetoolbox.core.utils.getString
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.PdfManager
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.common.BatchPdfToolComponent
+import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.extract_images.ExtractImagesPdfToolContent
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 
 class ExtractImagesPdfToolComponent @AssistedInject internal constructor(
-    @Assisted initialUris: List<Uri>?,
+    @Assisted override val screen: Screen.PdfTools.ExtractImages,
     @Assisted componentContext: ComponentContext,
     @Assisted onGoBack: () -> Unit,
     @Assisted onNavigate: (Screen) -> Unit,
@@ -45,7 +46,7 @@ class ExtractImagesPdfToolComponent @AssistedInject internal constructor(
     shareProvider: ShareProvider,
     dispatchersHolder: DispatchersHolder
 ) : BatchPdfToolComponent(
-    initialUris = initialUris,
+    initialUris = screen.uris,
     onGoBack = onGoBack,
     onNavigate = onNavigate,
     dispatchersHolder = dispatchersHolder,
@@ -64,13 +65,6 @@ class ExtractImagesPdfToolComponent @AssistedInject internal constructor(
         uri = uri
     ) ?: error(getString(R.string.pdf_no_embedded))
 
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            initialUris: List<Uri>?,
-            componentContext: ComponentContext,
-            onGoBack: () -> Unit,
-            onNavigate: (Screen) -> Unit,
-        ): ExtractImagesPdfToolComponent
-    }
+    @Composable
+    override fun Content() = ExtractImagesPdfToolContent(this)
 }

@@ -17,6 +17,7 @@
 
 package com.t8rin.imagetoolbox.feature.help.presentation.screenLogic
 
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -27,13 +28,14 @@ import com.t8rin.imagetoolbox.core.settings.domain.SettingsInteractor
 import com.t8rin.imagetoolbox.core.settings.presentation.model.SettingsGroup
 import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.searchText
 import com.t8rin.imagetoolbox.feature.help.domain.HelpRepository
 import com.t8rin.imagetoolbox.feature.help.domain.model.HelpCategory
 import com.t8rin.imagetoolbox.feature.help.domain.model.HelpTip
+import com.t8rin.imagetoolbox.feature.help.presentation.HelpContent
 import com.t8rin.imagetoolbox.feature.help.presentation.components.HelpState
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
@@ -41,18 +43,18 @@ import java.util.Locale
 
 class HelpComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted("categoryName") initialCategory: String?,
-    @Assisted("tipId") initialTipId: String?,
-    @Assisted val showButtonHint: Boolean,
+    @Assisted override val screen: Screen.Help,
     @Assisted val onGoBack: () -> Unit,
     @Assisted val onNavigate: (Screen) -> Unit,
     helpRepository: HelpRepository,
     resourceManager: ResourceManager,
     private val settingsInteractor: SettingsInteractor,
     dispatchersHolder: DispatchersHolder
-) : BaseComponent(dispatchersHolder, componentContext), ResourceManager by resourceManager {
+) : BaseComponent(dispatchersHolder, componentContext), ResourceManager by resourceManager, ScreenComponent {
 
-    private val baseTips: List<HelpTip> = initialCategory
+    val showButtonHint get() = screen.showButtonHint
+
+    private val baseTips: List<HelpTip> = screen.categoryName
         ?.let(helpRepository::getCategory)
         ?.let(helpRepository::getTipsForCategory)
         ?: helpRepository.tips
@@ -67,11 +69,11 @@ class HelpComponent @AssistedInject internal constructor(
     val filteredTips by _filteredTips
 
     val state: HelpState = run {
-        initialTipId?.let(helpRepository::getTip)?.let {
+        screen.tipId?.let(helpRepository::getTip)?.let {
             return@run HelpState.TutorialDetails(it)
         }
 
-        initialCategory?.let(helpRepository::getCategory)?.let {
+        screen.categoryName?.let(helpRepository::getCategory)?.let {
             return@run HelpState.TutorialCategory(it)
         }
 
@@ -158,17 +160,6 @@ class HelpComponent @AssistedInject internal constructor(
         }
     }
 
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            componentContext: ComponentContext,
-            @Assisted("categoryName")
-            initialCategory: String?,
-            @Assisted("tipId")
-            initialTipId: String?,
-            showButtonHint: Boolean,
-            onGoBack: () -> Unit,
-            onNavigate: (Screen) -> Unit
-        ): HelpComponent
-    }
+    @Composable
+    override fun Content() = HelpContent(this)
 }

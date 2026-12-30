@@ -19,6 +19,7 @@ package com.t8rin.imagetoolbox.feature.scan_qr_code.presentation.screenLogic
 
 import android.graphics.Bitmap
 import android.net.Uri
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -47,13 +48,15 @@ import com.t8rin.imagetoolbox.core.settings.domain.model.SettingsState
 import com.t8rin.imagetoolbox.core.settings.presentation.model.toUiFont
 import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.core.ui.widget.other.renderAsSvg
 import com.t8rin.imagetoolbox.core.utils.getString
 import com.t8rin.imagetoolbox.feature.scan_qr_code.domain.ImageBarcodeReader
+import com.t8rin.imagetoolbox.feature.scan_qr_code.presentation.ScanQrCodeContent
 import com.t8rin.imagetoolbox.feature.scan_qr_code.presentation.components.QrPreviewParams
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.launchIn
@@ -61,8 +64,7 @@ import kotlinx.coroutines.flow.onEach
 
 class ScanQrCodeComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted initialQrCodeContent: String?,
-    @Assisted uriToAnalyze: Uri?,
+    @Assisted override val screen: Screen.ScanQrCode,
     @Assisted val onGoBack: () -> Unit,
     private val fileController: FileController,
     private val filenameCreator: FilenameCreator,
@@ -72,7 +74,7 @@ class ScanQrCodeComponent @AssistedInject internal constructor(
     private val imageBarcodeReader: ImageBarcodeReader,
     settingsProvider: SettingsProvider,
     dispatchersHolder: DispatchersHolder
-) : BaseComponent(dispatchersHolder, componentContext) {
+) : BaseComponent(dispatchersHolder, componentContext), ScreenComponent {
 
     private val _params: MutableState<QrPreviewParams> = mutableStateOf(QrPreviewParams.Default)
     val params by _params
@@ -102,7 +104,7 @@ class ScanQrCodeComponent @AssistedInject internal constructor(
             }
         }.launchIn(componentScope)
 
-        initialQrCodeContent?.let { content ->
+        screen.qrCodeContent?.let { content ->
             updateParams(
                 params.copy(
                     content = QrType.Plain(content)
@@ -110,7 +112,7 @@ class ScanQrCodeComponent @AssistedInject internal constructor(
             )
         }
 
-        uriToAnalyze?.let(::readBarcodeFromImage)
+        screen.uriToAnalyze?.let(::readBarcodeFromImage)
     }
 
     fun saveBitmap(
@@ -305,13 +307,6 @@ class ScanQrCodeComponent @AssistedInject internal constructor(
             }
     }
 
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            componentContext: ComponentContext,
-            initialQrCodeContent: String?,
-            uriToAnalyze: Uri?,
-            onGoBack: () -> Unit,
-        ): ScanQrCodeComponent
-    }
+    @Composable
+    override fun Content() = ScanQrCodeContent(this)
 }

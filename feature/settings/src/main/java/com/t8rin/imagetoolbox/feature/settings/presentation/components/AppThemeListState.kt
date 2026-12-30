@@ -36,7 +36,7 @@ import sh.calvin.reorderable.rememberReorderableLazyListState
 import sh.calvin.reorderable.rememberScroller
 
 @Composable
-internal fun rememberAppThemeListState(
+fun rememberAppThemeListState(
     themes: List<AppTheme>,
     selectedId: String?
 ): LazyListState {
@@ -59,7 +59,7 @@ internal fun rememberAppThemeListState(
 }
 
 @Composable
-internal fun rememberAppThemeOrder(
+fun rememberAppThemeOrder(
     listState: LazyListState,
     themes: List<AppTheme>,
     reorderScroll: ReorderScroll

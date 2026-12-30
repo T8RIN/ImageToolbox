@@ -18,7 +18,7 @@
 package com.t8rin.imagetoolbox.feature.pdf_tools.presentation.flatten.screenLogic
 
 import android.graphics.Bitmap
-import android.net.Uri
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -32,12 +32,12 @@ import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.PdfManager
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfFlattenMode
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.common.BatchPdfToolComponent
+import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.flatten.FlattenPdfToolContent
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 
 class FlattenPdfToolComponent @AssistedInject internal constructor(
-    @Assisted initialUris: List<Uri>?,
+    @Assisted override val screen: Screen.PdfTools.Flatten,
     @Assisted componentContext: ComponentContext,
     @Assisted onGoBack: () -> Unit,
     @Assisted onNavigate: (Screen) -> Unit,
@@ -46,7 +46,7 @@ class FlattenPdfToolComponent @AssistedInject internal constructor(
     fileController: FileController,
     dispatchersHolder: DispatchersHolder
 ) : BatchPdfToolComponent(
-    initialUris = initialUris,
+    initialUris = screen.uris,
     onGoBack = onGoBack,
     onNavigate = onNavigate,
     dispatchersHolder = dispatchersHolder,
@@ -78,13 +78,6 @@ class FlattenPdfToolComponent @AssistedInject internal constructor(
         mode = mode
     )
 
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            initialUris: List<Uri>?,
-            componentContext: ComponentContext,
-            onGoBack: () -> Unit,
-            onNavigate: (Screen) -> Unit,
-        ): FlattenPdfToolComponent
-    }
+    @Composable
+    override fun Content() = FlattenPdfToolContent(this)
 }

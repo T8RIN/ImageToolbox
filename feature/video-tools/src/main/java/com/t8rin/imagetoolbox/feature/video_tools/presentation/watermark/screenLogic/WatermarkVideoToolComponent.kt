@@ -18,6 +18,7 @@
 package com.t8rin.imagetoolbox.feature.video_tools.presentation.watermark.screenLogic
 
 import android.graphics.Bitmap
+import androidx.compose.runtime.Composable
 import com.arkivanov.decompose.ComponentContext
 import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
 import com.t8rin.imagetoolbox.core.domain.image.ImageShareProvider
@@ -26,8 +27,8 @@ import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.BaseVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.VideoToolManager
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.watermark.WatermarkVideoToolContent
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 
 class WatermarkVideoToolComponent @AssistedInject internal constructor(
@@ -53,13 +54,6 @@ class WatermarkVideoToolComponent @AssistedInject internal constructor(
     dispatchersHolder = dispatchersHolder
 ) {
 
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            screen: Screen.VideoTools.Watermark,
-            componentContext: ComponentContext,
-            onGoBack: () -> Unit,
-            onNavigate: (Screen) -> Unit
-        ): WatermarkVideoToolComponent
-    }
+    @Composable
+    override fun Content() = WatermarkVideoToolContent(this)
 }

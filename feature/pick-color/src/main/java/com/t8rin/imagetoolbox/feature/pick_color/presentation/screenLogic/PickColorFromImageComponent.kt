@@ -19,6 +19,7 @@ package com.t8rin.imagetoolbox.feature.pick_color.presentation.screenLogic
 
 import android.graphics.Bitmap
 import android.net.Uri
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -30,17 +31,21 @@ import com.t8rin.imagetoolbox.core.domain.image.ImageGetter
 import com.t8rin.imagetoolbox.core.domain.utils.runSuspendCatching
 import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
+import com.t8rin.imagetoolbox.feature.pick_color.presentation.PickColorFromImageContent
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 
 class PickColorFromImageComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted val initialUri: Uri?,
+    @Assisted override val screen: Screen.PickColorFromImage,
     @Assisted val onGoBack: () -> Unit,
     private val imageGetter: ImageGetter<Bitmap>,
     dispatchersHolder: DispatchersHolder
-) : BaseComponent(dispatchersHolder, componentContext) {
+) : BaseComponent(dispatchersHolder, componentContext), ScreenComponent {
+
+    val initialUri get() = screen.uri
 
     init {
         debounce {
@@ -74,12 +79,6 @@ class PickColorFromImageComponent @AssistedInject internal constructor(
         _color.value = color.takeOrElse { _color.value }
     }
 
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            componentContext: ComponentContext,
-            initialUri: Uri?,
-            onGoBack: () -> Unit,
-        ): PickColorFromImageComponent
-    }
+    @Composable
+    override fun Content() = PickColorFromImageContent(this)
 }

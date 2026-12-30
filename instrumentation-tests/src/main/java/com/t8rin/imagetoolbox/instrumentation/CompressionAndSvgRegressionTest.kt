@@ -34,6 +34,7 @@ import com.t8rin.imagetoolbox.core.domain.image.model.ImageInfo
 import com.t8rin.imagetoolbox.core.domain.image.model.Quality
 import com.t8rin.imagetoolbox.core.domain.saving.model.ImageSaveTarget
 import com.t8rin.imagetoolbox.core.domain.saving.model.SaveResult
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.feature.compression_lab.presentation.screenLogic.CompressionLabComponent
 import com.t8rin.imagetoolbox.feature.compression_lab.presentation.screenLogic.CompressionSearchMode
 import com.t8rin.imagetoolbox.feature.svg_tools.data.AndroidSvgManager
@@ -80,7 +81,7 @@ class CompressionAndSvgRegressionTest {
         }
         val component = withContext(Dispatchers.Main) {
             CompressionLabComponent(
-                DefaultComponentContext(lifecycle), null, {}, {}, getter,
+                DefaultComponentContext(lifecycle), Screen.CompressionLab(), {}, {}, getter,
                 testProxy { name, args ->
                     check(name == "compress")
                     encodes.incrementAndGet()

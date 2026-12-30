@@ -19,6 +19,7 @@ package com.t8rin.imagetoolbox.feature.edit_exif.presentation.screenLogic
 
 import android.graphics.Bitmap
 import android.net.Uri
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -41,10 +42,12 @@ import com.t8rin.imagetoolbox.core.domain.utils.smartJob
 import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantScreen
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.core.utils.imageSize
+import com.t8rin.imagetoolbox.feature.edit_exif.presentation.EditExifContent
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.withContext
@@ -52,7 +55,7 @@ import kotlinx.coroutines.withContext
 
 class EditExifComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted val initialUri: Uri?,
+    @Assisted override val screen: Screen.EditExif,
     @Assisted val onGoBack: () -> Unit,
     @Assisted val onNavigate: (Screen) -> Unit,
     private val fileController: FileController,
@@ -60,7 +63,9 @@ class EditExifComponent @AssistedInject internal constructor(
     private val shareProvider: ShareProvider,
     private val filenameCreator: FilenameCreator,
     dispatchersHolder: DispatchersHolder
-) : BaseComponent(dispatchersHolder, componentContext) {
+) : BaseComponent(dispatchersHolder, componentContext), ScreenComponent {
+
+    val initialUri get() = screen.uri
 
     init {
         debounce {
@@ -200,13 +205,11 @@ class EditExifComponent @AssistedInject internal constructor(
         _isSaving.update { false }
     }
 
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            componentContext: ComponentContext,
-            initialUri: Uri?,
-            onGoBack: () -> Unit,
-            onNavigate: (Screen) -> Unit,
-        ): EditExifComponent
-    }
+    override fun assistantScreen() = screen.assistantScreen(
+        listOf(uri),
+        "imageFormat" to imageFormat.title
+    )
+
+    @Composable
+    override fun Content() = EditExifContent(this)
 }

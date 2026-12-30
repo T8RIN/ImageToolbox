@@ -19,6 +19,7 @@ package com.t8rin.imagetoolbox.image_cutting.presentation.screenLogic
 
 import android.graphics.Bitmap
 import android.net.Uri
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -50,18 +51,20 @@ import com.t8rin.imagetoolbox.core.settings.domain.SettingsManager
 import com.t8rin.imagetoolbox.core.ui.utils.BaseHistoryComponent
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantScreen
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.image_cutting.domain.CutParams
 import com.t8rin.imagetoolbox.image_cutting.domain.ImageCutter
+import com.t8rin.imagetoolbox.image_cutting.presentation.ImageCutterContent
 import com.t8rin.imagetoolbox.image_cutting.presentation.screenLogic.ImageCutterComponent.HistorySnapshot
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.Job
 
 class ImageCutterComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted val initialUris: List<Uri>?,
+    @Assisted override val screen: Screen.ImageCutter,
     @Assisted val onGoBack: () -> Unit,
     @Assisted val onNavigate: (Screen) -> Unit,
     private val fileController: FileController,
@@ -75,7 +78,9 @@ class ImageCutterComponent @AssistedInject internal constructor(
 ) : BaseHistoryComponent<HistorySnapshot>(
     dispatchersHolder = dispatchersHolder,
     componentContext = componentContext
-) {
+), ScreenComponent {
+
+    val initialUris get() = screen.uris
 
     init {
         debounce {
@@ -399,13 +404,12 @@ class ImageCutterComponent @AssistedInject internal constructor(
         val backgroundColorForNoAlphaFormats: ColorModel = ColorModel(-0x1000000)
     )
 
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            componentContext: ComponentContext,
-            initialUris: List<Uri>?,
-            onGoBack: () -> Unit,
-            onNavigate: (Screen) -> Unit,
-        ): ImageCutterComponent
-    }
+    override fun assistantScreen() = screen.assistantScreen(
+        uris,
+        "imageFormat" to imageFormat.title,
+        "quality" to quality.qualityValue
+    )
+
+    @Composable
+    override fun Content() = ImageCutterContent(this)
 }

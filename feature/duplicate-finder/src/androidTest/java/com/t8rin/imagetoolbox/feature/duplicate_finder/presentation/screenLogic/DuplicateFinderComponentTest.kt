@@ -26,6 +26,7 @@ import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
 import com.t8rin.imagetoolbox.core.domain.saving.FileController
 import com.t8rin.imagetoolbox.core.domain.saving.FileControllerEventEmitter
 import com.t8rin.imagetoolbox.core.domain.saving.model.FileDeletionResult
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.feature.duplicate_finder.domain.DuplicateFinder
 import com.t8rin.imagetoolbox.feature.duplicate_finder.domain.helper.DuplicateGrouping
 import com.t8rin.imagetoolbox.feature.duplicate_finder.domain.model.DuplicateAnalysisProgress
@@ -177,7 +178,8 @@ class DuplicateFinderComponentTest {
         }
         val component = withContext(Dispatchers.Main) {
             DuplicateFinderComponent(
-                DefaultComponentContext(lifecycle), null, {}, {}, finder, files, events, dispatchers
+                DefaultComponentContext(lifecycle), Screen.DuplicateFinder(), {}, {},
+                finder, files, events, dispatchers
             ).also { it.setUris(items.map { item -> Uri.parse(item.uri) }) }
         }
         await { component.analysisResult != null && !component.isAnalyzing }

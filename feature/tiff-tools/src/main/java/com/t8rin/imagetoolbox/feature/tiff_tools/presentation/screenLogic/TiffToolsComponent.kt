@@ -19,6 +19,7 @@ package com.t8rin.imagetoolbox.feature.tiff_tools.presentation.screenLogic
 
 import android.graphics.Bitmap
 import android.net.Uri
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -48,10 +49,13 @@ import com.t8rin.imagetoolbox.core.domain.utils.timestamp
 import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantScreen
 import com.t8rin.imagetoolbox.core.ui.widget.image.TiffDocument
+import com.t8rin.imagetoolbox.core.utils.appContext
 import com.t8rin.imagetoolbox.feature.tiff_tools.data.writeTiff
+import com.t8rin.imagetoolbox.feature.tiff_tools.presentation.TiffToolsContent
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import java.io.File
 import kotlinx.coroutines.currentCoroutineContext
@@ -60,7 +64,7 @@ import kotlinx.coroutines.withContext
 
 class TiffToolsComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted val initialType: Screen.TiffTools.Type?,
+    @Assisted override val screen: Screen.TiffTools,
     @Assisted val onGoBack: () -> Unit,
     @Assisted val onNavigate: (Screen) -> Unit,
     private val imageCompressor: ImageCompressor<Bitmap>,
@@ -68,7 +72,7 @@ class TiffToolsComponent @AssistedInject internal constructor(
     private val fileController: FileController,
     private val shareProvider: ShareProvider,
     defaultDispatchersHolder: DispatchersHolder
-) : BaseComponent(defaultDispatchersHolder, componentContext) {
+) : BaseComponent(defaultDispatchersHolder, componentContext), ScreenComponent {
 
     private val _type = mutableStateOf<Screen.TiffTools.Type?>(null)
     val type by _type
@@ -101,7 +105,7 @@ class TiffToolsComponent @AssistedInject internal constructor(
     init {
         doOnDestroy { document?.close() }
         debounce {
-            when (initialType) {
+            when (val initialType = screen.type) {
                 is Screen.TiffTools.Type.ImageToTiff -> initialType.imageUris?.let(::setImageUris)
                 is Screen.TiffTools.Type.TiffToImage -> initialType.tiffUri?.let(::setTiffUri)
                 null -> Unit
@@ -326,14 +330,20 @@ class TiffToolsComponent @AssistedInject internal constructor(
         savingJob = null
     }
 
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            componentContext: ComponentContext,
-            initialType: Screen.TiffTools.Type?,
-            onGoBack: () -> Unit,
-            onNavigate: (Screen) -> Unit,
-        ): TiffToolsComponent
-    }
+    override fun assistantScreen() =
+        Screen.TiffTools(type).assistantScreen(
+            when (val type = type) {
+                is Screen.TiffTools.Type.TiffToImage -> listOfNotNull(type.tiffUri)
+                is Screen.TiffTools.Type.ImageToTiff -> type.imageUris.orEmpty()
+                null -> emptyList()
+            },
+            "mode" to type?.title?.let(appContext::getString),
+            "imageFormat" to if (type is Screen.TiffTools.Type.ImageToTiff) "TIFF"
+            else imageFormat.title,
+            "isSaving" to isSaving
+        )
+
+    @Composable
+    override fun Content() = TiffToolsContent(this)
 
 }

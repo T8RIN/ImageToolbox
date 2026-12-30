@@ -19,6 +19,7 @@ package com.t8rin.imagetoolbox.feature.limits_resize.presentation.screenLogic
 
 import android.graphics.Bitmap
 import android.net.Uri
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -48,18 +49,20 @@ import com.t8rin.imagetoolbox.core.settings.domain.SettingsManager
 import com.t8rin.imagetoolbox.core.ui.utils.BaseHistoryComponent
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantScreen
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.feature.limits_resize.domain.LimitsImageScaler
 import com.t8rin.imagetoolbox.feature.limits_resize.domain.LimitsResizeType
+import com.t8rin.imagetoolbox.feature.limits_resize.presentation.LimitsResizeContent
 import com.t8rin.imagetoolbox.feature.limits_resize.presentation.screenLogic.LimitsResizeComponent.HistorySnapshot
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.Job
 
 class LimitsResizeComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted val initialUris: List<Uri>?,
+    @Assisted override val screen: Screen.LimitResize,
     @Assisted val onGoBack: () -> Unit,
     @Assisted val onNavigate: (Screen) -> Unit,
     private val fileController: FileController,
@@ -72,7 +75,9 @@ class LimitsResizeComponent @AssistedInject internal constructor(
 ) : BaseHistoryComponent<HistorySnapshot>(
     dispatchersHolder = dispatchersHolder,
     componentContext = componentContext
-) {
+), ScreenComponent {
+
+    val initialUris get() = screen.uris
 
     init {
         debounce {
@@ -522,13 +527,14 @@ class LimitsResizeComponent @AssistedInject internal constructor(
         val backgroundColorForNoAlphaFormats: ColorModel = ColorModel(-0x1000000)
     )
 
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            componentContext: ComponentContext,
-            initialUris: List<Uri>?,
-            onGoBack: () -> Unit,
-            onNavigate: (Screen) -> Unit,
-        ): LimitsResizeComponent
-    }
+    override fun assistantScreen() = screen.assistantScreen(
+        uris,
+        "imageFormat" to imageInfo.imageFormat.title,
+        "width" to imageInfo.width,
+        "height" to imageInfo.height,
+        "keepExif" to keepExif
+    )
+
+    @Composable
+    override fun Content() = LimitsResizeContent(this)
 }

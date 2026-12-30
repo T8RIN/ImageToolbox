@@ -17,6 +17,7 @@
 
 package com.t8rin.imagetoolbox.presentation.app_logs.screenLogic
 
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import com.arkivanov.decompose.ComponentContext
@@ -26,12 +27,14 @@ import com.t8rin.imagetoolbox.core.domain.utils.runSuspendCatching
 import com.t8rin.imagetoolbox.core.domain.utils.smartJob
 import com.t8rin.imagetoolbox.core.settings.domain.SettingsManager
 import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
+import com.t8rin.imagetoolbox.presentation.app_logs.AppLogsContent
 import com.t8rin.logger.LogLineReference
 import com.t8rin.logger.LogLinesSnapshot
 import com.t8rin.logger.Logger
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.runInterruptible
@@ -44,7 +47,9 @@ class AppLogsComponent @AssistedInject constructor(
     dispatchersHolder: DispatchersHolder,
     private val shareProvider: ShareProvider,
     private val settingsManager: SettingsManager
-) : BaseComponent(dispatchersHolder, componentContext) {
+) : BaseComponent(dispatchersHolder, componentContext), ScreenComponent {
+
+    override val screen get() = Screen.AppLogs
 
     private val snapshot = mutableStateOf(LogLinesSnapshot.Empty)
     private val readMutex = Mutex()
@@ -140,13 +145,8 @@ class AppLogsComponent @AssistedInject constructor(
         }
     }
 
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            componentContext: ComponentContext,
-            onGoBack: () -> Unit
-        ): AppLogsComponent
-    }
+    @Composable
+    override fun Content() = AppLogsContent(this)
 
     private companion object {
         const val LOG_REFRESH_INTERVAL = 2_000L

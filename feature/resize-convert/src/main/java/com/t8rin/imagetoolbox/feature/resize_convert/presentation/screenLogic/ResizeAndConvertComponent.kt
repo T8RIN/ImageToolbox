@@ -19,6 +19,7 @@ package com.t8rin.imagetoolbox.feature.resize_convert.presentation.screenLogic
 
 import android.graphics.Bitmap
 import android.net.Uri
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -62,18 +63,19 @@ import com.t8rin.imagetoolbox.core.ui.utils.BaseHistoryComponent
 import com.t8rin.imagetoolbox.core.ui.utils.ImageExportProfilesHolder
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.coroutineScope
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
+import com.t8rin.imagetoolbox.feature.resize_convert.presentation.ResizeAndConvertContent
 import com.t8rin.imagetoolbox.feature.resize_convert.presentation.screenLogic.ResizeAndConvertComponent.HistorySnapshot
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.Job
 import kotlin.math.abs
 
 class ResizeAndConvertComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted val initialUris: List<Uri>?,
+    @Assisted override val screen: Screen.ResizeAndConvert,
     @Assisted val onGoBack: () -> Unit,
     @Assisted val onNavigate: (Screen) -> Unit,
     private val fileController: FileController,
@@ -93,7 +95,9 @@ class ResizeAndConvertComponent @AssistedInject internal constructor(
 ), ImageExportProfilesHolder by ImageExportProfilesHolder(
     imageExportProfilesUseCase = imageExportProfilesUseCase,
     componentScope = componentContext.coroutineScope
-) {
+), ScreenComponent {
+
+    val initialUris get() = screen.uris
 
     init {
         debounce {
@@ -817,13 +821,18 @@ class ResizeAndConvertComponent @AssistedInject internal constructor(
         val backgroundColorForNoAlphaFormats: ColorModel = ColorModel(-0x1000000)
     )
 
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            componentContext: ComponentContext,
-            initialUris: List<Uri>?,
-            onGoBack: () -> Unit,
-            onNavigate: (Screen) -> Unit,
-        ): ResizeAndConvertComponent
-    }
+    override fun assistantScreen() = Screen.Assistant(
+        source = Screen.ResizeAndConvert(uris),
+        parameters = mapOf(
+            "imageFormat" to imageInfo.imageFormat.title,
+            "quality" to imageInfo.quality.qualityValue.toString(),
+            "width" to imageInfo.width.toString(),
+            "height" to imageInfo.height.toString(),
+            "keepExif" to keepExif.toString()
+        ),
+        selectedUris = uris.orEmpty()
+    )
+
+    @Composable
+    override fun Content() = ResizeAndConvertContent(this)
 }

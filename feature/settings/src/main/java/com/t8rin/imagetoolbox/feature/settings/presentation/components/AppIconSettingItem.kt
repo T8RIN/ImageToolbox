@@ -106,7 +106,7 @@ import com.t8rin.imagetoolbox.feature.settings.presentation.components.additiona
 import kotlinx.coroutines.launch
 
 @Composable
-internal fun AppIconSettingItem(
+fun AppIconSettingItem(
     onValueChange: (AppIcon) -> Unit,
     onToggleUseThemedAppIcon: () -> Unit,
     shape: Shape = ShapeDefaults.bottom,

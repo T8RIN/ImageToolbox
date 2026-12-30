@@ -19,6 +19,7 @@ package com.t8rin.imagetoolbox.feature.gradient_maker.presentation.screenLogic
 
 import android.graphics.Bitmap
 import android.net.Uri
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -58,11 +59,14 @@ import com.t8rin.imagetoolbox.core.ui.utils.helper.ImageUtils.safeAspectRatio
 import com.t8rin.imagetoolbox.core.ui.utils.helper.toColor
 import com.t8rin.imagetoolbox.core.ui.utils.helper.toModel
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantScreen
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.core.utils.appContext
 import com.t8rin.imagetoolbox.core.utils.filename
 import com.t8rin.imagetoolbox.feature.gradient_maker.domain.GradientMaker
 import com.t8rin.imagetoolbox.feature.gradient_maker.domain.GradientType
+import com.t8rin.imagetoolbox.feature.gradient_maker.presentation.GradientMakerContent
 import com.t8rin.imagetoolbox.feature.gradient_maker.presentation.components.UiGradientState
 import com.t8rin.imagetoolbox.feature.gradient_maker.presentation.components.UiMeshGradientState
 import com.t8rin.imagetoolbox.feature.gradient_maker.presentation.components.generateMesh
@@ -74,7 +78,6 @@ import com.t8rin.palette.PaletteFormat
 import com.t8rin.palette.decode
 import com.t8rin.palette.getCoder
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.withContext
@@ -82,7 +85,7 @@ import kotlin.math.roundToInt
 
 class GradientMakerComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted val initialUris: List<Uri>?,
+    @Assisted override val screen: Screen.GradientMaker,
     @Assisted val onGoBack: () -> Unit,
     @Assisted val onNavigate: (Screen) -> Unit,
     private val fileController: FileController,
@@ -91,11 +94,11 @@ class GradientMakerComponent @AssistedInject internal constructor(
     private val imageGetter: ImageGetter<Bitmap>,
     private val gradientMaker: GradientMaker<Bitmap, ShaderBrush, Size, Color, TileMode, Offset>,
     dispatchersHolder: DispatchersHolder
-) : BaseHistoryComponent<HistorySnapshot>(dispatchersHolder, componentContext) {
+) : BaseHistoryComponent<HistorySnapshot>(dispatchersHolder, componentContext), ScreenComponent {
 
     init {
         debounce {
-            initialUris?.let(::setUris)
+            screen.uris?.let(::setUris)
             resetState()
         }
     }
@@ -891,13 +894,14 @@ class GradientMakerComponent @AssistedInject internal constructor(
         val meshResolutionY: Int
     )
 
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            componentContext: ComponentContext,
-            initialUris: List<Uri>?,
-            onGoBack: () -> Unit,
-            onNavigate: (Screen) -> Unit,
-        ): GradientMakerComponent
-    }
+    override fun assistantScreen() = screen.assistantScreen(
+        uris,
+        "imageFormat" to imageFormat.title,
+        "gradientType" to gradientType,
+        "angle" to angle,
+        "opacity" to gradientAlpha
+    )
+
+    @Composable
+    override fun Content() = GradientMakerContent(this)
 }

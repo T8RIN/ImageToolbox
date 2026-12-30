@@ -19,6 +19,7 @@ package com.t8rin.imagetoolbox.noise_generation.presentation.screenLogic
 
 import android.graphics.Bitmap
 import android.net.Uri
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -42,12 +43,14 @@ import com.t8rin.imagetoolbox.core.settings.domain.SettingsManager
 import com.t8rin.imagetoolbox.core.ui.utils.BaseHistoryComponent
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantScreen
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.noise_generation.domain.NoiseGenerator
 import com.t8rin.imagetoolbox.noise_generation.domain.model.NoiseParams
+import com.t8rin.imagetoolbox.noise_generation.presentation.NoiseGenerationContent
 import com.t8rin.imagetoolbox.noise_generation.presentation.screenLogic.NoiseGenerationComponent.HistorySnapshot
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.Job
 
@@ -65,7 +68,9 @@ class NoiseGenerationComponent @AssistedInject internal constructor(
 ) : BaseHistoryComponent<HistorySnapshot>(
     dispatchersHolder = dispatchersHolder,
     componentContext = componentContext
-) {
+), ScreenComponent {
+
+    override val screen get() = Screen.NoiseGeneration
 
     private val _previewBitmap: MutableState<Bitmap?> = mutableStateOf(null)
     val previewBitmap: Bitmap? by _previewBitmap
@@ -285,14 +290,15 @@ class NoiseGenerationComponent @AssistedInject internal constructor(
         val backgroundColorForNoAlphaFormats: ColorModel = ColorModel(-0x1000000)
     )
 
+    override fun assistantScreen() = screen.assistantScreen(
+        null,
+        "imageFormat" to imageFormat.title,
+        "quality" to quality.qualityValue,
+        "width" to noiseSize.width,
+        "height" to noiseSize.height
+    )
 
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            componentContext: ComponentContext,
-            onGoBack: () -> Unit,
-            onNavigate: (Screen) -> Unit,
-        ): NoiseGenerationComponent
-    }
+    @Composable
+    override fun Content() = NoiseGenerationContent(this)
 
 }

@@ -44,7 +44,7 @@ internal fun ScreenSelector(
         concealBackdropFlow = component.concealBackdropFlow,
         settingsComponent = component.settingsComponent,
         onOpenAssistant = {
-            component.navigateTo(childStack.active.instance.assistantScreen(currentScreen))
+            component.navigateTo(childStack.active.instance.assistantScreen())
         },
         children = {
             Children(

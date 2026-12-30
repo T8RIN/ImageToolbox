@@ -18,6 +18,7 @@
 package com.t8rin.imagetoolbox.feature.video_tools.presentation.framing.screenLogic
 
 import android.graphics.Bitmap
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import com.arkivanov.decompose.ComponentContext
@@ -27,13 +28,13 @@ import com.t8rin.imagetoolbox.core.domain.saving.FileController
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.state.savable
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.framing.FramingVideoToolContent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.framing.model.VideoFrameStyle
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.framing.model.VideoFrameStyles
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.framing.model.toStyle
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.BaseVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.VideoToolManager
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 
 class FramingVideoToolComponent @AssistedInject internal constructor(
@@ -81,13 +82,6 @@ class FramingVideoToolComponent @AssistedInject internal constructor(
 
     internal fun applyStyle(style: VideoFrameStyle) = updateParams(style.toParams())
 
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            screen: Screen.VideoTools.Framing,
-            componentContext: ComponentContext,
-            onGoBack: () -> Unit,
-            onNavigate: (Screen) -> Unit
-        ): FramingVideoToolComponent
-    }
+    @Composable
+    override fun Content() = FramingVideoToolContent(this)
 }

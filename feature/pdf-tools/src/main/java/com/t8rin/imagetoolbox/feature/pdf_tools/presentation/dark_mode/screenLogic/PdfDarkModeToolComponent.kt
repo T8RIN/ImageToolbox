@@ -18,7 +18,7 @@
 package com.t8rin.imagetoolbox.feature.pdf_tools.presentation.dark_mode.screenLogic
 
 import android.graphics.Bitmap
-import android.net.Uri
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -35,12 +35,12 @@ import com.t8rin.imagetoolbox.feature.pdf_tools.domain.PdfManager
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfDarkModeParams
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfDarkModeTheme
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.common.BatchPdfToolComponent
+import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.dark_mode.PdfDarkModeToolContent
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 
 class PdfDarkModeToolComponent @AssistedInject internal constructor(
-    @Assisted initialUris: List<Uri>?,
+    @Assisted override val screen: Screen.PdfTools.DarkMode,
     @Assisted componentContext: ComponentContext,
     @Assisted onGoBack: () -> Unit,
     @Assisted onNavigate: (Screen) -> Unit,
@@ -49,7 +49,7 @@ class PdfDarkModeToolComponent @AssistedInject internal constructor(
     fileController: FileController,
     dispatchersHolder: DispatchersHolder
 ) : BatchPdfToolComponent(
-    initialUris = initialUris,
+    initialUris = screen.uris,
     onGoBack = onGoBack,
     onNavigate = onNavigate,
     dispatchersHolder = dispatchersHolder,
@@ -82,13 +82,6 @@ class PdfDarkModeToolComponent @AssistedInject internal constructor(
         params = params
     )
 
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            initialUris: List<Uri>?,
-            componentContext: ComponentContext,
-            onGoBack: () -> Unit,
-            onNavigate: (Screen) -> Unit,
-        ): PdfDarkModeToolComponent
-    }
+    @Composable
+    override fun Content() = PdfDarkModeToolContent(this)
 }

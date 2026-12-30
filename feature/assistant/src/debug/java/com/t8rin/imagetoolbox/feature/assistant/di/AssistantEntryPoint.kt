@@ -21,11 +21,11 @@ import android.graphics.Bitmap
 import com.t8rin.imagetoolbox.core.domain.image.ImageGetter
 import com.t8rin.imagetoolbox.core.domain.resource.ResourceManager
 import com.t8rin.imagetoolbox.core.domain.saving.KeepAliveService
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.factories.AssistantScreenFactory
 import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantConversationStore
 import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantGallerySearch
 import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantKnowledge
 import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantRepository
-import com.t8rin.imagetoolbox.feature.assistant.presentation.screenLogic.AssistantComponent
 import com.t8rin.imagetoolbox.feature.help.domain.HelpRepository
 import com.t8rin.imagetoolbox.feature.media_picker.domain.MediaRetriever
 import com.t8rin.imagetoolbox.feature.media_picker.domain.SemanticSearchRepository
@@ -41,7 +41,7 @@ interface AssistantEntryPoint {
     val keepAliveService: KeepAliveService
     val assistantStore: AssistantConversationStore
     val gallerySearch: AssistantGallerySearch
-    val assistantFactory: AssistantComponent.Factory
+    val assistantFactory: AssistantScreenFactory
     val mediaRetriever: MediaRetriever
     val semanticSearch: SemanticSearchRepository
     val knowledge: AssistantKnowledge

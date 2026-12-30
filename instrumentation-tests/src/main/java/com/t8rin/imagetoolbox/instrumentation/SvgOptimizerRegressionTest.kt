@@ -31,6 +31,7 @@ import com.t8rin.imagetoolbox.core.domain.saving.FilenameCreator
 import com.t8rin.imagetoolbox.core.domain.saving.model.FileSaveTarget
 import com.t8rin.imagetoolbox.core.domain.saving.model.ImageSaveTarget
 import com.t8rin.imagetoolbox.core.domain.saving.model.SaveResult
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.feature.svg_tools.presentation.optimizer.SvgOptimizerParams
 import com.t8rin.imagetoolbox.feature.svg_tools.presentation.optimizer.SvgPlugin
 import com.t8rin.imagetoolbox.feature.svg_tools.presentation.optimizer.SvgPluginParam
@@ -158,7 +159,7 @@ class SvgOptimizerRegressionTest {
                 lifecycle.resume()
                 SvgOptimizerComponent(
                     DefaultComponentContext(lifecycle),
-                    uris,
+                    Screen.SvgTools.Optimizer(uris),
                     {},
                     {},
                     files,

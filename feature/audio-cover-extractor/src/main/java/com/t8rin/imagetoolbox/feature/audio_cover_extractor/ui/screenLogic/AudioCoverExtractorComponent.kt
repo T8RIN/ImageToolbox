@@ -19,6 +19,7 @@ package com.t8rin.imagetoolbox.feature.audio_cover_extractor.ui.screenLogic
 
 import android.graphics.Bitmap
 import android.net.Uri
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -41,12 +42,14 @@ import com.t8rin.imagetoolbox.core.domain.utils.runSuspendCatching
 import com.t8rin.imagetoolbox.core.domain.utils.smartJob
 import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantScreen
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.feature.audio_cover_extractor.domain.AudioCoverRetriever
 import com.t8rin.imagetoolbox.feature.audio_cover_extractor.domain.model.AudioCoverResult
+import com.t8rin.imagetoolbox.feature.audio_cover_extractor.ui.AudioCoverExtractorContent
 import com.t8rin.imagetoolbox.feature.audio_cover_extractor.ui.components.AudioWithCover
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.ensureActive
@@ -56,7 +59,7 @@ import kotlinx.coroutines.sync.withPermit
 
 class AudioCoverExtractorComponent @AssistedInject constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted val initialUris: List<Uri>?,
+    @Assisted override val screen: Screen.AudioCoverExtractor,
     @Assisted val onGoBack: () -> Unit,
     @Assisted val onNavigate: (Screen) -> Unit,
     private val fileController: FileController,
@@ -65,7 +68,9 @@ class AudioCoverExtractorComponent @AssistedInject constructor(
     private val shareProvider: ImageShareProvider<Bitmap>,
     private val audioCoverRetriever: AudioCoverRetriever,
     dispatchersHolder: DispatchersHolder
-) : BaseComponent(dispatchersHolder, componentContext) {
+) : BaseComponent(dispatchersHolder, componentContext), ScreenComponent {
+
+    val initialUris get() = screen.uris
 
     init {
         debounce {
@@ -264,14 +269,13 @@ class AudioCoverExtractorComponent @AssistedInject constructor(
         covers.size == 1
     }
 
+    override fun assistantScreen() = screen.assistantScreen(
+        covers.map { it.audioUri },
+        "imageFormat" to imageFormat.title,
+        "quality" to quality.qualityValue,
+        "isSaving" to isSaving
+    )
 
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            componentContext: ComponentContext,
-            initialUris: List<Uri>?,
-            onGoBack: () -> Unit,
-            onNavigate: (Screen) -> Unit,
-        ): AudioCoverExtractorComponent
-    }
+    @Composable
+    override fun Content() = AudioCoverExtractorContent(this)
 }

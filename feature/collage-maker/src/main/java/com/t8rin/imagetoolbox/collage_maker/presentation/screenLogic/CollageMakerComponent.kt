@@ -19,6 +19,7 @@ package com.t8rin.imagetoolbox.collage_maker.presentation.screenLogic
 
 import android.graphics.Bitmap
 import android.net.Uri
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -42,6 +43,7 @@ import com.t8rin.imagetoolbox.collage_maker.domain.CollageProjectRepository
 import com.t8rin.imagetoolbox.collage_maker.domain.CollageStyle
 import com.t8rin.imagetoolbox.collage_maker.domain.SavedCollageStyle
 import com.t8rin.imagetoolbox.collage_maker.domain.applyTo
+import com.t8rin.imagetoolbox.collage_maker.presentation.CollageMakerContent
 import com.t8rin.imagetoolbox.core.domain.COLLAGE_PROJECT_EXT
 import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
 import com.t8rin.imagetoolbox.core.domain.history.ProjectHistoryRepository
@@ -63,18 +65,18 @@ import com.t8rin.imagetoolbox.core.ui.utils.BaseHistoryComponent
 import com.t8rin.imagetoolbox.core.ui.utils.ProjectHistory
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantScreen
 import com.t8rin.imagetoolbox.core.ui.utils.state.savable
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.core.utils.getString
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.Job
 
 class CollageMakerComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted initialUris: List<Uri>?,
-    @Assisted initialProjectUri: Uri?,
+    @Assisted override val screen: Screen.CollageMaker,
     @Assisted val onGoBack: () -> Unit,
     @Assisted val onNavigate: (Screen) -> Unit,
     private val fileController: FileController,
@@ -87,7 +89,7 @@ class CollageMakerComponent @AssistedInject internal constructor(
 ) : BaseHistoryComponent<CollageMakerComponent.HistorySnapshot>(
     dispatchersHolder = dispatchersHolder,
     componentContext = componentContext
-) {
+), ScreenComponent {
 
     internal val projectHistory = ProjectHistory(
         extension = COLLAGE_PROJECT_EXT,
@@ -355,9 +357,10 @@ class CollageMakerComponent @AssistedInject internal constructor(
         debounce {
             _imageFormat.value =
                 settingsManager.settingsState.value.defaultImageFormat ?: imageFormat
+            val initialProjectUri = screen.projectUri
             when {
                 initialProjectUri != null -> openProject(initialProjectUri)
-                initialUris.orEmpty().size > CollageConstants.MAX_IMAGE_COUNT ->
+                screen.uris.orEmpty().size > CollageConstants.MAX_IMAGE_COUNT ->
                     AppToastHost.showFailureToast(
                         getString(
                             R.string.pick_up_to_n_collage_images,
@@ -365,7 +368,7 @@ class CollageMakerComponent @AssistedInject internal constructor(
                         )
                     )
 
-                else -> initialUris?.let(::updateUris)
+                else -> screen.uris?.let(::updateUris)
             }
         }
 
@@ -793,15 +796,14 @@ class CollageMakerComponent @AssistedInject internal constructor(
         val quality: Quality = Quality.Base()
     )
 
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            componentContext: ComponentContext,
-            initialUris: List<Uri>?,
-            initialProjectUri: Uri?,
-            onGoBack: () -> Unit,
-            onNavigate: (Screen) -> Unit,
-        ): CollageMakerComponent
-    }
+    override fun assistantScreen() = screen.assistantScreen(
+        uris,
+        "imageFormat" to imageFormat.title,
+        "quality" to quality.qualityValue,
+        "aspectRatio" to aspectRatio
+    )
+
+    @Composable
+    override fun Content() = CollageMakerContent(this)
 
 }

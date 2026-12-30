@@ -19,6 +19,7 @@ package com.t8rin.imagetoolbox.feature.pdf_tools.presentation.watermark.screenLo
 
 import android.graphics.Bitmap
 import android.net.Uri
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -35,13 +36,13 @@ import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.PdfManager
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfWatermarkParams
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.common.BasePdfToolComponent
+import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.watermark.WatermarkPdfToolContent
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.flow.distinctUntilChanged
 
 class WatermarkPdfToolComponent @AssistedInject internal constructor(
-    @Assisted val initialUri: Uri?,
+    @Assisted override val screen: Screen.PdfTools.Watermark,
     @Assisted componentContext: ComponentContext,
     @Assisted onGoBack: () -> Unit,
     @Assisted onNavigate: (Screen) -> Unit,
@@ -56,6 +57,8 @@ class WatermarkPdfToolComponent @AssistedInject internal constructor(
     componentContext = componentContext,
     pdfManager = pdfManager
 ) {
+    val initialUri get() = screen.uri
+
     override val _haveChanges: MutableState<Boolean> = mutableStateOf(initialUri != null)
     override val haveChanges: Boolean by _haveChanges
 
@@ -153,13 +156,8 @@ class WatermarkPdfToolComponent @AssistedInject internal constructor(
         )
     }
 
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            initialUri: Uri?,
-            componentContext: ComponentContext,
-            onGoBack: () -> Unit,
-            onNavigate: (Screen) -> Unit,
-        ): WatermarkPdfToolComponent
-    }
+    override fun assistantScreen() = assistantScreen(listOfNotNull(uri))
+
+    @Composable
+    override fun Content() = WatermarkPdfToolContent(this)
 }

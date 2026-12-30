@@ -21,6 +21,7 @@ package com.t8rin.imagetoolbox.feature.gif_tools.presentation.screenLogic
 
 import android.graphics.Bitmap
 import android.net.Uri
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -50,21 +51,24 @@ import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
 import com.t8rin.imagetoolbox.core.ui.utils.DownloadableModelHolder
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantScreen
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
+import com.t8rin.imagetoolbox.core.utils.appContext
 import com.t8rin.imagetoolbox.feature.gif_tools.domain.GifConverter
 import com.t8rin.imagetoolbox.feature.gif_tools.domain.GifMergeItem
 import com.t8rin.imagetoolbox.feature.gif_tools.domain.GifMergeParams
 import com.t8rin.imagetoolbox.feature.gif_tools.domain.GifParams
+import com.t8rin.imagetoolbox.feature.gif_tools.presentation.GifToolsContent
 import com.t8rin.neural_tools.animation.Rife
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.onCompletion
 
 class GifToolsComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted val initialType: Screen.GifTools.Type?,
+    @Assisted override val screen: Screen.GifTools,
     @Assisted val onGoBack: () -> Unit,
     @Assisted val onNavigate: (Screen) -> Unit,
     private val imageCompressor: ImageCompressor<Bitmap>,
@@ -74,7 +78,7 @@ class GifToolsComponent @AssistedInject internal constructor(
     private val gifConverter: GifConverter,
     private val shareProvider: ShareProvider,
     dispatchersHolder: DispatchersHolder
-) : BaseComponent(dispatchersHolder, componentContext) {
+) : BaseComponent(dispatchersHolder, componentContext), ScreenComponent {
 
     val rifeModel = DownloadableModelHolder(componentScope, Rife.model)
 
@@ -121,7 +125,7 @@ class GifToolsComponent @AssistedInject internal constructor(
 
     init {
         debounce {
-            initialType?.let(::setType)
+            screen.type?.let(::setType)
         }
         componentScope.launch {
             rifeModel.availability.collect {
@@ -823,14 +827,23 @@ class GifToolsComponent @AssistedInject internal constructor(
     private fun Screen.GifTools.Type.MergeGif.mergeItems(): List<GifMergeItem> =
         gifUris.orEmpty().map { mergeItem(it) }
 
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            componentContext: ComponentContext,
-            initialType: Screen.GifTools.Type?,
-            onGoBack: () -> Unit,
-            onNavigate: (Screen) -> Unit,
-        ): GifToolsComponent
-    }
+    override fun assistantScreen() =
+        Screen.GifTools(type).assistantScreen(
+            when (val type = type) {
+                is Screen.GifTools.Type.GifToImage -> listOfNotNull(type.gifUri)
+                is Screen.GifTools.Type.MergeGif -> type.gifUris.orEmpty()
+                is Screen.GifTools.Type.ImageToGif -> type.imageUris.orEmpty()
+                is Screen.GifTools.Type.GifToJxl -> type.gifUris.orEmpty()
+                is Screen.GifTools.Type.GifToApng -> type.gifUris.orEmpty()
+                is Screen.GifTools.Type.GifToWebp -> type.gifUris.orEmpty()
+                null -> emptyList()
+            },
+            "mode" to type?.title?.let(appContext::getString),
+            "imageFormat" to imageFormat.title,
+            "isSaving" to isSaving
+        )
+
+    @Composable
+    override fun Content() = GifToolsContent(this)
 
 }

@@ -19,6 +19,7 @@ package com.t8rin.imagetoolbox.feature.video_tools.presentation.speed.screenLogi
 
 import android.graphics.Bitmap
 import android.net.Uri
+import androidx.compose.runtime.Composable
 import com.arkivanov.decompose.ComponentContext
 import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
 import com.t8rin.imagetoolbox.core.domain.image.ImageShareProvider
@@ -27,8 +28,8 @@ import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.BaseVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.VideoToolManager
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.speed.SpeedVideoToolContent
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 
 class SpeedVideoToolComponent @AssistedInject internal constructor(
@@ -59,13 +60,6 @@ class SpeedVideoToolComponent @AssistedInject internal constructor(
         return if (uris.size > 1 && params.variable) params.copy(variable = false) else params
     }
 
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            screen: Screen.VideoTools.Speed,
-            componentContext: ComponentContext,
-            onGoBack: () -> Unit,
-            onNavigate: (Screen) -> Unit
-        ): SpeedVideoToolComponent
-    }
+    @Composable
+    override fun Content() = SpeedVideoToolContent(this)
 }

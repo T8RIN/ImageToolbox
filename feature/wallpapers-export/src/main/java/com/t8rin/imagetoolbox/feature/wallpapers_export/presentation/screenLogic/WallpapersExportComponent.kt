@@ -19,6 +19,7 @@ package com.t8rin.imagetoolbox.feature.wallpapers_export.presentation.screenLogi
 
 import android.graphics.Bitmap
 import android.net.Uri
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -42,11 +43,12 @@ import com.t8rin.imagetoolbox.core.domain.utils.smartJob
 import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.feature.wallpapers_export.domain.WallpapersProvider
 import com.t8rin.imagetoolbox.feature.wallpapers_export.domain.model.WallpapersResult
+import com.t8rin.imagetoolbox.feature.wallpapers_export.presentation.WallpapersExportContent
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.Job
 
@@ -60,7 +62,9 @@ class WallpapersExportComponent @AssistedInject internal constructor(
     private val imageCompressor: ImageCompressor<Bitmap>,
     private val wallpapersProvider: WallpapersProvider,
     dispatchersHolder: DispatchersHolder
-) : BaseComponent(dispatchersHolder, componentContext) {
+) : BaseComponent(dispatchersHolder, componentContext), ScreenComponent {
+
+    override val screen get() = Screen.WallpapersExport
 
     private val _imageFormat = mutableStateOf<ImageFormat>(ImageFormat.Png.Lossless)
     val imageFormat by _imageFormat
@@ -233,12 +237,6 @@ class WallpapersExportComponent @AssistedInject internal constructor(
         _quality.update { quality }
     }
 
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            componentContext: ComponentContext,
-            onGoBack: () -> Unit,
-            onNavigate: (Screen) -> Unit,
-        ): WallpapersExportComponent
-    }
+    @Composable
+    override fun Content() = WallpapersExportContent(this)
 }

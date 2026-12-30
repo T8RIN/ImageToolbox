@@ -190,6 +190,25 @@ class HandleDeeplinksTest {
     }
 
     @Test
+    fun openingAndSharingThemesPreservesTheImportUri() {
+        val theme = "content://external.provider/colors.itt".toUri()
+        val screen = Screen.ThemeEditor(importUri = theme.toString())
+
+        assertRoute(
+            intent = Intent(Intent.ACTION_VIEW).setDataAndType(theme, "application/octet-stream"),
+            screen = screen
+        )
+        assertRoute(
+            intent = Intent(Intent.ACTION_SEND).apply {
+                type = "application/octet-stream"
+                putExtra(Intent.EXTRA_STREAM, theme)
+                clipData = ClipData.newRawUri("Theme", theme)
+            },
+            screen = screen
+        )
+    }
+
+    @Test
     fun sharingProjectsFromFileManagerOpensTheirEditors() {
         fun share(uri: Uri) = Intent(Intent.ACTION_SEND).apply {
             type = "application/octet-stream"

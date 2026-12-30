@@ -19,6 +19,7 @@ package com.t8rin.imagetoolbox.feature.mesh_gradients.presentation.screenLogic
 
 import android.graphics.Bitmap
 import android.net.Uri
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -33,8 +34,9 @@ import com.t8rin.imagetoolbox.core.domain.remote.RemoteResourcesStore
 import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
+import com.t8rin.imagetoolbox.feature.mesh_gradients.presentation.MeshGradientsContent
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.delay
 
@@ -46,7 +48,9 @@ class MeshGradientsComponent @AssistedInject constructor(
     private val imageGetter: ImageGetter<Bitmap>,
     dispatchersHolder: DispatchersHolder,
     remoteResourcesStore: RemoteResourcesStore
-) : BaseComponent(dispatchersHolder, componentContext) {
+) : BaseComponent(dispatchersHolder, componentContext), ScreenComponent {
+
+    override val screen get() = Screen.MeshGradients
 
     private val _meshGradientUris = mutableStateOf(emptyList<Uri>())
     val meshGradientUris by _meshGradientUris
@@ -93,13 +97,7 @@ class MeshGradientsComponent @AssistedInject constructor(
         AppToastHost.showConfetti()
     }
 
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            componentContext: ComponentContext,
-            onGoBack: () -> Unit,
-            onNavigate: (Screen) -> Unit
-        ): MeshGradientsComponent
-    }
+    @Composable
+    override fun Content() = MeshGradientsContent(this)
 
 }

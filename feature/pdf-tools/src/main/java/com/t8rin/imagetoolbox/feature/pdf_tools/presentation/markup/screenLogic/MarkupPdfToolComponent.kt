@@ -19,6 +19,7 @@ package com.t8rin.imagetoolbox.feature.pdf_tools.presentation.markup.screenLogic
 
 import android.graphics.Bitmap
 import android.net.Uri
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.core.net.toUri
@@ -41,8 +42,8 @@ import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfMarkupMode
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfMarkupPage
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfPageEdits
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.common.BasePdfToolComponent
+import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.markup.MarkupPdfToolContent
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.currentCoroutineContext
@@ -50,7 +51,7 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.isActive
 
 class MarkupPdfToolComponent @AssistedInject internal constructor(
-    @Assisted val initialUri: Uri?,
+    @Assisted override val screen: Screen.PdfTools.Markup,
     @Assisted componentContext: ComponentContext,
     @Assisted onGoBack: () -> Unit,
     @Assisted onNavigate: (Screen) -> Unit,
@@ -65,6 +66,8 @@ class MarkupPdfToolComponent @AssistedInject internal constructor(
     componentContext = componentContext,
     pdfManager = pdfManager
 ) {
+    val initialUri get() = screen.uri
+
     private val _uri = mutableStateOf(initialUri)
     val uri by _uri
 
@@ -314,13 +317,8 @@ class MarkupPdfToolComponent @AssistedInject internal constructor(
         val after: PdfPageEdits
     )
 
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            initialUri: Uri?,
-            componentContext: ComponentContext,
-            onGoBack: () -> Unit,
-            onNavigate: (Screen) -> Unit,
-        ): MarkupPdfToolComponent
-    }
+    override fun assistantScreen() = assistantScreen(listOfNotNull(uri))
+
+    @Composable
+    override fun Content() = MarkupPdfToolContent(this)
 }

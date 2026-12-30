@@ -18,6 +18,7 @@
 package com.t8rin.imagetoolbox.feature.video_tools.presentation.images.screenLogic
 
 import android.graphics.Bitmap
+import androidx.compose.runtime.Composable
 import com.arkivanov.decompose.ComponentContext
 import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
 import com.t8rin.imagetoolbox.core.domain.image.ImageShareProvider
@@ -27,8 +28,8 @@ import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFrameMode
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.BaseVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.VideoToolManager
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.images.ImagesVideoToolContent
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 
 class ImagesVideoToolComponent @AssistedInject internal constructor(
@@ -61,13 +62,6 @@ class ImagesVideoToolComponent @AssistedInject internal constructor(
     override val canProcess: Boolean
         get() = params.mode != VideoFrameMode.Selected || params.positions.isNotEmpty()
 
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            screen: Screen.VideoTools.Images,
-            componentContext: ComponentContext,
-            onGoBack: () -> Unit,
-            onNavigate: (Screen) -> Unit
-        ): ImagesVideoToolComponent
-    }
+    @Composable
+    override fun Content() = ImagesVideoToolContent(this)
 }

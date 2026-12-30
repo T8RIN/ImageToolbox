@@ -18,6 +18,7 @@
 package com.t8rin.imagetoolbox.feature.pdf_tools.presentation.ocr.screenLogic
 
 import android.net.Uri
+import androidx.compose.runtime.Composable
 import androidx.core.net.toUri
 import com.arkivanov.decompose.ComponentContext
 import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
@@ -34,12 +35,12 @@ import com.t8rin.imagetoolbox.core.utils.filename
 import com.t8rin.imagetoolbox.core.utils.getString
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.PdfManager
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.common.BatchPdfToolComponent
+import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.ocr.OCRPdfToolContent
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 
 class OCRPdfToolComponent @AssistedInject internal constructor(
-    @Assisted initialUris: List<Uri>?,
+    @Assisted override val screen: Screen.PdfTools.OCR,
     @Assisted componentContext: ComponentContext,
     @Assisted onGoBack: () -> Unit,
     @Assisted onNavigate: (Screen) -> Unit,
@@ -48,7 +49,7 @@ class OCRPdfToolComponent @AssistedInject internal constructor(
     shareProvider: ShareProvider,
     dispatchersHolder: DispatchersHolder
 ) : BatchPdfToolComponent(
-    initialUris = initialUris,
+    initialUris = screen.uris,
     onGoBack = onGoBack,
     onNavigate = onNavigate,
     dispatchersHolder = dispatchersHolder,
@@ -111,13 +112,6 @@ class OCRPdfToolComponent @AssistedInject internal constructor(
         "--- ${getString(R.string.page)} ${index + 1} ---\n$text\n\n"
     }.joinToString("").encodeToByteArray()
 
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            initialUris: List<Uri>?,
-            componentContext: ComponentContext,
-            onGoBack: () -> Unit,
-            onNavigate: (Screen) -> Unit,
-        ): OCRPdfToolComponent
-    }
+    @Composable
+    override fun Content() = OCRPdfToolContent(this)
 }

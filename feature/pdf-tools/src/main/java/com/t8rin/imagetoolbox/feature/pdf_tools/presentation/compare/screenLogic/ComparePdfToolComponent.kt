@@ -19,6 +19,7 @@ package com.t8rin.imagetoolbox.feature.pdf_tools.presentation.compare.screenLogi
 
 import android.graphics.Bitmap
 import android.net.Uri
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -31,12 +32,12 @@ import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.PdfManager
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfCompareParams
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.common.MultiPdfToolComponent
+import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.compare.ComparePdfToolContent
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 
 class ComparePdfToolComponent @AssistedInject internal constructor(
-    @Assisted val initialUris: List<Uri>?,
+    @Assisted override val screen: Screen.PdfTools.ComparePdf,
     @Assisted componentContext: ComponentContext,
     @Assisted onGoBack: () -> Unit,
     @Assisted onNavigate: (Screen) -> Unit,
@@ -51,6 +52,8 @@ class ComparePdfToolComponent @AssistedInject internal constructor(
     componentContext = componentContext,
     pdfManager = pdfManager
 ) {
+    val initialUris get() = screen.uris
+
     override val _haveChanges: MutableState<Boolean> = mutableStateOf(!initialUris.isNullOrEmpty())
     override val haveChanges: Boolean by _haveChanges
 
@@ -138,13 +141,6 @@ class ComparePdfToolComponent @AssistedInject internal constructor(
         )
     }
 
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            initialUris: List<Uri>?,
-            componentContext: ComponentContext,
-            onGoBack: () -> Unit,
-            onNavigate: (Screen) -> Unit
-        ): ComparePdfToolComponent
-    }
+    @Composable
+    override fun Content() = ComparePdfToolContent(this)
 }

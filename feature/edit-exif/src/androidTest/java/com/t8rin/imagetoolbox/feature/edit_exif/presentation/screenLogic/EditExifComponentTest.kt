@@ -43,6 +43,7 @@ import com.t8rin.imagetoolbox.core.domain.saving.FilenameCreator
 import com.t8rin.imagetoolbox.core.domain.saving.io.Writeable
 import com.t8rin.imagetoolbox.core.domain.saving.model.ImageSaveTarget
 import com.t8rin.imagetoolbox.core.domain.saving.model.SaveResult
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.utils.initAppContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -238,7 +239,7 @@ class EditExifComponentTest {
     ): EditExifComponent = withContext(Dispatchers.Main) {
         EditExifComponent(
             componentContext = DefaultComponentContext(lifecycle),
-            initialUri = null,
+            screen = Screen.EditExif(),
             onGoBack = {},
             onNavigate = {},
             fileController = fileController,

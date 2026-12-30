@@ -17,6 +17,7 @@
 
 package com.t8rin.imagetoolbox.feature.usage_statistics.presentation.screenLogic
 
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import com.arkivanov.decompose.ComponentContext
@@ -30,9 +31,11 @@ import com.t8rin.imagetoolbox.core.domain.utils.runSuspendCatching
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
+import com.t8rin.imagetoolbox.feature.usage_statistics.presentation.StorageUsageContent
 import dagger.Lazy
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 
 class StorageUsageComponent @AssistedInject internal constructor(
@@ -42,7 +45,9 @@ class StorageUsageComponent @AssistedInject internal constructor(
     private val providers: Lazy<Set<@JvmSuppressWildcards StorageProvider>>,
     resourceManager: ResourceManager,
     dispatchersHolder: DispatchersHolder
-) : BaseComponent(dispatchersHolder, componentContext), ResourceManager by resourceManager {
+) : BaseComponent(dispatchersHolder, componentContext), ResourceManager by resourceManager, ScreenComponent {
+
+    override val screen get() = Screen.StorageUsage
 
     class Usage(
         val size: StorageSize,
@@ -107,11 +112,6 @@ class StorageUsageComponent @AssistedInject internal constructor(
         }
     }
 
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            componentContext: ComponentContext,
-            onGoBack: () -> Unit
-        ): StorageUsageComponent
-    }
+    @Composable
+    override fun Content() = StorageUsageContent(this)
 }

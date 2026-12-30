@@ -19,6 +19,7 @@ package com.t8rin.imagetoolbox.feature.crop.presentation.screenLogic
 
 import android.graphics.Bitmap
 import android.net.Uri
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -49,19 +50,21 @@ import com.t8rin.imagetoolbox.core.ui.utils.BaseHistoryComponent
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.helper.ImageUtils.safeAspectRatio
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantScreen
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
+import com.t8rin.imagetoolbox.feature.crop.presentation.CropContent
 import com.t8rin.imagetoolbox.feature.crop.presentation.components.CropType
 import com.t8rin.imagetoolbox.feature.crop.presentation.components.CropperState
 import com.t8rin.imagetoolbox.feature.crop.presentation.screenLogic.CropComponent.CropHistorySnapshot
 import com.t8rin.opencv_tools.free_corners_crop.compose.FreeCornersCropperState
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.Job
 
 class CropComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted val initialUri: Uri?,
+    @Assisted override val screen: Screen.Crop,
     @Assisted val onGoBack: () -> Unit,
     @Assisted val onNavigate: (Screen) -> Unit,
     private val fileController: FileController,
@@ -70,7 +73,9 @@ class CropComponent @AssistedInject internal constructor(
     private val imageScaler: ImageScaler<Bitmap>,
     private val shareProvider: ImageShareProvider<Bitmap>,
     dispatchersHolder: DispatchersHolder
-) : BaseHistoryComponent<CropHistorySnapshot>(dispatchersHolder, componentContext) {
+) : BaseHistoryComponent<CropHistorySnapshot>(dispatchersHolder, componentContext), ScreenComponent {
+
+    val initialUri get() = screen.uri
 
     override val maxHistorySize: Int = MaxCropHistorySize + 1
 
@@ -420,15 +425,15 @@ class CropComponent @AssistedInject internal constructor(
         val cropType: CropType
     )
 
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            componentContext: ComponentContext,
-            initialUri: Uri?,
-            onGoBack: () -> Unit,
-            onNavigate: (Screen) -> Unit,
-        ): CropComponent
-    }
+    override fun assistantScreen() = screen.assistantScreen(
+        listOfNotNull(currentUri),
+        "imageFormat" to imageFormat.title,
+        "rotation" to rotationState.floatValue,
+        "keepExif" to saveExif
+    )
+
+    @Composable
+    override fun Content() = CropContent(this)
 }
 
 private const val MaxCropHistorySize = 50

@@ -18,7 +18,7 @@
 package com.t8rin.imagetoolbox.feature.pdf_tools.presentation.page_numbers.screenLogic
 
 import android.graphics.Bitmap
-import android.net.Uri
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -31,12 +31,12 @@ import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.PdfManager
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfPageNumbersParams
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.common.BatchPdfToolComponent
+import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.page_numbers.PageNumbersPdfToolContent
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 
 class PageNumbersPdfToolComponent @AssistedInject internal constructor(
-    @Assisted initialUris: List<Uri>?,
+    @Assisted override val screen: Screen.PdfTools.PageNumbers,
     @Assisted componentContext: ComponentContext,
     @Assisted onGoBack: () -> Unit,
     @Assisted onNavigate: (Screen) -> Unit,
@@ -45,7 +45,7 @@ class PageNumbersPdfToolComponent @AssistedInject internal constructor(
     fileController: FileController,
     dispatchersHolder: DispatchersHolder
 ) : BatchPdfToolComponent(
-    initialUris = initialUris,
+    initialUris = screen.uris,
     onGoBack = onGoBack,
     onNavigate = onNavigate,
     dispatchersHolder = dispatchersHolder,
@@ -68,13 +68,6 @@ class PageNumbersPdfToolComponent @AssistedInject internal constructor(
         params = params
     )
 
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            initialUris: List<Uri>?,
-            componentContext: ComponentContext,
-            onGoBack: () -> Unit,
-            onNavigate: (Screen) -> Unit,
-        ): PageNumbersPdfToolComponent
-    }
+    @Composable
+    override fun Content() = PageNumbersPdfToolContent(this)
 }

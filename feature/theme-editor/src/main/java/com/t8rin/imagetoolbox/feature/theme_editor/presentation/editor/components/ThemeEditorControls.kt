@@ -15,7 +15,7 @@
  * along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
  */
 
-package com.t8rin.imagetoolbox.feature.settings.presentation.components
+package com.t8rin.imagetoolbox.feature.theme_editor.presentation.editor.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -55,7 +55,30 @@ import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.other.BoxAnimatedVisibility
 import com.t8rin.imagetoolbox.core.ui.widget.other.ExpandableItem
 import com.t8rin.imagetoolbox.core.ui.widget.text.TitleItem
-import com.t8rin.imagetoolbox.feature.settings.presentation.screenLogic.ThemeEditorComponent
+import com.t8rin.imagetoolbox.feature.settings.presentation.components.AmoledModeSettingItem
+import com.t8rin.imagetoolbox.feature.settings.presentation.components.AppBackgroundSettingItem
+import com.t8rin.imagetoolbox.feature.settings.presentation.components.AppBarShadowsSettingItem
+import com.t8rin.imagetoolbox.feature.settings.presentation.components.AppIconSettingItem
+import com.t8rin.imagetoolbox.feature.settings.presentation.components.BorderThicknessSettingItem
+import com.t8rin.imagetoolbox.feature.settings.presentation.components.ButtonShadowsSettingItem
+import com.t8rin.imagetoolbox.feature.settings.presentation.components.ChangeFontSettingItem
+import com.t8rin.imagetoolbox.feature.settings.presentation.components.ColorBlindSchemeSettingItem
+import com.t8rin.imagetoolbox.feature.settings.presentation.components.ColorSchemeSettingItem
+import com.t8rin.imagetoolbox.feature.settings.presentation.components.ContainerShadowsSettingItem
+import com.t8rin.imagetoolbox.feature.settings.presentation.components.DynamicColorsSettingItem
+import com.t8rin.imagetoolbox.feature.settings.presentation.components.EmojiSettingItem
+import com.t8rin.imagetoolbox.feature.settings.presentation.components.FabShadowsSettingItem
+import com.t8rin.imagetoolbox.feature.settings.presentation.components.FontScaleSettingItem
+import com.t8rin.imagetoolbox.feature.settings.presentation.components.IconShapeSettingItem
+import com.t8rin.imagetoolbox.feature.settings.presentation.components.NightModeSettingItemGroup
+import com.t8rin.imagetoolbox.feature.settings.presentation.components.ShapeTypeSettingItem
+import com.t8rin.imagetoolbox.feature.settings.presentation.components.SliderShadowsSettingItem
+import com.t8rin.imagetoolbox.feature.settings.presentation.components.SliderTypeSettingItem
+import com.t8rin.imagetoolbox.feature.settings.presentation.components.SwitchShadowsSettingItem
+import com.t8rin.imagetoolbox.feature.settings.presentation.components.SwitchTypeSettingItem
+import com.t8rin.imagetoolbox.feature.settings.presentation.components.UseAnimatedEmojisSettingItem
+import com.t8rin.imagetoolbox.feature.settings.presentation.components.UseRandomEmojisSettingItem
+import com.t8rin.imagetoolbox.feature.theme_editor.presentation.editor.screenLogic.ThemeEditorComponent
 
 @Composable
 internal fun ThemeEditorControls(

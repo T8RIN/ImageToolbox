@@ -26,7 +26,7 @@ import com.t8rin.imagetoolbox.core.settings.domain.model.ShapeType
 import com.t8rin.imagetoolbox.core.settings.domain.model.SliderType
 import com.t8rin.imagetoolbox.core.settings.domain.model.SwitchType
 
-internal data class AppAppearance(
+data class AppAppearance(
     val nightMode: NightMode,
     val isDynamicColors: Boolean,
     val isAmoledMode: Boolean,

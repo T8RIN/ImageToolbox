@@ -21,6 +21,7 @@ package com.t8rin.imagetoolbox.feature.apng_tools.presentation.screenLogic
 
 import android.graphics.Bitmap
 import android.net.Uri
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -53,19 +54,22 @@ import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
 import com.t8rin.imagetoolbox.core.ui.utils.DownloadableModelHolder
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantScreen
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
+import com.t8rin.imagetoolbox.core.utils.appContext
 import com.t8rin.imagetoolbox.feature.apng_tools.domain.ApngConverter
 import com.t8rin.imagetoolbox.feature.apng_tools.domain.ApngParams
+import com.t8rin.imagetoolbox.feature.apng_tools.presentation.ApngToolsContent
 import com.t8rin.neural_tools.animation.Rife
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.onCompletion
 
 class ApngToolsComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted initialType: Screen.ApngTools.Type?,
+    @Assisted override val screen: Screen.ApngTools,
     @Assisted val onGoBack: () -> Unit,
     @Assisted val onNavigate: (Screen) -> Unit,
     private val imageCompressor: ImageCompressor<Bitmap>,
@@ -75,7 +79,7 @@ class ApngToolsComponent @AssistedInject internal constructor(
     private val apngConverter: ApngConverter,
     private val shareProvider: ShareProvider,
     defaultDispatchersHolder: DispatchersHolder
-) : BaseComponent(defaultDispatchersHolder, componentContext) {
+) : BaseComponent(defaultDispatchersHolder, componentContext), ScreenComponent {
 
     val rifeModel = DownloadableModelHolder(componentScope, Rife.model)
 
@@ -127,7 +131,7 @@ class ApngToolsComponent @AssistedInject internal constructor(
 
     init {
         debounce {
-            initialType?.let(::setType)
+            screen.type?.let(::setType)
         }
         componentScope.launch {
             rifeModel.availability.collect {
@@ -808,13 +812,22 @@ class ApngToolsComponent @AssistedInject internal constructor(
 
     private fun mergedApngFilename(): String = "Merged_APNG_${timestamp()}.png"
 
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            componentContext: ComponentContext,
-            initialType: Screen.ApngTools.Type?,
-            onGoBack: () -> Unit,
-            onNavigate: (Screen) -> Unit,
-        ): ApngToolsComponent
-    }
+    override fun assistantScreen() =
+        Screen.ApngTools(type).assistantScreen(
+            when (val type = type) {
+                is Screen.ApngTools.Type.ApngToImage -> listOfNotNull(type.apngUri)
+                is Screen.ApngTools.Type.ImageToApng -> type.imageUris.orEmpty()
+                is Screen.ApngTools.Type.ApngToJxl -> type.apngUris.orEmpty()
+                is Screen.ApngTools.Type.ApngToGif -> type.apngUris.orEmpty()
+                is Screen.ApngTools.Type.ApngToWebp -> type.apngUris.orEmpty()
+                is Screen.ApngTools.Type.MergeApng -> type.apngUris.orEmpty()
+                null -> emptyList()
+            },
+            "mode" to type?.title?.let(appContext::getString),
+            "imageFormat" to imageFormat.title,
+            "isSaving" to isSaving
+        )
+
+    @Composable
+    override fun Content() = ApngToolsContent(this)
 }

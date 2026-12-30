@@ -18,6 +18,7 @@
 package com.t8rin.imagetoolbox.feature.pdf_tools.presentation.comic_to_pdf.screenLogic
 
 import android.net.Uri
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -38,13 +39,13 @@ import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.core.utils.filename
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.PdfManager
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.ComicToPdfParams
+import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.comic_to_pdf.ComicToPdfToolContent
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.common.BasePdfToolComponent
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 
 class ComicToPdfToolComponent @AssistedInject internal constructor(
-    @Assisted initialUri: Uri?,
+    @Assisted override val screen: Screen.PdfTools.ComicToPdf,
     @Assisted componentContext: ComponentContext,
     @Assisted onGoBack: () -> Unit,
     @Assisted onNavigate: (Screen) -> Unit,
@@ -59,15 +60,15 @@ class ComicToPdfToolComponent @AssistedInject internal constructor(
     componentContext = componentContext,
     pdfManager = pdfManager
 ) {
-    val initialUri: Uri? = initialUri?.takeIf { it.isSupportedComicArchive() }
+    val initialUri: Uri? = screen.uri?.takeIf { it.isSupportedComicArchive() }
 
-    override val _haveChanges: MutableState<Boolean> = mutableStateOf(this.initialUri != null)
+    override val _haveChanges: MutableState<Boolean> = mutableStateOf(initialUri != null)
     override val haveChanges: Boolean by _haveChanges
 
     override val extraDataType: ExtraDataType = ExtraDataType.Pdf
     override val mimeType: MimeType.Single = MimeType.Pdf
 
-    private val _uri: MutableState<Uri?> = mutableStateOf(this.initialUri)
+    private val _uri: MutableState<Uri?> = mutableStateOf(initialUri)
     val uri by _uri
 
     private val _passphrase: MutableState<String> = mutableStateOf("")
@@ -153,15 +154,10 @@ class ComicToPdfToolComponent @AssistedInject internal constructor(
         )
     }
 
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            initialUri: Uri?,
-            componentContext: ComponentContext,
-            onGoBack: () -> Unit,
-            onNavigate: (Screen) -> Unit,
-        ): ComicToPdfToolComponent
-    }
+    override fun assistantScreen() = assistantScreen(listOfNotNull(uri))
+
+    @Composable
+    override fun Content() = ComicToPdfToolContent(this)
 }
 
 private fun Uri.isSupportedComicArchive(): Boolean =

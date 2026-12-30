@@ -20,6 +20,7 @@ package com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.screenLo
 import android.content.Intent
 import android.graphics.Bitmap
 import android.net.Uri
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -55,11 +56,11 @@ import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoRange
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.BaseVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.VideoToolManager
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.FiltersVideoToolContent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.UiVideoFilter
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.createUiVideoFilter
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.toUiFilter
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.withContext
@@ -570,15 +571,8 @@ class FiltersVideoToolComponent @AssistedInject internal constructor(
         )
     }
 
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            screen: Screen.VideoTools.Filters,
-            componentContext: ComponentContext,
-            onGoBack: () -> Unit,
-            onNavigate: (Screen) -> Unit
-        ): FiltersVideoToolComponent
-    }
+    @Composable
+    override fun Content() = FiltersVideoToolContent(this)
 }
 
 @Serializable

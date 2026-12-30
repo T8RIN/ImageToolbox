@@ -19,6 +19,7 @@ package com.t8rin.imagetoolbox.feature.markup_layers.presentation.screenLogic
 
 import android.graphics.Bitmap
 import android.net.Uri
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -63,6 +64,8 @@ import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
 import com.t8rin.imagetoolbox.core.ui.utils.ProjectHistory
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantScreen
 import com.t8rin.imagetoolbox.core.ui.utils.state.savable
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.HelperGridParams
@@ -83,6 +86,7 @@ import com.t8rin.imagetoolbox.feature.markup_layers.domain.MarkupProjectHistoryS
 import com.t8rin.imagetoolbox.feature.markup_layers.domain.MarkupProjectResult
 import com.t8rin.imagetoolbox.feature.markup_layers.domain.ProjectBackground
 import com.t8rin.imagetoolbox.feature.markup_layers.domain.asLayer
+import com.t8rin.imagetoolbox.feature.markup_layers.presentation.MarkupLayersContent
 import com.t8rin.imagetoolbox.feature.markup_layers.presentation.components.EditBoxState
 import com.t8rin.imagetoolbox.feature.markup_layers.presentation.components.ImageLayerTool
 import com.t8rin.imagetoolbox.feature.markup_layers.presentation.components.model.BackgroundBehavior
@@ -105,7 +109,6 @@ import com.t8rin.imagetoolbox.feature.markup_layers.presentation.components.mode
 import com.t8rin.imagetoolbox.feature.markup_layers.presentation.components.model.uiCornerRadiusPercent
 import com.t8rin.imagetoolbox.feature.markup_layers.presentation.components.model.withCoerceToBoundsRecursively
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -115,7 +118,7 @@ import kotlin.time.Duration.Companion.seconds
 
 class MarkupLayersComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted initialUri: Uri?,
+    @Assisted override val screen: Screen.MarkupLayers,
     @Assisted val onGoBack: () -> Unit,
     @Assisted val onNavigate: (Screen) -> Unit,
     dispatchersHolder: DispatchersHolder,
@@ -133,12 +136,12 @@ class MarkupLayersComponent @AssistedInject internal constructor(
     private val filterProvider: FilterProvider<Bitmap>,
     addFiltersSheetComponentFactory: AddFiltersSheetComponent.Factory,
     filterTemplateCreationSheetComponentFactory: FilterTemplateCreationSheetComponent.Factory,
-) : BaseComponent(dispatchersHolder, componentContext) {
+) : BaseComponent(dispatchersHolder, componentContext), ScreenComponent {
 
     init {
         doOnDestroy { autoBackgroundRemover.cleanup() }
         debounce {
-            initialUri?.let(::setUri)
+            screen.uri?.let(::setUri)
         }
     }
 
@@ -1306,15 +1309,15 @@ class MarkupLayersComponent @AssistedInject internal constructor(
         const val MAX_HISTORY_SIZE = 50
     }
 
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            componentContext: ComponentContext,
-            initialUri: Uri?,
-            onGoBack: () -> Unit,
-            onNavigate: (Screen) -> Unit,
-        ): MarkupLayersComponent
-    }
+    override fun assistantScreen() = screen.assistantScreen(
+        null,
+        "imageFormat" to imageFormat.title,
+        "layerCount" to layers.size,
+        "keepExif" to saveExif
+    )
+
+    @Composable
+    override fun Content() = MarkupLayersContent(this)
 
 }
 

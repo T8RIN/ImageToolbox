@@ -23,7 +23,7 @@ import com.t8rin.imagetoolbox.feature.settings.domain.model.AppTheme
 import com.t8rin.imagetoolbox.feature.settings.domain.model.AppThemeList
 import kotlinx.coroutines.flow.StateFlow
 
-internal interface AppThemeRepository {
+interface AppThemeRepository {
     val themes: StateFlow<AppThemeList>
 
     suspend fun getTheme(id: String): AppTheme?

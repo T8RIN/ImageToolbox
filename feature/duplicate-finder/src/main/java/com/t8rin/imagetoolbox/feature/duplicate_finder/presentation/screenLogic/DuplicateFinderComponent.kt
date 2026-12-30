@@ -18,6 +18,7 @@
 package com.t8rin.imagetoolbox.feature.duplicate_finder.presentation.screenLogic
 
 import android.net.Uri
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -34,6 +35,8 @@ import com.t8rin.imagetoolbox.core.domain.utils.update
 import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantScreen
 import com.t8rin.imagetoolbox.core.ui.utils.state.savable
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.core.utils.distinctUris
@@ -45,8 +48,8 @@ import com.t8rin.imagetoolbox.feature.duplicate_finder.domain.model.DuplicateGro
 import com.t8rin.imagetoolbox.feature.duplicate_finder.domain.model.DuplicateKeepStrategy
 import com.t8rin.imagetoolbox.feature.duplicate_finder.domain.model.DuplicateScanMode
 import com.t8rin.imagetoolbox.feature.duplicate_finder.domain.model.DuplicateType
+import com.t8rin.imagetoolbox.feature.duplicate_finder.presentation.DuplicateFinderContent
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
@@ -54,14 +57,16 @@ import kotlinx.coroutines.withContext
 
 class DuplicateFinderComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted val initialUris: List<Uri>?,
+    @Assisted override val screen: Screen.DuplicateFinder,
     @Assisted val onGoBack: () -> Unit,
     @Assisted val onNavigate: (Screen) -> Unit,
     private val duplicateFinder: DuplicateFinder,
     fileController: FileController,
     private val fileControllerEventEmitter: FileControllerEventEmitter,
     dispatchersHolder: DispatchersHolder
-) : BaseComponent(dispatchersHolder, componentContext) {
+) : BaseComponent(dispatchersHolder, componentContext), ScreenComponent {
+
+    val initialUris get() = screen.uris
 
     private val _sourceUris: MutableState<List<Uri>> = mutableStateOf(emptyList())
     val sourceUris by _sourceUris
@@ -338,13 +343,14 @@ class DuplicateFinderComponent @AssistedInject internal constructor(
         _selectedUris.update { it.intersect(availableUris) }
     }
 
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            componentContext: ComponentContext,
-            initialUris: List<Uri>?,
-            onGoBack: () -> Unit,
-            onNavigate: (Screen) -> Unit
-        ): DuplicateFinderComponent
-    }
+    override fun assistantScreen() = screen.assistantScreen(
+        sourceUris,
+        "sensitivity" to sensitivity,
+        "scanMode" to scanMode,
+        "keepStrategy" to keepStrategy,
+        "isAnalyzing" to isAnalyzing
+    )
+
+    @Composable
+    override fun Content() = DuplicateFinderContent(this)
 }

@@ -17,31 +17,28 @@
 
 package com.t8rin.imagetoolbox.library_details.presentation.screenLogic
 
+import androidx.compose.runtime.Composable
 import com.arkivanov.decompose.ComponentContext
 import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
 import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
+import com.t8rin.imagetoolbox.library_details.presentation.LibraryDetailsContent
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 
 class LibraryDetailsComponent @AssistedInject constructor(
     @Assisted componentContext: ComponentContext,
     @Assisted val onGoBack: () -> Unit,
-    @Assisted("libraryName") val libraryName: String,
-    @Assisted("libraryDescription") val libraryDescription: String,
-    @Assisted("libraryLink") val libraryLink: String?,
+    @Assisted override val screen: Screen.LibraryDetails,
     dispatchersHolder: DispatchersHolder
-) : BaseComponent(dispatchersHolder, componentContext) {
+) : BaseComponent(dispatchersHolder, componentContext), ScreenComponent {
 
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            @Assisted componentContext: ComponentContext,
-            @Assisted onGoBack: () -> Unit,
-            @Assisted("libraryName") libraryName: String,
-            @Assisted("libraryDescription") libraryDescription: String,
-            @Assisted("libraryLink") libraryLink: String?,
-        ): LibraryDetailsComponent
-    }
+    val libraryName = screen.name
+    val libraryDescription = screen.htmlDescription
+    val libraryLink = screen.link
+
+    @Composable
+    override fun Content() = LibraryDetailsContent(this)
 
 }

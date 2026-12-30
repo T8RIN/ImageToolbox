@@ -26,8 +26,11 @@ import com.t8rin.imagetoolbox.core.domain.model.ExtraDataType
 import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
 import com.t8rin.imagetoolbox.core.ui.utils.helper.ContextUtils.getExtension
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.withInput
 import com.t8rin.imagetoolbox.core.utils.filename
 import com.t8rin.palette.PaletteFormat
+
+private val imageTools by lazy { Screen.entries.filter { it.acceptsImages } }
 
 fun List<Uri>.screensFor(
     extraDataType: ExtraDataType?,
@@ -46,26 +49,22 @@ fun List<Uri>.screensFor(
     }
 
     val filesAvailableScreens by lazy {
-        if (uris.size > 1) {
-            listOfNotNull(
-                Screen.SvgTools.Optimizer(uris).takeIf { uris.all { it.getExtension() == "svg" } },
-                Screen.BatchRename(uris),
-                Screen.ArchiveTools(uris)
-            )
-        } else {
+        buildList {
             val uri = uris.singleOrNull()
             val extension = uri?.getExtension().orEmpty()
-            listOfNotNull(
-                Screen.PdfTools.ComicToPdf(uri).takeIf {
-                    listOf("cbr", "cbz", "cb7", "cbt").any(extension::contains)
-                },
-                Screen.SvgTools.Editor(uri).takeIf { extension == "svg" },
-                Screen.SvgTools.Optimizer(uris).takeIf { extension == "svg" },
-                Screen.BatchRename(uris),
-                Screen.Cipher(uri),
-                Screen.ChecksumTools(uri),
-                Screen.ArchiveTools(uris)
-            )
+
+            if (listOf("cbr", "cbz", "cb7", "cbt").any(extension::contains)) {
+                add(Screen.PdfTools.ComicToPdf(uri))
+            }
+            if (extension == "svg" || (uris.size > 1 && uris.all { it.getExtension() == "svg" })) {
+                addAll(Screen.SvgTools.options(uris))
+            }
+            add(Screen.BatchRename(uris))
+            if (uris.size <= 1) {
+                add(Screen.Cipher(uri))
+                add(Screen.ChecksumTools(uri))
+            }
+            add(Screen.ArchiveTools(uris))
         }
     }
     val audioAvailableScreens by lazy {
@@ -99,38 +98,25 @@ fun List<Uri>.screensFor(
             return@lazy Screen.PdfTools.options(uris, includeAllModes) + filesAvailableScreens
         }
 
-        val uri = uris.singleOrNull()
-
-        val pdfScreens = if (uri != null) {
-            listOf(
-                Screen.PdfTools.Preview(uri),
-                Screen.PdfTools.DarkMode(uris),
-                Screen.PdfTools.ExtractPages(uri),
-                Screen.PdfTools.Markup(uri),
-                Screen.PdfTools.Merge(uris),
-                Screen.PdfTools.Split(uri),
-                Screen.PdfTools.RemovePages(uri),
-                Screen.PdfTools.Rotate(uri),
-                Screen.PdfTools.Rearrange(uri),
-                Screen.PdfTools.Crop(uri),
-                Screen.PdfTools.PageNumbers(uris),
-                Screen.PdfTools.Watermark(uri),
-                Screen.PdfTools.Signature(uri),
-                Screen.PdfTools.Compress(uris),
-                Screen.PdfTools.RemoveAnnotations(uri),
-                Screen.PdfTools.Flatten(uris),
-                Screen.PdfTools.Print(uris),
-                Screen.PdfTools.Grayscale(uris),
-                Screen.PdfTools.Repair(uris),
-                Screen.PdfTools.Protect(uris),
-                Screen.PdfTools.Unlock(uris),
-                Screen.PdfTools.Metadata(uri),
-                Screen.PdfTools.ExtractImages(uris),
-                Screen.PdfTools.OCR(uris),
-                Screen.PdfTools.ZipConvert(uris),
-            )
-        } else {
+        val pdfScreens: List<Screen> = if (uris.isEmpty()) {
             listOf(Screen.PdfTools.Merge())
+        } else {
+            buildList {
+                Screen.PdfTools.options(uris).forEach { screen ->
+                    when (screen) {
+                        is Screen.PdfTools.ImagesToPdf,
+                        is Screen.PdfTools.PdfContactSheet,
+                        is Screen.PalettePdfTool,
+                        is Screen.PdfTools.ComparePdf,
+                        is Screen.PdfTools.ResizePdfPages,
+                        is Screen.PdfTools.SanitizePdf,
+                        is Screen.PdfTools.ComicToPdf -> Unit
+
+                        is Screen.PdfTools.DarkMode -> add(1, screen)
+                        else -> add(screen)
+                    }
+                }
+            }
         }
 
         pdfScreens + filesAvailableScreens + if (includeAllModes) {
@@ -142,64 +128,51 @@ fun List<Uri>.screensFor(
         } else emptyList()
     }
     val singleImageScreens by lazy {
-        listOf(
-            Screen.SingleEdit(uris.firstOrNull()),
-            Screen.ResizeAndConvert(uris),
-            Screen.FormatConversion(uris),
-            Screen.CompressionLab(uris.firstOrNull()),
-            Screen.WeightResize(uris),
-            Screen.Crop(uris.firstOrNull()),
-            Screen.Filter(
-                type = Screen.Filter.Type.Basic(uris)
-            ),
-            Screen.Draw(uris.firstOrNull()),
-            Screen.Curves(uris),
-            Screen.RecognizeText(
-                Screen.RecognizeText.Type.Extraction(uris.firstOrNull())
-            ),
-            Screen.EraseBackground(uris.firstOrNull()),
-            Screen.Filter(
-                type = Screen.Filter.Type.Masking(uris.firstOrNull())
-            ),
-            Screen.AiTools(uris),
-            Screen.MarkupLayers(uris.firstOrNull()),
-            Screen.ScreenshotFraming(uris),
-            Screen.Watermarking(uris),
-            Screen.ImageStitching(uris),
-            Screen.ImageStacking(uris),
-            Screen.Photomosaic(uris),
-            Screen.MultiFrameFusion(uris),
-            Screen.ImageSplitting(uris.firstOrNull()),
-            Screen.ImageCutter(uris),
-            Screen.ScanQrCode(uriToAnalyze = uris.firstOrNull()),
-            Screen.GradientMaker(uris),
-            Screen.PdfTools.ImagesToPdf(uris),
-            Screen.VideoTools.Merge(uris),
-            Screen.VideoTools.AudioToVideo(uris.firstOrNull()),
-            Screen.TiffTools(
-                Screen.TiffTools.Type.ImageToTiff(uris)
-            ),
-            Screen.PdfTools.PdfContactSheet(uris),
-            Screen.GifTools(
-                Screen.GifTools.Type.ImageToGif(uris)
-            ),
-            Screen.Base64Tools(uris.firstOrNull()),
-            Screen.ImagePreview(uris),
-            Screen.DuplicateFinder(uris),
-            Screen.PickColorFromImage(uris.firstOrNull()),
-            Screen.PaletteTools(uris.firstOrNull()),
-            Screen.AsciiArt(uris.firstOrNull()),
-            Screen.ApngTools(
-                Screen.ApngTools.Type.ImageToApng(uris)
-            ),
-            Screen.JxlTools(
-                Screen.JxlTools.Type.ImageToJxl(uris)
-            ),
-            Screen.SvgTools.ImagesToSvg(uris),
-            Screen.EditExif(uris.firstOrNull()),
-            Screen.DeleteExif(uris),
-            Screen.LimitResize(uris)
-        ).let { list ->
+        buildList {
+            val uri = uris.firstOrNull()
+            add(Screen.SingleEdit(uri))
+            add(Screen.ResizeAndConvert(uris))
+            add(Screen.FormatConversion(uris))
+            add(Screen.CompressionLab(uri))
+            add(Screen.WeightResize(uris))
+            add(Screen.Crop(uri))
+            add(Screen.Filter(type = Screen.Filter.Type.Basic(uris)))
+            add(Screen.Draw(uri))
+            add(Screen.Curves(uris))
+            add(Screen.RecognizeText(Screen.RecognizeText.Type.Extraction(uri)))
+            add(Screen.EraseBackground(uri))
+            add(Screen.Filter(type = Screen.Filter.Type.Masking(uri)))
+            add(Screen.AiTools(uris))
+            add(Screen.MarkupLayers(uri))
+            imageTools.mapNotNullTo(this) { it.withInput(uris) ?: it.withInput(uris.take(1)) }
+            add(Screen.Watermarking(uris))
+            add(Screen.ImageStitching(uris))
+            add(Screen.ImageStacking(uris))
+            add(Screen.Photomosaic(uris))
+            add(Screen.MultiFrameFusion(uris))
+            add(Screen.ImageSplitting(uri))
+            add(Screen.ImageCutter(uris))
+            add(Screen.ScanQrCode(uriToAnalyze = uri))
+            add(Screen.GradientMaker(uris))
+            add(Screen.PdfTools.ImagesToPdf(uris))
+            add(Screen.VideoTools.Merge(uris))
+            add(Screen.VideoTools.AudioToVideo(uri))
+            add(Screen.TiffTools(Screen.TiffTools.Type.ImageToTiff(uris)))
+            add(Screen.PdfTools.PdfContactSheet(uris))
+            add(Screen.GifTools(Screen.GifTools.Type.ImageToGif(uris)))
+            add(Screen.Base64Tools(uri))
+            add(Screen.ImagePreview(uris))
+            add(Screen.DuplicateFinder(uris))
+            add(Screen.PickColorFromImage(uri))
+            add(Screen.PaletteTools(uri))
+            add(Screen.AsciiArt(uri))
+            add(Screen.ApngTools(Screen.ApngTools.Type.ImageToApng(uris)))
+            add(Screen.JxlTools(Screen.JxlTools.Type.ImageToJxl(uris)))
+            add(Screen.SvgTools.ImagesToSvg(uris))
+            add(Screen.EditExif(uri))
+            add(Screen.DeleteExif(uris))
+            add(Screen.LimitResize(uris))
+        }.let { list ->
             val uri = uris.firstOrNull()
             val mergedList = if (uris.size == 1 && uri.type("jpg", "jpeg", "heic", "heif")) {
                 list + Screen.VideoTools.MotionPhoto(uri) + filesAvailableScreens
@@ -282,7 +255,7 @@ fun List<Uri>.screensFor(
                 )
             )
             add(Screen.Watermarking(uris))
-            add(Screen.ScreenshotFraming(uris))
+            imageTools.mapNotNullTo(this) { it.withInput(uris) }
             add(
                 Screen.GifTools(
                     Screen.GifTools.Type.ImageToGif(uris)

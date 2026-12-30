@@ -15,7 +15,7 @@
  * along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
  */
 
-package com.t8rin.imagetoolbox.feature.settings.presentation
+package com.t8rin.imagetoolbox.feature.theme_editor.presentation.root
 
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
@@ -28,14 +28,17 @@ import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import com.t8rin.imagetoolbox.core.settings.domain.model.AppBackground
 import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
 import com.t8rin.imagetoolbox.core.ui.utils.animation.toolboxPredictiveBackAnimation
-import com.t8rin.imagetoolbox.feature.settings.presentation.components.ThemeLibraryContent
 import com.t8rin.imagetoolbox.feature.settings.presentation.components.rememberAppBackgroundPhotoPreviews
-import com.t8rin.imagetoolbox.feature.settings.presentation.screenLogic.ThemeLibraryComponent
+import com.t8rin.imagetoolbox.feature.theme_editor.presentation.editor.ThemeEditorContent
+import com.t8rin.imagetoolbox.feature.theme_editor.presentation.root.components.ThemeLibraryContent
+import com.t8rin.imagetoolbox.feature.theme_editor.presentation.root.screenLogic.RootThemeEditorComponent
 
 @Composable
-fun AppThemesContent(component: ThemeLibraryComponent) {
+fun RootThemeEditorContent(
+    component: RootThemeEditorComponent
+) {
     val stack by component.childStack.subscribeAsState()
-    val editor = (stack.active.instance as? ThemeLibraryComponent.Child.Editor)?.component
+    val editor = (stack.active.instance as? RootThemeEditorComponent.Child.Editor)?.component
     val editorUsesPhotos by remember(editor) {
         derivedStateOf { editor?.settings?.appBackground?.usesPhotos == true }
     }
@@ -49,14 +52,14 @@ fun AppThemesContent(component: ThemeLibraryComponent) {
         animation = remember(component) {
             toolboxPredictiveBackAnimation(
                 backHandler = component.backHandler,
-                drawChildBackdrop = { it !is ThemeLibraryComponent.Child.Editor },
+                drawChildBackdrop = { it !is RootThemeEditorComponent.Child.Editor },
                 onBack = component::closeEditor
             )
         }
     ) { child ->
         when (val page = child.instance) {
-            ThemeLibraryComponent.Child.Library -> ThemeLibraryContent(component)
-            is ThemeLibraryComponent.Child.Editor -> ThemeEditorContent(
+            RootThemeEditorComponent.Child.Library -> ThemeLibraryContent(component)
+            is RootThemeEditorComponent.Child.Editor -> ThemeEditorContent(
                 page.component,
                 photoPreviews
             )

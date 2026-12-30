@@ -57,11 +57,12 @@ import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.helper.handleDeeplinks
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenHost
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.core.utils.parseChangelog
 import com.t8rin.imagetoolbox.core.utils.toImageModel
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.ChildProvider
-import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild
 import com.t8rin.imagetoolbox.feature.root.presentation.components.utils.BackEventObserver
 import com.t8rin.imagetoolbox.feature.settings.presentation.model.description
 import com.t8rin.imagetoolbox.feature.settings.presentation.screenLogic.SettingsComponent
@@ -97,6 +98,7 @@ class RootComponent @AssistedInject internal constructor(
     resourceManager: ResourceManager,
     fileControllerEventEmitter: FileControllerEventEmitter
 ) : BaseComponent(dispatchersHolder, componentContext),
+    ScreenHost,
     ResourceManager by resourceManager,
     FileControllerEventEmitter by fileControllerEventEmitter {
 
@@ -112,14 +114,15 @@ class RootComponent @AssistedInject internal constructor(
     val backupRestoreProgress by _backupRestoreProgress
 
     private val _isUpdateAvailable: MutableValue<Boolean> = MutableValue(false)
-    val isUpdateAvailable: Value<Boolean> = _isUpdateAvailable
+    override val isUpdateAvailable: Value<Boolean> = _isUpdateAvailable
+    override val onTryGetUpdate: (Boolean) -> Unit = ::tryGetUpdate
 
     private val _concealBackdropChannel: Channel<Boolean> = Channel(Channel.BUFFERED)
     val concealBackdropFlow: Flow<Boolean> = _concealBackdropChannel.receiveAsFlow()
 
     val settingsComponent = settingsComponentFactory(
         componentContext = childContext("rootSettings"),
-        onTryGetUpdate = ::tryGetUpdate,
+        onTryGetUpdate = onTryGetUpdate,
         onNavigate = ::navigateTo,
         isUpdateAvailable = isUpdateAvailable,
         onGoBack = {
@@ -135,19 +138,18 @@ class RootComponent @AssistedInject internal constructor(
 
     private val navController = StackNavigation<Screen>()
 
-    internal val childStack: Value<ChildStack<Screen, NavigationChild>> by lazy {
+    internal val childStack: Value<ChildStack<Screen, ScreenComponent>> by lazy {
         childStack(
             source = navController,
             initialConfiguration = Screen.Main,
             serializer = Screen.serializer(),
             handleBackButton = true,
             childFactory = { screen, context ->
-                with(childProvider) {
-                    createChild(
-                        config = screen,
-                        componentContext = context
-                    )
-                }
+                childProvider.createChild(
+                    host = this,
+                    config = screen,
+                    componentContext = context
+                )
             }
         ).also { stack ->
             val subscription = stack.subscribe { settingsManager.resetImageHeaderState() }
@@ -308,7 +310,7 @@ class RootComponent @AssistedInject internal constructor(
         _uris.update { null }
     }
 
-    fun updateUris(uris: List<Uri>) {
+    override fun updateUris(uris: List<Uri>) {
         _uris.value = uris
 
         if (uris.isNotEmpty() || extraDataType != null) {
@@ -435,7 +437,7 @@ class RootComponent @AssistedInject internal constructor(
         }
     }
 
-    fun navigateTo(screen: Screen) = navigateTo(screen, delayMillis = 0)
+    override fun navigateTo(screen: Screen) = navigateTo(screen, delayMillis = 0)
 
     private fun navigateTo(screen: Screen, delayMillis: Long) {
         componentScope.launch {
@@ -446,7 +448,7 @@ class RootComponent @AssistedInject internal constructor(
         }
     }
 
-    fun replaceTo(screen: Screen) {
+    override fun replaceTo(screen: Screen) {
         componentScope.launch {
             delay(100)
             registerScreenOpen(screen)
@@ -461,7 +463,7 @@ class RootComponent @AssistedInject internal constructor(
         }
     }
 
-    fun navigateToNew(screen: Screen) {
+    override fun navigateToNew(screen: Screen) {
         val currentScreen = childStack.items.lastOrNull()?.configuration
         if (currentScreen != Screen.Main && currentScreen !is Screen.Settings && currentScreen !is Screen.SettingsCategory) {
             navigateBack()
@@ -472,7 +474,7 @@ class RootComponent @AssistedInject internal constructor(
 
     private val backEventsObservers: MutableList<BackEventObserver> = mutableListOf()
 
-    fun navigateBack() {
+    override fun navigateBack() {
         val closedScreen = childStack.items.lastOrNull()?.configuration
         backEventsObservers.forEach { observer ->
             observer.onBack(closedScreen)

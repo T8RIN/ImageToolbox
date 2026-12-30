@@ -21,6 +21,7 @@ package com.t8rin.imagetoolbox.feature.jxl_tools.presentation.screenLogic
 
 import android.graphics.Bitmap
 import android.net.Uri
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -56,18 +57,21 @@ import com.t8rin.imagetoolbox.core.settings.domain.model.FilenameBehavior
 import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantScreen
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
+import com.t8rin.imagetoolbox.core.utils.appContext
 import com.t8rin.imagetoolbox.feature.jxl_tools.domain.AnimatedJxlParams
 import com.t8rin.imagetoolbox.feature.jxl_tools.domain.JxlConverter
+import com.t8rin.imagetoolbox.feature.jxl_tools.presentation.JxlToolsContent
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.onCompletion
 
 class JxlToolsComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted val initialType: Screen.JxlTools.Type?,
+    @Assisted override val screen: Screen.JxlTools,
     @Assisted val onGoBack: () -> Unit,
     @Assisted val onNavigate: (Screen) -> Unit,
     private val jxlConverter: JxlConverter,
@@ -78,11 +82,11 @@ class JxlToolsComponent @AssistedInject internal constructor(
     private val imageCompressor: ImageCompressor<Bitmap>,
     private val settingsProvider: SettingsProvider,
     dispatchersHolder: DispatchersHolder
-) : BaseComponent(dispatchersHolder, componentContext) {
+) : BaseComponent(dispatchersHolder, componentContext), ScreenComponent {
 
     init {
         debounce {
-            initialType?.let(::setType)
+            screen.type?.let(::setType)
         }
     }
 
@@ -927,14 +931,25 @@ class JxlToolsComponent @AssistedInject internal constructor(
 
     private fun mergedJxlFilename(): String = "Merged_JXL_${timestamp()}.jxl"
 
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            componentContext: ComponentContext,
-            initialType: Screen.JxlTools.Type?,
-            onGoBack: () -> Unit,
-            onNavigate: (Screen) -> Unit,
-        ): JxlToolsComponent
-    }
+    override fun assistantScreen() =
+        Screen.JxlTools(type).assistantScreen(
+            when (val type = type) {
+                is Screen.JxlTools.Type.JxlToJpeg -> type.jxlImageUris.orEmpty()
+                is Screen.JxlTools.Type.JpegToJxl -> type.jpegImageUris.orEmpty()
+                is Screen.JxlTools.Type.JxlToImage -> listOfNotNull(type.jxlUri)
+                is Screen.JxlTools.Type.ImageToJxl -> type.imageUris.orEmpty()
+                is Screen.JxlTools.Type.JxlToGif -> type.jxlUris.orEmpty()
+                is Screen.JxlTools.Type.JxlToApng -> type.jxlUris.orEmpty()
+                is Screen.JxlTools.Type.JxlToWebp -> type.jxlUris.orEmpty()
+                is Screen.JxlTools.Type.MergeJxl -> type.jxlUris.orEmpty()
+                null -> emptyList()
+            },
+            "mode" to type?.title?.let(appContext::getString),
+            "imageFormat" to imageFormat.title,
+            "isSaving" to isSaving
+        )
+
+    @Composable
+    override fun Content() = JxlToolsContent(this)
 
 }

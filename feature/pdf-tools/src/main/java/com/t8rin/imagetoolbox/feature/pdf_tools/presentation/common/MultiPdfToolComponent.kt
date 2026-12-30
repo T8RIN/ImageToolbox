@@ -57,6 +57,8 @@ abstract class MultiPdfToolComponent internal constructor(
 ) {
     abstract val uris: List<Uri>
 
+    override fun assistantScreen() = assistantScreen(uris)
+
     protected data class CheckedPdf(
         val originalUri: Uri,
         val pageCount: Int,

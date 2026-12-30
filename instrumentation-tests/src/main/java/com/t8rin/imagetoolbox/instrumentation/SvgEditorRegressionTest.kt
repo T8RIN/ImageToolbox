@@ -39,6 +39,7 @@ import com.t8rin.imagetoolbox.core.domain.saving.FileController
 import com.t8rin.imagetoolbox.core.domain.saving.io.Writeable
 import com.t8rin.imagetoolbox.core.domain.saving.model.SaveResult
 import com.t8rin.imagetoolbox.core.resources.R
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.feature.svg_tools.presentation.editor.screenLogic.SvgEditorComponent
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
@@ -253,7 +254,7 @@ class SvgEditorRegressionTest {
                 lifecycle.resume()
                 SvgEditorComponent(
                     DefaultComponentContext(lifecycle),
-                    initialUri,
+                    Screen.SvgTools.Editor(initialUri),
                     {},
                     {},
                     files,

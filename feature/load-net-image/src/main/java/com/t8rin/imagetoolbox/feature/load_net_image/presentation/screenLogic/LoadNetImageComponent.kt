@@ -20,6 +20,7 @@ package com.t8rin.imagetoolbox.feature.load_net_image.presentation.screenLogic
 
 import android.graphics.Bitmap
 import android.net.Uri
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -42,16 +43,17 @@ import com.t8rin.imagetoolbox.core.domain.utils.smartJob
 import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.feature.load_net_image.domain.HtmlImageParser
+import com.t8rin.imagetoolbox.feature.load_net_image.presentation.LoadNetImageContent
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.Job
 
 class LoadNetImageComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted initialUrl: String,
+    @Assisted override val screen: Screen.LoadNetImage,
     @Assisted val onGoBack: () -> Unit,
     @Assisted val onNavigate: (Screen) -> Unit,
     private val fileController: FileController,
@@ -60,11 +62,11 @@ class LoadNetImageComponent @AssistedInject internal constructor(
     private val imageCompressor: ImageCompressor<Bitmap>,
     private val htmlImageParser: HtmlImageParser,
     dispatchersHolder: DispatchersHolder
-) : BaseComponent(dispatchersHolder, componentContext) {
+) : BaseComponent(dispatchersHolder, componentContext), ScreenComponent {
 
     init {
         debounce {
-            updateTargetUrl(initialUrl)
+            updateTargetUrl(screen.url)
         }
     }
 
@@ -238,13 +240,6 @@ class LoadNetImageComponent @AssistedInject internal constructor(
 
     fun selectAllImages() = updateImageFrames(ImageFrames.All)
 
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            componentContext: ComponentContext,
-            initialUrl: String,
-            onGoBack: () -> Unit,
-            onNavigate: (Screen) -> Unit,
-        ): LoadNetImageComponent
-    }
+    @Composable
+    override fun Content() = LoadNetImageContent(this)
 }

@@ -19,6 +19,7 @@ package com.t8rin.imagetoolbox.feature.video_tools.presentation.stabilizer.scree
 
 import android.graphics.Bitmap
 import android.net.Uri
+import androidx.compose.runtime.Composable
 import com.arkivanov.decompose.ComponentContext
 import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
 import com.t8rin.imagetoolbox.core.domain.image.ImageShareProvider
@@ -28,8 +29,8 @@ import com.t8rin.imagetoolbox.feature.video_tools.domain.model.CameraPath
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.VideoAnalysisComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.VideoToolManager
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.stabilizer.StabilizerVideoToolContent
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 
 class StabilizerVideoToolComponent @AssistedInject internal constructor(
@@ -64,13 +65,6 @@ class StabilizerVideoToolComponent @AssistedInject internal constructor(
         onProgress = onProgress
     )
 
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            screen: Screen.VideoTools.Stabilizer,
-            componentContext: ComponentContext,
-            onGoBack: () -> Unit,
-            onNavigate: (Screen) -> Unit
-        ): StabilizerVideoToolComponent
-    }
+    @Composable
+    override fun Content() = StabilizerVideoToolContent(this)
 }

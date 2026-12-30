@@ -17,15 +17,17 @@
 
 package com.t8rin.imagetoolbox.feature.libraries_info.presentation.screenLogic
 
+import androidx.compose.runtime.Composable
 import com.arkivanov.decompose.ComponentContext
 import com.mikepenz.aboutlibraries.entity.Library
 import com.mikepenz.aboutlibraries.ui.compose.util.htmlReadyLicenseContent
 import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
 import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
+import com.t8rin.imagetoolbox.feature.libraries_info.presentation.LibrariesInfoContent
 import com.t8rin.imagetoolbox.feature.libraries_info.presentation.components.link
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 
 class LibrariesInfoComponent @AssistedInject constructor(
@@ -33,7 +35,9 @@ class LibrariesInfoComponent @AssistedInject constructor(
     @Assisted val onGoBack: () -> Unit,
     @Assisted private val onNavigate: (Screen) -> Unit,
     dispatchersHolder: DispatchersHolder
-) : BaseComponent(dispatchersHolder, componentContext) {
+) : BaseComponent(dispatchersHolder, componentContext), ScreenComponent {
+
+    override val screen get() = Screen.LibrariesInfo
 
     fun selectLibrary(library: Library) {
         onNavigate(
@@ -49,13 +53,7 @@ class LibrariesInfoComponent @AssistedInject constructor(
         )
     }
 
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            componentContext: ComponentContext,
-            onGoBack: () -> Unit,
-            onNavigate: (Screen) -> Unit
-        ): LibrariesInfoComponent
-    }
+    @Composable
+    override fun Content() = LibrariesInfoContent(this)
 
 }

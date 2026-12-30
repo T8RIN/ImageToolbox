@@ -19,6 +19,7 @@ package com.t8rin.imagetoolbox.feature.pdf_tools.presentation.extract_pages.scre
 
 import android.graphics.Bitmap
 import android.net.Uri
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -49,13 +50,13 @@ import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.ExtractPagesAction
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfExtractPagesParams
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfPageRenderMode
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.common.BasePdfToolComponent
+import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.extract_pages.ExtractPagesPdfToolContent
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.flow.distinctUntilChanged
 
 class ExtractPagesPdfToolComponent @AssistedInject internal constructor(
-    @Assisted val initialUri: Uri?,
+    @Assisted override val screen: Screen.PdfTools.ExtractPages,
     @Assisted componentContext: ComponentContext,
     @Assisted onGoBack: () -> Unit,
     @Assisted onNavigate: (Screen) -> Unit,
@@ -72,6 +73,8 @@ class ExtractPagesPdfToolComponent @AssistedInject internal constructor(
     componentContext = componentContext,
     pdfManager = pdfManager
 ) {
+    val initialUri get() = screen.uri
+
     override val _haveChanges: MutableState<Boolean> = mutableStateOf(initialUri != null)
     override val haveChanges: Boolean by _haveChanges
 
@@ -283,13 +286,8 @@ class ExtractPagesPdfToolComponent @AssistedInject internal constructor(
         return results
     }
 
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            initialUri: Uri?,
-            componentContext: ComponentContext,
-            onGoBack: () -> Unit,
-            onNavigate: (Screen) -> Unit,
-        ): ExtractPagesPdfToolComponent
-    }
+    override fun assistantScreen() = assistantScreen(listOfNotNull(uri))
+
+    @Composable
+    override fun Content() = ExtractPagesPdfToolContent(this)
 }

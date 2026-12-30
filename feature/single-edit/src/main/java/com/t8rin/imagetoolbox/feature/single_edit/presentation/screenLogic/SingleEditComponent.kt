@@ -19,6 +19,7 @@ package com.t8rin.imagetoolbox.feature.single_edit.presentation.screenLogic
 
 import android.graphics.Bitmap
 import android.net.Uri
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -72,6 +73,7 @@ import com.t8rin.imagetoolbox.core.ui.utils.ImageExportProfilesHolder
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.helper.ImageUtils.safeAspectRatio
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.coroutineScope
 import com.t8rin.imagetoolbox.core.ui.utils.state.savable
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
@@ -86,9 +88,9 @@ import com.t8rin.imagetoolbox.feature.draw.presentation.components.utils.DrawRen
 import com.t8rin.imagetoolbox.feature.draw.presentation.components.utils.applySpotHeal
 import com.t8rin.imagetoolbox.feature.draw.presentation.components.utils.detectFaceRegions
 import com.t8rin.imagetoolbox.feature.erase_background.domain.AutoBackgroundRemover
+import com.t8rin.imagetoolbox.feature.single_edit.presentation.SingleEditContent
 import com.t8rin.imagetoolbox.feature.single_edit.presentation.screenLogic.SingleEditComponent.HistorySnapshot
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
@@ -101,7 +103,7 @@ import kotlin.math.roundToInt
 
 class SingleEditComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted val initialUri: Uri?,
+    @Assisted override val screen: Screen.SingleEdit,
     @Assisted val onGoBack: () -> Unit,
     @Assisted val onNavigate: (Screen) -> Unit,
     private val fileController: FileController,
@@ -124,7 +126,9 @@ class SingleEditComponent @AssistedInject internal constructor(
 ), ImageExportProfilesHolder by ImageExportProfilesHolder(
     imageExportProfilesUseCase = imageExportProfilesUseCase,
     componentScope = componentContext.coroutineScope
-) {
+), ScreenComponent {
+
+    val initialUri get() = screen.uri
 
     init {
         debounce {
@@ -1171,13 +1175,19 @@ class SingleEditComponent @AssistedInject internal constructor(
         const val PREVIEW_MAX_BYTES = 3096L * 3096L * 3L
     }
 
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            componentContext: ComponentContext,
-            initialUri: Uri?,
-            onGoBack: () -> Unit,
-            onNavigate: (Screen) -> Unit,
-        ): SingleEditComponent
-    }
+    override fun assistantScreen() = Screen.Assistant(
+        source = Screen.SingleEdit(uri.takeUnless { it == Uri.EMPTY }),
+        parameters = mapOf(
+            "imageFormat" to imageInfo.imageFormat.title,
+            "quality" to imageInfo.quality.qualityValue.toString(),
+            "width" to imageInfo.width.toString(),
+            "height" to imageInfo.height.toString(),
+            "filterCount" to filterList.size.toString(),
+            "strokeCount" to drawPaths.size.toString()
+        ),
+        selectedUris = listOfNotNull(uri.takeUnless { it == Uri.EMPTY })
+    )
+
+    @Composable
+    override fun Content() = SingleEditContent(this)
 }

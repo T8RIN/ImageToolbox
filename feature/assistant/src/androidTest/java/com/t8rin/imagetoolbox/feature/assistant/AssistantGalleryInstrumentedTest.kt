@@ -541,7 +541,7 @@ class AssistantGalleryInstrumentedTest {
             val component = withContext(Dispatchers.Main) {
                 services.assistantFactory(
                     componentContext = DefaultComponentContext(lifecycle),
-                    route = Screen.Assistant(),
+                    screen = Screen.Assistant(),
                     onGoBack = {},
                     onNavigate = { destinations.trySend(it) }
                 )

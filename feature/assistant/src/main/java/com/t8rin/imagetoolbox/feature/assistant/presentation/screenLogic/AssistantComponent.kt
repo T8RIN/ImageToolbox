@@ -18,6 +18,7 @@
 package com.t8rin.imagetoolbox.feature.assistant.presentation.screenLogic
 
 import android.content.Intent
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.core.net.toUri
@@ -36,6 +37,7 @@ import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.helper.ContextUtils.takePersistablePermission
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
 import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantGalleryPhoto
 import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantKnowledge
 import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantMessage
@@ -46,10 +48,10 @@ import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantScreenContext
 import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantSetting
 import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantTool
 import com.t8rin.imagetoolbox.feature.assistant.domain.preloadInterpretation
+import com.t8rin.imagetoolbox.feature.assistant.presentation.AssistantContent
 import com.t8rin.logger.makeLog
 import com.t8rin.neural_tools.assistant.AssistantModels
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
@@ -61,7 +63,7 @@ import kotlinx.coroutines.isActive
 
 class AssistantComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted val route: Screen.Assistant,
+    @Assisted override val screen: Screen.Assistant,
     @Assisted val onGoBack: () -> Unit,
     @Assisted private val onNavigate: (Screen) -> Unit,
     private val knowledge: AssistantKnowledge,
@@ -69,7 +71,7 @@ class AssistantComponent @AssistedInject internal constructor(
     private val settings: SettingsManager,
     private val appScope: AppScope,
     dispatchers: DispatchersHolder
-) : BaseComponent(dispatchers, componentContext) {
+) : BaseComponent(dispatchers, componentContext), ScreenComponent {
 
     private val _messages = mutableStateOf(repository.messages.value)
     val messages by _messages
@@ -99,7 +101,7 @@ class AssistantComponent @AssistedInject internal constructor(
     val error by _error
 
     private val _selectedUris =
-        mutableStateOf(route.selectedUris.map { it.toString() }.distinct().take(maxSelectedImages))
+        mutableStateOf(screen.selectedUris.map { it.toString() }.distinct().take(maxSelectedImages))
     val selectedUris by _selectedUris
 
     private val _galleryPreviewUris = mutableStateOf<List<String>>(emptyList())
@@ -116,11 +118,11 @@ class AssistantComponent @AssistedInject internal constructor(
 
     val context: AssistantScreenContext
         get() = AssistantScreenContext(
-            toolId = route.source?.id?.takeIf { it >= 0 },
-            settingKey = route.settingKey ?: (route.source as? Screen.Settings)
+            toolId = screen.source?.id?.takeIf { it >= 0 },
+            settingKey = screen.settingKey ?: (screen.source as? Screen.Settings)
                 ?.targetSetting?.key(),
             selectedUris = selectedUris,
-            parameters = route.parameters
+            parameters = screen.parameters
         )
 
     private var preparation: Job? by smartJob()
@@ -321,17 +323,10 @@ class AssistantComponent @AssistedInject internal constructor(
         onNavigate(Screen.Help(categoryName = reference.categoryKey, tipId = reference.tipId))
     }
 
+    @Composable
+    override fun Content() = AssistantContent(this)
+
     companion object {
         const val MAX_QUERY_LENGTH = AssistantRepository.MAX_QUERY_LENGTH
-    }
-
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            componentContext: ComponentContext,
-            route: Screen.Assistant,
-            onGoBack: () -> Unit,
-            onNavigate: (Screen) -> Unit
-        ): AssistantComponent
     }
 }

@@ -89,7 +89,7 @@ import com.t8rin.imagetoolbox.feature.settings.domain.model.AppAppearance
 import com.t8rin.imagetoolbox.feature.settings.presentation.components.additional.AppIconPreview
 
 @Composable
-internal fun AppThemePreview(
+fun AppThemePreview(
     appearance: AppAppearance,
     modifier: Modifier = Modifier,
     selected: Boolean,

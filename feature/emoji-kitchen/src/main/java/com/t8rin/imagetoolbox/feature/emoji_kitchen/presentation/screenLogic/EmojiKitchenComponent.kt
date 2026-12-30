@@ -18,6 +18,7 @@
 package com.t8rin.imagetoolbox.feature.emoji_kitchen.presentation.screenLogic
 
 import android.net.Uri
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -36,6 +37,7 @@ import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.ui.utils.BaseHistoryComponent
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
 import com.t8rin.imagetoolbox.core.utils.getString
 import com.t8rin.imagetoolbox.core.utils.imageSize
 import com.t8rin.imagetoolbox.feature.emoji_kitchen.domain.EmojiKitchenCombination
@@ -45,8 +47,8 @@ import com.t8rin.imagetoolbox.feature.emoji_kitchen.domain.EmojiKitchenFavoriteC
 import com.t8rin.imagetoolbox.feature.emoji_kitchen.domain.EmojiKitchenRepository
 import com.t8rin.imagetoolbox.feature.emoji_kitchen.domain.EmojiKitchenState
 import com.t8rin.imagetoolbox.feature.emoji_kitchen.domain.EmojiKitchenVariant
+import com.t8rin.imagetoolbox.feature.emoji_kitchen.presentation.EmojiKitchenContent
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.currentCoroutineContext
@@ -65,7 +67,9 @@ class EmojiKitchenComponent @AssistedInject internal constructor(
 ) : BaseHistoryComponent<Pair<EmojiKitchenEmoji?, EmojiKitchenEmoji?>>(
     dispatchersHolder,
     componentContext
-) {
+), ScreenComponent {
+
+    override val screen get() = Screen.EmojiKitchen
 
     private val _collectionState = mutableStateOf(repository.state.value)
     val collectionState: EmojiKitchenState by _collectionState
@@ -498,12 +502,6 @@ class EmojiKitchenComponent @AssistedInject internal constructor(
         _isSaving.value = false
     }
 
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            componentContext: ComponentContext,
-            onGoBack: () -> Unit,
-            onNavigate: (Screen) -> Unit
-        ): EmojiKitchenComponent
-    }
+    @Composable
+    override fun Content() = EmojiKitchenContent(this)
 }

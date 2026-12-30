@@ -19,7 +19,7 @@ package com.t8rin.imagetoolbox.feature.settings.domain.model
 
 import com.t8rin.imagetoolbox.core.domain.THEME_FILE_EXT
 
-internal data class AppTheme(
+data class AppTheme(
     val id: String,
     val name: String,
     val appearance: AppAppearance
@@ -28,7 +28,7 @@ internal data class AppTheme(
         get() = "${name.replace(Regex("""[^\p{L}\p{N} _.-]"""), "_").take(100)}.$THEME_FILE_EXT"
 }
 
-internal data class AppThemeList(
+data class AppThemeList(
     val themes: List<AppTheme> = emptyList(),
     val selectedId: String? = null
 )

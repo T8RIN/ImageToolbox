@@ -21,6 +21,7 @@ package com.t8rin.imagetoolbox.feature.svg_tools.presentation.images_to_svg.scre
 
 import android.net.Uri
 import android.os.SystemClock
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -45,20 +46,23 @@ import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.ui.utils.BaseHistoryComponent
 import com.t8rin.imagetoolbox.core.ui.utils.DownloadableModelHolder
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantScreen
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.core.utils.getString
 import com.t8rin.imagetoolbox.feature.svg_tools.domain.SvgManager
 import com.t8rin.imagetoolbox.feature.svg_tools.domain.SvgParams
+import com.t8rin.imagetoolbox.feature.svg_tools.presentation.images_to_svg.SvgMakerContent
 import com.t8rin.imagetoolbox.feature.svg_tools.presentation.images_to_svg.screenLogic.SvgMakerComponent.HistorySnapshot
 import com.t8rin.neural_tools.svg.UnlimitedSvg
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.Job
 
 class SvgMakerComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted val initialUris: List<Uri>?,
+    @Assisted override val screen: Screen.SvgTools.ImagesToSvg,
     @Assisted val onGoBack: () -> Unit,
     private val svgManager: SvgManager,
     private val shareProvider: ShareProvider,
@@ -68,7 +72,9 @@ class SvgMakerComponent @AssistedInject internal constructor(
 ) : BaseHistoryComponent<HistorySnapshot>(
     dispatchersHolder = dispatchersHolder,
     componentContext = componentContext
-) {
+), ScreenComponent {
+
+    val initialUris get() = screen.uris
 
     init {
         debounce {
@@ -283,13 +289,12 @@ class SvgMakerComponent @AssistedInject internal constructor(
         val params: SvgParams = SvgParams.Default
     )
 
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            componentContext: ComponentContext,
-            initialUris: List<Uri>?,
-            onGoBack: () -> Unit,
-        ): SvgMakerComponent
-    }
+    override fun assistantScreen() = screen.assistantScreen(
+        uris,
+        "isSaving" to isSaving
+    )
+
+    @Composable
+    override fun Content() = SvgMakerContent(this)
 
 }

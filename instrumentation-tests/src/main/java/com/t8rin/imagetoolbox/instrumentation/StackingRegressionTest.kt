@@ -30,6 +30,7 @@ import com.t8rin.imagetoolbox.core.domain.image.model.ImageInfo
 import com.t8rin.imagetoolbox.core.domain.image.model.Quality
 import com.t8rin.imagetoolbox.core.domain.model.IntegerSize
 import com.t8rin.imagetoolbox.core.settings.domain.model.SettingsState
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.feature.image_stacking.data.AndroidImageStacker
 import com.t8rin.imagetoolbox.feature.image_stacking.domain.ImageStacker
 import com.t8rin.imagetoolbox.feature.image_stacking.domain.StackingParams
@@ -193,7 +194,7 @@ class StackingRegressionTest {
     private suspend fun component() = withContext(Dispatchers.Main) {
         ImageStackingComponent(
             componentContext = DefaultComponentContext(lifecycle),
-            initialUris = null, onGoBack = {}, onNavigate = {},
+            screen = Screen.ImageStacking(), onGoBack = {}, onNavigate = {},
             shareProvider = testProxy { _, _ -> error("Unexpected share") },
             fileController = testProxy { _, _ -> error("Unexpected save") },
             imageCompressor = testProxy { _, _ -> error("Unexpected export") },

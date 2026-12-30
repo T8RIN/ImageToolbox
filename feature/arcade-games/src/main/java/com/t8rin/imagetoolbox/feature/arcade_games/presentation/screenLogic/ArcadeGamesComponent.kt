@@ -17,6 +17,7 @@
 
 package com.t8rin.imagetoolbox.feature.arcade_games.presentation.screenLogic
 
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import com.arkivanov.decompose.ComponentContext
@@ -26,21 +27,22 @@ import com.t8rin.imagetoolbox.core.games.presentation.components.utils.ArcadeGam
 import com.t8rin.imagetoolbox.core.settings.domain.SettingsManager
 import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
+import com.t8rin.imagetoolbox.feature.arcade_games.presentation.ArcadeGamesContent
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 
 class ArcadeGamesComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted config: Screen.ArcadeGames,
+    @Assisted override val screen: Screen.ArcadeGames,
     @Assisted val onGoBack: () -> Unit,
     @Assisted private val onNavigate: (Screen) -> Unit,
     private val settingsManager: SettingsManager,
     dispatchersHolder: DispatchersHolder
-) : BaseComponent(dispatchersHolder, componentContext) {
+) : BaseComponent(dispatchersHolder, componentContext), ScreenComponent {
 
-    private val initialGame = config.game?.let(ArcadeGameRegistry::find)
+    private val initialGame = screen.game?.let(ArcadeGameRegistry::find)
     private val _selectedGame = mutableStateOf(initialGame)
     val selectedGame by _selectedGame
 
@@ -101,13 +103,6 @@ class ArcadeGamesComponent @AssistedInject internal constructor(
         }
     }
 
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            componentContext: ComponentContext,
-            config: Screen.ArcadeGames,
-            onGoBack: () -> Unit,
-            onNavigate: (Screen) -> Unit,
-        ): ArcadeGamesComponent
-    }
+    @Composable
+    override fun Content() = ArcadeGamesContent(this)
 }

@@ -18,6 +18,7 @@
 package com.t8rin.imagetoolbox.feature.archive_tools.presentation.screenLogic
 
 import android.net.Uri
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -41,14 +42,17 @@ import com.t8rin.imagetoolbox.core.domain.utils.timestamp
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantScreen
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.core.utils.filename
 import com.t8rin.imagetoolbox.feature.archive_tools.domain.ArchiveManager
 import com.t8rin.imagetoolbox.feature.archive_tools.domain.model.ArchiveExtractionOptions
 import com.t8rin.imagetoolbox.feature.archive_tools.domain.model.ArchiveMode
 import com.t8rin.imagetoolbox.feature.archive_tools.domain.model.hasSupportedArchiveExtension
+import com.t8rin.imagetoolbox.feature.archive_tools.presentation.ArchiveToolsContent
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.Job
 
@@ -61,17 +65,17 @@ internal enum class ArchivePassphraseStatus {
 
 class ArchiveToolsComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted val initialUris: List<Uri>?,
+    @Assisted override val screen: Screen.ArchiveTools,
     @Assisted val onGoBack: () -> Unit,
     private val archiveManager: ArchiveManager,
     private val shareProvider: ShareProvider,
     private val fileController: FileController,
     dispatchersHolder: DispatchersHolder
-) : BaseComponent(dispatchersHolder, componentContext) {
+) : BaseComponent(dispatchersHolder, componentContext), ScreenComponent {
 
     init {
         debounce {
-            initialUris?.let { uris ->
+            screen.uris?.let { uris ->
                 if (
                     uris.isNotEmpty() &&
                     uris.all { it.filename()?.hasSupportedArchiveExtension() == true }
@@ -651,12 +655,12 @@ class ArchiveToolsComponent @AssistedInject internal constructor(
         setUris(uris + list)
     }
 
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            componentContext: ComponentContext,
-            initialUris: List<Uri>?,
-            onGoBack: () -> Unit,
-        ): ArchiveToolsComponent
-    }
+    override fun assistantScreen() = screen.assistantScreen(
+        uris,
+        "mode" to mode,
+        "passwordProtection" to protectWithPassword
+    )
+
+    @Composable
+    override fun Content() = ArchiveToolsContent(this)
 }

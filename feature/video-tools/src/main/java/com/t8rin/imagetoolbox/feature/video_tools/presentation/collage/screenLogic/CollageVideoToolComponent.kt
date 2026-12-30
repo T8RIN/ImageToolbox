@@ -18,16 +18,17 @@
 package com.t8rin.imagetoolbox.feature.video_tools.presentation.collage.screenLogic
 
 import android.graphics.Bitmap
+import androidx.compose.runtime.Composable
 import com.arkivanov.decompose.ComponentContext
 import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
 import com.t8rin.imagetoolbox.core.domain.image.ImageShareProvider
 import com.t8rin.imagetoolbox.core.domain.saving.FileController
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.collage.CollageVideoToolContent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.VideoSequenceComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.VideoToolManager
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 
 class CollageVideoToolComponent @AssistedInject internal constructor(
@@ -55,13 +56,6 @@ class CollageVideoToolComponent @AssistedInject internal constructor(
 
     override val isMuted: Boolean get() = params.mute
 
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            screen: Screen.VideoTools.Collage,
-            componentContext: ComponentContext,
-            onGoBack: () -> Unit,
-            onNavigate: (Screen) -> Unit
-        ): CollageVideoToolComponent
-    }
+    @Composable
+    override fun Content() = CollageVideoToolContent(this)
 }

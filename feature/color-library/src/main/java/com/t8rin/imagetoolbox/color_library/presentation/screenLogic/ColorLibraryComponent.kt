@@ -17,6 +17,7 @@
 
 package com.t8rin.imagetoolbox.color_library.presentation.screenLogic
 
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -24,13 +25,15 @@ import androidx.compose.runtime.snapshotFlow
 import com.arkivanov.decompose.ComponentContext
 import com.t8rin.colors.parser.ColorNameParser
 import com.t8rin.colors.parser.ColorWithName
+import com.t8rin.imagetoolbox.color_library.presentation.ColorLibraryContent
 import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
 import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
 import com.t8rin.imagetoolbox.core.ui.utils.helper.toHex
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
 import com.t8rin.imagetoolbox.core.ui.widget.color_picker.ColorLibrary
 import com.t8rin.imagetoolbox.core.ui.widget.color_picker.favoriteKey
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
@@ -42,7 +45,9 @@ class ColorLibraryComponent @AssistedInject internal constructor(
     @Assisted val onGoBack: () -> Unit,
     private val library: ColorLibrary,
     dispatchersHolder: DispatchersHolder
-) : BaseComponent(dispatchersHolder, componentContext) {
+) : BaseComponent(dispatchersHolder, componentContext), ScreenComponent {
+
+    override val screen get() = Screen.ColorLibrary
 
     private var baseColors: List<ColorWithName> = emptyList()
 
@@ -116,12 +121,7 @@ class ColorLibraryComponent @AssistedInject internal constructor(
         library.toggleFavorite(color)
     }
 
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            componentContext: ComponentContext,
-            onGoBack: () -> Unit,
-        ): ColorLibraryComponent
-    }
+    @Composable
+    override fun Content() = ColorLibraryContent(this)
 
 }

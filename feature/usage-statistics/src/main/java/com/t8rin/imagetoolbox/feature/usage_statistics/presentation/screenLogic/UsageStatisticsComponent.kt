@@ -17,6 +17,7 @@
 
 package com.t8rin.imagetoolbox.feature.usage_statistics.presentation.screenLogic
 
+import androidx.compose.runtime.Composable
 import com.arkivanov.decompose.ComponentContext
 import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
 import com.t8rin.imagetoolbox.core.domain.history.AppHistoryRepository
@@ -25,10 +26,11 @@ import com.t8rin.imagetoolbox.core.games.domain.ArcadeStatisticsRepository
 import com.t8rin.imagetoolbox.core.settings.domain.SettingsProvider
 import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
+import com.t8rin.imagetoolbox.feature.usage_statistics.presentation.UsageStatisticsContent
 import com.t8rin.imagetoolbox.feature.usage_statistics.presentation.components.UiToolUsageStatistic
 import com.t8rin.imagetoolbox.feature.usage_statistics.presentation.components.UsageStatisticsState
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -43,7 +45,9 @@ class UsageStatisticsComponent @AssistedInject constructor(
     arcadeStatisticsRepository: ArcadeStatisticsRepository,
     settingsProvider: SettingsProvider,
     dispatchersHolder: DispatchersHolder
-) : BaseComponent(dispatchersHolder, componentContext) {
+) : BaseComponent(dispatchersHolder, componentContext), ScreenComponent {
+
+    override val screen get() = Screen.UsageStatistics
 
     val state: StateFlow<UsageStatisticsState> = combine(
         settingsProvider.settingsState,
@@ -93,12 +97,6 @@ class UsageStatisticsComponent @AssistedInject constructor(
         }
     }
 
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            componentContext: ComponentContext,
-            onGoBack: () -> Unit,
-            onNavigate: (Screen) -> Unit,
-        ): UsageStatisticsComponent
-    }
+    @Composable
+    override fun Content() = UsageStatisticsContent(this)
 }

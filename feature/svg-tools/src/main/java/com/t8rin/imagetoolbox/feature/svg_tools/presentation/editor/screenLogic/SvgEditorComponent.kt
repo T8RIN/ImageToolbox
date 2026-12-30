@@ -19,6 +19,7 @@ package com.t8rin.imagetoolbox.feature.svg_tools.presentation.editor.screenLogic
 
 import android.graphics.Bitmap
 import android.net.Uri
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -36,13 +37,14 @@ import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.ui.utils.BaseHistoryComponent
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.core.utils.filename
 import com.t8rin.imagetoolbox.core.utils.getString
 import com.t8rin.imagetoolbox.feature.svg_tools.presentation.common.decodeSvgSource
 import com.t8rin.imagetoolbox.feature.svg_tools.presentation.common.encodeSvgSource
+import com.t8rin.imagetoolbox.feature.svg_tools.presentation.editor.SvgEditorContent
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -50,14 +52,14 @@ import kotlinx.coroutines.withContext
 
 class SvgEditorComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted initialUri: Uri?,
+    @Assisted override val screen: Screen.SvgTools.Editor,
     @Assisted val onGoBack: () -> Unit,
     @Assisted val onNavigate: (Screen) -> Unit,
     private val fileController: FileController,
     private val imageGetter: ImageGetter<Bitmap>,
     private val shareProvider: ShareProvider,
     dispatchersHolder: DispatchersHolder
-) : BaseHistoryComponent<String>(dispatchersHolder, componentContext) {
+) : BaseHistoryComponent<String>(dispatchersHolder, componentContext), ScreenComponent {
 
     private val _source = mutableStateOf("")
     val source by _source
@@ -89,7 +91,7 @@ class SvgEditorComponent @AssistedInject internal constructor(
         get() = source.isNotBlank() && !isImageLoading && !isSaving
 
     init {
-        initialUri?.let(::openSvg)
+        screen.uri?.let(::openSvg)
     }
 
     override fun currentHistorySnapshot(): String = source
@@ -211,15 +213,8 @@ class SvgEditorComponent @AssistedInject internal constructor(
         }
     }
 
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            componentContext: ComponentContext,
-            initialUri: Uri?,
-            onGoBack: () -> Unit,
-            onNavigate: (Screen) -> Unit
-        ): SvgEditorComponent
-    }
+    @Composable
+    override fun Content() = SvgEditorContent(this)
 
     private companion object {
         val DefaultSource = """

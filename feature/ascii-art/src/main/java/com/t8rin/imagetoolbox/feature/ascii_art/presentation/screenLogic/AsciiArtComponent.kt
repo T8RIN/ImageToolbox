@@ -19,6 +19,7 @@ package com.t8rin.imagetoolbox.feature.ascii_art.presentation.screenLogic
 
 import android.graphics.Bitmap
 import android.net.Uri
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -34,18 +35,21 @@ import com.t8rin.imagetoolbox.core.settings.domain.SettingsProvider
 import com.t8rin.imagetoolbox.core.settings.presentation.model.asFontType
 import com.t8rin.imagetoolbox.core.ui.utils.BaseHistoryComponent
 import com.t8rin.imagetoolbox.core.ui.utils.helper.toCoil
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantScreen
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.feature.ascii_art.domain.AsciiConverter
+import com.t8rin.imagetoolbox.feature.ascii_art.presentation.AsciiArtContent
 import com.t8rin.imagetoolbox.feature.ascii_art.presentation.screenLogic.AsciiArtComponent.HistorySnapshot
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 
 class AsciiArtComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted val initialUri: Uri?,
+    @Assisted override val screen: Screen.AsciiArt,
     @Assisted val onGoBack: () -> Unit,
     private val imageGetter: ImageGetter<Bitmap>,
     private val asciiConverter: AsciiConverter<Bitmap>,
@@ -55,7 +59,9 @@ class AsciiArtComponent @AssistedInject internal constructor(
 ) : BaseHistoryComponent<HistorySnapshot>(
     dispatchersHolder = dispatchersHolder,
     componentContext = componentContext
-) {
+), ScreenComponent {
+
+    val initialUri get() = screen.uri
 
     private val _uri: MutableState<Uri> = mutableStateOf(Uri.EMPTY)
     val uri: Uri by _uri
@@ -160,12 +166,12 @@ class AsciiArtComponent @AssistedInject internal constructor(
         val isInvertImage: Boolean = false
     )
 
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            componentContext: ComponentContext,
-            initialUri: Uri?,
-            onGoBack: () -> Unit,
-        ): AsciiArtComponent
-    }
+    override fun assistantScreen() = screen.assistantScreen(
+        listOf(uri),
+        "fontSize" to fontSize,
+        "invertImage" to isInvertImage
+    )
+
+    @Composable
+    override fun Content() = AsciiArtContent(this)
 }

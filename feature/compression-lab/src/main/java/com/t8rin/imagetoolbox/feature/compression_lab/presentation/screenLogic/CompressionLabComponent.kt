@@ -19,6 +19,7 @@ package com.t8rin.imagetoolbox.feature.compression_lab.presentation.screenLogic
 
 import android.graphics.Bitmap
 import android.net.Uri
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -44,12 +45,14 @@ import com.t8rin.imagetoolbox.core.ui.utils.BaseHistoryComponent
 import com.t8rin.imagetoolbox.core.ui.utils.DownloadableModelHolder
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantScreen
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
+import com.t8rin.imagetoolbox.feature.compression_lab.presentation.CompressionLabContent
 import com.t8rin.neural_tools.compare.Lpips
 import com.t8rin.opencv_tools.image_comparison.ImageDiffTool
 import com.t8rin.opencv_tools.image_comparison.model.ComparisonType
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.Job
 import kotlin.math.roundToInt
@@ -57,7 +60,7 @@ import kotlin.time.TimeSource
 
 class CompressionLabComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted val initialUri: Uri?,
+    @Assisted override val screen: Screen.CompressionLab,
     @Assisted val onGoBack: () -> Unit,
     @Assisted val onNavigate: (Screen) -> Unit,
     private val imageGetter: ImageGetter<Bitmap>,
@@ -69,7 +72,9 @@ class CompressionLabComponent @AssistedInject internal constructor(
 ) : BaseHistoryComponent<CompressionLabComponent.HistorySnapshot>(
     dispatchersHolder = dispatchersHolder,
     componentContext = componentContext
-) {
+), ScreenComponent {
+
+    val initialUri get() = screen.uri
 
     private val _uris: MutableState<List<Uri>> = mutableStateOf(emptyList())
     val uris: List<Uri> by _uris
@@ -711,15 +716,17 @@ class CompressionLabComponent @AssistedInject internal constructor(
         registerChangesCleared()
     }
 
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            componentContext: ComponentContext,
-            initialUri: Uri?,
-            onGoBack: () -> Unit,
-            onNavigate: (Screen) -> Unit
-        ): CompressionLabComponent
-    }
+    override fun assistantScreen() = screen.assistantScreen(
+        uris,
+        "mode" to searchMode,
+        "quality" to manualQuality,
+        "targetQuality" to targetQuality,
+        "targetSizeKb" to targetSizeKb,
+        "formats" to selectedFormats.joinToString { it.title }
+    )
+
+    @Composable
+    override fun Content() = CompressionLabContent(this)
 
     companion object {
         private const val MetricMaxSize = 1024

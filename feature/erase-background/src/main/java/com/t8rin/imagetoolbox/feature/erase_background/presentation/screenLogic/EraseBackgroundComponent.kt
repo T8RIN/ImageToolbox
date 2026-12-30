@@ -19,6 +19,7 @@ package com.t8rin.imagetoolbox.feature.erase_background.presentation.screenLogic
 
 import android.graphics.Bitmap
 import android.net.Uri
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -40,6 +41,7 @@ import com.t8rin.imagetoolbox.core.domain.utils.update
 import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
 import com.t8rin.imagetoolbox.core.ui.utils.state.savable
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.HelperGridParams
@@ -49,10 +51,10 @@ import com.t8rin.imagetoolbox.feature.draw.domain.ImageDrawApplier
 import com.t8rin.imagetoolbox.feature.draw.presentation.components.UiPathPaint
 import com.t8rin.imagetoolbox.feature.erase_background.domain.AutoBackgroundRemover
 import com.t8rin.imagetoolbox.feature.erase_background.domain.model.BgModelType
+import com.t8rin.imagetoolbox.feature.erase_background.presentation.EraseBackgroundContent
 import com.t8rin.imagetoolbox.feature.erase_background.presentation.components.AutoEraseBackgroundCardState
 import com.t8rin.imagetoolbox.feature.erase_background.presentation.components.MobileSAMSelectionState
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
@@ -63,7 +65,7 @@ import kotlin.math.roundToInt
 
 class EraseBackgroundComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted val initialUri: Uri?,
+    @Assisted override val screen: Screen.EraseBackground,
     @Assisted val onGoBack: () -> Unit,
     @Assisted val onNavigate: (Screen) -> Unit,
     private val imageScaler: ImageScaler<Bitmap>,
@@ -74,7 +76,9 @@ class EraseBackgroundComponent @AssistedInject internal constructor(
     private val autoBackgroundRemover: AutoBackgroundRemover<Bitmap>,
     private val shareProvider: ImageShareProvider<Bitmap>,
     dispatchersHolder: DispatchersHolder,
-) : BaseComponent(dispatchersHolder, componentContext) {
+) : BaseComponent(dispatchersHolder, componentContext), ScreenComponent {
+
+    val initialUri get() = screen.uri
 
     init {
         debounce {
@@ -454,14 +458,19 @@ class EraseBackgroundComponent @AssistedInject internal constructor(
         _transparencyCheckerMode.update { mode }
     }
 
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            componentContext: ComponentContext,
-            initialUri: Uri?,
-            onGoBack: () -> Unit,
-            onNavigate: (Screen) -> Unit,
-        ): EraseBackgroundComponent
-    }
+    override fun assistantScreen() = Screen.Assistant(
+        source = Screen.EraseBackground(uri.takeUnless { it == Uri.EMPTY }),
+        parameters = mapOf(
+            "imageFormat" to imageFormat.title,
+            "restoreMode" to isRecoveryOn.toString(),
+            "trimImage" to trimImage.toString(),
+            "isRemovingBackground" to isErasingBG.toString(),
+            "keepExif" to saveExif.toString()
+        ),
+        selectedUris = listOfNotNull(uri.takeUnless { it == Uri.EMPTY })
+    )
+
+    @Composable
+    override fun Content() = EraseBackgroundContent(this)
 
 }

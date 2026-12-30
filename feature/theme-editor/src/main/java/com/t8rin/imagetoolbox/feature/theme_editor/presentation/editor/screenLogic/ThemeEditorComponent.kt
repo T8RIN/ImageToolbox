@@ -15,7 +15,7 @@
  * along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
  */
 
-package com.t8rin.imagetoolbox.feature.settings.presentation.screenLogic
+package com.t8rin.imagetoolbox.feature.theme_editor.presentation.editor.screenLogic
 
 import android.net.Uri
 import androidx.compose.runtime.derivedStateOf

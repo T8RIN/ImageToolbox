@@ -45,6 +45,7 @@ import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
 import com.t8rin.imagetoolbox.core.utils.filename
 import com.t8rin.imagetoolbox.core.utils.getString
 import com.t8rin.imagetoolbox.feature.video_tools.domain.VideoManager
@@ -69,7 +70,7 @@ import kotlin.coroutines.EmptyCoroutineContext
 internal typealias VideoToolManager = VideoManager<Bitmap, Composition, File>
 
 abstract class BaseVideoToolComponent<P : VideoParams> internal constructor(
-    val screen: Screen,
+    override val screen: Screen,
     initialUris: List<Uri>?,
     private val initialParams: P,
     val multiple: Boolean = true,
@@ -82,7 +83,7 @@ abstract class BaseVideoToolComponent<P : VideoParams> internal constructor(
     protected val shareProvider: ImageShareProvider<Bitmap>,
     protected val fileController: FileController,
     dispatchersHolder: DispatchersHolder
-) : BaseComponent(dispatchersHolder, componentContext) {
+) : BaseComponent(dispatchersHolder, componentContext), ScreenComponent {
 
     open val initiallyPicked = !initialUris.isNullOrEmpty()
     private val _uris = mutableStateOf<List<Uri>>(emptyList())

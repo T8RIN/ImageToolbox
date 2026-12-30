@@ -19,6 +19,7 @@ package com.t8rin.imagetoolbox.feature.video_tools.presentation.from_animation.s
 
 import android.graphics.Bitmap
 import android.net.Uri
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import com.arkivanov.decompose.ComponentContext
@@ -31,8 +32,8 @@ import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.BaseVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.VideoToolManager
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.audio.loadAudio
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.from_animation.FromAnimationVideoToolContent
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import kotlin.math.roundToLong
 
@@ -91,15 +92,8 @@ class FromAnimationVideoToolComponent @AssistedInject internal constructor(
         updateParams(params.copy(soundtrack = null))
     }
 
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            screen: Screen.VideoTools.FromAnimation,
-            componentContext: ComponentContext,
-            onGoBack: () -> Unit,
-            onNavigate: (Screen) -> Unit
-        ): FromAnimationVideoToolComponent
-    }
+    @Composable
+    override fun Content() = FromAnimationVideoToolContent(this)
 }
 
 internal fun VideoParams.FromAnimation.durationMs(info: VideoInfo): Long {

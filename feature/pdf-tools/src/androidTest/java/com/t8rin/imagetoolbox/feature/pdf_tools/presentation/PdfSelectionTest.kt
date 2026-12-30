@@ -42,6 +42,7 @@ import com.t8rin.imagetoolbox.core.domain.saving.io.Writeable
 import com.t8rin.imagetoolbox.core.domain.saving.model.ImageSaveTarget
 import com.t8rin.imagetoolbox.core.domain.saving.model.SaveResult
 import com.t8rin.imagetoolbox.core.domain.saving.model.SaveTarget
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.utils.initAppContext
 import com.t8rin.imagetoolbox.feature.draw.domain.DrawPathMode
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.PdfManager
@@ -150,7 +151,7 @@ class PdfSelectionTest {
             val skip = "file:///skip".toUri()
             val last = "file:///last".toUri()
             val component = CompressPdfToolComponent(
-                initialUris = listOf(first, plain, skip, last),
+                screen = Screen.PdfTools.Compress(listOf(first, plain, skip, last)),
                 componentContext = DefaultComponentContext(lifecycle),
                 onGoBack = {},
                 onNavigate = {},
@@ -203,7 +204,7 @@ class PdfSelectionTest {
         val first = "file:///first".toUri()
         val second = "file:///second".toUri()
         val component = ComparePdfToolComponent(
-            initialUris = listOf(first),
+            screen = Screen.PdfTools.ComparePdf(listOf(first)),
             componentContext = DefaultComponentContext(lifecycle),
             onGoBack = {},
             onNavigate = {},
@@ -251,7 +252,7 @@ class PdfSelectionTest {
     fun mergeChecksEachFileOnceAndKeepsDuplicatesInOrder() = runBlocking(Dispatchers.Main) {
         val locked = "file:///locked".toUri()
         val component = MergePdfToolComponent(
-            initialUris = null,
+            screen = Screen.PdfTools.Merge(),
             componentContext = DefaultComponentContext(lifecycle),
             onGoBack = {},
             onNavigate = {},
@@ -266,6 +267,12 @@ class PdfSelectionTest {
             val incomplete = component.prepareOutput()
             component.setPassword("locked")
             await { component.canProcess }
+
+            val assistant = component.assistantScreen()
+            assertEquals(Screen.PdfTools.Merge(), assistant.source)
+            assertEquals(listOf(plain, locked), assistant.selectedUris)
+            assertEquals("PdfTools_Merge", assistant.parameters["toolKey"])
+            assertEquals("true", assistant.parameters["haveChanges"])
 
             val output = withTimeout(5_000) { component.prepareOutput().await() }
             assertEquals(listOf("file:///merged.pdf".toUri()), output)
@@ -287,7 +294,7 @@ class PdfSelectionTest {
         val finish = CompletableDeferred<Unit>()
         lateinit var component: MergePdfToolComponent
         component = MergePdfToolComponent(
-            initialUris = listOf(locked),
+            screen = Screen.PdfTools.Merge(listOf(locked)),
             componentContext = DefaultComponentContext(lifecycle),
             onGoBack = {},
             onNavigate = {},
@@ -342,7 +349,7 @@ class PdfSelectionTest {
         val slow = "file:///slow.pdf".toUri()
         val pending = CompletableDeferred<Job>()
         val component = PreviewPdfToolComponent(
-            initialUri = marked,
+            screen = Screen.PdfTools.Preview(marked),
             componentContext = DefaultComponentContext(lifecycle),
             onGoBack = {},
             onNavigate = {},
@@ -380,6 +387,7 @@ class PdfSelectionTest {
             assertNull(component.previewUri)
             component.setUri(plain)
             await { component.previewUri == plain }
+            assertEquals(listOf(plain), component.assistantScreen().selectedUris)
             assertEquals(listOf(preview.toString()), cleared)
             component.setUri(marked)
             await { component.previewUri == preview }
@@ -884,7 +892,7 @@ class PdfSelectionTest {
     fun printingABatchKeepsOnlyTheMergedPdfUntilTheDialogCloses() = runBlocking(Dispatchers.Main) {
         val inputs = listOf(plain, "file:///second.pdf".toUri())
         val component = PrintPdfToolComponent(
-            initialUris = inputs,
+            screen = Screen.PdfTools.Print(inputs),
             componentContext = DefaultComponentContext(lifecycle),
             onGoBack = {},
             onNavigate = {},
@@ -938,7 +946,7 @@ class PdfSelectionTest {
         val saved = mutableListOf<Pair<SaveTarget, Boolean>>()
         val shared = mutableListOf<ImageInfo>()
         val component = ExtractPagesPdfToolComponent(
-            initialUri = plain,
+            screen = Screen.PdfTools.ExtractPages(plain),
             componentContext = DefaultComponentContext(lifecycle),
             onGoBack = {},
             onNavigate = {},
@@ -1038,7 +1046,7 @@ class PdfSelectionTest {
             val extracted = mutableListOf<String>()
             val transfers = mutableListOf<Pair<String, String>>()
             val component = ExtractImagesPdfToolComponent(
-                initialUris = null,
+                screen = Screen.PdfTools.ExtractImages(),
                 componentContext = DefaultComponentContext(lifecycle),
                 onGoBack = {},
                 onNavigate = {},
@@ -1111,7 +1119,7 @@ class PdfSelectionTest {
         val failures = mutableListOf<Throwable>()
         var success = false
         val component = ExtractImagesPdfToolComponent(
-            initialUris = listOf("file:///empty.pdf".toUri(), plain),
+            screen = Screen.PdfTools.ExtractImages(listOf("file:///empty.pdf".toUri(), plain)),
             componentContext = DefaultComponentContext(lifecycle),
             onGoBack = {},
             onNavigate = {},
@@ -1151,12 +1159,14 @@ class PdfSelectionTest {
     fun sharingExtractedTextOnlyNumbersRepeatedNamesInEachBatch() = runBlocking(Dispatchers.Main) {
         InstrumentationRegistry.getInstrumentation().targetContext.initAppContext()
         val component = OCRPdfToolComponent(
-            initialUris = listOf(
-                "file:///first/temp.scan.pdf",
-                "file:///notes.pdf",
-                "file:///second/temp.scan.pdf",
-                "file:///Notes.pdf"
-            ).map(String::toUri),
+            screen = Screen.PdfTools.OCR(
+                listOf(
+                    "file:///first/temp.scan.pdf",
+                    "file:///notes.pdf",
+                    "file:///second/temp.scan.pdf",
+                    "file:///Notes.pdf"
+                ).map(String::toUri)
+            ),
             componentContext = DefaultComponentContext(lifecycle),
             onGoBack = {},
             onNavigate = {},
@@ -1209,7 +1219,7 @@ class PdfSelectionTest {
         onGoBack: () -> Unit = {},
         beforeRender: suspend (String, Int) -> Unit = { _, _ -> }
     ) = MarkupPdfToolComponent(
-        initialUri = plain,
+        screen = Screen.PdfTools.Markup(plain),
         componentContext = DefaultComponentContext(lifecycle),
         onGoBack = onGoBack,
         onNavigate = {},

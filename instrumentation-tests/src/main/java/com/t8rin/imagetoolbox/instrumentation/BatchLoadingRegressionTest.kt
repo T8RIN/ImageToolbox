@@ -23,6 +23,7 @@ import com.arkivanov.essenty.lifecycle.LifecycleRegistry
 import com.arkivanov.essenty.lifecycle.destroy
 import com.t8rin.imagetoolbox.core.settings.domain.SettingsProvider
 import com.t8rin.imagetoolbox.core.settings.domain.model.SettingsState
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.feature.audio_cover_extractor.domain.AudioCoverRetriever
 import com.t8rin.imagetoolbox.feature.audio_cover_extractor.domain.model.AudioCoverResult
 import com.t8rin.imagetoolbox.feature.audio_cover_extractor.ui.screenLogic.AudioCoverExtractorComponent
@@ -235,7 +236,7 @@ class BatchLoadingRegressionTest {
     private suspend fun renameComponent() = withContext(Dispatchers.Main) {
         BatchRenameComponent(
             DefaultComponentContext(lifecycle),
-            null,
+            Screen.BatchRename(),
             {},
             manager,
             settings,
@@ -246,7 +247,7 @@ class BatchLoadingRegressionTest {
     private suspend fun audioComponent(retriever: AudioCoverRetriever) =
         withContext(Dispatchers.Main) {
             AudioCoverExtractorComponent(
-                DefaultComponentContext(lifecycle), null, {}, {},
+                DefaultComponentContext(lifecycle), Screen.AudioCoverExtractor(), {}, {},
                 testProxy { _, _ -> error("Unexpected file access") },
                 testProxy { _, _ -> error("Unexpected compression") },
                 testProxy { _, _ -> error("Unexpected decode") },

@@ -34,6 +34,8 @@ import com.t8rin.imagetoolbox.core.domain.utils.smartJob
 import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantScreen
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.PdfManager
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfCheckResult
@@ -47,7 +49,7 @@ abstract class BasePdfToolComponent(
     componentContext: ComponentContext,
     private val pdfManager: PdfManager,
     private val usesMasterPassword: Boolean = true
-) : BaseComponent(dispatchersHolder, componentContext) {
+) : BaseComponent(dispatchersHolder, componentContext), ScreenComponent {
 
     private val _isSaving: MutableState<Boolean> = mutableStateOf(false)
     val isSaving by _isSaving
@@ -125,6 +127,11 @@ abstract class BasePdfToolComponent(
     }
 
     protected open fun getKey(): Pair<String, Uri?>? = null
+
+    protected fun assistantScreen(uris: List<Uri>?) = screen.assistantScreen(
+        uris,
+        "haveChanges" to haveChanges
+    )
 
     abstract fun saveTo(uri: Uri)
 

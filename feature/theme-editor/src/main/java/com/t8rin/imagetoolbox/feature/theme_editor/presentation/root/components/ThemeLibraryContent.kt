@@ -15,7 +15,7 @@
  * along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
  */
 
-package com.t8rin.imagetoolbox.feature.settings.presentation.components
+package com.t8rin.imagetoolbox.feature.theme_editor.presentation.root.components
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.animateFloatAsState
@@ -87,11 +87,13 @@ import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceItem
 import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceItemDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.text.marquee
 import com.t8rin.imagetoolbox.feature.settings.domain.model.AppTheme
-import com.t8rin.imagetoolbox.feature.settings.presentation.screenLogic.ThemeLibraryComponent
+import com.t8rin.imagetoolbox.feature.settings.presentation.components.rememberAppThemeListState
+import com.t8rin.imagetoolbox.feature.settings.presentation.components.rememberAppThemeOrder
+import com.t8rin.imagetoolbox.feature.theme_editor.presentation.root.screenLogic.RootThemeEditorComponent
 import sh.calvin.reorderable.ReorderableItem
 
 @Composable
-internal fun ThemeLibraryContent(component: ThemeLibraryComponent) {
+internal fun ThemeLibraryContent(component: RootThemeEditorComponent) {
     val themes by component.themes.collectAsStateWithLifecycle()
     val isPortrait by isPortraitOrientationAsState()
     val haptics = LocalHapticFeedback.current

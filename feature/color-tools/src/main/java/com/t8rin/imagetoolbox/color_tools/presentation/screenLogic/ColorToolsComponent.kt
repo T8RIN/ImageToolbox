@@ -18,17 +18,21 @@
 package com.t8rin.imagetoolbox.color_tools.presentation.screenLogic
 
 import android.net.Uri
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.graphics.Color
 import com.arkivanov.decompose.ComponentContext
 import com.t8rin.colors.parser.ColorNameParser
+import com.t8rin.imagetoolbox.color_tools.presentation.ColorToolsContent
 import com.t8rin.imagetoolbox.core.data.utils.outputStream
 import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
 import com.t8rin.imagetoolbox.core.domain.saving.FileController
 import com.t8rin.imagetoolbox.core.domain.utils.update
 import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
 import com.t8rin.imagetoolbox.core.ui.utils.state.savable
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.palette.Palette
@@ -36,7 +40,6 @@ import com.t8rin.palette.PaletteFormat
 import com.t8rin.palette.getCoder
 import com.t8rin.palette.toPaletteColor
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.withContext
 
@@ -45,7 +48,9 @@ class ColorToolsComponent @AssistedInject internal constructor(
     @Assisted val onGoBack: () -> Unit,
     private val fileController: FileController,
     dispatchersHolder: DispatchersHolder
-) : BaseComponent(dispatchersHolder, componentContext) {
+) : BaseComponent(dispatchersHolder, componentContext), ScreenComponent {
+
+    override val screen get() = Screen.ColorTools
 
     private val _selectedColor: MutableState<Color> = mutableStateOf(Color.Unspecified)
     val selectedColor: Color by _selectedColor
@@ -95,12 +100,7 @@ class ColorToolsComponent @AssistedInject internal constructor(
         }
     }
 
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            componentContext: ComponentContext,
-            onGoBack: () -> Unit,
-        ): ColorToolsComponent
-    }
+    @Composable
+    override fun Content() = ColorToolsContent(this)
 
 }

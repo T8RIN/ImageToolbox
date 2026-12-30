@@ -33,7 +33,6 @@ dependencies {
     implementation(libs.coil.video)
     implementation(libs.toolbox.gpuimage)
     implementation(projects.core.filters)
-    ksp(projects.core.ksp)
     implementation(projects.core.ksp)
     implementation(projects.lib.cropper)
     implementation(projects.lib.curves)

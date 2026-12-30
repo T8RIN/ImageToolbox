@@ -18,6 +18,7 @@
 package com.t8rin.imagetoolbox.feature.palette_pdf.presentation.screenLogic
 
 import android.net.Uri
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -33,36 +34,36 @@ import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantScreen
 import com.t8rin.imagetoolbox.core.utils.appContext
 import com.t8rin.imagetoolbox.core.utils.filename
 import com.t8rin.imagetoolbox.feature.palette_pdf.domain.PalettePdfExporter
 import com.t8rin.imagetoolbox.feature.palette_pdf.domain.model.PalettePdfParams
 import com.t8rin.imagetoolbox.feature.palette_pdf.domain.model.PalettePdfSourceType
+import com.t8rin.imagetoolbox.feature.palette_pdf.presentation.PalettePdfToolContent
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.Job
 
 class PalettePdfToolComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted initialUri: Uri?,
-    @Assisted initialIsPaletteFile: Boolean?,
-    @Assisted initialPaletteFormat: String?,
+    @Assisted override val screen: Screen.PalettePdfTool,
     @Assisted val onGoBack: () -> Unit,
     @Assisted val onNavigate: (Screen) -> Unit,
     private val fileController: FileController,
     private val shareProvider: ShareProvider,
     private val palettePdfExporter: PalettePdfExporter,
     dispatchersHolder: DispatchersHolder
-) : BaseComponent(dispatchersHolder, componentContext) {
+) : BaseComponent(dispatchersHolder, componentContext), ScreenComponent {
 
-    var sourceUri by mutableStateOf(initialUri)
+    var sourceUri by mutableStateOf(screen.uri)
         private set
 
-    var sourceType by mutableStateOf(initialIsPaletteFile?.toSourceType())
+    var sourceType by mutableStateOf(screen.isPaletteFile?.toSourceType())
         private set
 
-    private var sourcePaletteFormat = initialPaletteFormat
+    private var sourcePaletteFormat = screen.paletteFormat
 
     val hasSource: Boolean
         get() = sourceUri != null && sourceType != null
@@ -102,6 +103,7 @@ class PalettePdfToolComponent @AssistedInject internal constructor(
     }
 
     init {
+        val initialUri = screen.uri
         if (initialUri != null && sourceType == null) {
             updateSourceUri(initialUri)
         }
@@ -222,17 +224,14 @@ class PalettePdfToolComponent @AssistedInject internal constructor(
         )
     }
 
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            componentContext: ComponentContext,
-            initialUri: Uri?,
-            initialIsPaletteFile: Boolean?,
-            initialPaletteFormat: String?,
-            onGoBack: () -> Unit,
-            onNavigate: (Screen) -> Unit
-        ): PalettePdfToolComponent
-    }
+    override fun assistantScreen() = screen.assistantScreen(
+        listOfNotNull(sourceUri),
+        "sourceType" to sourceType,
+        "maximumColorCount" to params.maximumColorCount
+    )
+
+    @Composable
+    override fun Content() = PalettePdfToolContent(this)
 
     private fun Boolean.toSourceType(): PalettePdfSourceType = if (this) {
         PalettePdfSourceType.PaletteFile

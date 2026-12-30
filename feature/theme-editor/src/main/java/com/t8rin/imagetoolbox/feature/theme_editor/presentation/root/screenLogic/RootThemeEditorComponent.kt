@@ -15,9 +15,10 @@
  * along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
  */
 
-package com.t8rin.imagetoolbox.feature.settings.presentation.screenLogic
+package com.t8rin.imagetoolbox.feature.theme_editor.presentation.root.screenLogic
 
 import android.net.Uri
+import androidx.compose.runtime.Composable
 import androidx.core.net.toUri
 import com.arkivanov.decompose.ComponentContext
 import com.arkivanov.decompose.router.stack.ChildStack
@@ -31,21 +32,24 @@ import com.t8rin.imagetoolbox.core.domain.utils.runSuspendCatching
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
 import com.t8rin.imagetoolbox.feature.settings.domain.AppThemeRepository
+import com.t8rin.imagetoolbox.feature.theme_editor.presentation.editor.screenLogic.ThemeEditorComponent
+import com.t8rin.imagetoolbox.feature.theme_editor.presentation.root.RootThemeEditorContent
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.serializer
 
-class ThemeLibraryComponent @AssistedInject internal constructor(
+class RootThemeEditorComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
-    @Assisted importUri: String?,
+    @Assisted override val screen: Screen.ThemeEditor,
     @Assisted val onGoBack: () -> Unit,
     private val appThemes: AppThemeRepository,
     private val editorFactory: ThemeEditorComponent.Factory,
     dispatchersHolder: DispatchersHolder
-) : BaseComponent(dispatchersHolder, componentContext) {
+) : BaseComponent(dispatchersHolder, componentContext), ScreenComponent {
     internal val themes = appThemes.themes
 
     private var isBusy = false
@@ -74,6 +78,7 @@ class ThemeLibraryComponent @AssistedInject internal constructor(
     init {
         var importHandled = stateKeeper.consume("ThemeEditor.import", Boolean.serializer()) == true
         stateKeeper.register("ThemeEditor.import", Boolean.serializer()) { importHandled }
+        val importUri = screen.importUri
         if (importUri != null && !importHandled) {
             importHandled = true
             importTheme(importUri.toUri())
@@ -142,12 +147,6 @@ class ThemeLibraryComponent @AssistedInject internal constructor(
         class Editor(val component: ThemeEditorComponent) : Child
     }
 
-    @AssistedFactory
-    interface Factory {
-        operator fun invoke(
-            componentContext: ComponentContext,
-            importUri: String?,
-            onGoBack: () -> Unit
-        ): ThemeLibraryComponent
-    }
+    @Composable
+    override fun Content() = RootThemeEditorContent(this)
 }

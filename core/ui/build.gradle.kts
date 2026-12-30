@@ -43,6 +43,7 @@ plugins {
 android.namespace = "com.t8rin.imagetoolbox.core.ui"
 
 dependencies {
+    ksp(projects.core.ksp)
     api(projects.core.resources)
     api(projects.core.domain)
     api(projects.core.utils)

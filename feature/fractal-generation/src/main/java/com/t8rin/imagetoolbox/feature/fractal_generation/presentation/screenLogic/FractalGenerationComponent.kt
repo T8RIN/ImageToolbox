@@ -19,6 +19,7 @@ package com.t8rin.imagetoolbox.feature.fractal_generation.presentation.screenLog
 
 import android.graphics.Bitmap
 import android.net.Uri
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -45,6 +46,8 @@ import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.helper.Clipboard
 import com.t8rin.imagetoolbox.core.ui.utils.helper.toCoil
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.ScreenComponent
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.assistantScreen
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.feature.fractal_generation.domain.FractalRenderer
 import com.t8rin.imagetoolbox.feature.fractal_generation.domain.model.FractalCamera
@@ -53,10 +56,10 @@ import com.t8rin.imagetoolbox.feature.fractal_generation.domain.model.FractalIte
 import com.t8rin.imagetoolbox.feature.fractal_generation.domain.model.FractalParams
 import com.t8rin.imagetoolbox.feature.fractal_generation.domain.model.FractalRenderRequest
 import com.t8rin.imagetoolbox.feature.fractal_generation.domain.model.FractalViewport
+import com.t8rin.imagetoolbox.feature.fractal_generation.presentation.FractalGenerationContent
 import com.t8rin.imagetoolbox.feature.fractal_generation.presentation.model.FractalPreviewFrame
 import com.t8rin.imagetoolbox.feature.fractal_generation.presentation.screenLogic.FractalGenerationComponent.HistorySnapshot
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.currentCoroutineContext
@@ -82,7 +85,9 @@ class FractalGenerationComponent @AssistedInject internal constructor(
 ) : BaseHistoryComponent<HistorySnapshot>(
     dispatchersHolder = dispatchersHolder,
     componentContext = componentContext
-) {
+), ScreenComponent {
+
+    override val screen get() = Screen.FractalGeneration
 
     private val _previewFrame: MutableState<FractalPreviewFrame?> = mutableStateOf(null)
     val previewFrame: FractalPreviewFrame? by _previewFrame
@@ -651,14 +656,16 @@ class FractalGenerationComponent @AssistedInject internal constructor(
         val quality: Quality
     )
 
-    @AssistedFactory
-    fun interface Factory {
-        operator fun invoke(
-            componentContext: ComponentContext,
-            onGoBack: () -> Unit,
-            onNavigate: (Screen) -> Unit
-        ): FractalGenerationComponent
-    }
+    override fun assistantScreen() = screen.assistantScreen(
+        null,
+        "imageFormat" to imageFormat.title,
+        "quality" to quality.qualityValue,
+        "width" to outputSize.width,
+        "height" to outputSize.height
+    )
+
+    @Composable
+    override fun Content() = FractalGenerationContent(this)
 
     private companion object {
         const val DEFAULT_OUTPUT_SIZE = 1080
