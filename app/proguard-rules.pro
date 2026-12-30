@@ -74,6 +74,11 @@
     public static final ** *;
 }
 
+# libxeno_native registers MediaPipe methods at load time, including unused ones.
+-keepclasseswithmembers class com.google.android.gms.internal.mlkit_vision_mediapipe.* {
+    native <methods>;
+}
+
 # LiteRT-LM accesses these Java classes and members through JNI.
 -keep class com.google.ai.edge.litertlm.** { *; }
 

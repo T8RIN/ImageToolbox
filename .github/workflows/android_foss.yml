@@ -59,6 +59,7 @@ jobs:
               --ks-key-alias ${{ secrets.ALIAS }} \
               --ks-pass pass:${{ secrets.KEY_STORE_PASS }} \
               --key-pass pass:${{ secrets.KEY_STORE_PASS }} \
+              --v1-signing-enabled false \
               --v4-signing-enabled false \
               --out "${apk%/*}/$filename" \
               "$apk"

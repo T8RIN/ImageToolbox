@@ -110,9 +110,9 @@ class FilterDefinitionProcessorTest {
 
         fixture.processSuccessfully()
 
-        val files = fixture.generatedSources.map { it.name }.toSet()
+        val files = fixture.generatedSources.associateBy { it.name }
         assertTrue(
-            files.containsAll(
+            files.keys.containsAll(
                 listOf(
                     "SampleParams.kt", "CustomParams.kt", "FilterValues.kt",
                     "UiSampleFilter.kt", "UiCustomFilter.kt", "UiEmptyFilter.kt",
@@ -122,6 +122,7 @@ class FilterDefinitionProcessorTest {
             )
         )
         assertFalse("EmptyFilterCodec.kt" in files)
+        assertSharedProperty(files)
         fixture.generatedSources.filter {
             it.invariantSeparatorsPath.contains("/feature/filters/data/")
         }.forEach { source ->
@@ -145,8 +146,7 @@ class FilterDefinitionProcessorTest {
         val files = fixture.generatedSources.associateBy { it.name }
         val editor = files.getValue("UiSampleFilter.kt").readText()
         val catalog = files.getValue("UiVideoFilterRegistrations.kt").readText()
-        assertTrue("SampleFilterCodec.kt" in files)
-        assertTrue("VideoFilter.Sample.Value::amount -> FilterFieldItem(" in editor)
+        assertSharedProperty(files)
         val registry = files.getValue("VideoFilterRegistrations.kt").readText()
         assertTrue("FilterParameterEditor" in editor)
         assertFalse("transformation" in editor)
@@ -306,6 +306,15 @@ class FilterDefinitionProcessorTest {
         )
 
         fixture.assertError("Filter implementations must be named NameFilter in")
+    }
+
+    private fun assertSharedProperty(files: Map<String, File>) {
+        val codec = files.getValue("SampleFilterCodec.kt").readText()
+        val editor = files.getValue("UiSampleFilter.kt").readText()
+        assertEquals(1, Regex("::amount").findAll(codec).count())
+        assertFalse("::amount" in editor)
+        assertTrue("SampleFilterCodec.amountProperty" in editor)
+        assertTrue("amountProperty -> FilterFieldItem(" in editor)
     }
 
     private fun videoFixture(

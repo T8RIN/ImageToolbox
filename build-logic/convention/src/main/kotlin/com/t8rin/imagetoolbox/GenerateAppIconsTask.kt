@@ -46,20 +46,17 @@ abstract class GenerateAppIconsTask : DefaultTask() {
         val v26 = output.resolve("mipmap-anydpi-v26").apply { mkdirs() }
         val v33 = output.resolve("mipmap-anydpi-v33").apply { mkdirs() }
         val launcher = common.resolve("launcher.xml.template").readText()
-        val monochrome = common.resolve("launcher_monochrome.xml.template").readText()
         val themed = common.resolve("themed.xml.template").readText()
 
         source.listFiles().orEmpty().forEach { folder ->
             if (!folder.isDirectory || folder == common) return@forEach
 
             val name = folder.name
-            val file = "it_launcher_$name.xml"
             val artwork = "@drawable/it_icon_$name"
             val mask = "@drawable/it_mono_$name"
 
-            v26.resolve(file).writeText(launcher.replace("@drawable/artwork", artwork))
-            v33.resolve(file).writeText(
-                monochrome.replace("@drawable/artwork", artwork)
+            v26.resolve("it_launcher_$name.xml").writeText(
+                launcher.replace("@drawable/artwork", artwork)
                     .replace("@drawable/monochrome", mask)
             )
             v33.resolve("it_themed_$name.xml").writeText(

@@ -209,7 +209,7 @@ internal class FilterDefinitionGenerator(
                     name = name,
                     kind = kind,
                     type = type,
-                    reference = "$valueType::$name",
+                    valueType = valueType,
                     owner = owner,
                     nullable = resolved.isMarkedNullable,
                     hasConcreteTypeArguments = resolved.arguments.any { it.variance != Variance.STAR }
@@ -417,6 +417,10 @@ internal class FilterDefinitionGenerator(
         }
         appendLine()
         appendLine("internal object ${model.owner}Codec {")
+        model.fields.forEach { field ->
+            appendLine("    val ${field.reference} get() = ${field.valueType}::${field.name}")
+        }
+        appendLine()
         val hasArray = model.fields.any { it.isArray }
         if (hasArray) {
             appendLine("    val Default get(): ${model.name} {")
@@ -498,6 +502,7 @@ internal class FilterDefinitionGenerator(
             appendLine("import $PACKAGE.core.domain.model.ImageModel")
         }
         if (spec.hasGeneratedEditor) {
+            spec.fields.forEach { appendLine("import ${spec.codecType}.${it.reference}") }
             if (spec.isVideo) appendLine("import $UI_PACKAGE.FilterParameterEditor")
             appendLine("import androidx.compose.foundation.layout.Column")
             appendLine("import androidx.compose.foundation.layout.padding")
@@ -683,11 +688,12 @@ internal class FilterDefinitionGenerator(
         val name: String,
         val kind: FieldKind,
         val type: String,
-        val reference: String,
+        val valueType: String,
         val owner: String,
         val nullable: Boolean,
         val hasConcreteTypeArguments: Boolean
     ) {
+        val reference get() = "${name}Property"
         val source get() = "$owner.parameters.field($reference)"
         val isArray get() = type.removeSuffix("?") == "kotlin.FloatArray"
     }

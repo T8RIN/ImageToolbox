@@ -25,6 +25,11 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v6
 
+      - name: Install NDK
+        run: |
+          ndk=$(awk -F'"' '/^ndk = / {print $2}' gradle/libs.versions.toml)
+          sdkmanager "ndk;$ndk"
+
       - name: Install 7-Zip if missing
         run: |
           if ! command -v 7zz > /dev/null && ! command -v 7z > /dev/null; then
@@ -54,6 +59,7 @@ jobs:
               --ks-key-alias ${{ secrets.ALIAS }} \
               --ks-pass pass:${{ secrets.KEY_STORE_PASS }} \
               --key-pass pass:${{ secrets.KEY_STORE_PASS }} \
+              --v1-signing-enabled false \
               --v4-signing-enabled false \
               --out "${apk%/*}/$filename" \
               "$apk"
