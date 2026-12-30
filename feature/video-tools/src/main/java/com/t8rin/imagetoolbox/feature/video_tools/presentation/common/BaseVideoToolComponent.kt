@@ -171,8 +171,10 @@ abstract class BaseVideoToolComponent<P : VideoParams> internal constructor(
 
     private val _imageInfo = mutableStateOf(ImageInfo(imageFormat = ImageFormat.Jpg))
     val imageInfo by _imageInfo
+
     private val _progress = mutableFloatStateOf(0f)
     val progress by _progress
+
     private val _isSaving = mutableStateOf(false)
     val isSaving by _isSaving
 
@@ -477,9 +479,10 @@ abstract class BaseVideoToolComponent<P : VideoParams> internal constructor(
                                     if (onReady != null) {
                                         files.add(file)
                                     } else {
-                                        val target = if (options is VideoParams.MotionPhoto && file.extension != "mp4") {
-                                            source.motionPhoto.photoOutput()
-                                        } else format
+                                        val target =
+                                            if (options is VideoParams.MotionPhoto && file.extension != "mp4") {
+                                                source.motionPhoto.photoOutput()
+                                            } else format
                                         val result = fileController.move(
                                             sourceUri = shareProvider.getUriForFile(file.absolutePath),
                                             saveTarget = saveTarget(
@@ -534,7 +537,7 @@ abstract class BaseVideoToolComponent<P : VideoParams> internal constructor(
         }
     }
 
-    private suspend fun videoFailure(uri: Uri, cause: Throwable): IOException {
+    private fun videoFailure(uri: Uri, cause: Throwable): IOException {
         val name = uri.filename() ?: uri.toString()
         val reason = cause.localizedMessage ?: getString(R.string.processing_failed)
         return IOException("$name\n$reason", cause)

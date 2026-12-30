@@ -143,17 +143,20 @@ internal fun BaseVideoToolContent(
             picker = mode,
             onSuccess = component::setUris
         )
+
         else -> rememberVideoPicker(
             picker = mode,
             includeImages = includeImages,
             onSuccess = component::setUris
         )
     }
+
     val isPortrait by isPortraitOrientationAsState()
     var showPreviewSheet by rememberSaveable { mutableStateOf(false) }
     val repairedUri = if (params == VideoParams.Repair) {
         component.selectedUri?.let(component::editingUri)
     } else null
+
     val preview = key(repairedUri) {
         rememberVideoPlayback(
             component = component,
@@ -240,9 +243,11 @@ internal fun BaseVideoToolContent(
                                 .aspectRatio(info.width.toFloat() / info.height),
                             contentAlignment = Alignment.Center
                         ) {
-                            Spacer(Modifier
-                                .matchParentSize()
-                                .shimmer(true))
+                            Spacer(
+                                Modifier
+                                    .matchParentSize()
+                                    .shimmer(true)
+                            )
                             Box(modifier = Modifier.size(56.dp)) {
                                 EnhancedLoadingIndicator(
                                     progress = analysis.analysisProgress,

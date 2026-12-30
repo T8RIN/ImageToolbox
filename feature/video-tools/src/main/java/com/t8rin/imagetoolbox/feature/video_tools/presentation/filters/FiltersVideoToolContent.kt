@@ -169,125 +169,127 @@ private fun VideoFiltersContent(
         }
         if (showPicker) ProvideFilterPreview(previewUri)
         picker()
-    } else BaseVideoToolContent(
-        component = component,
-        previewParams = previewParams,
-        forceImagePreviewToMax = showOriginal,
-        titleBadgeCount = VIDEO_FILTER_COUNT,
-        noDataControls = { onPickVideo ->
-            VideoFiltersStart(
-                onPickVideo = onPickVideo,
-                onManageTemplates = component::showTemplateManager
-            )
-        },
-        middleFab = {
-            EnhancedFloatingActionButton(
-                containerColor = MaterialTheme.colorScheme.mixedContainer,
-                onClick = addFilter
-            ) {
-                Icon(Icons.Rounded.AutoFixHigh, null)
-            }
-        },
-        topAppBarActions = { playback ->
-            if (!isPortrait) undoRedo()
-            if (playback != null) VideoFilterFrameActions(playback)
-            if (isPortrait) {
-                EnhancedIconButton(
+    } else {
+        BaseVideoToolContent(
+            component = component,
+            previewParams = previewParams,
+            forceImagePreviewToMax = showOriginal,
+            titleBadgeCount = VIDEO_FILTER_COUNT,
+            noDataControls = { onPickVideo ->
+                VideoFiltersStart(
+                    onPickVideo = onPickVideo,
+                    onManageTemplates = component::showTemplateManager
+                )
+            },
+            middleFab = {
+                EnhancedFloatingActionButton(
                     containerColor = MaterialTheme.colorScheme.mixedContainer,
                     onClick = addFilter
                 ) {
                     Icon(Icons.Rounded.AutoFixHigh, null)
                 }
-            }
-        },
-        extraActions = { playback ->
-            val scrollState = rememberScrollState()
-            Row(
-                modifier = Modifier
-                    .fadingEdges(scrollState)
-                    .enhancedHorizontalScroll(scrollState),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                if (playback != null) {
-                    DisposableEffect(Unit) {
-                        onDispose { showOriginal = false }
+            },
+            topAppBarActions = { playback ->
+                if (!isPortrait) undoRedo()
+                if (playback != null) VideoFilterFrameActions(playback)
+                if (isPortrait) {
+                    EnhancedIconButton(
+                        containerColor = MaterialTheme.colorScheme.mixedContainer,
+                        onClick = addFilter
+                    ) {
+                        Icon(Icons.Rounded.AutoFixHigh, null)
                     }
-                    ShowOriginalButton(onStateChange = { showOriginal = it })
-                    VideoFilterCompareButton(
-                        component = component,
-                        playback = playback
+                }
+            },
+            extraActions = { playback ->
+                val scrollState = rememberScrollState()
+                Row(
+                    modifier = Modifier
+                        .fadingEdges(scrollState)
+                        .enhancedHorizontalScroll(scrollState),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    if (playback != null) {
+                        DisposableEffect(Unit) {
+                            onDispose { showOriginal = false }
+                        }
+                        ShowOriginalButton(onStateChange = { showOriginal = it })
+                        VideoFilterCompareButton(
+                            component = component,
+                            playback = playback
+                        )
+                    }
+                    AnimatedVisibility(visible = reorder != null) {
+                        EnhancedIconButton(onClick = { reorder?.invoke() }) {
+                            Icon(Icons.Rounded.Tune, null)
+                        }
+                    }
+                    if (isPortrait) undoRedo()
+                }
+            },
+            videoPreview = { _, playback ->
+                val swipes = if (component.uris.size > 1) {
+                    Modifier.detectSwipes(
+                        key = component.selectedUri,
+                        onSwipeLeft = component::selectRightUri,
+                        onSwipeRight = component::selectLeftUri
+                    )
+                } else Modifier
+                if (!previewing) {
+                    VideoPreview(
+                        playback = playback,
+                        modifier = swipes
+                            .videoPreviewContainer()
+                            .transparencyChecker()
+                    )
+                } else {
+                    Picture(
+                        model = lastFrame,
+                        modifier = Modifier
+                            .videoPreviewContainer()
+                            .aspectRatio(playback.outputRatio),
+                        crossfadeEnabled = false
                     )
                 }
-                AnimatedVisibility(visible = reorder != null) {
-                    EnhancedIconButton(onClick = { reorder?.invoke() }) {
-                        Icon(Icons.Rounded.Tune, null)
-                    }
+            },
+            controls = { _, playback ->
+                if (playback != null && !previewing && (!showPicker || !playback.playing)) {
+                    CaptureHistogramFrame(
+                        playback = playback,
+                        params = previewParams,
+                        onFrame = { lastFrame = it }
+                    )
                 }
-                if (isPortrait) undoRedo()
-            }
-        },
-        videoPreview = { _, playback ->
-            val swipes = if (component.uris.size > 1) {
-                Modifier.detectSwipes(
-                    key = component.selectedUri,
-                    onSwipeLeft = component::selectRightUri,
-                    onSwipeRight = component::selectLeftUri
-                )
-            } else Modifier
-            if (!previewing) {
-                VideoPreview(
+                AnimatedVisibility(
+                    modifier = Modifier.fillMaxWidth(),
+                    visible = component.filters.isNotEmpty()
+                ) {
+                    VideoSwitch(
+                        title = stringResource(R.string.video_filter_selection),
+                        subtitle = stringResource(R.string.video_filter_edit_interval),
+                        checked = params.range != null,
+                        icon = Icons.Outlined.AccessTime,
+                        onChange = component::setInterval
+                    )
+                }
+                FilterControls(
+                    component = component,
                     playback = playback,
-                    modifier = swipes
-                        .videoPreviewContainer()
-                        .transparencyChecker()
+                    filters = component.filters,
+                    histogram = {
+                        if (playback != null) VideoFilterHistogram(lastFrame)
+                    },
+                    onAddFilter = addFilter,
+                    onReorder = reorder
                 )
-            } else {
-                Picture(
-                    model = lastFrame,
-                    modifier = Modifier
-                        .videoPreviewContainer()
-                        .aspectRatio(playback.outputRatio),
-                    crossfadeEnabled = false
-                )
+                if (showPicker && !component.creatingTemplate) {
+                    ProvideFilterPreview(lastFrame?.let(::ImageModel))
+                }
+                picker()
+                previewSheet(playback)
             }
-        },
-        controls = { _, playback ->
-            if (playback != null && !previewing && (!showPicker || !playback.playing)) {
-                CaptureHistogramFrame(
-                    playback = playback,
-                    params = previewParams,
-                    onFrame = { lastFrame = it }
-                )
-            }
-            AnimatedVisibility(
-                modifier = Modifier.fillMaxWidth(),
-                visible = component.filters.isNotEmpty()
-            ) {
-                VideoSwitch(
-                    title = stringResource(R.string.video_filter_selection),
-                    subtitle = stringResource(R.string.video_filter_edit_interval),
-                    checked = params.range != null,
-                    icon = Icons.Outlined.AccessTime,
-                    onChange = component::setInterval
-                )
-            }
-            FilterControls(
-                component = component,
-                playback = playback,
-                filters = component.filters,
-                histogram = {
-                    if (playback != null) VideoFilterHistogram(lastFrame)
-                },
-                onAddFilter = addFilter,
-                onReorder = reorder
-            )
-            if (showPicker && !component.creatingTemplate) {
-                ProvideFilterPreview(lastFrame?.let(::ImageModel))
-            }
-            picker()
-            previewSheet(playback)
-        }
-    )
+        )
+    }
 
     FilterReorderSheet(
         filterList = editorFilters,
