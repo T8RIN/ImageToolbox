@@ -1,0 +1,130 @@
+<!--
+  ~ ImageToolbox is an image editor for android
+  ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  ~
+  ~ You should have received a copy of the Apache License
+  ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
+  -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:pathData="M91.5 3L93 3l0 1.5l-1.5 0ZM19.5 6L21 6l0 1.5l-1.5 0ZM10.5 7.5l1.5 0L12 9L10.5 9ZM30 9l1.5 0l0 1.5l-1.5 0ZM85.5 10.5l1.5 0L87 12l-1.5 0ZM33 15l1.5 0l0 1.5l-1.5 0ZM45 16.5l1.5 0l0 1.5L45 18ZM57 16.5l1.5 0l0 1.5L57 18ZM33 24l1.5 0l0 1.5l-1.5 0ZM33 19.5l1.5 0l0 1.5L33 21ZM45 19.5l1.5 0l0 1.5L45 21ZM94.5 21L96 21l0 1.5l-1.5 0ZM85.5 27L87 27l0 1.5l-1.5 0ZM10.5 28.5l1.5 0L12 30l-1.5 0ZM3 33l1.5 0l0 1.5L3 34.5ZM15 33l1.5 0l0 1.5l-1.5 0ZM18 66l1.5 0l0 1.5l-1.5 0ZM30 66l1.5 0l0 1.5l-1.5 0ZM88.5 43.5l1.5 0L90 45l-1.5 0ZM91.5 42L93 42l0 1.5l-1.5 0ZM100.5 51l1.5 0l0 1.5l-1.5 0ZM103.5 54l1.5 0l0 1.5l-1.5 0ZM90 66l1.5 0l0 1.5l-1.5 0ZM7.5 69L9 69l0 1.5l-1.5 0ZM16.5 70.5l1.5 0L18 72l-1.5 0ZM99 70.5l1.5 0l0 1.5L99 72ZM1.5 76.5l1.5 0L3 78L1.5 78ZM6 78l1.5 0l0 1.5L6 79.5Z"
+        android:fillColor="@color/onPrimary"
+        android:fillAlpha="0.42" />
+    <path
+        android:pathData="M6 0L7.5 0l0 1.5L6 1.5ZM97.5 3L99 3l0 1.5l-1.5 0ZM99 3l0-1.5l1.5 0l0 1.5L99 3ZM69 3l1.5 0l0 1.5L69 4.5ZM16.5 4.5l1.5 0L18 6L16.5 6ZM58.5 4.5l1.5 0L60 6L58.5 6ZM6 10.5l1.5 0l0 1.5L6 12ZM49.5 10.5l1.5 0L51 12l-1.5 0ZM10.5 15L12 15l0 1.5l-1.5 0ZM67.5 16.5l1.5 0L69 18l-1.5 0ZM39 30l1.5 0l0 1.5l-1.5 0L39 30ZM75 31.5l1.5 0l0 1.5L75 33ZM13.5 37.5l1.5 0L15 39l-1.5 0ZM16.5 75L18 75l0 1.5l-1.5 0ZM99 42l1.5 0l0 1.5l-1.5 0ZM103.5 43.5l1.5 0l0 1.5l-1.5 0ZM9 45l1.5 0l0 1.5L9 46.5ZM31.5 46.5l1.5 0L33 48l-1.5 0ZM7.5 55.5l1.5 0L9 57L7.5 57ZM31.5 55.5l1.5 0L33 57l-1.5 0ZM0 70.5l1.5 0l0 1.5L0 72Z"
+        android:fillColor="@color/onPrimary"
+        android:fillAlpha="0.42" />
+    <path
+        android:pathData="M19.5 43.5l3 0l0 1.5L21 45l0 25.5l1.5 0l0-9l1.5 0L24 66l1.5 0l0-4.5l1.5 0l0 9l1.5 0l0-25.5L27 45l0-1.5l3 0l0 30l-3 0L27 72l-4.5 0l0 1.5l-3 0ZM19.5 33L21 33l0-3l9 0l0 9L19.5 39ZM21 36l0 1.5l7.5 0l0-1.5ZM18 75l12 0l0-1.5l1.5 0l0 6L18 79.5L18 75ZM24 46.5L24 60l-1.5 0l0-15L27 45l0 15l-1.5 0l0-13.5Z"
+        android:fillColor="@color/onPrimary"
+        android:fillAlpha="0.3" />
+    <path
+        android:pathData="M27 43.5L27 45l1.5 0l0 25.5l-1.5 0L27 45l-1.5 0l0-1.5l1.5 0ZM21 45l1.5 0l0 25.5l-1.5 0ZM18 73.5l12 0L30 75L18 75ZM21 36l7.5 0l0 1.5l-7.5 0ZM22.5 43.5l1.5 0L24 45l-1.5 0l0-1.5ZM24 40.5L24 42l-1.5 0l0-1.5ZM25.5 40.5l1.5 0L27 42l-1.5 0l0-1.5Z"
+        android:fillColor="@color/onPrimary"
+        android:fillAlpha="0.52" />
+    <path
+        android:pathData="M24 46.5l1.5 0l0 12l-1.5 0ZM22.5 72L27 72l0 1.5l-4.5 0ZM25.5 63l0 3L24 66l0-3l1.5 0Z"
+        android:fillColor="@color/onPrimary"
+        android:fillAlpha="0.13" />
+    <path
+        android:pathData="M24 40.5h1.5v4.5h-1.5ZM22.5 42h4.5v1.5h-4.5ZM24 58.5h1.5v4.5h-1.5ZM22.5 60h4.5v1.5h-4.5Z"
+        android:fillColor="@color/onPrimary"
+        android:fillAlpha="0.68" />
+    <path
+        android:pathData="M78 43.5l3 0L81 45l-1.5 0l0 25.5l1.5 0l0-9l1.5 0l0 4.5L84 66l0-4.5l1.5 0l0 9l1.5 0L87 45l-1.5 0l0-1.5l3 0l0 30l-3 0l0-1.5L81 72l0 1.5l-3 0ZM78 33l1.5 0l0-3l9 0l0 9L78 39ZM79.5 36l0 1.5l7.5 0L87 36ZM76.5 75l12 0l0-1.5l1.5 0l0 6l-13.5 0l0-4.5ZM82.5 46.5l0 13.5L81 60l0-15l4.5 0l0 15L84 60l0-13.5Z"
+        android:fillColor="@color/onPrimary"
+        android:fillAlpha="0.3" />
+    <path
+        android:pathData="M85.5 43.5l0 1.5L87 45l0 25.5l-1.5 0l0-25.5L84 45l0-1.5l1.5 0ZM79.5 45L81 45l0 25.5l-1.5 0ZM76.5 73.5l12 0l0 1.5l-12 0ZM79.5 36L87 36l0 1.5l-7.5 0ZM81 43.5l1.5 0l0 1.5L81 45l0-1.5ZM82.5 40.5l0 1.5L81 42l0-1.5ZM84 40.5l1.5 0l0 1.5L84 42l0-1.5Z"
+        android:fillColor="@color/onPrimary"
+        android:fillAlpha="0.52" />
+    <path
+        android:pathData="M82.5 46.5l1.5 0l0 12l-1.5 0ZM81 72l4.5 0l0 1.5l-4.5 0ZM84 63l0 3l-1.5 0l0-3L84 63Z"
+        android:fillColor="@color/onPrimary"
+        android:fillAlpha="0.13" />
+    <path
+        android:pathData="M82.5 40.5h1.5v4.5h-1.5ZM81 42h4.5v1.5h-4.5ZM82.5 58.5h1.5v4.5h-1.5ZM81 60h4.5v1.5h-4.5Z"
+        android:fillColor="@color/onPrimary"
+        android:fillAlpha="0.68" />
+    <path
+        android:pathData="M75 81L33 81l0-1.5l42 0L75 81Z"
+        android:fillColor="@color/onPrimary"
+        android:fillAlpha="0.29" />
+    <path
+        android:pathData="M33 78h42v1.5h-42Z"
+        android:fillColor="@color/onPrimary"
+        android:fillAlpha="0.49" />
+    <path
+        android:pathData="M78 84L30 84l0-1.5l48 0L78 84Z"
+        android:fillColor="@color/onPrimary"
+        android:fillAlpha="0.29" />
+    <path
+        android:pathData="M30 81h48v1.5h-48Z"
+        android:fillColor="@color/onPrimary"
+        android:fillAlpha="0.49" />
+    <path
+        android:pathData="M81 87L27 87l0-1.5l54 0L81 87Z"
+        android:fillColor="@color/onPrimary"
+        android:fillAlpha="0.29" />
+    <path
+        android:pathData="M27 84h54v1.5h-54Z"
+        android:fillColor="@color/onPrimary"
+        android:fillAlpha="0.49" />
+    <path
+        android:pathData="M84 90L24 90l0-1.5l60 0L84 90Z"
+        android:fillColor="@color/onPrimary"
+        android:fillAlpha="0.29" />
+    <path
+        android:pathData="M24 87h60v1.5h-60Z"
+        android:fillColor="@color/onPrimary"
+        android:fillAlpha="0.49" />
+    <path
+        android:pathData="M73.5 25.5l0 1.5L78 27l0-1.5l6 0L84 30L57 30l0-1.5l1.5 0l0-1.5L63 27l0-1.5l-3 0L60 24l-1.5 0l0-1.5l13.5 0l0 3ZM66 25.5L66 27l4.5 0l0-1.5ZM24 25.5l4.5 0l0 1.5L33 27l0-1.5l3 0l0-3l13.5 0l0 1.5L48 24l0 1.5l-4.5 0l0 1.5l6 0l0 1.5l1.5 0L51 30L24 30ZM36 25.5L36 27l4.5 0l0-1.5l-4.5 0Z"
+        android:fillColor="@color/onPrimary"
+        android:fillAlpha="0.31" />
+    <path
+        android:pathData="M43.5 25.5l4.5 0L48 27l-4.5 0ZM28.5 25.5l4.5 0L33 27l-4.5 0ZM36 25.5l4.5 0l0 1.5L36 27ZM66 25.5l4.5 0l0 1.5L66 27ZM73.5 25.5l4.5 0L78 27l-4.5 0ZM60 27l0-1.5l3 0L63 27l-3 0Z"
+        android:fillColor="@color/onPrimary"
+        android:fillAlpha="0.56" />
+    <path
+        android:pathData="M52.5 19.5h3v1.5h-3ZM51 21h1.5v1.5h-1.5ZM55.5 21h1.5v1.5h-1.5ZM49.5 22.5h1.5v1.5h-1.5ZM57 22.5h1.5v1.5h-1.5ZM48 24h1.5v1.5h-1.5ZM52.5 24h3v1.5h-3ZM58.5 24h1.5v1.5h-1.5ZM48 25.5h1.5v1.5h-1.5ZM52.5 25.5h3v1.5h-3ZM58.5 25.5h1.5v1.5h-1.5ZM49.5 27h1.5v1.5h-1.5ZM57 27h1.5v1.5h-1.5ZM51 28.5h1.5v1.5h-1.5ZM55.5 28.5h1.5v1.5h-1.5ZM52.5 30h3v1.5h-3Z"
+        android:fillColor="@color/onPrimary"
+        android:fillAlpha="0.61" />
+    <path
+        android:pathData="M52.5 21h3v1.5h-3ZM51 22.5h6v1.5h-6ZM49.5 24h3v1.5h-3ZM55.5 24h3v1.5h-3ZM49.5 25.5h3v1.5h-3ZM55.5 25.5h3v1.5h-3ZM51 27h6v1.5h-6ZM52.5 28.5h3v1.5h-3Z"
+        android:fillColor="@color/onPrimary"
+        android:fillAlpha="0.25" />
+    <path
+        android:pathData="M31.5 36h1.5v4.5h-1.5ZM30 37.5h4.5v1.5h-4.5ZM63 30h1.5v4.5h-1.5ZM61.5 31.5h4.5v1.5h-4.5ZM75 67.5h1.5v4.5h-1.5ZM73.5 69h4.5v1.5h-4.5Z"
+        android:fillColor="@color/onPrimary"
+        android:fillAlpha="0.6" />
+    <group
+        android:scaleX="0.8"
+        android:scaleY="0.8"
+        android:translateX="12"
+        android:translateY="11">
+        <path
+            android:fillColor="@color/onPrimary"
+            android:fillType="evenOdd"
+            android:pathData="@string/it_logo_pencil" />
+        <path
+            android:fillColor="@color/onPrimary"
+            android:pathData="@string/it_logo_frame" />
+        <path
+            android:fillColor="@color/onPrimary"
+            android:pathData="@string/it_logo_sun" />
+    </group>
+</vector>

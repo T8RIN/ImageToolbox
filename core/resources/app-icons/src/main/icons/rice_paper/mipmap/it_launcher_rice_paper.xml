@@ -1,0 +1,78 @@
+<!--
+  ~ ImageToolbox is an image editor for android
+  ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  ~
+  ~ You should have received a copy of the Apache License
+  ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
+  -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="72"
+    android:viewportHeight="72">
+    <group
+        android:translateX="-18"
+        android:translateY="-18">
+        <path
+            android:pathData="M18 54a36 36 0 1 1 72 0a36 36 0 1 1 -72 0Z"
+            android:fillColor="@color/it_rice_paper_background" />
+        <path
+            android:pathData="M18 54c0-2.13 .19-4.22 .54-6.26L23 46q17-9 34 3q18-1 26-13l1.64-.91C88.04 40.59 90 47.06 90 54c0 8.75-3.12 16.76-8.3 23L26.3 77C21.12 70.76 18 62.75 18 54Z"
+            android:fillColor="@color/it_rice_paper_gradient_2" />
+        <path
+            android:pathData="M18 54c0-3.56 .52-6.99 1.48-10.24L21 43q1.77-.88 3.36-.64Q28.18 42.95 31 50l3 13L46 73L27.1 77.93C21.44 71.57 18 63.19 18 54Z"
+            android:fillColor="@color/it_rice_paper_gradient_3" />
+        <path
+            android:pathData="M89.91 51.49c.06 .83 .09 1.67 .09 2.51c0 7.4-2.23 14.28-6.06 20L60 74l12-5l4-8l4-5l9.91-4.51ZM18 54c0-.65 .02-1.3 .05-1.95L22 56l5 15l16 8l-14.25 .66C22.12 73.13 18 64.05 18 54Z"
+            android:fillColor="#A6ABA7" />
+        <path
+            android:pathData="M89.99 55.01c-.16 5.55-1.56 10.78-3.95 15.42L76 72l3-8l10.99-8.99ZM25.49 75.99c-2.95-3.83-5.16-8.27-6.38-13.1L21 61l4 9l13 5l-12.51 .99Z"
+            android:fillColor="#535756" />
+        <path
+            android:pathData="M82.99 75.35C76.43 84.24 65.89 90 54 90c-13.33 0-24.96-7.24-31.18-18L30 72l9 4l23 3l20.99-3.65Z"
+            android:fillColor="#F4F0E7" />
+        <path
+            android:pathData="M85.5 71.43C79.36 82.51 67.56 90 54 90c-5.57 0-10.85-1.27-15.56-3.53L44 83l34-5l7.5-6.57Z"
+            android:fillColor="#797A75" />
+        <path
+            android:pathData="M33 30a5 5 0 1 1 10 0a5 5 0 1 1 -10 0Z"
+            android:fillColor="#C66447" />
+        <path
+            android:pathData="M26.54 77.28c-2.88-3.39-5.14-7.32-6.61-11.62L23 66l3 6l7 1l10 5l-16.46-.72Z"
+            android:fillColor="#333D40" />
+        <path
+            android:pathData="M19 56q1-5 7-6q.67-.44 1.33-.44q2.34 0 4.67 5.44q-2.69-1.07-6.24-.71L28 61l3-5l-2 8l-7.38 5.74c-.44-.89-.84-1.8-1.2-2.74q5.62-4.43 4.9-12.65Q22.44 54.71 19 56ZM24 61q-3.25-.41-5.35-.15c-.18-.93-.32-1.88-.43-2.83Q20.48 56.5 24 57Z"
+            android:fillColor="#333D40" />
+        <path
+            android:pathData="M73 48q1.6 0 2 1.8q0.4 -2.8 4 -2.8q-3.2 0.6 -4 4.4ZM80 44q1.2 0 1.5 1.35q0.3 -2.1 3 -2.1q-2.4 0.45 -3 3.3Z"
+            android:fillColor="#71706B" />
+        <path
+            android:pathData="M87.62 66.89c-2.38 6.21-6.43 11.58-11.59 15.59L66 82l12-3l5-11l4.62-1.11Z"
+            android:fillColor="#3C4647" />
+        <group
+            android:scaleX="0.8"
+            android:scaleY="0.8"
+            android:translateX="12"
+            android:translateY="11">
+            <path
+                android:fillColor="#222729"
+                android:fillType="evenOdd"
+                android:pathData="@string/it_logo_pencil" />
+            <path
+                android:fillColor="#222729"
+                android:pathData="@string/it_logo_frame" />
+            <path
+                android:fillColor="#222729"
+                android:pathData="@string/it_logo_sun" />
+        </group>
+    </group>
+</vector>

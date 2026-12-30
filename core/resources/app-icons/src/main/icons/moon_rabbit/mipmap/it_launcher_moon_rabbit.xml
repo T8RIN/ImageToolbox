@@ -1,0 +1,96 @@
+<!--
+  ~ ImageToolbox is an image editor for android
+  ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  ~
+  ~ You should have received a copy of the Apache License
+  ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
+  -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="72"
+    android:viewportHeight="72">
+    <group
+        android:translateX="-18"
+        android:translateY="-18">
+        <path
+            android:pathData="M18 54a36 36 0 1 1 72 0a36 36 0 1 1 -72 0Z"
+            android:fillColor="@color/it_moon_rabbit_background" />
+        <path
+            android:pathData="M66.1 20.08q-13.05 2.48-18.43-1.53C49.73 18.19 51.84 18 54 18c4.24 0 8.32 .73 12.1 2.08Z"
+            android:fillColor="#663F91" />
+        <path
+            android:pathData="M18 54c0-18.22 13.53-33.27 31.09-35.67C13.3 40.27 23.28 101.47 82.9 68.45C77.28 77.99 71.28 84.36 65.26 88.2C61.72 89.37 57.93 90 54 90C34.12 90 18 73.88 18 54Z"
+            android:fillColor="#49201930" />
+        <path
+            android:pathData="M18 54c0-16.69 11.36-30.73 26.78-34.81C13.12 42.78 24.36 98.92 82 67C74.55 79.65 66.43 86.73 58.47 89.72C57.01 89.91 55.51 90 54 90C34.12 90 18 73.88 18 54Z"
+            android:fillColor="#DF779F" />
+        <path
+            android:pathData="M18 54c0-13.9 7.88-25.97 19.42-31.96Q27.11 29.96 25.9 44.45q-1.71 21 7.77 29.51q12.66 11.35 45.23 .49c-14.4 16.9-39.76 14.6-54.03 .71C20.55 69.22 18 61.91 18 54Z"
+            android:fillColor="#49201930" />
+        <path
+            android:pathData="M18 54c0-10.98 4.92-20.82 12.67-27.42Q25.81 33.33 25 43q-1.71 21 7.77 29.51Q45.43 83.86 78 73c-14.49 17.01-40.1 14.57-54.31 .43C20.09 67.83 18 61.16 18 54Z"
+            android:fillColor="#FFDCA1" />
+        <path
+            android:pathData="M22 49Q27 73 41 77Q22 75 22 49Z"
+            android:fillColor="#F3A472" />
+        <path
+            android:pathData="M48.9 33.45C43.9 34.45 35.9 31.45 37.9 27.45C39.9 24.45 46.9 26.45 53.9 30.45C43.9 18.45 55.9 18.45 59.9 29.45Q64.9 28.45 67.9 33.45L63.9 37.45L47.9 36.45Z"
+            android:fillColor="#49201930" />
+        <path
+            android:pathData="M48 32C43 33 35 30 37 26C39 23 46 25 53 29C43 17 55 17 59 28Q64 27 67 32L63 36L47 35Z"
+            android:fillColor="#FFF1E4" />
+        <path
+            android:pathData="M40 27Q42 26 51 30Q43 31 40 27ZM51 22Q54 21 56 27Z"
+            android:fillColor="#F383A4" />
+        <path
+            android:pathData="M59.8 31.5a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1 -2.4 0Z"
+            android:fillColor="#452958" />
+        <path
+            android:pathData="M55.75 33a1.25 1.25 0 1 1 2.5 0a1.25 1.25 0 1 1 -2.5 0Z"
+            android:fillColor="#FFB7C6" />
+        <path
+            android:pathData="M89.87 57.1c-.7 8.24-4.19 15.7-9.51 21.42c-.02 .02-.03 .04-.05 .05C73.74 85.61 64.38 90 54 90c-9.7 0-18.51-3.84-24.98-10.08q8.79 2.47 17.88 8.53q1.08-4.32 3.85-6.44q4.91-3.76 15.15-.56q5.22-7.53 9.42-7.01q2.34 .29 4.36 3.07q-1.57-2.96-.8-5.07q.66-1.81 3.02-2.99q2.75-11.38 7.5-12.29l.47-.06Z"
+            android:fillColor="#49201930" />
+        <path
+            android:pathData="M89.96 55.67C89.09 74.78 73.32 90 54 90c-10.53 0-20-4.52-26.58-11.72Q36.55 80.7 46 87q1.08-4.32 3.85-6.44Q54.76 76.8 65 80q5.22-7.53 9.42-7.01q2.34 .29 4.36 3.07q-1.57-2.96-.8-5.07Q78.64 69.18 81 68q2.75-11.38 7.5-12.29q.71-.13 1.46-.04Z"
+            android:fillColor="#A979BD" />
+        <path
+            android:pathData="M67.76 87.28C63.52 89.03 58.87 90 54 90c-1.08 0-2.16-.05-3.22-.14q4.83-6.06 9.66-6.06q3.66 0 7.32 3.48ZM46.29 89.17c-3.73-.81-7.24-2.2-10.43-4.07q5.21-1.57 10.43 4.07ZM34.32 84.15c-3.38-2.21-6.37-4.98-8.83-8.17q6.1 2.63 8.83 8.17ZM78.41 80.46c-2.49 2.3-5.3 4.25-8.36 5.77q3.09-5.07 8.36-5.77Z"
+            android:fillColor="#49201930" />
+        <path
+            android:pathData="M79.98 78.92C73.43 85.75 64.21 90 54 90c-1.72 0-3.41-.12-5.06-.35q5.3-7.3 10.6-7.3q4.23 0 8.46 4.65q3.77-8.48 11.98-8.08ZM46.7 89.26c-4.59-.95-8.87-2.77-12.64-5.28q6.32-2.67 12.64 5.28ZM33.97 83.91c-3.77-2.52-7.03-5.74-9.61-9.47q6.94 2.89 9.61 9.47Z"
+            android:fillColor="#704293" />
+        <path
+            android:pathData="M34 32q0.56 3.52 4 4q-3.44 0.48 -4 4q-0.56 -3.52 -4 -4q3.44 -0.48 4 -4ZM81 41.5q0.63 3.96 4.5 4.5q-3.87 0.54 -4.5 4.5q-0.63 -3.96 -4.5 -4.5q3.87 -0.54 4.5 -4.5ZM76 53.3q0.38 2.38 2.7 2.7q-2.32 0.32 -2.7 2.7q-0.38 -2.38 -2.7 -2.7q2.32 -0.32 2.7 -2.7ZM50 76.6q0.48 2.99 3.4 3.4q-2.92 0.41 -3.4 3.4q-0.48 -2.99 -3.4 -3.4q2.92 -0.41 3.4 -3.4Z"
+            android:fillColor="#FFCF6A" />
+        <path
+            android:pathData="M27.7 52a1.3 1.3 0 1 1 2.6 0a1.3 1.3 0 1 1 -2.6 0ZM42 79a1 1 0 1 1 2 0a1 1 0 1 1 -2 0ZM69.7 28a1.3 1.3 0 1 1 2.6 0a1.3 1.3 0 1 1 -2.6 0ZM28 60a1 1 0 1 1 2 0a1 1 0 1 1 -2 0ZM80 54a1 1 0 1 1 2 0a1 1 0 1 1 -2 0Z"
+            android:fillColor="#FFD4B2" />
+        <group
+            android:scaleX="0.8"
+            android:scaleY="0.8"
+            android:translateX="12"
+            android:translateY="11">
+            <path
+                android:fillColor="#FFF2DE"
+                android:fillType="evenOdd"
+                android:pathData="@string/it_logo_pencil" />
+            <path
+                android:fillColor="#FFF2DE"
+                android:pathData="@string/it_logo_frame" />
+            <path
+                android:fillColor="#FFF2DE"
+                android:pathData="@string/it_logo_sun" />
+        </group>
+    </group>
+</vector>

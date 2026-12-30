@@ -1,0 +1,75 @@
+<!--
+  ~ ImageToolbox is an image editor for android
+  ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  ~
+  ~ You should have received a copy of the Apache License
+  ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
+  -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="72"
+    android:viewportHeight="72">
+    <group
+        android:translateX="-18"
+        android:translateY="-18">
+        <path
+            android:pathData="M18 54a36 36 0 1 1 72 0a36 36 0 1 1 -72 0Z"
+            android:fillColor="@color/it_dead_sea_background" />
+        <path
+            android:pathData="M81.36 30.6c-10.96 3-21.84 2.71-32.14 2.43c-9.06-.24-17.68-.47-25.54 1.55C30.08 24.61 41.27 18 54 18c10.95 0 20.76 4.89 27.36 12.6Z"
+            android:fillColor="#E8DEC9" />
+        <path
+            android:pathData="M77.42 26.66c-9.32 1.8-18.83 1.49-28.04 1.2c-7.07-.23-13.97-.45-20.44 .3C35.42 21.87 44.26 18 54 18c8.94 0 17.13 3.26 23.42 8.66Z"
+            android:fillColor="#FBF4E0" />
+        <path
+            android:pathData="M89.16 61.79C85.6 77.93 71.21 90 54 90c-5.27 0-10.28-1.13-14.79-3.17Q45.79 81.26 58 78c16.85-3.12 23.18-5.85 31.16-16.21ZM19.16 44.9c.69-2.66 1.68-5.2 2.93-7.59Q31.7 34.13 44 37q-16.81-.65-24.84 7.9Z"
+            android:fillColor="#F5F3E1" />
+        <path
+            android:pathData="M79.2 79.71C72.71 86.07 63.81 90 54 90c-2.89 0-5.7-.34-8.39-.98Q52.27 84.62 64 83c7.03-1.41 11.75-2.26 15.2-3.29ZM19.87 42.51c.45-1.34 .98-2.64 1.58-3.91Q23.73 37.52 26 37q-3.23 1.21-6.13 5.51Z"
+            android:fillColor="#92C6BA" />
+        <path
+            android:pathData="M71.46 85.49C66.29 88.36 60.34 90 54 90c-1.22 0-2.42-.06-3.61-.18Q52.49 88.72 55 88c6.46-1.68 11.44-2.09 15.61-2.44c.29-.02 .57-.05 .85-.07Z"
+            android:fillColor="#FFF9E9" />
+        <path
+            android:pathData="M23 53l12-1l-5 2l8 1l-5 1L21 55ZM75 44l13.14-1.46c.07 .21 .13 .42 .2 .62L77 46ZM82 51l7.78-1.04c.06 .58 .11 1.17 .15 1.76Z"
+            android:fillColor="#C4F6F1" />
+        <path
+            android:pathData="M23.08 72.44c-2.53-4.22-4.21-9.01-4.82-14.13Q21.87 59.87 25 63l6 1l4 6q10 4 21 4q-19.24 3.85-32.92-1.56Z"
+            android:fillColor="#F4F6E9" />
+        <path
+            android:pathData="M89.9 51.27c.07 .9 .1 1.81 .1 2.73c0 4.21-.72 8.24-2.05 12q-1.98-.22-2.81-1.3q-2.36-3.12 4.76-13.43ZM22.18 70.85c-1.24-2.34-2.23-4.83-2.94-7.44L24 64l0 3l10 3l-8 1l-3.82-.15Z"
+            android:fillColor="#C8E5D4" />
+        <path
+            android:pathData="M55.15 89.98c-.38 .01-.77 .02-1.15 .02c-14.78 0-27.48-8.91-33.02-21.64L25 69L42 80l20 5l-6.85 4.98Z"
+            android:fillColor="#59ABA7" />
+        <path
+            android:pathData="M42.01 87.95C34.33 85.24 27.85 80 23.57 73.24L27 74l13 8l15 2L44 88l-1.99-.05Z"
+            android:fillColor="#E9F2D8" />
+        <group
+            android:scaleX="0.8"
+            android:scaleY="0.8"
+            android:translateX="12"
+            android:translateY="11">
+            <path
+                android:fillColor="#123D4C"
+                android:fillType="evenOdd"
+                android:pathData="@string/it_logo_pencil" />
+            <path
+                android:fillColor="#123D4C"
+                android:pathData="@string/it_logo_frame" />
+            <path
+                android:fillColor="#123D4C"
+                android:pathData="@string/it_logo_sun" />
+        </group>
+    </group>
+</vector>

@@ -1,0 +1,75 @@
+<!--
+  ~ ImageToolbox is an image editor for android
+  ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  ~
+  ~ You should have received a copy of the Apache License
+  ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
+  -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="72"
+    android:viewportHeight="72">
+    <group
+        android:translateX="-18"
+        android:translateY="-18">
+        <path
+            android:pathData="M18 54a36 36 0 1 1 72 0a36 36 0 1 1 -72 0Z"
+            android:fillColor="@color/it_silk_background" />
+        <path
+            android:pathData="M68.91 21.22c-9.95 1.55-18.02 .17-26.13-1.44C46.31 18.63 50.08 18 54 18c5.32 0 10.37 1.15 14.91 3.22Z"
+            android:fillColor="#523151" />
+        <path
+            android:pathData="M65.19 19.77C51.25 25 40.33 32.96 21.93 37.62c.83-1.61 1.77-3.15 2.82-4.61c8.35-2.37 15.42-5.44 22.17-8.37c4.9-2.13 9.64-4.19 14.58-5.86c1.26 .27 2.48 .6 3.69 .99Z"
+            android:fillColor="#CA8391" />
+        <path
+            android:pathData="M23.53 34.82c.15-.25 .31-.49 .47-.73Q48.98 24.82 69 23L23.53 34.82Z"
+            android:fillColor="#EEB5A3" />
+        <path
+            android:pathData="M18 54c0-2.79 .32-5.51 .92-8.12c3.13 2.84 5.8 6.08 8.5 9.37C36.92 66.82 46.86 78.92 79 76q-30.55 6.86-53.71-.28C20.72 69.69 18 62.16 18 54Z"
+            android:fillColor="#4A2844" />
+        <path
+            android:pathData="M88.08 65.64C83.24 79.81 69.81 90 54 90C35.27 90 19.88 75.69 18.16 57.41c2 1.67 3.89 3.58 5.81 5.53c10.82 10.95 22.93 23.2 64.11 2.7Z"
+            android:fillColor="@color/it_silk_gradient_2" />
+        <path
+            android:pathData="M55 77c9.39 1.48 15.11-3.14 22.13-8.8c3.59-2.9 7.53-6.08 12.47-8.85c-.14 .99-.33 1.97-.56 2.93Q84.66 66.07 82 71q-7 13-27 6ZM18.11 56.79c-.04-.5-.07-1.01-.09-1.53Q26.94 57.01 34 68q-7.65-7.65-15.89-11.21Z"
+            android:fillColor="#EDAA95" />
+        <path
+            android:pathData="M89.47 60.19C86.54 77.12 71.77 90 54 90c-9.25 0-17.69-3.49-24.07-9.23c5.54-1.73 11.41-2.36 17.48-3.02c13.69-1.48 28.32-3.07 42.06-17.56Z"
+            android:fillColor="#8F3F54" />
+        <path
+            android:pathData="M89.59 59.45C86.96 76.75 72.03 90 54 90c-6.37 0-12.35-1.65-17.54-4.55Q42.6 83.71 49 84c19.56 .53 23.47-4.81 28.87-12.18c2.75-3.76 5.9-8.06 11.72-12.37Z"
+            android:fillColor="#371B38" />
+        <path
+            android:pathData="M37.41 85.96c-1.02-.53-2.01-1.11-2.97-1.73Q44.29 80.46 55 81q21 1 31-11Q77 85 57 84q-9.92-.5-19.59 1.96Z"
+            android:fillColor="#CE7C7B" />
+        <path
+            android:pathData="M44 30q1.37 0 1.84 1.62q0.54 -2.59 3.1 -2.66q-2.16 0.65 -3.06 3.78q-0.65 -2.23 -1.87 -2.74ZM54 26q1.03 0 1.38 1.22q0.41 -1.94 2.32 -2q-1.62 0.49 -2.29 2.84q-0.49 -1.67 -1.4 -2.05Z"
+            android:fillColor="#FAC3AB" />
+        <group
+            android:scaleX="0.8"
+            android:scaleY="0.8"
+            android:translateX="12"
+            android:translateY="11">
+            <path
+                android:fillColor="#FFF4E6"
+                android:fillType="evenOdd"
+                android:pathData="@string/it_logo_pencil" />
+            <path
+                android:fillColor="#FFF4E6"
+                android:pathData="@string/it_logo_frame" />
+            <path
+                android:fillColor="#FFF4E6"
+                android:pathData="@string/it_logo_sun" />
+        </group>
+    </group>
+</vector>

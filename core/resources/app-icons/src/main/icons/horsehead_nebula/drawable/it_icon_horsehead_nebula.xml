@@ -1,0 +1,68 @@
+<!--
+  ~ ImageToolbox is an image editor for android
+  ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  ~
+  ~ You should have received a copy of the Apache License
+  ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
+  -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:pathData="M0 0H108V108H0Z"
+        android:fillColor="@color/it_horsehead_nebula_background" />
+    <path
+        android:pathData="M0 34C23 56 21 56 56 21C66 12 84 20 108 0V16C77 29 78 14 45 41C27 54 14 66 0 52Z"
+        android:fillColor="#3DEB9382" />
+    <path
+        android:pathData="M17 33C23 29 32 32 38 27L42 26Q39 30 43 30Q48 30 50 32Q51 35 49 37L40 36Q38 37 36 42L30 53L18 53Z"
+        android:fillColor="#C67568" />
+    <path
+        android:pathData="M0 22Q15 41 21 37C26 32 32 30 36 32L39 28L39 31Q45 30 48 32L48 35L46 36L43 35L40 36C34 37 35 49 33 54L30 61Q31 73 53 79L108 96V108H0Z"
+        android:fillColor="@color/it_horsehead_nebula_gradient_2" />
+    <path
+        android:pathData="M11 68Q18 54 24 54C18 47 22 37 32 32Q23 40 27 50Q28 58 11 68ZM36 35L43 33L46 36L43 35L40 36Z"
+        android:fillColor="#473046" />
+    <path
+        android:pathData="M0 71C18 49 22 74 42 78C57 73 70 84 84 67C88 57 101 62 108 45V108H0Z"
+        android:fillColor="#512C42" />
+    <path
+        android:pathData="M0 74C27 49 25 77 50 80Q79 86 89 66Q67 97 35 81L12 71Z"
+        android:fillColor="#9F5058" />
+    <path
+        android:pathData="M0 65C16 67 28 83 41 83C75 91 88 63 97 57L108 54V108H0Z"
+        android:fillColor="#181525" />
+    <path
+        android:pathData="M29.1 60a0.9 0.9 0 1 1 1.8 0a0.9 0.9 0 1 1 -1.8 0ZM24.5 49a0.5 0.5 0 1 1 1 0a0.5 0.5 0 1 1 -1 0ZM63.3 24a0.7 0.7 0 1 1 1.4 0a0.7 0.7 0 1 1 -1.4 0ZM67.6 28a0.4 0.4 0 1 1 0.8 0a0.4 0.4 0 1 1 -0.8 0ZM74.35 57a0.65 0.65 0 1 1 1.3 0a0.65 0.65 0 1 1 -1.3 0ZM79.5 47a0.5 0.5 0 1 1 1 0a0.5 0.5 0 1 1 -1 0ZM40.4 78a0.6 0.6 0 1 1 1.2 0a0.6 0.6 0 1 1 -1.2 0ZM60.15 84a0.85 0.85 0 1 1 1.7 0a0.85 0.85 0 1 1 -1.7 0ZM53.4 28a0.6 0.6 0 1 1 1.2 0a0.6 0.6 0 1 1 -1.2 0Z"
+        android:fillColor="#EBC2B7" />
+    <path
+        android:pathData="M58 23.3q0 2.7 2.7 2.7q-2.7 0 -2.7 2.7q0 -2.7 -2.7 -2.7q2.7 0 2.7 -2.7ZM79 58.6q0 2.4 2.4 2.4q-2.4 0 -2.4 2.4q0 -2.4 -2.4 -2.4q2.4 0 2.4 -2.4ZM33 66.4q0 1.6 1.6 1.6q-1.6 0 -1.6 1.6q0 -1.6 -1.6 -1.6q1.6 0 1.6 -1.6Z"
+        android:fillColor="#FCE3CA" />
+    <group
+        android:scaleX="0.8"
+        android:scaleY="0.8"
+        android:translateX="12"
+        android:translateY="11">
+        <path
+            android:fillColor="#FFEFDA"
+            android:fillType="evenOdd"
+            android:pathData="@string/it_logo_pencil" />
+        <path
+            android:fillColor="#FFEFDA"
+            android:pathData="@string/it_logo_frame" />
+        <path
+            android:fillColor="#FFEFDA"
+            android:pathData="@string/it_logo_sun" />
+    </group>
+</vector>

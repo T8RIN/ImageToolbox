@@ -160,6 +160,11 @@ enum class AppIcon(
         previewDrawable = AppIconResources.drawable.it_icon_subway,
         monochromeDrawable = AppIconResources.drawable.it_mono_subway
     ),
+    Spellbook(
+        title = R.string.app_icon_spellbook,
+        previewDrawable = AppIconResources.drawable.it_icon_spellbook,
+        monochromeDrawable = AppIconResources.drawable.it_mono_spellbook
+    ),
     Observatory(
         title = R.string.app_icon_observatory,
         previewDrawable = AppIconResources.drawable.it_icon_observatory,
@@ -195,10 +200,20 @@ enum class AppIcon(
         previewDrawable = AppIconResources.drawable.it_icon_portal,
         monochromeDrawable = AppIconResources.drawable.it_mono_portal
     ),
+    MimicChest(
+        title = R.string.app_icon_mimic_chest,
+        previewDrawable = AppIconResources.drawable.it_icon_mimic_chest,
+        monochromeDrawable = AppIconResources.drawable.it_mono_mimic_chest
+    ),
     Carnival(
         title = R.string.app_icon_carnival,
         previewDrawable = AppIconResources.drawable.it_icon_carnival,
         monochromeDrawable = AppIconResources.drawable.it_mono_carnival
+    ),
+    ExtraLife(
+        title = R.string.app_icon_extra_life,
+        previewDrawable = AppIconResources.drawable.it_icon_extra_life,
+        monochromeDrawable = AppIconResources.drawable.it_mono_extra_life
     ),
     Pulsar(
         title = R.string.app_icon_pulsar,
@@ -235,10 +250,25 @@ enum class AppIcon(
         previewDrawable = AppIconResources.drawable.it_icon_fuchsia,
         monochromeDrawable = AppIconResources.drawable.it_mono_fuchsia
     ),
+    SolarFlare(
+        title = R.string.code_background_solar_flare,
+        previewDrawable = AppIconResources.drawable.it_icon_solar_flare,
+        monochromeDrawable = AppIconResources.drawable.it_mono_solar_flare
+    ),
     Harbor(
         title = R.string.app_icon_harbor,
         previewDrawable = AppIconResources.drawable.it_icon_harbor,
         monochromeDrawable = AppIconResources.drawable.it_mono_harbor
+    ),
+    BattleAxe(
+        title = R.string.app_icon_battle_axe,
+        previewDrawable = AppIconResources.drawable.it_icon_battle_axe,
+        monochromeDrawable = AppIconResources.drawable.it_mono_battle_axe
+    ),
+    Shield(
+        title = R.string.app_icon_shield,
+        previewDrawable = AppIconResources.drawable.it_icon_shield,
+        monochromeDrawable = AppIconResources.drawable.it_mono_shield
     ),
     Meteorites(
         title = R.string.app_icon_meteorites,
@@ -265,6 +295,11 @@ enum class AppIcon(
         previewDrawable = AppIconResources.drawable.it_icon_owl,
         monochromeDrawable = AppIconResources.drawable.it_mono_owl
     ),
+    SpaceBattle(
+        title = R.string.app_icon_space_battle,
+        previewDrawable = AppIconResources.drawable.it_icon_space_battle,
+        monochromeDrawable = AppIconResources.drawable.it_mono_space_battle
+    ),
     Lanterns(
         title = R.string.app_icon_lanterns,
         previewDrawable = AppIconResources.drawable.it_icon_lanterns,
@@ -284,6 +319,16 @@ enum class AppIcon(
         title = R.string.app_icon_crimson,
         previewDrawable = AppIconResources.drawable.it_icon_crimson,
         monochromeDrawable = AppIconResources.drawable.it_mono_crimson
+    ),
+    Interstellar(
+        title = R.string.app_icon_interstellar,
+        previewDrawable = AppIconResources.drawable.it_icon_interstellar,
+        monochromeDrawable = AppIconResources.drawable.it_mono_interstellar
+    ),
+    Coins(
+        title = R.string.app_icon_coins,
+        previewDrawable = AppIconResources.drawable.it_icon_coins,
+        monochromeDrawable = AppIconResources.drawable.it_mono_coins
     ),
     Fossil(
         title = R.string.app_icon_fossil,
@@ -315,10 +360,20 @@ enum class AppIcon(
         previewDrawable = AppIconResources.drawable.it_icon_blueprint,
         monochromeDrawable = AppIconResources.drawable.it_mono_blueprint
     ),
+    Elixir(
+        title = R.string.app_icon_elixir,
+        previewDrawable = AppIconResources.drawable.it_icon_elixir,
+        monochromeDrawable = AppIconResources.drawable.it_mono_elixir
+    ),
     Metro(
         title = R.string.app_icon_metro,
         previewDrawable = AppIconResources.drawable.it_icon_metro,
         monochromeDrawable = AppIconResources.drawable.it_mono_metro
+    ),
+    FilmProjector(
+        title = R.string.app_icon_film_projector,
+        previewDrawable = AppIconResources.drawable.it_icon_film_projector,
+        monochromeDrawable = AppIconResources.drawable.it_mono_film_projector
     ),
     Clockwork(
         title = R.string.app_icon_clockwork,
@@ -340,6 +395,11 @@ enum class AppIcon(
         previewDrawable = AppIconResources.drawable.it_icon_whale,
         monochromeDrawable = AppIconResources.drawable.it_mono_whale
     ),
+    Mana(
+        title = R.string.app_icon_mana,
+        previewDrawable = AppIconResources.drawable.it_icon_mana,
+        monochromeDrawable = AppIconResources.drawable.it_mono_mana
+    ),
     Arcade(
         title = R.string.app_icon_arcade,
         previewDrawable = AppIconResources.drawable.it_icon_arcade,
@@ -349,6 +409,11 @@ enum class AppIcon(
         title = R.string.app_icon_spaceship,
         previewDrawable = AppIconResources.drawable.it_icon_spaceship,
         monochromeDrawable = AppIconResources.drawable.it_mono_spaceship
+    ),
+    CrystalMine(
+        title = R.string.app_icon_crystal_mine,
+        previewDrawable = AppIconResources.drawable.it_icon_crystal_mine,
+        monochromeDrawable = AppIconResources.drawable.it_mono_crystal_mine
     ),
     Rain(
         title = R.string.rain,
@@ -370,6 +435,11 @@ enum class AppIcon(
         previewDrawable = AppIconResources.drawable.it_icon_saddle,
         monochromeDrawable = AppIconResources.drawable.it_mono_saddle
     ),
+    WaterfallGrotto(
+        title = R.string.app_icon_waterfall_grotto,
+        previewDrawable = AppIconResources.drawable.it_icon_waterfall_grotto,
+        monochromeDrawable = AppIconResources.drawable.it_mono_waterfall_grotto
+    ),
     Tidal(
         title = R.string.app_icon_tidal,
         previewDrawable = AppIconResources.drawable.it_icon_tidal,
@@ -379,6 +449,11 @@ enum class AppIcon(
         title = R.string.fractal_formula_phoenix,
         previewDrawable = AppIconResources.drawable.it_icon_phoenix,
         monochromeDrawable = AppIconResources.drawable.it_mono_phoenix
+    ),
+    StarGate(
+        title = R.string.app_icon_star_gate,
+        previewDrawable = AppIconResources.drawable.it_icon_star_gate,
+        monochromeDrawable = AppIconResources.drawable.it_mono_star_gate
     ),
     Lynx(
         title = R.string.app_icon_lynx,
@@ -395,6 +470,11 @@ enum class AppIcon(
         previewDrawable = AppIconResources.drawable.it_icon_orca,
         monochromeDrawable = AppIconResources.drawable.it_mono_orca
     ),
+    ThornRose(
+        title = R.string.app_icon_thorn_rose,
+        previewDrawable = AppIconResources.drawable.it_icon_thorn_rose,
+        monochromeDrawable = AppIconResources.drawable.it_mono_thorn_rose
+    ),
     Kraken(
         title = R.string.app_icon_kraken,
         previewDrawable = AppIconResources.drawable.it_icon_kraken,
@@ -404,6 +484,11 @@ enum class AppIcon(
         title = R.string.app_icon_stag,
         previewDrawable = AppIconResources.drawable.it_icon_stag,
         monochromeDrawable = AppIconResources.drawable.it_mono_stag
+    ),
+    SpaceStation(
+        title = R.string.app_icon_space_station,
+        previewDrawable = AppIconResources.drawable.it_icon_space_station,
+        monochromeDrawable = AppIconResources.drawable.it_mono_space_station
     ),
     Bison(
         title = R.string.app_icon_bison,
@@ -429,6 +514,11 @@ enum class AppIcon(
         title = R.string.app_icon_salamander,
         previewDrawable = AppIconResources.drawable.it_icon_salamander,
         monochromeDrawable = AppIconResources.drawable.it_mono_salamander
+    ),
+    Rotunda(
+        title = R.string.app_icon_rotunda,
+        previewDrawable = AppIconResources.drawable.it_icon_rotunda,
+        monochromeDrawable = AppIconResources.drawable.it_mono_rotunda
     ),
     Nautilus(
         title = R.string.app_icon_nautilus,
@@ -465,10 +555,30 @@ enum class AppIcon(
         previewDrawable = AppIconResources.drawable.it_icon_keyhole,
         monochromeDrawable = AppIconResources.drawable.it_mono_keyhole
     ),
+    BlackForest(
+        title = R.string.app_icon_black_forest,
+        previewDrawable = AppIconResources.drawable.it_icon_black_forest,
+        monochromeDrawable = AppIconResources.drawable.it_mono_black_forest
+    ),
     Airship(
         title = R.string.app_icon_airship,
         previewDrawable = AppIconResources.drawable.it_icon_airship,
         monochromeDrawable = AppIconResources.drawable.it_mono_airship
+    ),
+    Cow(
+        title = R.string.app_icon_cow,
+        previewDrawable = AppIconResources.drawable.it_icon_cow,
+        monochromeDrawable = AppIconResources.drawable.it_mono_cow
+    ),
+    CyberCity(
+        title = R.string.app_icon_cyber_city,
+        previewDrawable = AppIconResources.drawable.it_icon_cyber_city,
+        monochromeDrawable = AppIconResources.drawable.it_mono_cyber_city
+    ),
+    LavaLake(
+        title = R.string.app_icon_lava_lake,
+        previewDrawable = AppIconResources.drawable.it_icon_lava_lake,
+        monochromeDrawable = AppIconResources.drawable.it_mono_lava_lake
     ),
     Pharaoh(
         title = R.string.app_icon_pharaoh,
@@ -520,10 +630,20 @@ enum class AppIcon(
         previewDrawable = AppIconResources.drawable.it_icon_spanner,
         monochromeDrawable = AppIconResources.drawable.it_mono_spanner
     ),
+    Dungeon(
+        title = R.string.app_icon_dungeon,
+        previewDrawable = AppIconResources.drawable.it_icon_dungeon,
+        monochromeDrawable = AppIconResources.drawable.it_mono_dungeon
+    ),
     Racing(
         title = R.string.app_icon_racing,
         previewDrawable = AppIconResources.drawable.it_icon_racing,
         monochromeDrawable = AppIconResources.drawable.it_mono_racing
+    ),
+    GiantSquid(
+        title = R.string.app_icon_giant_squid,
+        previewDrawable = AppIconResources.drawable.it_icon_giant_squid,
+        monochromeDrawable = AppIconResources.drawable.it_mono_giant_squid
     ),
     Joystick(
         title = R.string.app_icon_joystick,
@@ -534,6 +654,11 @@ enum class AppIcon(
         title = R.string.app_icon_diving,
         previewDrawable = AppIconResources.drawable.it_icon_diving,
         monochromeDrawable = AppIconResources.drawable.it_mono_diving
+    ),
+    Storybook(
+        title = R.string.app_icon_storybook,
+        previewDrawable = AppIconResources.drawable.it_icon_storybook,
+        monochromeDrawable = AppIconResources.drawable.it_mono_storybook
     ),
     Barbell(
         title = R.string.app_icon_barbell,
@@ -550,10 +675,20 @@ enum class AppIcon(
         previewDrawable = AppIconResources.drawable.it_icon_walkie_talkie,
         monochromeDrawable = AppIconResources.drawable.it_mono_walkie_talkie
     ),
+    Boomerang(
+        title = R.string.boomerang,
+        previewDrawable = AppIconResources.drawable.it_icon_boomerang,
+        monochromeDrawable = AppIconResources.drawable.it_mono_boomerang
+    ),
     Darts(
         title = R.string.app_icon_darts,
         previewDrawable = AppIconResources.drawable.it_icon_darts,
         monochromeDrawable = AppIconResources.drawable.it_mono_darts
+    ),
+    Dumplings(
+        title = R.string.app_icon_dumplings,
+        previewDrawable = AppIconResources.drawable.it_icon_dumplings,
+        monochromeDrawable = AppIconResources.drawable.it_mono_dumplings
     ),
     Locomotive(
         title = R.string.app_icon_locomotive,
@@ -595,6 +730,11 @@ enum class AppIcon(
         previewDrawable = AppIconResources.drawable.it_icon_magician,
         monochromeDrawable = AppIconResources.drawable.it_mono_magician
     ),
+    Caldera(
+        title = R.string.app_icon_caldera,
+        previewDrawable = AppIconResources.drawable.it_icon_caldera,
+        monochromeDrawable = AppIconResources.drawable.it_mono_caldera
+    ),
     PeacockFeather(
         title = R.string.texture_peacock_feather,
         previewDrawable = AppIconResources.drawable.it_icon_peacock_feather,
@@ -604,6 +744,11 @@ enum class AppIcon(
         title = R.string.app_icon_knight,
         previewDrawable = AppIconResources.drawable.it_icon_knight,
         monochromeDrawable = AppIconResources.drawable.it_mono_knight
+    ),
+    Synthwave(
+        title = R.string.code_background_synthwave,
+        previewDrawable = AppIconResources.drawable.it_icon_synthwave,
+        monochromeDrawable = AppIconResources.drawable.it_mono_synthwave
     ),
     Jade(
         title = R.string.app_icon_jade,
@@ -620,6 +765,11 @@ enum class AppIcon(
         previewDrawable = AppIconResources.drawable.it_icon_loch_ness,
         monochromeDrawable = AppIconResources.drawable.it_mono_loch_ness
     ),
+    BlackHole(
+        title = R.string.app_icon_black_hole,
+        previewDrawable = AppIconResources.drawable.it_icon_black_hole,
+        monochromeDrawable = AppIconResources.drawable.it_mono_black_hole
+    ),
     FlyingCarpet(
         title = R.string.app_icon_flying_carpet,
         previewDrawable = AppIconResources.drawable.it_icon_flying_carpet,
@@ -634,6 +784,11 @@ enum class AppIcon(
         title = R.string.app_icon_dragonfly,
         previewDrawable = AppIconResources.drawable.it_icon_dragonfly,
         monochromeDrawable = AppIconResources.drawable.it_mono_dragonfly
+    ),
+    DeepSea(
+        title = R.string.app_icon_deep_sea,
+        previewDrawable = AppIconResources.drawable.it_icon_deep_sea,
+        monochromeDrawable = AppIconResources.drawable.it_mono_deep_sea
     ),
     Sprocket(
         title = R.string.app_icon_sprocket,
@@ -660,10 +815,30 @@ enum class AppIcon(
         previewDrawable = AppIconResources.drawable.it_icon_facet,
         monochromeDrawable = AppIconResources.drawable.it_mono_facet
     ),
+    Fries(
+        title = R.string.app_icon_fries,
+        previewDrawable = AppIconResources.drawable.it_icon_fries,
+        monochromeDrawable = AppIconResources.drawable.it_mono_fries
+    ),
     Pyramid(
         title = R.string.app_icon_pyramid,
         previewDrawable = AppIconResources.drawable.it_icon_pyramid,
         monochromeDrawable = AppIconResources.drawable.it_mono_pyramid
+    ),
+    Crossroads(
+        title = R.string.app_icon_crossroads,
+        previewDrawable = AppIconResources.drawable.it_icon_crossroads,
+        monochromeDrawable = AppIconResources.drawable.it_mono_crossroads
+    ),
+    SpermWhale(
+        title = R.string.app_icon_sperm_whale,
+        previewDrawable = AppIconResources.drawable.it_icon_sperm_whale,
+        monochromeDrawable = AppIconResources.drawable.it_mono_sperm_whale
+    ),
+    Elephant(
+        title = R.string.app_icon_elephant,
+        previewDrawable = AppIconResources.drawable.it_icon_elephant,
+        monochromeDrawable = AppIconResources.drawable.it_mono_elephant
     ),
     Glass(
         title = R.string.app_icon_glass,
@@ -674,6 +849,16 @@ enum class AppIcon(
         title = R.string.app_icon_droplets,
         previewDrawable = AppIconResources.drawable.it_icon_droplets,
         monochromeDrawable = AppIconResources.drawable.it_mono_droplets
+    ),
+    FlyingButtress(
+        title = R.string.app_icon_flying_buttress,
+        previewDrawable = AppIconResources.drawable.it_icon_flying_buttress,
+        monochromeDrawable = AppIconResources.drawable.it_mono_flying_buttress
+    ),
+    GoldenKey(
+        title = R.string.app_icon_golden_key,
+        previewDrawable = AppIconResources.drawable.it_icon_golden_key,
+        monochromeDrawable = AppIconResources.drawable.it_mono_golden_key
     ),
     Butterfly(
         title = R.string.app_icon_butterfly,
@@ -705,10 +890,35 @@ enum class AppIcon(
         previewDrawable = AppIconResources.drawable.it_icon_peaks,
         monochromeDrawable = AppIconResources.drawable.it_mono_peaks
     ),
+    StagBeetle(
+        title = R.string.app_icon_stag_beetle,
+        previewDrawable = AppIconResources.drawable.it_icon_stag_beetle,
+        monochromeDrawable = AppIconResources.drawable.it_mono_stag_beetle
+    ),
+    WizardHat(
+        title = R.string.app_icon_wizard_hat,
+        previewDrawable = AppIconResources.drawable.it_icon_wizard_hat,
+        monochromeDrawable = AppIconResources.drawable.it_mono_wizard_hat
+    ),
+    Waffles(
+        title = R.string.app_icon_waffles,
+        previewDrawable = AppIconResources.drawable.it_icon_waffles,
+        monochromeDrawable = AppIconResources.drawable.it_mono_waffles
+    ),
     Pinball(
         title = R.string.app_icon_pinball,
         previewDrawable = AppIconResources.drawable.it_icon_pinball,
         monochromeDrawable = AppIconResources.drawable.it_mono_pinball
+    ),
+    MushroomGrove(
+        title = R.string.app_icon_mushroom_grove,
+        previewDrawable = AppIconResources.drawable.it_icon_mushroom_grove,
+        monochromeDrawable = AppIconResources.drawable.it_mono_mushroom_grove
+    ),
+    Walrus(
+        title = R.string.app_icon_walrus,
+        previewDrawable = AppIconResources.drawable.it_icon_walrus,
+        monochromeDrawable = AppIconResources.drawable.it_mono_walrus
     ),
     Volcano(
         title = R.string.fractal_palette_xf_volcano,
@@ -724,6 +934,11 @@ enum class AppIcon(
         title = R.string.app_icon_iris,
         previewDrawable = AppIconResources.drawable.it_icon_iris,
         monochromeDrawable = AppIconResources.drawable.it_mono_iris
+    ),
+    TidalWave(
+        title = R.string.app_icon_tidal_wave,
+        previewDrawable = AppIconResources.drawable.it_icon_tidal_wave,
+        monochromeDrawable = AppIconResources.drawable.it_mono_tidal_wave
     ),
     Rally(
         title = R.string.app_icon_rally,
@@ -745,6 +960,11 @@ enum class AppIcon(
         previewDrawable = AppIconResources.drawable.it_icon_lotus,
         monochromeDrawable = AppIconResources.drawable.it_mono_lotus
     ),
+    Campfire(
+        title = R.string.app_icon_campfire,
+        previewDrawable = AppIconResources.drawable.it_icon_campfire,
+        monochromeDrawable = AppIconResources.drawable.it_mono_campfire
+    ),
     Kaleidoscope(
         title = R.string.kaleidoscope,
         previewDrawable = AppIconResources.drawable.it_icon_kaleidoscope,
@@ -759,6 +979,21 @@ enum class AppIcon(
         title = R.string.app_icon_jazz,
         previewDrawable = AppIconResources.drawable.it_icon_jazz,
         monochromeDrawable = AppIconResources.drawable.it_mono_jazz
+    ),
+    Stairwell(
+        title = R.string.app_icon_stairwell,
+        previewDrawable = AppIconResources.drawable.it_icon_stairwell,
+        monochromeDrawable = AppIconResources.drawable.it_mono_stairwell
+    ),
+    DeepSpace(
+        title = R.string.code_background_deep_space,
+        previewDrawable = AppIconResources.drawable.it_icon_deep_space,
+        monochromeDrawable = AppIconResources.drawable.it_mono_deep_space
+    ),
+    Zebra(
+        title = R.string.app_icon_zebra,
+        previewDrawable = AppIconResources.drawable.it_icon_zebra,
+        monochromeDrawable = AppIconResources.drawable.it_mono_zebra
     ),
     Sushi(
         title = R.string.app_icon_sushi,
@@ -775,6 +1010,16 @@ enum class AppIcon(
         previewDrawable = AppIconResources.drawable.it_icon_forest,
         monochromeDrawable = AppIconResources.drawable.it_mono_forest
     ),
+    PolarCircle(
+        title = R.string.app_icon_polar_circle,
+        previewDrawable = AppIconResources.drawable.it_icon_polar_circle,
+        monochromeDrawable = AppIconResources.drawable.it_mono_polar_circle
+    ),
+    JungleTemple(
+        title = R.string.app_icon_jungle_temple,
+        previewDrawable = AppIconResources.drawable.it_icon_jungle_temple,
+        monochromeDrawable = AppIconResources.drawable.it_mono_jungle_temple
+    ),
     Fire(
         title = R.string.fractal_palette_fire,
         previewDrawable = AppIconResources.drawable.it_icon_fire,
@@ -784,6 +1029,11 @@ enum class AppIcon(
         title = R.string.app_icon_cat,
         previewDrawable = AppIconResources.drawable.it_icon_cat,
         monochromeDrawable = AppIconResources.drawable.it_mono_cat
+    ),
+    MeteorShower(
+        title = R.string.texture_meteor_shower,
+        previewDrawable = AppIconResources.drawable.it_icon_meteor_shower,
+        monochromeDrawable = AppIconResources.drawable.it_mono_meteor_shower
     ),
     Dragon(
         title = R.string.app_icon_dragon,
@@ -810,6 +1060,11 @@ enum class AppIcon(
         previewDrawable = AppIconResources.drawable.it_icon_satin,
         monochromeDrawable = AppIconResources.drawable.it_mono_satin
     ),
+    Sheep(
+        title = R.string.app_icon_sheep,
+        previewDrawable = AppIconResources.drawable.it_icon_sheep,
+        monochromeDrawable = AppIconResources.drawable.it_mono_sheep
+    ),
     Walnut(
         title = R.string.app_icon_walnut,
         previewDrawable = AppIconResources.drawable.it_icon_walnut,
@@ -819,6 +1074,11 @@ enum class AppIcon(
         title = R.string.texture_mist,
         previewDrawable = AppIconResources.drawable.it_icon_mist,
         monochromeDrawable = AppIconResources.drawable.it_mono_mist
+    ),
+    Raccoon(
+        title = R.string.app_icon_raccoon,
+        previewDrawable = AppIconResources.drawable.it_icon_raccoon,
+        monochromeDrawable = AppIconResources.drawable.it_mono_raccoon
     ),
     Cypress(
         title = R.string.app_icon_cypress,
@@ -840,10 +1100,25 @@ enum class AppIcon(
         previewDrawable = AppIconResources.drawable.it_icon_viaduct,
         monochromeDrawable = AppIconResources.drawable.it_mono_viaduct
     ),
+    Goldfish(
+        title = R.string.app_icon_goldfish,
+        previewDrawable = AppIconResources.drawable.it_icon_goldfish,
+        monochromeDrawable = AppIconResources.drawable.it_mono_goldfish
+    ),
+    MoonRabbit(
+        title = R.string.app_icon_moon_rabbit,
+        previewDrawable = AppIconResources.drawable.it_icon_moon_rabbit,
+        monochromeDrawable = AppIconResources.drawable.it_mono_moon_rabbit
+    ),
     Ginkgo(
         title = R.string.app_icon_ginkgo,
         previewDrawable = AppIconResources.drawable.it_icon_ginkgo,
         monochromeDrawable = AppIconResources.drawable.it_mono_ginkgo
+    ),
+    HoneyJar(
+        title = R.string.app_icon_honey_jar,
+        previewDrawable = AppIconResources.drawable.it_icon_honey_jar,
+        monochromeDrawable = AppIconResources.drawable.it_mono_honey_jar
     ),
     Wren(
         title = R.string.app_icon_wren,
@@ -859,6 +1134,11 @@ enum class AppIcon(
         title = R.string.app_icon_hare,
         previewDrawable = AppIconResources.drawable.it_icon_hare,
         monochromeDrawable = AppIconResources.drawable.it_mono_hare
+    ),
+    PaperTheatre(
+        title = R.string.app_icon_paper_theatre,
+        previewDrawable = AppIconResources.drawable.it_icon_paper_theatre,
+        monochromeDrawable = AppIconResources.drawable.it_mono_paper_theatre
     ),
     Magnolia(
         title = R.string.app_icon_magnolia,
@@ -890,6 +1170,11 @@ enum class AppIcon(
         previewDrawable = AppIconResources.drawable.it_icon_shortwave,
         monochromeDrawable = AppIconResources.drawable.it_mono_shortwave
     ),
+    Pavilion(
+        title = R.string.app_icon_pavilion,
+        previewDrawable = AppIconResources.drawable.it_icon_pavilion,
+        monochromeDrawable = AppIconResources.drawable.it_mono_pavilion
+    ),
     IceCave(
         title = R.string.app_icon_ice_cave,
         previewDrawable = AppIconResources.drawable.it_icon_ice_cave,
@@ -905,6 +1190,11 @@ enum class AppIcon(
         previewDrawable = AppIconResources.drawable.it_icon_basalt,
         monochromeDrawable = AppIconResources.drawable.it_mono_basalt
     ),
+    Platypus(
+        title = R.string.app_icon_platypus,
+        previewDrawable = AppIconResources.drawable.it_icon_platypus,
+        monochromeDrawable = AppIconResources.drawable.it_mono_platypus
+    ),
     Trench(
         title = R.string.app_icon_trench,
         previewDrawable = AppIconResources.drawable.it_icon_trench,
@@ -915,15 +1205,35 @@ enum class AppIcon(
         previewDrawable = AppIconResources.drawable.it_icon_rock_arch,
         monochromeDrawable = AppIconResources.drawable.it_mono_rock_arch
     ),
+    ClockTower(
+        title = R.string.app_icon_clock_tower,
+        previewDrawable = AppIconResources.drawable.it_icon_clock_tower,
+        monochromeDrawable = AppIconResources.drawable.it_mono_clock_tower
+    ),
     MilkyWay(
         title = R.string.app_icon_milky_way,
         previewDrawable = AppIconResources.drawable.it_icon_milky_way,
         monochromeDrawable = AppIconResources.drawable.it_mono_milky_way
     ),
+    AsteroidBelt(
+        title = R.string.app_icon_asteroid_belt,
+        previewDrawable = AppIconResources.drawable.it_icon_asteroid_belt,
+        monochromeDrawable = AppIconResources.drawable.it_mono_asteroid_belt
+    ),
     RedPanda(
         title = R.string.app_icon_red_panda,
         previewDrawable = AppIconResources.drawable.it_icon_red_panda,
         monochromeDrawable = AppIconResources.drawable.it_mono_red_panda
+    ),
+    Vault(
+        title = R.string.app_icon_vault,
+        previewDrawable = AppIconResources.drawable.it_icon_vault,
+        monochromeDrawable = AppIconResources.drawable.it_mono_vault
+    ),
+    Workshop(
+        title = R.string.app_icon_workshop,
+        previewDrawable = AppIconResources.drawable.it_icon_workshop,
+        monochromeDrawable = AppIconResources.drawable.it_mono_workshop
     ),
     Hops(
         title = R.string.app_icon_hops,
@@ -940,6 +1250,11 @@ enum class AppIcon(
         previewDrawable = AppIconResources.drawable.it_icon_blackberries,
         monochromeDrawable = AppIconResources.drawable.it_mono_blackberries
     ),
+    PolarNight(
+        title = R.string.app_icon_polar_night,
+        previewDrawable = AppIconResources.drawable.it_icon_polar_night,
+        monochromeDrawable = AppIconResources.drawable.it_mono_polar_night
+    ),
     LunaMoth(
         title = R.string.app_icon_luna_moth,
         previewDrawable = AppIconResources.drawable.it_icon_luna_moth,
@@ -950,10 +1265,20 @@ enum class AppIcon(
         previewDrawable = AppIconResources.drawable.it_icon_pinecones,
         monochromeDrawable = AppIconResources.drawable.it_mono_pinecones
     ),
+    LightningStorm(
+        title = R.string.app_icon_lightning_storm,
+        previewDrawable = AppIconResources.drawable.it_icon_lightning_storm,
+        monochromeDrawable = AppIconResources.drawable.it_mono_lightning_storm
+    ),
     Compass(
         title = R.string.app_icon_compass,
         previewDrawable = AppIconResources.drawable.it_icon_compass,
         monochromeDrawable = AppIconResources.drawable.it_mono_compass
+    ),
+    Onyx(
+        title = R.string.app_icon_onyx,
+        previewDrawable = AppIconResources.drawable.it_icon_onyx,
+        monochromeDrawable = AppIconResources.drawable.it_mono_onyx
     ),
     Luggage(
         title = R.string.app_icon_luggage,
@@ -970,6 +1295,11 @@ enum class AppIcon(
         previewDrawable = AppIconResources.drawable.it_icon_chess,
         monochromeDrawable = AppIconResources.drawable.it_mono_chess
     ),
+    Parrot(
+        title = R.string.app_icon_parrot,
+        previewDrawable = AppIconResources.drawable.it_icon_parrot,
+        monochromeDrawable = AppIconResources.drawable.it_mono_parrot
+    ),
     Headphones(
         title = R.string.app_icon_headphones,
         previewDrawable = AppIconResources.drawable.it_icon_headphones,
@@ -980,15 +1310,35 @@ enum class AppIcon(
         previewDrawable = AppIconResources.drawable.it_icon_candlelight,
         monochromeDrawable = AppIconResources.drawable.it_mono_candlelight
     ),
+    Axolotl(
+        title = R.string.app_icon_axolotl,
+        previewDrawable = AppIconResources.drawable.it_icon_axolotl,
+        monochromeDrawable = AppIconResources.drawable.it_mono_axolotl
+    ),
     Gaslight(
         title = R.string.app_icon_gaslight,
         previewDrawable = AppIconResources.drawable.it_icon_gaslight,
         monochromeDrawable = AppIconResources.drawable.it_mono_gaslight
     ),
+    Swamp(
+        title = R.string.app_icon_swamp,
+        previewDrawable = AppIconResources.drawable.it_icon_swamp,
+        monochromeDrawable = AppIconResources.drawable.it_mono_swamp
+    ),
     Rooftops(
         title = R.string.app_icon_rooftops,
         previewDrawable = AppIconResources.drawable.it_icon_rooftops,
         monochromeDrawable = AppIconResources.drawable.it_mono_rooftops
+    ),
+    Europa(
+        title = R.string.app_icon_europa,
+        previewDrawable = AppIconResources.drawable.it_icon_europa,
+        monochromeDrawable = AppIconResources.drawable.it_mono_europa
+    ),
+    Graphite(
+        title = R.string.graphite,
+        previewDrawable = AppIconResources.drawable.it_icon_graphite,
+        monochromeDrawable = AppIconResources.drawable.it_mono_graphite
     ),
     Glasshouse(
         title = R.string.app_icon_glasshouse,
@@ -1010,6 +1360,26 @@ enum class AppIcon(
         previewDrawable = AppIconResources.drawable.it_icon_pomegranate,
         monochromeDrawable = AppIconResources.drawable.it_mono_pomegranate
     ),
+    Obelisk(
+        title = R.string.app_icon_obelisk,
+        previewDrawable = AppIconResources.drawable.it_icon_obelisk,
+        monochromeDrawable = AppIconResources.drawable.it_mono_obelisk
+    ),
+    Monsoon(
+        title = R.string.app_icon_monsoon,
+        previewDrawable = AppIconResources.drawable.it_icon_monsoon,
+        monochromeDrawable = AppIconResources.drawable.it_mono_monsoon
+    ),
+    HorseheadNebula(
+        title = R.string.app_icon_horsehead_nebula,
+        previewDrawable = AppIconResources.drawable.it_icon_horsehead_nebula,
+        monochromeDrawable = AppIconResources.drawable.it_mono_horsehead_nebula
+    ),
+    Capybara(
+        title = R.string.app_icon_capybara,
+        previewDrawable = AppIconResources.drawable.it_icon_capybara,
+        monochromeDrawable = AppIconResources.drawable.it_mono_capybara
+    ),
     StarAnise(
         title = R.string.app_icon_star_anise,
         previewDrawable = AppIconResources.drawable.it_icon_star_anise,
@@ -1024,6 +1394,11 @@ enum class AppIcon(
         title = R.string.app_icon_amber,
         previewDrawable = AppIconResources.drawable.it_icon_amber,
         monochromeDrawable = AppIconResources.drawable.it_mono_amber
+    ),
+    Crocodile(
+        title = R.string.app_icon_crocodile,
+        previewDrawable = AppIconResources.drawable.it_icon_crocodile,
+        monochromeDrawable = AppIconResources.drawable.it_mono_crocodile
     ),
     Ladybug(
         title = R.string.app_icon_ladybug,
@@ -1045,30 +1420,75 @@ enum class AppIcon(
         previewDrawable = AppIconResources.drawable.it_icon_aurora,
         monochromeDrawable = AppIconResources.drawable.it_mono_aurora
     ),
+    Sapphire(
+        title = R.string.app_icon_sapphire,
+        previewDrawable = AppIconResources.drawable.it_icon_sapphire,
+        monochromeDrawable = AppIconResources.drawable.it_mono_sapphire
+    ),
     CoralSilk(
         title = R.string.app_icon_coral_silk,
         previewDrawable = AppIconResources.drawable.it_icon_coral_silk,
         monochromeDrawable = AppIconResources.drawable.it_mono_coral_silk
+    ),
+    SolarPanels(
+        title = R.string.app_icon_solar_panels,
+        previewDrawable = AppIconResources.drawable.it_icon_solar_panels,
+        monochromeDrawable = AppIconResources.drawable.it_mono_solar_panels
+    ),
+    WitchHut(
+        title = R.string.app_icon_witch_hut,
+        previewDrawable = AppIconResources.drawable.it_icon_witch_hut,
+        monochromeDrawable = AppIconResources.drawable.it_mono_witch_hut
     ),
     Nordic(
         title = R.string.app_icon_nordic,
         previewDrawable = AppIconResources.drawable.it_icon_nordic,
         monochromeDrawable = AppIconResources.drawable.it_mono_nordic
     ),
+    Hippo(
+        title = R.string.app_icon_hippo,
+        previewDrawable = AppIconResources.drawable.it_icon_hippo,
+        monochromeDrawable = AppIconResources.drawable.it_mono_hippo
+    ),
     Tram(
         title = R.string.app_icon_tram,
         previewDrawable = AppIconResources.drawable.it_icon_tram,
         monochromeDrawable = AppIconResources.drawable.it_mono_tram
+    ),
+    CelestialSphere(
+        title = R.string.app_icon_celestial_sphere,
+        previewDrawable = AppIconResources.drawable.it_icon_celestial_sphere,
+        monochromeDrawable = AppIconResources.drawable.it_mono_celestial_sphere
+    ),
+    MoonlitKeep(
+        title = R.string.app_icon_moonlit_keep,
+        previewDrawable = AppIconResources.drawable.it_icon_moonlit_keep,
+        monochromeDrawable = AppIconResources.drawable.it_mono_moonlit_keep
+    ),
+    HauntedHouse(
+        title = R.string.app_icon_haunted_house,
+        previewDrawable = AppIconResources.drawable.it_icon_haunted_house,
+        monochromeDrawable = AppIconResources.drawable.it_mono_haunted_house
     ),
     Billiards(
         title = R.string.app_icon_billiards,
         previewDrawable = AppIconResources.drawable.it_icon_billiards,
         monochromeDrawable = AppIconResources.drawable.it_mono_billiards
     ),
+    PirateShip(
+        title = R.string.app_icon_pirate_ship,
+        previewDrawable = AppIconResources.drawable.it_icon_pirate_ship,
+        monochromeDrawable = AppIconResources.drawable.it_mono_pirate_ship
+    ),
     Orion(
         title = R.string.app_icon_orion,
         previewDrawable = AppIconResources.drawable.it_icon_orion,
         monochromeDrawable = AppIconResources.drawable.it_mono_orion
+    ),
+    Equinox(
+        title = R.string.app_icon_equinox,
+        previewDrawable = AppIconResources.drawable.it_icon_equinox,
+        monochromeDrawable = AppIconResources.drawable.it_mono_equinox
     ),
     Confetti(
         title = R.string.confetti,
@@ -1090,15 +1510,55 @@ enum class AppIcon(
         previewDrawable = AppIconResources.drawable.it_icon_tiger,
         monochromeDrawable = AppIconResources.drawable.it_mono_tiger
     ),
+    LunarValley(
+        title = R.string.app_icon_lunar_valley,
+        previewDrawable = AppIconResources.drawable.it_icon_lunar_valley,
+        monochromeDrawable = AppIconResources.drawable.it_mono_lunar_valley
+    ),
+    Cinnabar(
+        title = R.string.app_icon_cinnabar,
+        previewDrawable = AppIconResources.drawable.it_icon_cinnabar,
+        monochromeDrawable = AppIconResources.drawable.it_mono_cinnabar
+    ),
+    Highlands(
+        title = R.string.app_icon_highlands,
+        previewDrawable = AppIconResources.drawable.it_icon_highlands,
+        monochromeDrawable = AppIconResources.drawable.it_mono_highlands
+    ),
     Strawberry(
         title = R.string.app_icon_strawberry,
         previewDrawable = AppIconResources.drawable.it_icon_strawberry,
         monochromeDrawable = AppIconResources.drawable.it_mono_strawberry
     ),
+    Amethyst(
+        title = R.string.fractal_palette_amethyst,
+        previewDrawable = AppIconResources.drawable.it_icon_amethyst,
+        monochromeDrawable = AppIconResources.drawable.it_mono_amethyst
+    ),
     Disco(
         title = R.string.app_icon_disco,
         previewDrawable = AppIconResources.drawable.it_icon_disco,
         monochromeDrawable = AppIconResources.drawable.it_mono_disco
+    ),
+    Shutters(
+        title = R.string.app_icon_shutters,
+        previewDrawable = AppIconResources.drawable.it_icon_shutters,
+        monochromeDrawable = AppIconResources.drawable.it_mono_shutters
+    ),
+    Neptune(
+        title = R.string.app_icon_neptune,
+        previewDrawable = AppIconResources.drawable.it_icon_neptune,
+        monochromeDrawable = AppIconResources.drawable.it_mono_neptune
+    ),
+    CapeHorn(
+        title = R.string.app_icon_cape_horn,
+        previewDrawable = AppIconResources.drawable.it_icon_cape_horn,
+        monochromeDrawable = AppIconResources.drawable.it_mono_cape_horn
+    ),
+    Corgi(
+        title = R.string.app_icon_corgi,
+        previewDrawable = AppIconResources.drawable.it_icon_corgi,
+        monochromeDrawable = AppIconResources.drawable.it_mono_corgi
     ),
     Fern(
         title = R.string.app_icon_fern,
@@ -1109,6 +1569,11 @@ enum class AppIcon(
         title = R.string.app_icon_koi,
         previewDrawable = AppIconResources.drawable.it_icon_koi,
         monochromeDrawable = AppIconResources.drawable.it_mono_koi
+    ),
+    SavannaSun(
+        title = R.string.app_icon_savanna_sun,
+        previewDrawable = AppIconResources.drawable.it_icon_savanna_sun,
+        monochromeDrawable = AppIconResources.drawable.it_mono_savanna_sun
     ),
     Savannah(
         title = R.string.app_icon_savannah,
@@ -1124,6 +1589,26 @@ enum class AppIcon(
         title = R.string.app_icon_coral,
         previewDrawable = AppIconResources.drawable.it_icon_coral,
         monochromeDrawable = AppIconResources.drawable.it_mono_coral
+    ),
+    NightTrain(
+        title = R.string.app_icon_night_train,
+        previewDrawable = AppIconResources.drawable.it_icon_night_train,
+        monochromeDrawable = AppIconResources.drawable.it_mono_night_train
+    ),
+    PillarsOfCreation(
+        title = R.string.app_icon_pillars_of_creation,
+        previewDrawable = AppIconResources.drawable.it_icon_pillars_of_creation,
+        monochromeDrawable = AppIconResources.drawable.it_mono_pillars_of_creation
+    ),
+    Silk(
+        title = R.string.app_icon_silk,
+        previewDrawable = AppIconResources.drawable.it_icon_silk,
+        monochromeDrawable = AppIconResources.drawable.it_mono_silk
+    ),
+    BrushedBrass(
+        title = R.string.app_icon_brushed_brass,
+        previewDrawable = AppIconResources.drawable.it_icon_brushed_brass,
+        monochromeDrawable = AppIconResources.drawable.it_mono_brushed_brass
     ),
     Dominoes(
         title = R.string.app_icon_dominoes,
@@ -1150,15 +1635,35 @@ enum class AppIcon(
         previewDrawable = AppIconResources.drawable.it_icon_peacock,
         monochromeDrawable = AppIconResources.drawable.it_mono_peacock
     ),
+    EnchantedMirror(
+        title = R.string.app_icon_enchanted_mirror,
+        previewDrawable = AppIconResources.drawable.it_icon_enchanted_mirror,
+        monochromeDrawable = AppIconResources.drawable.it_mono_enchanted_mirror
+    ),
     Cassette(
         title = R.string.app_icon_cassette,
         previewDrawable = AppIconResources.drawable.it_icon_cassette,
         monochromeDrawable = AppIconResources.drawable.it_mono_cassette
     ),
+    BlueHour(
+        title = R.string.app_background_mountains,
+        previewDrawable = AppIconResources.drawable.it_icon_blue_hour,
+        monochromeDrawable = AppIconResources.drawable.it_mono_blue_hour
+    ),
+    MiniGolf(
+        title = R.string.app_icon_mini_golf,
+        previewDrawable = AppIconResources.drawable.it_icon_mini_golf,
+        monochromeDrawable = AppIconResources.drawable.it_mono_mini_golf
+    ),
     Castle(
         title = R.string.app_icon_castle,
         previewDrawable = AppIconResources.drawable.it_icon_castle,
         monochromeDrawable = AppIconResources.drawable.it_mono_castle
+    ),
+    Taiga(
+        title = R.string.app_icon_taiga,
+        previewDrawable = AppIconResources.drawable.it_icon_taiga,
+        monochromeDrawable = AppIconResources.drawable.it_mono_taiga
     ),
     Watermelon(
         title = R.string.app_icon_watermelon,
@@ -1170,15 +1675,35 @@ enum class AppIcon(
         previewDrawable = AppIconResources.drawable.it_icon_eruption,
         monochromeDrawable = AppIconResources.drawable.it_mono_eruption
     ),
+    MountainPass(
+        title = R.string.app_icon_mountain_pass,
+        previewDrawable = AppIconResources.drawable.it_icon_mountain_pass,
+        monochromeDrawable = AppIconResources.drawable.it_mono_mountain_pass
+    ),
     Daisy(
         title = R.string.app_icon_daisy,
         previewDrawable = AppIconResources.drawable.it_icon_daisy,
         monochromeDrawable = AppIconResources.drawable.it_mono_daisy
     ),
+    SwimmingPool(
+        title = R.string.app_icon_swimming_pool,
+        previewDrawable = AppIconResources.drawable.it_icon_swimming_pool,
+        monochromeDrawable = AppIconResources.drawable.it_mono_swimming_pool
+    ),
+    Mercury(
+        title = R.string.app_icon_mercury,
+        previewDrawable = AppIconResources.drawable.it_icon_mercury,
+        monochromeDrawable = AppIconResources.drawable.it_mono_mercury
+    ),
     Comet(
         title = R.string.app_icon_comet,
         previewDrawable = AppIconResources.drawable.it_icon_comet,
         monochromeDrawable = AppIconResources.drawable.it_mono_comet
+    ),
+    PinCushion(
+        title = R.string.app_icon_pin_cushion,
+        previewDrawable = AppIconResources.drawable.it_icon_pin_cushion,
+        monochromeDrawable = AppIconResources.drawable.it_mono_pin_cushion
     ),
     Bauhaus(
         title = R.string.app_icon_bauhaus,
@@ -1195,6 +1720,11 @@ enum class AppIcon(
         previewDrawable = AppIconResources.drawable.it_icon_frosted_steel,
         monochromeDrawable = AppIconResources.drawable.it_mono_frosted_steel
     ),
+    Alabaster(
+        title = R.string.app_icon_alabaster,
+        previewDrawable = AppIconResources.drawable.it_icon_alabaster,
+        monochromeDrawable = AppIconResources.drawable.it_mono_alabaster
+    ),
     Citrus(
         title = R.string.app_icon_citrus,
         previewDrawable = AppIconResources.drawable.it_icon_citrus,
@@ -1205,15 +1735,40 @@ enum class AppIcon(
         previewDrawable = AppIconResources.drawable.it_icon_kiwi,
         monochromeDrawable = AppIconResources.drawable.it_mono_kiwi
     ),
+    Tuscany(
+        title = R.string.app_icon_tuscany,
+        previewDrawable = AppIconResources.drawable.it_icon_tuscany,
+        monochromeDrawable = AppIconResources.drawable.it_mono_tuscany
+    ),
+    CanyonRiver(
+        title = R.string.app_icon_canyon_river,
+        previewDrawable = AppIconResources.drawable.it_icon_canyon_river,
+        monochromeDrawable = AppIconResources.drawable.it_mono_canyon_river
+    ),
     Gouache(
         title = R.string.app_icon_gouache,
         previewDrawable = AppIconResources.drawable.it_icon_gouache,
         monochromeDrawable = AppIconResources.drawable.it_mono_gouache
     ),
+    Headwaters(
+        title = R.string.app_icon_headwaters,
+        previewDrawable = AppIconResources.drawable.it_icon_headwaters,
+        monochromeDrawable = AppIconResources.drawable.it_mono_headwaters
+    ),
     Sneakers(
         title = R.string.app_icon_sneakers,
         previewDrawable = AppIconResources.drawable.it_icon_sneakers,
         monochromeDrawable = AppIconResources.drawable.it_mono_sneakers
+    ),
+    MarsDunes(
+        title = R.string.app_icon_mars_dunes,
+        previewDrawable = AppIconResources.drawable.it_icon_mars_dunes,
+        monochromeDrawable = AppIconResources.drawable.it_mono_mars_dunes
+    ),
+    Sandcastle(
+        title = R.string.app_icon_sandcastle,
+        previewDrawable = AppIconResources.drawable.it_icon_sandcastle,
+        monochromeDrawable = AppIconResources.drawable.it_mono_sandcastle
     ),
     Mosaic(
         title = R.string.app_icon_mosaic,
@@ -1240,10 +1795,20 @@ enum class AppIcon(
         previewDrawable = AppIconResources.drawable.it_icon_bamboo,
         monochromeDrawable = AppIconResources.drawable.it_mono_bamboo
     ),
+    Linen(
+        title = R.string.app_icon_linen,
+        previewDrawable = AppIconResources.drawable.it_icon_linen,
+        monochromeDrawable = AppIconResources.drawable.it_mono_linen
+    ),
     Dunes(
         title = R.string.app_icon_dunes,
         previewDrawable = AppIconResources.drawable.it_icon_dunes,
         monochromeDrawable = AppIconResources.drawable.it_mono_dunes
+    ),
+    Titan(
+        title = R.string.app_icon_titan,
+        previewDrawable = AppIconResources.drawable.it_icon_titan,
+        monochromeDrawable = AppIconResources.drawable.it_mono_titan
     ),
     Windmill(
         title = R.string.app_icon_windmill,
@@ -1254,6 +1819,11 @@ enum class AppIcon(
         title = R.string.app_icon_lavender,
         previewDrawable = AppIconResources.drawable.it_icon_lavender,
         monochromeDrawable = AppIconResources.drawable.it_mono_lavender
+    ),
+    Pluto(
+        title = R.string.app_icon_pluto,
+        previewDrawable = AppIconResources.drawable.it_icon_pluto,
+        monochromeDrawable = AppIconResources.drawable.it_mono_pluto
     ),
     Dusk(
         title = R.string.app_icon_dusk,
@@ -1275,10 +1845,25 @@ enum class AppIcon(
         previewDrawable = AppIconResources.drawable.it_icon_sailboat,
         monochromeDrawable = AppIconResources.drawable.it_mono_sailboat
     ),
+    Tundra(
+        title = R.string.app_icon_tundra,
+        previewDrawable = AppIconResources.drawable.it_icon_tundra,
+        monochromeDrawable = AppIconResources.drawable.it_mono_tundra
+    ),
+    Mesas(
+        title = R.string.app_icon_mesas,
+        previewDrawable = AppIconResources.drawable.it_icon_mesas,
+        monochromeDrawable = AppIconResources.drawable.it_mono_mesas
+    ),
     Origami(
         title = R.string.app_icon_origami,
         previewDrawable = AppIconResources.drawable.it_icon_origami,
         monochromeDrawable = AppIconResources.drawable.it_mono_origami
+    ),
+    Terrarium(
+        title = R.string.app_icon_terrarium,
+        previewDrawable = AppIconResources.drawable.it_icon_terrarium,
+        monochromeDrawable = AppIconResources.drawable.it_mono_terrarium
     ),
     Lagoon(
         title = R.string.app_icon_lagoon,
@@ -1289,6 +1874,11 @@ enum class AppIcon(
         title = R.string.app_icon_maple,
         previewDrawable = AppIconResources.drawable.it_icon_maple,
         monochromeDrawable = AppIconResources.drawable.it_mono_maple
+    ),
+    Enceladus(
+        title = R.string.app_icon_enceladus,
+        previewDrawable = AppIconResources.drawable.it_icon_enceladus,
+        monochromeDrawable = AppIconResources.drawable.it_mono_enceladus
     ),
     Pop(
         title = R.string.app_icon_pop,
@@ -1305,15 +1895,30 @@ enum class AppIcon(
         previewDrawable = AppIconResources.drawable.it_icon_groove,
         monochromeDrawable = AppIconResources.drawable.it_mono_groove
     ),
+    SeaGlass(
+        title = R.string.app_icon_sea_glass,
+        previewDrawable = AppIconResources.drawable.it_icon_sea_glass,
+        monochromeDrawable = AppIconResources.drawable.it_mono_sea_glass
+    ),
     Santorini(
         title = R.string.app_icon_santorini,
         previewDrawable = AppIconResources.drawable.it_icon_santorini,
         monochromeDrawable = AppIconResources.drawable.it_mono_santorini
     ),
+    DeadSea(
+        title = R.string.app_icon_dead_sea,
+        previewDrawable = AppIconResources.drawable.it_icon_dead_sea,
+        monochromeDrawable = AppIconResources.drawable.it_mono_dead_sea
+    ),
     Cherry(
         title = R.string.app_icon_cherry,
         previewDrawable = AppIconResources.drawable.it_icon_cherry,
         monochromeDrawable = AppIconResources.drawable.it_mono_cherry
+    ),
+    Reef(
+        title = R.string.app_icon_reef,
+        previewDrawable = AppIconResources.drawable.it_icon_reef,
+        monochromeDrawable = AppIconResources.drawable.it_mono_reef
     ),
     Bee(
         title = R.string.app_icon_bee,
@@ -1325,6 +1930,11 @@ enum class AppIcon(
         previewDrawable = AppIconResources.drawable.it_icon_sage_marble,
         monochromeDrawable = AppIconResources.drawable.it_mono_sage_marble
     ),
+    Portico(
+        title = R.string.app_icon_portico,
+        previewDrawable = AppIconResources.drawable.it_icon_portico,
+        monochromeDrawable = AppIconResources.drawable.it_mono_portico
+    ),
     Argyle(
         title = R.string.app_icon_argyle,
         previewDrawable = AppIconResources.drawable.it_icon_argyle,
@@ -1335,6 +1945,16 @@ enum class AppIcon(
         previewDrawable = AppIconResources.drawable.it_icon_frost_violet,
         monochromeDrawable = AppIconResources.drawable.it_mono_frost_violet
     ),
+    Pleiades(
+        title = R.string.app_icon_pleiades,
+        previewDrawable = AppIconResources.drawable.it_icon_pleiades,
+        monochromeDrawable = AppIconResources.drawable.it_mono_pleiades
+    ),
+    TwinSuns(
+        title = R.string.app_icon_twin_suns,
+        previewDrawable = AppIconResources.drawable.it_icon_twin_suns,
+        monochromeDrawable = AppIconResources.drawable.it_mono_twin_suns
+    ),
     Sakura(
         title = R.string.app_icon_sakura,
         previewDrawable = AppIconResources.drawable.it_icon_sakura,
@@ -1344,6 +1964,16 @@ enum class AppIcon(
         title = R.string.app_icon_lunation,
         previewDrawable = AppIconResources.drawable.it_icon_lunation,
         monochromeDrawable = AppIconResources.drawable.it_mono_lunation
+    ),
+    Alpenglow(
+        title = R.string.app_icon_alpenglow,
+        previewDrawable = AppIconResources.drawable.it_icon_alpenglow,
+        monochromeDrawable = AppIconResources.drawable.it_mono_alpenglow
+    ),
+    Moonrise(
+        title = R.string.app_icon_moonrise,
+        previewDrawable = AppIconResources.drawable.it_icon_moonrise,
+        monochromeDrawable = AppIconResources.drawable.it_mono_moonrise
     ),
     Glacier(
         title = R.string.app_icon_glacier,
@@ -1370,6 +2000,11 @@ enum class AppIcon(
         previewDrawable = AppIconResources.drawable.it_icon_dino,
         monochromeDrawable = AppIconResources.drawable.it_mono_dino
     ),
+    Supernova(
+        title = R.string.texture_supernova,
+        previewDrawable = AppIconResources.drawable.it_icon_supernova,
+        monochromeDrawable = AppIconResources.drawable.it_mono_supernova
+    ),
     Ramen(
         title = R.string.app_icon_ramen,
         previewDrawable = AppIconResources.drawable.it_icon_ramen,
@@ -1380,10 +2015,35 @@ enum class AppIcon(
         previewDrawable = AppIconResources.drawable.it_icon_pearl,
         monochromeDrawable = AppIconResources.drawable.it_mono_pearl
     ),
+    Cantilever(
+        title = R.string.app_icon_cantilever,
+        previewDrawable = AppIconResources.drawable.it_icon_cantilever,
+        monochromeDrawable = AppIconResources.drawable.it_mono_cantilever
+    ),
+    Breeze(
+        title = R.string.app_icon_breeze,
+        previewDrawable = AppIconResources.drawable.it_icon_breeze,
+        monochromeDrawable = AppIconResources.drawable.it_mono_breeze
+    ),
+    Atrium(
+        title = R.string.app_icon_atrium,
+        previewDrawable = AppIconResources.drawable.it_icon_atrium,
+        monochromeDrawable = AppIconResources.drawable.it_mono_atrium
+    ),
     RoseQuartz(
         title = R.string.app_icon_rose_quartz,
         previewDrawable = AppIconResources.drawable.it_icon_rose_quartz,
         monochromeDrawable = AppIconResources.drawable.it_mono_rose_quartz
+    ),
+    Iceberg(
+        title = R.string.app_icon_iceberg,
+        previewDrawable = AppIconResources.drawable.it_icon_iceberg,
+        monochromeDrawable = AppIconResources.drawable.it_mono_iceberg
+    ),
+    WhiteNights(
+        title = R.string.app_icon_white_nights,
+        previewDrawable = AppIconResources.drawable.it_icon_white_nights,
+        monochromeDrawable = AppIconResources.drawable.it_mono_white_nights
     ),
     Slate(
         title = R.string.app_icon_slate,
@@ -1440,30 +2100,70 @@ enum class AppIcon(
         previewDrawable = AppIconResources.drawable.it_icon_kite,
         monochromeDrawable = AppIconResources.drawable.it_mono_kite
     ),
+    Drawbridge(
+        title = R.string.app_icon_drawbridge,
+        previewDrawable = AppIconResources.drawable.it_icon_drawbridge,
+        monochromeDrawable = AppIconResources.drawable.it_mono_drawbridge
+    ),
     Coffee(
         title = R.string.coffee,
         previewDrawable = AppIconResources.drawable.it_icon_coffee,
         monochromeDrawable = AppIconResources.drawable.it_mono_coffee
+    ),
+    SkatePark(
+        title = R.string.app_icon_skate_park,
+        previewDrawable = AppIconResources.drawable.it_icon_skate_park,
+        monochromeDrawable = AppIconResources.drawable.it_mono_skate_park
     ),
     Vintage(
         title = R.string.vintage,
         previewDrawable = AppIconResources.drawable.it_icon_vintage,
         monochromeDrawable = AppIconResources.drawable.it_mono_vintage
     ),
+    CloudSea(
+        title = R.string.app_icon_cloud_sea,
+        previewDrawable = AppIconResources.drawable.it_icon_cloud_sea,
+        monochromeDrawable = AppIconResources.drawable.it_mono_cloud_sea
+    ),
+    Cupcake(
+        title = R.string.app_icon_cupcake,
+        previewDrawable = AppIconResources.drawable.it_icon_cupcake,
+        monochromeDrawable = AppIconResources.drawable.it_mono_cupcake
+    ),
     Bubbles(
         title = R.string.collage_transition_bubbles,
         previewDrawable = AppIconResources.drawable.it_icon_bubbles,
         monochromeDrawable = AppIconResources.drawable.it_mono_bubbles
+    ),
+    Courtyard(
+        title = R.string.app_icon_courtyard,
+        previewDrawable = AppIconResources.drawable.it_icon_courtyard,
+        monochromeDrawable = AppIconResources.drawable.it_mono_courtyard
+    ),
+    InkWash(
+        title = R.string.gmic_filter_ink_wash,
+        previewDrawable = AppIconResources.drawable.it_icon_ink_wash,
+        monochromeDrawable = AppIconResources.drawable.it_mono_ink_wash
     ),
     SoftRelief(
         title = R.string.app_icon_soft_relief,
         previewDrawable = AppIconResources.drawable.it_icon_soft_relief,
         monochromeDrawable = AppIconResources.drawable.it_mono_soft_relief
     ),
+    Skylight(
+        title = R.string.app_icon_skylight,
+        previewDrawable = AppIconResources.drawable.it_icon_skylight,
+        monochromeDrawable = AppIconResources.drawable.it_mono_skylight
+    ),
     Hearts(
         title = R.string.collage_transition_hearts,
         previewDrawable = AppIconResources.drawable.it_icon_hearts,
         monochromeDrawable = AppIconResources.drawable.it_mono_hearts
+    ),
+    Mirage(
+        title = R.string.app_icon_mirage,
+        previewDrawable = AppIconResources.drawable.it_icon_mirage,
+        monochromeDrawable = AppIconResources.drawable.it_mono_mirage
     ),
     Rainbow(
         title = R.string.rainbow,
@@ -1479,6 +2179,21 @@ enum class AppIcon(
         title = R.string.app_icon_tulips,
         previewDrawable = AppIconResources.drawable.it_icon_tulips,
         monochromeDrawable = AppIconResources.drawable.it_mono_tulips
+    ),
+    Sandstone(
+        title = R.string.app_icon_sandstone,
+        previewDrawable = AppIconResources.drawable.it_icon_sandstone,
+        monochromeDrawable = AppIconResources.drawable.it_mono_sandstone
+    ),
+    Chinchilla(
+        title = R.string.app_icon_chinchilla,
+        previewDrawable = AppIconResources.drawable.it_icon_chinchilla,
+        monochromeDrawable = AppIconResources.drawable.it_mono_chinchilla
+    ),
+    Cloister(
+        title = R.string.app_icon_cloister,
+        previewDrawable = AppIconResources.drawable.it_icon_cloister,
+        monochromeDrawable = AppIconResources.drawable.it_mono_cloister
     ),
     Nami(
         title = R.string.app_icon_nami,
@@ -1505,6 +2220,16 @@ enum class AppIcon(
         previewDrawable = AppIconResources.drawable.it_icon_donuts,
         monochromeDrawable = AppIconResources.drawable.it_mono_donuts
     ),
+    Igloo(
+        title = R.string.app_icon_igloo,
+        previewDrawable = AppIconResources.drawable.it_icon_igloo,
+        monochromeDrawable = AppIconResources.drawable.it_mono_igloo
+    ),
+    SewingMachine(
+        title = R.string.app_icon_sewing_machine,
+        previewDrawable = AppIconResources.drawable.it_icon_sewing_machine,
+        monochromeDrawable = AppIconResources.drawable.it_mono_sewing_machine
+    ),
     Snow(
         title = R.string.snow,
         previewDrawable = AppIconResources.drawable.it_icon_snow,
@@ -1520,6 +2245,11 @@ enum class AppIcon(
         previewDrawable = AppIconResources.drawable.it_icon_parchment,
         monochromeDrawable = AppIconResources.drawable.it_mono_parchment
     ),
+    DesertRuins(
+        title = R.string.app_icon_desert_ruins,
+        previewDrawable = AppIconResources.drawable.it_icon_desert_ruins,
+        monochromeDrawable = AppIconResources.drawable.it_mono_desert_ruins
+    ),
     Ducklings(
         title = R.string.app_icon_ducklings,
         previewDrawable = AppIconResources.drawable.it_icon_ducklings,
@@ -1530,6 +2260,11 @@ enum class AppIcon(
         previewDrawable = AppIconResources.drawable.it_icon_popcorn,
         monochromeDrawable = AppIconResources.drawable.it_mono_popcorn
     ),
+    Peach(
+        title = R.string.app_icon_peach,
+        previewDrawable = AppIconResources.drawable.it_icon_peach,
+        monochromeDrawable = AppIconResources.drawable.it_mono_peach
+    ),
     DryGarden(
         title = R.string.app_icon_dry_garden,
         previewDrawable = AppIconResources.drawable.it_icon_dry_garden,
@@ -1539,6 +2274,11 @@ enum class AppIcon(
         title = R.string.texture_paper,
         previewDrawable = AppIconResources.drawable.it_icon_deckle,
         monochromeDrawable = AppIconResources.drawable.it_mono_deckle
+    ),
+    RoseGold(
+        title = R.string.app_icon_rose_gold,
+        previewDrawable = AppIconResources.drawable.it_icon_rose_gold,
+        monochromeDrawable = AppIconResources.drawable.it_mono_rose_gold
     ),
     Houndstooth(
         title = R.string.texture_houndstooth,
@@ -1575,6 +2315,11 @@ enum class AppIcon(
         previewDrawable = AppIconResources.drawable.it_icon_headland,
         monochromeDrawable = AppIconResources.drawable.it_mono_headland
     ),
+    CandyLand(
+        title = R.string.app_icon_candy_land,
+        previewDrawable = AppIconResources.drawable.it_icon_candy_land,
+        monochromeDrawable = AppIconResources.drawable.it_mono_candy_land
+    ),
     Kingfisher(
         title = R.string.app_icon_kingfisher,
         previewDrawable = AppIconResources.drawable.it_icon_kingfisher,
@@ -1589,6 +2334,11 @@ enum class AppIcon(
         title = R.string.app_icon_puffin,
         previewDrawable = AppIconResources.drawable.it_icon_puffin,
         monochromeDrawable = AppIconResources.drawable.it_mono_puffin
+    ),
+    Burger(
+        title = R.string.app_icon_burger,
+        previewDrawable = AppIconResources.drawable.it_icon_burger,
+        monochromeDrawable = AppIconResources.drawable.it_mono_burger
     ),
     Crab(
         title = R.string.app_icon_crab,
@@ -1605,6 +2355,11 @@ enum class AppIcon(
         previewDrawable = AppIconResources.drawable.it_icon_squirrel,
         monochromeDrawable = AppIconResources.drawable.it_mono_squirrel
     ),
+    Travertine(
+        title = R.string.app_icon_travertine,
+        previewDrawable = AppIconResources.drawable.it_icon_travertine,
+        monochromeDrawable = AppIconResources.drawable.it_mono_travertine
+    ),
     Thistle(
         title = R.string.app_icon_thistle,
         previewDrawable = AppIconResources.drawable.it_icon_thistle,
@@ -1620,6 +2375,16 @@ enum class AppIcon(
         previewDrawable = AppIconResources.drawable.it_icon_seahorse,
         monochromeDrawable = AppIconResources.drawable.it_mono_seahorse
     ),
+    SnowyCabin(
+        title = R.string.app_icon_snowy_cabin,
+        previewDrawable = AppIconResources.drawable.it_icon_snowy_cabin,
+        monochromeDrawable = AppIconResources.drawable.it_mono_snowy_cabin
+    ),
+    Tulle(
+        title = R.string.app_icon_tulle,
+        previewDrawable = AppIconResources.drawable.it_icon_tulle,
+        monochromeDrawable = AppIconResources.drawable.it_mono_tulle
+    ),
     Hummingbird(
         title = R.string.app_icon_hummingbird,
         previewDrawable = AppIconResources.drawable.it_icon_hummingbird,
@@ -1629,6 +2394,11 @@ enum class AppIcon(
         title = R.string.app_icon_chameleon,
         previewDrawable = AppIconResources.drawable.it_icon_chameleon,
         monochromeDrawable = AppIconResources.drawable.it_mono_chameleon
+    ),
+    Frog(
+        title = R.string.app_icon_frog,
+        previewDrawable = AppIconResources.drawable.it_icon_frog,
+        monochromeDrawable = AppIconResources.drawable.it_mono_frog
     ),
     Artichoke(
         title = R.string.app_icon_artichoke,
@@ -1685,6 +2455,16 @@ enum class AppIcon(
         previewDrawable = AppIconResources.drawable.it_icon_fountain,
         monochromeDrawable = AppIconResources.drawable.it_mono_fountain
     ),
+    Giraffe(
+        title = R.string.app_icon_giraffe,
+        previewDrawable = AppIconResources.drawable.it_icon_giraffe,
+        monochromeDrawable = AppIconResources.drawable.it_mono_giraffe
+    ),
+    Venus(
+        title = R.string.app_icon_venus,
+        previewDrawable = AppIconResources.drawable.it_icon_venus,
+        monochromeDrawable = AppIconResources.drawable.it_mono_venus
+    ),
     Astrolabe(
         title = R.string.app_icon_astrolabe,
         previewDrawable = AppIconResources.drawable.it_icon_astrolabe,
@@ -1695,20 +2475,55 @@ enum class AppIcon(
         previewDrawable = AppIconResources.drawable.it_icon_opera_house,
         monochromeDrawable = AppIconResources.drawable.it_mono_opera_house
     ),
+    FloatingIslands(
+        title = R.string.app_icon_floating_islands,
+        previewDrawable = AppIconResources.drawable.it_icon_floating_islands,
+        monochromeDrawable = AppIconResources.drawable.it_mono_floating_islands
+    ),
     BowTie(
         title = R.string.app_icon_bow_tie,
         previewDrawable = AppIconResources.drawable.it_icon_bow_tie,
         monochromeDrawable = AppIconResources.drawable.it_mono_bow_tie
+    ),
+    AncientAqueduct(
+        title = R.string.app_icon_ancient_aqueduct,
+        previewDrawable = AppIconResources.drawable.it_icon_ancient_aqueduct,
+        monochromeDrawable = AppIconResources.drawable.it_mono_ancient_aqueduct
+    ),
+    Mouse(
+        title = R.string.app_icon_mouse,
+        previewDrawable = AppIconResources.drawable.it_icon_mouse,
+        monochromeDrawable = AppIconResources.drawable.it_mono_mouse
+    ),
+    Cheese(
+        title = R.string.app_icon_cheese,
+        previewDrawable = AppIconResources.drawable.it_icon_cheese,
+        monochromeDrawable = AppIconResources.drawable.it_mono_cheese
     ),
     RollerSkate(
         title = R.string.app_icon_roller_skate,
         previewDrawable = AppIconResources.drawable.it_icon_roller_skate,
         monochromeDrawable = AppIconResources.drawable.it_mono_roller_skate
     ),
+    RicePaper(
+        title = R.string.app_icon_rice_paper,
+        previewDrawable = AppIconResources.drawable.it_icon_rice_paper,
+        monochromeDrawable = AppIconResources.drawable.it_mono_rice_paper
+    ),
+    PalmIsland(
+        title = R.string.app_icon_palm_island,
+        previewDrawable = AppIconResources.drawable.it_icon_palm_island,
+        monochromeDrawable = AppIconResources.drawable.it_mono_palm_island
+    ),
     FriedEgg(
         title = R.string.app_icon_fried_egg,
         previewDrawable = AppIconResources.drawable.it_icon_fried_egg,
         monochromeDrawable = AppIconResources.drawable.it_mono_fried_egg
+    ),
+    Flamingo(
+        title = R.string.app_icon_flamingo,
+        previewDrawable = AppIconResources.drawable.it_icon_flamingo,
+        monochromeDrawable = AppIconResources.drawable.it_mono_flamingo
     ),
     PaperPlane(
         title = R.string.app_icon_paper_plane,
@@ -1720,6 +2535,16 @@ enum class AppIcon(
         previewDrawable = AppIconResources.drawable.it_icon_water_pistol,
         monochromeDrawable = AppIconResources.drawable.it_mono_water_pistol
     ),
+    Slingshot(
+        title = R.string.app_icon_slingshot,
+        previewDrawable = AppIconResources.drawable.it_icon_slingshot,
+        monochromeDrawable = AppIconResources.drawable.it_mono_slingshot
+    ),
+    BubbleTea(
+        title = R.string.app_icon_bubble_tea,
+        previewDrawable = AppIconResources.drawable.it_icon_bubble_tea,
+        monochromeDrawable = AppIconResources.drawable.it_mono_bubble_tea
+    ),
     Pizza(
         title = R.string.app_icon_pizza,
         previewDrawable = AppIconResources.drawable.it_icon_pizza,
@@ -1730,10 +2555,35 @@ enum class AppIcon(
         previewDrawable = AppIconResources.drawable.it_icon_pencil_shavings,
         monochromeDrawable = AppIconResources.drawable.it_mono_pencil_shavings
     ),
+    FerrisWheel(
+        title = R.string.app_icon_ferris_wheel,
+        previewDrawable = AppIconResources.drawable.it_icon_ferris_wheel,
+        monochromeDrawable = AppIconResources.drawable.it_mono_ferris_wheel
+    ),
     Telephone(
         title = R.string.app_icon_telephone,
         previewDrawable = AppIconResources.drawable.it_icon_telephone,
         monochromeDrawable = AppIconResources.drawable.it_mono_telephone
+    ),
+    Piglet(
+        title = R.string.app_icon_piglet,
+        previewDrawable = AppIconResources.drawable.it_icon_piglet,
+        monochromeDrawable = AppIconResources.drawable.it_mono_piglet
+    ),
+    Ruby(
+        title = R.string.app_icon_ruby,
+        previewDrawable = AppIconResources.drawable.it_icon_ruby,
+        monochromeDrawable = AppIconResources.drawable.it_mono_ruby
+    ),
+    HotAirBalloon(
+        title = R.string.app_icon_hot_air_balloon,
+        previewDrawable = AppIconResources.drawable.it_icon_hot_air_balloon,
+        monochromeDrawable = AppIconResources.drawable.it_mono_hot_air_balloon
+    ),
+    CloudPalace(
+        title = R.string.app_icon_cloud_palace,
+        previewDrawable = AppIconResources.drawable.it_icon_cloud_palace,
+        monochromeDrawable = AppIconResources.drawable.it_mono_cloud_palace
     ),
     Lemonade(
         title = R.string.app_icon_lemonade,
@@ -1770,6 +2620,11 @@ enum class AppIcon(
         previewDrawable = AppIconResources.drawable.it_icon_wedding,
         monochromeDrawable = AppIconResources.drawable.it_mono_wedding
     ),
+    Taco(
+        title = R.string.app_icon_taco,
+        previewDrawable = AppIconResources.drawable.it_icon_taco,
+        monochromeDrawable = AppIconResources.drawable.it_mono_taco
+    ),
     Detective(
         title = R.string.app_icon_detective,
         previewDrawable = AppIconResources.drawable.it_icon_detective,
@@ -1790,10 +2645,20 @@ enum class AppIcon(
         previewDrawable = AppIconResources.drawable.it_icon_opals,
         monochromeDrawable = AppIconResources.drawable.it_mono_opals
     ),
+    Meerkat(
+        title = R.string.app_icon_meerkat,
+        previewDrawable = AppIconResources.drawable.it_icon_meerkat,
+        monochromeDrawable = AppIconResources.drawable.it_mono_meerkat
+    ),
     Watercolors(
         title = R.string.app_icon_watercolors,
         previewDrawable = AppIconResources.drawable.it_icon_watercolors,
         monochromeDrawable = AppIconResources.drawable.it_mono_watercolors
+    ),
+    Redwoods(
+        title = R.string.app_icon_redwoods,
+        previewDrawable = AppIconResources.drawable.it_icon_redwoods,
+        monochromeDrawable = AppIconResources.drawable.it_mono_redwoods
     ),
     Pinboard(
         title = R.string.app_icon_pinboard,
@@ -1810,6 +2675,11 @@ enum class AppIcon(
         previewDrawable = AppIconResources.drawable.it_icon_diary,
         monochromeDrawable = AppIconResources.drawable.it_mono_diary
     ),
+    Sundial(
+        title = R.string.app_icon_sundial,
+        previewDrawable = AppIconResources.drawable.it_icon_sundial,
+        monochromeDrawable = AppIconResources.drawable.it_mono_sundial
+    ),
     TeddyBear(
         title = R.string.app_icon_teddy_bear,
         previewDrawable = AppIconResources.drawable.it_icon_teddy_bear,
@@ -1825,6 +2695,11 @@ enum class AppIcon(
         previewDrawable = AppIconResources.drawable.it_icon_picnic,
         monochromeDrawable = AppIconResources.drawable.it_mono_picnic
     ),
+    HayBales(
+        title = R.string.app_icon_hay_bales,
+        previewDrawable = AppIconResources.drawable.it_icon_hay_bales,
+        monochromeDrawable = AppIconResources.drawable.it_mono_hay_bales
+    ),
     Cottage(
         title = R.string.app_icon_cottage,
         previewDrawable = AppIconResources.drawable.it_icon_cottage,
@@ -1834,6 +2709,11 @@ enum class AppIcon(
         title = R.string.app_icon_eucalyptus,
         previewDrawable = AppIconResources.drawable.it_icon_eucalyptus,
         monochromeDrawable = AppIconResources.drawable.it_mono_eucalyptus
+    ),
+    Hamster(
+        title = R.string.app_icon_hamster,
+        previewDrawable = AppIconResources.drawable.it_icon_hamster,
+        monochromeDrawable = AppIconResources.drawable.it_mono_hamster
     ),
     Dandelion(
         title = R.string.app_icon_dandelion,
@@ -1855,6 +2735,11 @@ enum class AppIcon(
         previewDrawable = AppIconResources.drawable.it_icon_terns,
         monochromeDrawable = AppIconResources.drawable.it_mono_terns
     ),
+    Alpaca(
+        title = R.string.app_icon_alpaca,
+        previewDrawable = AppIconResources.drawable.it_icon_alpaca,
+        monochromeDrawable = AppIconResources.drawable.it_mono_alpaca
+    ),
     Sketchbook(
         title = R.string.app_icon_sketchbook,
         previewDrawable = AppIconResources.drawable.it_icon_sketchbook,
@@ -1865,15 +2750,40 @@ enum class AppIcon(
         previewDrawable = AppIconResources.drawable.it_icon_drafting,
         monochromeDrawable = AppIconResources.drawable.it_mono_drafting
     ),
+    Swallows(
+        title = R.string.app_icon_swallows,
+        previewDrawable = AppIconResources.drawable.it_icon_swallows,
+        monochromeDrawable = AppIconResources.drawable.it_mono_swallows
+    ),
+    Koala(
+        title = R.string.app_icon_koala,
+        previewDrawable = AppIconResources.drawable.it_icon_koala,
+        monochromeDrawable = AppIconResources.drawable.it_mono_koala
+    ),
     Rangefinder(
         title = R.string.camera,
         previewDrawable = AppIconResources.drawable.it_icon_rangefinder,
         monochromeDrawable = AppIconResources.drawable.it_mono_rangefinder
     ),
+    Monkey(
+        title = R.string.app_icon_monkey,
+        previewDrawable = AppIconResources.drawable.it_icon_monkey,
+        monochromeDrawable = AppIconResources.drawable.it_mono_monkey
+    ),
+    RiceFields(
+        title = R.string.app_icon_rice_fields,
+        previewDrawable = AppIconResources.drawable.it_icon_rice_fields,
+        monochromeDrawable = AppIconResources.drawable.it_mono_rice_fields
+    ),
     Needlework(
         title = R.string.app_icon_needlework,
         previewDrawable = AppIconResources.drawable.it_icon_needlework,
         monochromeDrawable = AppIconResources.drawable.it_mono_needlework
+    ),
+    AlpineLake(
+        title = R.string.app_icon_alpine_lake,
+        previewDrawable = AppIconResources.drawable.it_icon_alpine_lake,
+        monochromeDrawable = AppIconResources.drawable.it_mono_alpine_lake
     ),
     Palette(
         title = R.string.palette,
@@ -1885,6 +2795,16 @@ enum class AppIcon(
         previewDrawable = AppIconResources.drawable.it_icon_atoll,
         monochromeDrawable = AppIconResources.drawable.it_mono_atoll
     ),
+    Penguin(
+        title = R.string.app_icon_penguin,
+        previewDrawable = AppIconResources.drawable.it_icon_penguin,
+        monochromeDrawable = AppIconResources.drawable.it_mono_penguin
+    ),
+    RoyalGarden(
+        title = R.string.app_icon_royal_garden,
+        previewDrawable = AppIconResources.drawable.it_icon_royal_garden,
+        monochromeDrawable = AppIconResources.drawable.it_mono_royal_garden
+    ),
     Snowdrifts(
         title = R.string.app_icon_snowdrifts,
         previewDrawable = AppIconResources.drawable.it_icon_snowdrifts,
@@ -1894,6 +2814,11 @@ enum class AppIcon(
         title = R.string.app_icon_hot_springs,
         previewDrawable = AppIconResources.drawable.it_icon_hot_springs,
         monochromeDrawable = AppIconResources.drawable.it_mono_hot_springs
+    ),
+    FlyingFish(
+        title = R.string.app_icon_flying_fish,
+        previewDrawable = AppIconResources.drawable.it_icon_flying_fish,
+        monochromeDrawable = AppIconResources.drawable.it_mono_flying_fish
     ),
     Delta(
         title = R.string.app_icon_delta,
@@ -1925,20 +2850,50 @@ enum class AppIcon(
         previewDrawable = AppIconResources.drawable.it_icon_swan,
         monochromeDrawable = AppIconResources.drawable.it_mono_swan
     ),
+    MagicWand(
+        title = R.string.app_icon_magic_wand,
+        previewDrawable = AppIconResources.drawable.it_icon_magic_wand,
+        monochromeDrawable = AppIconResources.drawable.it_mono_magic_wand
+    ),
     Bluebells(
         title = R.string.app_icon_bluebells,
         previewDrawable = AppIconResources.drawable.it_icon_bluebells,
         monochromeDrawable = AppIconResources.drawable.it_mono_bluebells
+    ),
+    SkyRail(
+        title = R.string.app_icon_sky_rail,
+        previewDrawable = AppIconResources.drawable.it_icon_sky_rail,
+        monochromeDrawable = AppIconResources.drawable.it_mono_sky_rail
     ),
     Sloth(
         title = R.string.app_icon_sloth,
         previewDrawable = AppIconResources.drawable.it_icon_sloth,
         monochromeDrawable = AppIconResources.drawable.it_mono_sloth
     ),
+    SpringBlossom(
+        title = R.string.app_icon_spring_blossom,
+        previewDrawable = AppIconResources.drawable.it_icon_spring_blossom,
+        monochromeDrawable = AppIconResources.drawable.it_mono_spring_blossom
+    ),
+    SleepingBear(
+        title = R.string.app_icon_sleeping_bear,
+        previewDrawable = AppIconResources.drawable.it_icon_sleeping_bear,
+        monochromeDrawable = AppIconResources.drawable.it_mono_sleeping_bear
+    ),
     Cotton(
         title = R.string.app_icon_cotton,
         previewDrawable = AppIconResources.drawable.it_icon_cotton,
         monochromeDrawable = AppIconResources.drawable.it_mono_cotton
+    ),
+    Cookies(
+        title = R.string.app_icon_cookies,
+        previewDrawable = AppIconResources.drawable.it_icon_cookies,
+        monochromeDrawable = AppIconResources.drawable.it_mono_cookies
+    ),
+    Carrot(
+        title = R.string.app_icon_carrot,
+        previewDrawable = AppIconResources.drawable.it_icon_carrot,
+        monochromeDrawable = AppIconResources.drawable.it_mono_carrot
     ),
     Tea(
         title = R.string.app_icon_tea,
@@ -1970,6 +2925,11 @@ enum class AppIcon(
         previewDrawable = AppIconResources.drawable.it_icon_hourglass,
         monochromeDrawable = AppIconResources.drawable.it_mono_hourglass
     ),
+    HilltopVillage(
+        title = R.string.app_icon_hilltop_village,
+        previewDrawable = AppIconResources.drawable.it_icon_hilltop_village,
+        monochromeDrawable = AppIconResources.drawable.it_mono_hilltop_village
+    ),
     Paris(
         title = R.string.app_icon_paris,
         previewDrawable = AppIconResources.drawable.it_icon_paris,
@@ -1980,15 +2940,40 @@ enum class AppIcon(
         previewDrawable = AppIconResources.drawable.it_icon_patio,
         monochromeDrawable = AppIconResources.drawable.it_mono_patio
     ),
+    SealPup(
+        title = R.string.app_icon_seal_pup,
+        previewDrawable = AppIconResources.drawable.it_icon_seal_pup,
+        monochromeDrawable = AppIconResources.drawable.it_mono_seal_pup
+    ),
     Shoji(
         title = R.string.app_icon_shoji,
         previewDrawable = AppIconResources.drawable.it_icon_shoji,
         monochromeDrawable = AppIconResources.drawable.it_mono_shoji
     ),
+    Pancakes(
+        title = R.string.app_icon_pancakes,
+        previewDrawable = AppIconResources.drawable.it_icon_pancakes,
+        monochromeDrawable = AppIconResources.drawable.it_mono_pancakes
+    ),
+    Chick(
+        title = R.string.app_icon_chick,
+        previewDrawable = AppIconResources.drawable.it_icon_chick,
+        monochromeDrawable = AppIconResources.drawable.it_mono_chick
+    ),
+    Pufferfish(
+        title = R.string.app_icon_pufferfish,
+        previewDrawable = AppIconResources.drawable.it_icon_pufferfish,
+        monochromeDrawable = AppIconResources.drawable.it_mono_pufferfish
+    ),
     Sunroom(
         title = R.string.app_icon_sunroom,
         previewDrawable = AppIconResources.drawable.it_icon_sunroom,
         monochromeDrawable = AppIconResources.drawable.it_mono_sunroom
+    ),
+    IcePop(
+        title = R.string.app_icon_ice_pop,
+        previewDrawable = AppIconResources.drawable.it_icon_ice_pop,
+        monochromeDrawable = AppIconResources.drawable.it_mono_ice_pop
     ),
     Orchard(
         title = R.string.app_icon_orchard,
@@ -2005,6 +2990,11 @@ enum class AppIcon(
         previewDrawable = AppIconResources.drawable.it_icon_sundae,
         monochromeDrawable = AppIconResources.drawable.it_mono_sundae
     ),
+    Quiver(
+        title = R.string.app_icon_quiver,
+        previewDrawable = AppIconResources.drawable.it_icon_quiver,
+        monochromeDrawable = AppIconResources.drawable.it_mono_quiver
+    ),
     Pistachio(
         title = R.string.app_icon_pistachio,
         previewDrawable = AppIconResources.drawable.it_icon_pistachio,
@@ -2015,10 +3005,20 @@ enum class AppIcon(
         previewDrawable = AppIconResources.drawable.it_icon_porcelain,
         monochromeDrawable = AppIconResources.drawable.it_mono_porcelain
     ),
+    Wildflowers(
+        title = R.string.collage_transition_wildflowers,
+        previewDrawable = AppIconResources.drawable.it_icon_wildflowers,
+        monochromeDrawable = AppIconResources.drawable.it_mono_wildflowers
+    ),
     Monochrome(
         title = R.string.monochrome,
         previewDrawable = AppIconResources.drawable.it_icon_monochrome,
         monochromeDrawable = AppIconResources.drawable.it_mono_monochrome
+    ),
+    Pineapple(
+        title = R.string.app_icon_pineapple,
+        previewDrawable = AppIconResources.drawable.it_icon_pineapple,
+        monochromeDrawable = AppIconResources.drawable.it_mono_pineapple
     ),
     Chromatic(
         title = R.string.app_icon_chromatic,

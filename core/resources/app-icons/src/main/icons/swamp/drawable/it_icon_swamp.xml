@@ -1,0 +1,131 @@
+<!--
+  ~ ImageToolbox is an image editor for android
+  ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  ~
+  ~ You should have received a copy of the Apache License
+  ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
+  -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:pathData="M0 0H108V108H0Z"
+        android:fillColor="@color/it_swamp_background" />
+    <path
+        android:pathData="M0 0V67.5H18V52.5H21V46.5H25.5V31.5H28.5V36H30V25.5H33V27H37.5V33H39V25.5H45V24H48V28.5H51V19.5H58.5V22.5H63V27H64.5V24H73.5V33H78V42H81V52.5H88.5V66H108V0Z"
+        android:fillColor="#0A2935" />
+    <path
+        android:pathData="M16.5 27h7.5v46.5h-7.5ZM82.5 21h9v57h-9ZM21 58.5h6v18h-6ZM78 66h9v9h-9ZM0 72h31.5v6h-31.5ZM75 75h33v4.5h-33Z"
+        android:fillColor="#081E2B" />
+    <path
+        android:pathData="M22.5 81h25.5v1.5h-25.5ZM49.5 78h12v1.5h-12ZM67.5 81h22.5v1.5h-22.5ZM16.5 85.5h27v1.5h-27ZM49.5 90h22.5v1.5h-22.5ZM0 94.5h108v15h-108Z"
+        android:fillColor="#2B8470" />
+    <path
+        android:pathData="M34.5 76.5h1.5v1.5h-1.5ZM33 78h4.5v1.5h-4.5Z"
+        android:fillColor="#FD8D93" />
+    <path
+        android:pathData="M30 79.5h10.5v1.5h-10.5ZM28.5 81h7.5v1.5h-7.5ZM39 81h3v1.5h-3Z"
+        android:fillColor="#86C950" />
+    <path
+        android:pathData="M30 82.5h10.5v1.5h-10.5Z"
+        android:fillColor="#3F8B4E" />
+    <path
+        android:pathData="M51 82.5h1.5v1.5h-1.5ZM49.5 84h4.5v1.5h-4.5Z"
+        android:fillColor="#FD8D93" />
+    <path
+        android:pathData="M46.5 85.5h10.5v1.5h-10.5ZM45 87h7.5v1.5h-7.5ZM55.5 87h3v1.5h-3Z"
+        android:fillColor="#86C950" />
+    <path
+        android:pathData="M46.5 88.5h10.5v1.5h-10.5Z"
+        android:fillColor="#3F8B4E" />
+    <path
+        android:pathData="M67.5 79.5h1.5v1.5h-1.5ZM66 81h4.5v1.5h-4.5Z"
+        android:fillColor="#FD8D93" />
+    <path
+        android:pathData="M63 82.5h10.5v1.5h-10.5ZM61.5 84h7.5v1.5h-7.5ZM72 84h3v1.5h-3Z"
+        android:fillColor="#86C950" />
+    <path
+        android:pathData="M63 85.5h10.5v1.5h-10.5Z"
+        android:fillColor="#3F8B4E" />
+    <path
+        android:pathData="M25.5 46.5h1.5v4.5h-1.5ZM24 48h4.5v1.5h-4.5Z"
+        android:fillColor="#6FAE41" />
+    <path
+        android:pathData="M25.5 48h1.5v1.5h-1.5Z"
+        android:fillColor="#F6FF76" />
+    <path
+        android:pathData="M31.5 33h1.5v4.5h-1.5ZM30 34.5h4.5v1.5h-4.5Z"
+        android:fillColor="#6FAE41" />
+    <path
+        android:pathData="M31.5 34.5h1.5v1.5h-1.5Z"
+        android:fillColor="#F6FF76" />
+    <path
+        android:pathData="M57 27h1.5v4.5h-1.5ZM55.5 28.5h4.5v1.5h-4.5Z"
+        android:fillColor="#6FAE41" />
+    <path
+        android:pathData="M57 28.5h1.5v1.5h-1.5Z"
+        android:fillColor="#F6FF76" />
+    <path
+        android:pathData="M43.5 24h1.5v4.5h-1.5ZM42 25.5h4.5v1.5h-4.5Z"
+        android:fillColor="#6FAE41" />
+    <path
+        android:pathData="M43.5 25.5h1.5v1.5h-1.5Z"
+        android:fillColor="#F6FF76" />
+    <path
+        android:pathData="M79.5 39h1.5v4.5h-1.5ZM78 40.5h4.5v1.5h-4.5Z"
+        android:fillColor="#6FAE41" />
+    <path
+        android:pathData="M79.5 40.5h1.5v1.5h-1.5Z"
+        android:fillColor="#F6FF76" />
+    <path
+        android:pathData="M78 67.5h1.5v4.5h-1.5ZM76.5 69h4.5v1.5h-4.5Z"
+        android:fillColor="#6FAE41" />
+    <path
+        android:pathData="M78 69h1.5v1.5h-1.5Z"
+        android:fillColor="#F6FF76" />
+    <path
+        android:pathData="M30 64.5h1.5v4.5h-1.5ZM28.5 66h4.5v1.5h-4.5Z"
+        android:fillColor="#6FAE41" />
+    <path
+        android:pathData="M30 66h1.5v1.5h-1.5Z"
+        android:fillColor="#F6FF76" />
+    <path
+        android:pathData="M81 55.5h1.5v4.5h-1.5ZM79.5 57h4.5v1.5h-4.5Z"
+        android:fillColor="#6FAE41" />
+    <path
+        android:pathData="M81 57h1.5v1.5h-1.5Z"
+        android:fillColor="#F6FF76" />
+    <path
+        android:pathData="M64.5 24h1.5v4.5h-1.5ZM63 25.5h4.5v1.5h-4.5Z"
+        android:fillColor="#6FAE41" />
+    <path
+        android:pathData="M64.5 25.5h1.5v1.5h-1.5Z"
+        android:fillColor="#F6FF76" />
+    <group
+        android:scaleX="0.8"
+        android:scaleY="0.8"
+        android:translateX="12"
+        android:translateY="11">
+        <path
+            android:fillColor="#EFFB9B"
+            android:fillType="evenOdd"
+            android:pathData="@string/it_logo_pencil" />
+        <path
+            android:fillColor="#EFFB9B"
+            android:pathData="@string/it_logo_frame" />
+        <path
+            android:fillColor="#EFFB9B"
+            android:pathData="@string/it_logo_sun" />
+    </group>
+</vector>
