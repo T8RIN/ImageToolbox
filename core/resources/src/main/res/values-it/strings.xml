@@ -11451,4 +11451,16 @@
     <string name="widget_capsule">Capsula</string>
     <string name="widget">Widget</string>
     <string name="shortcut">Collegamento</string>
+    <string name="custom_tile">Riquadro personalizzato</string>
+    <string name="quick_settings_tile">Riquadro delle Impostazioni rapide</string>
+    <string name="add_quick_tile">Aggiungi riquadro</string>
+    <string name="quick_tile_sub">Apri uno strumento da Impostazioni rapide. Alcuni strumenti possono anche utilizzare uno screenshot o gli appunti.</string>
+    <string name="quick_tile_manual">Apri le Impostazioni rapide, tocca Modifica e aggiungi il riquadro personalizzato di Image Toolbox.</string>
+    <string name="quick_tile_full">Rimuovi un riquadro personalizzato di Image Toolbox dalle Impostazioni rapide per aggiungerne un altro.</string>
+    <string name="quick_tile_input">Origine dei dati</string>
+    <string name="help_quick_tile_create">Nella schermata principale, tocca l’icona del telefono con la freccia, scegli Riquadro delle Impostazioni rapide e seleziona uno strumento. Assegnagli un nome e scegli un’icona.</string>
+    <string name="help_quick_tile_input">Scegli come il riquadro avvia lo strumento. L’opzione Immagine dello schermo richiede l’autorizzazione ad acquisire lo schermo. L’opzione Appunti legge i contenuti compatibili solo quando tocchi il riquadro.</string>
+    <string name="help_quick_tile_add">Tocca Aggiungi. Su Android 13 e versioni successive, conferma la richiesta di sistema. Se non viene visualizzato alcun messaggio, modifica le Impostazioni rapide e aggiungi il riquadro personalizzato prima di crearne un altro.</string>
+    <string name="help_quick_tile_remove">Sposta o rimuovi i riquadri nell’editor delle Impostazioni rapide di Android. Quando rimuovi un riquadro personalizzato, liberi il suo posto per un altro strumento.</string>
+    <string name="quick_tile_no_input">Nessuna</string>
 </resources>

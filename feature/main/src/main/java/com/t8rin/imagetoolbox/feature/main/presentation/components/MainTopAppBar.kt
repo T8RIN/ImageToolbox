@@ -22,24 +22,12 @@ package com.t8rin.imagetoolbox.feature.main.presentation.components
 import android.net.Uri
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.staggeredgrid.LazyVerticalStaggeredGrid
-import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells
-import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridItemSpan
-import androidx.compose.foundation.lazy.staggeredgrid.items
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.DrawerState
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalTextStyle
@@ -47,9 +35,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarScrollBehavior
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -57,7 +43,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -71,40 +56,26 @@ import com.t8rin.imagetoolbox.core.resources.icons.BugReport
 import com.t8rin.imagetoolbox.core.resources.icons.Lightbulb
 import com.t8rin.imagetoolbox.core.resources.icons.MobileArrowUpRight
 import com.t8rin.imagetoolbox.core.resources.icons.PhotoPrints
-import com.t8rin.imagetoolbox.core.resources.icons.PushPin
 import com.t8rin.imagetoolbox.core.resources.icons.Settings
 import com.t8rin.imagetoolbox.core.settings.presentation.model.isFirstLaunch
 import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
 import com.t8rin.imagetoolbox.core.ui.utils.content_pickers.Picker
 import com.t8rin.imagetoolbox.core.ui.utils.content_pickers.rememberImagePicker
-import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppVersionPreReleaseFlavored
 import com.t8rin.imagetoolbox.core.ui.utils.helper.ContextUtils.canPinShortcuts
-import com.t8rin.imagetoolbox.core.ui.utils.helper.ContextUtils.createScreenShortcut
 import com.t8rin.imagetoolbox.core.ui.utils.helper.ProvidesValue
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
-import com.t8rin.imagetoolbox.core.ui.widget.color_picker.ColorSelection
 import com.t8rin.imagetoolbox.core.ui.widget.dialogs.OneTimeImagePickingDialog
-import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedAlertDialog
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedBadge
-import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedButton
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedIconButton
-import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedModalBottomSheet
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedTopAppBar
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedTopAppBarType
-import com.t8rin.imagetoolbox.core.ui.widget.enhanced.enhancedFlingBehavior
-import com.t8rin.imagetoolbox.core.ui.widget.enhanced.enhancedVerticalScroll
-import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
-import com.t8rin.imagetoolbox.core.ui.widget.modifier.fadingEdges
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.pulsate
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.rotateAnimation
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.scaleOnTap
 import com.t8rin.imagetoolbox.core.ui.widget.other.HelpTipsGradient
 import com.t8rin.imagetoolbox.core.ui.widget.other.TopAppBarEmoji
-import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceItem
-import com.t8rin.imagetoolbox.core.ui.widget.saver.ColorSaver
 import com.t8rin.imagetoolbox.core.ui.widget.sheets.ProcessImagesPreferenceSheet
-import com.t8rin.imagetoolbox.core.ui.widget.text.TitleItem
 import com.t8rin.imagetoolbox.core.ui.widget.text.marquee
 import com.t8rin.imagetoolbox.feature.help.presentation.HelpScreen
 import com.t8rin.imagetoolbox.feature.settings.presentation.SettingsScreen
@@ -169,11 +140,11 @@ private fun HelpTipsButton(onNavigate: (Screen) -> Unit) {
 @Composable
 private fun PinShortcutButton() {
     val context = LocalContext.current
-    val canPinShortcuts = context.canPinShortcuts()
-    val canPinWidgets = context.canPinWidgets()
-
-    if (!canPinShortcuts && !canPinWidgets) return
-
+    val items = buildList {
+        if (context.canPinWidgets()) add(HomeScreenItem.Widget)
+        if (context.canPinShortcuts()) add(HomeScreenItem.Shortcut)
+        add(HomeScreenItem.Tile)
+    }
     var showHomeScreenDialog by rememberSaveable {
         mutableStateOf(false)
     }
@@ -183,11 +154,8 @@ private fun PinShortcutButton() {
 
     EnhancedIconButton(
         onClick = {
-            when {
-                canPinWidgets && canPinShortcuts -> showHomeScreenDialog = true
-                canPinWidgets -> activeSheet = HomeScreenItem.Widget
-                else -> activeSheet = HomeScreenItem.Shortcut
-            }
+            if (items.size == 1) activeSheet = items.first()
+            else showHomeScreenDialog = true
         },
         forceMinimumInteractiveComponentSize = false
     ) {
@@ -197,186 +165,22 @@ private fun PinShortcutButton() {
         )
     }
 
-    if (canPinWidgets && canPinShortcuts) {
-        HomeScreenDialog(
-            visible = showHomeScreenDialog,
-            onDismiss = { showHomeScreenDialog = false },
-            onPick = { activeSheet = it }
-        )
-    }
+    HomeScreenDialog(
+        visible = showHomeScreenDialog,
+        items = items,
+        onDismiss = { showHomeScreenDialog = false },
+        onPick = { activeSheet = it }
+    )
 
-    if (canPinWidgets) {
-        WidgetPickerSheet(
-            visible = activeSheet == HomeScreenItem.Widget,
-            onDismiss = { activeSheet = if (it) HomeScreenItem.Widget else null }
-        )
-    }
+    WidgetPickerSheet(
+        visible = activeSheet == HomeScreenItem.Widget,
+        onDismiss = { activeSheet = if (it) HomeScreenItem.Widget else null }
+    )
 
-    if (canPinShortcuts) {
-        val settingsState = LocalSettingsState.current
-
-        val scope = rememberCoroutineScope()
-
-        EnhancedModalBottomSheet(
-            visible = activeSheet == HomeScreenItem.Shortcut,
-            onDismiss = { activeSheet = if (it) HomeScreenItem.Shortcut else null },
-            confirmButton = {
-                EnhancedButton(
-                    containerColor = MaterialTheme.colorScheme.primaryContainer,
-                    onClick = {
-                        activeSheet = null
-                    }
-                ) {
-                    Text(stringResource(R.string.close))
-                }
-            },
-            title = {
-                TitleItem(
-                    text = stringResource(R.string.create_shortcut),
-                    icon = Icons.Rounded.MobileArrowUpRight,
-                )
-            }
-        ) {
-            val screenList by remember(settingsState.screenList) {
-                derivedStateOf {
-                    settingsState.screenList.mapNotNull {
-                        Screen.entries.find { s -> s.id == it }
-                    }.distinctBy { it.id }.ifEmpty { Screen.entries }
-                }
-            }
-
-            var showShortcutPreviewDialog by rememberSaveable {
-                mutableStateOf(false)
-            }
-            var selectedScreenId by rememberSaveable {
-                mutableIntStateOf(-1)
-            }
-            val colorScheme = MaterialTheme.colorScheme
-            var shortcutColor by rememberSaveable(
-                selectedScreenId,
-                stateSaver = ColorSaver
-            ) {
-                mutableStateOf(colorScheme.primaryContainer)
-            }
-            val selectedScreen by remember(screenList, selectedScreenId) {
-                derivedStateOf {
-                    screenList.find { it.id == selectedScreenId }
-                }
-            }
-
-            EnhancedAlertDialog(
-                visible = showShortcutPreviewDialog,
-                onDismissRequest = { showShortcutPreviewDialog = false },
-                confirmButton = {
-                    EnhancedButton(
-                        onClick = {
-                            selectedScreen?.let { screen ->
-                                scope.launch {
-                                    context.createScreenShortcut(
-                                        screen = screen,
-                                        tint = shortcutColor,
-                                        onFailure = AppToastHost::showFailureToast
-                                    )
-                                }
-                            }
-                        }
-                    ) {
-                        Text(stringResource(R.string.add))
-                    }
-                },
-                dismissButton = {
-                    EnhancedButton(
-                        onClick = {
-                            showShortcutPreviewDialog = false
-                        },
-                        containerColor = MaterialTheme.colorScheme.secondaryContainer
-                    ) {
-                        Text(stringResource(R.string.close))
-                    }
-                },
-                icon = {
-                    Icon(
-                        imageVector = Icons.Rounded.MobileArrowUpRight,
-                        contentDescription = null
-                    )
-                },
-                title = {
-                    Text(
-                        text = stringResource(R.string.create_shortcut)
-                    )
-                },
-                text = {
-                    val state = rememberScrollState()
-                    Column(
-                        verticalArrangement = Arrangement.Center,
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        modifier = Modifier
-                            .fadingEdges(
-                                scrollableState = state,
-                                isVertical = true
-                            )
-                            .enhancedVerticalScroll(state)
-                    ) {
-                        Box(
-                            modifier = Modifier
-                                .background(Color.White, ShapeDefaults.circle)
-                                .padding(8.dp)
-                        ) {
-                            Icon(
-                                imageVector = selectedScreen?.icon
-                                    ?: Icons.Rounded.MobileArrowUpRight,
-                                contentDescription = null,
-                                tint = shortcutColor,
-                                modifier = Modifier.size(36.dp)
-                            )
-                        }
-                        Spacer(Modifier.height(16.dp))
-                        ColorSelection(
-                            value = shortcutColor,
-                            onValueChange = { shortcutColor = it }
-                        )
-                    }
-                }
-            )
-
-            LazyVerticalStaggeredGrid(
-                columns = StaggeredGridCells.Adaptive(250.dp),
-                contentPadding = PaddingValues(16.dp),
-                verticalItemSpacing = 8.dp,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                flingBehavior = enhancedFlingBehavior()
-            ) {
-                item(
-                    span = StaggeredGridItemSpan.FullLine
-                ) {
-                    PreferenceItem(
-                        title = stringResource(R.string.create_shortcut_title),
-                        subtitle = stringResource(R.string.create_shortcut_subtitle),
-                        startIcon = Icons.Rounded.PushPin,
-                        containerColor = MaterialTheme.colorScheme.secondaryContainer,
-                        modifier = Modifier.padding(bottom = 8.dp),
-                        shape = ShapeDefaults.extremeLarge
-                    )
-                }
-
-                items(
-                    items = screenList,
-                    key = { it.id }
-                ) { screen ->
-                    PreferenceItem(
-                        onClick = {
-                            showShortcutPreviewDialog = true
-                            selectedScreenId = screen.id
-                        },
-                        startIcon = screen.icon,
-                        title = stringResource(screen.title),
-                        subtitle = stringResource(screen.subtitle),
-                        modifier = Modifier.fillMaxWidth()
-                    )
-                }
-            }
-        }
-    }
+    PinToolSheet(
+        item = activeSheet?.takeUnless { it == HomeScreenItem.Widget },
+        onDismiss = { activeSheet = null }
+    )
 }
 
 @Composable

@@ -124,6 +124,7 @@ abstract class GenerateHelpResourcesTask : DefaultTask() {
                 "pick_color", "edit_screenshot", "screenshot", "qr_code", "document_scanner",
                 "recognize_text", "resize_and_convert", "generate_palette", "image_with_cropper",
                 "media_picker_selection_too_large",
+                "custom_tile",
                 "widget_launcher", "widget_photo", "widget_launcher_description", "widget_photo_description",
                 "widget_photo_tools", "widget_photo_tools_description",
                 "widget_photo_grid", "widget_photo_grid_description",

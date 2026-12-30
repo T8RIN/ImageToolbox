@@ -11449,4 +11449,16 @@
     <string name="widget_capsule">Càpsula</string>
     <string name="widget">Giny</string>
     <string name="shortcut">Drecera</string>
+    <string name="custom_tile">Fitxa personalitzada</string>
+    <string name="quick_settings_tile">Fitxa de configuració ràpida</string>
+    <string name="add_quick_tile">Afegeix una fitxa</string>
+    <string name="quick_tile_sub">Obriu una eina des de la configuració ràpida. Algunes eines també poden utilitzar una captura de pantalla o el porta-retalls.</string>
+    <string name="quick_tile_manual">Obriu la configuració ràpida, toqueu «Edita» i afegiu la fitxa personalitzada d’Image Toolbox.</string>
+    <string name="quick_tile_full">Traieu una fitxa personalitzada d’Image Toolbox de la configuració ràpida per afegir-ne una altra.</string>
+    <string name="quick_tile_input">Font d\'entrada</string>
+    <string name="help_quick_tile_create">A la pantalla principal, toqueu la icona del telèfon amb una fletxa, trieu «Fitxa de configuració ràpida» i seleccioneu una eina. Poseu un nom a la fitxa i trieu una icona.</string>
+    <string name="help_quick_tile_input">Trieu com s’inicia l’eina des de la fitxa. «Captura de pantalla» us demana permís per capturar la pantalla. «Porta-retalls» només llegeix el contingut compatible quan toqueu la fitxa.</string>
+    <string name="help_quick_tile_add">Toqueu Afegeix. A Android 13 i posteriors, confirmeu la sol·licitud del sistema. Si no hi ha cap sol·licitud, editeu la configuració ràpida i afegiu la fitxa personalitzada abans de crear-ne una altra.</string>
+    <string name="help_quick_tile_remove">Moveu o suprimiu fitxes a l’editor de configuració ràpida d’Android. Si suprimiu una fitxa personalitzada, allibereu espai per a una altra eina.</string>
+    <string name="quick_tile_no_input">Cap</string>
 </resources>

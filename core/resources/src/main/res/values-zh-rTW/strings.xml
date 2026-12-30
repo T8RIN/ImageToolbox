@@ -11447,4 +11447,16 @@
     <string name="widget_capsule">膠囊</string>
     <string name="widget">小工具</string>
     <string name="shortcut">捷徑</string>
+    <string name="custom_tile">自訂圖塊</string>
+    <string name="quick_settings_tile">快速設定圖塊</string>
+    <string name="add_quick_tile">加入圖塊</string>
+    <string name="quick_tile_sub">從快速設定中開啟工具。有些工具還可以使用螢幕截圖或剪貼簿。</string>
+    <string name="quick_tile_manual">開啟「快速設定」，輕觸「編輯」，然後加入 Image Toolbox 的自訂圖塊。</string>
+    <string name="quick_tile_full">如要加入其他圖塊，請先從「快速設定」移除一個 Image Toolbox 自訂圖塊。</string>
+    <string name="quick_tile_input">輸入來源</string>
+    <string name="help_quick_tile_create">在主畫面輕觸帶有箭頭的手機圖示，選擇「快速設定圖塊」，然後選取工具。為圖塊命名並選擇圖示。</string>
+    <string name="help_quick_tile_input">選擇透過圖塊啟動工具的方式。「螢幕截圖」會要求擷取螢幕畫面的權限。「剪貼簿」只會在您輕觸圖塊時讀取相容的內容。</string>
+    <string name="help_quick_tile_add">輕觸「加入」。在 Android 13 以上版本中，請依照系統提示確認。如果沒有出現提示，請先編輯「快速設定」並加入自訂圖塊，再建立下一個圖塊。</string>
+    <string name="help_quick_tile_remove">編輯 Android 的「快速設定」時，您可以移動或移除圖塊。移除自訂圖塊後，就能將空出的位置用於其他工具。</string>
+    <string name="quick_tile_no_input">無</string>
 </resources>

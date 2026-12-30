@@ -11448,4 +11448,16 @@
     <string name="widget_capsule">Kapsül</string>
     <string name="widget">Widget</string>
     <string name="shortcut">Kısayol</string>
+    <string name="custom_tile">Özel kutucuk</string>
+    <string name="quick_settings_tile">Hızlı Ayarlar kutucuğu</string>
+    <string name="add_quick_tile">Kutucuk ekle</string>
+    <string name="quick_tile_sub">Hızlı Ayarlar\'dan bir araç açın. Bazı araçlar ekran görüntüsünü veya panoyu da kullanabilir.</string>
+    <string name="quick_tile_manual">Hızlı Ayarlar’ı açın, Düzenle’ye dokunun ve Image Toolbox’ın özel kutucuğunu ekleyin.</string>
+    <string name="quick_tile_full">Başka bir tane eklemek için özel bir Image Toolbox kutucuğunu Hızlı Ayarlar\'dan kaldırın.</string>
+    <string name="quick_tile_input">Giriş kaynağı</string>
+    <string name="help_quick_tile_create">Ana ekranda oklu telefon simgesine dokunun, Hızlı Ayarlar kutucuğu’nu seçip bir araç belirleyin. Kutucuğa bir ad verin ve bir simge seçin.</string>
+    <string name="help_quick_tile_input">Kutucuğun aracı nasıl başlatacağını seçin. Ekran görüntüsü, ekran yakalama izni ister. Pano uyumlu içeriği yalnızca kutucuğa dokunduğunuzda okur.</string>
+    <string name="help_quick_tile_add">Ekle’ye dokunun. Android 13 ve sonraki sürümlerde sistem istemini onaylayın. İstem görünmüyorsa başka bir kutucuk oluşturmadan önce Hızlı Ayarlar’ı düzenleyip özel kutucuğu ekleyin.</string>
+    <string name="help_quick_tile_remove">Android’in Hızlı Ayarlar düzenleyicisinde kutucukları taşıyın veya kaldırın. Özel bir kutucuğu kaldırdığınızda başka bir araç için yer açılır.</string>
+    <string name="quick_tile_no_input">Hiçbiri</string>
 </resources>

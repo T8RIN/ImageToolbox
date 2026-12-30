@@ -11450,4 +11450,16 @@
     <string name="widget_capsule">کپسول</string>
     <string name="widget">ابزارک</string>
     <string name="shortcut">میانبر</string>
+    <string name="custom_tile">کاشی سفارشی</string>
+    <string name="quick_settings_tile">کاشی تنظیمات سریع</string>
+    <string name="add_quick_tile">افزودن کاشی</string>
+    <string name="quick_tile_sub">ابزاری را از تنظیمات سریع باز کنید. برخی ابزارها می‌توانند از عکس صفحه یا بریده‌دان هم استفاده کنند.</string>
+    <string name="quick_tile_manual">تنظیمات سریع را باز کنید، روی «ویرایش» بزنید و کاشی سفارشی Image Toolbox را اضافه کنید.</string>
+    <string name="quick_tile_full">برای افزودن کاشی جدید، یکی از کاشی‌های سفارشی Image Toolbox را از تنظیمات سریع حذف کنید.</string>
+    <string name="quick_tile_input">منبع ورودی</string>
+    <string name="help_quick_tile_create">در صفحهٔ اصلی روی نماد تلفن با پیکان بزنید، «کاشی تنظیمات سریع» را انتخاب کنید و ابزاری را برگزینید. برای کاشی نام و نماد انتخاب کنید.</string>
+    <string name="help_quick_tile_input">روش اجرای ابزار از طریق کاشی را انتخاب کنید. گزینهٔ «عکس از صفحه» برای گرفتن عکس از صفحه اجازه می‌خواهد. گزینهٔ «بریده‌دان» فقط هنگام ضربه زدن روی کاشی محتوای سازگار را می‌خواند.</string>
+    <string name="help_quick_tile_add">روی افزودن ضربه بزنید. در Android 13 و بالاتر، درخواست سیستم را تأیید کنید. اگر درخواستی وجود ندارد، تنظیمات سریع را ویرایش کنید و کاشی سفارشی را قبل از ایجاد یکی دیگر اضافه کنید.</string>
+    <string name="help_quick_tile_remove">کاشی‌ها را در ویرایشگر تنظیمات سریع Android جابه‌جا یا حذف کنید. با حذف یک کاشی سفارشی، جای آن برای ابزار دیگری آزاد می‌شود.</string>
+    <string name="quick_tile_no_input">هیچ‌کدام</string>
 </resources>

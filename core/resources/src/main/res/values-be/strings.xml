@@ -11452,4 +11452,16 @@
     <string name="widget_capsule">Капсула</string>
     <string name="widget">Віджэт</string>
     <string name="shortcut">Ярлык</string>
+    <string name="custom_tile">Уласная плітка</string>
+    <string name="quick_settings_tile">Плітка хуткіх налад</string>
+    <string name="add_quick_tile">Дадаць плітку</string>
+    <string name="quick_tile_sub">Адкрыйце інструмент з хуткіх налад. Некаторыя інструменты таксама могуць выкарыстоўваць скрыншот або буфер абмену.</string>
+    <string name="quick_tile_manual">Адкрыйце хуткія налады, націсніце «Рэдагаваць» і дадайце ўласную плітку з Image Toolbox.</string>
+    <string name="quick_tile_full">Выдаліце ўласную плітку Image Toolbox з хуткіх налад, каб дадаць іншую.</string>
+    <string name="quick_tile_input">Крыніца ўводу</string>
+    <string name="help_quick_tile_create">На галоўным экране націсніце значок тэлефона са стрэлкай, выберыце «Плітка хуткіх налад» і ўкажыце інструмент. Дайце плітцы назву і выберыце значок.</string>
+    <string name="help_quick_tile_input">Выберыце, як плітка будзе запускаць інструмент. Варыянт «Скрыншот» запытвае дазвол на захоп экрана. Варыянт «Буфер абмену» счытвае сумяшчальнае змесціва толькі пры націсканні на плітку.</string>
+    <string name="help_quick_tile_add">Націсніце «Дадаць». На Android 13 і пазнейшых версіях пацвердзіце сістэмны запыт. Калі запыт не з’явіцца, адрэдагуйце хуткія налады і дадайце ўласную плітку, перш чым ствараць іншую.</string>
+    <string name="help_quick_tile_remove">Перамяшчайце або выдаляйце пліткі ў рэдактары хуткіх налад Android. Выдаленне ўласнай пліткі вызваляе месца для іншага інструмента.</string>
+    <string name="quick_tile_no_input">Няма</string>
 </resources>

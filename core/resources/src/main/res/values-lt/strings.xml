@@ -11450,4 +11450,16 @@
     <string name="widget_capsule">Kapsulė</string>
     <string name="widget">Valdiklis</string>
     <string name="shortcut">Nuoroda</string>
+    <string name="custom_tile">Tinkinta plytelė</string>
+    <string name="quick_settings_tile">Sparčiųjų nustatymų plytelė</string>
+    <string name="add_quick_tile">Pridėti plytelę</string>
+    <string name="quick_tile_sub">Atidarykite įrankį iš sparčiųjų nustatymų. Kai kurie įrankiai taip pat gali naudoti ekrano kopiją arba iškarpinę.</string>
+    <string name="quick_tile_manual">Atidarykite sparčiuosius nustatymus, palieskite „Redaguoti“ ir pridėkite tinkintą „Image Toolbox“ plytelę.</string>
+    <string name="quick_tile_full">Jei norite pridėti kitą plytelę, iš sparčiųjų nustatymų pašalinkite vieną tinkintą „Image Toolbox“ plytelę.</string>
+    <string name="quick_tile_input">Įvesties šaltinis</string>
+    <string name="help_quick_tile_create">Pagrindiniame ekrane palieskite telefono su rodykle piktogramą, pasirinkite „Sparčiųjų nustatymų plytelė“ ir norimą įrankį. Įveskite pavadinimą ir pasirinkite piktogramą.</string>
+    <string name="help_quick_tile_input">Pasirinkite, kaip plytelė paleis įrankį. Pasirinkus ekrano kopiją, bus paprašyta leidimo užfiksuoti ekraną. Pasirinkus iškarpinę, suderinamas turinys bus skaitomas tik palietus plytelę.</string>
+    <string name="help_quick_tile_add">Palieskite „Pridėti“. Jei naudojate „Android“ 13 ar naujesnę versiją, patvirtinkite sistemos užklausą. Jei užklausos nėra, prieš kurdami kitą plytelę atidarykite sparčiųjų nustatymų rengyklę ir pridėkite tinkintą plytelę.</string>
+    <string name="help_quick_tile_remove">Perkelkite arba pašalinkite plyteles „Android“ sparčiųjų nustatymų rengyklėje. Pašalinę tinkintą plytelę, atlaisvinsite vietą kitam įrankiui.</string>
+    <string name="quick_tile_no_input">Nėra</string>
 </resources>

@@ -11450,4 +11450,16 @@
     <string name="widget_capsule">Kapsel</string>
     <string name="widget">Widget</string>
     <string name="shortcut">Genvej</string>
+    <string name="custom_tile">Brugerdefineret flise</string>
+    <string name="quick_settings_tile">Flise til Hurtige indstillinger</string>
+    <string name="add_quick_tile">Tilføj flise</string>
+    <string name="quick_tile_sub">Åbn et værktøj fra Hurtige indstillinger. Nogle værktøjer kan også bruge et skærmbillede eller udklipsholderen.</string>
+    <string name="quick_tile_manual">Åbn Hurtige indstillinger, tryk på Rediger, og tilføj den brugerdefinerede flise fra Image Toolbox.</string>
+    <string name="quick_tile_full">Fjern en brugerdefineret flise fra Image Toolbox i Hurtige indstillinger for at tilføje en ny.</string>
+    <string name="quick_tile_input">Inputkilde</string>
+    <string name="help_quick_tile_create">Tryk på telefonikonet med en pil på hovedskærmen, vælg Flise til Hurtige indstillinger, og vælg et værktøj. Giv flisen et navn, og vælg et ikon.</string>
+    <string name="help_quick_tile_input">Vælg, hvordan flisen starter værktøjet. Skærmbillede beder om tilladelse til at tage et skærmbillede. Udklipsholder læser kun kompatibelt indhold, når du trykker på flisen.</string>
+    <string name="help_quick_tile_add">Tryk på Tilføj. Bekræft systemets anmodning på Android 13 og nyere. Hvis der ikke vises en anmodning, skal du redigere Hurtige indstillinger og tilføje den brugerdefinerede flise, før du opretter en ny.</string>
+    <string name="help_quick_tile_remove">Flyt eller fjern fliser ved at redigere Hurtige indstillinger i Android. Når du fjerner en brugerdefineret flise, bliver der plads til et andet værktøj.</string>
+    <string name="quick_tile_no_input">Ingen</string>
 </resources>

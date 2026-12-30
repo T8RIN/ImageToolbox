@@ -11450,4 +11450,16 @@
     <string name="widget_capsule">Kapsula</string>
     <string name="widget">Widget</string>
     <string name="shortcut">Shortcut</string>
+    <string name="custom_tile">Custom na tile</string>
+    <string name="quick_settings_tile">Tile ng Mga Mabilisang Setting</string>
+    <string name="add_quick_tile">Magdagdag ng tile</string>
+    <string name="quick_tile_sub">Magbukas ng tool mula sa Mga Mabilisang Setting. Ang ilang tool ay maaari ding gumamit ng screenshot o clipboard.</string>
+    <string name="quick_tile_manual">Buksan ang Mga Mabilisang Setting, i-tap ang I-edit at idagdag ang custom na tile mula sa Image Toolbox.</string>
+    <string name="quick_tile_full">Mag-alis ng custom na tile ng Image Toolbox sa Mga Mabilisang Setting para makapagdagdag ng isa pa.</string>
+    <string name="quick_tile_input">Pinagmulan ng input</string>
+    <string name="help_quick_tile_create">Sa pangunahing screen, i-tap ang icon ng teleponong may arrow, piliin ang Tile ng Mga Mabilisang Setting at pumili ng tool. Bigyan ito ng pangalan at pumili ng icon.</string>
+    <string name="help_quick_tile_input">Piliin kung paano bubuksan ng tile ang tool. Hihingi ng pahintulot ang Screenshot para makunan ang screen. Babasahin lang ng Clipboard ang katugmang content kapag na-tap mo ang tile.</string>
+    <string name="help_quick_tile_add">I-tap ang Idagdag. Sa Android 13 at mas bago, kumpirmahin ang prompt ng system. Kung walang prompt, i-edit ang Mga Mabilisang Setting at idagdag ang custom na tile bago gumawa ng isa pa.</string>
+    <string name="help_quick_tile_remove">Ilipat o alisin ang mga tile sa editor ng Mga Mabilisang Setting ng Android. Ang pag-alis ng custom na tile ay magpapalaya sa puwang nito para sa isa pang tool.</string>
+    <string name="quick_tile_no_input">Wala</string>
 </resources>

@@ -32,6 +32,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
+import com.t8rin.imagetoolbox.core.resources.icons.Brick
 import com.t8rin.imagetoolbox.core.resources.icons.DashboardCustomize
 import com.t8rin.imagetoolbox.core.resources.icons.MobileArrowUpRight
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedAlertDialog
@@ -44,6 +45,7 @@ import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceItem
 @Composable
 internal fun HomeScreenDialog(
     visible: Boolean,
+    items: List<HomeScreenItem>,
     onDismiss: () -> Unit,
     onPick: (HomeScreenItem) -> Unit
 ) {
@@ -65,7 +67,7 @@ internal fun HomeScreenDialog(
             )
         },
         title = {
-            Text(text = stringResource(R.string.home_screen))
+            Text(text = stringResource(R.string.create))
         },
         text = {
             val scrollState = rememberScrollState()
@@ -79,7 +81,6 @@ internal fun HomeScreenDialog(
                     .padding(vertical = 2.dp),
                 verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
-                val items = HomeScreenItem.entries
                 items.forEachIndexed { index, item ->
                     PreferenceItem(
                         shape = ShapeDefaults.byIndex(
@@ -113,5 +114,9 @@ internal enum class HomeScreenItem(
     Shortcut(
         title = R.string.shortcut,
         icon = Icons.Outlined.MobileArrowUpRight
+    ),
+    Tile(
+        title = R.string.quick_settings_tile,
+        icon = Icons.Outlined.Brick
     )
 }

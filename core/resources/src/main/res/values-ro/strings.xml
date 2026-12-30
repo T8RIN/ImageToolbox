@@ -11451,4 +11451,16 @@
     <string name="widget_capsule">Capsulă</string>
     <string name="widget">Widget</string>
     <string name="shortcut">Scurtătură</string>
+    <string name="custom_tile">Dală personalizată</string>
+    <string name="quick_settings_tile">Dală pentru Setări rapide</string>
+    <string name="add_quick_tile">Adaugă o dală</string>
+    <string name="quick_tile_sub">Deschideți un instrument din Setări rapide. Unele instrumente pot folosi și o captură de ecran sau conținutul clipboardului.</string>
+    <string name="quick_tile_manual">Deschideți Setări rapide, atingeți „Editare” și adăugați dala personalizată din Image Toolbox.</string>
+    <string name="quick_tile_full">Pentru a adăuga o altă dală, eliminați o dală personalizată Image Toolbox din Setări rapide.</string>
+    <string name="quick_tile_input">Sursă de intrare</string>
+    <string name="help_quick_tile_create">Pe ecranul principal, atingeți pictograma telefonului cu săgeată, alegeți „Dală pentru Setări rapide” și selectați un instrument. Dați un nume dalei și alegeți o pictogramă.</string>
+    <string name="help_quick_tile_input">Alegeți cum pornește dala instrumentul. Pentru o captură de ecran vi se cere permisiunea de a captura ecranul. Conținutul compatibil din clipboard este citit numai când atingeți dala.</string>
+    <string name="help_quick_tile_add">Atingeți „Adăugare”. În Android 13 și versiunile ulterioare, confirmați solicitarea sistemului. Dacă solicitarea nu apare, editați Setări rapide și adăugați dala personalizată înainte de a crea alta.</string>
+    <string name="help_quick_tile_remove">Mutați sau eliminați dale în editorul de setări rapide din Android. Dacă eliminați o dală personalizată, eliberați loc pentru un alt instrument.</string>
+    <string name="quick_tile_no_input">Niciunul</string>
 </resources>

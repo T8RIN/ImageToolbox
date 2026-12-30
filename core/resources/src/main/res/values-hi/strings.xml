@@ -11450,4 +11450,16 @@
     <string name="widget_capsule">कैप्सूल</string>
     <string name="widget">विजेट</string>
     <string name="shortcut">शॉर्टकट</string>
+    <string name="custom_tile">कस्टम टाइल</string>
+    <string name="quick_settings_tile">त्वरित सेटिंग्स टाइल</string>
+    <string name="add_quick_tile">टाइल जोड़ें</string>
+    <string name="quick_tile_sub">त्वरित सेटिंग्स से टूल खोलें। कुछ टूल स्क्रीनशॉट या क्लिपबोर्ड का भी इस्तेमाल कर सकते हैं।</string>
+    <string name="quick_tile_manual">त्वरित सेटिंग्स खोलें, «संपादित करें» पर टैप करें और Image Toolbox की कस्टम टाइल जोड़ें।</string>
+    <string name="quick_tile_full">नई टाइल जोड़ने के लिए त्वरित सेटिंग्स से Image Toolbox की कोई कस्टम टाइल हटाएँ।</string>
+    <string name="quick_tile_input">इनपुट का स्रोत</string>
+    <string name="help_quick_tile_create">मुख्य स्क्रीन पर तीर वाले फ़ोन आइकन पर टैप करें, «त्वरित सेटिंग्स टाइल» चुनें और कोई टूल चुनें। उसे नाम दें और एक आइकन चुनें।</string>
+    <string name="help_quick_tile_input">चुनें कि टाइल से टूल कैसे खुलेगा। «स्क्रीनशॉट» चुनने पर स्क्रीन कैप्चर करने की अनुमति माँगी जाएगी। «क्लिपबोर्ड» चुनने पर सिर्फ़ टाइल पर टैप करने के समय ही संगत सामग्री पढ़ी जाएगी।</string>
+    <string name="help_quick_tile_add">«जोड़ें» पर टैप करें। Android 13 और उसके बाद के वर्शन में सिस्टम के अनुरोध की पुष्टि करें। अगर अनुरोध न दिखे, तो त्वरित सेटिंग्स में बदलाव करके कस्टम टाइल जोड़ें और उसके बाद ही दूसरी टाइल बनाएँ।</string>
+    <string name="help_quick_tile_remove">Android की त्वरित सेटिंग्स में बदलाव करके टाइल की जगह बदलें या उसे हटाएँ। कस्टम टाइल हटाने से दूसरे टूल के लिए जगह खाली हो जाती है।</string>
+    <string name="quick_tile_no_input">कोई नहीं</string>
 </resources>

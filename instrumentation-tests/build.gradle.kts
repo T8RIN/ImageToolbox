@@ -198,7 +198,9 @@ dependencies {
     compileOnly(projects.feature.deleteExif)
     compileOnly(projects.feature.formatConversion)
     compileOnly(projects.feature.photomosaic)
+    compileOnly(projects.feature.quickTiles)
     compileOnly(projects.feature.root)
+    compileOnly(projects.feature.widgets)
 
     implementation(testFixtures(projects.core.data))
 }

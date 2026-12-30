@@ -11448,4 +11448,16 @@
     <string name="widget_capsule">캡슐</string>
     <string name="widget">위젯</string>
     <string name="shortcut">바로가기</string>
+    <string name="custom_tile">사용자 지정 타일</string>
+    <string name="quick_settings_tile">빠른 설정 타일</string>
+    <string name="add_quick_tile">타일 추가</string>
+    <string name="quick_tile_sub">빠른 설정에서 도구를 엽니다. 일부 도구에서는 스크린샷이나 클립보드를 사용할 수도 있습니다.</string>
+    <string name="quick_tile_manual">빠른 설정을 열고 편집을 탭한 다음 Image Toolbox의 사용자 지정 타일을 추가하세요.</string>
+    <string name="quick_tile_full">다른 타일을 추가하려면 빠른 설정에서 Image Toolbox의 사용자 지정 타일을 하나 삭제하세요.</string>
+    <string name="quick_tile_input">입력 소스</string>
+    <string name="help_quick_tile_create">메인 화면에서 화살표가 있는 휴대전화 아이콘을 탭하고 빠른 설정 타일을 선택하세요. 도구를 고른 다음 타일 이름과 아이콘을 설정하세요.</string>
+    <string name="help_quick_tile_input">타일로 도구를 실행할 방법을 선택하세요. 스크린샷을 선택하면 화면 캡처 권한을 요청합니다. 클립보드를 선택하면 타일을 탭할 때만 호환되는 내용을 읽습니다.</string>
+    <string name="help_quick_tile_add">추가를 탭하세요. Android 13 이상에서는 시스템 메시지가 표시되면 확인하세요. 메시지가 없으면 다른 타일을 만들기 전에 빠른 설정을 편집해 사용자 지정 타일을 추가하세요.</string>
+    <string name="help_quick_tile_remove">Android 빠른 설정 편집기에서 타일을 이동하거나 삭제하세요. 사용자 지정 타일을 삭제하면 그 자리에 다른 도구를 추가할 수 있습니다.</string>
+    <string name="quick_tile_no_input">없음</string>
 </resources>

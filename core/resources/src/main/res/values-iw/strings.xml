@@ -11451,4 +11451,16 @@
     <string name="widget_capsule">קפסולה</string>
     <string name="widget">ווידג׳ט</string>
     <string name="shortcut">קיצור דרך</string>
+    <string name="custom_tile">אריח מותאם אישית</string>
+    <string name="quick_settings_tile">אריח הגדרות מהירות</string>
+    <string name="add_quick_tile">הוסף אריח</string>
+    <string name="quick_tile_sub">פתח כלי מההגדרות המהירות. כלים מסוימים יכולים להשתמש גם בצילום מסך או בלוח ההעתקה.</string>
+    <string name="quick_tile_manual">פתח את ההגדרות המהירות, הקש על ערוך והוסף את האריח המותאם אישית של Image Toolbox.</string>
+    <string name="quick_tile_full">הסר אריח מותאם אישית של Image Toolbox מהגדרות מהירות כדי להוסיף עוד אחד.</string>
+    <string name="quick_tile_input">מקור קלט</string>
+    <string name="help_quick_tile_create">במסך הראשי, הקש על סמל הטלפון עם החץ, בחר אריח הגדרות מהירות ולאחר מכן בחר כלי. תן לו שם ובחר סמל.</string>
+    <string name="help_quick_tile_input">בחר איך האריח יפעיל את הכלי. האפשרות צילום מסך תבקש הרשאה ללכידת המסך. האפשרות לוח העתקה תקרא תוכן תואם רק בעת הקשה על האריח.</string>
+    <string name="help_quick_tile_add">הקש על הוסף. ב-Android 13 ואילך, אשר את בקשת המערכת. אם אין הנחיה, ערוך הגדרות מהירות והוסף את האריח המותאם אישית לפני יצירת אריח נוסף.</string>
+    <string name="help_quick_tile_remove">העבר או הסר אריחים בעורך ההגדרות המהירות של Android. הסרת אריח מותאם אישית מפנה מקום לכלי אחר.</string>
+    <string name="quick_tile_no_input">ללא</string>
 </resources>

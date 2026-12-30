@@ -127,6 +127,155 @@
             </intent-filter>
         </service>
 
+        <service
+            android:name=".tiles.CustomTile1"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/ic_launcher_monochrome_24"
+            android:label="@string/custom_tile"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <service
+            android:name=".tiles.CustomTile2"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/ic_launcher_monochrome_24"
+            android:label="@string/custom_tile"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <service
+            android:name=".tiles.CustomTile3"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/ic_launcher_monochrome_24"
+            android:label="@string/custom_tile"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <service
+            android:name=".tiles.CustomTile4"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/ic_launcher_monochrome_24"
+            android:label="@string/custom_tile"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <service
+            android:name=".tiles.CustomTile5"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/ic_launcher_monochrome_24"
+            android:label="@string/custom_tile"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <service
+            android:name=".tiles.CustomTile6"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/ic_launcher_monochrome_24"
+            android:label="@string/custom_tile"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <service
+            android:name=".tiles.CustomTile7"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/ic_launcher_monochrome_24"
+            android:label="@string/custom_tile"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <service
+            android:name=".tiles.CustomTile8"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/ic_launcher_monochrome_24"
+            android:label="@string/custom_tile"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <service
+            android:name=".tiles.CustomTile9"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/ic_launcher_monochrome_24"
+            android:label="@string/custom_tile"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <service
+            android:name=".tiles.CustomTile10"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/ic_launcher_monochrome_24"
+            android:label="@string/custom_tile"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <service
+            android:name=".tiles.CustomTile11"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/ic_launcher_monochrome_24"
+            android:label="@string/custom_tile"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <service
+            android:name=".tiles.CustomTile12"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/ic_launcher_monochrome_24"
+            android:label="@string/custom_tile"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <activity
+            android:name=".clipboard.ClipboardLauncher"
+            android:exported="false"
+            android:theme="@style/TransparentActivity" />
+
         <activity
             android:name=".screenshot.ScreenshotLauncher"
             android:theme="@style/TransparentActivity" />

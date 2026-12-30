@@ -25,6 +25,7 @@ plugins {
 android.namespace = "com.t8rin.imagetoolbox.feature.main"
 
 dependencies {
+    implementation(projects.feature.quickTiles)
     implementation(projects.feature.settings)
     implementation(projects.feature.widgets)
 }

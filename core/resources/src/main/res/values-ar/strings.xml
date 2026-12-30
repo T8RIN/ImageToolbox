@@ -11454,4 +11454,16 @@
     <string name="widget_capsule">كبسولة</string>
     <string name="widget">أداة</string>
     <string name="shortcut">اختصار</string>
+    <string name="custom_tile">مربّع مخصّص</string>
+    <string name="quick_settings_tile">مربّع الإعدادات السريعة</string>
+    <string name="add_quick_tile">إضافة مربّع</string>
+    <string name="quick_tile_sub">افتح أداة من الإعدادات السريعة. يمكن لبعض الأدوات أيضًا استخدام لقطة الشاشة أو الحافظة.</string>
+    <string name="quick_tile_manual">افتح الإعدادات السريعة، وانقر على «تعديل»، ثم أضف المربّع المخصّص من Image Toolbox.</string>
+    <string name="quick_tile_full">أزِل مربّعًا مخصّصًا من مربّعات Image Toolbox في الإعدادات السريعة لإضافة مربّع آخر.</string>
+    <string name="quick_tile_input">مصدر الإدخال</string>
+    <string name="help_quick_tile_create">على الشاشة الرئيسية، انقر على رمز الهاتف مع السهم، واختر «مربّع الإعدادات السريعة» ثم حدّد أداة. أدخل اسمًا للمربّع واختر رمزًا له.</string>
+    <string name="help_quick_tile_input">اختر طريقة تشغيل الأداة من المربّع. يطلب خيار «لقطة شاشة» إذنًا بالتقاط الشاشة. ويقرأ خيار «الحافظة» المحتوى المتوافق فقط عند النقر على المربّع.</string>
+    <string name="help_quick_tile_add">انقر على «أضف». في Android 13 والإصدارات الأحدث، أكّد طلب النظام. إذا لم يظهر طلب، عدّل الإعدادات السريعة وأضف المربّع المخصّص قبل إنشاء مربّع آخر.</string>
+    <string name="help_quick_tile_remove">انقل المربّعات أو أزِلها في محرّر الإعدادات السريعة في Android. تتيح إزالة مربّع مخصّص استخدام مكانه لأداة أخرى.</string>
+    <string name="quick_tile_no_input">بدون</string>
 </resources>

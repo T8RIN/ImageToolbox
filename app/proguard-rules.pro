@@ -107,6 +107,8 @@
 -keep class com.t8rin.imagetoolbox.core.data.json.PresetJson { *; }
 -keep class com.t8rin.imagetoolbox.core.data.json.ResizeTypeJson { *; }
 -keep class com.t8rin.imagetoolbox.core.data.json.ImageScaleModeJson { *; }
+-keep class com.t8rin.imagetoolbox.feature.quick_tiles.domain.model.TileConfig { *; }
+-keep enum com.t8rin.imagetoolbox.feature.quick_tiles.domain.model.TileSource { *; }
 
 # Moshi reflects PDF crop presets and their rectangle bounds.
 -keep class com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfCropPresets { *; }

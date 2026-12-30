@@ -11449,4 +11449,16 @@
     <string name="widget_capsule">Капсула</string>
     <string name="widget">Виџет</string>
     <string name="shortcut">Пречица</string>
+    <string name="custom_tile">Прилагођена плочица</string>
+    <string name="quick_settings_tile">Плочица брзих подешавања</string>
+    <string name="add_quick_tile">Додај плочицу</string>
+    <string name="quick_tile_sub">Отворите алат из брзих подешавања. Неки алати могу да користе и снимак екрана или садржај међуспремника.</string>
+    <string name="quick_tile_manual">Отворите брза подешавања, додирните „Уреди“ и додајте прилагођену плочицу апликације Image Toolbox.</string>
+    <string name="quick_tile_full">Да бисте додали још једну плочицу, уклоните једну прилагођену плочицу апликације Image Toolbox из брзих подешавања.</string>
+    <string name="quick_tile_input">Извор података</string>
+    <string name="help_quick_tile_create">На главном екрану додирните икону телефона са стрелицом, одаберите „Плочица брзих подешавања“ и изаберите алат. Унесите назив плочице и изаберите икону.</string>
+    <string name="help_quick_tile_input">Изаберите како плочица покреће алат. За снимак екрана апликација тражи дозволу за снимање екрана. Компатибилан садржај међуспремника чита се само када додирнете плочицу.</string>
+    <string name="help_quick_tile_add">Додирните „Додај“. У систему Android 13 и новијим верзијама потврдите системски захтев. Ако се захтев не појави, уредите брза подешавања и додајте прилагођену плочицу пре него што направите следећу.</string>
+    <string name="help_quick_tile_remove">Преместите или уклоните плочице у уређивачу брзих подешавања система Android. Уклањањем прилагођене плочице ослобађате место за други алат.</string>
+    <string name="quick_tile_no_input">Ниједан</string>
 </resources>

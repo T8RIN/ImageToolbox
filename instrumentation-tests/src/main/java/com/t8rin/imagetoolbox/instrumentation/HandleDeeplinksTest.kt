@@ -20,14 +20,27 @@ package com.t8rin.imagetoolbox.instrumentation
 import android.content.ClipData
 import android.content.Intent
 import android.net.Uri
+import androidx.core.content.FileProvider
 import androidx.core.net.toUri
 import androidx.test.platform.app.InstrumentationRegistry
 import com.t8rin.imagetoolbox.collage_maker.presentation.CollageMakerScreen
 import com.t8rin.imagetoolbox.core.domain.model.ExtraDataType
+import com.t8rin.imagetoolbox.core.resources.R
+import com.t8rin.imagetoolbox.core.ui.utils.helper.ContextUtils.getScreenExtra
+import com.t8rin.imagetoolbox.core.ui.utils.helper.ContextUtils.putScreenExtra
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
+import com.t8rin.imagetoolbox.core.ui.widget.utils.screensFor
 import com.t8rin.imagetoolbox.feature.image_preview.presentation.ImagePreviewScreen
 import com.t8rin.imagetoolbox.feature.markup_layers.presentation.MarkupLayersScreen
+import com.t8rin.imagetoolbox.feature.palette_tools.presentation.PaletteToolsScreen
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.PdfToolsScreen
+import com.t8rin.imagetoolbox.feature.pick_color.presentation.PickColorFromImageScreen
+import com.t8rin.imagetoolbox.feature.quick_tiles.clipboard.ClipboardLauncher
+import com.t8rin.imagetoolbox.feature.quick_tiles.domain.model.TileSource
+import com.t8rin.imagetoolbox.feature.quick_tiles.screenshot.ScreenshotLauncher
+import com.t8rin.imagetoolbox.feature.quick_tiles.tiles.TileAction
+import com.t8rin.imagetoolbox.feature.quick_tiles.tiles.tileSources
+import com.t8rin.imagetoolbox.feature.resize_convert.presentation.ResizeAndConvertScreen
 import com.t8rin.imagetoolbox.feature.root.presentation.handleDeeplinks
 import com.t8rin.imagetoolbox.feature.theme_editor.presentation.ThemeEditorScreen
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.VideoToolsScreen
@@ -85,6 +98,80 @@ class HandleDeeplinksTest {
             .putParcelableArrayListExtra(Intent.EXTRA_STREAM, images)
 
         assertRoute(intent, uris = images)
+    }
+
+    @Test
+    fun quickTileSourcesMatchTheToolsThatReceiveAScreenshot() {
+        val image = FileProvider.getUriForFile(
+            context,
+            context.getString(R.string.file_provider),
+            File(context.cacheDir, "screenshot.png")
+        )
+        assertEquals("image/png", context.contentResolver.getType(image))
+        val handlers = listOf(image).screensFor(null)
+        Screen.entries.forEach { tool ->
+            val target = handlers.firstOrNull { it.id == tool.id }
+            val sources = if (target == null) {
+                listOf(TileSource.Tool)
+            } else {
+                listOf(TileSource.Tool, TileSource.Screenshot, TileSource.Clipboard)
+            }
+            assertEquals(tool.simpleName, sources, tool.tileSources())
+            if (target != null) {
+                assertRoute(
+                    intent = Intent(Intent.ACTION_SEND)
+                        .setType("image/png")
+                        .putExtra(Intent.EXTRA_STREAM, image)
+                        .putScreenExtra(tool),
+                    screen = target
+                )
+            }
+        }
+    }
+
+    @Test
+    fun screenshotAndClipboardTilesKeepTheSelectedToolAndImage() {
+        val image = "content://external.provider/photo.png".toUri()
+        val targets = listOf(
+            PickColorFromImageScreen(uri = image),
+            PaletteToolsScreen(uri = image),
+            ResizeAndConvertScreen(uris = listOf(image))
+        )
+        targets.forEach { target ->
+            val tool = Screen.entries.first { it.id == target.id }
+            val screenshot = TileAction.ScreenshotAndOpenScreen(tool).toIntent(context)
+            val clipboard = TileAction.Clipboard(tool).toIntent(context)
+            assertEquals(ScreenshotLauncher::class.java.name, screenshot.component?.className)
+            assertEquals(ClipboardLauncher::class.java.name, clipboard.component?.className)
+            listOf(screenshot, clipboard).forEach { launch ->
+                assertEquals(tool, launch.getScreenExtra())
+                assertRoute(
+                    intent = Intent(Intent.ACTION_SEND)
+                        .setType("image/png")
+                        .putExtra(Intent.EXTRA_STREAM, image)
+                        .putScreenExtra(launch.getScreenExtra()),
+                    screen = target
+                )
+            }
+        }
+    }
+
+    @Test
+    fun ordinaryImageSharesAndToolLaunchesKeepTheirOwnRoutes() {
+        val image = "content://external.provider/image.png".toUri()
+        val share = Intent(Intent.ACTION_SEND)
+            .setType("image/png")
+            .putExtra(Intent.EXTRA_STREAM, image)
+
+        assertRoute(intent = share, uris = listOf(image))
+        assertRoute(
+            intent = Intent(share).putScreenExtra(PdfToolsScreen.SanitizePdf()),
+            uris = listOf(image)
+        )
+        assertRoute(
+            intent = TileAction.OpenScreen(PaletteToolsScreen()).toIntent(context),
+            screen = PaletteToolsScreen()
+        )
     }
 
     @Test

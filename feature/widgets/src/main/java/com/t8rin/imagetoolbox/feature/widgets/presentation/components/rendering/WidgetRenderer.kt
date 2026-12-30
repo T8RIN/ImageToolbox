@@ -284,8 +284,7 @@ private fun Canvas.drawLayout(
             photoTools -> side
             container != null -> {
                 val ratio = requireNotNull(panel).diameter
-                val size = container.width * ratio * (1.12f - 0.12f * config.spacing)
-                if (shape == 0) size else min(size, side)
+                container.width * ratio * (1.12f - 0.12f * config.spacing)
             }
 
             hexagon -> min(width, height) * config.scale * 0.334f * (1f - 0.054f * config.spacing)

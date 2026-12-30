@@ -11449,4 +11449,16 @@
     <string name="widget_capsule">Capsule</string>
     <string name="widget">Widget</string>
     <string name="shortcut">Raccourci</string>
+    <string name="custom_tile">Vignette personnalisée</string>
+    <string name="quick_settings_tile">Vignette des paramètres rapides</string>
+    <string name="add_quick_tile">Ajouter une vignette</string>
+    <string name="quick_tile_sub">Ouvrez un outil à partir des paramètres rapides. Certains outils peuvent également utiliser une capture d\'écran ou le presse-papiers.</string>
+    <string name="quick_tile_manual">Ouvrez les paramètres rapides, appuyez sur Modifier et ajoutez la vignette personnalisée d’Image Toolbox.</string>
+    <string name="quick_tile_full">Retirez une vignette personnalisée d’Image Toolbox des paramètres rapides pour en ajouter une autre.</string>
+    <string name="quick_tile_input">Source d\'entrée</string>
+    <string name="help_quick_tile_create">Sur l’écran principal, appuyez sur l’icône du téléphone avec une flèche, choisissez Vignette des paramètres rapides et sélectionnez un outil. Donnez-lui un nom et choisissez une icône.</string>
+    <string name="help_quick_tile_input">Choisissez comment la vignette lance l’outil. L’option Capture d’écran demande l’autorisation de capturer l’écran. L’option Presse-papiers ne lit le contenu compatible que lorsque vous appuyez sur la vignette.</string>
+    <string name="help_quick_tile_add">Appuyez sur Ajouter. Sur Android 13 et versions ultérieures, confirmez la demande du système. Si aucune demande ne s’affiche, modifiez les paramètres rapides et ajoutez la vignette personnalisée avant d’en créer une autre.</string>
+    <string name="help_quick_tile_remove">Déplacez ou supprimez des vignettes dans l\'éditeur de paramètres rapides Android. La suppression d\'une vignette personnalisée libère son emplacement pour un autre outil.</string>
+    <string name="quick_tile_no_input">Aucune</string>
 </resources>

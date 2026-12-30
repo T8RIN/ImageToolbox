@@ -11447,4 +11447,16 @@
     <string name="widget_capsule">Kapsel</string>
     <string name="widget">Widget</string>
     <string name="shortcut">Verknüpfung</string>
+    <string name="custom_tile">Benutzerdefinierte Kachel</string>
+    <string name="quick_settings_tile">Kachel für die Schnelleinstellungen</string>
+    <string name="add_quick_tile">Kachel hinzufügen</string>
+    <string name="quick_tile_sub">Öffnen Sie ein Tool über die Schnelleinstellungen. Einige Tools können auch einen Screenshot oder die Zwischenablage verwenden.</string>
+    <string name="quick_tile_manual">Öffnen Sie die Schnelleinstellungen, tippen Sie auf „Bearbeiten“ und fügen Sie die benutzerdefinierte Kachel von Image Toolbox hinzu.</string>
+    <string name="quick_tile_full">Entfernen Sie eine benutzerdefinierte Kachel von Image Toolbox aus den Schnelleinstellungen, um eine weitere hinzuzufügen.</string>
+    <string name="quick_tile_input">Eingabequelle</string>
+    <string name="help_quick_tile_create">Tippen Sie auf dem Hauptbildschirm auf das Telefonsymbol mit dem Pfeil und wählen Sie „Kachel für die Schnelleinstellungen“. Wählen Sie ein Tool aus, geben Sie der Kachel einen Namen und wählen Sie ein Symbol.</string>
+    <string name="help_quick_tile_input">Wählen Sie aus, wie die Kachel das Tool startet. Beim Screenshot wird um Erlaubnis zur Bildschirmaufnahme gebeten. Die Zwischenablage liest kompatible Inhalte nur, wenn Sie auf die Kachel tippen.</string>
+    <string name="help_quick_tile_add">Tippen Sie auf Hinzufügen. Bestätigen Sie bei Android 13 und höher die Systemaufforderung. Wenn keine Eingabeaufforderung angezeigt wird, bearbeiten Sie die Schnelleinstellungen und fügen Sie die benutzerdefinierte Kachel hinzu, bevor Sie eine weitere erstellen.</string>
+    <string name="help_quick_tile_remove">Verschieben oder entfernen Sie Kacheln beim Bearbeiten der Android-Schnelleinstellungen. Durch das Entfernen einer benutzerdefinierten Kachel wird ein Platz für ein anderes Tool frei.</string>
+    <string name="quick_tile_no_input">Keine</string>
 </resources>

@@ -24,11 +24,13 @@ import com.t8rin.imagetoolbox.core.ui.utils.helper.ContextUtils.SHORTCUT_OPEN_AC
 import com.t8rin.imagetoolbox.core.ui.utils.helper.ContextUtils.buildIntent
 import com.t8rin.imagetoolbox.core.ui.utils.helper.ContextUtils.putScreenExtra
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
+import com.t8rin.imagetoolbox.feature.quick_tiles.clipboard.ClipboardLauncher
 import com.t8rin.imagetoolbox.feature.quick_tiles.screenshot.SCREENSHOT_ACTION
 import com.t8rin.imagetoolbox.feature.quick_tiles.screenshot.ScreenshotLauncher
 
 internal sealed class TileAction(val clazz: Class<*>) {
     data class ScreenshotAndOpenScreen(val screen: Screen?) : TileAction(ScreenshotClass)
+    data class Clipboard(val screen: Screen) : TileAction(ClipboardLauncher::class.java)
     data class OpenScreen(val screen: Screen?) : TileAction(AppActivityClass)
     data object Screenshot : TileAction(ScreenshotClass)
     data object OpenApp : TileAction(AppActivityClass)
@@ -40,6 +42,8 @@ internal sealed class TileAction(val clazz: Class<*>) {
             OpenApp -> flags = Intent.FLAG_ACTIVITY_SINGLE_TOP
 
             Screenshot -> action = SCREENSHOT_ACTION
+
+            is Clipboard -> putScreenExtra(screen)
 
             is ScreenshotAndOpenScreen -> {
                 action = SHORTCUT_OPEN_ACTION

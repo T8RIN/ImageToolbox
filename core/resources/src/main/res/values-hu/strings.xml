@@ -11449,4 +11449,16 @@
     <string name="widget_capsule">Kapszula</string>
     <string name="widget">Widget</string>
     <string name="shortcut">Parancsikon</string>
+    <string name="custom_tile">Egyéni csempe</string>
+    <string name="quick_settings_tile">Gyorsbeállítási csempe</string>
+    <string name="add_quick_tile">Csempe hozzáadása</string>
+    <string name="quick_tile_sub">Nyisson meg egy eszközt a Gyorsbeállításokból. Egyes eszközök képernyőképet vagy vágólapot is használhatnak.</string>
+    <string name="quick_tile_manual">Nyissa meg a Gyorsbeállításokat, koppintson a Szerkesztés elemre, és adja hozzá az Image Toolbox egyéni csempéjét.</string>
+    <string name="quick_tile_full">Új csempe hozzáadásához távolítsa el az Image Toolbox egyik egyéni csempéjét a Gyorsbeállításokból.</string>
+    <string name="quick_tile_input">Bemeneti forrás</string>
+    <string name="help_quick_tile_create">A főképernyőn koppintson a nyíllal jelölt telefonikonra, válassza a Gyorsbeállítási csempe lehetőséget, majd egy eszközt. Adjon neki nevet, és válasszon ikont.</string>
+    <string name="help_quick_tile_input">Válassza ki, hogyan indítsa el a csempe az eszközt. A Képernyőkép a képernyő rögzítésére kér engedélyt. A Vágólap csak akkor olvassa be a kompatibilis tartalmat, amikor a csempére koppint.</string>
+    <string name="help_quick_tile_add">Koppintson a Hozzáad gombra. Android 13 vagy újabb verzió esetén erősítse meg a rendszer kérését. Ha nem jelenik meg kérés, szerkessze a Gyorsbeállításokat, és adja hozzá az egyéni csempét, mielőtt újabbat hozna létre.</string>
+    <string name="help_quick_tile_remove">A csempéket az Android gyorsbeállításainak szerkesztőjében helyezheti át vagy távolíthatja el. Az eltávolított egyéni csempe helyét egy másik eszköz használhatja.</string>
+    <string name="quick_tile_no_input">Egyik sem</string>
 </resources>

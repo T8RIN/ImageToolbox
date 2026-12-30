@@ -11448,4 +11448,16 @@
     <string name="widget_capsule">胶囊</string>
     <string name="widget">小部件</string>
     <string name="shortcut">快捷方式</string>
+    <string name="custom_tile">自定义图块</string>
+    <string name="quick_settings_tile">快捷设置图块</string>
+    <string name="add_quick_tile">添加图块</string>
+    <string name="quick_tile_sub">从快捷设置中打开工具。部分工具还可以使用截屏或剪贴板内容。</string>
+    <string name="quick_tile_manual">打开快捷设置，点按“编辑”，然后添加 Image Toolbox 的自定义图块。</string>
+    <string name="quick_tile_full">如需添加新图块，请先从快捷设置中移除一个 Image Toolbox 自定义图块。</string>
+    <string name="quick_tile_input">输入源</string>
+    <string name="help_quick_tile_create">在主界面点按带箭头的手机图标，选择“快捷设置图块”，然后选择一个工具。为图块命名并选择图标。</string>
+    <string name="help_quick_tile_input">选择通过图块启动工具的方式。“截屏”会请求屏幕捕获权限。“剪切板”仅在您点按图块时读取兼容的内容。</string>
+    <string name="help_quick_tile_add">点按“添加”。在 Android 13 及更高版本中，请按系统提示确认。如果没有提示，请先编辑快捷设置并添加自定义图块，再创建下一个图块。</string>
+    <string name="help_quick_tile_remove">编辑 Android 快捷设置时可以移动或移除图块。移除自定义图块后，可将空出的位置用于其他工具。</string>
+    <string name="quick_tile_no_input">无</string>
 </resources>

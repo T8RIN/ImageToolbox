@@ -11447,4 +11447,16 @@
     <string name="widget_capsule">カプセル</string>
     <string name="widget">ウィジェット</string>
     <string name="shortcut">ショートカット</string>
+    <string name="custom_tile">カスタムタイル</string>
+    <string name="quick_settings_tile">クイック設定タイル</string>
+    <string name="add_quick_tile">タイルを追加</string>
+    <string name="quick_tile_sub">クイック設定からツールを開きます。一部のツールでは、スクリーンショットまたはクリップボードを使用することもできます。</string>
+    <string name="quick_tile_manual">クイック設定を開き、「編集」をタップして Image Toolbox のカスタムタイルを追加してください。</string>
+    <string name="quick_tile_full">別のタイルを追加するには、クイック設定から Image Toolbox のカスタムタイルを 1 つ削除してください。</string>
+    <string name="quick_tile_input">入力ソース</string>
+    <string name="help_quick_tile_create">メイン画面で矢印の付いたスマートフォンのアイコンをタップし、「クイック設定タイル」を選んでからツールを選択します。名前を付けてアイコンを選びます。</string>
+    <string name="help_quick_tile_input">タイルからツールを起動する方法を選択します。「スクリーンショット」では画面のキャプチャの許可を求められます。「クリップボード」では、タイルをタップしたときだけ対応する内容が読み取られます。</string>
+    <string name="help_quick_tile_add">「追加」をタップします。Android 13 以降では、システムの確認画面で追加を許可します。確認画面が表示されない場合は、別のタイルを作成する前にクイック設定を編集し、カスタムタイルを追加してください。</string>
+    <string name="help_quick_tile_remove">Android のクイック設定の編集画面でタイルを移動または削除できます。カスタムタイルを削除すると、空いた枠を別のツールに使えます。</string>
+    <string name="quick_tile_no_input">なし</string>
 </resources>

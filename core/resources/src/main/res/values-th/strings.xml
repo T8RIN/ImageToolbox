@@ -11449,4 +11449,16 @@
     <string name="widget_capsule">แคปซูล</string>
     <string name="widget">วิดเจ็ต</string>
     <string name="shortcut">ทางลัด</string>
+    <string name="custom_tile">ไทล์แบบกำหนดเอง</string>
+    <string name="quick_settings_tile">ไทล์การตั้งค่าด่วน</string>
+    <string name="add_quick_tile">เพิ่มไทล์</string>
+    <string name="quick_tile_sub">เปิดเครื่องมือจากการตั้งค่าด่วน เครื่องมือบางอย่างอาจใช้ภาพหน้าจอหรือคลิปบอร์ดก็ได้</string>
+    <string name="quick_tile_manual">เปิดการตั้งค่าด่วน แตะ «แก้ไข» แล้วเพิ่มไทล์แบบกำหนดเองจาก Image Toolbox</string>
+    <string name="quick_tile_full">นำไทล์แบบกำหนดเองของ Image Toolbox ออกจากการตั้งค่าด่วนเพื่อเพิ่มไทล์ใหม่</string>
+    <string name="quick_tile_input">แหล่งข้อมูลเข้า</string>
+    <string name="help_quick_tile_create">ที่หน้าจอหลัก แตะไอคอนโทรศัพท์ที่มีลูกศร เลือก «ไทล์การตั้งค่าด่วน» แล้วเลือกเครื่องมือ ตั้งชื่อไทล์และเลือกไอคอน</string>
+    <string name="help_quick_tile_input">เลือกวิธีเปิดเครื่องมือจากไทล์ ตัวเลือก «ภาพหน้าจอ» จะขอสิทธิ์จับภาพหน้าจอ ส่วน «คลิปบอร์ด» จะอ่านเฉพาะเนื้อหาที่รองรับเมื่อคุณแตะไทล์เท่านั้น</string>
+    <string name="help_quick_tile_add">แตะเพิ่ม บน Android 13 ขึ้นไป ให้ยืนยันข้อความแจ้งของระบบ หากไม่มีข้อความแจ้ง ให้แก้ไขการตั้งค่าด่วนและเพิ่มไทล์ที่กำหนดเองก่อนสร้างไทล์ใหม่</string>
+    <string name="help_quick_tile_remove">ย้ายหรือนำไทล์ออกในหน้าจอแก้ไขการตั้งค่าด่วนของ Android เมื่อนำไทล์แบบกำหนดเองออก คุณจะใช้ช่องนั้นกับเครื่องมืออื่นได้</string>
+    <string name="quick_tile_no_input">ไม่มี</string>
 </resources>

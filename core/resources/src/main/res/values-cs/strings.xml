@@ -11450,4 +11450,16 @@
     <string name="widget_capsule">Kapsle</string>
     <string name="widget">Widget</string>
     <string name="shortcut">Zástupce</string>
+    <string name="custom_tile">Vlastní dlaždice</string>
+    <string name="quick_settings_tile">Dlaždice rychlého nastavení</string>
+    <string name="add_quick_tile">Přidat dlaždici</string>
+    <string name="quick_tile_sub">Otevřete nástroj z Rychlého nastavení. Některé nástroje mohou také používat snímek obrazovky nebo schránku.</string>
+    <string name="quick_tile_manual">Otevřete Rychlé nastavení, klepněte na Upravit a přidejte vlastní dlaždici z Image Toolbox.</string>
+    <string name="quick_tile_full">Chcete-li přidat další dlaždici, odeberte z rychlého nastavení jednu z vlastních dlaždic Image Toolbox.</string>
+    <string name="quick_tile_input">Vstupní zdroj</string>
+    <string name="help_quick_tile_create">Na hlavní obrazovce klepněte na ikonu telefonu se šipkou, zvolte „Dlaždice rychlého nastavení“ a vyberte nástroj. Dlaždici pojmenujte a vyberte ikonu.</string>
+    <string name="help_quick_tile_input">Vyberte, jak dlaždice spustí nástroj. Snímek obrazovky žádá o povolení k zachycení obrazovky. Schránka čte kompatibilní obsah, pouze když klepnete na dlaždici.</string>
+    <string name="help_quick_tile_add">Klepněte na „Přidat“. V systému Android 13 a novějším potvrďte systémovou výzvu. Pokud se nezobrazí, upravte rychlé nastavení a přidejte vlastní dlaždici, než vytvoříte další.</string>
+    <string name="help_quick_tile_remove">Dlaždice můžete přesouvat nebo odebírat v editoru rychlého nastavení Androidu. Odebráním vlastní dlaždice uvolníte místo pro jiný nástroj.</string>
+    <string name="quick_tile_no_input">Žádný</string>
 </resources>

@@ -11448,4 +11448,16 @@
     <string name="widget_capsule">ক্যাপসুল</string>
     <string name="widget">উইজেট</string>
     <string name="shortcut">শর্টকাট</string>
+    <string name="custom_tile">কাস্টম টাইল</string>
+    <string name="quick_settings_tile">দ্রুত সেটিংস টাইল</string>
+    <string name="add_quick_tile">টাইল যোগ করুন</string>
+    <string name="quick_tile_sub">দ্রুত সেটিংস থেকে একটি টুল খুলুন। কিছু টুল স্ক্রিনশট বা ক্লিপবোর্ডও ব্যবহার করতে পারে।</string>
+    <string name="quick_tile_manual">দ্রুত সেটিংস খুলে «সম্পাদনা» চাপুন এবং Image Toolbox থেকে কাস্টম টাইল যোগ করুন।</string>
+    <string name="quick_tile_full">আরেকটি টাইল যোগ করতে দ্রুত সেটিংস থেকে Image Toolbox-এর একটি কাস্টম টাইল সরিয়ে দিন।</string>
+    <string name="quick_tile_input">ইনপুট উৎস</string>
+    <string name="help_quick_tile_create">প্রধান স্ক্রিনে তীরচিহ্নসহ ফোনের আইকনে ট্যাপ করুন। «দ্রুত সেটিংস টাইল» বেছে নিয়ে একটি টুল নির্বাচন করুন। টাইলটির নাম দিন এবং একটি আইকন বেছে নিন।</string>
+    <string name="help_quick_tile_input">টাইল থেকে কীভাবে টুল চালু হবে তা বেছে নিন। «স্ক্রিনশট» বেছে নিলে স্ক্রিন ক্যাপচারের অনুমতি চাওয়া হবে। «ক্লিপবোর্ড» বেছে নিলে শুধু টাইলে ট্যাপ করার সময়ই সামঞ্জস্যপূর্ণ বিষয়বস্তু পড়া হবে।</string>
+    <string name="help_quick_tile_add">«যোগ করুন» চাপুন। Android 13 বা পরবর্তী সংস্করণে সিস্টেমের অনুরোধ নিশ্চিত করুন। অনুরোধ না এলে দ্রুত সেটিংস সম্পাদনা করে কাস্টম টাইলটি যোগ করুন, তারপর আরেকটি তৈরি করুন।</string>
+    <string name="help_quick_tile_remove">Android-এর দ্রুত সেটিংস সম্পাদনা করে টাইলের অবস্থান বদলান বা টাইল সরিয়ে দিন। কাস্টম টাইল সরিয়ে দিলে তার জায়গায় অন্য টুল যোগ করা যায়।</string>
+    <string name="quick_tile_no_input">কোনোটিই নয়</string>
 </resources>

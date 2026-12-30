@@ -11450,4 +11450,16 @@
     <string name="widget_capsule">క్యాప్సూల్</string>
     <string name="widget">విడ్జెట్</string>
     <string name="shortcut">సత్వరమార్గం</string>
+    <string name="custom_tile">కస్టమ్ టైల్</string>
+    <string name="quick_settings_tile">త్వరిత సెట్టింగ్‌ల టైల్</string>
+    <string name="add_quick_tile">టైల్‌ను జోడించు</string>
+    <string name="quick_tile_sub">త్వరిత సెట్టింగ్‌ల నుండి సాధనాన్ని తెరవండి. కొన్ని సాధనాలు స్క్రీన్‌షాట్ లేదా క్లిప్‌బోర్డ్‌ను కూడా ఉపయోగించవచ్చు.</string>
+    <string name="quick_tile_manual">త్వరిత సెట్టింగ్‌లను తెరిచి, «సవరించు» నొక్కండి. ఆపై Image Toolbox నుంచి కస్టమ్ టైల్‌ను జోడించండి.</string>
+    <string name="quick_tile_full">మరో టైల్‌ను జోడించడానికి, త్వరిత సెట్టింగ్‌ల నుంచి Image Toolbox కస్టమ్ టైల్‌ను తీసివేయండి.</string>
+    <string name="quick_tile_input">ఇన్‌పుట్ మూలం</string>
+    <string name="help_quick_tile_create">ప్రధాన స్క్రీన్‌పై బాణం ఉన్న ఫోన్ చిహ్నాన్ని నొక్కండి. «త్వరిత సెట్టింగ్‌ల టైల్» ఎంచుకుని, ఒక సాధనాన్ని ఎంచుకోండి. టైల్‌కు పేరు పెట్టి, చిహ్నాన్ని ఎంచుకోండి.</string>
+    <string name="help_quick_tile_input">టైల్ సాధనాన్ని ఎలా ప్రారంభించాలో ఎంచుకోండి. స్క్రీన్ క్యాప్చర్ అనుమతి కోసం స్క్రీన్‌షాట్ అడుగుతుంది. మీరు టైల్‌ను నొక్కినప్పుడు మాత్రమే క్లిప్‌బోర్డ్ అనుకూల కంటెంట్‌ని చదువుతుంది.</string>
+    <string name="help_quick_tile_add">«జోడించు» నొక్కండి. Android 13 లేదా తర్వాతి వెర్షన్‌లలో సిస్టమ్ అభ్యర్థనను నిర్ధారించండి. అభ్యర్థన కనిపించకపోతే, మరో టైల్‌ను సృష్టించే ముందు త్వరిత సెట్టింగ్‌లను సవరించి కస్టమ్ టైల్‌ను జోడించండి.</string>
+    <string name="help_quick_tile_remove">Android త్వరిత సెట్టింగ్‌ల ఎడిటర్‌లో టైల్స్‌ను తరలించండి లేదా తీసివేయండి. కస్టమ్ టైల్‌ను తీసివేస్తే ఆ స్థానంలో మరో సాధనాన్ని జోడించవచ్చు.</string>
+    <string name="quick_tile_no_input">ఏదీ లేదు</string>
 </resources>

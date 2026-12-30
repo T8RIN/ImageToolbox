@@ -11497,4 +11497,16 @@
     <string name="widget_capsule">Capsule</string>
     <string name="widget">Widget</string>
     <string name="shortcut">Shortcut</string>
+    <string name="custom_tile">Custom tile</string>
+    <string name="quick_settings_tile">Quick Settings tile</string>
+    <string name="add_quick_tile">Add tile</string>
+    <string name="quick_tile_sub">Open a tool from Quick Settings. Some tools can also use a screenshot or the clipboard.</string>
+    <string name="quick_tile_manual">Open Quick Settings, tap Edit and add the custom tile from Image Toolbox.</string>
+    <string name="quick_tile_full">Remove a custom Image Toolbox tile from Quick Settings to add another one.</string>
+    <string name="quick_tile_input">Input source</string>
+    <string name="help_quick_tile_create">On the main screen, tap the phone with an arrow, choose Quick Settings tile and select a tool. Give it a name and choose an icon.</string>
+    <string name="help_quick_tile_input">Choose how the tile starts the tool. Screenshot asks for screen capture permission. Clipboard reads a compatible image only when you tap the tile.</string>
+    <string name="help_quick_tile_add">Tap Add. On Android 13 and later, confirm the system prompt. If there is no prompt, edit Quick Settings and add the custom tile before creating another one.</string>
+    <string name="help_quick_tile_remove">Move or remove tiles in the Android Quick Settings editor. Removing a custom tile frees its slot for another tool.</string>
+    <string name="quick_tile_no_input">None</string>
 </resources>

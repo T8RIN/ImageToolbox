@@ -11449,4 +11449,16 @@
     <string name="widget_capsule">Kapsel</string>
     <string name="widget">Widget</string>
     <string name="shortcut">Genväg</string>
+    <string name="custom_tile">Anpassad ruta</string>
+    <string name="quick_settings_tile">Ruta i snabbinställningarna</string>
+    <string name="add_quick_tile">Lägg till ruta</string>
+    <string name="quick_tile_sub">Öppna ett verktyg från snabbinställningarna. Vissa verktyg kan även använda en skärmdump eller innehållet i urklipp.</string>
+    <string name="quick_tile_manual">Öppna snabbinställningarna, tryck på Redigera och lägg till den anpassade rutan från Image Toolbox.</string>
+    <string name="quick_tile_full">Ta bort en anpassad ruta från Image Toolbox i snabbinställningarna för att lägga till en ny.</string>
+    <string name="quick_tile_input">Indatakälla</string>
+    <string name="help_quick_tile_create">Tryck på telefonikonen med en pil på huvudskärmen. Välj Ruta i snabbinställningarna och sedan ett verktyg. Ge rutan ett namn och välj en ikon.</string>
+    <string name="help_quick_tile_input">Välj hur rutan ska starta verktyget. Om du väljer Skärmdump ber appen om tillstånd att fånga skärmen. Om du väljer Urklipp läses kompatibelt innehåll bara när du trycker på rutan.</string>
+    <string name="help_quick_tile_add">Tryck på Lägg till. I Android 13 och senare bekräftar du systemets fråga. Om ingen fråga visas redigerar du snabbinställningarna och lägger till den anpassade rutan innan du skapar en ny.</string>
+    <string name="help_quick_tile_remove">Flytta eller ta bort rutor genom att redigera snabbinställningarna i Android. Om du tar bort en anpassad ruta frigörs plats för ett annat verktyg.</string>
+    <string name="quick_tile_no_input">Ingen</string>
 </resources>

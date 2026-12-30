@@ -11450,4 +11450,16 @@
     <string name="widget_capsule">Капсула</string>
     <string name="widget">Виджет</string>
     <string name="shortcut">Ярлык</string>
+    <string name="custom_tile">Своя плитка</string>
+    <string name="quick_settings_tile">Плитка быстрых настроек</string>
+    <string name="add_quick_tile">Добавить плитку</string>
+    <string name="quick_tile_sub">Запускайте инструмент из шторки. Некоторые инструменты могут сразу обработать скриншот или изображение из буфера обмена.</string>
+    <string name="quick_tile_manual">Откройте быстрые настройки, нажмите «Изменить» и добавьте плитку «Своя плитка» из Image Toolbox.</string>
+    <string name="quick_tile_full">Чтобы добавить новую плитку, удалите одну из своих плиток Image Toolbox в быстрых настройках.</string>
+    <string name="quick_tile_input">Источник данных</string>
+    <string name="help_quick_tile_create">На главном экране нажмите на значок телефона со стрелкой, выберите «Плитка быстрых настроек» и укажите инструмент. Задайте имя и выберите значок.</string>
+    <string name="help_quick_tile_input">Выберите, как плитка запускает инструмент. Для скриншота понадобится разрешение на захват экрана. Изображение из буфера обмена считывается только по нажатию на плитку.</string>
+    <string name="help_quick_tile_add">Нажмите «Добавить». На Android 13 и новее подтвердите действие в системном окне. Если окно не появилось, откройте редактор быстрых настроек и добавьте свою плитку, прежде чем создавать следующую.</string>
+    <string name="help_quick_tile_remove">Перемещайте и удаляйте плитки в редакторе быстрых настроек Android. После удаления своей плитки можно добавить другую на освободившееся место.</string>
+    <string name="quick_tile_no_input">Нет</string>
 </resources>

@@ -36,15 +36,14 @@ import com.t8rin.imagetoolbox.core.ui.utils.helper.IntentUtils.parcelable
 import com.t8rin.imagetoolbox.core.ui.utils.helper.IntentUtils.parcelableArrayList
 import com.t8rin.imagetoolbox.core.ui.utils.helper.clipList
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
+import com.t8rin.imagetoolbox.core.ui.widget.utils.screensFor
 import com.t8rin.imagetoolbox.core.utils.appContext
 import com.t8rin.imagetoolbox.core.utils.extraImageExtension
 import com.t8rin.imagetoolbox.core.utils.filename
 import com.t8rin.imagetoolbox.feature.archive_tools.presentation.ArchiveToolsScreen
 import com.t8rin.imagetoolbox.feature.image_preview.presentation.ImagePreviewScreen
 import com.t8rin.imagetoolbox.feature.markup_layers.presentation.MarkupLayersScreen
-import com.t8rin.imagetoolbox.feature.palette_tools.presentation.PaletteToolsScreen
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.PdfToolsScreen
-import com.t8rin.imagetoolbox.feature.pick_color.presentation.PickColorFromImageScreen
 import com.t8rin.imagetoolbox.feature.theme_editor.presentation.ThemeEditorScreen
 import com.t8rin.logger.makeLog
 
@@ -147,21 +146,18 @@ fun Intent?.handleDeeplinks(
                     }
 
                     Intent.ACTION_SEND -> {
-                        intent.parcelable<Uri>(Intent.EXTRA_STREAM)?.let {
-                            when (intent.getScreenExtra()) {
-                                is PickColorFromImageScreen -> onNavigate(
-                                    PickColorFromImageScreen(
-                                        it
-                                    )
-                                )
-
-                                is PaletteToolsScreen -> onNavigate(PaletteToolsScreen(it))
-                                else -> {
-                                    if (type?.contains("gif") == true) {
-                                        onHasExtraDataType(ExtraDataType.Gif)
-                                    }
-                                    onGetUris(listOf(it))
+                        intent.parcelable<Uri>(Intent.EXTRA_STREAM)?.let { uri ->
+                            val uris = listOf(uri)
+                            val screen = intent.getScreenExtra()?.let { target ->
+                                uris.screensFor(null).find { it.id == target.id }
+                            }
+                            if (screen != null) {
+                                onNavigate(screen)
+                            } else {
+                                if (type?.contains("gif") == true) {
+                                    onHasExtraDataType(ExtraDataType.Gif)
                                 }
+                                onGetUris(uris)
                             }
                         }
                     }

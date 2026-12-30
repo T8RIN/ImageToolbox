@@ -19,6 +19,7 @@ package com.t8rin.imagetoolbox.feature.main.presentation
 
 import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
+import com.t8rin.imagetoolbox.core.resources.icons.Brick
 import com.t8rin.imagetoolbox.core.resources.icons.Lightbulb
 import com.t8rin.imagetoolbox.core.resources.icons.PushPin
 import com.t8rin.imagetoolbox.core.ui.utils.help.HelpCategory
@@ -56,6 +57,20 @@ internal object MainHelp : HelpContributor {
                 R.string.help_tip_tool_shortcuts_step_2,
                 R.string.help_tip_tool_shortcuts_step_3,
                 R.string.help_tip_tool_shortcuts_step_4
+            )
+        ),
+        tip(
+            id = "custom-quick-tile",
+            title = R.string.quick_settings_tile,
+            subtitle = R.string.quick_tile_sub,
+            icon = Icons.Outlined.Brick,
+            category = HelpCategory.GettingStarted,
+            deepLink = MainScreen,
+            steps = listOf(
+                R.string.help_quick_tile_create,
+                R.string.help_quick_tile_input,
+                R.string.help_quick_tile_add,
+                R.string.help_quick_tile_remove
             )
         )
     )

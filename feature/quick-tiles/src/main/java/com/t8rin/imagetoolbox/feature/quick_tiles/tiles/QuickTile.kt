@@ -18,6 +18,7 @@
 package com.t8rin.imagetoolbox.feature.quick_tiles.tiles
 
 import android.app.PendingIntent
+import android.content.Intent
 import android.service.quicksettings.TileService
 import androidx.core.service.quicksettings.PendingIntentActivityWrapper
 import androidx.core.service.quicksettings.TileServiceCompat
@@ -28,18 +29,29 @@ sealed class QuickTile(
 
     override fun onClick() {
         super.onClick()
-        runCatching {
-            TileServiceCompat.startActivityAndCollapse(
-                this,
-                PendingIntentActivityWrapper(
-                    applicationContext,
-                    0,
-                    tileAction.toIntent(this),
-                    PendingIntent.FLAG_UPDATE_CURRENT,
-                    false
-                )
-            )
-        }
+        launchTile(
+            intent = tileAction.toIntent(this),
+            requestCode = 0
+        )
     }
 
+    internal companion object {
+        fun TileService.launchTile(
+            intent: Intent,
+            requestCode: Int
+        ) {
+            runCatching {
+                TileServiceCompat.startActivityAndCollapse(
+                    this,
+                    PendingIntentActivityWrapper(
+                        applicationContext,
+                        requestCode,
+                        intent,
+                        PendingIntent.FLAG_UPDATE_CURRENT,
+                        false
+                    )
+                )
+            }
+        }
+    }
 }

@@ -11449,4 +11449,16 @@
     <string name="widget_capsule">Kapsul</string>
     <string name="widget">Widget</string>
     <string name="shortcut">Pintasan</string>
+    <string name="custom_tile">Ubin kustom</string>
+    <string name="quick_settings_tile">Ubin Pengaturan Cepat</string>
+    <string name="add_quick_tile">Tambahkan ubin</string>
+    <string name="quick_tile_sub">Buka alat dari Pengaturan Cepat. Beberapa alat juga dapat menggunakan tangkapan layar atau papan klip.</string>
+    <string name="quick_tile_manual">Buka Pengaturan Cepat, ketuk Edit, lalu tambahkan ubin kustom dari Image Toolbox.</string>
+    <string name="quick_tile_full">Hapus satu ubin kustom Image Toolbox dari Pengaturan Cepat untuk menambahkan ubin lainnya.</string>
+    <string name="quick_tile_input">Sumber masukan</string>
+    <string name="help_quick_tile_create">Di layar utama, ketuk ikon ponsel bertanda panah, pilih Ubin Pengaturan Cepat, lalu pilih alat. Beri nama dan pilih ikon.</string>
+    <string name="help_quick_tile_input">Pilih cara ubin membuka alat. Tangkapan layar akan meminta izin untuk merekam layar. Papan klip hanya membaca konten yang kompatibel saat Anda mengetuk ubin.</string>
+    <string name="help_quick_tile_add">Ketuk Menambahkan. Di Android 13 dan yang lebih baru, konfirmasi permintaan sistem. Jika permintaan tidak muncul, edit Pengaturan Cepat dan tambahkan ubin kustom sebelum membuat ubin lain.</string>
+    <string name="help_quick_tile_remove">Pindahkan atau hapus ubin di editor Pengaturan Cepat Android. Menghapus ubin kustom akan mengosongkan slotnya untuk alat lain.</string>
+    <string name="quick_tile_no_input">Tidak ada</string>
 </resources>

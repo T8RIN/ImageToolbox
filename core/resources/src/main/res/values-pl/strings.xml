@@ -11450,4 +11450,16 @@
     <string name="widget_capsule">Kapsułka</string>
     <string name="widget">Widżet</string>
     <string name="shortcut">Skrót</string>
+    <string name="custom_tile">Niestandardowy kafelek</string>
+    <string name="quick_settings_tile">Kafelek szybkich ustawień</string>
+    <string name="add_quick_tile">Dodaj kafelek</string>
+    <string name="quick_tile_sub">Otwórz narzędzie w Szybkich ustawieniach. Niektóre narzędzia mogą również korzystać ze zrzutu ekranu lub schowka.</string>
+    <string name="quick_tile_manual">Otwórz szybkie ustawienia, dotknij „Edytuj” i dodaj niestandardowy kafelek aplikacji Image Toolbox.</string>
+    <string name="quick_tile_full">Aby dodać kolejny kafelek, usuń z szybkich ustawień niestandardowy kafelek aplikacji Image Toolbox.</string>
+    <string name="quick_tile_input">Źródło wejściowe</string>
+    <string name="help_quick_tile_create">Na ekranie głównym dotknij ikony telefonu ze strzałką, wybierz „Kafelek szybkich ustawień” i wskaż narzędzie. Nadaj kafelkowi nazwę i wybierz ikonę.</string>
+    <string name="help_quick_tile_input">Wybierz, jak kafelek ma uruchamiać narzędzie. Opcja zrzutu ekranu wymaga zgody na przechwytywanie ekranu. Zgodna zawartość schowka jest odczytywana tylko po dotknięciu kafelka.</string>
+    <string name="help_quick_tile_add">Dotknij „Dodaj”. W Androidzie 13 i nowszych wersjach potwierdź komunikat systemowy. Jeśli się nie pojawi, edytuj szybkie ustawienia i dodaj niestandardowy kafelek przed utworzeniem kolejnego.</string>
+    <string name="help_quick_tile_remove">Przenoś i usuwaj kafelki w edytorze szybkich ustawień Androida. Usunięcie niestandardowego kafelka zwalnia miejsce na inne narzędzie.</string>
+    <string name="quick_tile_no_input">Brak</string>
 </resources>

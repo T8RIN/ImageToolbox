@@ -11450,4 +11450,16 @@
     <string name="widget_capsule">Cápsula</string>
     <string name="widget">Widget</string>
     <string name="shortcut">Atalho</string>
+    <string name="custom_tile">Bloco personalizado</string>
+    <string name="quick_settings_tile">Bloco de Configurações rápidas</string>
+    <string name="add_quick_tile">Adicionar bloco</string>
+    <string name="quick_tile_sub">Abra uma ferramenta nas Configurações rápidas. Algumas ferramentas também podem usar uma captura de tela ou a área de transferência.</string>
+    <string name="quick_tile_manual">Abra as Configurações rápidas, toque em Editar e adicione o bloco personalizado do Image Toolbox.</string>
+    <string name="quick_tile_full">Remova um bloco personalizado do Image Toolbox das Configurações rápidas para adicionar outro.</string>
+    <string name="quick_tile_input">Fonte de entrada</string>
+    <string name="help_quick_tile_create">Na tela principal, toque no ícone de telefone com uma seta, escolha Bloco de Configurações rápidas e selecione uma ferramenta. Dê um nome ao bloco e escolha um ícone.</string>
+    <string name="help_quick_tile_input">Escolha como o bloco inicia a ferramenta. A opção Captura de tela solicita permissão para capturar a tela. A opção Área de transferência só lê o conteúdo compatível quando você toca no bloco.</string>
+    <string name="help_quick_tile_add">Toque em Adicionar. No Android 13 ou mais recente, confirme a solicitação do sistema. Se ela não aparecer, edite as Configurações rápidas e adicione o bloco personalizado antes de criar outro.</string>
+    <string name="help_quick_tile_remove">Mova ou remova blocos no editor de configurações rápidas do Android. A remoção de um bloco personalizado libera seu espaço para outra ferramenta.</string>
+    <string name="quick_tile_no_input">Nenhum</string>
 </resources>

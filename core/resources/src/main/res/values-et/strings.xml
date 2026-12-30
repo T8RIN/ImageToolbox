@@ -11448,4 +11448,16 @@
     <string name="widget_capsule">Kapsel</string>
     <string name="widget">Vidin</string>
     <string name="shortcut">Otsetee</string>
+    <string name="custom_tile">Kohandatud paan</string>
+    <string name="quick_settings_tile">Kiirseadete paan</string>
+    <string name="add_quick_tile">Lisa paan</string>
+    <string name="quick_tile_sub">Avage tööriist kiirseadete kaudu. Mõned tööriistad saavad kasutada ka ekraanipilti või lõikelauda.</string>
+    <string name="quick_tile_manual">Avage kiirseaded, puudutage valikut „Muuda“ ja lisage rakenduse Image Toolbox kohandatud paan.</string>
+    <string name="quick_tile_full">Uue paani lisamiseks eemaldage kiirseadetest üks rakenduse Image Toolbox kohandatud paan.</string>
+    <string name="quick_tile_input">Sisendallikas</string>
+    <string name="help_quick_tile_create">Puudutage põhikuval noolega telefoniikooni, valige „Kiirseadete paan“ ja seejärel tööriist. Andke paanile nimi ja valige ikoon.</string>
+    <string name="help_quick_tile_input">Valige, kuidas paan tööriista käivitab. „Ekraanipilt“ küsib luba ekraani jäädvustamiseks. „Lõikelaud“ loeb ühilduvat sisu ainult siis, kui puudutate paani.</string>
+    <string name="help_quick_tile_add">Puudutage valikut „Lisa“. Android 13 ja uuemate versioonide puhul kinnitage süsteemi taotlus. Kui taotlust ei kuvata, muutke kiirseadeid ja lisage kohandatud paan enne järgmise loomist.</string>
+    <string name="help_quick_tile_remove">Teisaldage või eemaldage paane Androidi kiirseadete redaktoris. Kohandatud paani eemaldamisel vabaneb koht teise tööriista jaoks.</string>
+    <string name="quick_tile_no_input">Puudub</string>
 </resources>

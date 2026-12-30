@@ -11448,4 +11448,16 @@
     <string name="widget_capsule">Capsule</string>
     <string name="widget">Widget</string>
     <string name="shortcut">Snelkoppeling</string>
+    <string name="custom_tile">Aangepaste tegel</string>
+    <string name="quick_settings_tile">Tegel voor snelle instellingen</string>
+    <string name="add_quick_tile">Tegel toevoegen</string>
+    <string name="quick_tile_sub">Open een hulpmiddel via Snelle instellingen. Sommige hulpmiddelen kunnen ook een schermafbeelding of het klembord gebruiken.</string>
+    <string name="quick_tile_manual">Open Snelle instellingen, tik op Bewerken en voeg de aangepaste tegel toe vanuit Image Toolbox.</string>
+    <string name="quick_tile_full">Verwijder een aangepaste Image Toolbox-tegel uit Snelle instellingen om er nog een toe te voegen.</string>
+    <string name="quick_tile_input">Invoerbron</string>
+    <string name="help_quick_tile_create">Tik op het hoofdscherm op het telefoonpictogram met de pijl. Kies Tegel voor snelle instellingen en selecteer een hulpmiddel. Geef de tegel een naam en kies een pictogram.</string>
+    <string name="help_quick_tile_input">Kies hoe de tegel het hulpmiddel opent. Voor een schermafbeelding wordt toestemming gevraagd om het scherm vast te leggen. Compatibele inhoud van het klembord wordt alleen gelezen als u op de tegel tikt.</string>
+    <string name="help_quick_tile_add">Tik op Toevoegen. Bevestig in Android 13 en hoger het verzoek van het systeem. Verschijnt er geen verzoek? Bewerk dan Snelle instellingen en voeg de aangepaste tegel toe voordat u een nieuwe maakt.</string>
+    <string name="help_quick_tile_remove">Verplaats of verwijder tegels in de editor voor snelle instellingen van Android. Als u een aangepaste tegel verwijdert, komt er ruimte vrij voor een ander hulpmiddel.</string>
+    <string name="quick_tile_no_input">Geen</string>
 </resources>

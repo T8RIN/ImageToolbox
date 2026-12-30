@@ -11449,4 +11449,16 @@
     <string name="widget_capsule">Hình viên nang</string>
     <string name="widget">Tiện ích</string>
     <string name="shortcut">Lối tắt</string>
+    <string name="custom_tile">Ô tùy chỉnh</string>
+    <string name="quick_settings_tile">Ô Cài đặt nhanh</string>
+    <string name="add_quick_tile">Thêm ô</string>
+    <string name="quick_tile_sub">Mở một công cụ từ Cài đặt nhanh. Một số công cụ cũng có thể sử dụng ảnh chụp màn hình hoặc bảng nhớ tạm.</string>
+    <string name="quick_tile_manual">Mở Cài đặt nhanh, nhấn vào Chỉnh sửa rồi thêm ô tùy chỉnh của Image Toolbox.</string>
+    <string name="quick_tile_full">Xóa một ô tùy chỉnh của Image Toolbox khỏi Cài đặt nhanh để thêm ô khác.</string>
+    <string name="quick_tile_input">Nguồn đầu vào</string>
+    <string name="help_quick_tile_create">Trên màn hình chính, nhấn vào biểu tượng điện thoại có mũi tên, chọn Ô Cài đặt nhanh rồi chọn một công cụ. Đặt tên và chọn biểu tượng cho ô.</string>
+    <string name="help_quick_tile_input">Chọn cách mở công cụ từ ô. Tùy chọn Ảnh chụp màn hình sẽ yêu cầu quyền chụp màn hình. Tùy chọn Clipboard chỉ đọc nội dung tương thích khi bạn nhấn vào ô.</string>
+    <string name="help_quick_tile_add">Nhấn vào Thêm. Trên Android 13 trở lên, hãy xác nhận lời nhắc của hệ thống. Nếu không có lời nhắc, hãy chỉnh sửa Cài đặt nhanh và thêm ô tùy chỉnh trước khi tạo ô khác.</string>
+    <string name="help_quick_tile_remove">Di chuyển hoặc xóa các ô trong trình chỉnh sửa Cài đặt nhanh của Android. Việc xóa một ô tùy chỉnh sẽ giải phóng vị trí của ô đó cho một công cụ khác.</string>
+    <string name="quick_tile_no_input">Không có</string>
 </resources>

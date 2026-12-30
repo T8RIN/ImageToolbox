@@ -11450,4 +11450,16 @@
     <string name="widget_capsule">Kapseli</string>
     <string name="widget">Widget</string>
     <string name="shortcut">Pikakuvake</string>
+    <string name="custom_tile">Mukautettu ruutu</string>
+    <string name="quick_settings_tile">Pika-asetusten ruutu</string>
+    <string name="add_quick_tile">Lisää ruutu</string>
+    <string name="quick_tile_sub">Avaa työkalu pika-asetuksista. Jotkin työkalut voivat myös käyttää kuvankaappausta tai leikepöytää.</string>
+    <string name="quick_tile_manual">Avaa pika-asetukset, napauta Muokkaa ja lisää Image Toolboxin mukautettu ruutu.</string>
+    <string name="quick_tile_full">Voit lisätä uuden ruudun poistamalla yhden Image Toolboxin mukautetuista ruuduista pika-asetuksista.</string>
+    <string name="quick_tile_input">Syötteen lähde</string>
+    <string name="help_quick_tile_create">Napauta päänäytössä puhelin- ja nuolikuvaketta, valitse Pika-asetusten ruutu ja valitse työkalu. Anna sille nimi ja valitse kuvake.</string>
+    <string name="help_quick_tile_input">Valitse, miten ruutu käynnistää työkalun. Kuvankaappaus pyytää lupaa näytön tallentamiseen. Leikepöydän yhteensopiva sisältö luetaan vain, kun napautat ruutua.</string>
+    <string name="help_quick_tile_add">Napauta Lisää. Vahvista järjestelmän pyyntö Android 13:ssa ja sitä uudemmissa versioissa. Jos pyyntöä ei näy, muokkaa pika-asetuksia ja lisää mukautettu ruutu ennen uuden luomista.</string>
+    <string name="help_quick_tile_remove">Voit siirtää ja poistaa ruutuja Androidin pika-asetusten muokkausnäkymässä. Kun poistat mukautetun ruudun, sen paikka vapautuu toiselle työkalulle.</string>
+    <string name="quick_tile_no_input">Ei mitään</string>
 </resources>

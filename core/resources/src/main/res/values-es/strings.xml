@@ -11449,4 +11449,16 @@
     <string name="widget_capsule">Cápsula</string>
     <string name="widget">Widget</string>
     <string name="shortcut">Acceso directo</string>
+    <string name="custom_tile">Botón personalizado</string>
+    <string name="quick_settings_tile">Botón de ajustes rápidos</string>
+    <string name="add_quick_tile">Añadir botón</string>
+    <string name="quick_tile_sub">Abra una herramienta desde los ajustes rápidos. Algunas herramientas también pueden usar una captura de pantalla o el portapapeles.</string>
+    <string name="quick_tile_manual">Abra los ajustes rápidos, toque «Editar» y añada el botón personalizado de Image Toolbox.</string>
+    <string name="quick_tile_full">Quite un botón personalizado de Image Toolbox de los ajustes rápidos para añadir otro.</string>
+    <string name="quick_tile_input">Fuente de entrada</string>
+    <string name="help_quick_tile_create">En la pantalla principal, toque el icono del teléfono con una flecha, elija «Botón de ajustes rápidos» y seleccione una herramienta. Asigne un nombre al botón y elija un icono.</string>
+    <string name="help_quick_tile_input">Elija cómo abrir la herramienta con el botón. «Captura de pantalla» solicita permiso para capturar la pantalla. «Portapapeles» solo lee contenido compatible cuando toca el botón.</string>
+    <string name="help_quick_tile_add">Toque «Añadir». En Android 13 y versiones posteriores, confirme la solicitud del sistema. Si no aparece, edite los ajustes rápidos y añada el botón personalizado antes de crear otro.</string>
+    <string name="help_quick_tile_remove">Mueva o quite botones en el editor de ajustes rápidos de Android. Al quitar un botón personalizado, queda un espacio libre para otra herramienta.</string>
+    <string name="quick_tile_no_input">Ninguno</string>
 </resources>
