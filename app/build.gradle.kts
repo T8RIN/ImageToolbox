@@ -126,6 +126,7 @@ android {
             keepDebugSymbols.add("**/*.so")
             pickFirsts.add("lib/*/libcoder.so")
             pickFirsts.add("**/libdatstore_shared_counter.so")
+            excludes.add("**/libtiffconverter.so")
             useLegacyPackaging = true
         }
         resources {

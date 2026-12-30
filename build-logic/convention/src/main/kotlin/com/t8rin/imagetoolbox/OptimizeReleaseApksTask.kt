@@ -103,7 +103,7 @@ abstract class OptimizeReleaseApksTask : DefaultTask() {
 
         // Code Preview ships its own themes. The built-in themes are also compiled into the library.
         execOperations.exec {
-            commandLine(executable, "d", "-bso0", "-ssc", apk, "assets/compose-highlight/themes/*.css")
+            commandLine(executable, "d", "-bso0", "-ssc", "-tzip", apk, "assets/compose-highlight/themes/*.css")
         }
 
         val entries = listOf(
@@ -118,6 +118,8 @@ abstract class OptimizeReleaseApksTask : DefaultTask() {
             "assets/compose-highlight/*.js",
             "assets/svg/*/*.svg",
             "assets/face_detection_yunet_2026may.tflite",
+            // A literal directory makes 7-Zip fail when it is absent in FOSS.
+            "assets/mlkit_barcode_*/*.tflite",
             "assets/version-RFB-320.tflite",
             "assets/u2netp.pack"
         )

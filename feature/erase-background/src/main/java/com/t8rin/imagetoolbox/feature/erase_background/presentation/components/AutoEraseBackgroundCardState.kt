@@ -60,7 +60,9 @@ class AutoEraseBackgroundCardState internal constructor(
     private val _selectedModel = mutableStateOf(BgModelType.Default)
     val selectedModel: BgModelType by _selectedModel
 
-    private val _downloadedModels = mutableStateOf(setOf(BgModelType.U2NetP, BgModelType.MlKit))
+    private val _downloadedModels = mutableStateOf(
+        setOf(BgModelType.U2NetP, BgModelType.Selfie, BgModelType.MlKit)
+    )
     val downloadedModels: Set<BgModelType> by _downloadedModels
 
     val downloadProgresses: Map<BgModelType, DownloadProgress>
@@ -157,6 +159,7 @@ class AutoEraseBackgroundCardState internal constructor(
 private fun BgModelType.toLib(): BgRemover.Type = when (this) {
     BgModelType.MlKit,
     BgModelType.U2NetP -> BgRemover.Type.U2NetP
+    BgModelType.Selfie -> BgRemover.Type.Selfie
 
     BgModelType.U2Net -> BgRemover.Type.U2Net
     BgModelType.RMBG -> BgRemover.Type.RMBG1_4

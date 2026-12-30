@@ -121,15 +121,15 @@ internal object EraseBackgroundHelp : HelpContributor {
                     background
                 )
             )
-            add(
-                modelTip(
-                    "MLKitSelfie",
-                    "ML Kit Selfie Segmentation",
-                    R.string.help_tip_model_selfie,
-                    background
-                )
-            )
         }
+        add(
+            modelTip(
+                "MLKitSelfie",
+                "MediaPipe Selfie Segmentation",
+                R.string.help_tip_model_selfie,
+                background
+            )
+        )
     }
 
 }

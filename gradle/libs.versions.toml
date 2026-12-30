@@ -64,7 +64,6 @@ firebaseBom = "35.3.0"
 firebaseCrashlyticsGradle = "3.0.8"
 
 mlkitDocumentScanner = "16.0.0"
-mlkitSegmentationSelfie = "16.0.0-beta6"
 mlkitSubjectSegmentation = "16.0.0-beta1"
 
 # T8RIN
@@ -214,7 +213,6 @@ firebase-crashlytics = { module = "com.google.firebase:firebase-crashlytics" }
 firebase-crashlytics-gradle = { module = "com.google.firebase:firebase-crashlytics-gradle", version.ref = "firebaseCrashlyticsGradle" }
 
 mlkit-document-scanner = { module = "com.google.android.gms:play-services-mlkit-document-scanner", version.ref = "mlkitDocumentScanner" }
-mlkit-segmentation-selfie = { module = "com.google.mlkit:segmentation-selfie", version.ref = "mlkitSegmentationSelfie" }
 mlkit-subject-segmentation = { module = "com.google.android.gms:play-services-mlkit-subject-segmentation", version.ref = "mlkitSubjectSegmentation" }
 
 # T8RIN

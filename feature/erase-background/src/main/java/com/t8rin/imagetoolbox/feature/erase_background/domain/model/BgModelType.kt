@@ -25,6 +25,7 @@ enum class BgModelType(
 ) {
     MlKit("MlKit"),
     U2NetP("U2NetP", 2),
+    Selfie("Selfie"),
     U2Net("U2Net", 3),
     RMBG("RMBG", 3),
     InSPyReNet("InSPyReNet", 6),

@@ -91,6 +91,31 @@ class LiteRtPhotoTest {
     }
 
     @Test
+    fun selfieWorksOfflineAfterReopening() {
+        val source = createBitmap(113, 79)
+        source.eraseColor(Color.BLACK)
+        val remover = BgRemover.getRemover(BgRemover.Type.Selfie)
+        try {
+            assertTrue(remover.checkModel())
+            repeat(2) {
+                val result = remover.removeBackground(source)
+                try {
+                    assertEquals(source.width, result.width)
+                    assertEquals(source.height, result.height)
+                    assertTrue(result.hasAlpha())
+                    assertEquals(Color.TRANSPARENT, result.getPixel(56, 39))
+                    assertEquals(Color.BLACK, source.getPixel(56, 39))
+                } finally {
+                    result.recycle()
+                    remover.close()
+                }
+            }
+        } finally {
+            source.recycle()
+        }
+    }
+
+    @Test
     fun lpipsDistinguishesDifferentPhotos() = runBlocking {
         val photo = fixture("portrait.png")
         assumeTrue(File(context.filesDir, "ai_models/lpips/lpips_alexnet_v01.tflite").isFile)

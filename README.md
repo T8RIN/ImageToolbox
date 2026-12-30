@@ -1772,7 +1772,7 @@ or click one of the badges below.
         * MobileSAM
         * BiRefNet Swin Tiny
         * ViTMatte Small
-        * ML Kit Selfie Segmentation (Market)
+        * MediaPipe Selfie Segmentation
         * ML Kit Subject Segmentation (Market)
     * Face detection and recognition
         * YuNet

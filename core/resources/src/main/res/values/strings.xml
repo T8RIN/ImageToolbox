@@ -8495,7 +8495,7 @@
     <string name="help_tip_model_aliked">Smart matching uses ALIKED to find distinctive points in overlapping shots. Include corners, signs or other recognizable details in both frames. A strip of clear sky gives the model very few points to work with.</string>
     <string name="help_tip_model_lightglue">LightGlue pairs the points ALIKED finds in adjacent images so the stitcher can align them. If repeated windows or rows of text line up incorrectly, try a wider overlap with a unique detail.</string>
     <string name="help_tip_model_subject">ML Kit Subject Segmentation separates foreground subjects from the background. Check the mask around each subject, especially where two objects touch.</string>
-    <string name="help_tip_model_selfie">If subject segmentation fails, the app tries ML Kit Selfie Segmentation automatically. It looks for people, so check whether objects held in the hands stayed in the mask.</string>
+    <string name="help_tip_model_selfie">MediaPipe Selfie Segmentation separates people from the background offline. Check whether the mask includes objects held in their hands.</string>
     <string name="help_tip_model_yunet">In Draw, choose YuNet for face detection. It locates faces and landmarks such as the eyes. Check the eye positions before correcting red eyes.</string>
     <string name="help_tip_model_ultraface">UltraFace finds face rectangles in Draw and in the gallery. Before sharing a group shot, zoom in and check small faces in the background for missed detections.</string>
     <string name="help_tip_model_arcface">ArcFace converts each detected face into a set of features. The gallery compares these features to group photos of the same person. A profile and a frontal view may end up in different groups.</string>

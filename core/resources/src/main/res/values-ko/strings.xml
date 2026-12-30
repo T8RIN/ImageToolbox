@@ -7804,7 +7804,7 @@
     <string name="help_tip_model_aliked">스마트 매칭은 ALIKED을 사용하여 겹치는 샷에서 구별되는 지점을 찾습니다. 두 프레임 모두에 모서리, 표지판 또는 기타 인식 가능한 세부정보를 포함합니다. 맑은 하늘은 모델에 작업할 포인트를 거의 제공하지 않습니다.</string>
     <string name="help_tip_model_lightglue">LightGlue ALIKED은 인접한 이미지에서 찾은 점을 쌍으로 묶어 스티처가 정렬할 수 있도록 합니다. 반복되는 창이나 텍스트 행이 잘못 정렬된 경우 고유한 세부 사항으로 더 넓게 겹쳐 보십시오.</string>
     <string name="help_tip_model_subject">ML Kit 주제 분할은 전경 주제를 배경에서 분리합니다. 특히 두 물체가 닿는 곳에서 각 피사체 주변의 마스크를 확인하세요.</string>
-    <string name="help_tip_model_selfie">피사체 분할에 실패하면 앱은 자동으로 ML Kit 셀카 분할을 시도합니다. 사람을 찾기 때문에 손에 쥐고 있는 물건이 마스크 안에 남아 있는지 확인한다.</string>
+    <string name="help_tip_model_selfie">MediaPipe Selfie Segmentation은 오프라인에서 인물과 배경을 분리합니다. 손에 들고 있는 물건도 마스크에 포함되었는지 확인하세요.</string>
     <string name="help_tip_model_yunet">그리기에서 얼굴 감지를 위해 YuNet을 선택합니다. 얼굴과 눈과 같은 랜드마크를 찾습니다. 적목 현상을 교정하기 전 눈의 위치를 확인하세요.</string>
     <string name="help_tip_model_ultraface">UltraFace은 그리기와 갤러리에서 얼굴 직사각형을 찾습니다. 단체 사진을 공유하기 전에 확대하여 배경의 작은 얼굴을 확인하여 놓친 감지가 있는지 확인하세요.</string>
     <string name="help_tip_model_arcface">ArcFace는 감지된 각 얼굴을 일련의 특징으로 변환합니다. 갤러리에서는 이러한 특징을 동일한 인물의 그룹 사진과 비교합니다. 프로필과 정면도는 서로 다른 그룹에 속할 수 있습니다.</string>

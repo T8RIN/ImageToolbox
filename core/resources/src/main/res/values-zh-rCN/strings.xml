@@ -7806,7 +7806,7 @@
     <string name="help_tip_model_aliked">智能匹配使用 ALIKED 来查找重叠镜头中的独特点。在两个框架中都包含角点、标志或其他可识别的细节。一片晴朗的天空给模型提供了很少的工作点。</string>
     <string name="help_tip_model_lightglue">LightGlue 将 ALIKED 在相邻图像中找到的点配对，以便缝合器可以对齐它们。如果重复的窗口或文本行排列不正确，请尝试使用独特的细节进行更广泛的重叠。</string>
     <string name="help_tip_model_subject">ML Kit 主题分割将前景主题与背景分开。检查每个拍摄对象周围的遮罩，尤其是两个物体接触的地方。</string>
-    <string name="help_tip_model_selfie">如果主题分割失败，应用程序会自动尝试 ML Kit 自拍分割。它会寻找人，因此请检查手中持有的物体是否留在口罩内。</string>
+    <string name="help_tip_model_selfie">MediaPipe Selfie Segmentation 可离线将人物与背景分离。请检查遮罩是否包含人物手中拿着的物品。</string>
     <string name="help_tip_model_yunet">在“绘制”中，选择 YuNet 进行人脸检测。它可以定位面部和眼睛等地标。在纠正红眼之前检查眼睛的位置。</string>
     <string name="help_tip_model_ultraface">UltraFace 在“绘图”和图库中查找面部矩形。在分享集体照之前，请放大并检查背景中的小面孔是否有遗漏的检测。</string>
     <string name="help_tip_model_arcface">ArcFace 将每个检测到的人脸转换为一组特征。该画廊将这些特征与同一个人的集体照片进行比较。侧面图和正面图可能最终属于不同的组。</string>

@@ -29,6 +29,7 @@ internal class GenericBackgroundRemoverBackend(
     private val type = when (modelType) {
         BgModelType.MlKit,
         BgModelType.U2NetP -> BgRemover.Type.U2NetP
+        BgModelType.Selfie -> BgRemover.Type.Selfie
 
         BgModelType.U2Net -> BgRemover.Type.U2Net
         BgModelType.RMBG -> BgRemover.Type.RMBG1_4

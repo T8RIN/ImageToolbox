@@ -26,7 +26,7 @@ android.namespace = "com.t8rin.imagetoolbox.feature.erase_background"
 
 dependencies {
     "marketImplementation"(libs.mlkit.subject.segmentation)
-    "marketImplementation"(libs.mlkit.segmentation.selfie)
+    "marketImplementation"(libs.kotlinx.coroutines.play.services)
 
     implementation(projects.lib.neuralTools)
     implementation(libs.trickle)

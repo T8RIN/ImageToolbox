@@ -43,14 +43,15 @@ object BgRemover : NeuralTool() {
         MODNet,
         ISNet,
         YOLO,
-        MobileSAM
+        MobileSAM,
+        Selfie
     }
 
     val downloadedModels: StateFlow<List<Type>> = channelFlow {
         val map = ConcurrentHashMap<Type, Boolean>()
 
         Type.entries.forEach { type ->
-            if (type == Type.U2NetP) {
+            if (type == Type.U2NetP || type == Type.Selfie) {
                 map[type] = true
                 send(map.filterValues { it }.keys.toList())
             }
@@ -65,7 +66,7 @@ object BgRemover : NeuralTool() {
     }.debounce(500).stateIn(
         scope = CoroutineScope(Dispatchers.IO),
         started = SharingStarted.Eagerly,
-        initialValue = listOf(Type.U2NetP)
+        initialValue = listOf(Type.U2NetP, Type.Selfie)
     )
 
     fun downloadModel(
@@ -95,6 +96,7 @@ object BgRemover : NeuralTool() {
         Type.ISNet -> ISNetBackgroundRemover
         Type.YOLO -> YoloSegRemover
         Type.MobileSAM -> MobileSAMBackgroundRemover
+        Type.Selfie -> SelfieBackgroundRemover
     }
 
 }

@@ -7786,7 +7786,7 @@
     <string name="help_tip_model_aliked">スマート マッチングでは、ALIKED を使用して、重複するショット内の特徴的なポイントを見つけます。両方のフレームにコーナー、標識、その他の認識可能な詳細を含めます。晴天の帯があると、モデルに使用できるポイントがほとんどなくなります。</string>
     <string name="help_tip_model_lightglue">LightGlue は、隣接する画像内で ALIKED が見つけた点をペアにして、スティッチャーがそれらを位置合わせできるようにします。繰り返されるウィンドウやテキストの行が正しく整列しない場合は、重複部分を広くして独自の詳細を試してください。</string>
     <string name="help_tip_model_subject">ML Kit 被写体のセグメンテーションは、前景の被写体を背景から分離します。各被写体の周囲、特に 2 つの物体が接触する部分のマスクを確認してください。</string>
-    <string name="help_tip_model_selfie">被写体のセグメンテーションが失敗した場合、アプリは ML Kit Selfie セグメンテーションを自動的に試みます。人を探すので、手に持った物がマスクの中に残っていないか確認します。</string>
+    <string name="help_tip_model_selfie">MediaPipe Selfie Segmentation はオフラインで人物と背景を分離します。手に持っているものもマスクに含まれているか確認してください。</string>
     <string name="help_tip_model_yunet">描画 で、顔検出に YuNet を選択します。顔や目などのランドマークの位置を特定します。赤目を補正する前に目の位置を確認してください。</string>
     <string name="help_tip_model_ultraface">UltraFace は、描画 およびギャラリーで面の四角形を検索します。グループショットを共有する前に、ズームインして背景の小さな顔が検出されていないか確認してください。</string>
     <string name="help_tip_model_arcface">ArcFace は、検出された各顔を一連の特徴に変換します。ギャラリーでは、これらの特徴を同じ人物の集合写真と比較します。横顔と正面図は異なるグループになる場合があります。</string>
