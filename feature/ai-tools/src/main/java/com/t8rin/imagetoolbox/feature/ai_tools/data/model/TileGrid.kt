@@ -29,6 +29,22 @@ internal data class TileGrid(
     val columns: Int,
     val rows: Int
 ) {
+    fun squareSize(size: TensorSize): TensorSize? {
+        val side = maxOf(size.width, size.height)
+        if (side > imageWidth || side > imageHeight) return null
+        return TensorSize(side, side)
+    }
+
+    fun readArea(area: TileArea, size: TensorSize): TileArea {
+        if (area.width == size.width && area.height == size.height) return area
+        return TileArea(
+            x = (area.x - (size.width - area.width) / 2).coerceIn(0, imageWidth - size.width),
+            y = (area.y - (size.height - area.height) / 2).coerceIn(0, imageHeight - size.height),
+            width = size.width,
+            height = size.height
+        )
+    }
+
     fun tiles(balance: Boolean): List<Tile> = buildList {
         fun offsets(size: Int, count: Int): IntArray {
             if (count == 1) return intArrayOf(0, size - overlap)

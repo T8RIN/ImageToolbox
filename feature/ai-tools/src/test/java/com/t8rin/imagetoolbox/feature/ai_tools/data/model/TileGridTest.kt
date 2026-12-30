@@ -18,6 +18,7 @@
 package com.t8rin.imagetoolbox.feature.ai_tools.data.model
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -61,6 +62,48 @@ class TileGridTest {
                 }
             }
         }
+    }
+
+    @Test
+    fun squareTilesReadNeighborsWithoutMovingTheOutput() {
+        val grid = TileGrid.from(600, 888, 128, 16)
+        val tiles = grid.tiles(balance = true)
+        val first = tiles.first().area
+        val size = checkNotNull(grid.squareSize(TensorSize(first.width, first.height)))
+
+        assertEquals(48, tiles.size)
+        assertEquals(TileArea(0, 0, 120, 128), first)
+        assertEquals(TensorSize(128, 128), size)
+        assertEquals(TileArea(0, 0, 128, 128), grid.readArea(first, size))
+        assertEquals(TileArea(104, 0, 112, 128), tiles[1].area)
+        assertEquals(TileArea(96, 0, 128, 128), grid.readArea(tiles[1].area, size))
+        assertEquals(TileArea(472, 760, 128, 128), grid.readArea(tiles.last().area, size))
+    }
+
+    @Test
+    fun squareTilesContainEachOutputAreaAndStayInsideTheImage() {
+        for ([width, height] in listOf(888 to 600, 601 to 887, 529 to 523, 129 to 128)) {
+            val grid = TileGrid.from(width, height, 128, 16)
+            val tiles = grid.tiles(balance = true)
+            val first = tiles.first().area
+            val size = checkNotNull(grid.squareSize(TensorSize(first.width, first.height)))
+
+            for (tile in tiles) {
+                val area = tile.area
+                val read = grid.readArea(area, size)
+                assertEquals(read.width, read.height)
+                assertTrue(read.x in 0..area.x)
+                assertTrue(read.y in 0..area.y)
+                assertTrue(read.x + read.width in (area.x + area.width)..width)
+                assertTrue(read.y + read.height in (area.y + area.height)..height)
+            }
+        }
+    }
+
+    @Test
+    fun narrowImagesKeepRectangularTensors() {
+        assertNull(TileGrid.from(64, 240, 128, 16).squareSize(TensorSize(64, 128)))
+        assertNull(TileGrid.from(240, 64, 128, 16).squareSize(TensorSize(128, 64)))
     }
 
     @Test

@@ -158,17 +158,14 @@ internal class AiProcessor @Inject constructor(
         val scale = info.scaleFactor
         val workers = resolveParallelWorkers(parallelWorkers)
         val largest = tiles.first().area
-        val tensor = info.tensorSizeFor(largest)
+        val tileSize = info.tensorSizeFor(largest)
+        val gpuTiles = info.dynamicTiles && session.canUseGpu
+        val square = if (gpuTiles) grid.squareSize(tileSize) else null
+        val tensor = square ?: tileSize
+        val verifyUpscaler =
+            scale > 1 && minOf(largest.width, largest.height) > info.verificationSide
+        val verifyTile = gpuTiles && (verifyUpscaler || !session.needsGpuVerification)
         val pixels = IntArray(tensor.pixelCount)
-        if (scale > 1 && info.balanceTiles && session.needsGpuVerification) {
-            session.verifyGpu(
-                source = source,
-                info = info,
-                area = largest,
-                pixels = pixels
-            )
-        }
-
         val nextPixels = if (preserveAlpha && tiles.size > 1) IntArray(pixels.size) else pixels
         val input = FloatArray(tensor.pixelCount * info.inputChannels)
         val output = IntArray(largest.width * largest.height * scale * scale)
@@ -186,9 +183,11 @@ internal class AiProcessor @Inject constructor(
                 for (tile in tiles) {
                     ensureActive()
                     val area = tile.area
-                    val size = if (info.balanceTiles) tensor else info.tensorSizeFor(area)
+                    val size =
+                        if (info.balanceTiles || square != null) tensor else info.tensorSizeFor(area)
+                    val readArea = if (square == null) area else grid.readArea(area, square)
                     val buffer = if (tile.index % 2 == 0) pixels else nextPixels
-                    source.readTile(area, size, buffer, info.reflectEdges)
+                    source.readTile(readArea, size, buffer, info.reflectEdges)
                     val data = if (input.size == size.pixelCount * info.inputChannels) {
                         input
                     } else FloatArray(size.pixelCount * info.inputChannels)
@@ -198,6 +197,7 @@ internal class AiProcessor @Inject constructor(
                         shape = info.inputShape(size),
                         control = info.control,
                         inputName = info.inputName,
+                        verificationTile = verifyTile && (tile.index == 0 || size != tensor),
                         firstTile = tile.index == 0,
                         lastTile = tile.index == tiles.lastIndex
                     )
@@ -206,6 +206,7 @@ internal class AiProcessor @Inject constructor(
                     suspend fun write() {
                         result.writeTile(
                             tile = tile,
+                            readArea = readArea,
                             info = info,
                             size = size,
                             alpha = buffer.takeIf { preserveAlpha },
@@ -233,32 +234,9 @@ internal class AiProcessor @Inject constructor(
         }
     }
 
-    private suspend fun LiteRtSession.verifyGpu(
-        source: Bitmap,
-        info: ModelInfo,
-        area: TileArea,
-        pixels: IntArray
-    ) {
-        val side = info.verificationSide
-        if (side >= area.width || side >= area.height) return
-
-        val size = TensorSize(side, side)
-        source.getPixels(
-            pixels, 0, side,
-            (source.width - side) / 2, (source.height - side) / 2,
-            side, side
-        )
-        run(
-            input = pixels.toModelInput(size, info.inputChannels, info.interleavedInput),
-            shape = info.inputShape(size),
-            control = info.control,
-            verificationTile = true
-        )
-        currentCoroutineContext().ensureActive()
-    }
-
     private suspend fun Bitmap.writeTile(
         tile: Tile,
+        readArea: TileArea,
         info: ModelInfo,
         size: TensorSize,
         alpha: IntArray?,
@@ -274,6 +252,8 @@ internal class AiProcessor @Inject constructor(
 
         val targetX = tile.area.x * scale
         val targetY = tile.area.y * scale
+        val offsetX = tile.area.x - readArea.x
+        val offsetY = tile.area.y - readArea.y
         val width = tile.area.width * scale
         val height = tile.area.height * scale
         val overlap = info.overlap * scale
@@ -290,7 +270,7 @@ internal class AiProcessor @Inject constructor(
             val context = currentCoroutineContext()
             for (y in 0 until height) {
                 context.ensureActive()
-                val row = y * size.width
+                val row = (y + offsetY) * size.width + offsetX
                 var offset = row * 3
                 for (x in 0 until width) {
                     val a = alpha?.get(row + x)?.ushr(24) ?: OPAQUE
@@ -313,10 +293,10 @@ internal class AiProcessor @Inject constructor(
                     val end = minOf(start + rows, height)
                     for (y in start until end) {
                         ensureActive()
-                        val alphaRow = y / scale * size.width
+                        val alphaRow = (y / scale + offsetY) * size.width + offsetX
                         val row = y * width
                         val topWeight = if (y < top) smoothStep(y, overlap) else 1f
-                        var offset = y * tensor.width * step
+                        var offset = ((y + offsetY * scale) * tensor.width + offsetX * scale) * step
                         for (x in 0 until width) {
                             val a =
                                 if (alpha == null) OPAQUE else alpha[alphaRow + x / scale] ushr 24

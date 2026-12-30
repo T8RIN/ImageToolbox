@@ -95,10 +95,14 @@ class LiteRtSession private constructor(
     private val version = "$runtimeVersion-$gpuPrecision"
     private val key = "$version-$checksum"
     private val gpuKey = "fast-$key"
+    private val gpuShapeKey = "$gpuKey-shape"
+
+    val canUseGpu: Boolean
+        get() = floatModelThreads == null && useGpu &&
+                settings.getBoolean(gpuKey, settings.getBoolean(key, true))
 
     val needsGpuVerification: Boolean
-        get() = floatModelThreads == null && useGpu &&
-                !settings.contains(gpuKey) && settings.getBoolean(key, true)
+        get() = canUseGpu && !settings.contains(gpuKey)
 
     private val useGpu: Boolean
         get() = !isArcFace && NeuralTool.useGpu()
@@ -250,7 +254,7 @@ class LiteRtSession private constructor(
                     check(values.all { it.isFinite() }) { "Invalid GPU result for $name" }
                 } else {
                     check(matches(reference, values)) { "GPU output differs for $name" }
-                    settings.edit { putBoolean(gpuKey, true) }
+                    markGpuVerified(shape)
                 }
             }
         } catch (error: CancellationException) {
@@ -266,12 +270,20 @@ class LiteRtSession private constructor(
         if (!useGpu) return engine(Accelerator.CPU).infer()
 
         val verified = if (firstTile) settings.getBoolean(gpuKey, false) else isUsingGpu
-        if (verified) return inferGpu()
-        if (!lastTile || !needsGpuVerification || verifyingGpu.get() != null) {
+        if (verified) {
+            if (!verificationTile || settings.getString(
+                    gpuShapeKey,
+                    null
+                ) == shape.contentToString()
+            ) {
+                return inferGpu()
+            }
+        } else if (!verificationTile && !lastTile || !needsGpuVerification) {
             return engine(Accelerator.CPU).infer()
         }
 
         val cpu = engine(Accelerator.CPU)
+        if (verifyingGpu.get() != null) return cpu.infer()
         val started = System.nanoTime()
         val result = cpu.infer()
         val elapsed = System.nanoTime() - started
@@ -281,7 +293,7 @@ class LiteRtSession private constructor(
 
         if (verificationTile) {
             try {
-                if (!needsGpuVerification) return result
+                if (!verified && !needsGpuVerification) return result
                 settings.edit(commit = true) { putBoolean(gpuKey, false) }
                 return inferGpu(result)
             } catch (error: OutOfMemoryError) {
@@ -373,7 +385,7 @@ class LiteRtSession private constructor(
                                 engine = gpu
                                 retained = true
                             }
-                            settings.edit { putBoolean(gpuKey, true) }
+                            markGpuVerified(shape)
                         }
                     }
                     "GPU verification for $name CPU=${cpuTime / 1_000_000}ms GPU=${gpuTime / 1_000_000}ms".makeLog(
@@ -392,6 +404,13 @@ class LiteRtSession private constructor(
                 if (!retained) probe.shutdown()
                 verifyingGpu.set(null)
             }
+        }
+    }
+
+    private fun markGpuVerified(shape: IntArray?) {
+        settings.edit {
+            putBoolean(gpuKey, true)
+            if (shape != null) putString(gpuShapeKey, shape.contentToString())
         }
     }
 
@@ -548,6 +567,8 @@ class LiteRtSession private constructor(
             "aesfa_transform.tflite",
             "RealESRGAN_x2plus.tflite",
             "2xVHS2HD-RealPLKSR.tflite",
+            "2x_Text2HD_v.1-RealPLKSR.tflite",
+            "1xDeH264_realplksr.tflite",
             "deblurring_nafnet_2025may.tflite",
             "restormer_deraining.tflite"
         )

@@ -55,8 +55,9 @@ internal class ModelInfo(
 
     val reflectEdges = model.name == "scunet_gray_25_fp16.tflite" ||
             model.name == "scunet_gray_50_fp16.tflite"
-    val balanceTiles = model.fixedTileSize == null && !model.isNonChunkable &&
-            !model.isImported && !reflectEdges && !isZeroDce
+    val dynamicTiles = expectedWidth == null && expectedHeight == null &&
+            !model.isNonChunkable && !reflectEdges && !isZeroDce
+    val balanceTiles = dynamicTiles && !model.isImported
 
     private val alignment = when {
         reflectEdges -> 64
