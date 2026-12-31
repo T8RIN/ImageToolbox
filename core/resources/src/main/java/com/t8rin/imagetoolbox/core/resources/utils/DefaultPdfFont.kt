@@ -59,7 +59,7 @@ private object FontCache {
         try {
             context.resources.openDecodedRawResource(DefaultPdfFont).use { input ->
                 temporary.outputStream().buffered().use { output ->
-                    input.copyTo(output)
+                    input.unpackPdfFont(output)
                 }
             }
 
@@ -89,8 +89,8 @@ private object FontCache {
 
     private fun File.isValidFont(): Boolean = isFile && length() == FILE_SIZE
 
-    private const val CACHE_KEY = "5c5dd8f87ec8b656"
-    private const val FILE_SIZE = 14_824_252L
+    private const val CACHE_KEY = "737b3106b71931b9"
+    private const val FILE_SIZE = 14_873_472L
     private const val NAME = "image_toolbox_universal_bold"
 
 }

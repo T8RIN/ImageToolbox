@@ -40,9 +40,11 @@ import org.tukaani.xz.LZMA2Options
 import org.tukaani.xz.X86Options
 import org.tukaani.xz.XZOutputStream
 import java.io.ByteArrayOutputStream
+import java.io.DataOutputStream
 import java.io.File
 import java.security.DigestInputStream
 import java.security.MessageDigest
+import java.util.zip.ZipFile
 import javax.inject.Inject
 
 @CacheableTask
@@ -114,9 +116,19 @@ abstract class OptimizeReleaseApksTask : DefaultTask() {
         directory.deleteRecursively()
         val apk = input.copyTo(directory.resolve(input.name))
 
+        val themes = "assets/code-preview/themes"
+        val cMaps = "assets/com/tom_roush/fontbox/resources/cmap"
+        val packed = ZipFile(input).use { zip ->
+            val css = zip.packAssets(directory, themes) { it.endsWith(".min.css") }
+            // Identity is used by ordinary PDFs. Keep it accessible without unpacking CJK maps.
+            val maps = zip.packAssets(directory, cMaps) { !it.startsWith("Identity-") }
+            css + maps
+        }
+
         // Code Preview ships its own themes. The built-in themes are also compiled into the library.
         execOperations.exec {
             commandLine(executable, "d", "-bso0", "-ssc", "-tzip", apk, "assets/compose-highlight/themes/*.css")
+            args(packed)
         }
 
         val entries = listOf(
@@ -131,6 +143,7 @@ abstract class OptimizeReleaseApksTask : DefaultTask() {
             "assets/compose-highlight/*.js",
             "assets/svg/*/*.svg",
             "assets/face_detection_yunet_2026may.tflite",
+            "assets/selfie_segmenter.tflite",
             "assets/version-RFB-320.tflite",
             "assets/u2netp.pack"
         )
@@ -170,24 +183,57 @@ abstract class OptimizeReleaseApksTask : DefaultTask() {
             )
             args(entries)
         }
-        if (libraries.isNotEmpty()) {
-            execOperations.exec {
-                workingDir(directory)
-                commandLine(
-                    executable,
-                    "a",
-                    "-bso0",
-                    "-ssc",
-                    "-tzip",
-                    "-mx=0",
-                    "-mtc=off",
-                    "-mtm=off",
-                    apk
-                )
-                args("assets/native/*/index", "assets/native/*/*.so.xz")
-            }
+        execOperations.exec {
+            workingDir(directory)
+            commandLine(
+                executable,
+                "a",
+                "-bso0",
+                "-ssc",
+                "-tzip",
+                "-mx=0",
+                "-mtc=off",
+                "-mtm=off",
+                apk,
+                "$themes.xz",
+                "$cMaps.xz"
+            )
+            if (libraries.isNotEmpty()) args("assets/native/*/index", "assets/native/*/*.so.xz")
         }
         return apk
+    }
+
+    private fun ZipFile.packAssets(
+        directory: File,
+        path: String,
+        include: (String) -> Boolean
+    ): List<String> {
+        val prefix = "$path/"
+        val files = entries().asSequence()
+            .filter {
+                !it.isDirectory && it.name.startsWith(prefix) && include(
+                    it.name.removePrefix(
+                        prefix
+                    )
+                )
+            }
+            .sortedBy { it.name }
+            .toList()
+        check(files.isNotEmpty()) { "Missing assets in $path" }
+
+        val target = directory.resolve("$path.xz")
+        target.parentFile.mkdirs()
+        val options = LZMA2Options(6).apply { dictSize = 1 shl 20 }
+        val stream = XZOutputStream(target.outputStream().buffered(), options)
+        DataOutputStream(stream.buffered()).use { output ->
+            output.writeInt(files.size)
+            for (file in files) {
+                output.writeUTF(file.name.removePrefix(prefix))
+                output.writeInt(file.size.toInt())
+                getInputStream(file).use { it.copyTo(output) }
+            }
+        }
+        return files.map { it.name }
     }
 
     private fun packNativeLibraries(directory: File): List<File> {
@@ -197,12 +243,27 @@ abstract class OptimizeReleaseApksTask : DefaultTask() {
             .filter { it.isFile && it.extension == "so" && it.name !in keep }
             .sortedBy { it.relativeTo(directory).invariantSeparatorsPath }
             .toList()
-        val options = LZMA2Options(6).apply { dictSize = 3 * 1024 * 1024 }
         libraries.groupBy { it.parentFile.name }.forEach { (abi, files) ->
+            val options = LZMA2Options(6).apply {
+                dictSize = 3 * 1024 * 1024
+                niceLen = 273
+            }
             val filter: FilterOptions = when (abi) {
-                "arm64-v8a" -> ARM64Options()
-                "armeabi-v7a" -> ARMThumbOptions()
-                "x86_64" -> X86Options()
+                "arm64-v8a" -> {
+                    options.setLcLp(2, 2)
+                    ARM64Options()
+                }
+
+                "armeabi-v7a" -> {
+                    options.setLcLp(3, 1)
+                    ARMThumbOptions()
+                }
+
+                "x86_64" -> {
+                    options.setLcLp(4, 0)
+                    X86Options()
+                }
+
                 else -> error("Unsupported ABI: $abi")
             }
             val target = directory.resolve("assets/native/$abi")

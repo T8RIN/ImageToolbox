@@ -54,8 +54,9 @@ androidComponents.onVariants(androidComponents.selector().withBuildType("release
     val compressResources = tasks.register<CompressReleaseResourcesTask>(
         "compress${variant.name.replaceFirstChar(Char::uppercase)}Resources"
     ) {
-        description = "Compresses localized texts for ${variant.name}."
+        description = "Compresses localized texts and the PDF font for ${variant.name}."
         sourceDirectory.set(generateHelpResources.flatMap { it.outputDirectory })
+        pdfFont.set(layout.projectDirectory.file("src/main/res/raw/image_toolbox_universal_bold.xz"))
         outputDirectory.set(layout.buildDirectory.dir("generated/compressedResources/${variant.name}"))
     }
     variant.sources.res?.addGeneratedSourceDirectory(

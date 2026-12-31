@@ -55,7 +55,11 @@ abstract class PackCollagesTask : DefaultTask() {
             // The first catalogs contain most of the masks. Keep them independently accessible.
             for (last in listOf(1, 2, 3, 4, 5, 10, 100)) {
                 val file = directory.resolve("layouts_$last.xz")
-                val stream = XZOutputStream(file.outputStream().buffered(), LZMA2Options(6))
+                val options = LZMA2Options(6).apply {
+                    setLcLp(1, 0)
+                    pb = 0
+                }
+                val stream = XZOutputStream(file.outputStream().buffered(), options)
                 DataOutputStream(stream.buffered()).use { output ->
                     while (count <= last) {
                         check(archive.nextEntry?.name == "layouts_$count.json")
@@ -90,32 +94,60 @@ abstract class PackCollagesTask : DefaultTask() {
             val numbers = coordinate.findAll(path).map {
                 it.value.toBigDecimal().movePointRight(4).intValueExact()
             }.toList()
-            check(commands.fold(0) { size, command ->
-                size + when (command) {
-                    'M', 'L' -> 2
-                    'Q' -> 4
-                    'C' -> 6
-                    'Z' -> 0
-                    else -> error("Unsupported mask command $command")
-                }
-            } == numbers.size)
             output.writeInt(commands.length)
             output.writeBytes(commands)
-            output.writeCoordinates(numbers)
+            output.writeCoordinates(numbers, commands)
             definition.filterKeys { it != "path" }
         }
-        val entries = mapOf("masks" to masks, "layouts" to catalog["layouts"])
+
+        // Most slots use the next shape or mask in catalog order.
+        var nextShape = 0
+        var nextMask = 0
+        val layouts = (catalog["layouts"] as List<*>).map { layout ->
+            val entry = (layout as Map<*, *>).toMutableMap()
+            entry["slots"] = (entry["slots"] as List<*>).map { slot ->
+                val fields = (slot as Map<*, *>).toMutableMap()
+                (fields["shape"] as? Int)?.let {
+                    fields["shape"] = it - nextShape
+                    nextShape = it + 1
+                }
+                (fields["mask"] as? Int)?.let {
+                    fields["mask"] = it - nextMask
+                    nextMask = it + 1
+                }
+                fields
+            }
+            entry
+        }
+        val entries = mapOf("masks" to masks, "layouts" to layouts)
         output.write(JsonOutput.toJson(entries).toByteArray())
         return buffer.toByteArray()
     }
 
-    private fun DataOutputStream.writeCoordinates(values: List<Int>) {
-        var x = 0
-        var y = 0
-        for (value in values) {
-            val delta = value - x
-            x = y
-            y = value
+    private fun DataOutputStream.writeCoordinates(values: List<Int>, commands: String? = null) {
+        val deltas = IntArray(values.size) { i ->
+            if (i < 2) values[i] else values[i] - values[i - 2]
+        }
+        if (commands != null) {
+            // For consecutive cubic control points, store the change in each axis delta.
+            var end = deltas.size
+            for (i in commands.indices.reversed()) {
+                when (val command = commands[i]) {
+                    'M', 'L' -> end -= 2
+                    'Q' -> end -= 4
+                    'C' -> {
+                        val start = if (commands.getOrNull(i - 1) == 'C') end - 6 else end - 4
+                        for (index in end - 1 downTo start) deltas[index] -= deltas[index - 2]
+                        end -= 6
+                    }
+
+                    'Z' -> Unit
+                    else -> error("Unsupported mask command $command")
+                }
+            }
+            check(end == 0)
+        }
+        for (delta in deltas) {
             var encoded = (delta shl 1) xor (delta shr 31)
             while (encoded ushr 7 != 0) {
                 writeByte(encoded or 0x80)

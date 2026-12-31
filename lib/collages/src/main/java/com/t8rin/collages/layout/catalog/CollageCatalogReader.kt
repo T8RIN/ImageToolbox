@@ -24,7 +24,12 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.io.DataInputStream
 
-internal fun JsonReader.readCollageLayout(): CollageLayoutDefinition {
+internal class SlotIndices {
+    var nextShape = 0
+    var nextMask = 0
+}
+
+internal fun JsonReader.readCollageLayout(indices: SlotIndices): CollageLayoutDefinition {
     var id: String? = null
     val slots = mutableListOf<CollageLayoutDefinition.Slot>()
     var parameters: FloatArray? = null
@@ -35,7 +40,7 @@ internal fun JsonReader.readCollageLayout(): CollageLayoutDefinition {
             "id" -> id = nextString()
             "slots" -> {
                 beginArray()
-                while (hasNext()) slots.add(readSlot())
+                while (hasNext()) slots.add(readSlot(indices))
                 endArray()
             }
 
@@ -57,22 +62,21 @@ internal fun DataInputStream.readCollageShapes(): List<FloatArray> = List(readIn
 
 internal fun DataInputStream.readMaskPaths(): List<MaskPath> = List(readInt()) {
     val commands = ByteArray(readInt()).also { readFully(it) }
-    var size = 0
-    for (command in commands) {
-        size += when (command.toInt().toChar()) {
-            'M', 'L' -> 2
-            'Q' -> 4
-            'C' -> 6
-            'Z' -> 0
-            else -> error("Invalid mask command")
-        }
-    }
-    val coordinates = readCoordinates(size)
+    val size = commands.sumOf { it.coordinateCount() }
+    val coordinates = readCoordinates(size, commands)
     MaskPath(commands, FloatArray(size) { (coordinates[it] / 10000.0).toFloat() })
 }
 
+private fun Byte.coordinateCount(): Int = when (toInt().toChar()) {
+    'M', 'L' -> 2
+    'Q' -> 4
+    'C' -> 6
+    'Z' -> 0
+    else -> error("Invalid mask command")
+}
+
 // Each coordinate is a ZigZag-encoded delta from the previous value on the same axis.
-private fun DataInputStream.readCoordinates(size: Int): IntArray {
+private fun DataInputStream.readCoordinates(size: Int, commands: ByteArray? = null): IntArray {
     val values = IntArray(size)
     for (index in values.indices) {
         var encoded = 0
@@ -82,13 +86,27 @@ private fun DataInputStream.readCoordinates(size: Int): IntArray {
             encoded = encoded or ((byte and 127) shl shift)
             shift += 7
         } while (byte >= 128)
-        val delta = (encoded ushr 1) xor -(encoded and 1)
-        values[index] = if (index < 2) delta else values[index - 2] + delta
+        values[index] = (encoded ushr 1) xor -(encoded and 1)
     }
+    if (commands != null) {
+        // Undo the extra delta between consecutive cubic control points.
+        var offset = 0
+        var previousCubic = false
+        for (command in commands) {
+            val cubic = command.toInt().toChar() == 'C'
+            if (cubic) {
+                val start = if (previousCubic) offset else offset + 2
+                for (index in start until offset + 6) values[index] += values[index - 2]
+            }
+            offset += command.coordinateCount()
+            previousCubic = cubic
+        }
+    }
+    for (index in 2 until size) values[index] += values[index - 2]
     return values
 }
 
-private fun JsonReader.readSlot(): CollageLayoutDefinition.Slot {
+private fun JsonReader.readSlot(indices: SlotIndices): CollageLayoutDefinition.Slot {
     var bounds: FloatArray? = null
     var shape = -1
     var edges: IntArray? = null
@@ -100,11 +118,19 @@ private fun JsonReader.readSlot(): CollageLayoutDefinition.Slot {
     while (hasNext()) {
         when (val name = nextName()) {
             "bound" -> bounds = floats()
-            "shape" -> shape = nextInt()
+            "shape" -> {
+                shape = indices.nextShape + nextInt()
+                indices.nextShape = shape + 1
+            }
+
             "edges" -> edges = integers().toIntArray()
             "xHandles" -> xHandles = integers()
             "yHandles" -> yHandles = integers()
-            "mask" -> mask = nextInt()
+            "mask" -> {
+                mask = indices.nextMask + nextInt()
+                indices.nextMask = mask + 1
+            }
+
             else -> {
                 val target = properties ?: JSONObject().also { properties = it }
                 target.put(name, value())

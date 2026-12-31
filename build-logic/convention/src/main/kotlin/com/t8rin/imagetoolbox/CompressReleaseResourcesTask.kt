@@ -19,8 +19,10 @@ package com.t8rin.imagetoolbox
 
 import org.gradle.api.DefaultTask
 import org.gradle.api.file.DirectoryProperty
+import org.gradle.api.file.RegularFileProperty
 import org.gradle.api.tasks.CacheableTask
 import org.gradle.api.tasks.InputDirectory
+import org.gradle.api.tasks.InputFile
 import org.gradle.api.tasks.OutputDirectory
 import org.gradle.api.tasks.PathSensitive
 import org.gradle.api.tasks.PathSensitivity
@@ -35,6 +37,10 @@ abstract class CompressReleaseResourcesTask : DefaultTask() {
     @get:PathSensitive(PathSensitivity.RELATIVE)
     abstract val sourceDirectory: DirectoryProperty
 
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.NAME_ONLY)
+    abstract val pdfFont: RegularFileProperty
+
     @get:OutputDirectory
     abstract val outputDirectory: DirectoryProperty
 
@@ -43,6 +49,9 @@ abstract class CompressReleaseResourcesTask : DefaultTask() {
         val source = sourceDirectory.get().asFile
         val output = outputDirectory.get().asFile
         output.deleteRecursively()
+
+        val font = pdfFont.get().asFile
+        packPdfFont(font, output.resolve("raw/${font.name}"))
 
         val options = LZMA2Options(6).apply { dictSize = 1 shl 20 }
         // Let Android inflate the frequently used UI table directly from the APK.

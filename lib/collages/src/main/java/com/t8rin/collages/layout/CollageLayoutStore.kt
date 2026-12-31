@@ -20,6 +20,7 @@ package com.t8rin.collages.layout
 import android.util.JsonReader
 import com.t8rin.collages.config.CollageConstants
 import com.t8rin.collages.layout.catalog.CollageLayoutDefinition
+import com.t8rin.collages.layout.catalog.SlotIndices
 import com.t8rin.collages.layout.catalog.parseCollageLayout
 import com.t8rin.collages.layout.catalog.readCollageLayout
 import com.t8rin.collages.layout.catalog.readCollageMasks
@@ -81,9 +82,10 @@ object CollageLayoutStore {
                         }
 
                         "layouts" -> {
+                            val indices = SlotIndices()
                             reader.beginArray()
                             while (reader.hasNext()) {
-                                val entry = reader.readCollageLayout()
+                                val entry = reader.readCollageLayout(indices)
                                 check(entry.slots.size == imageCount)
                                 check(entries.put(entry.id, entry) == null)
                             }
@@ -132,7 +134,7 @@ object CollageLayoutStore {
             else -> 11..counts.size
         }
         val root = context.cacheDir.resolve("collage_layouts")
-        val directory = root.resolve("$CATALOG_HASH-bin")
+        val directory = root.resolve("$CATALOG_HASH-delta")
         val file = directory.resolve("$imageCount.bin")
         if (file.isFile) return file
 

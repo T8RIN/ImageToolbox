@@ -18,6 +18,23 @@
 package com.t8rin.imagetoolbox.app.presentation.components.functions
 
 import android.app.Application
+import android.content.res.AssetManager
+import com.t8rin.imagetoolbox.core.resources.utils.readPackedAssets
 import com.tom_roush.pdfbox.android.PDFBoxResourceLoader
+import java.io.InputStream
+import java.lang.ref.SoftReference
 
 internal fun Application.initPdfBox() = PDFBoxResourceLoader.init(this)
+
+private const val CMAPS = "com/tom_roush/fontbox/resources/cmap"
+private var cachedMaps = SoftReference<Map<String, ByteArray>>(null)
+
+// Called from PDFBoxResourceLoader in release builds.
+internal fun AssetManager.openPdfAsset(path: String): InputStream {
+    if (!path.startsWith("$CMAPS/") || path.startsWith("$CMAPS/Identity-")) return open(path)
+    return cMaps()[path.removePrefix("$CMAPS/")]?.inputStream() ?: open(path)
+}
+
+@Synchronized
+private fun AssetManager.cMaps(): Map<String, ByteArray> =
+    cachedMaps.get() ?: readPackedAssets(CMAPS).orEmpty().also { cachedMaps = SoftReference(it) }

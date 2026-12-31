@@ -17,6 +17,7 @@
 
 package com.t8rin.imagetoolbox.feature.code_preview.presentation.model
 
+import com.t8rin.imagetoolbox.core.resources.utils.readPackedAssets
 import com.t8rin.imagetoolbox.core.utils.appContext
 import dev.hossain.highlight.engine.HighlightTheme
 
@@ -27,14 +28,14 @@ data class CodePreviewTheme private constructor(
     val title: String = assetName.toThemeTitle()
 
     private val resolvedTheme: HighlightTheme by lazy {
-        val css = appContext.assets
-            .open("$THEMES_ASSET_PATH/$assetName.min.css")
+        val file = "$assetName$THEME_FILE_SUFFIX"
+        val css = themes?.get(file)?.decodeToString() ?: appContext.assets
+            .open("$THEMES_ASSET_PATH/$file")
             .bufferedReader()
             .use { it.readText() }
-            .resolveCssValues()
 
         HighlightTheme.fromCss(
-            cssText = css,
+            cssText = css.resolveCssValues(),
             name = assetName
         )
     }
@@ -46,22 +47,26 @@ data class CodePreviewTheme private constructor(
         val Tomorrow = CodePreviewTheme("base16/tomorrow")
         val TomorrowNight = CodePreviewTheme("base16/tomorrow-night")
 
+        private val themes by lazy { appContext.assets.readPackedAssets(THEMES_ASSET_PATH) }
+
         val entries: List<CodePreviewTheme> by lazy {
+            (themes?.keys ?: themeFiles())
+                .filter { it.endsWith(THEME_FILE_SUFFIX) }
+                .map { it.removeSuffix(THEME_FILE_SUFFIX) }
+                .sorted()
+                .map(::CodePreviewTheme)
+        }
+
+        private fun themeFiles(): List<String> {
             val rootThemes = appContext.assets
                 .list(THEMES_ASSET_PATH)
                 .orEmpty()
-                .filter { it.endsWith(THEME_FILE_SUFFIX) }
-                .map { it.removeSuffix(THEME_FILE_SUFFIX) }
             val base16Themes = appContext.assets
                 .list("$THEMES_ASSET_PATH/base16")
                 .orEmpty()
-                .filter { it.endsWith(THEME_FILE_SUFFIX) }
-                .map { "base16/${it.removeSuffix(THEME_FILE_SUFFIX)}" }
+                .map { "base16/$it" }
 
-            (rootThemes + base16Themes)
-                .distinct()
-                .sorted()
-                .map(::CodePreviewTheme)
+            return rootThemes.toList() + base16Themes
         }
     }
 }

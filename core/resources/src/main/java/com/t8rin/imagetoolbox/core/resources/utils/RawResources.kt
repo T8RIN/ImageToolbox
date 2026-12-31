@@ -22,6 +22,8 @@ import android.content.res.Resources
 import android.util.TypedValue
 import androidx.annotation.RawRes
 import org.tukaani.xz.XZInputStream
+import java.io.DataInputStream
+import java.io.FileNotFoundException
 import java.io.InputStream
 import java.util.zip.GZIPInputStream
 
@@ -33,6 +35,27 @@ internal fun Resources.openDecodedRawResource(
 }
 
 fun AssetManager.openDecodedAsset(path: String): InputStream = open(path).buffered().decode(path)
+
+fun AssetManager.readPackedAssets(path: String): Map<String, ByteArray>? {
+    // Debug, bundles and already signed APKs retain individual assets.
+    val stream = try {
+        openDecodedAsset("$path.xz")
+    } catch (_: FileNotFoundException) {
+        return null
+    }
+    return DataInputStream(stream.buffered()).use { input ->
+        val count = input.readInt()
+        buildMap(count) {
+            repeat(count) {
+                val name = input.readUTF()
+                val bytes = ByteArray(input.readInt())
+                input.readFully(bytes)
+                put(name, bytes)
+            }
+            check(input.read() == -1)
+        }
+    }
+}
 
 private fun InputStream.decode(path: String): InputStream =
     when (path.substringAfterLast('.')) {

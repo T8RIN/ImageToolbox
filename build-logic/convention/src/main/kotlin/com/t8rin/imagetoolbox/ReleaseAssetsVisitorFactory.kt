@@ -29,7 +29,7 @@ private const val LOADER_CLASS =
     "com.t8rin.imagetoolbox.app.presentation.components.utils.NativeLibraries"
 private val loaderOwner = LOADER_CLASS.replace('.', '/')
 
-abstract class NativeLibrariesVisitorFactory :
+abstract class ReleaseAssetsVisitorFactory :
     AsmClassVisitorFactory<InstrumentationParameters.None> {
 
     override fun isInstrumentable(classData: ClassData): Boolean =
@@ -39,6 +39,15 @@ abstract class NativeLibrariesVisitorFactory :
         classContext: ClassContext,
         nextClassVisitor: ClassVisitor
     ): ClassVisitor = object : ClassVisitor(Opcodes.ASM9, nextClassVisitor) {
+        private val pdfBox = classContext.currentClassData.className ==
+                "com.tom_roush.pdfbox.android.PDFBoxResourceLoader"
+        private var redirected = false
+
+        override fun visitEnd() {
+            check(!pdfBox || redirected) { "PDFBox no longer opens CMaps via AssetManager.open" }
+            super.visitEnd()
+        }
+
         override fun visitMethod(
             access: Int,
             name: String,
@@ -60,6 +69,19 @@ abstract class NativeLibrariesVisitorFactory :
                     name == "loadLibrary" && descriptor == "(Ljava/lang/String;)V"
                 ) {
                     return super.visitMethodInsn(opcode, loaderOwner, name, descriptor, false)
+                }
+                if (pdfBox && opcode == Opcodes.INVOKEVIRTUAL &&
+                    owner == "android/content/res/AssetManager" && name == "open" &&
+                    descriptor == "(Ljava/lang/String;)Ljava/io/InputStream;"
+                ) {
+                    redirected = true
+                    return super.visitMethodInsn(
+                        Opcodes.INVOKESTATIC,
+                        "com/t8rin/imagetoolbox/app/presentation/components/functions/InitPdfBoxKt",
+                        "openPdfAsset",
+                        "(L$owner;${descriptor.drop(1)}",
+                        false
+                    )
                 }
                 super.visitMethodInsn(opcode, owner, name, descriptor, isInterface)
             }

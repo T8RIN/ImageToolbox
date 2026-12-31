@@ -19,8 +19,8 @@
 
 import com.android.build.api.artifact.SingleArtifact
 import com.android.build.api.instrumentation.InstrumentationScope
-import com.t8rin.imagetoolbox.NativeLibrariesVisitorFactory
 import com.t8rin.imagetoolbox.OptimizeReleaseApksTask
+import com.t8rin.imagetoolbox.ReleaseAssetsVisitorFactory
 
 plugins {
     alias(libs.plugins.image.toolbox.application)
@@ -198,7 +198,7 @@ androidComponents {
 
     onVariants(selector().withBuildType("release")) { variant ->
         variant.instrumentation.transformClassesWith(
-            NativeLibrariesVisitorFactory::class.java,
+            ReleaseAssetsVisitorFactory::class.java,
             InstrumentationScope.ALL
         ) {}
         variant.packaging.jniLibs.keepDebugSymbols.set(emptySet())
