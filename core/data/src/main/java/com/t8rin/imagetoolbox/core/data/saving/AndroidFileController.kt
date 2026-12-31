@@ -62,6 +62,7 @@ import com.t8rin.imagetoolbox.core.domain.saving.FileController
 import com.t8rin.imagetoolbox.core.domain.saving.FilenameCreator
 import com.t8rin.imagetoolbox.core.domain.saving.io.Writeable
 import com.t8rin.imagetoolbox.core.domain.saving.io.use
+import com.t8rin.imagetoolbox.core.domain.saving.model.FileSaveTarget
 import com.t8rin.imagetoolbox.core.domain.saving.model.ImageSaveTarget
 import com.t8rin.imagetoolbox.core.domain.saving.model.SaveResult
 import com.t8rin.imagetoolbox.core.domain.saving.model.SaveTarget
@@ -213,7 +214,7 @@ internal class AndroidFileController @Inject constructor(
                             fileUri = uri,
                             keepOriginalMetadata = shouldKeepMetadata,
                             originalUri = saveTarget.originalUri.toUri(),
-                            imageSaveTarget = saveTarget,
+                            saveTarget = saveTarget,
                             replaceExif = replaceExif,
                             deleteOnFailure = true,
                             clearExistingMetadata = clearExistingMetadata
@@ -271,7 +272,7 @@ internal class AndroidFileController @Inject constructor(
                         fileUri = originalUri,
                         keepOriginalMetadata = shouldKeepMetadata,
                         originalUri = originalUri,
-                        imageSaveTarget = imageSaveTarget,
+                        saveTarget = saveTarget,
                         replaceExif = replaceExif,
                         clearExistingMetadata = clearExistingMetadata
                     )
@@ -364,7 +365,7 @@ internal class AndroidFileController @Inject constructor(
                     fileUri = savingFolder.fileUri,
                     keepOriginalMetadata = shouldKeepMetadata,
                     originalUri = saveTarget.originalUri.toUri(),
-                    imageSaveTarget = imageSaveTarget,
+                    saveTarget = saveTarget,
                     replaceExif = replaceExif,
                     deleteOnFailure = savingFolder.fileUri != treeUri?.toUri(),
                     clearExistingMetadata = clearExistingMetadata
@@ -545,7 +546,7 @@ internal class AndroidFileController @Inject constructor(
                             fileUri = uri,
                             keepOriginalMetadata = shouldKeepMetadata,
                             originalUri = saveTarget.originalUri.toUri(),
-                            imageSaveTarget = saveTarget
+                            saveTarget = saveTarget
                         )
                     }
                 }
@@ -608,7 +609,7 @@ internal class AndroidFileController @Inject constructor(
                     fileUri = originalUri,
                     keepOriginalMetadata = shouldKeepMetadata,
                     originalUri = originalUri,
-                    imageSaveTarget = saveTarget as? ImageSaveTarget
+                    saveTarget = saveTarget
                 )
 
                 imageLoader.apply {
@@ -712,7 +713,7 @@ internal class AndroidFileController @Inject constructor(
                         fileUri = savingFolder.fileUri,
                         keepOriginalMetadata = shouldKeepMetadata,
                         originalUri = originalUri,
-                        imageSaveTarget = saveTarget
+                        saveTarget = saveTarget
                     )
                 }
 
@@ -985,7 +986,7 @@ internal class AndroidFileController @Inject constructor(
         fileUri: Uri,
         keepOriginalMetadata: Boolean,
         originalUri: Uri,
-        imageSaveTarget: ImageSaveTarget? = null,
+        saveTarget: SaveTarget? = null,
         replaceExif: Boolean = false,
         deleteOnFailure: Boolean = false,
         clearExistingMetadata: Boolean = true
@@ -1001,6 +1002,8 @@ internal class AndroidFileController @Inject constructor(
             throw it
         }
     } else runSuspendCatching {
+        if (saveTarget is FileSaveTarget && saveTarget.preserveBytes) return@runSuspendCatching
+
         if (initialExif != null) {
             openFileDescriptor(fileUri)?.use {
                 initialExif.copyTo(it.fileDescriptor.toMetadata(), clearExistingMetadata)
@@ -1033,22 +1036,22 @@ internal class AndroidFileController @Inject constructor(
             }
         }
 
-        if (initialExif?.shouldClearAllAttributes != true) {
+        if (saveTarget is ImageSaveTarget && initialExif?.shouldClearAllAttributes != true) {
             addImageToolboxMetadata(
                 fileUri = fileUri,
-                imageSaveTarget = imageSaveTarget
+                imageSaveTarget = saveTarget
             )
         }
     }
 
     private fun addImageToolboxMetadata(
         fileUri: Uri,
-        imageSaveTarget: ImageSaveTarget?
+        imageSaveTarget: ImageSaveTarget
     ) {
         if (
             settingsState.addImageToolboxMetadata &&
             !settingsState.isAlwaysClearExif &&
-            imageSaveTarget?.imageFormat?.canWriteExif == true
+            imageSaveTarget.imageFormat.canWriteExif
         ) {
             openFileDescriptor(fileUri)?.use {
                 it.fileDescriptor.toMetadata().apply {

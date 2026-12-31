@@ -15,8 +15,6 @@
  * along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
  */
 
-@file:Suppress("FunctionName")
-
 package com.t8rin.imagetoolbox.feature.jxl_tools.presentation.screenLogic
 
 import android.graphics.Bitmap
@@ -257,7 +255,12 @@ class JxlToolsComponent @AssistedInject internal constructor(
                     ) { uri, jxlBytes ->
                         results.add(
                             fileController.save(
-                                saveTarget = JxlSaveTarget(uri, jxlBytes),
+                                saveTarget = fileSaveTarget(
+                                    uri = uri,
+                                    bytes = jxlBytes,
+                                    format = ImageFormat.Jxl.Lossless,
+                                    preserveBytes = true
+                                ),
                                 keepOriginalMetadata = false,
                                 oneTimeSaveLocationUri = oneTimeSaveLocationUri
                             )
@@ -287,7 +290,12 @@ class JxlToolsComponent @AssistedInject internal constructor(
                     ) { uri, jpegBytes ->
                         results.add(
                             fileController.save(
-                                saveTarget = JpegSaveTarget(uri, jpegBytes),
+                                saveTarget = fileSaveTarget(
+                                    uri = uri,
+                                    bytes = jpegBytes,
+                                    format = ImageFormat.Jpg,
+                                    preserveBytes = true
+                                ),
                                 keepOriginalMetadata = false,
                                 oneTimeSaveLocationUri = oneTimeSaveLocationUri
                             )
@@ -396,7 +404,11 @@ class JxlToolsComponent @AssistedInject internal constructor(
                             },
                         )?.also { jxlBytes ->
                             val result = fileController.save(
-                                saveTarget = JxlSaveTarget("", jxlBytes),
+                                saveTarget = fileSaveTarget(
+                                    uri = "",
+                                    bytes = jxlBytes,
+                                    format = ImageFormat.Jxl.Lossless
+                                ),
                                 keepOriginalMetadata = false,
                                 oneTimeSaveLocationUri = oneTimeSaveLocationUri,
                                 allowOverwrite = false
@@ -417,7 +429,11 @@ class JxlToolsComponent @AssistedInject internal constructor(
                     ) { uri, bytes ->
                         results.add(
                             fileController.save(
-                                saveTarget = animationSaveTarget(uri, bytes, ImageFormat.Gif),
+                                saveTarget = fileSaveTarget(
+                                    uri = uri,
+                                    bytes = bytes,
+                                    format = ImageFormat.Gif
+                                ),
                                 keepOriginalMetadata = true,
                                 oneTimeSaveLocationUri = oneTimeSaveLocationUri
                             )
@@ -436,10 +452,10 @@ class JxlToolsComponent @AssistedInject internal constructor(
                     jxlConverter.convertJxlToApng(jxlUris) { uri, bytes ->
                         results.add(
                             fileController.save(
-                                saveTarget = animationSaveTarget(
-                                    uri,
-                                    bytes,
-                                    ImageFormat.Png.Lossless
+                                saveTarget = fileSaveTarget(
+                                    uri = uri,
+                                    bytes = bytes,
+                                    format = ImageFormat.Png.Lossless
                                 ),
                                 keepOriginalMetadata = true,
                                 oneTimeSaveLocationUri = oneTimeSaveLocationUri
@@ -462,10 +478,10 @@ class JxlToolsComponent @AssistedInject internal constructor(
                     ) { uri, bytes ->
                         results.add(
                             fileController.save(
-                                saveTarget = animationSaveTarget(
-                                    uri,
-                                    bytes,
-                                    ImageFormat.Webp.Lossy
+                                saveTarget = fileSaveTarget(
+                                    uri = uri,
+                                    bytes = bytes,
+                                    format = ImageFormat.Webp.Lossy
                                 ),
                                 keepOriginalMetadata = true,
                                 oneTimeSaveLocationUri = oneTimeSaveLocationUri
@@ -509,41 +525,17 @@ class JxlToolsComponent @AssistedInject internal constructor(
         }
     }
 
-    private fun JpegSaveTarget(
-        uri: String,
-        jpegBytes: ByteArray
-    ): SaveTarget = FileSaveTarget(
-        originalUri = uri,
-        filename = filename(
-            uri = uri,
-            format = ImageFormat.Jpg
-        ),
-        data = jpegBytes,
-        imageFormat = ImageFormat.Jpg
-    )
-
-    private fun JxlSaveTarget(
-        uri: String,
-        jxlBytes: ByteArray
-    ): SaveTarget = FileSaveTarget(
-        originalUri = uri,
-        filename = filename(
-            uri = uri,
-            format = ImageFormat.Jxl.Lossless
-        ),
-        data = jxlBytes,
-        imageFormat = ImageFormat.Jxl.Lossless
-    )
-
-    private fun animationSaveTarget(
+    private fun fileSaveTarget(
         uri: String,
         bytes: ByteArray,
-        format: ImageFormat
+        format: ImageFormat,
+        preserveBytes: Boolean = false
     ): SaveTarget = FileSaveTarget(
         originalUri = uri,
         filename = filename(uri, format),
         data = bytes,
-        imageFormat = format
+        imageFormat = format,
+        preserveBytes = preserveBytes
     )
 
     private fun filename(
