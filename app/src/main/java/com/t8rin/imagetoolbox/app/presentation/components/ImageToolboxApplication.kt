@@ -17,6 +17,7 @@
 
 package com.t8rin.imagetoolbox.app.presentation.components
 
+import android.content.Context
 import com.t8rin.imagetoolbox.app.presentation.components.functions.attachLogWriter
 import com.t8rin.imagetoolbox.app.presentation.components.functions.initCollages
 import com.t8rin.imagetoolbox.app.presentation.components.functions.initColorNames
@@ -28,6 +29,7 @@ import com.t8rin.imagetoolbox.app.presentation.components.functions.injectBaseCo
 import com.t8rin.imagetoolbox.app.presentation.components.functions.observeAppIcon
 import com.t8rin.imagetoolbox.app.presentation.components.functions.registerSecurityProviders
 import com.t8rin.imagetoolbox.app.presentation.components.functions.setupFlags
+import com.t8rin.imagetoolbox.app.presentation.components.utils.NativeLibraries
 import com.t8rin.imagetoolbox.app.presentation.components.utils.isMain
 import com.t8rin.imagetoolbox.core.crash.presentation.components.applyGlobalExceptionHandler
 import com.t8rin.imagetoolbox.core.domain.coroutines.AppScope
@@ -71,6 +73,11 @@ class ImageToolboxApplication : ComposeApplication() {
     lateinit var galleryIndexScheduler: GalleryIndexScheduler
 
     private var isSetupCompleted: Boolean = false
+
+    override fun attachBaseContext(base: Context) {
+        super.attachBaseContext(base)
+        NativeLibraries.init(this)
+    }
 
     override fun onCreate() {
         super.onCreate()

@@ -33,7 +33,16 @@ import org.gradle.api.tasks.PathSensitive
 import org.gradle.api.tasks.PathSensitivity
 import org.gradle.api.tasks.TaskAction
 import org.gradle.process.ExecOperations
+import org.tukaani.xz.ARM64Options
+import org.tukaani.xz.ARMThumbOptions
+import org.tukaani.xz.FilterOptions
+import org.tukaani.xz.LZMA2Options
+import org.tukaani.xz.X86Options
+import org.tukaani.xz.XZOutputStream
+import java.io.ByteArrayOutputStream
 import java.io.File
+import java.security.DigestInputStream
+import java.security.MessageDigest
 import javax.inject.Inject
 
 @CacheableTask
@@ -49,6 +58,10 @@ abstract class OptimizeReleaseApksTask : DefaultTask() {
     @get:InputFile
     @get:PathSensitive(PathSensitivity.NONE)
     abstract val zipalign: RegularFileProperty
+
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.NONE)
+    abstract val readElf: RegularFileProperty
 
     @get:Optional
     @get:InputFile
@@ -128,6 +141,15 @@ abstract class OptimizeReleaseApksTask : DefaultTask() {
             args(entries)
         }
 
+        val libraries = packNativeLibraries(directory)
+        if (libraries.isNotEmpty()) {
+            execOperations.exec {
+                commandLine(executable, "d", "-bso0", "-ssc", "-tzip", apk)
+                args(libraries.map { it.relativeTo(directory).invariantSeparatorsPath })
+            }
+            libraries.forEach { check(it.delete()) }
+        }
+
         directory.walkTopDown()
             .filter { it.isFile && it != apk }
             .forEach { it.normalizeZipPermissions() }
@@ -148,6 +170,73 @@ abstract class OptimizeReleaseApksTask : DefaultTask() {
             )
             args(entries)
         }
+        if (libraries.isNotEmpty()) {
+            execOperations.exec {
+                workingDir(directory)
+                commandLine(
+                    executable,
+                    "a",
+                    "-bso0",
+                    "-ssc",
+                    "-tzip",
+                    "-mx=0",
+                    "-mtc=off",
+                    "-mtm=off",
+                    apk
+                )
+                args("assets/native/*/index", "assets/native/*/*.so.xz")
+            }
+        }
         return apk
+    }
+
+    private fun packNativeLibraries(directory: File): List<File> {
+        // The player loads its shared libraries directly through the Android linker.
+        val keep = setOf("libdlplayer.so", "libdotlottie_player.so", "libc++_shared.so")
+        val libraries = directory.resolve("lib").walkTopDown()
+            .filter { it.isFile && it.extension == "so" && it.name !in keep }
+            .sortedBy { it.relativeTo(directory).invariantSeparatorsPath }
+            .toList()
+        val options = LZMA2Options(6).apply { dictSize = 3 * 1024 * 1024 }
+        libraries.groupBy { it.parentFile.name }.forEach { (abi, files) ->
+            val filter: FilterOptions = when (abi) {
+                "arm64-v8a" -> ARM64Options()
+                "armeabi-v7a" -> ARMThumbOptions()
+                "x86_64" -> X86Options()
+                else -> error("Unsupported ABI: $abi")
+            }
+            val target = directory.resolve("assets/native/$abi")
+            target.mkdirs()
+            val names = files.mapTo(mutableSetOf()) { it.name }
+            val index = files.joinToString("\n") { library ->
+                val packed = target.resolve("${library.name}.xz")
+                val digest = MessageDigest.getInstance("SHA-256")
+                DigestInputStream(library.inputStream().buffered(), digest).use { input ->
+                    XZOutputStream(
+                        packed.outputStream().buffered(),
+                        arrayOf(filter, options)
+                    ).use { output -> input.copyTo(output) }
+                }
+                val dependencies = readDependencies(library).filter { it in names }.sorted()
+                (listOf(
+                    library.name,
+                    digest.digest().toHexString()
+                ) + dependencies).joinToString(" ")
+            }
+            target.resolve("index").writeText(index)
+        }
+        return libraries
+    }
+
+    private fun readDependencies(library: File): List<String> {
+        val output = ByteArrayOutputStream()
+        execOperations.exec {
+            commandLine(readElf.get().asFile, "-d", library)
+            standardOutput = output
+        }
+        return output.toString(Charsets.UTF_8).lineSequence()
+            .filter { "(NEEDED)" in it }
+            .map { it.substringAfter('[').substringBefore(']') }
+            .toList()
     }
 }

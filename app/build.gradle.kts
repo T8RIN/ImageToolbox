@@ -18,6 +18,8 @@
 @file:Suppress("UnstableApiUsage")
 
 import com.android.build.api.artifact.SingleArtifact
+import com.android.build.api.instrumentation.InstrumentationScope
+import com.t8rin.imagetoolbox.NativeLibrariesVisitorFactory
 import com.t8rin.imagetoolbox.OptimizeReleaseApksTask
 
 plugins {
@@ -195,6 +197,10 @@ androidComponents {
     }
 
     onVariants(selector().withBuildType("release")) { variant ->
+        variant.instrumentation.transformClassesWith(
+            NativeLibrariesVisitorFactory::class.java,
+            InstrumentationScope.ALL
+        ) {}
         variant.packaging.jniLibs.keepDebugSymbols.set(emptySet())
         // R8 removes the phonetic encoders and certificate path reviewers, but leaves their data.
         variant.packaging.resources.excludes.addAll(
@@ -205,20 +211,25 @@ androidComponents {
         )
 
         val buildToolsVersion = android.buildToolsVersion
-        val executable = if (System.getProperty("os.name").startsWith("Windows")) {
-            "zipalign.exe"
-        } else {
-            "zipalign"
-        }
+        val extension = if (System.getProperty("os.name").startsWith("Windows")) ".exe" else ""
 
         val optimizeApks = tasks.register<OptimizeReleaseApksTask>(
             "optimize${variant.name.replaceFirstChar(Char::uppercase)}Apks"
         ) {
             description = "Compresses and aligns unsigned ${variant.name} APKs before signing."
             sevenZip.fileProvider(sevenZipExecutable)
-            zipalign.set(sdkComponents.sdkDirectory.map { sdk ->
-                sdk.file("build-tools/$buildToolsVersion/$executable")
-            })
+            zipalign.set(
+                sdkComponents.sdkDirectory.map { sdk ->
+                    sdk.file("build-tools/$buildToolsVersion/zipalign$extension")
+                }
+            )
+            readElf.fileProvider(
+                sdkComponents.ndkDirectory.map { ndk ->
+                    ndk.dir("toolchains/llvm/prebuilt").asFile.listFiles().orEmpty()
+                        .single { it.isDirectory }
+                        .resolve("bin/llvm-readelf$extension")
+                }
+            )
             outputDirectory.set(layout.buildDirectory.dir("outputs/apk/${variant.flavorName}/release"))
         }
         val request = variant.artifacts.use(optimizeApks)
