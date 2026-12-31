@@ -17,14 +17,19 @@
 
 package com.t8rin.imagetoolbox.instrumentation
 
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.v2.createComposeRule
@@ -32,6 +37,7 @@ import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextInputSelection
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.unit.dp
 import com.t8rin.imagetoolbox.core.settings.domain.model.SettingsState
 import com.t8rin.imagetoolbox.core.settings.presentation.model.toUiState
 import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
@@ -90,6 +96,39 @@ class CodeTextFieldTest {
             assertEquals("logs", state.text.toString())
             assertEquals("logs", value)
         }
+    }
+
+    @Test
+    fun longPasteInScrollableEditorKeepsAllTextEditable() {
+        var code by mutableStateOf("")
+        compose.setContent {
+            CompositionLocalProvider(LocalSettingsState provides SettingsState.Default.toUiState()) {
+                Column(Modifier.verticalScroll(rememberScrollState())) {
+                    CodeTextField(
+                        modifier = Modifier.width(120.dp),
+                        value = code,
+                        onValueChange = { code = it },
+                        language = CodeLanguage.Kotlin.highlightKey,
+                        hint = ""
+                    )
+                }
+            }
+        }
+
+        val field = compose.onNode(hasSetTextAction())
+        val zeros = "0".repeat(40_960)
+        repeat(4) { field.performTextInput(zeros) }
+        field.performTextInput("!")
+        val expected = "${zeros.repeat(4)}!"
+        compose.runOnIdle { assertEquals(expected, code) }
+
+        val middle = expected.length / 2
+        field.performTextInputSelection(TextRange(middle - 1, middle + 1))
+        field.performTextInput("x")
+        compose.runOnIdle { assertEquals(expected.replaceRange(middle - 1, middle + 1, "x"), code) }
+
+        field.performTextReplacement("short")
+        field.assertTextEquals("short")
     }
 
     @Test

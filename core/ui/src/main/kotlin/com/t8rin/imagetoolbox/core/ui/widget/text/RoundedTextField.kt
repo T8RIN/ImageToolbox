@@ -70,15 +70,19 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.drawscope.ContentDrawScope
 import androidx.compose.ui.graphics.takeOrElse
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.ParagraphStyle
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.ui.text.input.TransformedText
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.t8rin.imagetoolbox.core.ui.theme.blend
@@ -257,8 +261,21 @@ fun RoundedTextField(
         borderColor.animateTo(if (focused) focusedColor else unfocusedColor)
     }
 
+    val fieldTransformation = if (singleLine || value.length <= MaxWordLength) {
+        visualTransformation
+    } else remember(visualTransformation) {
+        VisualTransformation { text ->
+            val transformed = visualTransformation.filter(text)
+            TransformedText(
+                text = transformed.text.wrapLongWords(),
+                offsetMapping = transformed.offsetMapping
+            )
+        }
+    }
+
     val mergedModifier = Modifier
         .fillMaxWidth()
+        .then(if (singleLine) Modifier else MultilineTextFieldModifier)
         .border(
             width = animateDpAsState(
                 if (borderColor.value == unfocusedColor) 1.dp
@@ -333,7 +350,7 @@ fun RoundedTextField(
                     singleLine = singleLine,
                     readOnly = readOnly,
                     keyboardOptions = keyboardOptions,
-                    visualTransformation = visualTransformation,
+                    visualTransformation = fieldTransformation,
                     keyboardActions = keyboardActions,
                     enabled = enabled,
                     maxLines = maxLines,
@@ -358,7 +375,7 @@ fun RoundedTextField(
                             },
                             enabled = enabled,
                             singleLine = singleLine,
-                            visualTransformation = visualTransformation,
+                            visualTransformation = fieldTransformation,
                             interactionSource = interactionSource,
                             trailingIcon = endIcon?.let { { it(focused) } },
                             leadingIcon = startIcon,
@@ -381,7 +398,7 @@ fun RoundedTextField(
                 singleLine = singleLine,
                 readOnly = readOnly,
                 keyboardOptions = keyboardOptions,
-                visualTransformation = visualTransformation,
+                visualTransformation = fieldTransformation,
                 trailingIcon = endIcon?.let { { it(focused) } },
                 leadingIcon = startIcon,
                 label = label,
@@ -431,6 +448,45 @@ fun RoundedTextField(
                 }
             }
         }
+    }
+}
+
+private const val MaxWordLength = 4096
+
+// Android's line breaker slows down on very long unbroken runs. Paragraph boundaries
+// split the layout work without inserting characters or changing selection offsets.
+private fun AnnotatedString.wrapLongWords(): AnnotatedString {
+    if (paragraphStyles.isNotEmpty()) return this
+
+    var builder: AnnotatedString.Builder? = null
+    var paragraphStart = 0
+    var wordStart = 0
+    for (index in indices) {
+        if (this[index] !in '!'..'~') {
+            wordStart = index + 1
+        } else if (index - wordStart == MaxWordLength) {
+            if (builder == null) builder = AnnotatedString.Builder(this)
+            builder.addStyle(ParagraphStyle(), paragraphStart, index)
+            paragraphStart = index
+            wordStart = index
+        }
+    }
+    return builder?.toAnnotatedString() ?: this
+}
+
+private val MultilineTextFieldModifier = Modifier.layout { measurable, constraints ->
+    // Material measures the container with fixed constraints, even inside a scrollable column.
+    val fieldConstraints = if (constraints.hasBoundedHeight) constraints else {
+        Constraints.fitPrioritizingWidth(
+            minWidth = constraints.minWidth,
+            maxWidth = constraints.maxWidth,
+            minHeight = constraints.minHeight,
+            maxHeight = Constraints.Infinity - 1
+        )
+    }
+    val placeable = measurable.measure(fieldConstraints)
+    layout(placeable.width, placeable.height) {
+        placeable.place(0, 0)
     }
 }
 
