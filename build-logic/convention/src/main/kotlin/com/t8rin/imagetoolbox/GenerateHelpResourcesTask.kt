@@ -108,8 +108,8 @@ abstract class GenerateHelpResourcesTask : DefaultTask() {
 
         companion object {
             fun forName(name: String): PackedStrings? = when {
-                // Framework labels, layout attributes and Toast bypass getString calls in our code.
-                name in frameworkStrings -> null
+                // Android and external libraries resolve these IDs without our getString calls.
+                name in unpackedStrings -> null
                 name.startsWith("help_tip_") || name.startsWith("filter_help_") -> Help
                 name == "texture_generation" || name == "texture_generation_sub" -> Ui
                 name.startsWith("texture_") -> Texture
@@ -121,7 +121,7 @@ abstract class GenerateHelpResourcesTask : DefaultTask() {
                 else -> Ui
             }
 
-            private val frameworkStrings = setOf(
+            private val unpackedStrings = setOf(
                 "pick_color", "edit_screenshot", "screenshot", "qr_code", "document_scanner",
                 "recognize_text", "resize_and_convert", "generate_palette", "image_with_cropper",
                 "media_picker_selection_too_large",
@@ -130,6 +130,8 @@ abstract class GenerateHelpResourcesTask : DefaultTask() {
                 "widget_photo_tools", "widget_photo_tools_description",
                 "widget_photo_grid", "widget_photo_grid_description",
                 "widget_slideshow", "widget_slideshow_description",
+                // Quickie passes the overlay title directly to TextView.setText.
+                "scan_barcode",
                 // The separate benchmark APK looks these up through PackageManager.
                 "app_background", "app_background_photo", "app_theme_colors", "app_themes",
                 "app_theme_add", "app_theme_start_from_scratch", "close", "customization",

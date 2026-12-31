@@ -74,8 +74,10 @@ class HelpResourcesInstrumentedTest {
         val indices = R.string::class.java.fields.filter {
             it.name.startsWith("help_tip_") || it.name.startsWith("filter_help_")
         }.map {
-            baseline.getText(it.getInt(null))[1] - '\uE000'
-        }.sorted()
+            val marker = baseline.getText(it.getInt(null))
+            assertEquals('\uE001', marker[0])
+            marker[1] - '\uE000'
+        }.distinct().sorted()
         assertTrue(indices.isNotEmpty())
         assertEquals(indices.indices.toList(), indices)
 
@@ -99,10 +101,9 @@ class HelpResourcesInstrumentedTest {
                 val index = resources.getText(id)[1] - '\uE000'
                 assertEquals(language, strings[index], localizedContext.getString(id))
             }
-            assertEquals(
-                resources.getText(R.string.close).toString(),
-                localizedContext.getString(R.string.close)
-            )
+            listOf(R.string.close, R.string.scan_barcode).forEach { id ->
+                assertEquals(language, localizedContext.getString(id), resources.getText(id).toString())
+            }
         }
     }
 

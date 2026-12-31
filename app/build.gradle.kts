@@ -169,8 +169,7 @@ dependencies {
     implementation(libs.bouncycastle.provider)
     implementation(libs.pdfbox)
 
-    "marketImplementation"(libs.quickie.bundled)
-    "fossImplementation"(libs.quickie.foss)
+    implementation(libs.quickie.foss)
 }
 
 baselineProfile {

@@ -70,7 +70,7 @@ mlkitSubjectSegmentation = "16.0.0-beta1"
 imageToolboxLibs = "9.0.1"
 imageToolboxLiteRt = "1.2.0"
 imageToolboxOpenCv = "5.1.0"
-quickie = "1.19.1"
+quickie = "1.20.0"
 tiffDecoder = "1.1.1"
 trickle = "2.2.3"
 pdfBox = "3.0.8"
@@ -227,7 +227,6 @@ toolbox-rawCoder = { module = "com.github.T8RIN.ImageToolboxLibs:raw-coder", ver
 
 toolbox-liteRt = { module = "com.github.T8RIN:ImageToolboxLiteRT", version.ref = "imageToolboxLiteRt" }
 toolbox-openCv = { module = "com.github.T8RIN:ImageToolboxOpenCV", version.ref = "imageToolboxOpenCv" }
-quickie-bundled = { module = "com.github.T8RIN.QuickieExtended:quickie-bundled", version.ref = "quickie" }
 quickie-foss = { module = "com.github.T8RIN.QuickieExtended:quickie-foss", version.ref = "quickie" }
 tiffDecoder = { module = "com.github.T8RIN:TiffDecoder", version.ref = "tiffDecoder" }
 trickle = { module = "com.github.T8RIN:Trickle", version.ref = "trickle" }

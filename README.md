@@ -170,8 +170,7 @@ or click one of the badges below.
 
 |       **Feature**       |      **FOSS**      |     **Market**     |
 |:-----------------------:|:------------------:|:------------------:|
-|       QR Scanner        |       Zxing        |       MlKit        |
-| Auto Background Remover |       LiteRT       |   LiteRT, ML Kit   |
+| Auto Background Remover |       LiteRT       |   LiteRT, MlKit    |
 |    Document Scanner     |       OpenCV       |       MlKit        |
 |     RAR Decryption      |        :x:         |       Junrar       |
 |        Analytics        |        :x:         | :white_check_mark: |

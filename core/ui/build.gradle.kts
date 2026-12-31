@@ -111,8 +111,7 @@ dependencies {
     "marketImplementation"(libs.mlkit.document.scanner)
     implementation(projects.lib.documentscanner)
 
-    "marketImplementation"(libs.quickie.bundled)
-    "fossImplementation"(libs.quickie.foss)
+    implementation(libs.quickie.foss)
     implementation(libs.zxing.core)
 
     implementation(projects.lib.qrose)

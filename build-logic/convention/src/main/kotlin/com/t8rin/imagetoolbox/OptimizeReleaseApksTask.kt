@@ -118,8 +118,6 @@ abstract class OptimizeReleaseApksTask : DefaultTask() {
             "assets/compose-highlight/*.js",
             "assets/svg/*/*.svg",
             "assets/face_detection_yunet_2026may.tflite",
-            // A literal directory makes 7-Zip fail when it is absent in FOSS.
-            "assets/mlkit_barcode_*/*.tflite",
             "assets/version-RFB-320.tflite",
             "assets/u2netp.pack"
         )
