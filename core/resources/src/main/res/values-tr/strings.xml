@@ -1,4 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?><!--
+<?xml version="1.0" encoding="utf-8"?>
+<!--
   ~ ImageToolbox is an image editor for android
   ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
   ~
@@ -113,8 +114,8 @@
     <string name="nothing_found_by_search">Sorgunuza göre hiçbir şey bulunamadı</string>
     <string name="search_here">Burada ara</string>
     <string name="dynamic_colors_sub">Etkinleştirilirse, uygulama renkleri duvar kağıdı renklerine uyarlanacaktır</string>
-    <string name="failed_to_save">%d resim kaydedilemedi</string>
-    <string name="failed_to_save_files">%d dosya kaydedilemedi</string>
+    <string name="failed_to_save">Resimler kaydedilemedi: %d</string>
+    <string name="failed_to_save_files">Dosyalar kaydedilemedi: %d</string>
     <string name="email">E-posta</string>
     <string name="primary">Birincil</string>
     <string name="tertiary">Üçüncül</string>
@@ -207,7 +208,7 @@
     <string name="cga_colorspace">CGA renk uzayı</string>
     <string name="gaussian_blur">Gauss bulanıklığı</string>
     <string name="box_blur">Kutu bulanıklığı</string>
-    <string name="bilaterial_blur">Bilateral bulanıklık</string>
+    <string name="bilaterial_blur">İki taraflı bulanıklık</string>
     <string name="emboss">Kabartma</string>
     <string name="laplacian">Laplacian</string>
     <string name="vignette">Vinyet</string>
@@ -3690,7 +3691,7 @@
     <string name="select_all_except_best">Önerilenler dışında tümünü seç</string>
     <string name="no_duplicates_found">Kopya bulunamadı</string>
     <string name="no_duplicates_found_sub">Daha fazla resim eklemeyi veya benzerlik hassasiyetini artırmayı deneyin</string>
-    <string name="duplicate_analysis_errors">%1$d resim okunamadı</string>
+    <string name="duplicate_analysis_errors">Okunamaz resimler: %1$d</string>
     <string name="duplicate_group_summary">%1$s • %2$s geri kazanılabilir</string>
     <string name="duplicate_groups_summary">%1$d grup • %2$s alan boşaltılabilir</string>
     <string name="duplicate_selected_summary">%1$d seçildi • %2$s</string>
@@ -3928,7 +3929,7 @@
     <string name="exif_preset_location_only">Yalnızca konum</string>
     <string name="exif_preset_keep_date_copyright">Tarihleri ve telif haklarını koruyun</string>
     <string name="exif_tags_selected">%1$s • Etiketler: %2$d</string>
-    <string name="exif_tag_count">%1$d etiket</string>
+    <string name="exif_tag_count">Etiketler: %1$d</string>
     <string name="duplicate_scan_mode">Tarama modu</string>
     <string name="duplicate_scan_exact_only">Yalnızca tam kopyalar</string>
     <string name="duplicate_scan_exact_and_similar">Tam ve benzer</string>
@@ -5057,7 +5058,7 @@
     <string name="compression_level">Sıkıştırma Seviyesi</string>
     <string name="archive_contents">İçerikleri arşivle</string>
     <string name="archive_contents_sub">Çıkarılacak dosyaları görüntüleyin ve seçin</string>
-    <string name="archive_files_selected">%1$d / %2$d dosya seçildi</string>
+    <string name="archive_files_selected">Seçilen dosyalar: %1$d / %2$d</string>
     <string name="archive_contains_no_files">Arşivde dosya yok</string>
     <string name="archive_contents_load_failed">Arşiv içeriği okunamadı</string>
     <string name="select_all">Tümünü seç</string>
@@ -5129,7 +5130,7 @@
     <string name="template_filters_count">Filtreler: %1$d</string>
     <string name="template_copy_name">%1$s Kopyala</string>
     <string name="delete_templates">Şablonları Sil</string>
-    <string name="delete_templates_warning">Seçilen %1$d şablon silinsin mi? Bu geri alınamaz.</string>
+    <string name="delete_templates_warning">Seçilen şablonları silmek istiyor musunuz (%1$d)? Bu işlem geri alınamaz.</string>
     <string name="fractal_generation">Fraktallar</string>
     <string name="fractal_generation_sub">Fraktal görüntüler oluşturun ve kaydedin</string>
     <string name="search_keywords_fractal_generation">fractal Mandelbrot Julia Burning Ship Tricorn Multibrot Multicorn Celtic Buffalo Phoenix Nova Newton Magnet Lyapunov Sierpinski Clifford De Jong Ikeda Tinkerbell Gumowski Mira Barnsley Alpha sine cosine sinh Spider Man-o-War Lambda Thorn Feather Cactus Zubieta Tetration fern dragon twig Christmas tree Vicsek Pythagoras H-Tree Koch Hilbert Mandelbulb Mandelbox Menger Quaternion 3D RGB CMYK sonsuz derinlikli yakınlaştırma oluşturucu</string>
@@ -8511,7 +8512,7 @@
     <string name="collage_style_summary">Fotoğraflar: %1$d · Aralık: %2$d · Kenar boşlukları: %3$d · Köşeler: %4$d</string>
     <string name="collage_style_apply_full">Her şeyi uygula</string>
     <string name="collage_style_apply_full_sub">Düzeni, ayırıcı konumlarını ve fotoğraf stilini geri yükleyin.</string>
-    <string name="collage_style_apply_layout_unavailable">%1$d fotoğraf gerektirir; kolajınızda %2$d var. Aşağıdaki stili hala uygulayabilirsiniz.</string>
+    <string name="collage_style_apply_layout_unavailable">Gerekli fotoğraf sayısı: %1$d. Kolajınızda %2$d fotoğraf var. Yine de aşağıdaki stili uygulayabilirsiniz.</string>
     <string name="collage_style_apply_appearance">Yalnızca stil</string>
     <string name="collage_style_apply_appearance_sub">Mevcut düzeni koruyun. Görünüm ve fotoğraf ayarlarını yuva sırasına göre uygulayın.</string>
     <string name="gallery_style_selection">Galeri tarzı seçim</string>
@@ -8609,7 +8610,7 @@
     <string name="arcade_reset_statistics_sub">Tur sayıları, yüksek puanlar ve son oynanan tarihler silinecektir.</string>
     <string name="arcade_rounds_started">Turlar başladı</string>
     <string name="arcade_rounds_finished">Turlar tamamlandı</string>
-    <string name="arcade_rounds_subtitle">%1$d/%2$d tur</string>
+    <string name="arcade_rounds_subtitle">Turlar: %1$d/%2$d</string>
     <string name="arcade_return">Geri dönmek</string>
     <string name="arcade_templeescape">Tapınaktan Kaçış</string>
     <string name="arcade_templeescape_sub">Duvardan duvara atlamak için kaydırın ve lav sizi yakalamadan çıkışa tırmanın. Sivri uçlardan ve koruyuculardan kaç, kutsal emanetleri topla ve bir darbeden sağ çıkmak için kalkanları kullan</string>
@@ -8894,7 +8895,7 @@
     <string name="font_group_outline">Konturlu</string>
     <string name="font_group_techno">Tekno</string>
     <string name="font_pack">İndirilebilir yazı tipleri</string>
-    <string name="font_pack_installed">Yüklendi · %1$d yazı tipi</string>
+    <string name="font_pack_installed">Yüklendi · Yazi Tipleri: %1$d</string>
     <string name="delete_font_pack_sub">İndirilen yazı tipi koleksiyonu silinsin mi? İstediğiniz zaman tekrar indirebilirsiniz.</string>
     <string name="font_pack_sub">%1$d yazı tipi · %2$s\nDeğişken, piksel, renkli ve çok dilli yazı tipleri</string>
     <string name="font_script_latin">Latince</string>
